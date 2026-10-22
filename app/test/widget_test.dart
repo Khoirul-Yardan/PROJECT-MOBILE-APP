@@ -66,27 +66,45 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Bot BPJS preview shows a clear error when microphone permission has no platform support', (
-    tester,
-  ) async {
-    // record's platform channel has no implementation in the plain
-    // widget-test harness (no real device/emulator), so hasPermission()
-    // resolves false — same as a real device where the user denied the
-    // microphone permission. This test exercises that the screen surfaces
-    // a clear reason instead of hanging or crashing. The full record →
-    // AssemblyAI diarize → export flow needs a real platform (mic,
-    // network, Supabase session) and is covered manually instead.
-    await tester.pumpWidget(
-      MaterialApp(theme: buildAppTheme(), home: const BotBpjsScreen()),
-    );
-    await tester.tap(find.byIcon(Icons.mic_none_rounded).first);
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.pumpAndSettle();
-    expect(find.text('Tekan untuk mulai merekam'), findsOneWidget);
-    expect(
-      find.textContaining('Izin mikrofon ditolak'),
-      findsOneWidget,
-    );
-    expect(tester.takeException(), isNull);
-  });
+  testWidgets(
+    'Bot BPJS preview shows a clear error when microphone permission has no platform support',
+    (tester) async {
+      // record's platform channel has no implementation in the plain
+      // widget-test harness (no real device/emulator), so hasPermission()
+      // resolves false — same as a real device where the user denied the
+      // microphone permission. This test exercises that the screen surfaces
+      // a clear reason instead of hanging or crashing. The full record →
+      // AssemblyAI diarize → export flow needs a real platform (mic,
+      // network, Supabase session) and is covered manually instead.
+      await tester.pumpWidget(
+        MaterialApp(theme: buildAppTheme(), home: const BotBpjsScreen()),
+      );
+      await tester.tap(find.byIcon(Icons.mic_none_rounded).first);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(find.text('Tekan untuk mulai merekam'), findsOneWidget);
+      expect(find.textContaining('Izin mikrofon ditolak'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Research entry opens a separate form and requires login before collection',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(theme: buildAppTheme(), home: const BotBpjsScreen()),
+      );
+      await tester.tap(find.byTooltip('Pengujian PA'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pengujian PA — Bot BPJS'), findsOneWidget);
+      expect(find.text('Kode rekaman, mis. S01-C0-P01'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Masuk ke akun terlebih dahulu.'),
+        400,
+        scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first,
+      );
+      expect(find.text('Masuk ke akun terlebih dahulu.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

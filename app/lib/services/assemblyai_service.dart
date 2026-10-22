@@ -37,7 +37,11 @@ class AssemblyAiConfigService {
 /// One diarized utterance from AssemblyAI, already mapped onto this app's
 /// speaker vocabulary.
 class DiarizedSegment {
-  DiarizedSegment({required this.speaker, required this.text, required this.offsetMs});
+  DiarizedSegment({
+    required this.speaker,
+    required this.text,
+    required this.offsetMs,
+  });
   final String speaker; // 'perawat' | 'pasien'
   final String text;
   final int offsetMs;
@@ -52,6 +56,7 @@ class SttResult {
     required this.processingMs,
     required this.audioDurationMs,
     required this.speakersDetected,
+    this.evidence = const {},
   });
   final List<DiarizedSegment> segments;
   final int processingMs;
@@ -60,6 +65,9 @@ class SttResult {
   /// How many distinct voices AssemblyAI itself reported, BEFORE any
   /// fallback. 1 means diarization collapsed (see Bot BPJS's LLM relabel).
   final int speakersDetected;
+  // Allowlisted response/configuration for private research archives. Never keys
+  // or temporary upload URLs; ordinary sessions do not persist this object.
+  final Map<String, dynamic> evidence;
 
   String get plainText => segments.map((s) => s.text).join(' ');
 }
@@ -101,16 +109,31 @@ class AssemblyAiService {
     File audioFile, {
     String? apiKey,
     String? relayBaseUrl,
+    bool singleSpeaker = false,
   }) async {
+    if (singleSpeaker && relayBaseUrl != null) {
+      throw ArgumentError(
+        'Uji satu penutur memakai API langsung agar konfigurasi tidak diubah relay.',
+      );
+    }
     assert(
       (apiKey == null) != (relayBaseUrl == null),
       'Pass exactly one of apiKey (direct) or relayBaseUrl (shared key).',
     );
-    final base = relayBaseUrl != null ? '$relayBaseUrl/relay/assemblyai' : _directBase;
-    final headers = apiKey != null ? {'authorization': apiKey} : <String, String>{};
+    final base = relayBaseUrl != null
+        ? '$relayBaseUrl/relay/assemblyai'
+        : _directBase;
+    final headers = apiKey != null
+        ? {'authorization': apiKey}
+        : <String, String>{};
     final sw = Stopwatch()..start();
     final audioUrl = await _upload(audioFile, base, headers);
-    final transcriptId = await _requestTranscript(audioUrl, base, headers);
+    final transcriptId = await _requestTranscript(
+      audioUrl,
+      base,
+      headers,
+      singleSpeaker,
+    );
     final done = await _pollUntilDone(transcriptId, base, headers);
     final utterances = done.utterances;
     return SttResult(
@@ -118,6 +141,11 @@ class AssemblyAiService {
       processingMs: sw.elapsedMilliseconds,
       audioDurationMs: done.audioDurationMs,
       speakersDetected: utterances.map((u) => u['speaker']).toSet().length,
+      evidence: {
+        'route': relayBaseUrl == null ? 'direct' : 'relay',
+        'request': transcriptionOptions(singleSpeaker: singleSpeaker),
+        'response': done.evidence,
+      },
     );
   }
 
@@ -139,7 +167,9 @@ class AssemblyAiService {
     }
     final body = jsonDecode(res.body) as Map<String, dynamic>;
     final url = body['upload_url'] as String?;
-    if (url == null) throw Exception('AssemblyAI tidak mengembalikan upload_url.');
+    if (url == null) {
+      throw Exception('AssemblyAI tidak mengembalikan upload_url.');
+    }
     return url;
   }
 
@@ -147,14 +177,12 @@ class AssemblyAiService {
     String audioUrl,
     String base,
     Map<String, String> headers,
+    bool singleSpeaker,
   ) async {
     final res = await http
         .post(
           Uri.parse('$base/transcript'),
-          headers: {
-            ...headers,
-            'content-type': 'application/json',
-          },
+          headers: {...headers, 'content-type': 'application/json'},
           // speaker_labels/language_code are redundant when `base` is the
           // relay (it fixes them server-side — see
           // handleAssemblyAiTranscriptCreate in web/relay/server.js) but
@@ -162,28 +190,64 @@ class AssemblyAiService {
           // server-side default for either.
           body: jsonEncode({
             'audio_url': audioUrl,
-            'speaker_labels': true,
             // Percakapan klinis selalu 2 orang (perawat + pasien). Tanpa
             // hint ini AssemblyAI sering menebak 1 pembicara untuk audio
             // satu-mikrofon, sehingga semua teks jatuh ke 'perawat'.
-            'speakers_expected': 2,
-            'language_code': 'id',
-            'punctuate': true,
-            'format_text': true,
+            ...transcriptionOptions(singleSpeaker: singleSpeaker),
           }),
         )
         .timeout(const Duration(seconds: 30));
     if (res.statusCode == 503) throw AssemblyAiRelayNotConfiguredException();
     if (res.statusCode < 200 || res.statusCode >= 300) {
-      throw Exception('Permintaan transkrip AssemblyAI gagal (${res.statusCode}).');
+      throw Exception(
+        'Permintaan transkrip AssemblyAI gagal (${res.statusCode}).',
+      );
     }
     final body = jsonDecode(res.body) as Map<String, dynamic>;
     final id = body['id'] as String?;
-    if (id == null) throw Exception('AssemblyAI tidak mengembalikan transcript id.');
+    if (id == null) {
+      throw Exception('AssemblyAI tidak mengembalikan transcript id.');
+    }
     return id;
   }
 
-  static Future<({List<Map<String, dynamic>> utterances, int audioDurationMs})> _pollUntilDone(
+  static Map<String, dynamic> transcriptionOptions({
+    bool singleSpeaker = false,
+  }) => {
+    'speaker_labels': !singleSpeaker,
+    if (!singleSpeaker) 'speakers_expected': 2,
+    'language_code': 'id',
+    'punctuate': true,
+    'format_text': true,
+  };
+
+  @visibleForTesting
+  static Map<String, dynamic> archiveResponse(Map<String, dynamic> body) => {
+    for (final key in [
+      'id',
+      'status',
+      'text',
+      'words',
+      'utterances',
+      'audio_duration',
+      'language_code',
+      'language_confidence',
+      'speech_model',
+      'speech_models',
+      'speech_model_used',
+      'confidence',
+    ])
+      if (body.containsKey(key)) key: body[key],
+  };
+
+  static Future<
+    ({
+      List<Map<String, dynamic>> utterances,
+      int audioDurationMs,
+      Map<String, dynamic> evidence,
+    })
+  >
+  _pollUntilDone(
     String transcriptId,
     String base,
     Map<String, String> headers,
@@ -192,20 +256,21 @@ class AssemblyAiService {
     while (DateTime.now().isBefore(deadline)) {
       await Future.delayed(const Duration(seconds: 3));
       final res = await http
-          .get(
-            Uri.parse('$base/transcript/$transcriptId'),
-            headers: headers,
-          )
+          .get(Uri.parse('$base/transcript/$transcriptId'), headers: headers)
           .timeout(const Duration(seconds: 30));
       if (res.statusCode == 503) throw AssemblyAiRelayNotConfiguredException();
       if (isFatalPollStatus(res.statusCode)) {
-        throw Exception('AssemblyAI menolak permintaan (${res.statusCode}) — periksa kunci API.');
+        throw Exception(
+          'AssemblyAI menolak permintaan (${res.statusCode}) — periksa kunci API.',
+        );
       }
       if (res.statusCode < 200 || res.statusCode >= 300) continue;
       final body = jsonDecode(res.body) as Map<String, dynamic>;
       final status = body['status'] as String?;
       if (status == 'completed') {
-        final durationMs = ((body['audio_duration'] as num?) ?? 0).toInt() * 1000;
+        final durationMs = (((body['audio_duration'] as num?) ?? 0) * 1000)
+            .round();
+        final evidence = archiveResponse(body);
         final utterances = body['utterances'] as List?;
         if (utterances == null || utterances.isEmpty) {
           // speaker_labels sometimes comes back empty for very short/quiet
@@ -214,16 +279,25 @@ class AssemblyAiService {
           // failing the whole session over it.
           final text = body['text'] as String?;
           if (text == null || text.trim().isEmpty) {
-            return (utterances: <Map<String, dynamic>>[], audioDurationMs: durationMs);
+            return (
+              utterances: <Map<String, dynamic>>[],
+              audioDurationMs: durationMs,
+              evidence: evidence,
+            );
           }
           return (
             utterances: <Map<String, dynamic>>[
               {'speaker': 'A', 'text': text, 'start': 0},
             ],
             audioDurationMs: durationMs,
+            evidence: evidence,
           );
         }
-        return (utterances: utterances.cast<Map<String, dynamic>>(), audioDurationMs: durationMs);
+        return (
+          utterances: utterances.cast<Map<String, dynamic>>(),
+          audioDurationMs: durationMs,
+          evidence: evidence,
+        );
       }
       if (status == 'error') {
         throw Exception('AssemblyAI gagal memproses audio: ${body['error']}');
@@ -236,10 +310,13 @@ class AssemblyAiService {
   /// Auth/not-found style statuses will not fix themselves: stop polling
   /// instead of waiting out the full 5-minute deadline (5xx/429 keep retrying).
   @visibleForTesting
-  static bool isFatalPollStatus(int code) => code == 400 || code == 401 || code == 403 || code == 404;
+  static bool isFatalPollStatus(int code) =>
+      code == 400 || code == 401 || code == 403 || code == 404;
 
   @visibleForTesting
-  static List<DiarizedSegment> mapSpeakers(List<Map<String, dynamic>> utterances) {
+  static List<DiarizedSegment> mapSpeakers(
+    List<Map<String, dynamic>> utterances,
+  ) {
     String? firstSpeakerLabel;
     final segments = <DiarizedSegment>[];
     for (final u in utterances) {
@@ -247,11 +324,13 @@ class AssemblyAiService {
       firstSpeakerLabel ??= label;
       final text = (u['text'] as String? ?? '').trim();
       if (text.isEmpty) continue;
-      segments.add(DiarizedSegment(
-        speaker: label == firstSpeakerLabel ? 'perawat' : 'pasien',
-        text: text,
-        offsetMs: (u['start'] as num?)?.toInt() ?? 0,
-      ));
+      segments.add(
+        DiarizedSegment(
+          speaker: label == firstSpeakerLabel ? 'perawat' : 'pasien',
+          text: text,
+          offsetMs: (u['start'] as num?)?.toInt() ?? 0,
+        ),
+      );
     }
     return segments;
   }
@@ -261,14 +340,22 @@ class AssemblyAiService {
   /// (BpjsAiService.relabelSpeakers) turn-sized pieces to classify instead
   /// of one giant paragraph. Splits after . ? ! and keeps the original
   /// offset for every piece (AssemblyAI gave no finer timing here).
-  static List<DiarizedSegment> splitIntoSentences(List<DiarizedSegment> segments) {
+  static List<DiarizedSegment> splitIntoSentences(
+    List<DiarizedSegment> segments,
+  ) {
     final out = <DiarizedSegment>[];
     final re = RegExp(r'[^.!?]+[.!?]*');
     for (final seg in segments) {
       for (final m in re.allMatches(seg.text)) {
         final t = m.group(0)!.trim();
         if (t.isEmpty) continue;
-        out.add(DiarizedSegment(speaker: seg.speaker, text: t, offsetMs: seg.offsetMs));
+        out.add(
+          DiarizedSegment(
+            speaker: seg.speaker,
+            text: t,
+            offsetMs: seg.offsetMs,
+          ),
+        );
       }
     }
     return out;

@@ -125,6 +125,30 @@ class BpjsAiService {
     }
   }
 
+  static const relabelPrompt =
+      'Kamu menerima kalimat-kalimat berurutan dari rekaman percakapan '
+      'perawat dan pasien (diurutkan waktu, pembicara tidak diketahui). '
+      'Tentukan siapa yang mengucapkan tiap kalimat: perawat biasanya '
+      'bertanya, menjelaskan prosedur, atau mengarahkan; pasien '
+      'menjawab dan menceritakan keluhan. Aturan tambahan: (1) perawat yang '
+      'mengulang atau mengonfirmasi jawaban pasien ("jadi nyeri sejak 3 hari '
+      'ya?") tetap perawat, jangan dilabeli pasien hanya karena isinya '
+      'keluhan; (2) pasien yang bertanya balik ("ini bahaya nggak, Sus?") '
+      'tetap pasien; (3) jawaban sangat pendek ("iya", "tidak", "sedikit", '
+      'angka) yang langsung mengikuti pertanyaan perawat adalah pasien. '
+      'Balas HANYA berupa JSON array '
+      'string berisi "perawat" atau "pasien", panjangnya sama persis '
+      'dengan jumlah kalimat, tanpa teks lain.';
+
+  static const documentationPrompt =
+      'Kamu asisten dokumentasi klinis untuk perawat. Dari transkrip '
+      'percakapan perawat-pasien berikut, susun draf dokumentasi dalam '
+      'format JSON PERSIS seperti ini, tanpa teks lain di luar JSON: '
+      '{"ringkasan": "...", "keluhan_utama": "...", "durasi_gejala": "...", '
+      '"riwayat_kesehatan": "...", "hasil_anamnesis": "..."}. '
+      'Tulis dalam Bahasa Indonesia, ringkas, dan hanya berdasarkan isi '
+      'transkrip — jangan mengarang data yang tidak disebutkan.';
+
   /// Last-resort speaker repair for when AssemblyAI collapses the whole
   /// recording into one voice: asks the connected LLM which sentences the
   /// nurse said and which the patient said (nurses ask/guide, patients
@@ -136,27 +160,13 @@ class BpjsAiService {
     required List<String> sentences,
   }) async {
     if (sentences.length < 2) return null;
-    const systemPrompt =
-        'Kamu menerima kalimat-kalimat berurutan dari rekaman percakapan '
-        'perawat dan pasien (diurutkan waktu, pembicara tidak diketahui). '
-        'Tentukan siapa yang mengucapkan tiap kalimat: perawat biasanya '
-        'bertanya, menjelaskan prosedur, atau mengarahkan; pasien '
-        'menjawab dan menceritakan keluhan. Aturan tambahan: (1) perawat yang '
-        'mengulang atau mengonfirmasi jawaban pasien ("jadi nyeri sejak 3 hari '
-        'ya?") tetap perawat, jangan dilabeli pasien hanya karena isinya '
-        'keluhan; (2) pasien yang bertanya balik ("ini bahaya nggak, Sus?") '
-        'tetap pasien; (3) jawaban sangat pendek ("iya", "tidak", "sedikit", '
-        'angka) yang langsung mengikuti pertanyaan perawat adalah pasien. '
-        'Balas HANYA berupa JSON array '
-        'string berisi "perawat" atau "pasien", panjangnya sama persis '
-        'dengan jumlah kalimat, tanpa teks lain.';
     final numbered = [
       for (var i = 0; i < sentences.length; i++) '${i + 1}. ${sentences[i]}',
     ].join('\n');
     try {
       final reply = await _callChat(
         credential: credential,
-        systemPrompt: systemPrompt,
+        systemPrompt: relabelPrompt,
         userText: numbered,
       );
       if (reply == null) return null;
@@ -181,18 +191,10 @@ class BpjsAiService {
     required BpjsAiCredential credential,
     required String transcriptText,
   }) async {
-    const systemPrompt =
-        'Kamu asisten dokumentasi klinis untuk perawat. Dari transkrip '
-        'percakapan perawat-pasien berikut, susun draf dokumentasi dalam '
-        'format JSON PERSIS seperti ini, tanpa teks lain di luar JSON: '
-        '{"ringkasan": "...", "keluhan_utama": "...", "durasi_gejala": "...", '
-        '"riwayat_kesehatan": "...", "hasil_anamnesis": "..."}. '
-        'Tulis dalam Bahasa Indonesia, ringkas, dan hanya berdasarkan isi '
-        'transkrip — jangan mengarang data yang tidak disebutkan.';
     try {
       final replyText = await _callChat(
         credential: credential,
-        systemPrompt: systemPrompt,
+        systemPrompt: documentationPrompt,
         userText: transcriptText,
       );
       if (replyText == null) return null;
@@ -312,7 +314,8 @@ class BpjsAiService {
     final body = jsonDecode(res.body) as Map<String, dynamic>;
     final candidates = body['candidates'] as List?;
     if (candidates == null || candidates.isEmpty) return null;
-    final parts = ((candidates.first as Map)['content'] as Map)['parts'] as List?;
+    final parts =
+        ((candidates.first as Map)['content'] as Map)['parts'] as List?;
     if (parts == null || parts.isEmpty) return null;
     return (parts.first as Map)['text'] as String?;
   }
@@ -388,7 +391,10 @@ class BpjsSessionRepo {
     List<Map<String, String>> segments,
   ) async {
     try {
-      await SupabaseService.client.from('bpjs_transcripts').delete().eq('session_id', sessionId);
+      await SupabaseService.client
+          .from('bpjs_transcripts')
+          .delete()
+          .eq('session_id', sessionId);
       if (segments.isEmpty) return null;
       await SupabaseService.client.from('bpjs_transcripts').insert([
         for (final seg in segments)
@@ -536,7 +542,10 @@ class BpjsExport {
             (e) => [
               pw.Text(
                 e.key.replaceAll('_', ' ').toUpperCase(),
-                style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
+                style: pw.TextStyle(
+                  fontWeight: pw.FontWeight.bold,
+                  fontSize: 11,
+                ),
               ),
               pw.Text('${e.value}'),
               pw.SizedBox(height: 8),
@@ -549,7 +558,9 @@ class BpjsExport {
               style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 13),
             ),
             pw.SizedBox(height: 4),
-            ...transcript.map((seg) => pw.Text('${seg['speaker']}: ${seg['text']}')),
+            ...transcript.map(
+              (seg) => pw.Text('${seg['speaker']}: ${seg['text']}'),
+            ),
           ],
           if (comparisonLines(comparison).isNotEmpty) ...[
             pw.SizedBox(height: 10),
@@ -618,7 +629,8 @@ class BpjsExport {
   /// metrics were captured (old sessions, or exports from the web layer).
   static List<String> comparisonLines(Map<String, dynamic>? c) {
     if (c == null || c.isEmpty) return const [];
-    String sec(num? ms) => ms == null ? '-' : '${(ms / 1000).toStringAsFixed(1)} dtk';
+    String sec(num? ms) =>
+        ms == null ? '-' : '${(ms / 1000).toStringAsFixed(1)} dtk';
     if (c['sumber'] == 'anamnesis_terpandu') {
       return [
         'Pertanyaan dijawab: ${c['pertanyaan_dijawab']} dari ${c['pertanyaan_total']}',

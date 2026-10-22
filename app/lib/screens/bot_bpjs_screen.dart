@@ -13,6 +13,7 @@ import '../services/supabase_service.dart';
 import '../services/bpjs_service.dart';
 import '../services/assemblyai_service.dart';
 import '../services/web_hub_config.dart';
+import 'bpjs_research_screen.dart';
 
 enum _Stage { idle, listening, recording, processing, review, denied }
 
@@ -611,7 +612,12 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Bot BPJS')),
+    appBar: AppBar(title: const Text('Bot BPJS'), actions: [
+      if (_stage == _Stage.idle || _stage == _Stage.denied)
+        IconButton(tooltip: 'Pengujian PA', icon: const Icon(Icons.science_outlined),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+            builder: (_) => const BpjsResearchScreen()))),
+    ]),
     body: SafeArea(
       top: false,
       child: SingleChildScrollView(
