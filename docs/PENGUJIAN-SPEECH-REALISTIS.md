@@ -1,5 +1,7 @@
 # Pengujian Speech Realistis — Bukan Hanya Audio Jelas (Audible)
 
+> **Penajaman 22 Oktober 2026:** lihat [rancangan STT per kalimat dan Bot BPJS](RANCANGAN-UJI-STT-PER-KALIMAT-DAN-BOT-BPJS.md) untuk telaah PDF dosen, naskah PA terbaru, sumber primer, definisi bahasa/tempo/durasi/intonasi, scoring dan prasyarat arsip. Rancangan utama tetap 36 percakapan; paket kalimat terkontrol tambahan dipisahkan. Tidak ada perubahan kode pipeline/model/prompt pada tugas ini.
+
 > **Tambahan 20 Oktober 2026:** [Paket siap dipersiapkan](PAKET-UJI-PA/README.md) memuat 12 dialog fiktif, 36 slot rekaman pada tiga kondisi, fakta acuan, penugasan baseline/proposed dan lembar hasil kosong. Ini draf protokol untuk ditinjau, bukan hasil eksperimen. Pada tugas ini tidak ada perubahan prompt/model STT/relabel native. Panduan percakapan web hanya membantu perawat menyampaikan pertanyaan sendiri.
 
 > **Status dokumentasi — 19 Oktober 2026:** Dokumen ini adalah rencana/protokol evaluasi. Progres 2 menyediakan bukti tampilan dan catatan operasional, belum tabel pengukuran speech baru. WER harus memakai acuan manual; pisahkan STT murni dari relabel/koreksi LLM, serta jangan campurkan pertanyaan TTS Anamnesis dengan rekaman perawat. Pipeline tidak diubah pada tugas dokumentasi ini.

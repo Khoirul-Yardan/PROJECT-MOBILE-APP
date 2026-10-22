@@ -1,5 +1,7 @@
 # Paket pengujian PA yang bisa langsung dipersiapkan
 
+> **Tambahan 22 Oktober 2026:** [rancangan STT per kalimat dan Bot BPJS](../RANCANGAN-UJI-STT-PER-KALIMAT-DAN-BOT-BPJS.md) menelaah PDF referensi dan naskah PA daring terbaru. [Paket kalimat](UJI-PER-KALIMAT/README.md) menyediakan bank/manifest tambahan terpisah. Definisi C0/C1/C2 dan 36 slot di folder ini tidak berubah; arsip audio/T0 dan pemisahan relabel harus disiapkan sebelum pengukuran utama.
+
 Versi draf 20 Oktober 2026. Semua dialog fiktif; belum direkam, belum dinilai tenaga keperawatan, dan belum menghasilkan angka eksperimen. Jumlah di bawah adalah rancangan praktis studi kecil, bukan hasil perhitungan kecukupan sampel atau bukti manfaat klinis.
 
 ## Mulai dari sini
