@@ -15,3 +15,7 @@ __pycache__/
 
 # Kumpulan kredensial pribadi dan salinan/cadangan dengan nama yang sama.
 /docs/kumpulan API AI dan Agent*
+
+# Audio dan hasil evaluasi PA: arsip privat, bukan dataset publik.
+/data-penelitian/
+/docs/REFERENSI-STT/pdf/

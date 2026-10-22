@@ -14,7 +14,7 @@ Draf 22 Oktober 2026. **Belum direkam atau dinilai.** Seluruh kalimat fiktif. Ba
 8. Dua penyusun menghasilkan referensi dari audio. Jika pemeran salah baca, jangan menggantinya diam-diam dengan naskah: catat deviasi. Pengambilan ulang hanya mengikuti kriteria kegagalan rekaman yang ditetapkan sebelum melihat STT; simpan ID take yang diganti.
 9. Isi hasil setelah pengukuran. Jangan menyalin naskah ke kolom referensi tanpa mendengar rekaman. Hasil klip terisolasi dipisah dari penilaian per tuturan dalam 36 percakapan utama.
 
-Paket ini berisi instrumen penelitian, **bukan runner rekaman/API**. Kode produk belum menyediakan arsip seluruh tahap dan audio dihapus setelah STT sukses. Penyiapan arsip/runner harus dituntaskan sebelum eksperimen utama; kebutuhan tersebut ada di `docs/HANDOFF.md`.
+Paket ini berisi instrumen penelitian. Sumber lokal kini menyediakan **mode Pengujian PA terpisah di Bot BPJS** untuk arsip privat audio, tahap STT/LLM, referensi dan timer. Alur produksi biasa tetap mempunyai kebijakan audio sendiri. Baca [panduan pengambilan data dan tabel](../../PANDUAN-PENGAMBILAN-DATA-BOT-BPJS.md); mode penelitian masih perlu uji perangkat/API dan pilot sebelum eksperimen utama.
 
 ## Berkas
 

@@ -254,6 +254,8 @@ untuk audio yang dikirim ke pihak ketiga (AssemblyAI, LLM). Untuk pengujian K1-K
 
 ## 8. Referensi
 
+Pembaruan 22 Oktober 2026: mode penelitian Bot BPJS menyimpan bukti T0, input bersama, T1 tambahan, D0 dan hasil final secara terpisah dari sesi produksi. Penambahan kolom bahan/pengulangan/pilot, referensi terhubung attempt/hash/pemeriksa, durasi tuturan manual dan tabel WER micro/pasangan dijelaskan pada [panduan pengambilan data](PANDUAN-PENGAMBILAN-DATA-BOT-BPJS.md). Prompt dan parameter produksi tidak diubah oleh penyesuaian ini. Uji komponen satu penutur memakai konfigurasi tersendiri tanpa diarization. Waktu membaca baseline/draf mulai dicatat sebelum teks ditampilkan pada tugas pertama; tugas kedua di perangkat yang sama tetap berisiko efek belajar dan ditandai pilot. Hasil tes perangkat/API bukan konsekuensi dari lulus unit test. Gunakan rujukan primer terverifikasi pada panduan baru; daftar historis di bawah tetap membutuhkan pemeriksaan sesuai catatannya.
+
 1. "When De-noising Hurts: A Systematic Study of Speech Enhancement for ASR" — <https://arxiv.org/html/2512.17562v1>
 2. "Speech recognition in adverse conditions: synthetic noise robustness analysis across 8 ASR models" — <https://link.springer.com/article/10.1186/s13636-026-00458-1>
 3. "Assessing the Effectiveness of Automatic Speech Recognition for Medical/EMS Simulation Audio" — <https://link.springer.com/article/10.1007/s41666-025-00193-w>

@@ -2,6 +2,8 @@
 
 Tanggal telaah: **22 Oktober 2026**. Status: **usulan protokol untuk pilot dan pembahasan dengan dosen; belum hasil eksperimen**. Semua contoh fiktif. Naskah PA di Google Docs dibaca pada tab `t.0`; dokumen daring dan PDF sumber tidak diubah. Kode yang diperiksa: commit `5fceef4`.
 
+**Pembaruan implementasi 22 Oktober:** sumber lokal kini mempunyai mode penelitian yang diinstrumentasi dan pengolah tabel per kondisi/pasangan. Baca [panduan pengambilan data](PANDUAN-PENGAMBILAN-DATA-BOT-BPJS.md) untuk kondisi implementasi, batas uji dan format hasil. Keterangan belum diimplementasikan di bawah merupakan kondisi telaah awal `5fceef4`, bukan status seluruh sumber lokal terbaru. Validasi perangkat/API nyata tetap diperlukan sebelum data utama.
+
 ## 1. Rekomendasi yang sesuai dengan PA
 
 Penelitian tetap tentang **otomatisasi dokumentasi percakapan perawat–pasien menggunakan STT dan LLM sebagai pendukung verifikasi diagnosis oleh dokter**. Nama fitur “Bot BPJS” tidak menjadikan penelitian ini uji penetapan diagnosis, ketepatan kode penyakit, atau kelayakan klaim BPJS.
@@ -176,7 +178,7 @@ Tambahan durasi sesi bila disepakati: dua skenario baru × versi 1/3/5 menit = e
 | Negasi tambahan | Klaim negatif tanpa dukungan sumber, jumlah dan ID | Dilaporkan terpisah agar penyebut negasi acuan tidak menyembunyikan sisipan |
 | Kesalahan angka/satuan | Slot angka atau satuan acuan yang berubah/hilang / seluruh slot acuan terkait | Laporkan angka dan satuan terpisah; contoh “dua hari” menjadi “dua minggu” |
 | Ketidakpastian | Fakta tak pasti yang salah diubah jadi pasti/hilang / fakta tak pasti acuan | “Belum tahu alergi” berbeda dari “tidak ada alergi” |
-| Ketepatan peran | Unit acuan dengan label peran benar / unit acuan yang dapat dinilai | Unit hilang atau campuran label dihitung salah; laporkan juga coverage teks dan subset ambigu |
+| Ketepatan peran utama, mengikuti naskah PA | Kata cocok setelah alignment dengan label peran benar / kata cocok yang dapat dinilai | Laporkan jumlah kata yang dinilai dan coverage terhadap referensi; substitusi/insersi tetap masuk WER. Bukan DER. Penilaian per unit merupakan analisis tambahan dengan nama/penyebut berbeda |
 | Kelengkapan catatan | Fakta relevan yang tercakup benar / semua fakta relevan referensi | Fakta salah tidak dihitung sebagai lengkap |
 | Factual consistency | Klaim faktual didukung sumber / seluruh klaim faktual keluaran | Bedakan bertentangan dan tidak didukung; tidak ada klaim → N/A |
 | Omission | Fakta acuan tidak tercakup benar / fakta acuan | Daftar fakta dan relevansinya ditetapkan manusia sebelum penilaian |
