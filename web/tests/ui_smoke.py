@@ -122,8 +122,11 @@ def main():
             page.locator('#theme-choice').wait_for()
             assert page.locator('#theme-choice').input_value() == 'default'
             default_bg = page.evaluate('getComputedStyle(document.body).backgroundColor')
-            for theme in ['ocean', 'lavender', 'warm', 'default']:
-                page.select_option('#theme-choice', theme)
+            designs = set()
+            for theme in ['ocean', 'lavender', 'warm', 'minimal', 'forest', 'editorial', 'retro', 'default']:
+                page.locator(f'[data-choice="{theme}"]').click()
+                assert page.locator(f'[data-choice="{theme}"]').get_attribute('aria-pressed') == 'true'
+                designs.add(page.locator('.theme-panel').evaluate('(el) => { const s = getComputedStyle(el); return s.borderRadius + s.boxShadow; }'))
                 background = page.evaluate('getComputedStyle(document.body).backgroundColor')
                 assert (background == default_bg) == (theme == 'default')
                 page.reload()
@@ -135,6 +138,10 @@ def main():
                 assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
                 page.goto(f'{origin}/#/settings')
                 page.locator('#theme-choice').wait_for()
+                for width in [320, 390, 768]:
+                    page.set_viewport_size({'width':width, 'height':844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width)
+            assert len(designs) == 8, 'Themes must have distinct component shapes/shadows'
             page.evaluate("localStorage.setItem('ai-hub-theme', 'unknown')")
             page.reload()
             page.locator('#theme-choice').wait_for()
