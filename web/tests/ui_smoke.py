@@ -119,8 +119,9 @@ def main():
                 '/papan-komunikasi':'.pk-page',
             }
             page.goto(f'{origin}/#/settings')
-            page.locator('#theme-choice').wait_for()
-            assert page.locator('#theme-choice').input_value() == 'default'
+            page.locator('.theme-gallery').wait_for()
+            assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'default'
+            assert page.locator('.theme-panel select').count() == 0
             default_bg = page.evaluate('getComputedStyle(document.body).backgroundColor')
             designs = set()
             for theme in ['ocean', 'lavender', 'warm', 'minimal', 'forest', 'editorial', 'retro', 'default']:
@@ -130,22 +131,22 @@ def main():
                 background = page.evaluate('getComputedStyle(document.body).backgroundColor')
                 assert (background == default_bg) == (theme == 'default')
                 page.reload()
-                page.locator('#theme-choice').wait_for()
-                assert page.locator('#theme-choice').input_value() == theme
+                page.locator('.theme-gallery').wait_for()
+                assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == theme
                 assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
                 page.goto(f'{origin}/#/home')
                 page.locator('.home-page').wait_for()
                 assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
                 page.goto(f'{origin}/#/settings')
-                page.locator('#theme-choice').wait_for()
+                page.locator('.theme-gallery').wait_for()
                 for width in [320, 390, 768]:
                     page.set_viewport_size({'width':width, 'height':844})
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width)
             assert len(designs) == 8, 'Themes must have distinct component shapes/shadows'
             page.evaluate("localStorage.setItem('ai-hub-theme', 'unknown')")
             page.reload()
-            page.locator('#theme-choice').wait_for()
-            assert page.locator('#theme-choice').input_value() == 'default'
+            page.locator('.theme-gallery').wait_for()
+            assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'default'
             page.evaluate("localStorage.removeItem('ai-hub-theme')")
             for width in [320, 390, 768, 1280]:
                 page.set_viewport_size({'width':width, 'height':844})

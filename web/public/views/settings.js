@@ -22,11 +22,7 @@ export default async function render(root) {
       <div id="tiles" class="settings-menu"></div>
       <section class="card theme-panel" aria-labelledby="theme-title">
         <h3 id="theme-title">Tema tampilan</h3>
-        <p>Pilih desain yang kamu sukai. Warna, bentuk kartu, tombol, dan huruf ikut berubah.</p>
-        <label for="theme-choice">Tema</label>
-        <select id="theme-choice">
-          ${themes.map((theme) => `<option value="${theme.id}">${theme.name}</option>`).join('')}
-        </select>
+        <p>Ketuk kartu untuk memilih tema. Warna, bentuk kartu, tombol, dan huruf ikut berubah.</p>
         <div class="theme-gallery" role="group" aria-label="Pratinjau desain tema">
           ${themes.map((theme) => `<button type="button" class="theme-option" data-choice="${theme.id}" aria-pressed="false">
             <span class="theme-preview" data-theme="${theme.id}" aria-hidden="true"><span class="preview-heading">Aa</span><span class="preview-card"><i></i><i></i></span><span class="preview-button"></span><span class="preview-nav"><i></i><i></i><i></i></span></span>
@@ -45,11 +41,10 @@ export default async function render(root) {
   el.querySelector('#account-link').onclick = () => navigate('/settings/profile');
 
   const tilesEl = el.querySelector('#tiles');
-  const themeChoice = el.querySelector('#theme-choice');
   const syncTheme = () => {
-    themeChoice.value = window.aiHubTheme.current();
+    const current = window.aiHubTheme.current();
     el.querySelectorAll('[data-choice]').forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.choice === themeChoice.value));
+      button.setAttribute('aria-pressed', String(button.dataset.choice === current));
     });
   };
   syncTheme();
@@ -57,10 +52,9 @@ export default async function render(root) {
     const saved = window.aiHubTheme.set(value);
     syncTheme();
     el.querySelector('#theme-status').textContent = saved
-      ? `Tema ${themeChoice.selectedOptions[0].textContent} diterapkan dan disimpan.`
+      ? `Tema ${themes.find((theme) => theme.id === window.aiHubTheme.current()).name} diterapkan dan disimpan.`
       : 'Tema diterapkan sementara. Penyimpanan perangkat tidak tersedia.';
   };
-  themeChoice.onchange = () => chooseTheme(themeChoice.value);
   el.querySelectorAll('[data-choice]').forEach((button) => {
     button.onclick = () => chooseTheme(button.dataset.choice);
   });
