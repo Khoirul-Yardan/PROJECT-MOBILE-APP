@@ -118,6 +118,28 @@ def main():
                 '/settings/add-api-key':'.add-api-page', '/bpjs':'.bpjs-review-page',
                 '/papan-komunikasi':'.pk-page',
             }
+            page.goto(f'{origin}/#/settings')
+            page.locator('#theme-choice').wait_for()
+            assert page.locator('#theme-choice').input_value() == 'default'
+            default_bg = page.evaluate('getComputedStyle(document.body).backgroundColor')
+            for theme in ['ocean', 'lavender', 'warm', 'default']:
+                page.select_option('#theme-choice', theme)
+                background = page.evaluate('getComputedStyle(document.body).backgroundColor')
+                assert (background == default_bg) == (theme == 'default')
+                page.reload()
+                page.locator('#theme-choice').wait_for()
+                assert page.locator('#theme-choice').input_value() == theme
+                assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
+                page.goto(f'{origin}/#/home')
+                page.locator('.home-page').wait_for()
+                assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
+                page.goto(f'{origin}/#/settings')
+                page.locator('#theme-choice').wait_for()
+            page.evaluate("localStorage.setItem('ai-hub-theme', 'unknown')")
+            page.reload()
+            page.locator('#theme-choice').wait_for()
+            assert page.locator('#theme-choice').input_value() == 'default'
+            page.evaluate("localStorage.removeItem('ai-hub-theme')")
             for width in [320, 390, 768, 1280]:
                 page.set_viewport_size({'width':width, 'height':844})
                 for path, selector in pages.items():
