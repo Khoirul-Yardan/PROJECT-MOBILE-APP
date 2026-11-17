@@ -26,22 +26,22 @@ export default async function render(root) {
       <div class="collection-heading"><h2>Ruang kerjamu</h2><span class="collection-note">Pilih, buka, mulai.</span></div>
       <div class="module-grid">
         <button class="card tappable module-card" data-go="/settings/apikeys">
-          ${illustration('providers')}
+          ${illustration('providers')}<span class="module-mark" aria-hidden="true">${icon('layers')}</span>
           <div class="card-copy"><h3>Asisten AI</h3><p id="provider-count">Memuat...</p></div>
           <span class="card-action">Kelola provider <span aria-hidden="true">↗</span></span>
         </button>
         <button class="card tappable module-card" data-go="/chat">
-          ${illustration('chat')}
+          ${illustration('chat')}<span class="module-mark" aria-hidden="true">${icon('chat')}</span>
           <div class="card-copy"><h3>Chat AI</h3><p>Diskusi dan kembangkan ide</p></div>
           <span class="card-action">Mulai chat <span aria-hidden="true">↗</span></span>
         </button>
         <button class="card tappable module-card" data-go="/bots">
-          ${illustration('bot')}
+          ${illustration('bot')}<span class="module-mark" aria-hidden="true">${icon('bot')}</span>
           <div class="card-copy"><h3>Bot Hub</h3><p>Bantuan untuk tugas harian</p></div>
           <span class="card-action">Jelajahi bot <span aria-hidden="true">↗</span></span>
         </button>
         <button class="card tappable module-card" data-go="/vpn">
-          ${illustration('vpn')}
+          ${illustration('vpn')}<span class="module-mark" aria-hidden="true">${icon('shield')}</span>
           <div class="card-copy"><h3>Koneksi VPN</h3><p>Atur server dan koneksimu</p></div>
           <span class="card-action">Kelola koneksi <span aria-hidden="true">↗</span></span>
         </button>
