@@ -126,12 +126,12 @@
 .module-mark { display:none; }
 :root[data-theme="nawala"] .topbar { border:0; margin-bottom:12px; }
 :root[data-theme="nawala"] .topbar h1::before { display:block; font-size:10px; letter-spacing:2px; color:var(--accent); }
-:root[data-theme="nawala"] .home-greeting { position:relative; isolation:isolate; overflow:hidden; min-height:230px; padding:28px 24px; margin-bottom:28px; background:#443129; border:0; border-radius:30px 30px 72px 30px; box-shadow:none; color:#fff; align-items:flex-start; }
-:root[data-theme="nawala"] .home-greeting::before { content:''; position:absolute; z-index:-1; width:190px; height:190px; border:34px solid #7e5944; border-radius:50%; right:-80px; bottom:-72px; }
-:root[data-theme="nawala"] .home-greeting::after { content:''; position:absolute; z-index:-1; width:90px; height:90px; border-radius:50% 50% 8px 50%; background:#d8b478; right:-12px; top:-30px; transform:rotate(25deg); }
+:root[data-theme="nawala"] .home-greeting { position:relative; isolation:isolate; overflow:hidden; min-height:230px; padding:28px 24px; margin-bottom:28px; background:#e5ebe3; border:0; border-radius:30px 30px 72px 30px; box-shadow:none; color:var(--ink); align-items:flex-start; }
+:root[data-theme="nawala"] .home-greeting::before { content:''; position:absolute; z-index:-1; width:190px; height:190px; border:34px solid #c8d3c3; border-radius:50%; right:-80px; bottom:-72px; }
+:root[data-theme="nawala"] .home-greeting::after { content:''; position:absolute; z-index:-1; width:90px; height:90px; border-radius:50% 50% 8px 50%; background:#d4ddcf; right:-12px; top:-30px; transform:rotate(25deg); }
 :root[data-theme="nawala"] .home-greeting > div { flex:1; }
-:root[data-theme="nawala"] .home-greeting h2 { color:#fff; font-size:32px; line-height:1.12; letter-spacing:-1px; margin:12px 0 20px; }
-:root[data-theme="nawala"] .home-greeting .muted { color:#eee1d1; max-width:190px; }
+:root[data-theme="nawala"] .home-greeting h2 { color:var(--ink); font-size:32px; line-height:1.12; letter-spacing:-1px; margin:12px 0 20px; }
+:root[data-theme="nawala"] .home-greeting .muted { color:#586452; max-width:190px; }
 :root[data-theme="nawala"] .greeting-stamp { display:flex; width:48px; height:56px; background:transparent; border:0; border-radius:0; margin-top:4px; }
 :root[data-theme="nawala"] .greeting-stamp img { width:40px; height:44px; }
 :root[data-theme="nawala"] .collection-heading h2 { font-size:19px; letter-spacing:-.5px; }
