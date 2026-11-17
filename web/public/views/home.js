@@ -1,4 +1,4 @@
-﻿import { h, icon, escapeHtml, initial } from '../ui.js';
+﻿import { h, icon, escapeHtml, initial, logoSvg } from '../ui.js';
 import { currentUser, myProfile, fetchActivity, watchActivity } from '../db.js';
 import { listRegisteredProviders } from '../ai.js';
 import { navigate } from '../router.js';
@@ -19,9 +19,10 @@ export default async function render(root) {
         </div>
       </div>
       <section class="home-greeting">
+        <div class="home-emblem">${logoSvg(136)}<span>NAWALA</span><small>Ruang cerita & karya</small></div>
         <div><p class="greeting-line">${greeting},</p><h2>${escapeHtml(name)}</h2>
         <p class="muted small">Ruang untuk ide dan pekerjaanmu.</p></div>
-        <span class="greeting-stamp" aria-hidden="true">${icon('spark')}</span>
+        <span class="greeting-stamp" aria-hidden="true">${logoSvg(52)}</span>
       </section>
       <div class="collection-heading"><h2>Ruang kerjamu</h2><span class="collection-note">Pilih, buka, mulai.</span></div>
       <div class="module-grid">

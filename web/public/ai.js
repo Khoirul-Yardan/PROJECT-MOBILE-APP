@@ -1,5 +1,5 @@
 // Calls whatever provider/agent the entry describes, directly from the web
-// page — never through an AI Hub server. The key itself is decrypted fresh
+// page — never through an NAWALA server. The key itself is decrypted fresh
 // from Supabase (see credentials.js) right before each send and never kept
 // around in this page longer than that.
 import {
@@ -178,7 +178,7 @@ async function mastraAgentRequest(entry, path, token, payload) {
     ? 'Token agent ditolak atau sudah dicabut. Minta kode koneksi baru dari pemilik agent.'
     : `Server agent Mastra gagal merespons (HTTP ${res.status}).`);
   const body = await res.json().catch(() => ({}));
-  if (body.protocol !== 'ai-hub-mastra-agent-v1') throw new Error('Server belum mendukung protokol koneksi agent Mastra AI Hub.');
+  if (body.protocol !== 'ai-hub-mastra-agent-v1') throw new Error('Server belum mendukung protokol koneksi agent Mastra NAWALA.');
   return body;
 }
 
@@ -196,7 +196,7 @@ async function mastraRequest(entry, path, apiKey, payload) {
     : await selfHostedFetch(url.toString(), options);
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw httpError(res.status, body.error?.message || `Mastra belum dapat dihubungi (HTTP ${res.status}). Jalankan profil Docker mastra dan periksa URL.`);
-  if (body.protocol !== 'ai-hub-mastra-v1') throw new Error('URL ini bukan endpoint integrasi mastra-test. Gunakan URL dasar server atau /mastra pada Docker AI Hub.');
+  if (body.protocol !== 'ai-hub-mastra-v1') throw new Error('URL ini bukan endpoint integrasi mastra-test. Gunakan URL dasar server atau /mastra pada Docker NAWALA.');
   return body;
 }
 

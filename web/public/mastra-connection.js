@@ -1,4 +1,4 @@
-// This is an AI Hub connection envelope, not a universal Mastra API key.
+// This is an NAWALA connection envelope, not a universal Mastra API key.
 export const CONNECTION_PREFIX = 'aihub-mastra-v1.';
 
 export function parseMastraConnection(raw) {
@@ -16,14 +16,14 @@ export function parseMastraConnection(raw) {
     if (typeof data.token !== 'string' || !/^[\x21-\x7e]{16,4096}$/.test(data.token)) throw new Error();
     return { endpoint: url.href.replace(/\/+$/, ''), agentId: data.agentId, token: data.token };
   } catch {
-    throw new Error('Kode koneksi Mastra tidak valid. Minta kode AI Hub dari pemilik agent, bukan API key provider.');
+    throw new Error('Kode koneksi Mastra tidak valid. Minta kode NAWALA dari pemilik agent, bukan API key provider.');
   }
 }
 
 export async function mastraConnectionEntry(connection, metadata) {
   if (metadata?.protocol !== 'ai-hub-mastra-agent-v1' || metadata.agent?.id !== connection.agentId
       || typeof metadata.agent.name !== 'string' || !metadata.agent.name.trim()) {
-    throw new Error('Identitas agent tidak cocok atau server belum mendukung koneksi Mastra AI Hub.');
+    throw new Error('Identitas agent tidak cocok atau server belum mendukung koneksi Mastra NAWALA.');
   }
   // Keep different servers/agents separate so token rotation cannot cross tenants.
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(connection.endpoint + '\n' + connection.agentId));

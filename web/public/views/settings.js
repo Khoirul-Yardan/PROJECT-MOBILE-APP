@@ -22,7 +22,7 @@ export default async function render(root) {
       <div id="tiles" class="settings-menu"></div>
       <section class="card theme-panel" aria-labelledby="theme-title">
         <h3 id="theme-title">Tema tampilan</h3>
-        <p>Ketuk kartu untuk memilih tema. Warna, bentuk kartu, tombol, dan huruf ikut berubah.</p>
+        <p>Ketuk desain pilihanmu. Setiap tema membawa suasana, susunan beranda, dan gaya menu yang berbeda.</p>
         <div class="theme-gallery" role="group" aria-label="Pratinjau desain tema">
           ${themes.map((theme) => `<button type="button" class="theme-option" data-choice="${theme.id}" aria-pressed="false">
             <span class="theme-preview" data-theme="${theme.id}" aria-hidden="true"><span class="preview-heading">Aa</span><span class="preview-card"><i></i><i></i></span><span class="preview-button"></span><span class="preview-nav"><i></i><i></i><i></i></span></span>
@@ -33,7 +33,7 @@ export default async function render(root) {
         <p id="theme-status" class="field-hint" role="status">Pilihan disimpan di perangkat ini.</p>
       </section>
       <button id="logout" class="btn btn-danger-outline" style="margin-top:8px;">Keluar</button>
-      <p class="app-signature">AI HUB <span>Ruang untuk ide &amp; pekerjaanmu.</span></p>
+      <p class="app-signature">NAWALA <span>Ruang untuk ide &amp; pekerjaanmu.</span></p>
     </div>
   `);
   root.appendChild(el);

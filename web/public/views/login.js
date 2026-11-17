@@ -1,7 +1,6 @@
 import { h, toast, logoSvg } from '../ui.js';
 import { signInWithEmail, signUpWithEmail } from '../db.js';
 import { navigate } from '../router.js';
-import { illustration } from '../illustrations.js';
 
 export default async function render(root) {
   let isRegister = false;
@@ -10,10 +9,10 @@ export default async function render(root) {
   const el = h(`
     <div class="page login-page">
       <section class="login-showcase">
-        <div class="brand-mark login-brand">${logoSvg(36)}<span>AI Hub</span><span class="edition-tag">RUANG IDEMU</span></div>
+        <div class="brand-mark login-brand">${logoSvg(36)}<span>NAWALA</span><span class="edition-tag">RUANG IDEMU</span></div>
         <h2>Ide besar.<br>Mulai dari sini.</h2>
         <p>Asisten AI, pekerjaan, dan koneksi.<br>Satu ruang untuk semuanya.</p>
-        ${illustration('chat')}
+        <img class="login-crest" src="assets/nawala-crest.png" alt="Lambang wayang NAWALA" width="280" height="280" />
         <div class="login-tags"><span>Berpikir</span><span>Berkarya</span><span>Terhubung</span></div>
       </section>
       <section class="login-form">

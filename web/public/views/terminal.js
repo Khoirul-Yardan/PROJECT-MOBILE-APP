@@ -32,7 +32,7 @@ export default async function render(root) {
     h(`
       <p class="muted small" style="margin-top:14px;">
         Terminal ini tersambung langsung ke server tujuan — perintah yang kamu jalankan sungguhan,
-        bukan simulasi. Tidak ada yang dijalankan otomatis dari sisi AI Hub.
+        bukan simulasi. Tidak ada yang dijalankan otomatis dari sisi NAWALA.
       </p>
     `)
   );

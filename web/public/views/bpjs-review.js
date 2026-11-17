@@ -208,7 +208,7 @@ export default async function render(root) {
           <p class="muted small">${what} akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</p>
           <div class="row" style="gap:10px;justify-content:flex-end;margin-top:14px;">
             <button type="button" class="btn btn-outline" data-cancel>Batal</button>
-            <button type="button" class="btn" style="background:var(--bad);color:#fff;" data-confirm>Hapus</button>
+            <button type="button" class="btn" style="background:var(--bad);color:var(--on-danger,#fff);" data-confirm>Hapus</button>
           </div>
         </form>
       </dialog>

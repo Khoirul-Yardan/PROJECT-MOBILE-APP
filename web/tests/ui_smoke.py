@@ -120,11 +120,12 @@ def main():
             }
             page.goto(f'{origin}/#/settings')
             page.locator('.theme-gallery').wait_for()
-            assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'default'
+            assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'nawala'
+            page.locator('[data-choice="default"]').click()
             assert page.locator('.theme-panel select').count() == 0
             default_bg = page.evaluate('getComputedStyle(document.body).backgroundColor')
             designs = set()
-            for theme in ['ocean', 'lavender', 'warm', 'minimal', 'forest', 'editorial', 'retro', 'default']:
+            for theme in ['nawala', 'studio', 'parchment', 'ocean', 'lavender', 'warm', 'minimal', 'forest', 'editorial', 'retro', 'default']:
                 page.locator(f'[data-choice="{theme}"]').click()
                 assert page.locator(f'[data-choice="{theme}"]').get_attribute('aria-pressed') == 'true'
                 designs.add(page.locator('.theme-panel').evaluate('(el) => { const s = getComputedStyle(el); return s.borderRadius + s.boxShadow; }'))
@@ -137,17 +138,30 @@ def main():
                 page.goto(f'{origin}/#/home')
                 page.locator('.home-page').wait_for()
                 assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
+                assert page.title() == 'NAWALA'
+                if theme in ['nawala', 'studio', 'parchment']:
+                    for width in [320, 390, 1280]:
+                        page.set_viewport_size({'width':width, 'height':844})
+                        for path, selector in pages.items():
+                            page.goto(f'{origin}/#{path}')
+                            page.locator(selector).wait_for()
+                            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width, path)
+                            if path in ['/home', '/login', '/settings'] and width == 390:
+                                page.screenshot(path=str(OUT / f'{theme}-{path[1:]}.png'), full_page=True)
+                    page.goto(f'{origin}/#/home')
+                    page.locator('.home-page').wait_for()
+                    assert page.locator('.brand-crest').first.evaluate('(el) => el.complete && el.naturalWidth > 0')
                 page.goto(f'{origin}/#/settings')
                 page.locator('.theme-gallery').wait_for()
                 for width in [320, 390, 768]:
                     page.set_viewport_size({'width':width, 'height':844})
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width)
-            assert len(designs) == 8, 'Themes must have distinct component shapes/shadows'
+            assert len(designs) == 11, 'Themes must have distinct component shapes/shadows'
             page.evaluate("localStorage.setItem('ai-hub-theme', 'unknown')")
             page.reload()
             page.locator('.theme-gallery').wait_for()
             assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'default'
-            page.evaluate("localStorage.removeItem('ai-hub-theme')")
+            page.evaluate("localStorage.setItem('ai-hub-theme', 'default')")
             for width in [320, 390, 768, 1280]:
                 page.set_viewport_size({'width':width, 'height':844})
                 for path, selector in pages.items():

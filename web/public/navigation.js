@@ -12,7 +12,7 @@ export function mountNavigation() {
     ['/bots', 'bot', 'Bot'], ['/vpn', 'shield', 'VPN'],
     ['/settings', 'more', 'More'],
   ];
-  const nav = h(`<nav class="web-nav" aria-label="Navigasi utama" hidden><div class="nav-brand">${logoSvg(34)}<strong>AI Hub</strong><span>Ruang untuk ide besarmu.</span></div></nav>`);
+  const nav = h(`<nav class="web-nav" aria-label="Navigasi utama" hidden><div class="nav-brand">${logoSvg(34)}<strong>NAWALA</strong><span>Ruang untuk ide besarmu.</span></div></nav>`);
   for (const [path, mark, label] of items) {
     const button = h(`<button type="button" data-path="${path}">${icon(mark)}<span>${label}</span></button>`);
     button.onclick = () => navigate(path);

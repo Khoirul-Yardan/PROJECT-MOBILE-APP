@@ -102,7 +102,7 @@ function render() {
       ov.setAttribute('role', 'alertdialog');
       document.body.appendChild(ov);
     }
-    ov.innerHTML = `<div class="box"><span class="eyebrow">AI HUB</span><h2>Sedang dalam pemeliharaan</h2>
+    ov.innerHTML = `<div class="box"><span class="eyebrow">NAWALA</span><h2>Sedang dalam pemeliharaan</h2>
       <p>${escapeHtml(maint.message || 'Layanan sementara tidak tersedia.')}</p>
       ${maint.ends_at ? `<p class="until">Perkiraan selesai: ${escapeHtml(fmt(maint.ends_at))}</p>` : ''}
       <button class="btn btn-outline" id="maint-retry">Periksa lagi</button></div>`;

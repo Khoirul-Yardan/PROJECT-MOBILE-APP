@@ -92,3 +92,106 @@
 .preview-nav i { width:8px; height:5px; background:var(--accent-tint); }
 .preview-nav i:first-child { background:var(--accent); }
 @media(min-width:600px) { .theme-gallery { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+/* Identitas NAWALA memakai gambar asli, tanpa memotong lambang. */
+.brand-crest { object-fit:contain; flex-shrink:0; border-radius:8px; }
+.login-crest { display:block; width:min(100%,280px); height:auto; margin:24px auto; border-radius:14px; }
+.home-emblem { display:none; }
+.nav-brand strong { font-size:20px; letter-spacing:.5px; }
+:is(:root,.theme-preview)[data-theme="nawala"] {
+  color-scheme:dark;
+  --bg:#0b1717; --surface:#142323; --surface-sunken:#0d1c1c;
+  --ink:#fff1d5; --ink-muted:#d1c3a7; --ink-faint:#b6aa91;
+  --accent:#e9bd65; --accent-ink:#ffda91; --accent-tint:#3b3220;
+  --line:#4b4936; --line-strong:#947747;
+  --mint:#20382e; --butter:#3c3020; --sky:#203339; --lilac:#342c3c;
+  --ok:#b7e2ad; --ok-tint:#243c2b; --warn:#ebcd94; --warn-tint:#3a3020;
+  --bad:#ffb5a8; --bad-tint:#442a28; --info:#b3d8ec; --info-tint:#223943;
+  --radius:18px 18px 4px 4px; --radius-lg:22px; --radius-sm:6px; --nav-radius:12px;
+  --shadow:0 7px 24px #0005; --heading-font:Georgia,'Times New Roman',serif;
+}
+:is(:root,.theme-preview)[data-theme="studio"] {
+  --bg:#eef2ff; --surface:#fff; --surface-sunken:#e6ebfa;
+  --ink:#192747; --ink-muted:#53617b; --ink-faint:#637089;
+  --accent:#294cc9; --accent-ink:#213fa9; --accent-tint:#dfe6ff;
+  --line:#c9d3ed; --line-strong:#b0bfdf; --mint:#dae9ff; --butter:#edf0ff; --sky:#dbeaff; --lilac:#e0e4ff;
+  --radius:18px; --radius-lg:24px; --radius-sm:12px; --nav-radius:18px;
+  --shadow:0 10px 28px #294cc914; --heading-font:var(--sans);
+}
+:is(:root,.theme-preview)[data-theme="parchment"] {
+  --bg:#eee4cd; --surface:#fff9e9; --surface-sunken:#e8dcc0;
+  --ink:#3c3020; --ink-muted:#6e5b3d; --ink-faint:#796748;
+  --accent:#71502b; --accent-ink:#5a3c1c; --accent-tint:#eddfbd;
+  --line:#c5b18a; --line-strong:#94784d; --mint:#e3e5ca; --butter:#f1e0b8; --sky:#e2e6df; --lilac:#e9dfc9;
+  --radius:2px; --radius-lg:4px; --radius-sm:2px; --nav-radius:2px;
+  --shadow:4px 4px 0 #d2c09c; --heading-font:Georgia,'Times New Roman',serif;
+}
+:root[data-theme="nawala"] body { background:radial-gradient(ellipse at top,#263c30 0,transparent 65%),var(--bg); }
+:root[data-theme="nawala"] :is(.btn-primary,.send-btn) { color:#201b10; background:linear-gradient(120deg,#ffdf95,#c59844); }
+:root[data-theme="nawala"] .home-greeting { position:relative; flex-direction:column; text-align:center; padding:28px 20px; border:1px solid var(--line-strong); background:linear-gradient(150deg,#23382d,#101d1d); }
+:root[data-theme="nawala"] .home-emblem { display:flex; align-items:center; flex-direction:column; gap:6px; }
+:root[data-theme="nawala"] .home-emblem .brand-crest { width:164px; height:164px; border-radius:50%; border:1px solid #9d793f; }
+:root[data-theme="nawala"] .home-emblem > span { font:24px Georgia,serif; letter-spacing:6px; color:#f4cf85; }
+:root[data-theme="nawala"] .home-emblem small { color:var(--ink-muted); font-size:10px; letter-spacing:2px; text-transform:uppercase; }
+:root[data-theme="nawala"] .greeting-stamp { display:none; }
+:root[data-theme="nawala"] .home-greeting h2 { font-size:25px; }
+:root[data-theme="nawala"] .module-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+:root[data-theme="nawala"] .module-card:first-child { grid-column:1/-1; display:grid; grid-template-columns:90px minmax(0,1fr); align-items:center; gap:16px; padding:20px; border-top:3px solid var(--accent); }
+:root[data-theme="nawala"] .module-card:first-child .card-art { grid-row:1/3; margin:0; }
+:root[data-theme="nawala"] .module-card:last-child { grid-column:1/-1; }
+:root[data-theme="nawala"] .module-card:last-child .card-art { display:none; }
+:root[data-theme="nawala"] :is(.page-intro,.login-showcase) { background:linear-gradient(130deg,#293729,#172323); }
+:root[data-theme="nawala"] .page-intro { border-top:3px double var(--accent); }
+:root[data-theme="nawala"] .web-nav button[aria-current="page"] { background:var(--accent); color:#251f13; }
+:root[data-theme="nawala"] .image-lightbox :is(.image-lightbox-close,.image-lightbox-download) { color:#282d2b; }
+:root[data-theme="nawala"] .bubble { background:var(--surface); }
+:root[data-theme="nawala"] .bubble.me { background:var(--accent-tint); }
+:root[data-theme="nawala"] .bubble.error { background:var(--bad-tint); }
+:root[data-theme="nawala"] { --on-danger:#2b1713; }
+:root[data-theme="nawala"] .settings-menu { background:transparent; padding:0; border:0; box-shadow:none; }
+:root[data-theme="nawala"] .settings-item { padding:16px; margin:8px 0; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+/* Studio mengganti kisi ilustrasi dengan baris menu dan judul beranda rata kiri. */
+:root[data-theme="studio"] .home-greeting { background:var(--accent); color:white; border:0; padding:28px; }
+:root[data-theme="studio"] .home-greeting :is(h2,.muted) { color:white; }
+:root[data-theme="studio"] .home-greeting h2 { font-size:32px; }
+:root[data-theme="studio"] .module-grid { grid-template-columns:1fr; gap:12px; }
+:root[data-theme="studio"] button.module-card { display:grid; grid-template-columns:72px minmax(0,1fr); gap:4px 16px; align-items:center; padding:16px; }
+:root[data-theme="studio"] .module-card .card-art { grid-row:1/3; margin:0; }
+:root[data-theme="studio"] .module-card .card-action { border:0; padding:0; min-height:28px; color:var(--accent); }
+:root[data-theme="studio"] .settings-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0; border:0; box-shadow:none; background:transparent; }
+:root[data-theme="studio"] .settings-item { flex-direction:column; align-items:flex-start; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+:root[data-theme="studio"] .settings-item > span:last-child { display:none; }
+:root[data-theme="studio"] .web-nav button[aria-current="page"] { color:var(--accent); background:var(--accent-tint); box-shadow:inset 0 3px var(--accent); }
+/* Lontar dan Editorial menyajikan fitur sebagai indeks naskah. */
+:root:is([data-theme="parchment"],[data-theme="editorial"]) .module-grid { grid-template-columns:1fr; gap:0; counter-reset:chapter; }
+:root:is([data-theme="parchment"],[data-theme="editorial"]) button.module-card { display:grid; grid-template-columns:42px minmax(0,1fr); gap:8px 12px; padding:20px 12px; border-width:0 0 1px; box-shadow:none; background:transparent; }
+:root:is([data-theme="parchment"],[data-theme="editorial"]) .module-card::before { counter-increment:chapter; content:counter(chapter,decimal-leading-zero); grid-row:1/3; font:28px Georgia,serif; color:var(--accent); }
+:root:is([data-theme="parchment"],[data-theme="editorial"]) .module-card .card-art { display:none; }
+:root:is([data-theme="parchment"],[data-theme="editorial"]) .module-card .card-action { grid-column:2; border:0; background:none; padding:0; min-height:28px; }
+:root[data-theme="parchment"] .home-greeting { background:transparent; border-width:3px 0; border-style:double; box-shadow:none; }
+:root[data-theme="parchment"] .home-greeting h2 { font-size:34px; font-style:italic; }
+:root[data-theme="parchment"] .page-intro { background:transparent; border-width:0 0 1px; box-shadow:none; }
+:root[data-theme="parchment"] .page-intro .card-art { display:none; }
+:root[data-theme="parchment"] .settings-menu { padding:0; background:transparent; border-width:3px 0 1px; box-shadow:none; }
+:root[data-theme="parchment"] .web-nav { border-width:3px 1px 1px; }
+:root[data-theme="minimal"] .module-grid { grid-template-columns:1fr; gap:0; }
+:root[data-theme="minimal"] button.module-card { padding:20px 4px; border-width:0 0 1px; background:transparent; }
+:root[data-theme="minimal"] .module-card .card-art { display:none; }
+:root[data-theme="minimal"] .module-card .card-action { width:auto; padding:0; border:0; background:none; color:var(--accent); }
+/* Pratinjau memperlihatkan susunan, bukan hanya palet. */
+.theme-preview[data-theme="nawala"] { background:linear-gradient(#183129,#0b1717); align-items:center; }
+.theme-preview[data-theme="nawala"] .preview-heading { width:48px; height:48px; font-size:0; border-radius:50%; background:url('assets/nawala-crest.png') center/contain no-repeat; }
+.theme-preview[data-theme="nawala"] :is(.preview-card,.preview-nav) { width:100%; }
+.theme-preview[data-theme="studio"] .preview-card { border-left:18px solid var(--accent); border-radius:6px; }
+.theme-preview:is([data-theme="parchment"],[data-theme="editorial"]) .preview-card { background:none; border-width:1px 0; border-radius:0; box-shadow:none; }
+.theme-preview:is([data-theme="parchment"],[data-theme="editorial"]) .preview-heading { font-style:italic; }
+@media(max-width:699px) {
+  .login-crest { width:144px; margin:16px auto 0; }
+  :root[data-theme="nawala"] .login-showcase { text-align:center; }
+  :root[data-theme="nawala"] .login-brand { justify-content:center; flex-wrap:wrap; }
+  :root[data-theme="nawala"] .edition-tag { display:none; }
+}
+@media(min-width:1024px) {
+  :root[data-theme="studio"] .module-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  :root[data-theme="nawala"] .home-greeting { flex-direction:row; text-align:left; gap:32px; }
+}

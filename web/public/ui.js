@@ -52,15 +52,9 @@ export function initial(name) {
   return name && name.length ? name[0].toUpperCase() : '?';
 }
 
-// Connected nodes mirror the native HubLogo painter.
+// Nama helper dipertahankan agar pemanggil lama tetap kompatibel.
 export function logoSvg(size = 44) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" role="img" aria-label="AI Hub">
-    <path d="M20 48 64 12M20 84 74 42M44 64 76 84" stroke="#286a64" stroke-width="5" stroke-linecap="round"/>
-    <g stroke="#1c504b" stroke-width="1.5">
-      <circle cx="64" cy="12" r="10" fill="#286a64"/><circle cx="20" cy="48" r="10" fill="#286a64"/>
-      <circle cx="74" cy="42" r="10" fill="#286a64"/><circle cx="44" cy="64" r="10" fill="#286a64"/>
-      <circle cx="20" cy="84" r="10" fill="#286a64"/><circle cx="76" cy="84" r="10" fill="#286a64"/>
-    </g></svg>`;
+  return `<img class="brand-crest" src="assets/nawala-crest.png" width="${size}" height="${size}" alt="Logo NAWALA" />`;
 }
 
 export function escapeHtml(value) {

@@ -29,7 +29,7 @@ export default async function render(root) {
     const visible = cat === 'All' ? rows : rows.filter((r) => r.category === cat);
     listEl.innerHTML = '';
     if (visible.length === 0) {
-      listEl.appendChild(emptyState('Belum ada cerita di sini.', 'Aktivitasmu akan muncul setelah kamu mulai menggunakan AI Hub.'));
+      listEl.appendChild(emptyState('Belum ada cerita di sini.', 'Aktivitasmu akan muncul setelah kamu mulai menggunakan NAWALA.'));
       return;
     }
     visible.forEach((r) => {
