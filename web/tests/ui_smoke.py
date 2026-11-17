@@ -139,6 +139,8 @@ def main():
                 page.locator('.home-page').wait_for()
                 assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
                 assert page.title() == 'NAWALA'
+                assert page.locator('img[src*="nawala-crest"]').count() == 0
+                assert page.locator('link[rel="icon"]').get_attribute('href') == 'assets/nawala-crest.png'
                 if theme in ['nawala', 'studio', 'parchment']:
                     for width in [320, 390, 1280]:
                         page.set_viewport_size({'width':width, 'height':844})
@@ -150,7 +152,7 @@ def main():
                                 page.screenshot(path=str(OUT / f'{theme}-{path[1:]}.png'), full_page=True)
                     page.goto(f'{origin}/#/home')
                     page.locator('.home-page').wait_for()
-                    assert page.locator('.brand-crest').first.evaluate('(el) => el.complete && el.naturalWidth > 0')
+                    assert page.locator('.brand-emblem').first.evaluate('(el) => el.complete && el.naturalWidth > 0')
                 page.goto(f'{origin}/#/settings')
                 page.locator('.theme-gallery').wait_for()
                 for width in [320, 390, 768]:

@@ -2,7 +2,7 @@
 (() => {
   const key = 'ai-hub-theme';
   const catalog = [
-    { id:'nawala', name:'NAWALA Pusaka', description:'Hitam emas, lambang wayang, dan panel utama bertingkat.' },
+    { id:'nawala', name:'NAWALA', description:'Putih hangat, aksen hijau tenang, dan menu kerja ringkas.' },
     { id:'studio', name:'Studio', description:'Biru elektrik, menu horizontal, dan ruang kerja modern.' },
     { id:'parchment', name:'Lontar', description:'Lembar krem, daftar bernomor, dan judul bergaya naskah.' },
     { id:'default', name:'Default', description:'Kartu kertas, garis tinta, dan warna pastel.' },

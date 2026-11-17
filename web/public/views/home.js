@@ -19,7 +19,6 @@ export default async function render(root) {
         </div>
       </div>
       <section class="home-greeting">
-        <div class="home-emblem">${logoSvg(136)}<span>NAWALA</span><small>Ruang cerita & karya</small></div>
         <div><p class="greeting-line">${greeting},</p><h2>${escapeHtml(name)}</h2>
         <p class="muted small">Ruang untuk ide dan pekerjaanmu.</p></div>
         <span class="greeting-stamp" aria-hidden="true">${logoSvg(52)}</span>
