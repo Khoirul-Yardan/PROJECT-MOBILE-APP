@@ -7,6 +7,7 @@ import { openModelPicker, modelLabel } from '../model-picker.js';
 import { Native } from '../bridge.js';
 import { MEDICAL_SYSTEM_PROMPT } from '../providers.js';
 import { skillsFor, providerSkills } from '../skills.js';
+import { showChatProgress } from '../chat-progress.js';
 
 // Telegram-style skill commands: type "/" as the first character, or tap
 // the skill button next to the input, to get the same picker. What it lists
@@ -25,6 +26,7 @@ const shared = {
   messages: new Map(), // entry.id -> bubbles of the open session
   session: new Map(), // entry.id -> open session id
   inflight: new Map(), // entry.id -> Promise of the reply being fetched
+  startedAt: new Map(), // Waktu asli dipertahankan saat pengguna berpindah menu.
   lastEntryId: null,
 };
 
@@ -33,6 +35,7 @@ export default async function render(root) {
   let sending = false;
   let providers = [];
   let disposed = false;
+  let clearProgress = () => {};
 
   const messagesByEntry = shared.messages;
   const systemPromptByEntry = new Map();
@@ -464,6 +467,8 @@ export default async function render(root) {
   }
 
   function renderMessages() {
+    clearProgress();
+    clearProgress = () => {};
     messagesEl.innerHTML = '';
     if (!entry) {
       const welcome = emptyState('Ide bagus dimulai dari obrolan.', 'Hubungkan provider atau agent di atas, lalu ceritakan apa yang ingin kamu kerjakan.', 'chat');
@@ -487,7 +492,10 @@ export default async function render(root) {
     ];
     messagesByEntry.set(entry.id, list);
     list.forEach((m) => messagesEl.appendChild(bubble(m.text, m.fromMe, m)));
-    if (sending) messagesEl.appendChild(h('<div class="spinner" style="margin:0;width:18px;height:18px;"></div>'));
+    if (sending) clearProgress = showChatProgress(messagesEl, {
+      provider: entry.label,
+      startedAt: shared.startedAt.get(entry.id) ?? Date.now(),
+    });
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
@@ -569,6 +577,7 @@ export default async function render(root) {
     messagesByEntry.set(entry.id, list);
     list.push({ text, fromMe: true });
     sending = true;
+    shared.startedAt.set(requestEntry.id, Date.now());
     updateModel();
     renderMessages();
     logActivity({ category: 'AI', title: `Pesan dikirim · ${entry.label}` });
@@ -603,6 +612,7 @@ export default async function render(root) {
       list.push({ text: e.message, fromMe: false, isError: true });
     } finally {
       shared.inflight.delete(requestEntry.id);
+      shared.startedAt.delete(requestEntry.id);
     }
     })();
     shared.inflight.set(requestEntry.id, task);
@@ -639,5 +649,5 @@ export default async function render(root) {
   if (entry) watchInflight(entry);
   updateModel();
   renderMessages();
-  return { dispose() { disposed = true; } };
+  return { dispose() { disposed = true; clearProgress(); } };
 }

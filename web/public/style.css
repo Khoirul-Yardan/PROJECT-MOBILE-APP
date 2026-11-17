@@ -464,3 +464,16 @@ button:disabled { cursor:default; }
 .doc-kind { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:600; background:var(--sky); color:var(--info); }
 .doc-kind--anamnesis { background:var(--butter); color:#6b5a00; } .doc-kind--papan { background:var(--lilac); color:var(--warn); } .doc-kind--bpjs { background:var(--mint); color:var(--accent-ink); }
 .doc-audit { padding:8px 0; border-top:1px solid var(--line); } .doc-audit:first-of-type { border-top:0; }
+
+/* Satu indikator untuk semua provider; teks tetap terbaca tanpa animasi. */
+.chat-progress { display:flex; align-items:flex-start; gap:12px; flex-shrink:0; width:100%; padding:16px 4px; color:var(--ink); }
+.chat-progress-mark { display:flex; align-items:center; justify-content:center; gap:3px; width:36px; height:36px; flex-shrink:0; border-radius:12px; background:var(--accent-tint); }
+.chat-progress-mark i { width:4px; height:4px; border-radius:50%; background:var(--accent); animation:chat-pulse 1.4s ease-in-out infinite; }
+.chat-progress-mark i:nth-child(2) { animation-delay:.16s; }
+.chat-progress-mark i:nth-child(3) { animation-delay:.32s; }
+.chat-progress-copy { flex:1; min-width:0; }
+.chat-progress-copy strong { display:block; font-size:13px; font-weight:600; }
+.chat-progress-detail { display:block; margin-top:4px; font-size:11px; line-height:1.6; color:var(--ink-muted); }
+.chat-progress-time { font:11px/1.8 var(--mono); color:var(--ink-muted); flex-shrink:0; }
+@keyframes chat-pulse { 0%,70%,100% { transform:translateY(0); opacity:.45; } 35% { transform:translateY(-3px); opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .chat-progress-mark i { animation:none; opacity:1; } }
