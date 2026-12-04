@@ -38,6 +38,9 @@ services:
     # the app just falls back to asking each nurse for her own key.
     environment:
       - ASSEMBLYAI_API_KEY=${ASSEMBLYAI_API_KEY:-}
+      # AI bawaan dari panel admin (K-042). Isi di web/.env.
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY:-}
+      - SHARED_KEY_SECRET=${SHARED_KEY_SECRET:-}
 
   # Panel Admin (admin/): web penuh di http://localhost:8095, port berbeda dari
   # aplikasi (8090). Satu jaringan compose dengan web & relay, jadi halaman
@@ -58,6 +61,7 @@ services:
       - ADMIN_USER=${ADMIN_USER:-admin}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
       - SESSION_SECRET=${SESSION_SECRET:-}
+      - SHARED_KEY_SECRET=${SHARED_KEY_SECRET:-}
       - SUPABASE_URL=${SUPABASE_URL:-https://zcydtoywdcfjmhofdwwq.supabase.co}
       - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY:-}
       - WEB_URL=http://web

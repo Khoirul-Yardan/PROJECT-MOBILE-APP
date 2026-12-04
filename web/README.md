@@ -1,6 +1,6 @@
-# AI Hub — Web Layer (Docker)
+# NAWALA — Web Layer (Docker)
 
-This container serves **almost the entire AI Hub UI** as a plain-JS single
+This container serves **almost the entire NAWALA UI** as a plain-JS single
 page app: Login, Home, Chat (AI + Friends, unified), Bot/Agent Hub, Friends,
 Settings, Profile, and the VPN status screen. It's loaded inside a single
 persistent WebView by the Flutter shell (`app/lib/screens/web_shell_screen.dart`),

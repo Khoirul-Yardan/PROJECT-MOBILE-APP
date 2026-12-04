@@ -3,13 +3,19 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:docx_creator/docx_creator.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
+import 'bpjs_document.dart';
+import 'bpjs_format.dart';
+import 'bpjs_laporan_pdf.dart';
+import 'serial_queue.dart';
 import 'supabase_service.dart';
+import 'web_hub_config.dart';
 
 /// Decrypts an `api_credentials` row the same way web/public/credentials.js
 /// encrypted it (PBKDF2-SHA256 → AES-GCM-256), so Bot BPJS can call the
@@ -67,6 +73,7 @@ class BpjsAiCredential {
     required this.endpoint,
     required this.model,
     required this.apiKey,
+    this.rowId,
   });
   final String id;
   final String label;
@@ -74,6 +81,7 @@ class BpjsAiCredential {
   final String endpoint;
   final String? model;
   final String apiKey;
+  final String? rowId;
 }
 
 /// Native-side mirror of ai.js + credentials.js, scoped to exactly what
@@ -83,17 +91,51 @@ class BpjsAiCredential {
 class BpjsAiService {
   BpjsAiService._();
 
+  static const supportedFormats = {
+    'hermes-api',
+    'openai',
+    'anthropic',
+    'gemini',
+  };
+
+  /// Research chooses an exact saved slot; metadata never includes its secret.
+  static Future<List<Map<String, dynamic>>> credentialChoices() async {
+    final uid = SupabaseService.userId;
+    if (uid == null) return [];
+    try {
+      final rows = await SupabaseService.client
+          .from('api_credentials')
+          .select('id,provider_id,label,format,model')
+          .eq('user_id', uid)
+          .order('created_at');
+      return rows
+          .where((row) => supportedFormats.contains(row['format'] ?? 'openai'))
+          .toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
   /// Returns the first credential the signed-in user has connected, or
   /// null if none — Bot BPJS's processing step uses this to generate the
   /// documentation draft with whatever the nurse already set up in
   /// Settings → API & Agent, same account as the web layer.
-  static Future<BpjsAiCredential?> firstAvailableCredential() async {
+  static Future<BpjsAiCredential?> firstAvailableCredential({
+    String? rowId,
+  }) async => (await availableCredentials(rowId: rowId)).firstOrNull;
+
+  /// Semua koneksi yang bisa dipakai, berurutan sesuai waktu ditambahkan.
+  /// Satu kunci yang rusak tidak menggugurkan yang lain.
+  static Future<List<BpjsAiCredential>> availableCredentials({
+    String? rowId,
+  }) async {
     final uid = SupabaseService.userId;
-    if (uid == null) return null;
+    if (uid == null) return const [];
+    final out = <BpjsAiCredential>[];
     try {
       final rows = await SupabaseService.client
           .from('api_credentials')
-          .select('provider_id,label,format,endpoint,model,encrypted_key,iv')
+          .select('id,provider_id,label,format,endpoint,model,encrypted_key,iv')
           .eq('user_id', uid)
           .order('created_at');
       // Only formats _callChat can actually speak. 'a2a' (JSON-RPC task
@@ -101,28 +143,86 @@ class BpjsAiService {
       // different wire shape - picking one of those just because it was
       // connected first made the summary silently fail. 'hermes-api' is
       // OpenAI-compatible, so Hermes API Server works here.
-      const supported = {'hermes-api', 'openai', 'anthropic', 'gemini'};
       for (final row in rows) {
+        if (rowId != null && row['id'] != rowId) continue;
         final format = row['format'] as String? ?? 'openai';
-        if (!supported.contains(format)) continue;
-        final apiKey = await _CredentialCrypto.decrypt(
-          uid,
-          row['encrypted_key'] as String,
-          row['iv'] as String,
-        );
-        return BpjsAiCredential(
-          id: row['provider_id'] as String,
-          label: row['label'] as String,
-          format: format,
-          endpoint: row['endpoint'] as String,
-          model: row['model'] as String?,
-          apiKey: apiKey,
-        );
+        if (!supportedFormats.contains(format)) continue;
+        try {
+          out.add(
+            BpjsAiCredential(
+              id: row['provider_id'] as String,
+              label: row['label'] as String,
+              format: format,
+              endpoint: row['endpoint'] as String,
+              model: row['model'] as String?,
+              apiKey: await _CredentialCrypto.decrypt(
+                uid,
+                row['encrypted_key'] as String,
+                row['iv'] as String,
+              ),
+              rowId: row['id'] as String?,
+            ),
+          );
+        } catch (_) {
+          continue;
+        }
       }
-      return null;
     } catch (_) {
-      return null;
+      // Tabel kunci pribadi gagal dibaca: AI bawaan masih bisa dicoba.
     }
+    // Milik sendiri didahulukan; AI bawaan admin jadi cadangan. Mode penelitian
+    // memilih rowId tertentu, jadi tidak pernah memakai AI bawaan.
+    if (rowId == null) out.addAll(await _sharedCredentials());
+    return out;
+  }
+
+  /// AI bawaan admin (K-042): token login menggantikan kunci, relay yang
+  /// memasang kunci asli.
+  static Future<List<BpjsAiCredential>> _sharedCredentials() async {
+    try {
+      final token = SupabaseService.client.auth.currentSession?.accessToken;
+      if (token == null) return const [];
+      final base = '${WebHubConfig.baseUrl}/relay/shared';
+      final res = await http
+          .get(Uri.parse(base), headers: {'Authorization': 'Bearer $token'})
+          .timeout(const Duration(seconds: 8));
+      if (res.statusCode != 200) return const [];
+      final keys = (jsonDecode(res.body) as Map)['keys'] as List;
+      return [
+        for (final k in keys.cast<Map>())
+          BpjsAiCredential(
+            id: 'shared:${k['id']}',
+            label: '${k['label']} (bawaan)',
+            format: k['format'] as String,
+            endpoint:
+                '$base/${k['id']}${k['format'] == 'gemini' ? '/models' : ''}',
+            model: k['model'] as String?,
+            apiKey: token,
+          ),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Menyusun lima kolom dengan koneksi pertama yang berhasil. Tanpa ini,
+  /// satu penyedia pertama yang gagal membuat seluruh sesi tanpa dokumentasi.
+  static Future<(BpjsAiCredential, Map<String, dynamic>)?> generateWithFallback(
+    List<BpjsAiCredential> credentials,
+    String transcriptText, {
+    @visibleForTesting
+    Future<Map<String, dynamic>?> Function(BpjsAiCredential)? generate,
+  }) async {
+    for (final c in credentials.take(3)) {
+      final draft =
+          await (generate?.call(c) ??
+              generateDocumentation(
+                credential: c,
+                transcriptText: transcriptText,
+              ));
+      if (draft != null) return (c, draft);
+    }
+    return null;
   }
 
   static const relabelPrompt =
@@ -148,6 +248,189 @@ class BpjsAiService {
       '"riwayat_kesehatan": "...", "hasil_anamnesis": "..."}. '
       'Tulis dalam Bahasa Indonesia, ringkas, dan hanya berdasarkan isi '
       'transkrip — jangan mengarang data yang tidak disebutkan.';
+
+  /// Bagian pengkajian format asuhan keperawatan (lihat bpjs_format.dart).
+  /// Panggilan TERPISAH dari [generateDocumentation] agar lima kolom yang
+  /// diuji PA tidak berubah. Mengembalikan kunci `pk_*` atau null bila gagal.
+  static Future<Map<String, String>?> generatePengkajian({
+    required BpjsAiCredential credential,
+    required String transcriptText,
+  }) async {
+    try {
+      final reply = await _callChat(
+        credential: credential,
+        systemPrompt: PengkajianFormat.prompt,
+        userText: transcriptText,
+      );
+      return reply == null ? null : PengkajianFormat.parse(reply);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Koreksi kata untuk eksperimen "fuzzy vs LLM" (PDF v4). Hanya dipakai di
+  /// mode penelitian; alur produksi Bot BPJS tidak memanggilnya. Membatasi LLM
+  /// pada salah dengar agar word error dapat dibandingkan dengan transkrip mentah.
+  static const correctionPrompt =
+      'Kamu memperbaiki hasil Speech-to-Text percakapan perawat-pasien '
+      'berbahasa Indonesia. Perbaiki HANYA kata yang jelas salah dengar atau '
+      'salah eja (contoh: istilah medis yang tertulis keliru). Aturan: '
+      '(1) dilarang menambah, menghapus, menyusun ulang, meringkas, atau '
+      'menyimpulkan isi; (2) jangan mengubah angka, penyangkalan ("tidak", '
+      '"belum"), tanda ketidakpastian ("kurang tahu"), atau koreksi diri '
+      'pembicara ("lima hari, eh, enam hari"); (3) bila ragu, biarkan kata '
+      'apa adanya; (4) jangan menetapkan diagnosis atau memberi saran. '
+      'Balas HANYA berupa teks hasil perbaikan, tanpa penjelasan, tanpa '
+      'tanda kutip, tanpa format markdown.';
+
+  static const correctionPromptVersion = 'koreksi_llm_v1';
+
+  /// Mengembalikan teks terkoreksi, atau null bila gagal. Pagar kewarasan:
+  /// keluaran kosong atau panjangnya menyimpang jauh (indikasi merangkum/
+  /// mengarang) ditolak daripada dicampur ke hasil eksperimen.
+  static Future<String?> correctTranscript({
+    required BpjsAiCredential credential,
+    required String transcriptText,
+  }) async {
+    try {
+      var reply = await _callChat(
+        credential: credential,
+        systemPrompt: correctionPrompt,
+        userText: transcriptText,
+      );
+      if (reply == null) return null;
+      reply = reply.trim();
+      final fenced = RegExp(r'^```[a-zA-Z]*\n([\s\S]*?)\n?```$')
+          .firstMatch(reply);
+      if (fenced != null) reply = fenced.group(1)!.trim();
+      if (reply.isEmpty) return null;
+      final before = transcriptText.split(RegExp(r'\s+')).length;
+      final after = reply.split(RegExp(r'\s+')).length;
+      if (before > 0 && (after < before * 0.7 || after > before * 1.3)) {
+        return null;
+      }
+      return reply;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// LLM-as-judge: penilai tambahan, BUKAN pengganti penilaian manusia dan
+  /// BUKAN penentu diagnosis. Rubrik tetap dan dicatat versinya.
+  static const judgeRubricVersion = 'judge_v1';
+
+  static const _judgeCommon =
+      'Kamu penilai independen untuk penelitian dokumentasi percakapan '
+      'perawat-pasien. Nilai HANYA berdasarkan SUMBER yang diberikan; jangan '
+      'memakai pengetahuan medis di luar sumber untuk membenarkan isi '
+      'kandidat. Jangan menilai gaya bahasa. Skor bulat 1-5 (1 sangat buruk, '
+      '5 sangat baik). Balas HANYA JSON valid tanpa teks lain.';
+
+  static const judgePrompts = {
+    'pengkajian': '$_judgeCommon $_judgePengkajian',
+    'koreksi':
+        '$_judgeCommon '
+        'Tugas: SUMBER adalah transkrip acuan; KANDIDAT adalah transkrip '
+        'setelah dikoreksi. Format: {"kesesuaian_isi": n, "tidak_ada_isi_'
+        'tambahan": n, "angka_dan_negasi_terjaga": n, "perbaikan_istilah_'
+        'tepat": n, "temuan": ["kutipan singkat perbedaan yang mengubah '
+        'makna"]}. "tidak_ada_isi_tambahan" 5 bila tidak ada informasi baru; '
+        '"angka_dan_negasi_terjaga" 5 bila semua angka dan kata '
+        'tidak/belum tetap sama dengan sumber.',
+    'dokumentasi':
+        '$_judgeCommon '
+        'Tugas: SUMBER adalah transkrip percakapan; KANDIDAT adalah draf '
+        'lima kolom (ringkasan, keluhan_utama, durasi_gejala, '
+        'riwayat_kesehatan, hasil_anamnesis). Format: {"kesesuaian_isi": n, '
+        '"kelengkapan": n, "konsistensi_fakta": n, "tidak_ada_diagnosis_atau_'
+        'saran": n, "temuan": ["klaim di kandidat yang tidak ada di sumber, '
+        'atau informasi penting sumber yang hilang"]}. "konsistensi_fakta" '
+        '5 bila setiap klaim kandidat ada di sumber; "tidak_ada_diagnosis_atau_'
+        'saran" 5 bila kandidat tidak berisi diagnosis, nama penyakit yang '
+        'tidak disebut sumber, atau saran obat.',
+  };
+
+  static const _judgePengkajian =
+      'Tugas: SUMBER adalah transkrip percakapan; KANDIDAT adalah bagian '
+      'pengkajian format asuhan keperawatan (kunci pk_*). Format: '
+      '{"kesesuaian_isi": n, "kelengkapan_bagian": n, "konsistensi_fakta": '
+      'n, "tidak_ada_diagnosis_atau_saran": n, "kepatuhan_format": n, '
+      '"temuan": ["..."]}. "kelengkapan_bagian" 5 bila setiap hal yang '
+      'dibicarakan di sumber ditempatkan pada bagian yang tepat dan hal yang '
+      'tidak dibicarakan ditulis "Tidak disebutkan dalam percakapan."; '
+      '"kepatuhan_format" 5 bila semua bagian format terisi dengan isi yang '
+      'cocok dengan judul bagiannya (bukan tertukar); "konsistensi_fakta" 5 '
+      'bila angka, penyangkalan, dan ketidakpastian ("kurang tahu") sama '
+      'dengan sumber.';
+
+  static const judgeCriteria = {
+    'pengkajian': [
+      'kesesuaian_isi',
+      'kelengkapan_bagian',
+      'konsistensi_fakta',
+      'tidak_ada_diagnosis_atau_saran',
+      'kepatuhan_format',
+    ],
+    'koreksi': [
+      'kesesuaian_isi',
+      'tidak_ada_isi_tambahan',
+      'angka_dan_negasi_terjaga',
+      'perbaikan_istilah_tepat',
+    ],
+    'dokumentasi': [
+      'kesesuaian_isi',
+      'kelengkapan',
+      'konsistensi_fakta',
+      'tidak_ada_diagnosis_atau_saran',
+    ],
+  };
+
+  /// Parse + validasi jawaban penilai; null bila bentuk/rentang tidak sah.
+  static Map<String, dynamic>? parseJudge(String kind, String reply) {
+    final criteria = judgeCriteria[kind];
+    if (criteria == null) return null;
+    final start = reply.indexOf('{'), end = reply.lastIndexOf('}');
+    if (start == -1 || end <= start) return null;
+    try {
+      final parsed = jsonDecode(reply.substring(start, end + 1));
+      if (parsed is! Map) return null;
+      final scores = <String, int>{};
+      for (final c in criteria) {
+        final v = parsed[c];
+        if (v is! num || v != v.roundToDouble() || v < 1 || v > 5) return null;
+        scores[c] = v.toInt();
+      }
+      final findings = parsed['temuan'];
+      return {
+        'skor': scores,
+        'temuan': findings is List
+            ? findings.map((e) => '$e').take(10).toList()
+            : <String>[],
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<Map<String, dynamic>?> judge({
+    required BpjsAiCredential credential,
+    required String kind,
+    required String source,
+    required String candidate,
+  }) async {
+    final prompt = judgePrompts[kind];
+    if (prompt == null) return null;
+    try {
+      final reply = await _callChat(
+        credential: credential,
+        systemPrompt: prompt,
+        userText: 'SUMBER:\n$source\n\nKANDIDAT:\n$candidate',
+      );
+      return reply == null ? null : parseJudge(kind, reply);
+    } catch (_) {
+      return null;
+    }
+  }
 
   /// Last-resort speaker repair for when AssemblyAI collapses the whole
   /// recording into one voice: asks the connected LLM which sentences the
@@ -190,11 +473,13 @@ class BpjsAiService {
   static Future<Map<String, dynamic>?> generateDocumentation({
     required BpjsAiCredential credential,
     required String transcriptText,
+    // K-025: kutipan RAG (BpjsRag.contextFor). Kosong = prompt lama persis.
+    String ragContext = '',
   }) async {
     try {
       final replyText = await _callChat(
         credential: credential,
-        systemPrompt: documentationPrompt,
+        systemPrompt: documentationPrompt + ragContext,
         userText: transcriptText,
       );
       if (replyText == null) return null;
@@ -268,7 +553,7 @@ class BpjsAiService {
           },
           body: jsonEncode({
             'model': c.model,
-            'max_tokens': 1024,
+            'max_tokens': 4096,
             'system': systemPrompt,
             'messages': [
               {'role': 'user', 'content': userText},
@@ -280,7 +565,12 @@ class BpjsAiService {
     final body = jsonDecode(res.body) as Map<String, dynamic>;
     final content = body['content'] as List?;
     if (content == null || content.isEmpty) return null;
-    return (content.first as Map)['text'] as String?;
+    final text = content
+        .whereType<Map>()
+        .map((p) => p['text'])
+        .whereType<String>()
+        .join();
+    return text.isEmpty ? null : text;
   }
 
   static Future<String?> _callGemini(
@@ -288,11 +578,29 @@ class BpjsAiService {
     String systemPrompt,
     String userText,
   ) async {
-    final uri = Uri.parse('${c.endpoint}?key=${c.apiKey}');
+    final base = Uri.parse(c.endpoint);
+    var path = base.path.replaceFirst(RegExp(r'/+$'), '');
+    // Web credentials store the models collection, not a generateContent URL.
+    if (!path.endsWith(':generateContent')) {
+      final model = c.model?.replaceFirst('models/', '').trim();
+      if (!path.endsWith('/models') ||
+          model == null ||
+          model.isEmpty ||
+          model == 'auto' ||
+          !RegExp(r'^[A-Za-z0-9._-]+$').hasMatch(model)) {
+        return null;
+      }
+      path = '$path/$model:generateContent';
+    }
+    final query = Map<String, String>.from(base.queryParameters)..remove('key');
+    final uri = base.replace(path: path, queryParameters: query);
     final res = await http
         .post(
           uri,
-          headers: {'Content-Type': 'application/json'},
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': c.apiKey,
+          },
           body: jsonEncode({
             'systemInstruction': {
               'parts': [
@@ -311,13 +619,28 @@ class BpjsAiService {
         )
         .timeout(const Duration(seconds: 90));
     if (res.statusCode < 200 || res.statusCode >= 300) return null;
-    final body = jsonDecode(res.body) as Map<String, dynamic>;
+    return geminiText(jsonDecode(res.body) as Map<String, dynamic>);
+  }
+
+  /// Menggabungkan teks dari SEMUA bagian jawaban Gemini. Model seri 3 kadang
+  /// membelah satu jawaban menjadi dua bagian (bagian kedua membawa
+  /// thoughtSignature); membaca bagian pertama saja memotong JSON di tengah
+  /// sehingga dokumentasi/pengkajian dianggap gagal (temuan uji 10 Nov 2026,
+  /// K-021). Bagian bertanda `thought: true` (ringkasan pikiran) dilewati.
+  @visibleForTesting
+  static String? geminiText(Map<String, dynamic> body) {
     final candidates = body['candidates'] as List?;
     if (candidates == null || candidates.isEmpty) return null;
-    final parts =
-        ((candidates.first as Map)['content'] as Map)['parts'] as List?;
+    final content = (candidates.first as Map)['content'] as Map?;
+    final parts = content?['parts'] as List?;
     if (parts == null || parts.isEmpty) return null;
-    return (parts.first as Map)['text'] as String?;
+    final text = parts
+        .whereType<Map>()
+        .where((p) => p['thought'] != true)
+        .map((p) => p['text'])
+        .whereType<String>()
+        .join();
+    return text.isEmpty ? null : text;
   }
 }
 
@@ -386,7 +709,22 @@ class BpjsSessionRepo {
   /// (each {speaker, text, offset}) - used both for the first save and when
   /// the nurse flips the speaker roles afterward, so history always matches
   /// what the review screen shows.
+  /// Penyimpanan untuk sesi yang sama diantrekan, dan isi daftar disalin saat
+  /// dipanggil (daftar di layar bisa berubah selagi menunggu giliran).
   static Future<String?> replaceTranscript(
+    String sessionId,
+    List<Map<String, String>> segments,
+  ) {
+    final snapshot = [for (final s in segments) Map<String, String>.of(s)];
+    return _transcriptWrites.run(
+      sessionId,
+      () => _writeTranscript(sessionId, snapshot),
+    );
+  }
+
+  static final _transcriptWrites = SerialQueue();
+
+  static Future<String?> _writeTranscript(
     String sessionId,
     List<Map<String, String>> segments,
   ) async {
@@ -452,7 +790,8 @@ class BpjsSessionRepo {
           .from('bpjs_sessions')
           .update({
             'status': status,
-            'updated_at': DateTime.now().toIso8601String(),
+            // UTC: waktu lokal tanpa zona terbaca bergeser 7 jam di database.
+            'updated_at': DateTime.now().toUtc().toIso8601String(),
           })
           .eq('id', sessionId);
       return null;
@@ -470,6 +809,27 @@ class BpjsSessionRepo {
 class BpjsExport {
   BpjsExport._();
 
+  /// Susunan dokumen yang sama untuk pratinjau, teks, PDF, dan DOCX.
+  static List<DocBlock> blocks({
+    required String dokterNama,
+    String? dokterInstansi,
+    required String pasienNama,
+    required DateTime createdAt,
+    required Map<String, dynamic> structured,
+    required List<Map<String, String>> transcript,
+    Map<String, dynamic>? comparison,
+  }) => BpjsDocument.build(
+    dokterNama: dokterNama,
+    dokterInstansi: dokterInstansi,
+    pasienNama: pasienNama,
+    tanggal: BpjsDocument.formatDate(createdAt),
+    structured: structured,
+    transcript: transcript,
+    processLines: comparisonLines(comparison),
+    anamnesis: comparison?['sumber'] == 'anamnesis_terpandu',
+    edited: comparison?['disunting_perawat'] == true,
+  );
+
   static String plainText({
     required String dokterNama,
     String? dokterInstansi,
@@ -478,39 +838,17 @@ class BpjsExport {
     required Map<String, dynamic> structured,
     required List<Map<String, String>> transcript,
     Map<String, dynamic>? comparison,
-  }) {
-    final buf = StringBuffer()
-      ..writeln('DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN')
-      ..writeln(
-        'Untuk: $dokterNama${dokterInstansi != null && dokterInstansi.isNotEmpty ? ' ($dokterInstansi)' : ''}',
-      )
-      ..writeln('Pasien: $pasienNama')
-      ..writeln('Tanggal: ${createdAt.toLocal()}')
-      ..writeln();
-    for (final entry in structured.entries) {
-      buf
-        ..writeln(entry.key.replaceAll('_', ' ').toUpperCase())
-        ..writeln('${entry.value}')
-        ..writeln();
-    }
-    if (transcript.isNotEmpty) {
-      buf.writeln('HASIL STT (TRANSKRIP PER PEMBICARA):');
-      for (final seg in transcript) {
-        buf.writeln('${seg['speaker']}: ${seg['text']}');
-      }
-      buf.writeln();
-    }
-    final cmp = comparisonLines(comparison);
-    if (cmp.isNotEmpty) {
-      buf.writeln('PERBANDINGAN STT VS RINGKASAN AI:');
-      cmp.forEach(buf.writeln);
-      buf.writeln();
-    }
-    buf.writeln(
-      'Catatan: draf ini dibuat otomatis dan perlu diverifikasi oleh dokter sebelum digunakan sebagai dasar tindakan medis.',
-    );
-    return buf.toString();
-  }
+  }) => BpjsDocument.toPlainText(
+    blocks(
+      dokterNama: dokterNama,
+      dokterInstansi: dokterInstansi,
+      pasienNama: pasienNama,
+      createdAt: createdAt,
+      structured: structured,
+      transcript: transcript,
+      comparison: comparison,
+    ),
+  );
 
   static Future<Uint8List> buildPdf({
     required String dokterNama,
@@ -521,65 +859,95 @@ class BpjsExport {
     required List<Map<String, String>> transcript,
     Map<String, dynamic>? comparison,
   }) async {
+    final content = blocks(
+      dokterNama: dokterNama,
+      dokterInstansi: dokterInstansi,
+      pasienNama: pasienNama,
+      createdAt: createdAt,
+      structured: structured,
+      transcript: transcript,
+      comparison: comparison,
+    );
+    pw.TextStyle style(double size, {bool bold = false, bool italic = false}) =>
+        pw.TextStyle(
+          fontSize: size,
+          fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal,
+          fontStyle: italic ? pw.FontStyle.italic : pw.FontStyle.normal,
+        );
+    pw.Widget gap(double top, pw.Widget child) => pw.Padding(
+      padding: pw.EdgeInsets.only(top: top),
+      child: child,
+    );
+    pw.Widget widget(DocBlock b) => switch (b.kind) {
+      DocKind.title => pw.Text(b.text, style: style(15, bold: true)),
+      DocKind.meta => pw.Text('${b.label}: ${b.text}', style: style(10)),
+      DocKind.part => gap(14, pw.Text(b.text, style: style(12, bold: true))),
+      DocKind.section => gap(9, pw.Text(b.text, style: style(11, bold: true))),
+      DocKind.note => gap(2, pw.Text(b.text, style: style(8, italic: true))),
+      DocKind.field => gap(
+        4,
+        pw.Text(
+          '${b.label}${b.fromConversation ? BpjsDocument.sourceMark : ''}: ${b.text}',
+          style: style(10),
+        ),
+      ),
+      DocKind.text => gap(2, pw.Text(b.text, style: style(10))),
+      DocKind.table => gap(
+        4,
+        pw.TableHelper.fromTextArray(
+          headers: b.headers,
+          data: BpjsLaporanPdf.splitRows(b.rows),
+          headerStyle: style(8, bold: true),
+          cellStyle: style(8),
+          cellAlignment: pw.Alignment.topLeft,
+          cellHeight: 28,
+          columnWidths: {0: const pw.FixedColumnWidth(26)},
+        ),
+      ),
+    };
     final doc = pw.Document();
     doc.addPage(
       pw.MultiPage(
-        build: (context) => [
-          pw.Header(
-            level: 0,
-            child: pw.Text(
-              'Dokumentasi Percakapan Perawat-Pasien',
-              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
-            ),
-          ),
-          pw.Text(
-            'Untuk: $dokterNama${dokterInstansi != null && dokterInstansi.isNotEmpty ? ' ($dokterInstansi)' : ''}',
-          ),
-          pw.Text('Pasien: $pasienNama'),
-          pw.Text('Tanggal: ${createdAt.toLocal()}'),
-          pw.SizedBox(height: 12),
-          ...structured.entries.expand(
-            (e) => [
-              pw.Text(
-                e.key.replaceAll('_', ' ').toUpperCase(),
-                style: pw.TextStyle(
-                  fontWeight: pw.FontWeight.bold,
-                  fontSize: 11,
-                ),
-              ),
-              pw.Text('${e.value}'),
-              pw.SizedBox(height: 8),
-            ],
-          ),
-          if (transcript.isNotEmpty) ...[
-            pw.SizedBox(height: 8),
-            pw.Text(
-              'Hasil STT (Transkrip per Pembicara)',
-              style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 13),
-            ),
-            pw.SizedBox(height: 4),
-            ...transcript.map(
-              (seg) => pw.Text('${seg['speaker']}: ${seg['text']}'),
-            ),
-          ],
-          if (comparisonLines(comparison).isNotEmpty) ...[
-            pw.SizedBox(height: 10),
-            pw.Text(
-              'Perbandingan STT vs Ringkasan AI',
-              style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 13),
-            ),
-            pw.SizedBox(height: 4),
-            ...comparisonLines(comparison).map((l) => pw.Text(l)),
-          ],
-          pw.SizedBox(height: 16),
-          pw.Text(
-            'Catatan: draf ini dibuat otomatis dan perlu diverifikasi oleh dokter sebelum digunakan sebagai dasar tindakan medis.',
-            style: pw.TextStyle(fontSize: 9, fontStyle: pw.FontStyle.italic),
-          ),
-        ],
+        maxPages: 60,
+        build: (context) => _keepTablesWithHeading(content, widget),
       ),
     );
     return doc.save();
+  }
+
+  /// Judul bagian, catatan, dan tabel pendeknya tidak dipisah antarhalaman.
+  /// Tabel berisi teks panjang dibiarkan terpotong agar tidak melebihi halaman.
+  static List<pw.Widget> _keepTablesWithHeading(
+    List<DocBlock> content,
+    pw.Widget Function(DocBlock) widget,
+  ) {
+    final out = <pw.Widget>[];
+    for (var i = 0; i < content.length; i++) {
+      if (content[i].kind == DocKind.section) {
+        var j = i + 1;
+        while (j < content.length && content[j].kind == DocKind.note) {
+          j++;
+        }
+        if (j < content.length &&
+            content[j].kind == DocKind.table &&
+            content[j].rows.expand((r) => r).join('\n').split('\n').length <
+                20) {
+          // Inseparable: MultiPage memindahkan seluruh blok ke halaman berikut.
+          out.add(
+            pw.Inseparable(
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [for (var k = i; k <= j; k++) widget(content[k])],
+              ),
+            ),
+          );
+          i = j;
+          continue;
+        }
+      }
+      out.add(widget(content[i]));
+    }
+    return out;
   }
 
   static Future<Uint8List> buildDocx({
@@ -591,36 +959,44 @@ class BpjsExport {
     required List<Map<String, String>> transcript,
     Map<String, dynamic>? comparison,
   }) async {
-    final builder = DocxDocumentBuilder()
-        .h1('Dokumentasi Percakapan Perawat-Pasien')
-        .p(
-          'Untuk: $dokterNama${dokterInstansi != null && dokterInstansi.isNotEmpty ? ' ($dokterInstansi)' : ''}',
-        )
-        .p('Pasien: $pasienNama')
-        .p('Tanggal: ${createdAt.toLocal()}')
-        .p('');
-    for (final entry in structured.entries) {
-      builder
-        ..h3(entry.key.replaceAll('_', ' ').toUpperCase())
-        ..p('${entry.value}');
-    }
-    if (transcript.isNotEmpty) {
-      builder.h2('Hasil STT (Transkrip per Pembicara)');
-      for (final seg in transcript) {
-        builder.p('${seg['speaker']}: ${seg['text']}');
+    final builder = DocxDocumentBuilder();
+    for (final b in blocks(
+      dokterNama: dokterNama,
+      dokterInstansi: dokterInstansi,
+      pasienNama: pasienNama,
+      createdAt: createdAt,
+      structured: structured,
+      transcript: transcript,
+      comparison: comparison,
+    )) {
+      switch (b.kind) {
+        case DocKind.title:
+          builder.h1(b.text);
+        case DocKind.meta:
+          builder.p('${b.label}: ${b.text}');
+        case DocKind.part:
+          builder.h2(b.text);
+        case DocKind.section:
+          builder.h3(b.text);
+        case DocKind.note:
+          builder.quote(b.text);
+        case DocKind.field:
+          final label =
+              '${b.label}${b.fromConversation ? BpjsDocument.sourceMark : ''}';
+          // Satu paragraf per baris: baris baru di dalam paragraf hilang di Word.
+          final lines = b.text.split('\n');
+          builder.p(lines.length == 1 ? '$label: ${lines.first}' : '$label:');
+          if (lines.length > 1) {
+            for (final l in lines) {
+              builder.p(l);
+            }
+          }
+        case DocKind.text:
+          builder.p(b.text);
+        case DocKind.table:
+          builder.table([b.headers, ...b.rows]);
       }
     }
-    final cmp = comparisonLines(comparison);
-    if (cmp.isNotEmpty) {
-      builder.h2('Perbandingan STT vs Ringkasan AI');
-      for (final l in cmp) {
-        builder.p(l);
-      }
-    }
-    builder.p('');
-    builder.quote(
-      'Draf ini dibuat otomatis dan perlu diverifikasi oleh dokter sebelum digunakan sebagai dasar tindakan medis.',
-    );
     final built = builder.build();
     return Uint8List.fromList(await DocxExporter().exportToBytes(built));
   }
@@ -638,7 +1014,12 @@ class BpjsExport {
         'Ringkasan AI${c['llm_provider'] != null ? ' (${c['llm_provider']})' : ''}: ${c['llm_berhasil'] == true ? 'berhasil' : 'tidak berhasil, memakai jawaban mentah'}',
       ];
     }
+    final lv = c['level_suara'];
     return [
+      if (lv is Map)
+        'Level suara (mikrofon HP): Leq ${lv['dbfs_leq']} dBFS, P10 ${lv['dbfs_p10']}, P90 ${lv['dbfs_p90']}, '
+            'puncak ${lv['dbfs_puncak']}; perkiraan ${lv['db_spl_estimasi']} dB SPL (offset bawaan ${lv['offset_kalibrasi_db']})'
+            '${c['noise_cancel_perangkat'] == true ? '; noise canceling perangkat aktif' : ''}',
       'Durasi audio: ${sec(c['durasi_audio_ms'] as num?)}',
       'STT: ${c['stt_kata']} kata, ${c['stt_segmen']} segmen, diproses ${sec(c['stt_waktu_ms'] as num?)}',
       'Ringkasan AI${c['llm_provider'] != null ? ' (${c['llm_provider']})' : ''}: ${c['llm_kata']} kata, diproses ${sec(c['llm_waktu_ms'] as num?)}',

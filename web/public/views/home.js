@@ -12,7 +12,7 @@ export default async function render(root) {
   const el = h(`
     <div class="page home-page">
       <div class="topbar">
-        <h1>Beranda</h1>
+        <h1 class="home-brand">${logoSvg(48)}<span><span class="wordmark">NAWALA</span><span class="home-brand-sub">Beranda</span></span></h1>
         <div class="row" style="gap:6px;">
           <button class="icon-button" data-go="/settings/activity" aria-label="Lihat aktivitas">${icon('bell')}</button>
           <button class="avatar" data-go="/settings/profile" aria-label="Buka profil">${escapeHtml(initial(name))}</button>
@@ -21,7 +21,6 @@ export default async function render(root) {
       <section class="home-greeting">
         <div><p class="greeting-line">${greeting},</p><h2>${escapeHtml(name)}</h2>
         <p class="muted small">Ruang untuk ide dan pekerjaanmu.</p></div>
-        <span class="greeting-stamp" aria-hidden="true">${logoSvg(52)}</span>
       </section>
       <div class="collection-heading"><h2>Ruang kerjamu</h2><span class="collection-note">Pilih, buka, mulai.</span></div>
       <div class="module-grid">

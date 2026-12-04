@@ -9,6 +9,7 @@
 // encryption, is the real access control).
 import { sb, currentUser } from './db.js';
 import { encryptForUser, decryptForUser } from './secure_store.js';
+import { isShared, listShared, sharedToken } from './shared-ai.js';
 
 const PEPPER = 'aihub-credentials-v1'; // not secret; just domain-separates the key derivation
 
@@ -83,10 +84,12 @@ export async function listCredentials() {
     if (existing) existing.slotCount++;
     else grouped.set(s.id, { id: s.id, label: s.label, type: s.type, format: s.format, endpoint: s.endpoint, model: s.model, slotCount: 1 });
   }
-  return [...grouped.values()];
+  // Milik sendiri lebih dulu, lalu AI bawaan admin.
+  return [...grouped.values(), ...(await listShared())];
 }
 
 export async function hasCredential(providerId) {
+  if (isShared(providerId)) return true;
   const user = await currentUser();
   if (!user) return false;
   const { data } = await sb
@@ -115,6 +118,10 @@ export async function countCredentialSlots(providerId) {
 /** Decrypts every slot for this provider, oldest first — ai.js tries them
  * in this order and rotates to the next one on a rate-limit/quota error. */
 export async function getCredentialKeySlots(providerId) {
+  if (isShared(providerId)) {
+    const token = await sharedToken();
+    return token ? [{ slotId: providerId, label: 'bawaan', apiKey: token }] : [];
+  }
   const user = await currentUser();
   if (!user) return [];
   const { data } = await sb
@@ -143,6 +150,7 @@ export async function getCredentialKey(providerId) {
 /** Removes every slot for this provider (the whole entry, as shown in the
  * Chat picker). */
 export async function removeCredential(providerId) {
+  if (isShared(providerId)) throw new Error('AI bawaan hanya bisa diubah oleh admin.');
   const user = await currentUser();
   if (!user) return;
   await sb.from('api_credentials').delete().eq('user_id', user.id).eq('provider_id', providerId);
@@ -161,6 +169,7 @@ export async function removeCredentialSlot(slotId) {
  * which is why this can no longer use `.maybeSingle()` (that throws once a
  * provider has more than one slot to update). */
 export async function updateCredentialModel(providerId, model) {
+  if (isShared(providerId)) return; // Model AI bawaan ditentukan admin.
   const user = await currentUser();
   if (!user) throw new Error('Belum masuk akun.');
   const { data, error } = await sb.from('api_credentials')

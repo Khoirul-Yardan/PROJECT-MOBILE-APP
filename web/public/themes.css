@@ -215,3 +215,16 @@
 @media(min-width:1024px) {
   :root[data-theme="studio"] .module-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* Kop Beranda: emblem dan nama dibaca sebagai satu tanda. Serif berjarak
+   mengikuti gaya ukiran emblem; emblem tidak lagi mengambang di kartu sapaan. */
+.topbar h1.home-brand { display:flex; align-items:center; gap:10px; }
+:root .topbar h1.home-brand::before { content:none; }
+.home-brand .brand-emblem { width:48px; height:48px; }
+.home-brand > span { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.home-brand .wordmark { font:700 22px/1 Georgia,'Times New Roman',serif; letter-spacing:3px; color:var(--ink); }
+.home-brand-sub { font:500 11px/1.2 var(--sans); letter-spacing:.3px; color:var(--ink-muted); }
+:root[data-theme="nawala"] .home-brand .wordmark { color:#6f2c1d; }
+:root[data-theme="nawala"] .home-page .home-greeting { min-height:0; border-radius:24px 24px 56px 24px; }
+:root[data-theme="nawala"] .home-page .home-greeting h2 { font-size:28px; margin:8px 0 10px; }
+:root[data-theme="nawala"] .home-page .home-greeting .muted { max-width:240px; }

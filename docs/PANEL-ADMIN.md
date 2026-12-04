@@ -49,3 +49,10 @@ Penyusunan laporan ini tidak menjalankan ulang tes aplikasi. Rekaman STT/LLM, VP
 ## 5. Tindak lanjut
 
 Uji perubahan maintenance dan pengumuman secara terkendali; periksa penerimaan pada perangkat, penjadwalan, dan pengecualian tautan papan. Pertahankan pembatasan metadata. Catat tanggal, versi, lingkungan, serta hasil aktual setiap pengujian baru sebelum mengubah status laporan.
+
+## Kunci API bawaan (K-042)
+1. Jalankan ulang `app/supabase/schema-admin.sql` di Supabase SQL Editor.
+2. Isi di `web/.env`: `SUPABASE_SERVICE_KEY` dan `SHARED_KEY_SECRET` (acak, minimal 16 karakter), lalu `cd web && docker compose up -d --build`.
+3. Fly: `fly secrets set` kedua nilai itu pada `ai-hub-web` dan `SHARED_KEY_SECRET` pada `ai-hub-admin`, lalu deploy keduanya. Nilai secret harus sama.
+4. Panel Admin → Kunci API bawaan → Tambah kunci.
+5. Mengganti `SHARED_KEY_SECRET` berarti semua kunci harus diisi ulang.

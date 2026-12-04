@@ -68,7 +68,7 @@ class _AiHubAppState extends State<AiHubApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'AI Hub',
+      title: 'NAWALA',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       initialRoute: '/',

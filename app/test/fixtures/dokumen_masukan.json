@@ -1,0 +1,23 @@
+{
+  "dokterNama": "dr. Contoh",
+  "dokterInstansi": "RS Fiktif",
+  "pasienNama": "Pasien Uji",
+  "tanggal": "29/11/2026 10:15",
+  "structured": {
+    "hasil_anamnesis": "Batuk berdahak, sesak disangkal",
+    "ringkasan": "Pasien melaporkan batuk tiga minggu",
+    "keluhan_utama": "Batuk",
+    "pk_keluhan_utama": "Batuk sejak tiga minggu",
+    "pk_data_subjektif": "- Batuk berdahak\n- Tidak sesak",
+    "pk_belum_tergali": "- Eliminasi"
+  },
+  "transcript": [
+    { "speaker": "perawat", "text": "Keluhannya apa?" },
+    { "speaker": "pasien", "text": "Batuk sudah tiga minggu." }
+  ],
+  "comparison": {
+    "durasi_audio_ms": 61500, "stt_kata": 7, "stt_segmen": 2, "stt_waktu_ms": 4200,
+    "llm_provider": "Penyedia Uji", "llm_kata": 12, "llm_waktu_ms": 3100, "rasio_ringkas": "171%",
+    "pembicara_terdeteksi": 2, "relabel_llm": false
+  }
+}

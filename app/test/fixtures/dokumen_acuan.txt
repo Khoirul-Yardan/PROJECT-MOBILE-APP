@@ -1,0 +1,155 @@
+DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN
+Untuk: dr. Contoh (RS Fiktif)
+Pasien: Pasien Uji
+Tanggal: 29/11/2026 10:15
+Status isi: draf otomatis, belum disunting perawat
+
+=== BAGIAN A. RINGKASAN DOKUMENTASI ===
+(Disusun otomatis dari percakapan; diperiksa dan dapat disunting perawat.)
+Ringkasan: Pasien melaporkan batuk tiga minggu
+Keluhan utama: Batuk
+Hasil anamnesis: Batuk berdahak, sesak disangkal
+
+=== BAGIAN B. FORMAT ASUHAN KEPERAWATAN ===
+(Isian bertanda "(dari percakapan)" berasal dari ucapan di rekaman. Garis kosong diisi perawat; AI tidak mengisinya.)
+
+Data awal
+(Diisi perawat; diagnosa medis disalin dari catatan dokter.)
+No. RM: ________
+Ruang: ________
+Tanggal masuk (MRS): ________
+Tanggal pengkajian: ________
+Diagnosa medis: ________
+
+1. Identitas
+(Tidak berasal dari percakapan; Diisi perawat.)
+a. Biodata pasien - Nama: Pasien Uji
+Jenis kelamin: ________
+Tanggal lahir: ________
+Umur: ________
+Agama: ________
+Suku/bangsa: ________
+Alamat: ________
+b. Penanggung jawab - Nama: ________
+Jenis kelamin penanggung jawab: ________
+Umur penanggung jawab: ________
+Agama penanggung jawab: ________
+Suku/bangsa penanggung jawab: ________
+Alamat penanggung jawab: ________
+Hubungan dengan pasien: ________
+
+2. Riwayat kesehatan
+a. Keluhan utama (dari percakapan): Batuk sejak tiga minggu
+b. Riwayat penyakit sekarang (dari percakapan): Tidak disebutkan dalam percakapan.
+c. Riwayat penyakit dahulu (dari percakapan): Tidak disebutkan dalam percakapan.
+d. Riwayat penyakit keluarga dan lingkungan (dari percakapan): Tidak disebutkan dalam percakapan.
+
+3. Pola kebiasaan sehari-hari
+(Format asli memisahkan "Sebelum MRS" dan "Saat MRS". Pemilahan itu dilakukan perawat.)
+Personal hygiene (kebersihan diri) (dari percakapan): Tidak disebutkan dalam percakapan.
+Aktivitas / ketergantungan (dari percakapan): Tidak disebutkan dalam percakapan.
+Pola nutrisi / metabolisme (dari percakapan): Tidak disebutkan dalam percakapan.
+Eliminasi (dari percakapan): Tidak disebutkan dalam percakapan.
+Istirahat / tidur (dari percakapan): Tidak disebutkan dalam percakapan.
+Kebiasaan merokok / alkohol (dari percakapan): Tidak disebutkan dalam percakapan.
+
+4. Pemeriksaan fisik
+(Hasil pengamatan langsung perawat, bukan dari percakapan; Diisi perawat.)
+a. Keadaan umum: ________
+b. Tekanan darah: ________
+c. Frekuensi nadi: ________
+d. Frekuensi napas: ________
+e. Suhu tubuh: ________
+f. Kesadaran dan GCS: ________
+
+5. Pemeriksaan head to toe
+(Diisi perawat.)
+a. Kepala (rambut, wajah, hidung, telinga, gigi dan mulut): ________
+b. Leher: ________
+c. Dada (jantung, paru-paru): ________
+d. Abdomen: ________
+e. Genetalia dan rektum: ________
+f. Ekstremitas: ________
+
+6. Terapi obat
+(Hanya obat yang disebut pasien sudah digunakan; terapi yang diresepkan diisi perawat.)
+Obat yang sudah digunakan (menurut pasien) (dari percakapan): Tidak disebutkan dalam percakapan.
+Terapi dari ruangan / dokter: ________
+
+7. Pemeriksaan penunjang
+(Diisi perawat.)
+Kolom: No | Pemeriksaan | Hasil | Nilai rujukan | Satuan
+Baris 1
+  No: ________
+  Pemeriksaan: ________
+  Hasil: ________
+  Nilai rujukan: ________
+  Satuan: ________
+
+Analisa data
+(DS dari pernyataan pasien; DO, etiologi, dan masalah Diisi perawat.)
+Kolom: No | Data | Etiologi | Masalah
+Baris 1
+  No: 1
+  Data: DS (dari percakapan):
+- Batuk berdahak
+- Tidak sesak
+DO: ________
+  Etiologi: ________
+  Masalah: ________
+
+Diagnosa keperawatan
+(Ditetapkan perawat. Tidak disusun otomatis oleh AI.)
+Kolom: No | Tanggal | Diagnosa keperawatan
+Baris 1
+  No: ________
+  Tanggal: ________
+  Diagnosa keperawatan: ________
+
+Perencanaan keperawatan
+(Ditetapkan perawat. Tidak disusun otomatis oleh AI.)
+Kolom: No | Diagnosis keperawatan | Tujuan dan kriteria hasil | Intervensi (tindakan) | Rasional
+Baris 1
+  No: ________
+  Diagnosis keperawatan: ________
+  Tujuan dan kriteria hasil: ________
+  Intervensi (tindakan): ________
+  Rasional: ________
+
+Tindakan keperawatan (implementasi)
+(Diisi perawat.)
+Kolom: No | No. Dx | Tgl/jam | Implementasi | Respon | Nama dan paraf
+Baris 1
+  No: ________
+  No. Dx: ________
+  Tgl/jam: ________
+  Implementasi: ________
+  Respon: ________
+  Nama dan paraf: ________
+
+Evaluasi keperawatan (SOAP)
+(Diisi perawat.)
+Kolom: No | No. Dx | Tgl/jam | Evaluasi (S, O, A, P) | Nama dan paraf
+Baris 1
+  No: ________
+  No. Dx: ________
+  Tgl/jam: ________
+  Evaluasi (S, O, A, P): ________
+  Nama dan paraf: ________
+
+Kelengkapan wawancara
+(Daftar topik yang belum ditanyakan; bukan penilaian klinis.)
+Belum tergali dalam percakapan (dari percakapan): - Eliminasi
+
+=== BAGIAN C. TRANSKRIP ASLI (HASIL STT PER PEMBICARA) ===
+(Tidak diringkas dan tidak diperbaiki AI; menjadi acuan bila berbeda dengan bagian di atas.)
+Perawat: Keluhannya apa?
+Pasien: Batuk sudah tiga minggu.
+
+=== LAMPIRAN. DATA PROSES ===
+Durasi audio: 61.5 dtk
+STT: 7 kata, 2 segmen, diproses 4.2 dtk
+Ringkasan AI (Penyedia Uji): 12 kata, diproses 3.1 dtk
+Rasio ringkasan/STT: 171%
+Pembicara terdeteksi AssemblyAI: 2
+(Catatan: draf ini dibuat otomatis dan perlu diverifikasi oleh dokter sebelum digunakan sebagai dasar tindakan medis.)

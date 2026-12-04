@@ -28,6 +28,27 @@ export const RESOURCES = {
       { name: 'active', type: 'bool', default: true },
     ],
   },
+  // Basis pengetahuan RAG (K-040): panduan UMUM yang dibaca semua pengguna
+  // yang masuk, jadi TIDAK boleh berisi data pasien/identitas. Tabel hanya
+  // memuat teks rujukan; web/app membacanya lewat RLS (hanya yang active).
+  rag_documents: {
+    label: 'Basis pengetahuan RAG',
+    group: 'Konten',
+    mode: 'crud',
+    pk: 'id',
+    order: 'updated_at.desc',
+    search: ['title', 'keywords', 'body'],
+    list: ['title', 'scope', 'active', 'updated_at'],
+    touch: 'updated_at',
+    columns: [
+      text('title', { required: true, max: 120 }),
+      { name: 'scope', type: 'select', options: ['all', 'perawat', 'dokter'], default: 'all', hint: 'all = semua peran; perawat/dokter = hanya profil itu' },
+      { name: 'body', type: 'textarea', required: true, max: 6000, hint: 'Panduan umum saja. DILARANG memuat data pasien, identitas, diagnosis, atau dosis obat.' },
+      text('keywords', { max: 300, hint: 'kata kunci tambahan untuk pencarian, dipisah spasi' }),
+      text('source', { max: 300, hint: 'sumber rujukan (mis. WHO, Permenkes) agar dapat ditelusuri' }),
+      { name: 'active', type: 'bool', default: true },
+    ],
+  },
   profiles: {
     label: 'Profil pengguna',
     group: 'Pengguna',

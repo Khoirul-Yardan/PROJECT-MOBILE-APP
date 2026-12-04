@@ -1,7 +1,9 @@
 import { Agent } from '@mastra/core/agent';
 import { agentTools } from '../tools/ai-hub.ts';
 
+// Urutan pertama = bawaan. Seri 2.5 ditolak Google untuk kunci baru (404).
 export const models = [
+  { id: 'google/gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash Lite' },
   { id: 'google/gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
   { id: 'google/gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash Lite' },
   { id: 'google/gemini-2.5-pro', label: 'Gemini 2.5 Pro' },

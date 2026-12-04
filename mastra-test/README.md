@@ -1,6 +1,6 @@
 # Mastra Test (Gemini)
 
-Agent contoh untuk Chat AI Hub dengan tools kalkulator/waktu. Setup baru memakai satu kode koneksi dan token agent; key Google contoh ini berada di server pemilik. Provider untuk agent pihak ketiga bebas melalui adapter yang sama. Rute BYOK lama tetap didukung.
+Agent contoh untuk Chat NAWALA dengan tools kalkulator/waktu. Setup baru memakai satu kode koneksi dan token agent; key Google contoh ini berada di server pemilik. Provider untuk agent pihak ketiga bebas melalui adapter yang sama. Rute BYOK lama tetap didukung.
 
 Panduan pengguna, adapter untuk agent yang sudah ada, pembuatan kode, dan batas keamanan: [Koneksi Mastra](../docs/MASTRA-KONEKSI.md).
 

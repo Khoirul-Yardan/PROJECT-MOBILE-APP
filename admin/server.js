@@ -1,4 +1,4 @@
-// AI Hub — Panel Admin (backend). Tanpa dependensi npm: node:http + fetch.
+// NAWALA — Panel Admin (backend). Tanpa dependensi npm: node:http + fetch.
 //
 // Peran: satu-satunya pemegang SUPABASE_SERVICE_KEY. Browser admin hanya bicara
 // ke API ini (cookie sesi), dan API ini yang bicara ke Supabase. Lihat
@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 import * as sb from './lib/supabase.js';
 import * as auth from './lib/auth.js';
+import { keysApi } from './lib/shared-keys.js';
 import { RESOURCES, cleanPayload, selectList, publicSchema } from './lib/resources.js';
 
 const PORT = Number(process.env.PORT || 8095);
@@ -103,6 +104,13 @@ async function api(req, res, url, session) {
     catch { throw new HttpError(404, 'File schema-admin.sql tidak ditemukan di container'); }
   }
 
+  // ---- kunci AI bawaan (K-042) --------------------------------------------
+  if (parts[0] === 'keys') {
+    const out = await keysApi(m, parts[1], body);
+    if (out.audit) await audit(req, session, out.audit, 'shared_ai_keys', out.target, { fields: out.fields });
+    return send(res, out.status, out.body);
+  }
+
   // ---- status sistem (web, relay, supabase, tabel) -----------------------
   if (parts[0] === 'status' && m === 'GET') {
     const t0 = Date.now();
@@ -110,7 +118,7 @@ async function api(req, res, url, session) {
     try { await sb.count('profiles'); supa.ms = Date.now() - t0; } catch (e) { supa = { ok: false, error: e.message }; }
     const [web, relay] = await Promise.all([probe(`${WEB_URL}/`), probe(`${RELAY_URL}/`)]);
     const tables = {};
-    await Promise.all(['app_settings', 'announcements', 'admin_audit_log']
+    await Promise.all(['app_settings', 'announcements', 'admin_audit_log', 'rag_documents', 'shared_ai_keys', 'shared_ai_usage']
       .map(async (t) => { tables[t] = await sb.tableExists(t); }));
     return send(res, 200, {
       supabase: { ...supa, url: sb.supabaseUrl() }, web: { ...web, url: WEB_URL }, relay: { ...relay, url: RELAY_URL },

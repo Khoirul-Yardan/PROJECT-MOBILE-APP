@@ -1,10 +1,10 @@
-# AGENTS.md — AI Hub (Proyek Akhir D3 PENS Lamongan)
+# AGENTS.md — NAWALA (Proyek Akhir D3 PENS Lamongan)
 
 Dibaca oleh **Codex CLI** dan **Claude Code** (`CLAUDE.md` mengimpor file ini). Satu sumber aturan untuk keduanya.
 
 ## 1. Proyek dalam 5 baris
 
-- **AI Hub**: aplikasi Android hybrid. Shell Flutter tipis (`app/`) memuat satu WebView persisten yang menyajikan SPA vanilla JS (`web/public/`, nginx di Docker/Fly).
+- **NAWALA**: aplikasi Android hybrid. Shell Flutter tipis (`app/`) memuat satu WebView persisten yang menyajikan SPA vanilla JS (`web/public/`, nginx di Docker/Fly).
 - Native hanya untuk yang butuh OS: mikrofon/STT (Bot BPJS, Anamnesis Terpandu), TTS native, VPN, secure storage.
 - Backend tunggal: Supabase (Auth, Postgres + RLS, Realtime). Tidak ada server AI perantara; API key milik pengguna (BYOK, AES-GCM).
 - Inti akademik: **otomatisasi dokumentasi percakapan perawat-pasien** (STT + diarization + LLM) sebagai **pendukung verifikasi diagnosis oleh dokter**.

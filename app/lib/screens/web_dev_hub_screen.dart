@@ -22,7 +22,7 @@ class WebDevHubScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final hub = WebHubConfig.baseUrl;
     return Scaffold(
-      appBar: AppBar(title: const Text('AI Hub — mode browser')),
+      appBar: AppBar(title: const Text('NAWALA — mode browser')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),

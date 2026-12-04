@@ -4,6 +4,10 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
+    # Teks dikompres agar pembukaan di sinyal lemah lebih cepat.
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
     # The Flutter WebView is a different origin than this container, and
     # the JS bridge only trusts messages it receives directly inside the
     # WebView (not cross-origin postMessage) — CORS here just lets the page

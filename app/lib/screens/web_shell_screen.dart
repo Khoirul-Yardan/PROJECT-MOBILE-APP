@@ -11,6 +11,7 @@ import '../services/supabase_service.dart';
 import '../services/vpn_config_service.dart';
 import '../services/vpn_tunnel_service.dart';
 import '../services/web_hub_config.dart';
+import '../services/bpjs_laporan_pdf.dart';
 import '../services/bpjs_service.dart';
 import 'anamnesis_terpandu_screen.dart';
 import 'bot_bpjs_screen.dart';
@@ -115,8 +116,7 @@ class _WebShellScreenState extends State<WebShellScreen> {
             if (id != null) {
               await _reply(id, {
                 'connected': false,
-                'message':
-                    'Tunnel nyata baru tersedia untuk WireGuard/OpenVPN. SSH masih tersimpan sebagai konfigurasi saja — pakai Terminal untuk akses SSH langsung.',
+                'message': 'Tunnel nyata baru tersedia untuk WireGuard/OpenVPN. SSH masih tersimpan sebagai konfigurasi saja — pakai Terminal untuk akses SSH langsung.',
               });
             }
             return;
@@ -124,7 +124,9 @@ class _WebShellScreenState extends State<WebShellScreen> {
           await VpnTunnelService.connect(config);
           if (id != null) await _reply(id, {'connected': true});
         } catch (e) {
-          if (id != null) await _reply(id, {'connected': false, 'message': e.toString()});
+          if (id != null) {
+            await _reply(id, {'connected': false, 'message': e.toString()});
+          }
         }
         return;
 
@@ -150,9 +152,12 @@ class _WebShellScreenState extends State<WebShellScreen> {
       case 'http_relay':
         try {
           final url = Uri.parse(payload['url'] as String);
-          final method = (payload['method'] as String?)?.toUpperCase() ?? 'POST';
+          final method =
+              (payload['method'] as String?)?.toUpperCase() ?? 'POST';
           final rawHeaders = (payload['headers'] as Map?) ?? {};
-          final headers = rawHeaders.map((k, v) => MapEntry(k.toString(), v.toString()));
+          final headers = rawHeaders.map(
+            (k, v) => MapEntry(k.toString(), v.toString()),
+          );
           final body = payload['body'] as String?;
           final http.Response resp = method == 'GET'
               ? await http.get(url, headers: headers)
@@ -166,7 +171,11 @@ class _WebShellScreenState extends State<WebShellScreen> {
           // losing the detail); ai.js needs the actual failure reason to
           // show the user, same pattern as vpn_connect's failure reply.
           if (id != null) {
-            await _reply(id, {'status': 0, 'body': '', 'message': e.toString()});
+            await _reply(id, {
+              'status': 0,
+              'body': '',
+              'message': e.toString(),
+            });
           }
         }
         return;
@@ -181,16 +190,29 @@ class _WebShellScreenState extends State<WebShellScreen> {
           final dokterNama = payload['dokterNama'] as String? ?? 'Dokter';
           final dokterInstansi = payload['dokterInstansi'] as String?;
           final pasienNama = payload['pasienNama'] as String? ?? 'Pasien';
-          final createdAt = DateTime.tryParse(payload['createdAt'] as String? ?? '') ?? DateTime.now();
-          final structured = Map<String, dynamic>.from(payload['structured'] as Map? ?? {});
+          final createdAt =
+              DateTime.tryParse(payload['createdAt'] as String? ?? '') ??
+              DateTime.now();
+          final structured = Map<String, dynamic>.from(
+            payload['structured'] as Map? ?? {},
+          );
           final transcript = ((payload['transcript'] as List?) ?? [])
               .map((e) => Map<String, dynamic>.from(e as Map))
-              .map((e) => {'speaker': '${e['speaker']}', 'text': '${e['text']}'})
+              .map(
+                (e) => {'speaker': '${e['speaker']}', 'text': '${e['text']}'},
+              )
               .toList();
           final comparison = payload['comparison'] is Map
               ? Map<String, dynamic>.from(payload['comparison'] as Map)
               : null;
-          final bytes = format == 'docx'
+          final bytes = format == 'laporan'
+              // Lembar formulir asuhan keperawatan (pratinjau di Riwayat).
+              ? await BpjsLaporanPdf.build(
+                  pasienNama: pasienNama,
+                  structured: structured,
+                  transcript: transcript,
+                )
+              : format == 'docx'
               ? await BpjsExport.buildDocx(
                   dokterNama: dokterNama,
                   dokterInstansi: dokterInstansi,
@@ -212,12 +234,16 @@ class _WebShellScreenState extends State<WebShellScreen> {
           final safeName = pasienNama.replaceAll(RegExp(r'[^a-zA-Z0-9]+'), '_');
           await BpjsExport.shareFile(
             bytes: bytes,
-            filename: 'dokumentasi_bpjs_$safeName.$format',
+            filename: format == 'laporan'
+                ? 'laporan_perawat_$safeName.pdf'
+                : 'dokumentasi_bpjs_$safeName.$format',
             mimeSubject: 'Dokumentasi BPJS — $pasienNama',
           );
           if (id != null) await _reply(id, {'ok': true});
         } catch (e) {
-          if (id != null) await _reply(id, {'ok': false, 'message': e.toString()});
+          if (id != null) {
+            await _reply(id, {'ok': false, 'message': e.toString()});
+          }
         }
         return;
 
@@ -239,13 +265,21 @@ class _WebShellScreenState extends State<WebShellScreen> {
             final url = payload['url'] as String?;
             if (url == null) throw Exception('Tidak ada data gambar.');
             final resp = await http.get(Uri.parse(url));
-            if (resp.statusCode != 200) throw Exception('Gagal mengambil gambar (${resp.statusCode}).');
+            if (resp.statusCode != 200) {
+              throw Exception('Gagal mengambil gambar (${resp.statusCode}).');
+            }
             bytes = resp.bodyBytes;
           }
-          await BpjsExport.shareFile(bytes: bytes, filename: filename, mimeSubject: 'Gambar dari chat');
+          await BpjsExport.shareFile(
+            bytes: bytes,
+            filename: filename,
+            mimeSubject: 'Gambar dari chat',
+          );
           if (id != null) await _reply(id, {'ok': true});
         } catch (e) {
-          if (id != null) await _reply(id, {'ok': false, 'message': e.toString()});
+          if (id != null) {
+            await _reply(id, {'ok': false, 'message': e.toString()});
+          }
         }
         return;
 
@@ -256,10 +290,19 @@ class _WebShellScreenState extends State<WebShellScreen> {
         // text back.
         try {
           const channel = MethodChannel('aihub/file_picker');
-          final r = await channel.invokeMapMethod<String, dynamic>('pickTextFile');
-          if (id != null) await _reply(id, Map<String, dynamic>.from(r ?? {'ok': false, 'cancelled': true}));
+          final r = await channel.invokeMapMethod<String, dynamic>(
+            'pickTextFile',
+          );
+          if (id != null) {
+            await _reply(
+              id,
+              Map<String, dynamic>.from(r ?? {'ok': false, 'cancelled': true}),
+            );
+          }
         } catch (e) {
-          if (id != null) await _reply(id, {'ok': false, 'message': e.toString()});
+          if (id != null) {
+            await _reply(id, {'ok': false, 'message': e.toString()});
+          }
         }
         return;
 
@@ -278,7 +321,9 @@ class _WebShellScreenState extends State<WebShellScreen> {
           await tts.speak((payload['text'] as String?) ?? '');
           if (id != null) await _reply(id, {'ok': true});
         } catch (e) {
-          if (id != null) await _reply(id, {'ok': false, 'message': e.toString()});
+          if (id != null) {
+            await _reply(id, {'ok': false, 'message': e.toString()});
+          }
         }
         return;
 
@@ -360,7 +405,7 @@ class _WebShellScreenState extends State<WebShellScreen> {
         ),
         const SizedBox(height: 12),
         const Text(
-          'Tidak bisa memuat AI Hub',
+          'Tidak bisa memuat NAWALA',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 6),

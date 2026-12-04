@@ -182,7 +182,7 @@ export const Native = {
    * link native will fetch itself). Returns null with no native shell —
    * the caller falls back to a plain <a download> in that case.
    */
-  saveImage: ({ dataUrl, url, filename }) => call('save_image', { dataUrl, url, filename }, 30000),
+  saveImage: ({ dataUrl, url, filename }) => call('save_image', { dataUrl, url, filename }, 600000),
 
   /**
    * Builds a Bot BPJS session as a PDF or DOCX file and opens the native
@@ -199,7 +199,9 @@ export const Native = {
     call(
       'export_bpjs',
       { format, dokterNama, dokterInstansi, pasienNama, createdAt, structured, transcript, comparison },
-      30000
+      // Native membalas setelah lembar bagikan ditutup; batas pendek membuat
+      // web melapor "gagal" padahal berkasnya sudah jadi.
+      600000
     ),
 
   /**

@@ -57,7 +57,7 @@ void main() {
     // WebViewPlatform.instance registered, unlike a real device/emulator
     // run). Bot BPJS below covers what's still genuinely native/testable.
     await tester.pumpWidget(const AiHubApp());
-    expect(find.text('AI Hub'), findsOneWidget);
+    expect(find.text('NAWALA'), findsOneWidget);
     expect(
       find.text('Satu aplikasi untuk AI, agen,\nkolaborasi, dan akses aman.'),
       findsOneWidget,
@@ -97,6 +97,12 @@ void main() {
       await tester.tap(find.byTooltip('Pengujian PA'));
       await tester.pumpAndSettle();
       expect(find.text('Pengujian PA — Bot BPJS'), findsOneWidget);
+      // Formulir bertambah panjang (peserta, ukur dB, noise canceling): kolom kode tidak lagi di layar pertama.
+      await tester.scrollUntilVisible(
+        find.text('Kode rekaman, mis. S01-C0-P01'),
+        400,
+        scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first,
+      );
       expect(find.text('Kode rekaman, mis. S01-C0-P01'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Masuk ke akun terlebih dahulu.'),

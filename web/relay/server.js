@@ -23,13 +23,14 @@
 //    just works out of the box instead — the app only falls back to asking
 //    for a personal key if this key is unset (see ASSEMBLYAI-DIARIZATION.md).
 const http = require('http');
+const shared = require('./shared');
+const assembly = require('./assembly');
 
 const PORT = process.env.PORT || 8091;
 // Deliberately generous (same reasoning as the native relay's 90s timeout):
 // these are AI replies, which can legitimately take a while, especially
 // once A2A task polling (ai.js's pollA2ATask) is layered on top.
 const UPSTREAM_TIMEOUT_MS = 100000;
-const ASSEMBLYAI_BASE = 'https://api.assemblyai.com/v2';
 const ASSEMBLYAI_API_KEY = process.env.ASSEMBLYAI_API_KEY || '';
 // Set on any internet-facing deployment (e.g. Railway). The generic relay
 // fetches whatever URL the caller gives it; locally that's the point (LAN
@@ -147,58 +148,11 @@ async function handleGenericRelay(req, res) {
   }
 }
 
-// /assemblyai/upload — raw audio bytes in, straight passthrough to
-// AssemblyAI's own /v2/upload response shape out (unlike the generic relay
-// above, this is NOT JSON-wrapped: the Dart client's AssemblyAiService
-// reads it exactly like it reads a direct AssemblyAI response, just with no
-// Authorization header to supply itself).
-async function handleAssemblyAiUpload(req, res) {
-  const bytes = await readBodyBuffer(req);
-  const upstream = await withTimeout((signal) =>
-    fetch(`${ASSEMBLYAI_BASE}/upload`, {
-      method: 'POST',
-      headers: { authorization: ASSEMBLYAI_API_KEY },
-      body: bytes,
-      signal,
-    })
-  );
-  const text = await upstream.text();
-  res.writeHead(upstream.status, { 'Content-Type': 'application/json' });
-  res.end(text);
-}
-
-// /assemblyai/transcript — JSON {audio_url} in, same request AssemblyAI's
-// own /v2/transcript expects, with speaker_labels/language_code fixed here
-// (same values assemblyai_service.dart sends when calling AssemblyAI
-// directly) so a relay-backed call behaves identically to a direct one.
-async function handleAssemblyAiTranscriptCreate(req, res) {
-  const raw = (await readBodyBuffer(req)).toString('utf8');
-  const { audio_url } = JSON.parse(raw || '{}');
-  const upstream = await withTimeout((signal) =>
-    fetch(`${ASSEMBLYAI_BASE}/transcript`, {
-      method: 'POST',
-      headers: { authorization: ASSEMBLYAI_API_KEY, 'content-type': 'application/json' },
-      body: JSON.stringify({ audio_url, speaker_labels: true, speakers_expected: 2, language_code: 'id', punctuate: true, format_text: true }),
-      signal,
-    })
-  );
-  const text = await upstream.text();
-  res.writeHead(upstream.status, { 'Content-Type': 'application/json' });
-  res.end(text);
-}
-
-// /assemblyai/transcript/:id — polled repeatedly by the client; passthrough
-// of AssemblyAI's own GET /v2/transcript/:id.
-async function handleAssemblyAiTranscriptGet(req, res, id) {
-  const upstream = await withTimeout((signal) =>
-    fetch(`${ASSEMBLYAI_BASE}/transcript/${encodeURIComponent(id)}`, {
-      headers: { authorization: ASSEMBLYAI_API_KEY },
-      signal,
-    })
-  );
-  const text = await upstream.text();
-  res.writeHead(upstream.status, { 'Content-Type': 'application/json' });
-  res.end(text);
+// /assemblyai/* membalas persis bentuk AssemblyAI, jadi klien Dart membacanya
+// sama seperti panggilan langsung. Pemilihan kunci ada di assembly.js.
+function passthrough(res, out) {
+  res.writeHead(out.status, { 'Content-Type': 'application/json' });
+  res.end(out.text);
 }
 
 const server = http.createServer(async (req, res) => {
@@ -214,8 +168,16 @@ const server = http.createServer(async (req, res) => {
   const path = url.pathname;
 
   try {
+    if (path === '/shared' || path.startsWith('/shared/')) {
+      await shared.handleShared(req, res, path);
+      return;
+    }
+
     if (path.startsWith('/assemblyai/')) {
-      if (!ASSEMBLYAI_API_KEY) {
+      // Kunci dari panel admin didahulukan; env tetap sebagai cadangan.
+      const managed = await shared.assemblyKeys().catch(() => []);
+      const keys = [...managed.map((k) => k.secret), ...(ASSEMBLYAI_API_KEY ? [ASSEMBLYAI_API_KEY] : [])];
+      if (!keys.length) {
         // Distinct status from a normal upstream failure so the Dart
         // client can tell "this deployment hasn't set a shared key" apart
         // from "AssemblyAI itself rejected the request" and fall back to
@@ -223,17 +185,30 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 503, { error: 'not_configured', message: 'ASSEMBLYAI_API_KEY belum diset di server relay.' });
         return;
       }
+      // Kunci bersama hanya untuk pengguna yang login. Dibalas 503 (bukan
+      // 401) agar APK lama jatuh ke kunci pribadi, bukan gagal total.
+      const userId = await shared.userOf(req).catch(() => null);
+      if (!userId) {
+        sendJson(res, 503, { error: 'login_required', message: 'Kunci bersama memerlukan login.' });
+        return;
+      }
+      if (managed.length && path === '/assemblyai/transcript' && req.method === 'POST'
+          && !(await shared.withinLimit(userId, managed[0]))) {
+        sendJson(res, 429, { error: 'limit', message: 'Batas harian transkripsi habis.' });
+        return;
+      }
       if (path === '/assemblyai/upload' && req.method === 'POST') {
-        await handleAssemblyAiUpload(req, res);
+        passthrough(res, await assembly.upload(keys, await readBodyBuffer(req)));
         return;
       }
       if (path === '/assemblyai/transcript' && req.method === 'POST') {
-        await handleAssemblyAiTranscriptCreate(req, res);
+        const { audio_url } = JSON.parse((await readBodyBuffer(req)).toString('utf8') || '{}');
+        passthrough(res, await assembly.createTranscript(keys, audio_url));
         return;
       }
       const match = path.match(/^\/assemblyai\/transcript\/([^/]+)$/);
       if (match && req.method === 'GET') {
-        await handleAssemblyAiTranscriptGet(req, res, match[1]);
+        passthrough(res, await assembly.getTranscript(keys, match[1]));
         return;
       }
       sendJson(res, 404, { error: 'not_found' });

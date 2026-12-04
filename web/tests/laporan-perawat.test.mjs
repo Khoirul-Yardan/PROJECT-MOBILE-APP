@@ -1,0 +1,16 @@
+// node web/tests/laporan-perawat.test.mjs
+import assert from 'node:assert/strict';
+import { reportSheets, reportHtml, SAMPLE_REPORT } from '../public/laporan-perawat.js';
+
+const sheets = reportSheets(SAMPLE_REPORT);
+assert.deepEqual(sheets.map((s) => s.title), ['FORMAT ASUHAN KEPERAWATAN', '', '', 'ANALISA DATA', 'DIAGNOSA KEPERAWATAN',
+  'PERENCANAAN KEPERAWATAN', 'TINDAKAN KEPERAWATAN', 'EVALUASI KEPERAWATAN', 'LAMPIRAN (di luar formulir)']);
+// Lembar milik perawat tidak boleh terisi apa pun.
+for (const s of sheets.slice(4, 8)) assert.ok(s.blocks.every((b) => b.rows.flat().every((c) => c === '')), s.title);
+assert.deepEqual(sheets[3].blocks[0].rows[0].slice(2), ['', ''], 'etiologi dan masalah kosong');
+// Tanpa format pengkajian: tidak ada isian percakapan.
+const kosong = reportSheets({ structured: { ringkasan: 'R' }, pasienNama: 'X' });
+assert.equal(kosong.length, 8);
+assert.ok(!reportHtml(kosong).includes('class="lap-value lap-talk"'));
+assert.ok(!reportHtml(reportSheets({ structured: { pk_keluhan_utama: '<img>' } })).includes('<img>'));
+console.log('PASS laporan-perawat');

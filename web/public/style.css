@@ -432,6 +432,60 @@ button:disabled { cursor:default; }
   body { background:#fff; }
 }
 
+/* Lembar dokumen: tampil sama dengan yang disalin dan dicetak. */
+.dok-paper { margin-bottom:14px; font-size:13.5px; line-height:1.5; overflow-wrap:anywhere; }
+.dok-title { margin:0 0 8px; font-size:16px; }
+.dok-meta, .dok-text { margin:3px 0; }
+.dok-part { margin:20px 0 4px; padding-top:12px; border-top:2px solid var(--line); font-size:14px; }
+.dok-section { margin:14px 0 4px; font-size:13.5px; }
+.dok-note { margin:3px 0 6px; color:var(--ink-muted); font-size:12px; }
+.dok-field { padding:5px 0; border-bottom:1px solid var(--line); }
+.dok-label { font-weight:600; }
+.dok-source { margin-left:4px; padding:0 6px; border-radius:999px; background:var(--accent-tint); color:var(--ink); font-size:11px; font-weight:500; }
+.dok-field--blank > div:last-child { color:var(--ink-muted); }
+.dok-table-wrap { overflow-x:auto; margin:6px 0; }
+.dok-table { width:100%; border-collapse:collapse; font-size:12px; overflow-wrap:normal; }
+.dok-table th, .dok-table td { border:1px solid var(--line); padding:6px; text-align:left; vertical-align:top; min-width:64px; height:34px; }
+.dok-table th:first-child, .dok-table td:first-child { min-width:30px; width:30px; }
+@media print {
+  .dok-paper { border:0; box-shadow:none; padding:0; background:#fff; color:#000; }
+  .dok-table-wrap { overflow:visible; }
+  .dok-table th, .dok-table td { border-color:#555; min-width:0; }
+  .dok-note, .dok-field--blank > div:last-child { color:#333; }
+  .dok-table tr, .dok-field { break-inside:avoid; }
+}
+
+/* Pratinjau laporan perawat: lembar kertas seperti formulir asli, tetap putih
+   di semua tema. */
+.lap-sample-open { width:100%; margin-bottom:12px; }
+.lap-key { display:inline-block; width:14px; height:10px; border:1px solid #c9a58c; background:#fdebdd; }
+.lap-report { display:flex; flex-direction:column; gap:16px; margin-bottom:14px; }
+.lap-sheet { padding:18px 16px 22px; border:1px solid #bbb; border-radius:4px; background:#fff; color:#111; box-shadow:0 2px 10px rgba(0,0,0,.08); font-family:'Times New Roman', Tinos, serif; font-size:13.5px; line-height:1.45; overflow-wrap:anywhere; }
+.lap-sheet h3, .lap-sheet h4, .lap-sheet p { color:#111; }
+.lap-page { margin:0 0 6px; text-align:right; color:#666 !important; font-size:11px; }
+.lap-title { margin:0 0 12px; text-align:center; font-family:inherit; font-size:16px; text-transform:uppercase; }
+.lap-head { margin:14px 0 4px; font-family:inherit; font-size:14px; }
+.lap-identity { margin-bottom:10px; }
+.lap-field { display:grid; grid-template-columns:minmax(92px, 34%) auto 1fr; gap:6px; min-height:25px; padding-top:4px; border-bottom:1px dotted #777; }
+.lap-talk { background:#fdebdd; }
+.lap-value { min-width:0; }
+.lap-line { margin:3px 0; }
+.lap-table-wrap { overflow-x:auto; margin-top:6px; }
+.lap-table { width:100%; border-collapse:collapse; font-size:12.5px; overflow-wrap:normal; }
+.lap-table th, .lap-table td { border:1px solid #444; padding:5px 6px; vertical-align:top; text-align:left; min-width:70px; height:34px; }
+.lap-table th { text-align:center; text-transform:uppercase; font-size:11.5px; }
+.lap-table th:first-child, .lap-table td:first-child { min-width:26px; width:26px; }
+.lap-table td.lap-talk { min-width:150px; }
+@media print {
+  .lap-report { display:block; }
+  .lap-sheet { border:0; box-shadow:none; padding:0; break-after:page; }
+  .lap-sheet:last-child { break-after:auto; }
+  .lap-table-wrap { overflow:visible; }
+  .lap-table th, .lap-table td { min-width:0; }
+  .lap-table td.lap-talk { min-width:0; }
+  .lap-talk, .lap-key { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+
 /* Papan Komunikasi — big touch targets for patients with limited motor control. */
 .pk-tabs { display:flex; gap:8px; margin:0 0 16px; }
 .pk-tab { flex:1; min-height:44px; padding:8px 12px; border:1px solid var(--line-strong); border-radius:var(--radius-sm); background:var(--surface); font-weight:600; font-size:13px; }
@@ -477,3 +531,17 @@ button:disabled { cursor:default; }
 .chat-progress-time { font:11px/1.8 var(--mono); color:var(--ink-muted); flex-shrink:0; }
 @keyframes chat-pulse { 0%,70%,100% { transform:translateY(0); opacity:.45; } 35% { transform:translateY(-3px); opacity:1; } }
 @media(prefers-reduced-motion:reduce) { .chat-progress-mark i { animation:none; opacity:1; } }
+
+/* RAG / Basis Pengetahuan */
+.rag-profiles { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-bottom:14px; }
+button.rag-profile { display:flex; flex-direction:column; gap:6px; align-items:flex-start; justify-content:flex-start; text-align:left; padding:16px; }
+.rag-profile[aria-pressed="true"] { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-tint); }
+.rag-pick { font-size:12px; font-weight:600; color:var(--accent); }
+.rag-doc { margin-bottom:8px; padding:14px 16px; }
+.rag-doc summary { cursor:pointer; font-weight:600; }
+.rag-doc p { margin:10px 0 0; white-space:pre-line; }
+.rag-bar { display:flex; align-items:center; gap:8px; margin-top:10px; flex-shrink:0; }
+.rag-bar select { flex:1; min-height:36px; padding:6px 12px; font-size:13px; font-weight:600; border-radius:999px; }
+.rag-manage { width:auto; flex-shrink:0; white-space:nowrap; min-height:36px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink-muted); font-size:12px; font-weight:600; }
+.rag-bar + .chat-input-row { margin-top:6px; }
+.rag-refs { display:block; margin-top:6px; font-size:11px; opacity:.75; }

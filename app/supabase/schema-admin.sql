@@ -144,3 +144,70 @@ end $$;
 insert into public.app_settings (key, value, is_public)
 values ('maintenance', '{"enabled": false, "message": "", "starts_at": null, "ends_at": null, "block": true}'::jsonb, true)
 on conflict (key) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- rag_documents — dokumen basis pengetahuan RAG yang dikelola admin (K-040).
+-- Isi = panduan UMUM, bukan data pasien. Pengguna yang masuk hanya boleh
+-- MEMBACA baris active; tulis hanya lewat service_role (panel admin).
+-- ---------------------------------------------------------------------------
+create table if not exists public.rag_documents (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(title) between 1 and 120),
+  scope text not null default 'all' check (scope in ('all', 'perawat', 'dokter')),
+  body text not null check (char_length(body) between 1 and 6000),
+  keywords text not null default '' check (char_length(keywords) <= 300),
+  source text not null default '' check (char_length(source) <= 300),
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists rag_documents_active_idx on public.rag_documents (active, scope);
+
+alter table public.rag_documents enable row level security;
+drop policy if exists "Read active rag documents" on public.rag_documents;
+create policy "Read active rag documents"
+  on public.rag_documents for select
+  using (active and auth.role() = 'authenticated');
+
+-- ---------------------------------------------------------------------------
+-- shared_ai_keys — kunci AssemblyAI/AI bawaan yang diisi admin (K-042).
+-- RLS aktif TANPA policy: pengguna aplikasi tidak bisa membaca apa pun.
+-- Hanya service_role (panel admin dan relay) yang mengaksesnya. Kunci disimpan
+-- terenkripsi AES-256-GCM dengan SHARED_KEY_SECRET milik server.
+-- ---------------------------------------------------------------------------
+create table if not exists public.shared_ai_keys (
+  id uuid primary key default gen_random_uuid(),
+  label text not null check (char_length(label) between 1 and 60),
+  format text not null check (format in ('assemblyai', 'openai', 'gemini', 'anthropic')),
+  endpoint text not null default '',
+  model text not null default '',
+  encrypted_key text not null,
+  last4 text not null default '',
+  daily_limit int not null default 50 check (daily_limit between 1 and 10000),
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.shared_ai_keys enable row level security;
+revoke all on public.shared_ai_keys from anon, authenticated;
+
+create table if not exists public.shared_ai_usage (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  key_id uuid not null references public.shared_ai_keys (id) on delete cascade,
+  day date not null default current_date,
+  used int not null default 0,
+  primary key (user_id, key_id, day)
+);
+alter table public.shared_ai_usage enable row level security;
+revoke all on public.shared_ai_usage from anon, authenticated;
+
+create or replace function public.bump_shared_usage(p_user uuid, p_key uuid)
+returns int language sql security definer set search_path = public as $$
+  insert into shared_ai_usage (user_id, key_id, day, used)
+  values (p_user, p_key, current_date, 1)
+  on conflict (user_id, key_id, day) do update set used = shared_ai_usage.used + 1
+  returning used;
+$$;
+revoke all on function public.bump_shared_usage(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.bump_shared_usage(uuid, uuid) to service_role;

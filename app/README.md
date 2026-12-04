@@ -1,4 +1,4 @@
-# AI Hub
+# NAWALA
 
 A hybrid app: a thin native Flutter shell wraps almost the entire UI, served
 from the `../web/` Docker container inside a single persistent WebView. The

@@ -8,6 +8,8 @@ import { Native } from '../bridge.js';
 import { MEDICAL_SYSTEM_PROMPT } from '../providers.js';
 import { skillsFor, providerSkills } from '../skills.js';
 import { showChatProgress } from '../chat-progress.js';
+import { ragForMessage, listProfiles, getPrefs, setEnabled, setActive } from '../rag.js';
+import { extractAgentAction, looksLikeTranscript, chooseTranscriptAction } from '../agent-actions.js';
 
 // Telegram-style skill commands: type "/" as the first character, or tap
 // the skill button next to the input, to get the same picker. What it lists
@@ -69,6 +71,10 @@ export default async function render(root) {
       <p id="model-notice" class="model-notice" role="status" aria-live="polite" hidden></p>
       <div id="messages" class="chat-scroll" role="log" aria-label="Pesan" aria-live="polite"></div>
       <div id="skill-menu" class="skill-menu hidden"></div>
+      <div class="rag-bar" role="group" aria-label="Basis pengetahuan">
+        <select id="rag-profile" aria-label="Profil RAG"></select>
+        <button id="rag-manage" class="rag-manage" type="button" aria-label="Lihat isi basis pengetahuan">Lihat isi</button>
+      </div>
       <div class="chat-input-row">
         <button id="skill-btn" class="icon-btn" aria-label="Skills">/</button>
         <textarea id="input" aria-label="Pesan" rows="1" placeholder="Tulis pesan…" enterkeyhint="enter"></textarea>
@@ -80,6 +86,18 @@ export default async function render(root) {
   el.querySelector('#manage-provider').onclick = () => navigate('/settings/apikeys');
   el.querySelector('#chat-history').onclick = () => navigate('/history');
   el.querySelector('#new-session').onclick = () => startNewSession();
+  const ragSelect = el.querySelector('#rag-profile');
+  el.querySelector('#rag-manage').onclick = () => navigate('/settings/rag');
+  (async () => {
+    const [profiles, prefs] = await Promise.all([listProfiles(), getPrefs()]);
+    ragSelect.innerHTML = '<option value="__off">RAG mati</option>'
+      + profiles.map((p) => `<option value="${escapeHtml(p.id)}">RAG · ${escapeHtml(p.name)}</option>`).join('');
+    ragSelect.value = prefs.enabled ? (profiles.some((p) => p.id === prefs.active) ? prefs.active : profiles[0].id) : '__off';
+    ragSelect.onchange = async () => {
+      if (ragSelect.value === '__off') await setEnabled(false);
+      else { await setEnabled(true); await setActive(ragSelect.value); }
+    };
+  })().catch(() => { el.querySelector('.rag-bar').hidden = true; });
 
   const titleEl = el.querySelector('#chat-title');
   const pickerEl = el.querySelector('#picker');
@@ -407,7 +425,7 @@ export default async function render(root) {
     document.body.appendChild(overlay);
   }
 
-  function bubble(text, fromMe, { isError = false } = {}) {
+  function bubble(text, fromMe, { isError = false, ragSources = [], ragProfile = '' } = {}) {
     const cls = fromMe ? 'me' : isError ? 'them error' : 'them';
     // Agent/AI replies often come back as literal Markdown (**bold**, "- "
     // bullets) — an LLM writing for a chat UI, not knowing this one didn't
@@ -415,7 +433,11 @@ export default async function render(root) {
     // need this (they rarely type Markdown on purpose), kept as plain
     // escaped text.
     const content = fromMe ? escapeHtml(text) : formatMarkdownLite(text);
-    return h(`<div class="bubble ${cls}"><span>${content}</span></div>`);
+    // Rujukan RAG ditampilkan terpisah (tidak ikut tersimpan/dikirim ulang) agar bisa diaudit.
+    const refs = ragSources.length
+      ? `<small class="rag-refs">Rujukan${ragProfile ? ` · profil ${escapeHtml(ragProfile)}` : ''}: ${ragSources.map((r) => `<span title="${escapeHtml(r.source ?? '')}">[${r.label}] ${escapeHtml(r.title)}</span>`).join('; ')}</small>`
+      : '';
+    return h(`<div class="bubble ${cls}"><span>${content}</span>${refs}</div>`);
   }
 
   function escapeHtml(s) {
@@ -555,10 +577,17 @@ export default async function render(root) {
   }
 
   async function send() {
-    const text = inputEl.value.trim();
+    let text = inputEl.value.trim();
     if (!text || sending || !entry) return;
-    inputEl.value = '';
     hideSkillMenu();
+    // Transkrip yang ditempel ke agent Mastra: tanya dulu mau diapakan, supaya
+    // pengguna tidak menebak apa yang akan dilakukan agent.
+    if (entry.format === 'mastra-agent' && looksLikeTranscript(text)) {
+      const chosen = await chooseTranscriptAction(text);
+      if (chosen === null) return; // dibatalkan: teks tetap di kotak pesan
+      text = chosen;
+    }
+    inputEl.value = '';
 
     // Only our own 3 meta-commands get intercepted locally — anything else
     // starting with "/" (including an agent-skill command like "/web ..."
@@ -587,9 +616,16 @@ export default async function render(root) {
       const systemPrompt = systemPromptByEntry.get(entry.id)
         || (entry.id === 'groq' || /api\.groq\.com/.test(entry.endpoint || '') ? MEDICAL_SYSTEM_PROMPT : undefined);
       const history = list.filter((m) => !m.isError && !m.local).map((m) => ({ role: m.fromMe ? 'user' : 'assistant', text: m.text }));
+      // RAG: gaya jawab peran + kutipan rujukan bawaan. Tidak pernah menghalangi chat.
+      // Pertanyaan lanjutan yang pendek ("lalu dicatat bagaimana?") dicari
+      // bersama pertanyaan sebelumnya supaya rujukannya tidak meleset.
+      const asked = history.filter((m) => m.role === 'user');
+      const ragQuery = text.split(/\s+/).length < 6 && asked.length > 1 ? `${asked[asked.length - 2].text} ${text}` : text;
+      const rag = await ragForMessage(ragQuery);
+      const systemText = [rag.system, systemPrompt].filter(Boolean).join('\n\n');
       const reply = await sendChat(
         requestEntry,
-        systemPrompt ? [{ role: 'system', text: systemPrompt }, ...history] : history,
+        systemText ? [{ role: 'system', text: systemText }, ...history] : history,
         { tools: activeTools(requestEntry), onModelChange(result) {
           if (disposed) return;
           updateModel();
@@ -606,8 +642,16 @@ export default async function render(root) {
           noticeEl.textContent = `Kunci sebelumnya kena limit — otomatis dialihkan ke kunci "${newSlotLabel}".`;
         } }
       );
-      list.push({ text: reply, fromMe: false });
-      saveMessage(requestEntry.id, requestEntry.label, sessionId, 'assistant', reply);
+      // Penanda navigasi agent Mastra dibuang dari teks, lalu halaman dibuka bila rutenya diizinkan.
+      const action = requestEntry.format === 'mastra-agent' ? extractAgentAction(reply) : { text: reply, route: null };
+      list.push({ text: action.text, fromMe: false, ragSources: rag.sources, ragProfile: rag.profile?.name });
+      saveMessage(requestEntry.id, requestEntry.label, sessionId, 'assistant', action.text);
+      if (action.route) {
+        setTimeout(() => {
+          if (disposed || entry?.id !== requestEntry.id) return;
+          navigate(action.route);
+        }, 1200);
+      }
     } catch (e) {
       list.push({ text: e.message, fromMe: false, isError: true });
     } finally {

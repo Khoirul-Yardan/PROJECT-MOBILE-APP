@@ -11,6 +11,8 @@ import {
   watchKomunikasi,
 } from '../db.js';
 import { Native } from '../bridge.js';
+import { buildBlocks, toPlainText, comparisonLines, dedupeTranscript, formatDate, SOURCE_MARK, BLANK } from '../dokumen-format.js';
+import { reportSheets, reportHtml, hasReportData, SAMPLE_REPORT } from '../laporan-perawat.js';
 
 const STATUS_LABEL = {
   recording: 'Merekam',
@@ -69,7 +71,9 @@ export default async function render(root) {
   const filterBar = h('<div class="doc-filters" role="tablist"></div>');
   const summaryEl = h('<p class="muted small" style="margin:6px 0 12px;"></p>');
   const listEl = h('<div class="list"></div>');
-  [search, filterBar, summaryEl, listEl].forEach((n) => listPage.appendChild(n));
+  const sampleBtn = h('<button type="button" class="btn btn-outline lap-sample-open">Lihat contoh laporan perawat</button>');
+  sampleBtn.onclick = () => openSample();
+  [sampleBtn, search, filterBar, summaryEl, listEl].forEach((n) => listPage.appendChild(n));
   el.appendChild(listPage);
   root.appendChild(el);
 
@@ -233,45 +237,24 @@ export default async function render(root) {
     dialog.showModal();
   }
 
-  // Same wording as BpjsExport.comparisonLines in bpjs_service.dart, so the
-  // history copy/paste text matches what the app exports.
-  function comparisonLines(c) {
-    if (!c || Object.keys(c).length === 0) return [];
-    const sec = (ms) => (ms == null ? '-' : (ms / 1000).toFixed(1) + ' dtk');
-    if (c.sumber === 'anamnesis_terpandu') {
-      return [
-        `Pertanyaan dijawab: ${c.pertanyaan_dijawab} dari ${c.pertanyaan_total}`,
-        `Jawaban lewat suara: ${c.jawaban_suara}; diketik: ${c.jawaban_diketik}; dikoreksi perawat: ${c.jawaban_dikoreksi}`,
-        `Ringkasan AI${c.llm_provider ? ' (' + c.llm_provider + ')' : ''}: ${c.llm_berhasil ? 'berhasil' : 'tidak berhasil, memakai jawaban mentah'}`,
-      ];
-    }
-    return [
-      `Durasi audio: ${sec(c.durasi_audio_ms)}`,
-      `STT: ${c.stt_kata} kata, ${c.stt_segmen} segmen, diproses ${sec(c.stt_waktu_ms)}`,
-      `Ringkasan AI${c.llm_provider ? ' (' + c.llm_provider + ')' : ''}: ${c.llm_kata} kata, diproses ${sec(c.llm_waktu_ms)}`,
-      `Rasio ringkasan/STT: ${c.rasio_ringkas}`,
-      `Pembicara terdeteksi AssemblyAI: ${c.pembicara_terdeteksi}${c.relabel_llm ? ' (dikoreksi LLM)' : ''}`,
-    ];
-  }
-
-  function buildPlainText(session, doc, transcript, kind) {
-    const structured = doc?.dokumentasi_terstruktur ?? {};
-    const lines = [
-      kind === 'anamnesis' ? 'ANAMNESIS TERPANDU (DRAF)' : 'DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN',
-      `Untuk: ${session.dokter_nama}${session.dokter_instansi ? ' (' + session.dokter_instansi + ')' : ''}`,
-      `Pasien: ${session.pasien_nama}`,
-      `Tanggal: ${fmt(session.created_at)}`,
-      '',
-      ...Object.entries(structured).map(([key, value]) => `${key.replace(/_/g, ' ').toUpperCase()}:\n${value}`),
-    ];
-    if (transcript.length > 0) {
-      lines.push('', kind === 'anamnesis' ? 'TANYA-JAWAB:' : 'HASIL STT (TRANSKRIP PER PEMBICARA):');
-      transcript.forEach((t) => lines.push(`${t.speaker}: ${t.text_segment}`));
-    }
-    const cmp = comparisonLines(doc?.perbandingan);
-    if (cmp.length > 0) lines.push('', 'ASAL DATA & PERBANDINGAN:', ...cmp);
-    lines.push('', 'Catatan: draf ini dibuat otomatis dan perlu diverifikasi oleh tenaga kesehatan sebelum digunakan sebagai dasar tindakan medis.');
-    return lines.join('\n');
+  // Dokumen yang dilihat = yang disalin, dicetak, dan diekspor.
+  function documentHtml(blocks) {
+    const multi = (t) => escapeHtml(t).replace(/\n/g, '<br>');
+    return blocks.map((b) => {
+      if (b.kind === 'title') return `<h2 class="dok-title">${escapeHtml(b.text)}</h2>`;
+      if (b.kind === 'meta') return `<p class="dok-meta"><strong>${escapeHtml(b.label)}:</strong> ${escapeHtml(b.text)}</p>`;
+      if (b.kind === 'part') return `<h3 class="dok-part">${escapeHtml(b.text)}</h3>`;
+      if (b.kind === 'section') return `<h4 class="dok-section">${escapeHtml(b.text)}</h4>`;
+      if (b.kind === 'note') return `<p class="dok-note">${escapeHtml(b.text)}</p>`;
+      if (b.kind === 'text') return `<p class="dok-text">${multi(b.text)}</p>`;
+      if (b.kind === 'field') {
+        const mark = b.fromConversation ? `<span class="dok-source">${escapeHtml(SOURCE_MARK.trim())}</span>` : '';
+        return `<div class="dok-field${b.text === BLANK ? ' dok-field--blank' : ''}"><div class="dok-label">${escapeHtml(b.label)} ${mark}</div><div>${multi(b.text)}</div></div>`;
+      }
+      return `<div class="dok-table-wrap" tabindex="0"><table class="dok-table"><thead><tr>${b.headers.map((x) => `<th>${escapeHtml(x)}</th>`).join('')}</tr></thead><tbody>${
+        b.rows.map((row) => `<tr>${b.headers.map((_, i) => `<td>${multi(row[i] || '')}</td>`).join('')}</tr>`).join('')
+      }</tbody></table></div>`;
+    }).join('');
   }
 
   function showList() {
@@ -289,7 +272,9 @@ export default async function render(root) {
       </div>
     `);
     backBar.querySelector('button').onclick = showList;
-    backBar.querySelector('[data-delete-detail]').onclick = onDelete;
+    const del = backBar.querySelector('[data-delete-detail]');
+    if (onDelete) del.onclick = onDelete;
+    else del.remove();
     detailEl.appendChild(backBar);
     return detailEl;
   }
@@ -302,6 +287,18 @@ export default async function render(root) {
     } catch (e) {
       toast('Gagal menyalin: ' + e.message);
     }
+  }
+
+  const LEGEND = '<p class="muted small no-print"><span class="lap-key"></span> Bagian berwarna diisi otomatis dari percakapan dan wajib diperiksa. '
+    + 'Garis kosong diisi perawat; AI tidak mengisi diagnosa, pemeriksaan fisik, atau perencanaan. Geser tabel ke samping bila terpotong.</p>';
+
+  function openSample() {
+    const detailEl = detailShell('Contoh laporan', null);
+    detailEl.appendChild(h('<p class="card small" role="status"><strong>CONTOH dengan data fiktif.</strong> Beginilah bentuk laporan perawat yang dihasilkan dari rekaman percakapan.</p>'));
+    detailEl.appendChild(h(LEGEND));
+    detailEl.appendChild(h(`<div class="lap-report lap-report--sample">${reportHtml(reportSheets(SAMPLE_REPORT))}</div>`));
+    el.replaceChildren(detailEl);
+    window.scrollTo(0, 0);
   }
 
   function openEntry(entry) {
@@ -353,23 +350,27 @@ export default async function render(root) {
     const session = entry.session;
     const kind = entry.kind;
     const doc = docs.get(session.id) ?? null;
-    const transcript = transcripts.get(session.id) ?? [];
-    const plainText = buildPlainText(session, doc, transcript, kind);
+    const { rows: transcript, removed } = dedupeTranscript(transcripts.get(session.id) ?? [], doc?.alur_percakapan);
     const structured = doc?.dokumentasi_terstruktur ?? {};
+    const comparison = doc?.perbandingan ?? null;
+    const blocks = buildBlocks({
+      dokterNama: session.dokter_nama,
+      dokterInstansi: session.dokter_instansi,
+      pasienNama: session.pasien_nama,
+      tanggal: formatDate(session.created_at),
+      structured,
+      transcript: transcript.map((t) => ({ speaker: t.speaker, text: t.text_segment })),
+      processLines: comparisonLines(comparison),
+      anamnesis: kind === 'anamnesis',
+      edited: comparison?.disunting_perawat === true,
+    });
+    const plainText = toPlainText(blocks);
 
     const detailEl = detailShell(session.pasien_nama, () => confirmDelete(entry, () => { renderList(); showList(); }));
 
-    const fieldsHtml = Object.entries(structured)
-      .map(([key, value]) => `
-        <div style="margin-bottom:10px;">
-          <div class="muted small" style="text-transform:capitalize;">${escapeHtml(key.replace(/_/g, ' '))}</div>
-          <div style="font-size:14px;">${escapeHtml(value)}</div>
-        </div>`)
-      .join('');
-
     const provider = doc?.perbandingan?.llm_provider || doc?.generated_by_llm_provider;
     detailEl.appendChild(h(`
-      <div class="card" style="margin-bottom:14px;">
+      <div class="card no-print" style="margin-bottom:14px;">
         <h3 style="margin-top:0;">Asal data</h3>
         <p class="small" style="margin:4px 0;"><strong>Sumber:</strong> ${KIND[kind].label} — ${kind === 'anamnesis' ? 'jawaban pasien (suara atau ketikan) atas pertanyaan standar' : 'rekaman percakapan perawat–pasien'}.</p>
         <p class="small" style="margin:4px 0;"><strong>Dibuat:</strong> ${fmt(session.created_at)} · <strong>Status:</strong> ${STATUS_LABEL[session.status] ?? escapeHtml(session.status)}</p>
@@ -377,17 +378,14 @@ export default async function render(root) {
         <p class="small muted" style="margin:4px 0;">Draf otomatis — perlu diverifikasi sebelum dipakai.</p>
       </div>`));
 
-    detailEl.appendChild(h(`
-      <div class="card" style="margin-bottom:14px;">
-        <p class="muted small" style="margin:0 0 8px;">Untuk: <strong>${escapeHtml(session.dokter_nama)}</strong>${session.dokter_instansi ? ' · ' + escapeHtml(session.dokter_instansi) : ''}</p>
-        <h3 style="margin-top:0;">${kind === 'anamnesis' ? 'Draf anamnesis' : 'Hasil 2 — Ringkasan AI'}</h3>
-        ${fieldsHtml || '<p class="muted small">Belum ada draf dokumentasi.</p>'}
-      </div>`));
+    if (removed > 0) {
+      detailEl.appendChild(h(`<p class="muted small no-print" role="status">${removed} baris transkrip yang tersimpan ganda tidak ditampilkan dan tidak ikut disalin.</p>`));
+    }
 
     const audit = doc?.perbandingan?.audit_jawaban;
     if (kind === 'anamnesis' && Array.isArray(audit) && audit.length > 0) {
       detailEl.appendChild(h(`
-        <div class="card" style="margin-bottom:14px;">
+        <div class="card no-print" style="margin-bottom:14px;">
           <h3 style="margin-top:0;">Jejak jawaban (transparansi)</h3>
           <p class="muted small" style="margin:0 0 8px;">Perbandingan hasil pengenalan suara mentah dengan jawaban akhir setelah diperiksa perawat.</p>
           ${audit.map((a, i) => `
@@ -400,22 +398,36 @@ export default async function render(root) {
         </div>`));
     }
 
-    if (transcript.length > 0) {
-      detailEl.appendChild(h(`
-        <div class="card" style="margin-bottom:14px;">
-          <h3 style="margin-top:0;">${kind === 'anamnesis' ? 'Tanya-jawab' : 'Hasil 1 — STT (per pembicara)'}</h3>
-          ${transcript.map((t) => `<p style="font-size:13px;margin:4px 0;"><strong>${escapeHtml(t.speaker)}:</strong> ${escapeHtml(t.text_segment)}</p>`).join('')}
-        </div>`));
+    // Dua tampilan hasil: dokumen teks dan lembar formulir laporan perawat.
+    const lines = transcript.map((t) => ({ speaker: t.speaker, text: t.text_segment }));
+    const docView = h(`<div><p class="muted small no-print">Isi yang disalin, dicetak, dan diekspor sebagai dokumen.</p>
+      <article class="card dok-paper">${documentHtml(blocks)}</article></div>`);
+    let reportView = null;
+    let tab = 'dokumen';
+    if (kind === 'bpjs') {
+      reportView = h(`<div hidden>${LEGEND}${hasReportData(structured) ? ''
+        : '<p class="card small no-print" role="status">Format pengkajian sesi ini belum tersusun (AI gagal atau sesi lama), jadi formulirnya masih kosong. Contoh terisi ada di halaman Dokumentasi.</p>'}
+        <div class="lap-report">${reportHtml(reportSheets({ structured, pasienNama: session.pasien_nama, transcript: lines }))}</div></div>`);
+      const tabs = h(`<div class="doc-filters no-print" role="tablist" aria-label="Bentuk hasil">
+        <button type="button" role="tab" class="pk-tab on" data-tab="dokumen" aria-selected="true">Dokumen</button>
+        <button type="button" role="tab" class="pk-tab" data-tab="laporan" aria-selected="false">Pratinjau laporan perawat</button>
+      </div>`);
+      tabs.querySelectorAll('[data-tab]').forEach((b) => {
+        b.onclick = () => {
+          tab = b.dataset.tab;
+          tabs.querySelectorAll('[data-tab]').forEach((x) => {
+            x.classList.toggle('on', x === b);
+            x.setAttribute('aria-selected', String(x === b));
+          });
+          docView.hidden = tab !== 'dokumen';
+          reportView.hidden = tab !== 'laporan';
+          detailEl.querySelector('[data-export="docx"]').hidden = tab === 'laporan';
+        };
+      });
+      detailEl.appendChild(tabs);
     }
-
-    const cmpLines = comparisonLines(doc?.perbandingan);
-    if (cmpLines.length > 0) {
-      detailEl.appendChild(h(`
-        <div class="card" style="margin-bottom:14px;">
-          <h3 style="margin-top:0;">${kind === 'anamnesis' ? 'Ringkasan proses' : 'Perbandingan STT vs Ringkasan AI'}</h3>
-          ${cmpLines.map((l) => `<p style="font-size:13px;margin:4px 0;">${escapeHtml(l)}</p>`).join('')}
-        </div>`));
-    }
+    detailEl.appendChild(docView);
+    if (reportView) detailEl.appendChild(reportView);
 
     async function markSentOnce() {
       if (session.status !== 'terkirim') {
@@ -426,7 +438,7 @@ export default async function render(root) {
     }
 
     const actionsEl = h('<div class="row no-print" style="gap:10px;flex-wrap:wrap;"></div>');
-    const copyBtn = h('<button class="btn btn-primary" style="flex:1;min-width:140px;">Salin Teks</button>');
+    const copyBtn = h('<button class="btn btn-primary" style="flex:1;min-width:140px;">Salin Dokumen</button>');
     copyBtn.onclick = () => copyAction(plainText, markSentOnce);
     actionsEl.appendChild(copyBtn);
 
@@ -440,7 +452,7 @@ export default async function render(root) {
     // PDF/DOCX as an actual file reuses the native export code through the
     // bridge — only available inside the installed app.
     for (const format of ['pdf', 'docx']) {
-      const exportBtn = h(`<button class="btn btn-outline" style="flex:1;min-width:140px;">Ekspor ${format.toUpperCase()}</button>`);
+      const exportBtn = h(`<button class="btn btn-outline" data-export="${format}" style="flex:1;min-width:140px;">Ekspor ${format.toUpperCase()}</button>`);
       exportBtn.onclick = async () => {
         if (!Native.attached) {
           toast('Ekspor file hanya tersedia di aplikasi terpasang — gunakan "Cetak / Simpan PDF" di browser.');
@@ -451,7 +463,8 @@ export default async function render(root) {
         exportBtn.textContent = 'Membuat file...';
         try {
           const result = await Native.exportBpjs({
-            format,
+            // Di tab laporan, tombol PDF menghasilkan lembar formulir.
+            format: format === 'pdf' && tab === 'laporan' ? 'laporan' : format,
             dokterNama: session.dokter_nama,
             dokterInstansi: session.dokter_instansi,
             pasienNama: session.pasien_nama,

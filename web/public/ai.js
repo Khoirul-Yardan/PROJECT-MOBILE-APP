@@ -390,7 +390,7 @@ async function callAnthropic(entry, apiKey, history, tools = []) {
 // Gateway keeps conversation state server-side per session, unlike the
 // stateless OpenAI/Anthropic/Gemini calls above which resend full history).
 async function callOpenClaw(entry, apiKey, history) {
-  const lastUser = [...history].reverse().find((m) => m.role === 'user');
+  const lastUser = lastUserWithSystem(history);
   if (!lastUser) return '(tidak ada pesan untuk dikirim)';
   const res = await selfHostedFetch(entry.endpoint, {
     method: 'POST',
@@ -409,6 +409,14 @@ async function callOpenClaw(entry, apiKey, history) {
   );
 }
 
+// OpenClaw dan A2A hanya mengirim satu pesan: pesan sistem (peran, rujukan
+// RAG, pagar tanpa diagnosis) ditempel di depannya agar tidak hilang diam-diam.
+function lastUserWithSystem(history) {
+  const last = [...history].reverse().find((m) => m.role === 'user');
+  const system = history.filter((m) => m.role === 'system').map((m) => m.text).join('\n\n');
+  return last && system ? { ...last, text: `${system}\n\nPesan pengguna:\n${last.text}` } : last;
+}
+
 // A2A (Agent2Agent protocol) — what a self-hosted Hermes Agent instance
 // speaks (`hermes gateway setup` → A2A), confirmed against a live instance:
 // JSON-RPC 2.0 over HTTP POST to the base URL, method 'message/send',
@@ -419,7 +427,7 @@ async function callOpenClaw(entry, apiKey, history) {
 // (same pattern as Gemini's entry._resolvedModel) so a reload just starts a
 // fresh context instead of carrying a stale one.
 async function callA2A(entry, apiKey, history) {
-  const lastUser = [...history].reverse().find((m) => m.role === 'user');
+  const lastUser = lastUserWithSystem(history);
   if (!lastUser) return '(tidak ada pesan untuk dikirim)';
   const message = {
     role: 'user',

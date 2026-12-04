@@ -154,7 +154,7 @@ export async function fetchAllBpjsDocuments() {
   if (!user) return [];
   const { data } = await sb
     .from('bpjs_documents')
-    .select('session_id,ringkasan,dokumentasi_terstruktur,perbandingan,generated_by_llm_provider,created_at')
+    .select('session_id,ringkasan,dokumentasi_terstruktur,alur_percakapan,perbandingan,generated_by_llm_provider,created_at')
     .order('created_at', { ascending: false });
   return data ?? [];
 }
@@ -164,7 +164,7 @@ export async function fetchAllBpjsTranscripts() {
   if (!user) return [];
   const { data } = await sb
     .from('bpjs_transcripts')
-    .select('session_id,speaker,text_segment,timestamp_offset_ms')
+    .select('session_id,speaker,text_segment,timestamp_offset_ms,created_at')
     .order('timestamp_offset_ms');
   return data ?? [];
 }

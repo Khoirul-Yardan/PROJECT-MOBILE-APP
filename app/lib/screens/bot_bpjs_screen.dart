@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +8,10 @@ import 'package:record/record.dart';
 
 import '../theme.dart';
 import '../widgets/hub_ui.dart';
+import '../services/audio_level_meter.dart';
+import '../services/bpjs_document.dart';
+import '../services/bpjs_format.dart';
+import '../services/bpjs_laporan_pdf.dart';
 import '../services/supabase_service.dart';
 import '../services/bpjs_service.dart';
 import '../services/assemblyai_service.dart';
@@ -28,13 +31,31 @@ class BotBpjsScreen extends StatefulWidget {
   State<BotBpjsScreen> createState() => _BotBpjsScreenState();
 }
 
+/// Rekaman terbaru milik [uid] di antara [paths]; milik akun lain diabaikan.
+@visibleForTesting
+String? latestPendingRecording(Iterable<String> paths, String uid) {
+  final pattern = RegExp(
+    '(^|[/\\\\])bpjs_session_${RegExp.escape(uid)}_(\\d+)\\.m4a\$',
+  );
+  String? best;
+  var bestTime = -1;
+  for (final path in paths) {
+    final time = int.tryParse(pattern.firstMatch(path)?.group(2) ?? '');
+    if (time != null && time > bestTime) {
+      best = path;
+      bestTime = time;
+    }
+  }
+  return best;
+}
+
 class _BotBpjsScreenState extends State<BotBpjsScreen> {
   _Stage _stage = _Stage.idle;
   final AudioRecorder _recorder = AudioRecorder();
   String? _recordingPath;
-  // Audio kept on-device (temp dir) only while STT has not succeeded yet, so a
-  // dropped connection doesn't cost the nurse a whole recorded interview.
-  // Deleted as soon as STT succeeds, on reset, or when a new session starts.
+  // Audio disimpan di perangkat (temp dir) sampai transkripnya benar-benar
+  // tersimpan di database, supaya perawat tidak perlu anamnesis ulang. Dihapus
+  // setelah tersimpan, saat perawat memilih membuangnya, atau setelah 24 jam.
   String? _pendingAudioPath;
   Timer? _elapsedTimer;
   Duration _elapsed = Duration.zero;
@@ -48,11 +69,23 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   String? _providerLabel;
   Map<String, dynamic>? _metrics;
   bool _relabeledByLlm = false;
-  int _view = 0; // 0 = hasil STT, 1 = ringkasan AI, 2 = perbandingan
+  int _view = 0; // 0 = transkrip, 1 = ringkasan AI, 2 = dokumen, 3 = banding
+  bool _swapping = false;
+  bool _swappedAfterDraft = false;
+  bool _aiBusy = false;
+  // Isi yang terakhir tersimpan di database, untuk mengenali suntingan perawat.
+  Map<String, dynamic> _savedDraft = {};
+  BpjsAiCredential? _credential;
   String? _errorMessage;
   String? _processingNote;
   bool _exporting = false;
   final Map<String, TextEditingController> _draftControllers = {};
+  // Pengukuran level suara nyata (K-025): dBFS dari mikrofon HP.
+  AudioLevelMeter _meter = AudioLevelMeter();
+  Timer? _meterTimer;
+  double? _level;
+  Map<String, dynamic>? _levelSummary;
+  bool _deviceNs = false;
 
   /// The draft as currently edited in the review screen — export/copy reads
   /// this instead of `_draft` directly, so a nurse's corrections are what
@@ -62,8 +95,54 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   };
 
   @override
+  void initState() {
+    super.initState();
+    _restorePendingAudio();
+  }
+
+  /// Rekaman yang belum diproses (layar ditutup / aplikasi mati) ditawarkan lagi.
+  Future<void> _restorePendingAudio() async {
+    try {
+      final uid = SupabaseService.userId;
+      if (uid == null) return;
+      final dir = await getTemporaryDirectory();
+      await _cleanupStaleAudio(dir);
+      final files = await dir.list().where((f) => f is File).toList();
+      final path = latestPendingRecording(files.map((f) => f.path), uid);
+      if (path == null || !mounted || _stage != _Stage.idle) return;
+      setState(() => _pendingAudioPath = path);
+    } catch (_) {
+      // Tanpa pemulihan pun layar tetap bisa dipakai.
+    }
+  }
+
+  Future<bool> _confirmDiscardPending() async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Rekaman belum diproses'),
+          content: const Text(
+            'Merekam baru akan menghapus rekaman sebelumnya. '
+            'Untuk memakainya, pilih Batal lalu "Proses ulang rekaman".',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Batal'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Hapus dan rekam baru'),
+            ),
+          ],
+        ),
+      ) ??
+      false;
+
+  @override
   void dispose() {
     _elapsedTimer?.cancel();
+    _meterTimer?.cancel();
     _recorder.dispose();
     for (final c in _draftControllers.values) {
       c.dispose();
@@ -71,13 +150,22 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     super.dispose();
   }
 
+  /// Mikrofon menyala begitu tombol ditekan. Nama pasien/dokter ditanyakan
+  /// SETELAH rekaman berhenti (lihat [_ensureSessionInfo]) supaya tidak ada
+  /// detik percakapan yang hilang selagi mengisi formulir.
   Future<void> _startSession() async {
+    if (_pendingAudioPath != null && !await _confirmDiscardPending()) return;
+    if (!mounted) return;
+    // Rekaman baru = sesi baru; nama pasien sebelumnya tidak boleh terbawa.
+    _patientName = null;
+    _doctorName = null;
+    _doctorInstansi = null;
+    _sessionId = null;
+    _sessionCreatedAt = null;
     setState(() {
       _stage = _Stage.listening;
       _errorMessage = null;
     });
-    // Check mic permission before asking for patient/doctor info — no point
-    // collecting that data just to hit a permission wall afterward.
     final hasPermission = await _recorder.hasPermission();
     if (!mounted) return;
     if (!hasPermission) {
@@ -87,34 +175,26 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       });
       return;
     }
-    // Ask who the patient is, and who the session is for, before recording
-    // starts — no doctor account/friendship to look up anymore: the
-    // target doctor is just a typed name (+ instansi), same as filling in
-    // a referral form by hand.
-    final patientName = await _askPatientName();
-    if (!mounted) return;
-    if (patientName == null || patientName.trim().isEmpty) {
-      setState(() => _stage = _Stage.idle);
-      return;
-    }
-    final doctorInfo = await _askDoctorInfo();
-    if (!mounted) return;
-    if (doctorInfo == null || (doctorInfo['nama'] ?? '').trim().isEmpty) {
-      setState(() => _stage = _Stage.idle);
-      return;
-    }
-    _patientName = patientName.trim();
-    _doctorName = doctorInfo['nama']!.trim();
-    _doctorInstansi = doctorInfo['instansi']?.trim();
 
     final dir = await getTemporaryDirectory();
     await _discardPendingAudio();
     await _cleanupStaleAudio(dir);
-    final path = '${dir.path}/bpjs_session_${DateTime.now().millisecondsSinceEpoch}.m4a';
+    final path =
+        '${dir.path}/bpjs_session_${SupabaseService.userId}_'
+        '${DateTime.now().millisecondsSinceEpoch}.m4a';
     try {
       // AAC/m4a: good enough quality for speech, far smaller upload than
       // raw WAV — AssemblyAI accepts it directly, no transcoding needed.
-      await _recorder.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: path);
+      // Peredam noise/gema bawaan Android hanya bila dipilih (K-025);
+      // bawaan mati supaya hasil sebanding dengan data sebelumnya.
+      await _recorder.start(
+        RecordConfig(
+          encoder: AudioEncoder.aacLc,
+          noiseSuppress: _deviceNs,
+          echoCancel: _deviceNs,
+        ),
+        path: path,
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -132,7 +212,43 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       if (!mounted) return;
       setState(() => _elapsed += const Duration(seconds: 1));
     });
+    // Level suara ASLI dari mikrofon (bukan animasi): dibaca tiap 200 ms,
+    // dipakai untuk batang level langsung dan ringkasan dBFS/Leq sesi.
+    _meter = AudioLevelMeter();
+    _level = null;
+    _meterTimer?.cancel();
+    _meterTimer = Timer.periodic(const Duration(milliseconds: 200), (_) async {
+      try {
+        final a = await _recorder.getAmplitude();
+        _meter.add(a.current);
+        if (mounted) setState(() => _level = _meter.current);
+      } catch (_) {
+        // Pembacaan level hanya tampilan; kegagalan tidak boleh menghentikan rekaman.
+      }
+    });
     setState(() => _stage = _Stage.recording);
+  }
+
+  /// Menanyakan nama pasien dan dokter tujuan bila belum terisi. false = batal.
+  Future<bool> _ensureSessionInfo() async {
+    if ((_patientName ?? '').isNotEmpty && (_doctorName ?? '').isNotEmpty) {
+      return true;
+    }
+    if (!mounted) return false;
+    final patientName = await _askPatientName();
+    if (!mounted || patientName == null || patientName.trim().isEmpty) {
+      return false;
+    }
+    final doctorInfo = await _askDoctorInfo();
+    if (!mounted ||
+        doctorInfo == null ||
+        (doctorInfo['nama'] ?? '').trim().isEmpty) {
+      return false;
+    }
+    _patientName = patientName.trim();
+    _doctorName = doctorInfo['nama']!.trim();
+    _doctorInstansi = doctorInfo['instansi']?.trim();
+    return true;
   }
 
   Future<String?> _askPatientName() {
@@ -199,7 +315,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
               'nama': namaController.text,
               'instansi': instansiController.text,
             }),
-            child: const Text('Mulai Rekam'),
+            child: const Text('Proses'),
           ),
         ],
       ),
@@ -231,7 +347,9 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
               controller: controller,
               autofocus: true,
               obscureText: true,
-              decoration: const InputDecoration(hintText: 'Tempel API key di sini'),
+              decoration: const InputDecoration(
+                hintText: 'Tempel API key di sini',
+              ),
             ),
           ],
         ),
@@ -268,7 +386,10 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
         if (apiKey == null || apiKey.isEmpty) throw _CancelledException();
         await AssemblyAiConfigService.save(apiKey);
       }
-      return AssemblyAiService.transcribeWithDiarization(audioFile, apiKey: apiKey);
+      return AssemblyAiService.transcribeWithDiarization(
+        audioFile,
+        apiKey: apiKey,
+      );
     }
   }
 
@@ -295,7 +416,9 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       await for (final f in dir.list()) {
         if (f is! File) continue;
         final name = f.uri.pathSegments.last;
-        if (!name.startsWith('bpjs_session_') || !name.endsWith('.m4a')) continue;
+        if (!name.startsWith('bpjs_session_') || !name.endsWith('.m4a')) {
+          continue;
+        }
         if ((await f.lastModified()).isBefore(cutoff)) await f.delete();
       }
     } catch (_) {
@@ -305,7 +428,9 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
 
   Future<void> _stopAndProcess() async {
     _elapsedTimer?.cancel();
+    _meterTimer?.cancel();
     final path = await _recorder.stop();
+    _levelSummary = _meter.summary();
     await _processAudio(path ?? _recordingPath);
   }
 
@@ -314,6 +439,18 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
 
   Future<void> _processAudio(String? audioPath) async {
     if (!mounted) return;
+    if (!await _ensureSessionInfo()) {
+      // Rekaman tidak hilang: disimpan sementara, bisa diproses ulang.
+      _pendingAudioPath = audioPath;
+      if (!mounted) return;
+      setState(() {
+        _stage = _Stage.idle;
+        _errorMessage =
+            'Nama pasien/dokter belum diisi.'
+            '${audioPath != null ? ' Rekaman disimpan sementara di perangkat; tekan "Proses ulang rekaman" untuk melanjutkan.' : ''}';
+      });
+      return;
+    }
     setState(() {
       _stage = _Stage.processing;
       _errorMessage = null;
@@ -339,7 +476,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       _pendingAudioPath = audioPath;
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'Butuh kunci API AssemblyAI untuk memproses rekaman.$keptNote';
+        _errorMessage =
+            'Butuh kunci API AssemblyAI untuk memproses rekaman.$keptNote';
         _stage = _Stage.idle;
       });
       return;
@@ -352,13 +490,21 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       });
       return;
     }
-    // STT succeeded: the transcript now exists, the raw audio is no longer needed.
-    _pendingAudioPath = null;
-    await _deleteAudioFile(audioPath);
+    // STT berhasil, tetapi audio baru dihapus setelah sesi tersimpan di database
+    // (lihat di bawah): jaringan lambat tidak boleh membuat rekaman hilang.
+    _pendingAudioPath = audioPath;
     _relabeledByLlm = false;
     _segments
       ..clear()
-      ..addAll(stt.segments.map((d) => {'speaker': d.speaker, 'text': d.text, 'offset': '${d.offsetMs}'}));
+      ..addAll(
+        stt.segments.map(
+          (d) => {
+            'speaker': d.speaker,
+            'text': d.text,
+            'offset': '${d.offsetMs}',
+          },
+        ),
+      );
 
     if (_segments.isEmpty) {
       if (!mounted) return;
@@ -369,40 +515,82 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       return;
     }
 
-    if (mounted) setState(() => _processingNote = 'Menyusun draf dokumentasi...');
+    if (mounted) {
+      setState(() => _processingNote = 'Menyimpan sesi ke database...');
+    }
 
-    await SupabaseService.logActivity(
-      category: 'Bots',
-      title: 'Bot BPJS — sesi direkam',
-      subtitle: 'Menyusun dokumentasi sesuai form BPJS',
-      badge: 'Info',
-    );
+    // Log aktivitas hanya pelengkap: jaringan lambat tidak boleh menahan proses.
+    try {
+      await SupabaseService.logActivity(
+        category: 'Bots',
+        title: 'Bot BPJS — sesi direkam',
+        subtitle: 'Menyusun dokumentasi sesuai form BPJS',
+        badge: 'Info',
+      ).timeout(const Duration(seconds: 10));
+    } catch (_) {}
 
-    final createdAt = DateTime.now();
-    final sessionId = await BpjsSessionRepo.createSession(
-      dokterNama: _doctorName ?? 'Dokter',
-      dokterInstansi: _doctorInstansi,
-      pasienNama: _patientName ?? 'Pasien',
-    );
+    final createdAt = _sessionCreatedAt ?? DateTime.now();
+    // Proses ulang memakai sesi yang sudah terbuat, bukan membuat sesi kedua.
+    var sessionId = _sessionId;
+    try {
+      sessionId ??= await BpjsSessionRepo.createSession(
+        dokterNama: _doctorName ?? 'Dokter',
+        dokterInstansi: _doctorInstansi,
+        pasienNama: _patientName ?? 'Pasien',
+      ).timeout(const Duration(seconds: 30));
+    } catch (_) {
+      sessionId = null;
+    }
     if (!mounted) return;
     if (sessionId == null) {
+      // Rekaman masih tersimpan (_pendingAudioPath): bisa diproses ulang.
       setState(() {
-        _errorMessage = 'Gagal membuat sesi — periksa koneksi internet dan coba lagi.';
+        _errorMessage = 'Gagal membuat sesi (koneksi ke database lambat/terputus). Rekaman disimpan sementara; tekan "Proses ulang rekaman" setelah koneksi membaik.';
         _stage = _Stage.idle;
       });
       return;
     }
     _sessionId = sessionId;
     _sessionCreatedAt = createdAt;
+    // Transkrip asli disimpan dulu (NFR-06); audio baru dihapus bila berhasil.
+    final saveError = await BpjsSessionRepo.replaceTranscript(
+      sessionId,
+      _segments,
+    );
+    if (saveError != null) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = 'Transkrip belum tersimpan.$keptNote';
+        _stage = _Stage.idle;
+      });
+      return;
+    }
+    _pendingAudioPath = null;
+    await _deleteAudioFile(audioPath);
 
-    final credential = await BpjsAiService.firstAvailableCredential();
+    if (mounted) setState(() => _processingNote = 'Mengambil koneksi AI...');
+    var credentials = const <BpjsAiCredential>[];
+    try {
+      credentials = await BpjsAiService.availableCredentials().timeout(
+        const Duration(seconds: 20),
+      );
+    } catch (_) {}
+    var credential = credentials.firstOrNull;
+    if (mounted) {
+      setState(() => _processingNote = 'Menyusun draf dokumentasi...');
+    }
 
     // AssemblyAI sometimes hears one voice on a single phone mic, which
     // used to leave every line tagged 'perawat'. Repair that case with the
     // connected LLM (it only sees text, so it judges by who asks vs
     // answers) — and say so in the metrics so the comparison stays honest.
     if (stt.speakersDetected < 2 && credential != null) {
-      if (mounted) setState(() => _processingNote = 'Suara terdeteksi satu orang — memisahkan peran dengan AI...');
+      if (mounted) {
+        setState(
+          () => _processingNote =
+              'Suara terdeteksi satu orang — memisahkan peran dengan AI...',
+        );
+      }
       final pieces = AssemblyAiService.splitIntoSentences(stt.segments);
       final labels = await BpjsAiService.relabelSpeakers(
         credential: credential,
@@ -413,58 +601,104 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
           ..clear()
           ..addAll([
             for (var i = 0; i < pieces.length; i++)
-              {'speaker': labels[i], 'text': pieces[i].text, 'offset': '${pieces[i].offsetMs}'},
+              {
+                'speaker': labels[i],
+                'text': pieces[i].text,
+                'offset': '${pieces[i].offsetMs}',
+              },
           ]);
         _relabeledByLlm = true;
       }
     }
-    if (mounted) setState(() => _processingNote = 'Menyusun draf dokumentasi...');
+    String? transcriptError;
+    if (mounted) {
+      setState(() => _processingNote = 'Menyusun draf dokumentasi...');
+    }
 
-    await BpjsSessionRepo.replaceTranscript(sessionId, _segments);
+    if (_relabeledByLlm) {
+      transcriptError = await BpjsSessionRepo.replaceTranscript(
+        sessionId,
+        _segments,
+      );
+    }
 
-    final transcriptText = _segments.map((s) => '${s['speaker']}: ${s['text']}').join('\n');
+    final transcriptText = _segments
+        .map((s) => '${s['speaker']}: ${s['text']}')
+        .join('\n');
     final llmWatch = Stopwatch()..start();
+    final generated = await BpjsAiService.generateWithFallback(
+      credentials,
+      transcriptText,
+    );
     Map<String, dynamic> draft;
-    if (credential != null) {
-      final generated = await BpjsAiService.generateDocumentation(
+    if (generated != null) {
+      credential = generated.$1;
+      draft = generated.$2;
+    } else {
+      // Ringkasan tidak diisi transkrip mentah: transkrip sudah ada di bagian
+      // tersendiri, dan menyalinnya ke sini membuat hasil tampak sudah diringkas.
+      draft = {
+        'ringkasan': 'Belum tersusun otomatis. Lihat transkrip asli.',
+        'catatan': credential == null
+            ? 'Belum ada provider/agent AI terhubung (Pengaturan → API & Agent). Susun manual oleh perawat.'
+            : 'AI tidak merespons. Susun manual oleh perawat atau tekan "Susun ulang dengan AI".',
+      };
+    }
+    _providerLabel = generated == null ? null : credential?.label;
+    // Format asuhan keperawatan (panggilan terpisah; lima kolom di atas tidak
+    // berubah dan metrik hanya menghitung lima kolom itu).
+    Map<String, String>? pengkajian;
+    if (credential != null && !draft.containsKey('catatan')) {
+      if (mounted) {
+        setState(() => _processingNote = 'Menyusun format pengkajian...');
+      }
+      pengkajian = await BpjsAiService.generatePengkajian(
         credential: credential,
         transcriptText: transcriptText,
       );
-      draft = generated ??
-          {
-            'ringkasan': _segments.map((s) => s['text']).join(' '),
-            'catatan':
-                'AI tidak merespons — ringkasan ini adalah transkrip mentah, perlu disusun manual oleh perawat.',
-          };
-      _providerLabel = credential.label;
-    } else {
-      draft = {
-        'ringkasan': _segments.map((s) => s['text']).join(' '),
-        'catatan':
-            'Belum ada provider/agent AI terhubung (Pengaturan → API & Agent) — ringkasan ini adalah transkrip mentah.',
-      };
-      _providerLabel = null;
     }
     llmWatch.stop();
-    _metrics = _buildMetrics(stt, draft, llmWatch.elapsedMilliseconds, aiUsed: credential != null && !draft.containsKey('catatan'));
+    _metrics = _buildMetrics(
+      stt,
+      draft,
+      llmWatch.elapsedMilliseconds,
+      aiUsed: credential != null && !draft.containsKey('catatan'),
+    );
     for (final c in _draftControllers.values) {
       c.dispose();
     }
+    if (pengkajian != null) draft = {...draft, ...pengkajian};
     _draftControllers
       ..clear()
-      ..addEntries(draft.entries.map((e) => MapEntry(e.key, TextEditingController(text: '${e.value}'))));
+      ..addEntries(
+        draft.entries.map(
+          (e) => MapEntry(e.key, TextEditingController(text: '${e.value}')),
+        ),
+      );
 
-    await BpjsSessionRepo.saveDocumentation(
+    _credential = credential;
+    _savedDraft = {for (final e in draft.entries) e.key: '${e.value}'};
+    final documentError = await BpjsSessionRepo.saveDocumentation(
       sessionId: sessionId,
       structured: draft,
       alurPercakapan: _segments,
       providerId: credential?.id,
       perbandingan: _metrics,
     );
-    await BpjsSessionRepo.markStatus(sessionId, 'siap_dikirim');
+    final failed = transcriptError ?? documentError;
+    if (failed == null) {
+      await BpjsSessionRepo.markStatus(sessionId, 'siap_dikirim');
+    }
 
     if (!mounted) return;
-    setState(() => _stage = _Stage.review);
+    setState(() {
+      _stage = _Stage.review;
+      if (failed != null) {
+        _errorMessage =
+            'Hasil tampil di layar tetapi belum tersimpan ($failed). '
+            'Salin atau ekspor sebelum keluar.';
+      }
+    });
     await SupabaseService.logActivity(
       category: 'Bots',
       title: 'Draf dokumentasi siap untuk $_doctorName',
@@ -473,16 +707,29 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     );
   }
 
-  static int _wordCount(String t) => t.trim().isEmpty ? 0 : t.trim().split(RegExp(r'\s+')).length;
+  static int _wordCount(String t) =>
+      t.trim().isEmpty ? 0 : t.trim().split(RegExp(r'\s+')).length;
 
   /// Numbers for the "STT mentah vs ringkasan LLM" comparison. The STT side
   /// counts what the nurse would otherwise have to read; the LLM side only
   /// counts the AI's own fields (not the fallback note), so the ratio is a
   /// fair "how much shorter is the summary" figure.
-  Map<String, dynamic> _buildMetrics(SttResult stt, Map<String, dynamic> draft, int llmMs, {required bool aiUsed}) {
+  Map<String, dynamic> _buildMetrics(
+    SttResult stt,
+    Map<String, dynamic> draft,
+    int llmMs, {
+    required bool aiUsed,
+  }) {
     final sttWords = _wordCount(_segments.map((s) => s['text']).join(' '));
-    final llmWords = _wordCount(draft.entries.where((e) => e.key != 'catatan').map((e) => '${e.value}').join(' '));
+    final llmWords = _wordCount(
+      draft.entries
+          .where((e) => e.key != 'catatan')
+          .map((e) => '${e.value}')
+          .join(' '),
+    );
     return {
+      if (_levelSummary != null) 'level_suara': _levelSummary,
+      'noise_cancel_perangkat': _deviceNs,
       'durasi_audio_ms': stt.audioDurationMs,
       'stt_waktu_ms': stt.processingMs,
       'stt_kata': sttWords,
@@ -492,7 +739,9 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       'llm_provider': aiUsed ? _providerLabel : null,
       'llm_waktu_ms': llmMs,
       'llm_kata': llmWords,
-      'rasio_ringkas': sttWords == 0 ? '-' : '${(llmWords / sttWords * 100).toStringAsFixed(0)}%',
+      'rasio_ringkas': sttWords == 0
+          ? '-'
+          : '${(llmWords / sttWords * 100).toStringAsFixed(0)}%',
       'llm_berhasil': aiUsed,
     };
   }
@@ -501,35 +750,149 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   /// nurse" rule is a heuristic; when the patient happened to speak first
   /// this is the one-tap fix, and it is persisted so history matches.
   Future<void> _swapSpeakers() async {
+    // Satu penyimpanan pada satu waktu: ketukan ganda dulu menggandakan baris.
+    if (_swapping) return;
     setState(() {
+      _swapping = true;
+      _swappedAfterDraft = !_swappedAfterDraft;
       for (final s in _segments) {
         s['speaker'] = s['speaker'] == 'perawat' ? 'pasien' : 'perawat';
       }
     });
-    if (_sessionId != null) await BpjsSessionRepo.replaceTranscript(_sessionId!, _segments);
+    String? error;
+    if (_sessionId != null) {
+      error = await BpjsSessionRepo.replaceTranscript(_sessionId!, _segments);
+    }
+    if (!mounted) return;
+    setState(() {
+      _swapping = false;
+      _errorMessage = error == null
+          ? null
+          : 'Peran sudah ditukar di layar, tetapi gagal disimpan ($error).';
+    });
   }
 
-  Future<void> _copyText() async {
-    final text = BpjsExport.plainText(
-      dokterNama: _doctorName ?? 'Dokter',
-      dokterInstansi: _doctorInstansi,
-      pasienNama: _patientName ?? 'Pasien',
-      createdAt: _sessionCreatedAt ?? DateTime.now(),
-      structured: _editedDraft,
-      transcript: _segments,
-      comparison: _metrics,
+  /// Menyimpan suntingan perawat sebagai versi baru; draf AI asli tetap ada.
+  Future<void> _saveEdits() async {
+    final id = _sessionId;
+    if (id == null) return;
+    final edited = _editedDraft;
+    final changed = [
+      for (final e in edited.entries)
+        if ('${e.value}' != '${_savedDraft[e.key] ?? ''}') e.key,
+    ];
+    if (changed.isEmpty) return;
+    final metrics = <String, dynamic>{
+      ...?_metrics,
+      'disunting_perawat': true,
+      'kolom_disunting': changed,
+    };
+    final error = await BpjsSessionRepo.saveDocumentation(
+      sessionId: id,
+      structured: edited,
+      alurPercakapan: _segments,
+      providerId: _credential?.id,
+      perbandingan: metrics,
     );
+    if (!mounted) return;
+    if (error != null) {
+      setState(() => _errorMessage = 'Suntingan belum tersimpan ($error).');
+      return;
+    }
+    setState(() {
+      _metrics = metrics;
+      _savedDraft = edited;
+    });
+  }
+
+  /// Menyusun ulang bagian yang gagal: lima kolom dan/atau format pengkajian.
+  Future<void> _retryAi() async {
+    if (_aiBusy) return;
+    setState(() => _aiBusy = true);
+    final transcriptText = _segments
+        .map((s) => '${s['speaker']}: ${s['text']}')
+        .join('\n');
+    var credential = _credential;
+    Map<String, dynamic>? five;
+    if (_draftControllers.containsKey('catatan') || credential == null) {
+      final generated = await BpjsAiService.generateWithFallback(
+        await BpjsAiService.availableCredentials(),
+        transcriptText,
+      );
+      credential = generated?.$1;
+      five = generated?.$2;
+    }
+    final format = credential == null
+        ? null
+        : await BpjsAiService.generatePengkajian(
+            credential: credential,
+            transcriptText: transcriptText,
+          );
+    if (!mounted) return;
+    setState(() {
+      _aiBusy = false;
+      _errorMessage = format == null
+          ? 'Penyusunan AI masih gagal. Periksa koneksi atau kunci di Pengaturan → API & Agent.'
+          : null;
+      if (five != null) {
+        _draftControllers.clear();
+        _credential = credential;
+        _providerLabel = credential?.label;
+        _metrics = {
+          ...?_metrics,
+          'llm_provider': credential?.label,
+          'llm_berhasil': true,
+          'disusun_ulang': true,
+        };
+      }
+      for (final e in {...?five, ...?format}.entries) {
+        _draftControllers[e.key] = TextEditingController(text: '${e.value}');
+      }
+    });
+    if (five != null || format != null) await _saveEdits();
+  }
+
+  List<DocBlock> get _documentBlocks => BpjsExport.blocks(
+    dokterNama: _doctorName ?? 'Dokter',
+    dokterInstansi: _doctorInstansi,
+    pasienNama: _patientName ?? 'Pasien',
+    createdAt: _sessionCreatedAt ?? DateTime.now(),
+    structured: _editedDraft,
+    transcript: _segments,
+    comparison: _metrics,
+  );
+
+  Future<void> _copyText() async {
+    await _saveEdits();
+    final text = BpjsDocument.toPlainText(_documentBlocks);
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
-    await _markSentAndNotify('Teks disalin — siap ditempel ke WhatsApp/Email.');
+    await _markSentAndNotify(
+      'Dokumen disalin, siap ditempel ke WhatsApp/Email.',
+    );
   }
 
   Future<void> _exportAs(String format) async {
     setState(() => _exporting = true);
     try {
+      await _saveEdits();
       final createdAt = _sessionCreatedAt ?? DateTime.now();
-      final safeName = (_patientName ?? 'pasien').replaceAll(RegExp(r'[^a-zA-Z0-9]+'), '_');
-      if (format == 'pdf') {
+      final safeName = (_patientName ?? 'pasien').replaceAll(
+        RegExp(r'[^a-zA-Z0-9]+'),
+        '_',
+      );
+      if (format == 'laporan') {
+        final bytes = await BpjsLaporanPdf.build(
+          pasienNama: _patientName ?? 'Pasien',
+          structured: _editedDraft,
+          transcript: _segments,
+        );
+        await BpjsExport.shareFile(
+          bytes: bytes,
+          filename: 'laporan_perawat_$safeName.pdf',
+          mimeSubject: 'Laporan asuhan keperawatan — $_patientName',
+        );
+      } else if (format == 'pdf') {
         final bytes = await BpjsExport.buildPdf(
           dokterNama: _doctorName ?? 'Dokter',
           dokterInstansi: _doctorInstansi,
@@ -561,7 +924,11 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
         );
       }
       if (!mounted) return;
-      await _markSentAndNotify('File ${format.toUpperCase()} siap dibagikan.');
+      await _markSentAndNotify(
+        format == 'laporan'
+            ? 'Laporan perawat siap dibuka atau dibagikan.'
+            : 'File ${format.toUpperCase()} siap dibagikan.',
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = 'Gagal membuat file: $e');
@@ -575,7 +942,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       await BpjsSessionRepo.markStatus(_sessionId!, 'terkirim');
     }
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _reset() {
@@ -600,8 +968,14 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     _errorMessage = null;
     _processingNote = null;
     _metrics = null;
+    _levelSummary = null;
+    _level = null;
     _relabeledByLlm = false;
     _view = 0;
+    _swapping = false;
+    _swappedAfterDraft = false;
+    _savedDraft = {};
+    _credential = null;
   });
 
   String get _elapsedLabel {
@@ -612,12 +986,21 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Bot BPJS'), actions: [
-      if (_stage == _Stage.idle || _stage == _Stage.denied)
-        IconButton(tooltip: 'Pengujian PA', icon: const Icon(Icons.science_outlined),
-          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => const BpjsResearchScreen()))),
-    ]),
+    appBar: AppBar(
+      title: const Text('Bot BPJS'),
+      actions: [
+        if (_stage == _Stage.idle || _stage == _Stage.denied)
+          IconButton(
+            tooltip: 'Pengujian PA',
+            icon: const Icon(Icons.science_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const BpjsResearchScreen(),
+              ),
+            ),
+          ),
+      ],
+    ),
     body: SafeArea(
       top: false,
       child: SingleChildScrollView(
@@ -635,23 +1018,44 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('ASISTEN DOKUMENTASI', style: TextStyle(fontSize: 10, letterSpacing: 1.4)),
+                          Text(
+                            'ASISTEN DOKUMENTASI',
+                            style: TextStyle(fontSize: 10, letterSpacing: 1.4),
+                          ),
                           SizedBox(height: 10),
-                          Text('Bot BPJS', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
+                          Text(
+                            'Bot BPJS',
+                            style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                           SizedBox(height: 6),
-                          Text('Nyalakan mikrofon untuk mulai mendokumentasikan sesi', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                          Text(
+                            'Nyalakan mikrofon untuk mulai mendokumentasikan sesi',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textMuted,
+                            ),
+                          ),
                         ],
                       ),
                     ),
                     SizedBox(width: 12),
-                    Icon(Icons.smart_toy_outlined, size: 48, color: AppColors.accentInk),
+                    Icon(
+                      Icons.smart_toy_outlined,
+                      size: 48,
+                      color: AppColors.accentInk,
+                    ),
                   ],
                 ),
               ),
               const SizedBox(height: 28),
               Center(
                 child: GestureDetector(
-                  onTap: (_stage == _Stage.idle || _stage == _Stage.denied) ? _startSession : null,
+                  onTap: (_stage == _Stage.idle || _stage == _Stage.denied)
+                      ? _startSession
+                      : null,
                   child: Container(
                     width: 120,
                     height: 120,
@@ -662,7 +1066,12 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                         color: AppColors.lineStrong,
                         width: 1.5,
                       ),
-                      boxShadow: const [BoxShadow(color: AppColors.lineStrong, offset: Offset(0, 4))],
+                      boxShadow: const [
+                        BoxShadow(
+                          color: AppColors.lineStrong,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
                     ),
                     child: const Icon(
                       Icons.mic_none_rounded,
@@ -680,10 +1089,40 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                     style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                   ),
                 ),
+                const SizedBox(height: 16),
+                HubCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
+                        value: _deviceNs,
+                        onChanged: (v) => setState(() => _deviceNs = v),
+                        title: const Text(
+                          'Noise canceling perangkat',
+                          style: TextStyle(fontSize: 13),
+                        ),
+                        subtitle: const Text(
+                          'Peredam noise/gema bawaan Android. Efek bergantung model HP; dicatat di data sesi.',
+                          style: TextStyle(fontSize: 11),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 if (_pendingAudioPath != null) ...[
                   const SizedBox(height: 12),
+                  const Center(
+                    child: Text(
+                      'Ada rekaman yang belum diproses. Pasien tidak perlu ditanya ulang.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   Center(
-                    child: OutlinedButton.icon(
+                    child: FilledButton.icon(
                       onPressed: _retryPending,
                       icon: const Icon(Icons.refresh_rounded),
                       label: const Text('Proses ulang rekaman'),
@@ -742,12 +1181,16 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
             else if (_stage == _Stage.listening)
               const Center(child: CircularProgressIndicator())
             else if (_stage == _Stage.recording) ...[
-              _WaveformPreview(active: true),
+              _LiveLevel(dbfs: _level),
               const SizedBox(height: 10),
               Center(
                 child: Text(
                   _elapsedLabel,
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, fontFeatures: [FontFeature.tabularFigures()]),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -832,7 +1275,11 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
               const SizedBox(height: 4),
               const Text(
                 'Periksa dan benarkan isi draf, lalu salin atau ekspor PDF/DOCX untuk dibagikan ke dokter (WhatsApp, email, dll).',
-                style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.textMuted),
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.4,
+                  color: AppColors.textMuted,
+                ),
               ),
               const SizedBox(height: 14),
               SizedBox(
@@ -848,7 +1295,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                   segments: const [
                     ButtonSegment(value: 0, label: _SegLabel('Transkrip')),
                     ButtonSegment(value: 1, label: _SegLabel('Ringkasan')),
-                    ButtonSegment(value: 2, label: _SegLabel('Banding')),
+                    ButtonSegment(value: 2, label: _SegLabel('Dokumen')),
+                    ButtonSegment(value: 3, label: _SegLabel('Banding')),
                   ],
                   selected: {_view},
                   onSelectionChanged: (v) => setState(() => _view = v.first),
@@ -865,7 +1313,16 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                   child: FilledButton.icon(
                     onPressed: _copyText,
                     icon: const Icon(Icons.copy_all_rounded, size: 18),
-                    label: const Text('Salin Teks'),
+                    label: const Text('Salin Dokumen'),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _exportAs('laporan'),
+                    icon: const Icon(Icons.assignment_outlined, size: 18),
+                    label: const Text('Laporan Perawat (formulir PDF)'),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -874,7 +1331,10 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                     Expanded(
                       child: OutlinedButton.icon(
                         onPressed: () => _exportAs('pdf'),
-                        icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                        icon: const Icon(
+                          Icons.picture_as_pdf_outlined,
+                          size: 18,
+                        ),
                         label: const Text('Ekspor PDF'),
                       ),
                     ),
@@ -907,6 +1367,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   List<Widget> _reviewBody() => switch (_view) {
     0 => _sttView(),
     1 => _aiView(),
+    2 => _documentView(),
     _ => _compareView(),
   };
 
@@ -932,16 +1393,22 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Text.rich(
-                TextSpan(children: [
-                  TextSpan(
-                    text: s['speaker'] == 'perawat' ? 'Perawat: ' : 'Pasien: ',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: s['speaker'] == 'perawat' ? AppColors.primary : AppColors.accentInk,
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: s['speaker'] == 'perawat'
+                          ? 'Perawat: '
+                          : 'Pasien: ',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: s['speaker'] == 'perawat'
+                            ? AppColors.primary
+                            : AppColors.accentInk,
+                      ),
                     ),
-                  ),
-                  TextSpan(text: s['text']),
-                ]),
+                    TextSpan(text: s['text']),
+                  ],
+                ),
                 style: const TextStyle(fontSize: 13),
               ),
             ),
@@ -951,18 +1418,54 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     Align(
       alignment: Alignment.centerLeft,
       child: TextButton.icon(
-        onPressed: _swapSpeakers,
+        onPressed: _swapping ? null : _swapSpeakers,
         icon: const Icon(Icons.swap_vert_rounded, size: 18),
-        label: const Text('Tukar peran perawat ↔ pasien'),
+        label: Text(
+          _swapping ? 'Menyimpan peran...' : 'Tukar peran perawat ↔ pasien',
+        ),
+      ),
+    ),
+    if (_swappedAfterDraft)
+      const Text(
+        'Draf disusun sebelum peran ditukar. Periksa kembali tab Ringkasan.',
+        style: TextStyle(fontSize: 11, color: AppColors.warning),
+      ),
+  ];
+
+  /// Persis isi yang disalin dan diekspor.
+  List<Widget> _documentView() => [
+    const Text(
+      'Inilah isi yang disalin atau diekspor, termasuk suntingan di tab Ringkasan.',
+      style: TextStyle(fontSize: 12, color: AppColors.textMuted),
+    ),
+    const SizedBox(height: 8),
+    HubCard(
+      child: SelectionArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [for (final b in _documentBlocks) _DocBlockView(b)],
+        ),
       ),
     ),
   ];
 
   List<Widget> _aiView() => [
     const Text(
-      'Rangkuman AI dari transkrip. Ketuk kolom untuk mengedit.',
+      'Rangkuman AI dari transkrip. Ketuk kolom untuk mengedit. Suntingan disimpan saat disalin atau diekspor.',
       style: TextStyle(fontSize: 12, color: AppColors.textMuted),
     ),
+    if (!_draftControllers.keys.any(PengkajianFormat.isFormatKey))
+      TextButton.icon(
+        onPressed: _aiBusy ? null : _retryAi,
+        icon: const Icon(Icons.refresh_rounded, size: 18),
+        label: Text(
+          _aiBusy
+              ? 'Menyusun...'
+              : _draftControllers.containsKey('catatan')
+              ? 'Susun ulang dengan AI'
+              : 'Format pengkajian belum tersusun, coba lagi',
+        ),
+      ),
     const SizedBox(height: 8),
     HubCard(
       child: Column(
@@ -974,7 +1477,14 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(_humanizeKey(e.key), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted)),
+                    Text(
+                      _humanizeKey(e.key),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     TextField(
                       controller: e.value,
@@ -998,14 +1508,33 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   List<Widget> _compareView() {
     final m = _metrics;
     if (m == null) return const [Text('Belum ada data perbandingan.')];
-    String sec(num? ms) => ms == null ? '-' : '${(ms / 1000).toStringAsFixed(1)} dtk';
+    String sec(num? ms) =>
+        ms == null ? '-' : '${(ms / 1000).toStringAsFixed(1)} dtk';
     Widget row(String k, String a, String b) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         children: [
-          Expanded(flex: 4, child: Text(k, style: const TextStyle(fontSize: 12, color: AppColors.textMuted))),
-          Expanded(flex: 3, child: Text(a, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600))),
-          Expanded(flex: 3, child: Text(b, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600))),
+          Expanded(
+            flex: 4,
+            child: Text(
+              k,
+              style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Text(
+              a,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Text(
+              b,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+            ),
+          ),
         ],
       ),
     );
@@ -1016,12 +1545,52 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
             row('', 'STT mentah', 'Ringkasan AI'),
             const Divider(height: 8),
             row('Jumlah kata', '${m['stt_kata']}', '${m['llm_kata']}'),
-            row('Waktu proses', sec(m['stt_waktu_ms'] as num?), sec(m['llm_waktu_ms'] as num?)),
-            row('Isi', '${m['stt_segmen']} segmen', m['llm_berhasil'] == true ? 'terstruktur' : 'gagal/tanpa AI'),
+            row(
+              'Waktu proses',
+              sec(m['stt_waktu_ms'] as num?),
+              sec(m['llm_waktu_ms'] as num?),
+            ),
+            row(
+              'Isi',
+              '${m['stt_segmen']} segmen',
+              m['llm_berhasil'] == true ? 'terstruktur' : 'gagal/tanpa AI',
+            ),
             row('Rasio ringkas', '100%', '${m['rasio_ringkas']}'),
             const Divider(height: 8),
             row('Durasi audio', sec(m['durasi_audio_ms'] as num?), ''),
-            row('Pembicara (STT)', '${m['pembicara_terdeteksi']}', _relabeledByLlm ? 'dikoreksi AI' : ''),
+            if (m['level_suara'] is Map) ...[
+              const Divider(height: 8),
+              row(
+                'Level rata-rata (Leq)',
+                '${(m['level_suara'] as Map)['dbfs_leq']} dBFS',
+                '',
+              ),
+              row(
+                'Sepi / keras (P10 / P90)',
+                '${(m['level_suara'] as Map)['dbfs_p10']} / ${(m['level_suara'] as Map)['dbfs_p90']} dBFS',
+                '',
+              ),
+              row(
+                'Puncak',
+                '${(m['level_suara'] as Map)['dbfs_puncak']} dBFS',
+                '',
+              ),
+              row(
+                'dB SPL',
+                '≈ ${(m['level_suara'] as Map)['db_spl_estimasi']} dB (perkiraan)',
+                '',
+              ),
+              row(
+                'Noise canceling HP',
+                m['noise_cancel_perangkat'] == true ? 'aktif' : 'mati',
+                '',
+              ),
+            ],
+            row(
+              'Pembicara (STT)',
+              '${m['pembicara_terdeteksi']}',
+              _relabeledByLlm ? 'dikoreksi AI' : '',
+            ),
           ],
         ),
       ),
@@ -1046,17 +1615,89 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     _Stage.idle => 'Tekan tombol untuk mulai merekam percakapan.',
     _Stage.listening => 'Menyiapkan data sesi dan mikrofon.',
     _Stage.recording => 'Bicara dengan pasien — audio direkam utuh.',
-    _Stage.processing => 'Memisahkan pembicara, menyusun draf, menyimpan ke database.',
+    _Stage.processing =>
+      'Memisahkan pembicara, menyusun draf, menyimpan ke database.',
     _Stage.review => 'Salin atau ekspor untuk membagikan draf ini ke dokter.',
-    _Stage.denied => 'Aktifkan izin mikrofon di pengaturan perangkat lalu coba lagi.',
+    _Stage.denied =>
+      'Aktifkan izin mikrofon di pengaturan perangkat lalu coba lagi.',
   };
 }
 
 /// "keluhan_utama" -> "Keluhan utama" — label field draf tampil seperti
 /// bahasa manusia, bukan nama kolom database.
 String _humanizeKey(String key) {
+  if (PengkajianFormat.isFormatKey(key)) {
+    return 'Pengkajian — ${PengkajianFormat.labelFor(key)}';
+  }
   final t = key.replaceAll('_', ' ').trim();
   return t.isEmpty ? key : t[0].toUpperCase() + t.substring(1);
+}
+
+/// Satu blok dokumen pada tab pratinjau.
+class _DocBlockView extends StatelessWidget {
+  const _DocBlockView(this.block);
+  final DocBlock block;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget text(String t, TextStyle style, [double top = 3]) => Padding(
+      padding: EdgeInsets.only(top: top),
+      child: Text(t, style: style),
+    );
+    const body = TextStyle(fontSize: 12.5, height: 1.35);
+    const bold = TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700);
+    return switch (block.kind) {
+      DocKind.title => text(
+        block.text,
+        const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+        0,
+      ),
+      DocKind.meta => text('${block.label}: ${block.text}', body),
+      DocKind.part => text(
+        block.text,
+        const TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w800,
+          color: AppColors.accentInk,
+        ),
+        16,
+      ),
+      DocKind.section => text(block.text, bold, 10),
+      DocKind.note => text(
+        block.text,
+        const TextStyle(fontSize: 11, color: AppColors.textMuted),
+      ),
+      DocKind.field => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text:
+                    '${block.label}${block.fromConversation ? BpjsDocument.sourceMark : ''}: ',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              TextSpan(text: block.text),
+            ],
+          ),
+          style: body,
+        ),
+      ),
+      DocKind.text => text(block.text, body),
+      // Tabel lebar tidak muat di layar HP: ditampilkan per baris.
+      DocKind.table => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final row in block.rows)
+            for (var c = 0; c < block.headers.length; c++)
+              text(
+                '${block.headers[c]}: ${c >= row.length || row[c].isEmpty ? BpjsDocument.blankMark : row[c]}',
+                body,
+              ),
+        ],
+      ),
+    };
+  }
 }
 
 /// Label segmen satu baris: mengecil bila sempit, tidak pernah patah dua baris.
@@ -1071,48 +1712,64 @@ class _SegLabel extends StatelessWidget {
   );
 }
 
-class _WaveformPreview extends StatefulWidget {
-  const _WaveformPreview({this.active = true});
-  final bool active;
+/// Batang level langsung dari mikrofon: bar bergulir (200 ms per batang) +
+/// angka dBFS. Tinggi batang = level asli, bukan animasi hiasan.
+class _LiveLevel extends StatefulWidget {
+  const _LiveLevel({required this.dbfs});
+  final double? dbfs;
   @override
-  State<_WaveformPreview> createState() => _WaveformPreviewState();
+  State<_LiveLevel> createState() => _LiveLevelState();
 }
 
-class _WaveformPreviewState extends State<_WaveformPreview>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..repeat(reverse: true);
+class _LiveLevelState extends State<_LiveLevel> {
+  static const _bars = 28;
+  final List<double> _history = List<double>.filled(_bars, 0, growable: true);
+  double? _last;
 
   @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+  void didUpdateWidget(covariant _LiveLevel old) {
+    super.didUpdateWidget(old);
+    if (widget.dbfs != _last) {
+      _last = widget.dbfs;
+      _history
+        ..removeAt(0)
+        ..add(AudioLevelMeter.fraction(widget.dbfs));
+    }
   }
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: 60,
-    child: AnimatedBuilder(
-      animation: _controller,
-      builder: (context, _) => Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(16, (i) {
-          final phase = i * 0.4;
-          final wave = math.sin(_controller.value * 2 * math.pi + phase);
-          final height = 8 + 26 * (0.5 + 0.5 * wave);
-          return Container(
-            width: 4,
-            height: height,
-            margin: const EdgeInsets.symmetric(horizontal: 2),
-            decoration: BoxDecoration(
-              gradient: AppColors.gradient,
-              borderRadius: BorderRadius.circular(4),
-            ),
-          );
-        }),
+  Widget build(BuildContext context) => Column(
+    children: [
+      SizedBox(
+        height: 60,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            for (final f in _history)
+              Container(
+                width: 5,
+                height: 4 + 52 * f,
+                margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                decoration: BoxDecoration(
+                  gradient: AppColors.gradient,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+          ],
+        ),
       ),
-    ),
+      const SizedBox(height: 4),
+      Text(
+        widget.dbfs == null
+            ? 'Membaca mikrofon…'
+            : '${widget.dbfs!.toStringAsFixed(1)} dBFS',
+        style: const TextStyle(
+          fontSize: 12,
+          color: AppColors.textMuted,
+          fontFeatures: [FontFeature.tabularFigures()],
+        ),
+      ),
+    ],
   );
 }

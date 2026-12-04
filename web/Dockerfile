@@ -8,7 +8,7 @@
 FROM nginx:1.27-alpine
 
 RUN apk add --no-cache nodejs
-COPY relay/server.js /relay/server.js
+COPY relay/server.js relay/shared.js relay/assembly.js /relay/
 COPY start-relay.sh /docker-entrypoint.d/40-start-relay.sh
 RUN chmod +x /docker-entrypoint.d/40-start-relay.sh
 COPY public/ /usr/share/nginx/html/

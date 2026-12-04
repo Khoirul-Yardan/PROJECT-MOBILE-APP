@@ -14,7 +14,7 @@
          android.bundle.enableUncompressedNativeLibs, was removed in AGP 8.1+
          and would just fail the build on this project's AGP version). -->
     <application
-        android:label="ai_hub"
+        android:label="NAWALA"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:extractNativeLibs="true"

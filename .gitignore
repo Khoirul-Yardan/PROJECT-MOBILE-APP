@@ -19,3 +19,6 @@ __pycache__/
 # Audio dan hasil evaluasi PA: arsip privat, bukan dataset publik.
 /data-penelitian/
 /docs/REFERENSI-STT/pdf/
+
+# Rekaman suara pemeran (data penelitian, jangan di-commit)
+/audio/

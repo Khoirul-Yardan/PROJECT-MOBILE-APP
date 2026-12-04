@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import 'supabase_service.dart';
+
 /// Stores the AssemblyAI API key on-device only (Keystore/Keychain) — same
 /// storage class as VpnConfigService, same reasoning: this is a native-only
 /// credential Bot BPJS needs for itself, not a chat provider the web layer
@@ -125,7 +127,7 @@ class AssemblyAiService {
         : _directBase;
     final headers = apiKey != null
         ? {'authorization': apiKey}
-        : <String, String>{};
+        : _relayHeaders();
     final sw = Stopwatch()..start();
     final audioUrl = await _upload(audioFile, base, headers);
     final transcriptId = await _requestTranscript(
@@ -147,6 +149,16 @@ class AssemblyAiService {
         'response': done.evidence,
       },
     );
+  }
+
+  /// Kunci bersama di relay hanya untuk pengguna yang login (K-042).
+  static Map<String, String> _relayHeaders() {
+    try {
+      final token = SupabaseService.client.auth.currentSession?.accessToken;
+      return token == null ? {} : {'authorization': 'Bearer $token'};
+    } catch (_) {
+      return {};
+    }
   }
 
   static Future<String> _upload(
@@ -196,7 +208,8 @@ class AssemblyAiService {
             ...transcriptionOptions(singleSpeaker: singleSpeaker),
           }),
         )
-        .timeout(const Duration(seconds: 30));
+        // Relay mungkin mengunggah ulang saat pindah kunci (K-043).
+        .timeout(const Duration(seconds: 100));
     if (res.statusCode == 503) throw AssemblyAiRelayNotConfiguredException();
     if (res.statusCode < 200 || res.statusCode >= 300) {
       throw Exception(

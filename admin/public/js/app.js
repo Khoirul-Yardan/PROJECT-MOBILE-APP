@@ -1,10 +1,10 @@
 // Shell panel admin: login, sidebar, router hash.
 import { api, h, esc, icon, toast, setToken } from './lib.js';
-import dashboard from './pages/dashboard.js';
 import resource from './pages/resource.js';
 import users from './pages/users.js';
 import maintenance from './pages/maintenance.js';
 import system from './pages/system.js';
+import keys from './pages/keys.js';
 
 const rootEl = document.getElementById('root');
 let schema = {};
@@ -12,21 +12,16 @@ let me = null;
 let disposeShell = () => {};
 
 const NAV = [
-  { group: 'Ringkasan', items: [['#/dashboard', 'Dashboard', 'home']] },
-  { group: 'Operasional', items: [['#/maintenance', 'Maintenance', 'tool'], ['#/r/announcements', 'Pengumuman', 'bell']] },
-  { group: 'Pengguna', items: [['#/users', 'Akun pengguna', 'users'], ['#/r/profiles', 'Profil pengguna', 'users']] },
-  { group: 'Data (metadata)', items: [
-    ['#/r/bpjs_sessions', 'Sesi Bot BPJS', 'db'], ['#/r/bpjs_transcripts', 'Segmen transkrip', 'db'], ['#/r/bpjs_documents', 'Dokumentasi LLM', 'db'],
-    ['#/r/komunikasi_events', 'Papan: event', 'db'], ['#/r/komunikasi_rooms', 'Papan: ruangan', 'db'], ['#/r/chat_messages', 'Pesan Chat', 'db'],
-    ['#/r/api_credentials', 'API key pengguna', 'shield'], ['#/r/vpn_configs', 'Konfigurasi VPN', 'shield'], ['#/r/activity_log', 'Log aktivitas', 'db'],
-  ] },
-  { group: 'Sistem', items: [['#/r/admin_audit_log', 'Audit log', 'log'], ['#/system', 'Status & Setup', 'pulse']] },
+  { group: 'Operasional', items: [['#/maintenance', 'Maintenance', 'tool']] },
+  { group: 'Konten', items: [['#/r/rag_documents', 'Basis pengetahuan RAG', 'db']] },
+  { group: 'AI', items: [['#/keys', 'Kunci API bawaan', 'shield']] },
+  { group: 'Sistem', items: [['#/system', 'Status & Setup', 'pulse']] },
 ];
 
 function renderLogin(message = '') {
   disposeShell();
   rootEl.replaceChildren(h(`<div class="login-wrap"><div class="login">
-    <div class="card"><span class="eyebrow">AI HUB</span><h1>Panel Admin</h1>
+    <div class="card"><span class="eyebrow">NAWALA</span><h1>Panel Admin</h1>
       <p class="muted" style="margin:0 0 20px">Masuk untuk memeriksa database, akun pengguna, dan kondisi sistem.</p>
       <form id="f"><div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required></div>
         <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required></div>
@@ -49,7 +44,7 @@ function renderShell() {
   disposeShell();
   const shell = h(`<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Navigasi admin">
     <button class="btn btn-sm menu-toggle" id="close-menu" style="margin-bottom:14px">${icon('menu')} Tutup menu</button>
-    <div class="brand"><svg width="30" height="30" viewBox="0 0 100 100" fill="none"><path d="M20 48 64 12M20 84 74 42M44 64 76 84" stroke="#286a64" stroke-width="5" stroke-linecap="round"/><g stroke="#1c504b" stroke-width="1.5" fill="#286a64"><circle cx="64" cy="12" r="10"/><circle cx="20" cy="48" r="10"/><circle cx="74" cy="42" r="10"/><circle cx="44" cy="64" r="10"/><circle cx="20" cy="84" r="10"/><circle cx="76" cy="84" r="10"/></g></svg><div>AI Hub<small>PANEL ADMIN</small></div></div>
+    <div class="brand"><img src="/nawala-emblem.png" alt="" width="34" height="34" style="object-fit:contain"><div>NAWALA<small>PANEL ADMIN</small></div></div>
     <nav class="nav">${NAV.map((g) => `<div class="nav-group">${esc(g.group)}</div>${g.items.map(([href, label, ic]) => `<a href="${href}" data-href="${href}">${icon(ic)}<span>${esc(label)}</span></a>`).join('')}`).join('')}</nav>
     <div class="sidebar-foot"><div class="small muted" style="margin-bottom:8px">Masuk sebagai <b>${esc(me.user)}</b></div>
       <button class="btn btn-sm" id="logout">${icon('out')} Keluar</button></div>
@@ -81,7 +76,7 @@ let token = 0;
 async function route() {
   const view = rootEl.querySelector('#view');
   if (!view) return;
-  const hash = location.hash || '#/dashboard';
+  const hash = location.hash || '#/maintenance';
   rootEl.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.href === hash));
   const my = ++token;
   const box = document.createElement('div');
@@ -91,7 +86,8 @@ async function route() {
     else if (kind === 'users') await users(box);
     else if (kind === 'maintenance') await maintenance(box);
     else if (kind === 'system') await system(box);
-    else await dashboard(box);
+    else if (kind === 'keys') await keys(box);
+    else await maintenance(box);
   } catch (e) {
     box.innerHTML = `<div class="notice bad"><div><b>Halaman gagal dimuat</b><p>${esc(e.message)}</p></div></div>`;
   }

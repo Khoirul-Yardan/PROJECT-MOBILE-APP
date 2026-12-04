@@ -212,48 +212,16 @@ class HubLogo extends StatelessWidget {
   final double size;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'AI Hub mark',
+    label: 'Logo NAWALA',
     image: true,
-    child: CustomPaint(size: Size.square(size), painter: _HubLogoPainter()),
+    child: Image.asset(
+      'assets/nawala-emblem.png',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+    ),
   );
-}
-
-class _HubLogoPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.scale(size.width / 100, size.height / 100);
-    final line = Paint()
-      ..color = AppColors.accent
-      ..strokeWidth = 5
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(const Offset(20, 48), const Offset(64, 12), line);
-    canvas.drawLine(const Offset(20, 84), const Offset(74, 42), line);
-    canvas.drawLine(const Offset(44, 64), const Offset(76, 84), line);
-    const nodes = [
-      Offset(64, 12),
-      Offset(20, 48),
-      Offset(74, 42),
-      Offset(44, 64),
-      Offset(20, 84),
-      Offset(76, 84),
-    ];
-    for (final node in nodes) {
-      canvas.drawCircle(node, 10, Paint()..color = AppColors.accent);
-      canvas.drawCircle(
-        node,
-        10,
-        Paint()
-          ..color = AppColors.accentInk
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1,
-      );
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// Flat, calm backdrop — no floating gradient orbs. Splash/empty states sit

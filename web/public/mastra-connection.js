@@ -29,6 +29,9 @@ export async function mastraConnectionEntry(connection, metadata) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(connection.endpoint + '\n' + connection.agentId));
   const id = 'mastra-' + Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
   const provider = typeof metadata.agent.provider === 'string' ? metadata.agent.provider.slice(0, 80) : '';
-  return { id, label: `Mastra · ${metadata.agent.name.slice(0, 100)}${provider ? ` (${provider})` : ''}`,
+  // Nama yang sudah memuat "Mastra" tidak digandakan ("Mastra · Mastra").
+  const name = metadata.agent.name.slice(0, 100);
+  const label = /^mastra\b/i.test(name) ? name : `Mastra · ${name}`;
+  return { id, label: `${label}${provider ? ` (${provider})` : ''}`,
     type: 'agent', format: 'mastra-agent', endpoint: `${connection.endpoint}/ai-hub/agents/${connection.agentId}`, model: '' };
 }

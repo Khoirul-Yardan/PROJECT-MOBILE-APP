@@ -60,7 +60,7 @@ export const desktopTool = createTool({
   id: 'computer',
   description: 'Kontrol laptop terbatas. Kirim /computer screenshot untuk gambar di Chat, /computer click X Y, atau /computer key TAB|ESC|UP|DOWN|LEFT|RIGHT. Bridge lokal harus aktif.',
   inputSchema,
-  execute: async () => ({ message: 'Gunakan perintah /computer eksplisit di Chat AI Hub; panggilan otomatis model tidak diizinkan.' }),
+  execute: async () => ({ message: 'Gunakan perintah /computer eksplisit di Chat NAWALA; panggilan otomatis model tidak diizinkan.' }),
 });
 
 export async function handleDesktopCommand(text: string): Promise<string | null> {

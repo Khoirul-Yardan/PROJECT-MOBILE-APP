@@ -1,61 +1,125 @@
-# AI Hub
+# NAWALA
 
-Aplikasi Android hybrid untuk chat multi-provider, agent AI, VPN, dan dokumentasi percakapan perawat–pasien. Flutter (`app/`) memuat SPA vanilla JavaScript (`web/public/`). Supabase menangani akun, riwayat, kredensial terenkripsi, dan RLS pemilik data.
+Aplikasi Android hybrid untuk **dokumentasi percakapan perawat-pasien** (Bot BPJS), ditambah chat AI, agent, dan VPN.
 
-Bot BPJS tetap inti akademik: transkrip asli, draf dokumentasi, penyuntingan perawat, lalu ekspor untuk ditinjau dokter **di luar aplikasi**. AI tidak menetapkan diagnosis. Mastra adalah tambahan eksperimen chat umum; tidak mengganti pipeline Bot BPJS.
+- `app/` : shell Flutter yang memuat satu WebView, plus fitur native (mikrofon, STT, TTS, VPN).
+- `web/` : tampilan aplikasi (vanilla JavaScript) dan relay.
+- `admin/` : panel admin.
+- Supabase : akun, database, dan RLS.
 
-## Mulai dengan Docker
+Inti proyek akhir: transkrip asli → draf dokumentasi → disunting perawat → diekspor untuk ditinjau dokter di luar aplikasi. **AI tidak menetapkan diagnosis.**
 
-Prasyarat: Docker Desktop dengan Linux containers dan internet untuk mengunduh image/dependensi serta menghubungi Supabase/provider. Dari direktori proyek:
+## Daftar isi
 
-```powershell
-docker compose -f web/docker-compose.yml --profile mastra up -d --build web relay mastra
-docker compose -f web/docker-compose.yml --profile mastra ps
-```
+1. [Yang perlu dipasang](#1-yang-perlu-dipasang)
+2. [Menjalankan di laptop](#2-menjalankan-di-laptop)
+3. [Panel admin dan kunci AI bawaan](#3-panel-admin-dan-kunci-ai-bawaan)
+4. [Menjalankan di HP lewat ADB](#4-menjalankan-di-hp-lewat-adb)
+5. [Membuat dan memasang APK](#5-membuat-dan-memasang-apk)
+6. [Pasang ke internet (Fly.io)](#6-pasang-ke-internet-flyio)
+7. [Memeriksa sebelum commit](#7-memeriksa-sebelum-commit)
+8. [Kalau ada masalah](#8-kalau-ada-masalah)
+9. [Chat, agent, dan dokumen lain](#9-chat-agent-dan-dokumen-lain)
 
-| Layanan | Alamat laptop | Kegunaan |
+## 1. Yang perlu dipasang
+
+| Alat | Untuk apa | Cek |
 |---|---|---|
-| AI Hub | http://localhost:8090 | Login, pengaturan provider, Chat, fitur aplikasi |
-| Mastra Studio | http://localhost:4111 | Membangun, menguji, mengelola agent, workflow, tools |
-| Health Mastra | http://localhost:8090/mastra/ai-hub/health | Cek server tanpa key/kuota AI |
-| Admin opsional | http://localhost:8095 | Konfigurasi terpisah; [panduan admin](docs/PANEL-ADMIN.md) |
+| Docker Desktop (Linux containers) | web, relay, admin | `docker --version` |
+| Flutter SDK dan Android SDK | aplikasi Android | `flutter doctor` |
+| Android Platform Tools (`adb`) | menghubungkan HP | `adb version` |
+| Python + Playwright + Chrome | tes tampilan | `python --version` |
+| Node.js 20 ke atas | tes relay | `node --version` |
 
-Perintah tersebut hanya menjalankan web, relay, dan Mastra. Tanpa Mastra: `docker compose -f web/docker-compose.yml up -d --build web relay`. Admin memerlukan konfigurasi `web/.env`; jangan menyalin service key ke aplikasi.
+Semua perintah dijalankan di PowerShell dari folder proyek, kecuali disebut lain.
 
-```powershell
-# Setelah mengubah kode
-docker compose -f web/docker-compose.yml --profile mastra up -d --build web mastra
-# Log server; jangan mencatat key/isi percakapan
-docker compose -f web/docker-compose.yml --profile mastra logs --tail 40 mastra
-# Hentikan Mastra saja
-docker compose -f web/docker-compose.yml --profile mastra stop mastra
+## 2. Menjalankan di laptop
+
+**Database (sekali saja).** Di Supabase → SQL Editor, jalankan berurutan:
+
+1. `app/supabase/schema.sql`
+2. `app/supabase/schema-admin.sql`
+3. (opsional) `app/supabase/seed-rag-documents.sql`
+
+**Pengaturan.** Buat file `web/.env` (jangan di-commit):
+
+```ini
+SUPABASE_SERVICE_KEY=   # Supabase -> Project Settings -> API Keys (secret)
+SHARED_KEY_SECRET=      # teks acak, minimal 16 karakter
+ADMIN_PASSWORD=         # password panel admin
+SESSION_SECRET=         # teks acak
+ASSEMBLYAI_API_KEY=     # opsional, cadangan bila panel kosong
 ```
 
-## Hubungkan agent Mastra dengan satu kode
+**Jalankan.**
 
-1. Minta kode koneksi `aihub-mastra-v1.` dari pemilik agent yang sudah memasang adapter AI Hub.
-2. Login, pilih **Hubungkan Agent**, lalu tempel kode. Tidak perlu memasukkan URL atau key provider secara terpisah.
-3. Tekan **Periksa koneksi Mastra**, periksa nama agent/provider/model dari server, lalu **Simpan & Hubungkan Agent**.
-4. Pilih agent di Chat dan kirim pesan. `/skills` membaca kemampuan agent; provider dan model ditentukan pemilik server.
+```powershell
+cd web
+docker compose up -d --build web relay admin
+docker compose ps
+```
 
-Kode koneksi adalah format AI Hub yang mengemas endpoint, agent ID, dan token akses. Bukan API key universal Mastra; server pihak ketiga harus menyediakan adapter. Key provider tetap di server pemilik. Koneksi BYOK lama tetap didukung, tetapi tidak dipakai untuk setup baru.
+| Layanan | Alamat |
+|---|---|
+| Aplikasi | http://localhost:8090 |
+| Panel admin | http://localhost:8095 |
 
-Cara memasang adapter pada agent yang sudah ada, membuat kode, mencoba server lokal, kontrak API, keamanan, dan migrasi: **[Panduan koneksi Mastra](docs/MASTRA-KONEKSI.md)**. `mastra-test` memakai Gemini sebagai contoh; koneksi agent lain tidak dibatasi ke Gemini.
+```powershell
+docker compose up -d --build        # setelah mengubah kode
+docker compose logs --tail 40 relay # melihat log
+docker compose stop                 # menghentikan
+```
 
-## Gunakan pada HP Android
+## 3. Panel admin dan kunci AI bawaan
 
-### USB: cara utama untuk pengujian lokal
+Masuk ke http://localhost:8095 (nama pengguna `admin`, atau `ADMIN_USER` bila diisi).
 
-Pasang Android Platform Tools (`adb`), aktifkan USB debugging, sambungkan kabel, lalu terima izin laptop di HP:
+| Menu | Fungsi |
+|---|---|
+| Maintenance | Menjadwalkan pemeliharaan dan memberi tahu pengguna |
+| Basis pengetahuan RAG | Mengelola dokumen panduan umum (bukan data pasien) |
+| Kunci API bawaan | Kunci AssemblyAI dan AI yang dipakai semua pengguna |
+| Status & Setup | Memeriksa database, web, dan relay |
+
+**Menambah kunci:** Kunci API bawaan → Tambah kunci → pilih jenis, beri nama, tempel kunci, isi model (kecuali AssemblyAI), atur batas harian → Simpan.
+
+- Pengguna bisa memakai kunci itu, tetapi **tidak pernah menerimanya**.
+- Kunci pribadi yang ditambahkan pengguna hanya untuk akunnya sendiri.
+- Isi dua kunci atau lebih **dengan jenis yang sama** agar pindah otomatis saat satu habis.
+- Percakapan yang memakai kunci bawaan melewati relay (tidak disimpan di relay).
+- Mengganti `SHARED_KEY_SECRET` berarti semua kunci harus diisi ulang.
+
+Rincian: [docs/PANEL-ADMIN.md](docs/PANEL-ADMIN.md).
+
+## 4. Menjalankan di HP lewat ADB
+
+### 4.1 Siapkan HP (sekali saja)
+
+1. **Setelan → Tentang ponsel**, ketuk **Nomor versi / Build number** 7 kali sampai mode pengembang aktif.
+2. **Setelan → Opsi pengembang**, aktifkan **USB debugging**.
+3. Colok kabel data, lalu pilih **Izinkan** pada kotak yang muncul di HP.
+
+Letak menu bisa sedikit berbeda antar merek.
+
+### 4.2 Sambungkan
 
 ```powershell
 adb devices
-adb reverse tcp:8090 tcp:8090
 ```
 
-Buka Chrome HP ke `http://localhost:8090`, login, lalu gunakan Chat. URL Mastra tetap `http://localhost:8090/mastra`; satu reverse cukup karena nginx meneruskan permintaan ke container.
+Harus muncul nomor seri berstatus `device`. Kalau `unauthorized`, terima izin di HP. Kalau kosong, ganti kabel atau pasang driver USB HP.
 
-Untuk fitur native (mikrofon/STT, TTS, VPN), gunakan Flutter dan Android SDK:
+```powershell
+adb reverse tcp:8090 tcp:8090
+adb reverse --list
+```
+
+`adb reverse` membuat `localhost:8090` di HP mengarah ke laptop. **Ulangi setiap kabel dicabut atau HP/laptop dimulai ulang.**
+
+### 4.3 Coba
+
+- **Tampilan saja:** buka Chrome HP ke `http://localhost:8090`.
+- **Fitur native (mikrofon, STT, VPN):** jalankan aplikasinya.
 
 ```powershell
 cd app
@@ -63,106 +127,109 @@ flutter pub get
 flutter run --dart-define=WEB_HUB_URL=http://localhost:8090
 ```
 
-Jika ada beberapa perangkat: `adb -s <serial> reverse tcp:8090 tcp:8090` dan `flutter run -d <serial> --dart-define=WEB_HUB_URL=http://localhost:8090`. Ulangi reverse setelah kabel terputus/restart.
+Saat `flutter run` aktif: `r` muat ulang cepat, `R` mulai ulang, `q` keluar.
 
-APK release lama defaultnya membuka Fly, sehingga **tidak otomatis menampilkan perubahan Docker lokal**. Gunakan build debug/perintah di atas atau browser HP lewat USB. Override URL tidak memerlukan perubahan Dart.
+### 4.4 Tanpa kabel (Wi-Fi, Android 11 ke atas)
 
-Untuk Studio di HP, jalankan `adb reverse tcp:4111 tcp:4111`, lalu buka `http://localhost:4111`. Port Studio hanya di loopback laptop/reverse USB.
+Laptop dan HP di jaringan yang sama. Di Opsi pengembang → **Proses debug nirkabel** → **Sambungkan perangkat dengan kode**:
 
-### Wi-Fi/VPN
+```powershell
+adb pair <ip-hp>:<port-pairing>      # masukkan kode 6 angka
+adb connect <ip-hp>:<port-koneksi>   # port ini berbeda dari port pairing
+adb reverse tcp:8090 tcp:8090
+```
 
-HP harus dapat menjangkau IP laptop, port 8090. Firewall Windows/jaringan tamu dapat memblokirnya. `localhost` pada HP berarti HP sendiri kecuali menggunakan `adb reverse`.
+### 4.5 Perintah ADB yang sering dipakai
 
-Untuk browser HP lewat LAN, gunakan **HTTPS dengan sertifikat dipercaya HP**. `http://<IP-laptop>:8090` dapat menampilkan halaman tetapi bukan secure context Web Crypto untuk menyimpan key. Gunakan USB/localhost bila belum menyiapkan HTTPS. Untuk shell Flutter lewat LAN, isi URL HTTPS pada `WEB_HUB_URL`. Jangan mengirim key lewat HTTP jaringan terbuka.
-
-## Skills mengikuti provider
-
-| Provider | Tools yang terhubung |
+| Perintah | Fungsi |
 |---|---|
-| Semua | `/system`, `/clear`, `/help`, `/skills` |
-| Gemini langsung | `/search` (Google Search), `/code` (Python Code Execution), `/url` (URL Context) |
-| OpenAI langsung | `/search` (Web Search); `/code` (Code Interpreter untuk model yang mendukung) |
-| OpenRouter | `/search` (Plugin Web Search) |
-| Claude | `/search` (Web Search 2025 pada model yang mendukung) |
-| Mastra Test | Discovery `/calculate`, `/current_time`; `/computer` jika bridge desktop dikonfigurasi |
-| Hermes A2A | Discovery agent card; hanya skills yang diumumkan server |
-| Hermes API Server / Nous / OpenClaw / Groq | Chat dan perintah umum; tidak mengasumsikan terminal, webhook, atau tools medis |
-| Custom OpenAI-compatible | Perintah umum `/system`, `/clear`, `/help`, `/skills` |
+| `adb devices` | Daftar perangkat |
+| `adb -s <seri> <perintah>` | Pilih perangkat bila lebih dari satu |
+| `adb reverse --remove-all` | Hapus semua reverse |
+| `adb install -r <file.apk>` | Pasang atau perbarui APK |
+| `adb uninstall com.aihub.ai_hub` | Copot aplikasi (data lokal ikut hilang) |
+| `adb shell am force-stop com.aihub.ai_hub` | Tutup paksa |
+| `adb kill-server; adb start-server` | Mulai ulang ADB bila macet |
+| `adb logcat -c; adb logcat *:E` | Lihat galat (periksa dulu sebelum dibagikan) |
 
-Skills dari aplikasi vendor atau coding assistant tidak otomatis tersedia lewat API. File search, MCP dan unggah file belum dihubungkan. Computer use lokal Mastra terbatas pada screenshot dan aksi eksplisit melalui bridge Windows; lihat panduan di bawah. Tools dapat memakai kuota/biaya tambahan. Model lama yang tersimpan tidak diubah otomatis; gunakan **Pilih model** bila diperlukan.
-
-## Screenshot laptop lewat Chat Mastra
-
-Mastra tidak memerlukan API key universal dari situs Mastra: server contoh memakai key Google pemilik dan token agent lokal. Buat kode koneksi dari direktori `mastra-test`:
+## 5. Membuat dan memasang APK
 
 ```powershell
-node --env-file=.env scripts/connection-code.mjs http://localhost:8090/mastra ai-hub laptop.connection.txt
+cd app
+flutter build apk --release
+adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Tempel isi file privat tersebut di **Hubungkan Agent**, periksa, simpan, lalu pilih Mastra di Chat. Model router Mastra menyediakan akses ke ribuan model melalui [katalog resmi](https://mastra.ai/models); provider/key/model tetap perlu dikonfigurasi oleh pemilik server.
+| Jenis build | Alamat bawaan |
+|---|---|
+| `flutter run` (debug) | `http://localhost:8090` (perlu `adb reverse`) |
+| APK release | `https://ai-hub-web.fly.dev` |
 
-Dari root, jalankan `python mastra-test/scripts/desktop_bridge.py --minutes 60`, lalu di terminal kedua `docker compose -f web/docker-compose.yml --profile mastra up -d --build web mastra`. Ketik `/computer screenshot` di Chat. PNG tersimpan pada laptop dan kini **dikirim sebagai gambar di Chat**, dapat diperbesar/diunduh, serta mengikuti penyimpanan riwayat akun. Batas lampiran 4 MiB. Gambar belum otomatis dianalisis model; data base64 tidak diteruskan sebagai prompt pada pesan berikutnya. Ctrl+C menghentikan bridge. Klik/tombol navigasi memerlukan `--allow-control` dan satu perintah eksplisit per aksi.
+Alamat lain: tambahkan `--dart-define=WEB_HUB_URL=https://alamat-anda`.
 
-Panduan lengkap, batas kontrol, dan hasil tes semua bot: [Mastra desktop dan pengujian](docs/MASTRA-DESKTOP-DAN-UJI.md).
+- Perubahan di `web/` tayang tanpa APK baru, **setelah di-deploy**.
+- Perubahan di `app/` perlu APK baru.
 
-## Mastra Studio dan pengembangan
+## 6. Pasang ke internet (Fly.io)
 
-Studio dapat dibuka untuk melihat agent/tools tanpa key. Untuk generasi langsung di Studio, salin `mastra-test/.env.example` menjadi `.env` dan isi `GOOGLE_API_KEY` sendiri, lalu:
+Memengaruhi pengguna aktif, jadi uji lokal dulu.
 
 ```powershell
-docker compose -f web/docker-compose.yml --profile mastra up -d --force-recreate mastra
+# Secret (sekali; SHARED_KEY_SECRET harus sama di keduanya)
+fly secrets set SUPABASE_SERVICE_KEY=... SHARED_KEY_SECRET=... -a ai-hub-web
+fly secrets set SHARED_KEY_SECRET=... -a ai-hub-admin
+
+# Web + relay
+cd web
+flyctl deploy . --config fly.toml --local-only --ha=false --yes
+
+# Admin (dari folder proyek)
+cd ..
+flyctl deploy . --config admin/fly.toml --ignorefile admin/Dockerfile.fly.dockerignore --local-only --ha=false --yes
 ```
 
-Koneksi Mastra baru memakai token agent dan key provider di server pemilik. Hanya jalur BYOK lama yang memakai key provider per permintaan. Memory/traces Mastra dimatikan; riwayat Chat tetap di akun AI Hub.
+APK lama tidak bisa memakai kunci AssemblyAI bersama di relay baru, jadi pasang APK baru bersamaan.
 
-Alternatif server host (Node.js sesuai `mastra-test/package.json`):
-
-```powershell
-cd mastra-test
-npm ci
-npx bgproc start -n mastra-test -w -- npm run dev
-```
-
-Gunakan satu server pada port 4111. Hentikan container Mastra sebelum menjalankan host. Pada browser laptop dengan web Docker, URL server host dapat diisi `http://host.docker.internal:4111`; hostname ini khusus Docker, bukan alamat HP. Untuk HP gunakan Docker penuh dan reverse USB.
-
-## Pengujian dan masalah umum
+## 7. Memeriksa sebelum commit
 
 ```powershell
+cd app
+flutter analyze --no-pub
+flutter test --no-pub
+cd ..
+node --test web/tests/shared_keys.test.mjs web/tests/assembly_failover.test.mjs
 python web/tests/ui_smoke.py
-python web/tests/mastra_skills_smoke.py
-cd mastra-test
-npm run typecheck
-npm test
-npm run build
 ```
 
-Tes browser memakai fixture tanpa Supabase/API berbayar. Uji Gemini nyata perlu key valid dan kuota; fixture bukan bukti keberhasilan layanan Google.
+`ui_smoke.py` memakai data tiruan, tidak menyentuh Supabase. Tes tiruan bukan bukti layanan asli (AssemblyAI, Gemini, dll.) berjalan.
 
-| Masalah | Pemeriksaan |
+## 8. Kalau ada masalah
+
+| Gejala | Periksa |
 |---|---|
-| Health Mastra 502 | Profil `mastra` harus berjalan; cek `compose ps` |
-| 401/403 | Periksa key Google, akses model/API |
-| 429 | Periksa kuota Google; slot key dapat digunakan untuk rotasi |
-| Skills gagal dimuat | Periksa URL/token; ketik `/skills` |
-| HP gagal membuka lokal | Cek `adb devices`, reverse, dan `WEB_HUB_URL` |
-| Simpan key gagal di IP Wi-Fi | Gunakan HTTPS atau USB/localhost |
-| Tool/model ditolak | Pilih model kompatibel atau matikan tool |
+| HP tidak bisa membuka aplikasi | `adb devices`, `adb reverse --list`, `docker compose ps` |
+| Mikrofon tidak merekam | Izin mikrofon di setelan aplikasi |
+| Transkripsi gagal | Tekan **Proses ulang rekaman**; pasien tidak perlu ditanya ulang |
+| Panel: 503 saat membuka Kunci API | `SHARED_KEY_SECRET` kosong di `web/.env`; lalu `docker compose up -d` |
+| Menu admin baru tidak muncul | `docker compose up -d --build admin`, lalu Ctrl+F5 |
+| AI "(bawaan)" tidak muncul | Kunci aktif di panel, relay sudah dibangun ulang, sudah login |
+| 429 | Batas harian di panel atau kuota penyedia habis |
+| 502 pada `/relay/` | `docker compose logs relay` |
+| Perubahan web tidak terlihat di APK | APK release membuka Fly, bukan Docker lokal |
+| Simpan kunci gagal lewat IP Wi-Fi | Pakai HTTPS atau USB (`localhost`) |
 
-## Struktur dan dokumentasi
+## 9. Chat, agent, dan dokumen lain
 
-Dokumentasi menyeluruh di root proyek: [Dokumentasi Seluruh sistem.md](<Dokumentasi Seluruh sistem.md>) — arsitektur, tech stack, modul, database, keamanan, Docker/Fly, penggunaan HP dan batas bukti pengujian.
+**Perintah di Chat:** `/help`, `/system`, `/clear`, `/skills`. Tambahan tergantung penyedia (mis. Gemini: `/search`, `/code`, `/url`). AI bawaan hanya untuk chat teks; alat tambahan tidak diteruskan.
 
-Untuk PA: [telaah dokumen speech dan Drive](docs/TELAAH-SPEECH-DAN-PA-2026-10-20.md) dan [paket pengujian realistis](docs/PAKET-UJI-PA/README.md) berisi 12 dialog fiktif, 36 slot rekaman, fakta acuan, pembagian baseline/proposed, lembar hasil kosong, serta cara menghitung WER. Ini bahan persiapan eksperimen, bukan hasil uji yang sudah dilakukan.
+**Agent Mastra (eksperimen):** `docker compose -f web/docker-compose.yml --profile mastra up -d --build web relay mastra`, lalu ikuti [panduan koneksi](docs/MASTRA-KONEKSI.md) dan [desktop serta pengujian](docs/MASTRA-DESKTOP-DAN-UJI.md).
 
-| Lokasi | Isi |
+| Dokumen | Isi |
 |---|---|
-| `web/public/` | SPA, provider, adapter AI, skills, pengaturan, Chat |
-| `web/tests/` | Smoke/e2e browser |
-| `web/docker-compose.yml` | Web, relay, admin, profil Mastra |
-| `mastra-test/` | Agent Gemini, tools, kontrak integrasi, Docker |
-| `app/` | Flutter, native bridge, STT/TTS, VPN |
-| `app/supabase/` | Skema/RLS; tidak diubah integrasi ini |
-| `docs/` | [Indeks](docs/README.md), [Mastra](docs/MASTRA.md), [keputusan](docs/KEPUTUSAN.md) |
-| `PRD/` | Kebutuhan akademik/produk; kode adalah acuan implementasi |
+| [Dokumentasi Seluruh sistem.md](<Dokumentasi Seluruh sistem.md>) | Arsitektur, modul, database, keamanan |
+| [docs/KEPUTUSAN.md](docs/KEPUTUSAN.md) | Keputusan dan alasannya |
+| [docs/PAKET-UJI-PA/](docs/PAKET-UJI-PA/README.md) | Bahan pengujian PA |
+| [docs/README.md](docs/README.md) | Indeks dokumen |
+| `PRD/` | Kebutuhan akademik dan produk |
 
-Gunakan akun Supabase sendiri dan pertahankan RLS. Jangan commit `.env`, key, profil VPN asli, data pasien nyata, atau folder build. README subfolder app/web sebagian usang; gunakan README utama untuk setup lokal. Penambahan Mastra ini belum dipush/deploy ke Fly.
+**Jangan commit** `.env`, kunci API, profil VPN asli, data pasien nyata, atau folder build.

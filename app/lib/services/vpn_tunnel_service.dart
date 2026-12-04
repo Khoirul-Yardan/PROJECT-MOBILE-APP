@@ -63,7 +63,7 @@ class VpnTunnelService {
     await instance.initialize(
       groupIdentifier: 'group.com.aihub.ai_hub',
       providerBundleIdentifier: 'com.aihub.ai_hub.OpenVPNTunnel',
-      localizedDescription: 'AI Hub VPN',
+      localizedDescription: 'NAWALA VPN',
       lastStage: (stage) => _ovpnStage = stage,
     );
     _openvpn = instance;
@@ -230,7 +230,7 @@ class VpnTunnelService {
     openvpn
         .connect(
           content,
-          'AI Hub VPN',
+          'NAWALA VPN',
           username: (username != null && username.isNotEmpty) ? username : null,
           password: (password != null && password.isNotEmpty) ? password : null,
           keyPassword: (keyPassword != null && keyPassword.isNotEmpty)

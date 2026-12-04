@@ -95,9 +95,14 @@ class BpjsResearchArchive {
     await csv.writeAsString(stageCsv(history), flush: true);
     final files = [json, csv];
     await for (final item in directory.list()) {
-      if (item is File && item.uri.pathSegments.last.startsWith('audio.')) {
-        final extension = item.path.split('.').last;
-        files.add(await item.copy('${destination.path}/$id-audio.$extension'));
+      if (item is File && item.uri.pathSegments.last.startsWith('audio')) {
+        // audio.<ext> tetap bernama $id-audio.<ext>; audio_praproses.wav
+        // diberi nama sendiri supaya tidak menimpa audio asli.
+        files.add(
+          await item.copy(
+            '${destination.path}/$id-${item.uri.pathSegments.last}',
+          ),
+        );
       }
     }
     return files;
