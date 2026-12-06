@@ -11,6 +11,10 @@ const MAX_BODY = 1024 * 1024;
 const COOLDOWN_MS = 60 * 60 * 1000;
 const resting = new Map(); // id kunci -> waktu boleh dicoba lagi
 
+// Sama dengan admin/lib/shared-keys.js.
+const LOCAL_HOST = /^(localhost|127\.[\d.]+|10\.[\d.]+|192\.168\.[\d.]+|172\.(1[6-9]|2\d|3[01])\.[\d.]+|host\.docker\.internal|ollama)$/;
+const isLocal = (url) => { try { return LOCAL_HOST.test(new URL(url).hostname); } catch { return false; } };
+
 const enabled = () => SERVICE_KEY.length > 20 && SECRET.length >= 16;
 
 function decrypt(value) {
@@ -129,7 +133,9 @@ async function handleShared(req, res, path) {
 /** Kunci yang dipilih dulu; bila habis, pindah ke kunci lain berjenis sama
  * (bentuk permintaannya sama), dengan model milik kunci tersebut (K-044). */
 async function forward(chosen, body) {
-  const same = await activeKeys(`format=eq.${chosen.format}`);
+  // Cadangan tidak boleh menyeberang lokal <-> internet: percakapan yang dipilih
+  // diproses LLM lokal tidak boleh terkirim ke penyedia luar.
+  const same = (await activeKeys(`format=eq.${chosen.format}`)).filter((k) => isLocal(k.endpoint) === isLocal(chosen.endpoint));
   const isResting = (k) => resting.get(k.id) > Date.now();
   const queue = [chosen, ...same.filter((k) => k.id !== chosen.id)].sort((a, b) => isResting(a) - isResting(b));
   let result;

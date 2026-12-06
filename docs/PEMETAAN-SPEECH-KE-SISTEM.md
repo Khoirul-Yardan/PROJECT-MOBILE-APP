@@ -1,4 +1,4 @@
-# Pemetaan 9 Jenis Komunikasi Perawat–Pasien ke Sistem AI Hub
+# Pemetaan 9 Jenis Komunikasi Perawat–Pasien ke Sistem NAWALA
 
 > **Status dokumentasi — 19 Oktober 2026:** Sembilan jenis adalah peta konsep, bukan sembilan fitur selesai. Dua tambahan mandiri yang diajukan adalah Papan Komunikasi dan Anamnesis Terpandu; jawaban dosen belum diterima. Anamnesis menggunakan pertanyaan TTS sistem, bukan rekaman perawat. Status uji terkini ada di [Progres.md](Progres.md).
 

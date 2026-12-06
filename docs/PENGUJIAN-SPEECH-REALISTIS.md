@@ -254,6 +254,10 @@ untuk audio yang dikirim ke pihak ketiga (AssemblyAI, LLM). Untuk pengujian K1-K
 
 ## 8. Referensi
 
+Uji perangkat 22 Oktober 2026 menambahkan pilihan provider/model eksplisit pada mode penelitian (K-015). Slot koneksi dicatat pada `llm_start`/`relabel_start`, tanpa fallback antar-provider; prompt dan pemilihan provider alur produksi tetap. Kegagalan tetap menjadi event arsip. Uji integrasi memakai audio sintetis, bukan hasil WER atau dokumentasi oleh perawat; pergantian provider saat diagnosis masalah hanya merupakan pilot.
+
+Koreksi jalur HTTP Gemini native: alamat koleksi `/models` dari konfigurasi web diselesaikan menjadi `/<model>:generateContent`, sedangkan alamat generasi lengkap tetap diterima. Key dikirim lewat header `x-goog-api-key`. Catat versi APK yang memuat koreksi ini pada eksperimen berikutnya; jangan menggabungkan kegagalan adaptor lama dengan hasil model sebagai satu kondisi. Arsip smoke yang dibuka ulang melintasi pembaruan APK hanya bukti integrasi; metadata sesi awal tidak otomatis menjadi versi APK terbaru.
+
 Pembaruan 22 Oktober 2026: mode penelitian Bot BPJS menyimpan bukti T0, input bersama, T1 tambahan, D0 dan hasil final secara terpisah dari sesi produksi. Penambahan kolom bahan/pengulangan/pilot, referensi terhubung attempt/hash/pemeriksa, durasi tuturan manual dan tabel WER micro/pasangan dijelaskan pada [panduan pengambilan data](PANDUAN-PENGAMBILAN-DATA-BOT-BPJS.md). Prompt dan parameter produksi tidak diubah oleh penyesuaian ini. Uji komponen satu penutur memakai konfigurasi tersendiri tanpa diarization. Waktu membaca baseline/draf mulai dicatat sebelum teks ditampilkan pada tugas pertama; tugas kedua di perangkat yang sama tetap berisiko efek belajar dan ditandai pilot. Hasil tes perangkat/API bukan konsekuensi dari lulus unit test. Gunakan rujukan primer terverifikasi pada panduan baru; daftar historis di bawah tetap membutuhkan pemeriksaan sesuai catatannya.
 
 1. "When De-noising Hurts: A Systematic Study of Speech Enhancement for ASR" — <https://arxiv.org/html/2512.17562v1>
@@ -267,3 +271,60 @@ Pembaruan 22 Oktober 2026: mode penelitian Bot BPJS menyimpan bukti T0, input be
 > 2026) — **verifikasi ulang judul, penulis, dan tanggal publikasi langsung dari link** sebelum
 > dikutip di naskah akademik resmi (skripsi/PA), karena beberapa tanggal pada deskripsi hasil
 > pencarian tampak di masa mendatang (kemungkinan metadata/preprint) dan perlu dicek manual.
+
+## Pembaruan 5 November 2026 — koreksi kata, praproses audio, LLM-judge (K-016)
+
+Mengikuti `Dokumentasi/Perbandingan-Metode-Word-Error-PA-v4.pdf`. Hanya mode penelitian; prompt produksi `documentationPrompt` dan `relabelPrompt` tidak berubah.
+
+- Unit rekaman baru `koreksi` ("Percakapan — uji koreksi kata"). Pilih nomor 1-30 pada dropdown skenario untuk mengisi kode, topik, pemeran dan kondisi (C0 tenang, C1 kipas/AC, C2 jauh+pelan). Nomor 1-15 dewasa, 16-30 remaja.
+- Urutan per rekaman: rekam atau impor audio, STT mentah (T0), isi referensi manual, koreksi fuzzy, koreksi LLM x3, Hitung metrik koreksi, lalu LLM-judge. Tahap arsip baru: `praproses`, `koreksi_fuzzy`, `koreksi_llm`, `koreksi_metrik`, `judge_koreksi`, `judge_dokumentasi`.
+- Praproses (`highpass+spectral_gating+agc_v1`, parameter lengkap tercatat di event `praproses`): saat aktif, aplikasi merekam WAV 16 kHz mono, menyimpan `audio.wav` (asli) dan `audio_praproses.wav`. STT dijalankan terpisah pada keduanya; `t0_stt`, `koreksi_*` dan `manual_reference_wer` memuat `audio_variant` (`raw`/`praproses`). Perbandingan WER raw vs praproses pada rekaman yang sama adalah ukuran efek praproses. Catatan: rekaman WAV vs AAC berbeda kodek; bandingkan raw vs praproses dari tangkapan yang sama, bukan lintas format.
+- Impor AAC/M4A tidak bisa dipraproses di aplikasi. Konversi: `ffmpeg -i rekaman.aac -ar 16000 -ac 1 -c:a pcm_s16le rekaman.wav`. Praproses di PC dengan algoritma yang sama: `cd app && dart run tool/praproses_audio.dart masuk.wav keluar.wav` (mencetak laporan level sebelum/sesudah).
+- Metrik: WER leksikal sama dengan sebelumnya (`lowercase_unicode_words_v1`) untuk mentah, fuzzy dan tiap keluaran LLM; benar-jadi-salah / salah-jadi-benar dihitung dari penjajaran kata terhadap acuan; negasi dan angka dihitung terpisah; konsistensi LLM = rata-rata WER antar-pasangan tiga keluaran; waktu tambahan dalam ms.
+- LLM-judge: rubrik `judge_v1` skor 1-5. Jenis `koreksi`: kesesuaian isi, tidak ada isi tambahan, angka dan negasi terjaga, perbaikan istilah tepat. Jenis `dokumentasi` (draf lima kolom): kesesuaian isi, kelengkapan, konsistensi fakta, tidak ada diagnosis atau saran. Tambahan saja; penilaian fakta/peran tetap oleh manusia. Gunakan model penilai berbeda dari pembuat keluaran.
+- Hasil pengukuran pada dua rekaman uji pengguna (belum ada transkrip acuan, jadi BUKAN hasil WER): estimasi SNR 13,7 -> 20,3 dB dan 15,2 -> 19,5 dB, level suara aktif -17,3 -> -18,8 dan -18,0 -> -18,5 dBFS (sudah keras, tidak dinaikkan), puncak tidak melebihi -1,9 dBFS. Efek ke WER belum diukur.
+
+## Pembaruan 5 November 2026 (2) — dokumentasi dari tiap masukan dan dokumen hasil uji (K-018)
+
+Urutan pada mode "koreksi" setelah STT dan referensi manual: koreksi fuzzy, koreksi LLM x3, Hitung metrik koreksi, Susun dokumentasi dari tiap masukan, lalu LLM-judge. Ekspor lewat ikon berbagi (audio asli, audio praproses bila ada, JSON, CSV).
+
+Dokumen hasil: `python tool/laporan_hasil_uji.py EKSPOR-A-data.json EKSPOR-B-data.json -o hasil-uji` menghasilkan `hasil-uji.md` dan `hasil-uji.docx`. Pengujian skrip memakai arsip SINTETIS (`python tool/laporan_hasil_uji_test.py`), bukan hasil PA.
+
+Rekaman tersedia: 17 (dialog 1, C1) dan 18 (dialog 2, C2). Untuk melengkapi tiga kondisi, rekam C0 (tenang); sebaiknya dengan naskah yang sama dengan rekaman lain agar perbedaan kondisi tidak tercampur perbedaan naskah. Belum ada angka WER/kelengkapan nyata dari kedua rekaman.
+
+## Pembaruan 10 November 2026 — tiga rekaman Remaja·Batuk
+
+Rekaman tersedia: 16 (tenang, Dialog 1, berkas WhatsApp), 17 (kipas/AC, Dialog 1), 18 (jauh dan pelan, Dialog 2). Sel Remaja·Batuk sudah lengkap tiga kondisi, tetapi rekaman 18 memakai naskah berbeda (±28 detik) sehingga efek kondisi 18 bercampur efek naskah; rekaman 16 juga berasal dari aplikasi lain (kompresi WhatsApp). Keduanya keterbatasan yang harus ditulis di laporan.
+
+WER mentah terhadap acuan sementara (naskah), audio asli: 16 = 24,62%, 17 = 7,69%, 18 = 10,91%. Fuzzy v3: 24,62%, 4,62%, 3,64%. Koreksi LLM belum dapat dinilai (1 dari 18 panggilan berhasil; 503 pada gemini-3.1-flash-lite). Model pembuat tidak diganti agar metrik tetap sebanding dengan uji 5 November. Pipeline dan prompt tidak berubah; hanya skrip uji mendapat flag `PA_PROVIDER=gemini`.
+
+## Pembaruan 10 November 2026 (2) — perbaikan pembacaan jawaban Gemini (K-021)
+Percobaan ulang uji 3 rekaman menemukan penyebab dokumentasi "gagal": jawaban Gemini 3.x terbelah dua bagian dan aplikasi hanya membaca yang pertama. Sudah diperbaiki (K-021). Pembanding yang sah untuk metrik PA adalah data setelah perbaikan (`data-penelitian/uji-langsung-20261110-lengkap-v3`); data sebelumnya hanya untuk jejak. Runner uji kini mengulang panggilan yang gagal sampai 3 kali dan mencatat jumlah percobaan (`attempts`, `percobaan_lima_kolom`, `percobaan_pengkajian`).
+
+
+## 18 November 2026: uji metode koreksi pembanding (K-023)
+Pembanding regex, exact matching, dan CSC-proxy terhadap Fuzzy v3 dan LLM pada rekaman 16, 17, 18 (enam masukan: audio asli dan praproses), memakai transkrip STT uji 10 November yang sama. LLM dijalankan lewat Mastra (agent `koreksi-stt`, Claude Sonnet) dengan prompt `koreksi_llm_v1` yang tidak berubah; pipeline Bot BPJS tidak disentuh. Ulang: `python tool/uji_pembanding_metode.py --ulang` (perlu bridge Claude aktif), lalu `python tool/laporan_pembanding_metode.py`. Metrik sama dengan uji sebelumnya (WER leksikal, kata diperbaiki/dirusak, kata kritis, waktu); LLM dijalankan 3 kali. Laporan: `Dokumentasi/Laporan-Uji-Metode-Pembanding.pdf`. Catatan: LLM pada uji ini Claude, bukan Gemini seperti 10 November; WER LLM kedua uji tidak boleh digabung.
+
+## 20 November 2026: revisi dosen (K-025)
+Menambah lengan RAG, faktor noise canceling (N0–N3), 20 peserta (usia × jenis kelamin), level lingkungan dB, dan pengujian di HP. Protokol lengkap: `Dokumentasi/Penyesuaian-Revisi-Dosen.pdf`. Prompt lama tidak berubah saat RAG mati, sehingga metrik lama tetap sebanding.
+
+## 21 November 2026: dataset suara sintetis dan uji noise canceling (K-026)
+20 dialog sintetis (P01-P20), kebisingan terkalibrasi dB SPL, uji Whisper lokal N0 vs N2 dan paket putar HP. Hasil sintetis optimistis dan bukan metrik utama PA; prompt/pipeline Bot BPJS tidak berubah. Laporan: `Dokumentasi/Suara-Sintetis-Simulasi-dan-Uji-Noise-Canceling.pdf`.
+
+## 25 November 2026: pengujian campuran rekaman asli + sintetis (K-031)
+Pengujian tidak lagi berlabel "sintetis" saja: rekaman asli N01-N06 (naskah PDF 10 pasien) dan L01 (dari video) diuji bersama sintetis pelengkap N01-N10. WER terhadap naskah tidak valid untuk rekaman asli karena pemeran berimprovisasi; gunakan acuan manual. Detail, tabel, dan keterbatasan: [PENGUJIAN-CAMPURAN-ASLI-DAN-SINTETIS.md](PENGUJIAN-CAMPURAN-ASLI-DAN-SINTETIS.md). Prompt dan pipeline Bot BPJS tidak berubah.
+
+
+## Perubahan 29 November 2026 (K-036, K-037)
+- Tidak berubah: model dan opsi STT, prompt lima kolom, prompt pengkajian, prompt relabel, lima kolom yang dinilai.
+- Berubah: batas token Anthropic 1024 menjadi 4096 dan semua blok teks digabung (mencegah JSON terpotong); alur produksi mencoba penyedia berikutnya bila gagal (catat `llm_provider` per sesi; mode penelitian tetap memakai satu koneksi pilihan); `llm_waktu_ms` kini mencakup percobaan yang gagal; sesi tanpa AI menghasilkan `llm_kata` dari kalimat pengganti, bukan salinan transkrip (saring dengan `llm_berhasil`).
+- Draf AI asli = baris `bpjs_documents` tertua per sesi; baris berikutnya berisi suntingan perawat.
+- Transkrip sesi yang pernah ditukar perannya dua kali cepat dapat tersimpan ganda di database sebelum perbaikan; periksa sebelum menghitung WER dari database.
+- Kondisi RAG: `rag_bm25_v2` (16 dokumen). Jangan gabungkan dengan hasil `rag_bm25_v1`.
+
+## 4 Desember 2026 — alur proses ulang (K-041)
+- Yang berubah hanya alur simpan dan proses ulang; prompt, model, dan rumus metrik tetap.
+- Sesi yang diproses ulang setelah aplikasi ditutup tidak punya `level_suara`, dan `noise_cancel_perangkat` mengikuti sakelar saat diproses, bukan saat direkam. Jangan pakai sesi seperti itu untuk perbandingan noise canceling.
+
+## Catatan 4 Desember 2026: pilihan LLM lokal (K-047)
+Prompt dan pipeline tidak berubah. Hasil dari Ollama harus dilabeli dengan nama model dan panjang konteks, dan tidak dicampur dengan hasil LLM lain.

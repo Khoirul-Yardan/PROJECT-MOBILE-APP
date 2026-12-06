@@ -56,3 +56,6 @@ Uji perubahan maintenance dan pengumuman secara terkendali; periksa penerimaan p
 3. Fly: `fly secrets set` kedua nilai itu pada `ai-hub-web` dan `SHARED_KEY_SECRET` pada `ai-hub-admin`, lalu deploy keduanya. Nilai secret harus sama.
 4. Panel Admin → Kunci API bawaan → Tambah kunci.
 5. Mengganti `SHARED_KEY_SECRET` berarti semua kunci harus diisi ulang.
+
+## Menu per 4 Desember 2026 (K-046)
+Dashboard, Akun pengguna, Maintenance, Pengumuman, Basis pengetahuan RAG, Kunci API bawaan (ada tombol Tes), Pemakaian AI, Audit log, Status & Setup. Bagian ini menggantikan daftar menu di §2.

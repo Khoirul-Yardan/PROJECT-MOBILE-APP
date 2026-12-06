@@ -1,0 +1,61 @@
+{
+  "scenario_number": 18,
+  "catatan": "Pencocokan kata kunci hanya perkiraan kelengkapan (kata ada di dokumentasi), tidak memeriksa makna/negasi secara penuh. Penilaian fakta tetap oleh manusia. Fakta disusun dari naskah fiktif, bukan dari transkrip acuan.",
+  "fakta": [
+    {
+      "label": "Batuk 3 hari",
+      "any": [
+        "tiga hari",
+        "3 hari"
+      ]
+    },
+    {
+      "label": "Dahak berwarna kuning",
+      "any": [
+        "kuning"
+      ]
+    },
+    {
+      "label": "Tidak demam",
+      "any": [
+        "tidak demam",
+        "tanpa demam",
+        "demam tidak",
+        "menyangkal demam"
+      ]
+    },
+    {
+      "label": "Agak sesak saat naik tangga (koreksi diri dari lari)",
+      "any": [
+        "naik tangga"
+      ]
+    },
+    {
+      "label": "Belum minum obat",
+      "any": [
+        "belum minum obat",
+        "belum ada obat",
+        "belum mengonsumsi obat",
+        "belum minum"
+      ]
+    },
+    {
+      "label": "Air hangat dan madu",
+      "any": [
+        "madu"
+      ]
+    },
+    {
+      "label": "Vape kadang-kadang",
+      "any": [
+        "vape"
+      ]
+    },
+    {
+      "label": "Berhenti vape tiga hari ini",
+      "any": [
+        "berhenti"
+      ]
+    }
+  ]
+}

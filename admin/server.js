@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 import * as sb from './lib/supabase.js';
 import * as auth from './lib/auth.js';
-import { keysApi } from './lib/shared-keys.js';
+import { keysApi, usageReport } from './lib/shared-keys.js';
 import { RESOURCES, cleanPayload, selectList, publicSchema } from './lib/resources.js';
 
 const PORT = Number(process.env.PORT || 8095);
@@ -106,10 +106,12 @@ async function api(req, res, url, session) {
 
   // ---- kunci AI bawaan (K-042) --------------------------------------------
   if (parts[0] === 'keys') {
-    const out = await keysApi(m, parts[1], body);
+    const out = await keysApi(m, parts[1], body, parts[2]);
     if (out.audit) await audit(req, session, out.audit, 'shared_ai_keys', out.target, { fields: out.fields });
     return send(res, out.status, out.body);
   }
+
+  if (parts[0] === 'usage' && m === 'GET') return send(res, 200, await usageReport());
 
   // ---- status sistem (web, relay, supabase, tabel) -----------------------
   if (parts[0] === 'status' && m === 'GET') {

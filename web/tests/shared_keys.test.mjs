@@ -15,13 +15,15 @@ test('kunci tidak keluar ke klien dan hanya untuk pengguna login', async (t) => 
   let seen;
   const row = { id: ID, label: 'GPT', format: 'openai', model: 'model-admin', daily_limit: 1, encrypted_key: encrypt('sk-asli', SECRET) };
   const spare = { ...row, id: '22222222-2222-2222-2222-222222222222', model: 'model-cadangan', encrypted_key: encrypt('sk-cadangan', SECRET) };
+  // Kunci internet: tidak boleh jadi cadangan bagi LLM lokal.
+  const cloud = { ...row, id: '33333333-3333-3333-3333-333333333333', model: 'model-internet', endpoint: 'https://internet.invalid/chat' };
   const fake = http.createServer(async (req, res) => {
     let body = '';
     for await (const c of req) body += c;
     const send = (status, data) => { res.writeHead(status); res.end(JSON.stringify(data)); };
     if (req.url === '/auth/v1/user') return req.headers.authorization === 'Bearer token-sah' ? send(200, { id: 'u1' }) : send(401, {});
     if (req.url.startsWith('/rest/v1/rpc/')) return send(200, ++used);
-    if (req.url.startsWith('/rest/v1/shared_ai_keys')) return send(200, req.url.includes('format=eq.openai') ? [row, spare] : [row]);
+    if (req.url.startsWith('/rest/v1/shared_ai_keys')) return send(200, req.url.includes('format=eq.openai') ? [row, cloud, spare] : [row]);
     if (habis && req.headers.authorization === 'Bearer sk-asli') return send(429, { error: 'quota' });
     seen = { auth: req.headers.authorization, body: JSON.parse(body) };
     return send(200, { ok: true });

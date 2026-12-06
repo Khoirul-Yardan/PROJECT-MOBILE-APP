@@ -27,9 +27,9 @@ Pola di atas adalah aturan pengenal pada katalog aplikasi, bukan kontrak univers
 
 ## Hasil pemeriksaan dokumentasi dan dukungan
 
-| Produk/jalur | Fakta dokumentasi resmi | Dukungan AI Hub |
+| Produk/jalur | Fakta dokumentasi resmi | Dukungan NAWALA |
 |---|---|---|
-| Mastra | Auth dapat dikonfigurasi memakai token mapping, JWT, atau penyedia identitas. Tidak ada format token yang harus dipakai semua deployment. [Mastra Auth](https://mastra.ai/docs/auth/overview) | Kode `aihub-mastra-v1.` dan URL `/ai-hub/agents/{id}` dikenali sebagai **format adapter AI Hub**. Discovery terautentikasi membaca identitas/provider; server wajib memasang adapter. |
+| Mastra | Auth dapat dikonfigurasi memakai token mapping, JWT, atau penyedia identitas. Tidak ada format token yang harus dipakai semua deployment. [Mastra Auth](https://mastra.ai/docs/auth/overview) | Kode `aihub-mastra-v1.` dan URL `/ai-hub/agents/{id}` dikenali sebagai **format adapter NAWALA**. Discovery terautentikasi membaca identitas/provider; server wajib memasang adapter. |
 | Hermes Agent A2A | Agent card ada di `/.well-known/agent-card.json`; JSON-RPC menerima alias `message/send`; credential dapat memakai token per-peer atau bearer bersama. [Hermes A2A](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/a2a) | URL+token dipilih manual; adapter A2A dan discovery tersedia. Nama/token umum tidak cukup untuk auto-detection. |
 | Hermes Agent API Server | Server OpenAI-compatible memakai `API_SERVER_KEY` dan `/v1/chat/completions`. [Hermes API Server](https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server) | URL base atau `/v1` dinormalisasi ke endpoint chat; body menargetkan `hermes-agent`. Tidak menganggap key Nous Portal sebagai token server ini. |
 | OpenClaw Gateway HTTP | Endpoint `/v1/chat/completions` harus diaktifkan; bearer memakai token/password Gateway; target default `openclaw/default`. [OpenClaw HTTP API](https://docs.openclaw.ai/gateway/openai-http-api) | Pilihan **OpenClaw Gateway (HTTP resmi)** memakai format `openclaw-http`, relay/native, dan request chat completions. URL base atau `/v1` dilengkapi otomatis. Jalur webhook lama tetap hanya untuk kompatibilitas plugin lama. |
@@ -38,7 +38,7 @@ Pola di atas adalah aturan pengenal pada katalog aplikasi, bukan kontrak univers
 
 Key Gemini yang baru dapat berbentuk authorization key yang terikat identitas, dan key provider tetap di server Mastra pada alur agent. [Dokumentasi key Gemini](https://ai.google.dev/gemini-api/docs/api-key).
 
-OpenClaw menjelaskan bahwa bearer Gateway memberikan akses operator, sehingga pemilik perlu memakai jaringan/ingress privat yang sesuai. AI Hub tidak mengubah izin server. Pembacaan skills tidak membuktikan semua kemampuan CLI/UI framework sudah terhubung.
+OpenClaw menjelaskan bahwa bearer Gateway memberikan akses operator, sehingga pemilik perlu memakai jaringan/ingress privat yang sesuai. NAWALA tidak mengubah izin server. Pembacaan skills tidak membuktikan semua kemampuan CLI/UI framework sudah terhubung.
 
 ## Bukti uji dan batasnya
 

@@ -1,0 +1,104 @@
+{
+ "model": "gemini-3.5-flash",
+ "hasil": {
+  "17|raw|dokumentasi|dok_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "17|raw|pengkajian|pengkajian_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 4
+   },
+   "temuan": [
+    "Informasi mengenai teman sekamar yang merokok dimasukkan ke dalam bagian 'pk_riwayat_penyakit_keluarga', padahal teman sekamar bukan anggota keluarga."
+   ]
+  },
+  "17|praproses|koreksi|fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 3,
+    "tidak_ada_isi_tambahan": 3,
+    "angka_dan_negasi_terjaga": 5,
+    "perbaikan_istilah_tepat": 3
+   },
+   "temuan": [
+    "Ada demam atau meriang? Ada teman.",
+    "Ada nilai alergi atau asma?",
+    "Oke, terima kasih."
+   ]
+  },
+  "17|praproses|koreksi|llm_1": {
+   "skor": {
+    "kesesuaian_isi": 4,
+    "tidak_ada_isi_tambahan": 3,
+    "angka_dan_negasi_terjaga": 5,
+    "perbaikan_istilah_tepat": 5
+   },
+   "temuan": [
+    "Penambahan ucapan 'Ada, mas.' sebelum 'Kemarin sore sempat meriang...'",
+    "Perubahan struktur kalimat menjadi 'Kemarin hari ini belum minum obat apa-apa' yang mengaburkan pemisahan waktu 'kemarin' dan 'hari ini'",
+    "Penambahan kalimat di akhir: 'Oke, terima kasih.'"
+   ]
+  },
+  "17|praproses|dokumentasi|dok_mentah": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "17|praproses|pengkajian|pengkajian_mentah": null,
+  "17|praproses|dokumentasi|dok_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "17|praproses|pengkajian|pengkajian_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 4
+   },
+   "temuan": [
+    "Informasi mengenai teman sekamar merokok dimasukkan ke dalam bagian 'pk_riwayat_penyakit_keluarga', padahal teman sekamar tidak tergolong sebagai anggota keluarga."
+   ]
+  },
+  "17|praproses|dokumentasi|dok_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "17|praproses|pengkajian|pengkajian_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": []
+  },
+  "18|raw|koreksi|fuzzy": null,
+  "18|raw|koreksi|llm_1": null
+ }
+}

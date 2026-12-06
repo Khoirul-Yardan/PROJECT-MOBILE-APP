@@ -14,7 +14,7 @@ Permintaan pengguna: proyek `mastra-test`, provider awal Gemini (`google`), dapa
 2. Chat membaca key milik pengguna, mengirim riwayat aktif ke `/mastra/ai-hub/chat`.
 3. nginx meneruskan hanya endpoint `health`, `capabilities`, dan `chat` ke container Mastra pada port 4111.
 4. Agent Mastra memakai Gemini dengan key dari permintaan tersebut. Key tidak ditulis ke `process.env`, file, storage, maupun log.
-5. Balasan dikembalikan ke Chat. Riwayat tetap ditangani `chat-history.js` milik akun AI Hub, bukan memory bersama Mastra.
+5. Balasan dikembalikan ke Chat. Riwayat tetap ditangani `chat-history.js` milik akun NAWALA, bukan memory bersama Mastra.
 
 Port Studio hanya dipublikasikan di `127.0.0.1:4111`. Agent integrasi tidak memakai filesystem/shell, memory, penyimpanan lokal percakapan, atau exporter observability. Tool kalkulator menghitung dua angka dengan operasi terbatas; tidak mengeksekusi kode bebas. Tool waktu menerima zona waktu IANA.
 
@@ -22,7 +22,7 @@ Server lokal ini bukan layanan publik siap produksi. Endpoint chat menggunakan k
 
 ## Kontrak HTTP
 
-URL dasar Docker dari halaman AI Hub: `<origin>/mastra`. URL langsung server host: `http://localhost:4111`. Semua respons sukses menyertakan `protocol: "ai-hub-mastra-v1"`.
+URL dasar Docker dari halaman NAWALA: `<origin>/mastra`. URL langsung server host: `http://localhost:4111`. Semua respons sukses menyertakan `protocol: "ai-hub-mastra-v1"`.
 
 | Metode/path | Isi |
 |---|---|
@@ -60,7 +60,7 @@ adb reverse tcp:8090 tcp:8090
 
 Browser HP: `http://localhost:8090`. APK debug: `flutter run --dart-define=WEB_HUB_URL=http://localhost:8090` dari `app/`. APK release lama tetap menuju Fly. Studio laptop: `http://localhost:4111`; untuk HP tambahkan reverse port 4111. Akses LAN melalui browser perlu HTTPS untuk Web Crypto; USB localhost adalah jalur pengujian utama.
 
-Studio dapat melihat konfigurasi tanpa key. Generasi langsung di Studio memerlukan `GOOGLE_API_KEY` di `.env` lokal; Chat AI Hub tidak membutuhkan key server karena membawa key pengguna.
+Studio dapat melihat konfigurasi tanpa key. Generasi langsung di Studio memerlukan `GOOGLE_API_KEY` di `.env` lokal; Chat NAWALA tidak membutuhkan key server karena membawa key pengguna.
 
 Checklist uji nyata oleh pengguna:
 

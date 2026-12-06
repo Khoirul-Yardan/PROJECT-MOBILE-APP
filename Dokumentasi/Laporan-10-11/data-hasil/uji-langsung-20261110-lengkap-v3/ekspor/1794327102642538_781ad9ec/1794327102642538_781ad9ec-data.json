@@ -1,0 +1,5028 @@
+{
+  "archive_id": "1794327102642538_781ad9ec",
+  "events": [
+    {
+      "stage": "session",
+      "at_utc": "2026-11-10T16:11:42.712933Z",
+      "data": {
+        "schema_version": 1,
+        "protocol": "PA-BPJS-2026-10-22-v2",
+        "source_revision": "tidak_disematkan",
+        "platform": "windows",
+        "os_version": "\"Windows 11 Home Single Language\" 10.0 (Build 26200)",
+        "recording_code": "v4-16-R-BATUK-C0",
+        "condition": "C0",
+        "condition_label": "Tenang, 50 cm, suara biasa",
+        "speaker_codes": "PERAWAT1,REMAJA1",
+        "device": "Rekaman pengguna (AAC) dikonversi ffmpeg ke WAV 16 kHz mono",
+        "distance_cm_reported": null,
+        "language_reported": "Indonesia percakapan",
+        "mode": "koreksi",
+        "study_phase": "pilot",
+        "material_id": "BATUK",
+        "repetition": 1,
+        "scenario_number": 16,
+        "patient_group": "remaja",
+        "topic": "BATUK",
+        "protocol_doc": "Perbandingan-Metode-Word-Error-PA-v4",
+        "preprocess_requested": true,
+        "recorder_request": {
+          "sumber": "impor berkas WAV hasil konversi"
+        },
+        "notes": "Dijalankan skrip uji langsung (bukan layar aplikasi). ACUAN SEMENTARA DARI NASKAH, bukan transkrip manual dua orang. Kondisi dilaporkan pengguna, noise belum diukur. Penilai LLM = gemini-3.5-flash, pembuat = gemini-3.5-flash-lite."
+      }
+    },
+    {
+      "stage": "reference_provisional",
+      "at_utc": "2026-11-10T16:11:42.724090Z",
+      "data": {
+        "status": "provisional",
+        "sumber": "naskah dialog fiktif",
+        "text": "Selamat siang, Mas. Ada keluhan apa hari ini? Siang, Mas. Saya batuk-batuk dari… lima hari lalu, eh, enam hari, Mas. Kalau malam makin parah. Batuknya berdahak atau kering? Kering, Mas. Tidak ada dahak. Tapi tenggorokan rasanya gatal dan agak perih. Ada sesak napas atau nyeri dada? Tidak sesak, Mas. Nyeri dada juga tidak ada. Cuma capek kalau batuknya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum ukur suhu. Hari ini kayaknya sudah tidak. Sudah minum obat? Baru minum obat batuk sirup dua kali, kemarin. Hari ini belum minum obat apa-apa. Di rumah atau kos ada yang merokok? Ada, Mas. Teman sekamar saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada riwayat alergi atau asma? Kalau asma tidak ada. Alergi… saya kurang tahu, Mas."
+      }
+    },
+    {
+      "stage": "praproses",
+      "at_utc": "2026-11-10T16:11:43.007713Z",
+      "data": {
+        "status": "success",
+        "elapsed_ms": 231,
+        "input_file": "audio.wav",
+        "input_sha256": "9806c4a64a4e72fc8a591d10f17e40a5529b0f79476d95630f1e94b9b0ab6520",
+        "output_file": "audio_praproses.wav",
+        "output_sha256": "0d60edb125301fd56b6cb8409f73f5c32471845d417c231292b9e8f368c873e3",
+        "report": {
+          "params": {
+            "metode": "highpass+spectral_gating+agc_v1",
+            "high_pass_hz": 80.0,
+            "noise_reduction": true,
+            "over_subtraction": 1.6,
+            "gain_floor": 0.12,
+            "noise_quantile": 0.1,
+            "normalize": true,
+            "target_rms_dbfs": -18.0,
+            "max_gain_db": 24.0,
+            "min_gain_db": 0.0,
+            "peak_ceiling_dbfs": -1.0
+          },
+          "sample_rate": 16000,
+          "before": {
+            "active_rms_dbfs": -19.6,
+            "noise_floor_dbfs": -33.9,
+            "peak_dbfs": -4.6,
+            "snr_estimate_db": 14.4
+          },
+          "after": {
+            "active_rms_dbfs": -18.5,
+            "noise_floor_dbfs": -35.6,
+            "peak_dbfs": -1.1,
+            "snr_estimate_db": 17.2
+          },
+          "catatan": "SNR adalah estimasi dari rekaman, bukan pengukuran terkalibrasi."
+        }
+      }
+    },
+    {
+      "stage": "stt_start",
+      "at_utc": "2026-11-10T16:11:43.013305Z",
+      "data": {
+        "attempt_id": "A1",
+        "status": "started",
+        "audio_variant": "raw",
+        "request": {
+          "speaker_labels": true,
+          "speakers_expected": 2,
+          "language_code": "id",
+          "punctuate": true,
+          "format_text": true
+        }
+      }
+    },
+    {
+      "stage": "t0_stt",
+      "at_utc": "2026-11-10T16:11:51.999703Z",
+      "data": {
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "status": "success",
+        "elapsed_ms": 8983,
+        "stt_processing_ms": 8981,
+        "audio_duration_ms_provider": 53000,
+        "speakers_detected": 2,
+        "evidence": {
+          "route": "direct",
+          "request": {
+            "speaker_labels": true,
+            "speakers_expected": 2,
+            "language_code": "id",
+            "punctuate": true,
+            "format_text": true
+          },
+          "response": {
+            "id": "88d8d097-b14e-44bd-972a-cce0856f2c78",
+            "status": "completed",
+            "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batu-batu dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batunya berdahak atau kering? Kering mas, tidak berdahak. Lagi dengar rakan saya katan, tetap teris. Ada sesak napas atau miri dada? Tidak, sesak mas. Miri dada juga miri dada, cuma capek kalau batunya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak. Suka minum obat? Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kos atau yang merokok? Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok. Ada banyak alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu.",
+            "words": [
+              {
+                "text": "Selamat",
+                "start": 1381,
+                "end": 1601,
+                "confidence": 0.90283203,
+                "speaker": "A"
+              },
+              {
+                "text": "siang",
+                "start": 1601,
+                "end": 1821,
+                "confidence": 0.86157227,
+                "speaker": "A"
+              },
+              {
+                "text": "mas,",
+                "start": 1821,
+                "end": 2061,
+                "confidence": 0.525,
+                "speaker": "A"
+              },
+              {
+                "text": "ada",
+                "start": 2121,
+                "end": 2261,
+                "confidence": 0.8276367,
+                "speaker": "A"
+              },
+              {
+                "text": "keluhan",
+                "start": 2261,
+                "end": 2481,
+                "confidence": 0.4152832,
+                "speaker": "A"
+              },
+              {
+                "text": "apa",
+                "start": 2481,
+                "end": 2641,
+                "confidence": 0.79296875,
+                "speaker": "A"
+              },
+              {
+                "text": "hari",
+                "start": 2641,
+                "end": 2841,
+                "confidence": 0.8388672,
+                "speaker": "A"
+              },
+              {
+                "text": "ini?",
+                "start": 2841,
+                "end": 3101,
+                "confidence": 0.838,
+                "speaker": "A"
+              },
+              {
+                "text": "Selamat",
+                "start": 3301,
+                "end": 3521,
+                "confidence": 0.81347656,
+                "speaker": "B"
+              },
+              {
+                "text": "siang",
+                "start": 3521,
+                "end": 3681,
+                "confidence": 0.8984375,
+                "speaker": "B"
+              },
+              {
+                "text": "mas,",
+                "start": 3681,
+                "end": 3841,
+                "confidence": 0.834,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 3901,
+                "end": 4041,
+                "confidence": 0.47998047,
+                "speaker": "B"
+              },
+              {
+                "text": "batu-batu",
+                "start": 4041,
+                "end": 4441,
+                "confidence": 0.587,
+                "speaker": "B"
+              },
+              {
+                "text": "dari",
+                "start": 4441,
+                "end": 4661,
+                "confidence": 0.60009766,
+                "speaker": "B"
+              },
+              {
+                "text": "5",
+                "start": 4661,
+                "end": 4901,
+                "confidence": 0.49291992,
+                "speaker": "B"
+              },
+              {
+                "text": "hari",
+                "start": 4901,
+                "end": 5201,
+                "confidence": 0.80908203,
+                "speaker": "B"
+              },
+              {
+                "text": "lalu,",
+                "start": 5201,
+                "end": 5721,
+                "confidence": 0.466,
+                "speaker": "B"
+              },
+              {
+                "text": "eh",
+                "start": 5981,
+                "end": 6161,
+                "confidence": 0.7504883,
+                "speaker": "B"
+              },
+              {
+                "text": "6",
+                "start": 6161,
+                "end": 6381,
+                "confidence": 0.44726562,
+                "speaker": "B"
+              },
+              {
+                "text": "hari",
+                "start": 6381,
+                "end": 6581,
+                "confidence": 0.859375,
+                "speaker": "B"
+              },
+              {
+                "text": "mas,",
+                "start": 6581,
+                "end": 7001,
+                "confidence": 0.613,
+                "speaker": "B"
+              },
+              {
+                "text": "kalau",
+                "start": 7281,
+                "end": 7481,
+                "confidence": 0.76708984,
+                "speaker": "B"
+              },
+              {
+                "text": "malam",
+                "start": 7481,
+                "end": 7921,
+                "confidence": 0.92944336,
+                "speaker": "B"
+              },
+              {
+                "text": "makin",
+                "start": 7921,
+                "end": 8261,
+                "confidence": 0.8388672,
+                "speaker": "B"
+              },
+              {
+                "text": "parah.",
+                "start": 8261,
+                "end": 8781,
+                "confidence": 0.617,
+                "speaker": "B"
+              },
+              {
+                "text": "Batunya",
+                "start": 9621,
+                "end": 9901,
+                "confidence": 0.90185547,
+                "speaker": "A"
+              },
+              {
+                "text": "berdahak",
+                "start": 9901,
+                "end": 10301,
+                "confidence": 0.6178792,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 10301,
+                "end": 10501,
+                "confidence": 0.6616211,
+                "speaker": "A"
+              },
+              {
+                "text": "kering?",
+                "start": 10501,
+                "end": 10801,
+                "confidence": 0.971,
+                "speaker": "A"
+              },
+              {
+                "text": "Kering",
+                "start": 11301,
+                "end": 11761,
+                "confidence": 0.892334,
+                "speaker": "B"
+              },
+              {
+                "text": "mas,",
+                "start": 11761,
+                "end": 12001,
+                "confidence": 0.872,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak",
+                "start": 12101,
+                "end": 12241,
+                "confidence": 0.5116825,
+                "speaker": "B"
+              },
+              {
+                "text": "berdahak.",
+                "start": 12241,
+                "end": 12841,
+                "confidence": 0.749,
+                "speaker": "B"
+              },
+              {
+                "text": "Lagi",
+                "start": 13061,
+                "end": 13221,
+                "confidence": 0.4087677,
+                "speaker": "B"
+              },
+              {
+                "text": "dengar",
+                "start": 13221,
+                "end": 13421,
+                "confidence": 0.47009277,
+                "speaker": "B"
+              },
+              {
+                "text": "rakan",
+                "start": 13421,
+                "end": 13661,
+                "confidence": 0.5723877,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 13661,
+                "end": 13881,
+                "confidence": 0.68310547,
+                "speaker": "B"
+              },
+              {
+                "text": "katan,",
+                "start": 13881,
+                "end": 14381,
+                "confidence": 0.534,
+                "speaker": "B"
+              },
+              {
+                "text": "tetap",
+                "start": 14461,
+                "end": 14661,
+                "confidence": 0.35213852,
+                "speaker": "B"
+              },
+              {
+                "text": "teris.",
+                "start": 14661,
+                "end": 15281,
+                "confidence": 0.544,
+                "speaker": "B"
+              },
+              {
+                "text": "Ada",
+                "start": 15601,
+                "end": 15861,
+                "confidence": 0.86328125,
+                "speaker": "A"
+              },
+              {
+                "text": "sesak",
+                "start": 15861,
+                "end": 16141,
+                "confidence": 0.42089844,
+                "speaker": "A"
+              },
+              {
+                "text": "napas",
+                "start": 16141,
+                "end": 16381,
+                "confidence": 0.78930664,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 16381,
+                "end": 16561,
+                "confidence": 0.7241211,
+                "speaker": "A"
+              },
+              {
+                "text": "miri",
+                "start": 16561,
+                "end": 16781,
+                "confidence": 0.38269043,
+                "speaker": "A"
+              },
+              {
+                "text": "dada?",
+                "start": 16781,
+                "end": 17021,
+                "confidence": 0.893,
+                "speaker": "A"
+              },
+              {
+                "text": "Tidak,",
+                "start": 17501,
+                "end": 17901,
+                "confidence": 0.728,
+                "speaker": "B"
+              },
+              {
+                "text": "sesak",
+                "start": 18061,
+                "end": 18461,
+                "confidence": 0.842041,
+                "speaker": "B"
+              },
+              {
+                "text": "mas.",
+                "start": 18461,
+                "end": 18661,
+                "confidence": 0.752,
+                "speaker": "B"
+              },
+              {
+                "text": "Miri",
+                "start": 18761,
+                "end": 18981,
+                "confidence": 0.81274414,
+                "speaker": "B"
+              },
+              {
+                "text": "dada",
+                "start": 18981,
+                "end": 19261,
+                "confidence": 0.92626953,
+                "speaker": "B"
+              },
+              {
+                "text": "juga",
+                "start": 19261,
+                "end": 19481,
+                "confidence": 0.54589844,
+                "speaker": "B"
+              },
+              {
+                "text": "miri",
+                "start": 19481,
+                "end": 19641,
+                "confidence": 0.6343994,
+                "speaker": "B"
+              },
+              {
+                "text": "dada,",
+                "start": 19641,
+                "end": 19941,
+                "confidence": 0.795,
+                "speaker": "B"
+              },
+              {
+                "text": "cuma",
+                "start": 20081,
+                "end": 20301,
+                "confidence": 0.6816406,
+                "speaker": "B"
+              },
+              {
+                "text": "capek",
+                "start": 20301,
+                "end": 20821,
+                "confidence": 0.904541,
+                "speaker": "B"
+              },
+              {
+                "text": "kalau",
+                "start": 20821,
+                "end": 21141,
+                "confidence": 0.515625,
+                "speaker": "B"
+              },
+              {
+                "text": "batunya",
+                "start": 21141,
+                "end": 21521,
+                "confidence": 0.91503906,
+                "speaker": "B"
+              },
+              {
+                "text": "lama.",
+                "start": 21521,
+                "end": 21821,
+                "confidence": 0.871,
+                "speaker": "B"
+              },
+              {
+                "text": "Ada",
+                "start": 22681,
+                "end": 22941,
+                "confidence": 0.8544922,
+                "speaker": "A"
+              },
+              {
+                "text": "demam",
+                "start": 22941,
+                "end": 23261,
+                "confidence": 0.9230957,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 23261,
+                "end": 23421,
+                "confidence": 0.7763672,
+                "speaker": "A"
+              },
+              {
+                "text": "meriang?",
+                "start": 23421,
+                "end": 23741,
+                "confidence": 0.91,
+                "speaker": "A"
+              },
+              {
+                "text": "Kemarin",
+                "start": 24261,
+                "end": 24641,
+                "confidence": 0.782959,
+                "speaker": "B"
+              },
+              {
+                "text": "sore",
+                "start": 24641,
+                "end": 25021,
+                "confidence": 0.5600586,
+                "speaker": "B"
+              },
+              {
+                "text": "sempat",
+                "start": 25021,
+                "end": 25381,
+                "confidence": 0.81396484,
+                "speaker": "B"
+              },
+              {
+                "text": "meriang,",
+                "start": 25381,
+                "end": 25981,
+                "confidence": 0.679,
+                "speaker": "B"
+              },
+              {
+                "text": "tapi",
+                "start": 26161,
+                "end": 26381,
+                "confidence": 0.32517496,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 26381,
+                "end": 26561,
+                "confidence": 0.82128906,
+                "speaker": "B"
+              },
+              {
+                "text": "belum",
+                "start": 26561,
+                "end": 26801,
+                "confidence": 0.7915039,
+                "speaker": "B"
+              },
+              {
+                "text": "bersuhu,",
+                "start": 26801,
+                "end": 27341,
+                "confidence": 0.526,
+                "speaker": "B"
+              },
+              {
+                "text": "hari",
+                "start": 27501,
+                "end": 27641,
+                "confidence": 0.8095703,
+                "speaker": "B"
+              },
+              {
+                "text": "ini",
+                "start": 27641,
+                "end": 27861,
+                "confidence": 0.83984375,
+                "speaker": "B"
+              },
+              {
+                "text": "kayaknya",
+                "start": 27861,
+                "end": 28221,
+                "confidence": 0.4942627,
+                "speaker": "B"
+              },
+              {
+                "text": "sudah",
+                "start": 28221,
+                "end": 28421,
+                "confidence": 0.59033203,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak.",
+                "start": 28421,
+                "end": 28721,
+                "confidence": 0.609,
+                "speaker": "B"
+              },
+              {
+                "text": "Suka",
+                "start": 29221,
+                "end": 29641,
+                "confidence": 0.67456055,
+                "speaker": "A"
+              },
+              {
+                "text": "minum",
+                "start": 29641,
+                "end": 29841,
+                "confidence": 0.95654297,
+                "speaker": "A"
+              },
+              {
+                "text": "obat?",
+                "start": 29841,
+                "end": 30141,
+                "confidence": 0.978,
+                "speaker": "A"
+              },
+              {
+                "text": "Baru",
+                "start": 30676,
+                "end": 30956,
+                "confidence": 0.6530762,
+                "speaker": "B"
+              },
+              {
+                "text": "minum",
+                "start": 30956,
+                "end": 31196,
+                "confidence": 0.9001465,
+                "speaker": "B"
+              },
+              {
+                "text": "obat",
+                "start": 31196,
+                "end": 31596,
+                "confidence": 0.7182617,
+                "speaker": "B"
+              },
+              {
+                "text": "batu",
+                "start": 31596,
+                "end": 32036,
+                "confidence": 0.52648926,
+                "speaker": "B"
+              },
+              {
+                "text": "sirup",
+                "start": 32036,
+                "end": 32456,
+                "confidence": 0.857666,
+                "speaker": "B"
+              },
+              {
+                "text": "dua",
+                "start": 32456,
+                "end": 32776,
+                "confidence": 0.42626953,
+                "speaker": "B"
+              },
+              {
+                "text": "kali",
+                "start": 32776,
+                "end": 33136,
+                "confidence": 0.85009766,
+                "speaker": "B"
+              },
+              {
+                "text": "kemarin.",
+                "start": 33136,
+                "end": 33756,
+                "confidence": 0.583,
+                "speaker": "B"
+              },
+              {
+                "text": "Hari",
+                "start": 34216,
+                "end": 34396,
+                "confidence": 0.8564453,
+                "speaker": "B"
+              },
+              {
+                "text": "ini",
+                "start": 34396,
+                "end": 34656,
+                "confidence": 0.8256836,
+                "speaker": "B"
+              },
+              {
+                "text": "belum",
+                "start": 34656,
+                "end": 35056,
+                "confidence": 0.74560547,
+                "speaker": "B"
+              },
+              {
+                "text": "minum",
+                "start": 35056,
+                "end": 36156,
+                "confidence": 0.9194336,
+                "speaker": "B"
+              },
+              {
+                "text": "obat",
+                "start": 36156,
+                "end": 36376,
+                "confidence": 0.9555664,
+                "speaker": "B"
+              },
+              {
+                "text": "apa-apa.",
+                "start": 36376,
+                "end": 36916,
+                "confidence": 0.863,
+                "speaker": "B"
+              },
+              {
+                "text": "Di",
+                "start": 37496,
+                "end": 37696,
+                "confidence": 0.7050781,
+                "speaker": "A"
+              },
+              {
+                "text": "rumah",
+                "start": 37696,
+                "end": 37956,
+                "confidence": 0.9199219,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 37956,
+                "end": 38216,
+                "confidence": 0.7265625,
+                "speaker": "A"
+              },
+              {
+                "text": "di",
+                "start": 38216,
+                "end": 38376,
+                "confidence": 0.62402344,
+                "speaker": "A"
+              },
+              {
+                "text": "kos",
+                "start": 38376,
+                "end": 38456,
+                "confidence": 0.25073242,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 38456,
+                "end": 38596,
+                "confidence": 0.2133789,
+                "speaker": "A"
+              },
+              {
+                "text": "yang",
+                "start": 38596,
+                "end": 38756,
+                "confidence": 0.39404297,
+                "speaker": "A"
+              },
+              {
+                "text": "merokok?",
+                "start": 38756,
+                "end": 39056,
+                "confidence": 0.917,
+                "speaker": "A"
+              },
+              {
+                "text": "Ada",
+                "start": 39976,
+                "end": 40376,
+                "confidence": 0.89990234,
+                "speaker": "B"
+              },
+              {
+                "text": "mas",
+                "start": 40376,
+                "end": 40596,
+                "confidence": 0.50927734,
+                "speaker": "B"
+              },
+              {
+                "text": "teman-teman",
+                "start": 40596,
+                "end": 41096,
+                "confidence": 0.474,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 41096,
+                "end": 41576,
+                "confidence": 0.21374512,
+                "speaker": "B"
+              },
+              {
+                "text": "yang",
+                "start": 41576,
+                "end": 41776,
+                "confidence": 0.27514648,
+                "speaker": "B"
+              },
+              {
+                "text": "merokok",
+                "start": 41776,
+                "end": 42056,
+                "confidence": 0.92285156,
+                "speaker": "B"
+              },
+              {
+                "text": "di",
+                "start": 42056,
+                "end": 42236,
+                "confidence": 0.87158203,
+                "speaker": "B"
+              },
+              {
+                "text": "kamar.",
+                "start": 42236,
+                "end": 42556,
+                "confidence": 0.767,
+                "speaker": "B"
+              },
+              {
+                "text": "Kalau",
+                "start": 42756,
+                "end": 42976,
+                "confidence": 0.84033203,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 42976,
+                "end": 43436,
+                "confidence": 0.5024414,
+                "speaker": "B"
+              },
+              {
+                "text": "sendiri",
+                "start": 43436,
+                "end": 43796,
+                "confidence": 0.62158203,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak",
+                "start": 43796,
+                "end": 44036,
+                "confidence": 0.46953678,
+                "speaker": "B"
+              },
+              {
+                "text": "merokok.",
+                "start": 44036,
+                "end": 44536,
+                "confidence": 0.956,
+                "speaker": "B"
+              },
+              {
+                "text": "Ada",
+                "start": 45176,
+                "end": 45376,
+                "confidence": 0.4951172,
+                "speaker": "A"
+              },
+              {
+                "text": "banyak",
+                "start": 45376,
+                "end": 45616,
+                "confidence": 0.2548828,
+                "speaker": "A"
+              },
+              {
+                "text": "alergi",
+                "start": 45616,
+                "end": 46056,
+                "confidence": 0.8219401,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 46056,
+                "end": 46236,
+                "confidence": 0.7397461,
+                "speaker": "A"
+              },
+              {
+                "text": "asma?",
+                "start": 46236,
+                "end": 46536,
+                "confidence": 0.88,
+                "speaker": "A"
+              },
+              {
+                "text": "Kalau",
+                "start": 46836,
+                "end": 47156,
+                "confidence": 0.85595703,
+                "speaker": "B"
+              },
+              {
+                "text": "asma",
+                "start": 47156,
+                "end": 47456,
+                "confidence": 0.89990234,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak",
+                "start": 47456,
+                "end": 47676,
+                "confidence": 0.5440743,
+                "speaker": "B"
+              },
+              {
+                "text": "ada,",
+                "start": 47676,
+                "end": 48036,
+                "confidence": 0.718,
+                "speaker": "B"
+              },
+              {
+                "text": "alergi",
+                "start": 48176,
+                "end": 48656,
+                "confidence": 0.88655597,
+                "speaker": "B"
+              },
+              {
+                "text": "yang",
+                "start": 48656,
+                "end": 48836,
+                "confidence": 0.8256836,
+                "speaker": "B"
+              },
+              {
+                "text": "kurang",
+                "start": 48836,
+                "end": 49116,
+                "confidence": 0.93115234,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 49116,
+                "end": 49316,
+                "confidence": 0.67871094,
+                "speaker": "B"
+              },
+              {
+                "text": "tahu.",
+                "start": 49316,
+                "end": 49456,
+                "confidence": 0.192,
+                "speaker": "B"
+              }
+            ],
+            "utterances": [
+              {
+                "speaker": "A",
+                "text": "Selamat siang mas, ada keluhan apa hari ini?",
+                "confidence": 0.75027,
+                "start": 1381,
+                "end": 3101,
+                "words": [
+                  {
+                    "text": "Selamat",
+                    "start": 1381,
+                    "end": 1601,
+                    "confidence": 0.90283203,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "siang",
+                    "start": 1601,
+                    "end": 1821,
+                    "confidence": 0.86157227,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "mas,",
+                    "start": 1821,
+                    "end": 2061,
+                    "confidence": 0.525,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "ada",
+                    "start": 2121,
+                    "end": 2261,
+                    "confidence": 0.8276367,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "keluhan",
+                    "start": 2261,
+                    "end": 2481,
+                    "confidence": 0.4152832,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "apa",
+                    "start": 2481,
+                    "end": 2641,
+                    "confidence": 0.79296875,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "hari",
+                    "start": 2641,
+                    "end": 2841,
+                    "confidence": 0.8388672,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "ini?",
+                    "start": 2841,
+                    "end": 3101,
+                    "confidence": 0.838,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Selamat siang mas, saya batu-batu dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.",
+                "confidence": 0.6943249,
+                "start": 3301,
+                "end": 8781,
+                "words": [
+                  {
+                    "text": "Selamat",
+                    "start": 3301,
+                    "end": 3521,
+                    "confidence": 0.81347656,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "siang",
+                    "start": 3521,
+                    "end": 3681,
+                    "confidence": 0.8984375,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas,",
+                    "start": 3681,
+                    "end": 3841,
+                    "confidence": 0.834,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 3901,
+                    "end": 4041,
+                    "confidence": 0.47998047,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "batu-batu",
+                    "start": 4041,
+                    "end": 4441,
+                    "confidence": 0.587,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dari",
+                    "start": 4441,
+                    "end": 4661,
+                    "confidence": 0.60009766,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "5",
+                    "start": 4661,
+                    "end": 4901,
+                    "confidence": 0.49291992,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "hari",
+                    "start": 4901,
+                    "end": 5201,
+                    "confidence": 0.80908203,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "lalu,",
+                    "start": 5201,
+                    "end": 5721,
+                    "confidence": 0.466,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "eh",
+                    "start": 5981,
+                    "end": 6161,
+                    "confidence": 0.7504883,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "6",
+                    "start": 6161,
+                    "end": 6381,
+                    "confidence": 0.44726562,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "hari",
+                    "start": 6381,
+                    "end": 6581,
+                    "confidence": 0.859375,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas,",
+                    "start": 6581,
+                    "end": 7001,
+                    "confidence": 0.613,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kalau",
+                    "start": 7281,
+                    "end": 7481,
+                    "confidence": 0.76708984,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "malam",
+                    "start": 7481,
+                    "end": 7921,
+                    "confidence": 0.92944336,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "makin",
+                    "start": 7921,
+                    "end": 8261,
+                    "confidence": 0.8388672,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "parah.",
+                    "start": 8261,
+                    "end": 8781,
+                    "confidence": 0.617,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Batunya berdahak atau kering?",
+                "confidence": 0.788089,
+                "start": 9621,
+                "end": 10801,
+                "words": [
+                  {
+                    "text": "Batunya",
+                    "start": 9621,
+                    "end": 9901,
+                    "confidence": 0.90185547,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "berdahak",
+                    "start": 9901,
+                    "end": 10301,
+                    "confidence": 0.6178792,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 10301,
+                    "end": 10501,
+                    "confidence": 0.6616211,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "kering?",
+                    "start": 10501,
+                    "end": 10801,
+                    "confidence": 0.971,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Kering mas, tidak berdahak. Lagi dengar rakan saya katan, tetap teris.",
+                "confidence": 0.59904623,
+                "start": 11301,
+                "end": 15281,
+                "words": [
+                  {
+                    "text": "Kering",
+                    "start": 11301,
+                    "end": 11761,
+                    "confidence": 0.892334,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas,",
+                    "start": 11761,
+                    "end": 12001,
+                    "confidence": 0.872,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak",
+                    "start": 12101,
+                    "end": 12241,
+                    "confidence": 0.5116825,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "berdahak.",
+                    "start": 12241,
+                    "end": 12841,
+                    "confidence": 0.749,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "Lagi",
+                    "start": 13061,
+                    "end": 13221,
+                    "confidence": 0.4087677,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dengar",
+                    "start": 13221,
+                    "end": 13421,
+                    "confidence": 0.47009277,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "rakan",
+                    "start": 13421,
+                    "end": 13661,
+                    "confidence": 0.5723877,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 13661,
+                    "end": 13881,
+                    "confidence": 0.68310547,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "katan,",
+                    "start": 13881,
+                    "end": 14381,
+                    "confidence": 0.534,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tetap",
+                    "start": 14461,
+                    "end": 14661,
+                    "confidence": 0.35213852,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "teris.",
+                    "start": 14661,
+                    "end": 15281,
+                    "confidence": 0.544,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Ada sesak napas atau miri dada?",
+                "confidence": 0.67888296,
+                "start": 15601,
+                "end": 17021,
+                "words": [
+                  {
+                    "text": "Ada",
+                    "start": 15601,
+                    "end": 15861,
+                    "confidence": 0.86328125,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "sesak",
+                    "start": 15861,
+                    "end": 16141,
+                    "confidence": 0.42089844,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "napas",
+                    "start": 16141,
+                    "end": 16381,
+                    "confidence": 0.78930664,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 16381,
+                    "end": 16561,
+                    "confidence": 0.7241211,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "miri",
+                    "start": 16561,
+                    "end": 16781,
+                    "confidence": 0.38269043,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "dada?",
+                    "start": 16781,
+                    "end": 17021,
+                    "confidence": 0.893,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Tidak, sesak mas. Miri dada juga miri dada, cuma capek kalau batunya lama.",
+                "confidence": 0.76339984,
+                "start": 17501,
+                "end": 21821,
+                "words": [
+                  {
+                    "text": "Tidak,",
+                    "start": 17501,
+                    "end": 17901,
+                    "confidence": 0.728,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sesak",
+                    "start": 18061,
+                    "end": 18461,
+                    "confidence": 0.842041,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas.",
+                    "start": 18461,
+                    "end": 18661,
+                    "confidence": 0.752,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "Miri",
+                    "start": 18761,
+                    "end": 18981,
+                    "confidence": 0.81274414,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dada",
+                    "start": 18981,
+                    "end": 19261,
+                    "confidence": 0.92626953,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "juga",
+                    "start": 19261,
+                    "end": 19481,
+                    "confidence": 0.54589844,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "miri",
+                    "start": 19481,
+                    "end": 19641,
+                    "confidence": 0.6343994,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dada,",
+                    "start": 19641,
+                    "end": 19941,
+                    "confidence": 0.795,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "cuma",
+                    "start": 20081,
+                    "end": 20301,
+                    "confidence": 0.6816406,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "capek",
+                    "start": 20301,
+                    "end": 20821,
+                    "confidence": 0.904541,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kalau",
+                    "start": 20821,
+                    "end": 21141,
+                    "confidence": 0.515625,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "batunya",
+                    "start": 21141,
+                    "end": 21521,
+                    "confidence": 0.91503906,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "lama.",
+                    "start": 21521,
+                    "end": 21821,
+                    "confidence": 0.871,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Ada demam atau meriang?",
+                "confidence": 0.8659888,
+                "start": 22681,
+                "end": 23741,
+                "words": [
+                  {
+                    "text": "Ada",
+                    "start": 22681,
+                    "end": 22941,
+                    "confidence": 0.8544922,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "demam",
+                    "start": 22941,
+                    "end": 23261,
+                    "confidence": 0.9230957,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 23261,
+                    "end": 23421,
+                    "confidence": 0.7763672,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "meriang?",
+                    "start": 23421,
+                    "end": 23741,
+                    "confidence": 0.91,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak.",
+                "confidence": 0.664843,
+                "start": 24261,
+                "end": 28721,
+                "words": [
+                  {
+                    "text": "Kemarin",
+                    "start": 24261,
+                    "end": 24641,
+                    "confidence": 0.782959,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sore",
+                    "start": 24641,
+                    "end": 25021,
+                    "confidence": 0.5600586,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sempat",
+                    "start": 25021,
+                    "end": 25381,
+                    "confidence": 0.81396484,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "meriang,",
+                    "start": 25381,
+                    "end": 25981,
+                    "confidence": 0.679,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tapi",
+                    "start": 26161,
+                    "end": 26381,
+                    "confidence": 0.32517496,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 26381,
+                    "end": 26561,
+                    "confidence": 0.82128906,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "belum",
+                    "start": 26561,
+                    "end": 26801,
+                    "confidence": 0.7915039,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "bersuhu,",
+                    "start": 26801,
+                    "end": 27341,
+                    "confidence": 0.526,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "hari",
+                    "start": 27501,
+                    "end": 27641,
+                    "confidence": 0.8095703,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ini",
+                    "start": 27641,
+                    "end": 27861,
+                    "confidence": 0.83984375,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kayaknya",
+                    "start": 27861,
+                    "end": 28221,
+                    "confidence": 0.4942627,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sudah",
+                    "start": 28221,
+                    "end": 28421,
+                    "confidence": 0.59033203,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak.",
+                    "start": 28421,
+                    "end": 28721,
+                    "confidence": 0.609,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Suka minum obat?",
+                "confidence": 0.86970115,
+                "start": 29221,
+                "end": 30141,
+                "words": [
+                  {
+                    "text": "Suka",
+                    "start": 29221,
+                    "end": 29641,
+                    "confidence": 0.67456055,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "minum",
+                    "start": 29641,
+                    "end": 29841,
+                    "confidence": 0.95654297,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "obat?",
+                    "start": 29841,
+                    "end": 30141,
+                    "confidence": 0.978,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa.",
+                "confidence": 0.76291007,
+                "start": 30676,
+                "end": 36916,
+                "words": [
+                  {
+                    "text": "Baru",
+                    "start": 30676,
+                    "end": 30956,
+                    "confidence": 0.6530762,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "minum",
+                    "start": 30956,
+                    "end": 31196,
+                    "confidence": 0.9001465,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "obat",
+                    "start": 31196,
+                    "end": 31596,
+                    "confidence": 0.7182617,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "batu",
+                    "start": 31596,
+                    "end": 32036,
+                    "confidence": 0.52648926,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sirup",
+                    "start": 32036,
+                    "end": 32456,
+                    "confidence": 0.857666,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dua",
+                    "start": 32456,
+                    "end": 32776,
+                    "confidence": 0.42626953,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kali",
+                    "start": 32776,
+                    "end": 33136,
+                    "confidence": 0.85009766,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kemarin.",
+                    "start": 33136,
+                    "end": 33756,
+                    "confidence": 0.583,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "Hari",
+                    "start": 34216,
+                    "end": 34396,
+                    "confidence": 0.8564453,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ini",
+                    "start": 34396,
+                    "end": 34656,
+                    "confidence": 0.8256836,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "belum",
+                    "start": 34656,
+                    "end": 35056,
+                    "confidence": 0.74560547,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "minum",
+                    "start": 35056,
+                    "end": 36156,
+                    "confidence": 0.9194336,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "obat",
+                    "start": 36156,
+                    "end": 36376,
+                    "confidence": 0.9555664,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "apa-apa.",
+                    "start": 36376,
+                    "end": 36916,
+                    "confidence": 0.863,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Di rumah atau di kos atau yang merokok?",
+                "confidence": 0.5938425,
+                "start": 37496,
+                "end": 39056,
+                "words": [
+                  {
+                    "text": "Di",
+                    "start": 37496,
+                    "end": 37696,
+                    "confidence": 0.7050781,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "rumah",
+                    "start": 37696,
+                    "end": 37956,
+                    "confidence": 0.9199219,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 37956,
+                    "end": 38216,
+                    "confidence": 0.7265625,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "di",
+                    "start": 38216,
+                    "end": 38376,
+                    "confidence": 0.62402344,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "kos",
+                    "start": 38376,
+                    "end": 38456,
+                    "confidence": 0.25073242,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 38456,
+                    "end": 38596,
+                    "confidence": 0.2133789,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "yang",
+                    "start": 38596,
+                    "end": 38756,
+                    "confidence": 0.39404297,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "merokok?",
+                    "start": 38756,
+                    "end": 39056,
+                    "confidence": 0.917,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok.",
+                "confidence": 0.6402613,
+                "start": 39976,
+                "end": 44536,
+                "words": [
+                  {
+                    "text": "Ada",
+                    "start": 39976,
+                    "end": 40376,
+                    "confidence": 0.89990234,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas",
+                    "start": 40376,
+                    "end": 40596,
+                    "confidence": 0.50927734,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "teman-teman",
+                    "start": 40596,
+                    "end": 41096,
+                    "confidence": 0.474,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 41096,
+                    "end": 41576,
+                    "confidence": 0.21374512,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "yang",
+                    "start": 41576,
+                    "end": 41776,
+                    "confidence": 0.27514648,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "merokok",
+                    "start": 41776,
+                    "end": 42056,
+                    "confidence": 0.92285156,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "di",
+                    "start": 42056,
+                    "end": 42236,
+                    "confidence": 0.87158203,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kamar.",
+                    "start": 42236,
+                    "end": 42556,
+                    "confidence": 0.767,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "Kalau",
+                    "start": 42756,
+                    "end": 42976,
+                    "confidence": 0.84033203,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 42976,
+                    "end": 43436,
+                    "confidence": 0.5024414,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sendiri",
+                    "start": 43436,
+                    "end": 43796,
+                    "confidence": 0.62158203,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak",
+                    "start": 43796,
+                    "end": 44036,
+                    "confidence": 0.46953678,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "merokok.",
+                    "start": 44036,
+                    "end": 44536,
+                    "confidence": 0.956,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Ada banyak alergi atau asma?",
+                "confidence": 0.63833725,
+                "start": 45176,
+                "end": 46536,
+                "words": [
+                  {
+                    "text": "Ada",
+                    "start": 45176,
+                    "end": 45376,
+                    "confidence": 0.4951172,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "banyak",
+                    "start": 45376,
+                    "end": 45616,
+                    "confidence": 0.2548828,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "alergi",
+                    "start": 45616,
+                    "end": 46056,
+                    "confidence": 0.8219401,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 46056,
+                    "end": 46236,
+                    "confidence": 0.7397461,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "asma?",
+                    "start": 46236,
+                    "end": 46536,
+                    "confidence": 0.88,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Kalau asma tidak ada, alergi yang kurang saya tahu.",
+                "confidence": 0.72578186,
+                "start": 46836,
+                "end": 49456,
+                "words": [
+                  {
+                    "text": "Kalau",
+                    "start": 46836,
+                    "end": 47156,
+                    "confidence": 0.85595703,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "asma",
+                    "start": 47156,
+                    "end": 47456,
+                    "confidence": 0.89990234,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak",
+                    "start": 47456,
+                    "end": 47676,
+                    "confidence": 0.5440743,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ada,",
+                    "start": 47676,
+                    "end": 48036,
+                    "confidence": 0.718,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "alergi",
+                    "start": 48176,
+                    "end": 48656,
+                    "confidence": 0.88655597,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "yang",
+                    "start": 48656,
+                    "end": 48836,
+                    "confidence": 0.8256836,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kurang",
+                    "start": 48836,
+                    "end": 49116,
+                    "confidence": 0.93115234,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 49116,
+                    "end": 49316,
+                    "confidence": 0.67871094,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tahu.",
+                    "start": 49316,
+                    "end": 49456,
+                    "confidence": 0.192,
+                    "speaker": "B"
+                  }
+                ]
+              }
+            ],
+            "audio_duration": 53,
+            "language_code": "id",
+            "language_confidence": null,
+            "speech_model": null,
+            "speech_models": [
+              "universal-3-5-pro",
+              "universal-2"
+            ],
+            "speech_model_used": "universal-2",
+            "confidence": 0.7010911
+          }
+        },
+        "plain_text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batu-batu dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batunya berdahak atau kering? Kering mas, tidak berdahak. Lagi dengar rakan saya katan, tetap teris. Ada sesak napas atau miri dada? Tidak, sesak mas. Miri dada juga miri dada, cuma capek kalau batunya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak. Suka minum obat? Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kos atau yang merokok? Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok. Ada banyak alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu.",
+        "segments": [
+          {
+            "speaker": "perawat",
+            "text": "Selamat siang mas, ada keluhan apa hari ini?",
+            "start_ms": 1381
+          },
+          {
+            "speaker": "pasien",
+            "text": "Selamat siang mas, saya batu-batu dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.",
+            "start_ms": 3301
+          },
+          {
+            "speaker": "perawat",
+            "text": "Batunya berdahak atau kering?",
+            "start_ms": 9621
+          },
+          {
+            "speaker": "pasien",
+            "text": "Kering mas, tidak berdahak. Lagi dengar rakan saya katan, tetap teris.",
+            "start_ms": 11301
+          },
+          {
+            "speaker": "perawat",
+            "text": "Ada sesak napas atau miri dada?",
+            "start_ms": 15601
+          },
+          {
+            "speaker": "pasien",
+            "text": "Tidak, sesak mas. Miri dada juga miri dada, cuma capek kalau batunya lama.",
+            "start_ms": 17501
+          },
+          {
+            "speaker": "perawat",
+            "text": "Ada demam atau meriang?",
+            "start_ms": 22681
+          },
+          {
+            "speaker": "pasien",
+            "text": "Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak.",
+            "start_ms": 24261
+          },
+          {
+            "speaker": "perawat",
+            "text": "Suka minum obat?",
+            "start_ms": 29221
+          },
+          {
+            "speaker": "pasien",
+            "text": "Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa.",
+            "start_ms": 30676
+          },
+          {
+            "speaker": "perawat",
+            "text": "Di rumah atau di kos atau yang merokok?",
+            "start_ms": 37496
+          },
+          {
+            "speaker": "pasien",
+            "text": "Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok.",
+            "start_ms": 39976
+          },
+          {
+            "speaker": "perawat",
+            "text": "Ada banyak alergi atau asma?",
+            "start_ms": 45176
+          },
+          {
+            "speaker": "pasien",
+            "text": "Kalau asma tidak ada, alergi yang kurang saya tahu.",
+            "start_ms": 46836
+          }
+        ],
+        "shared_input": "perawat: Selamat siang mas, ada keluhan apa hari ini?\npasien: Selamat siang mas, saya batu-batu dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.\nperawat: Batunya berdahak atau kering?\npasien: Kering mas, tidak berdahak. Lagi dengar rakan saya katan, tetap teris.\nperawat: Ada sesak napas atau miri dada?\npasien: Tidak, sesak mas. Miri dada juga miri dada, cuma capek kalau batunya lama.\nperawat: Ada demam atau meriang?\npasien: Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak.\nperawat: Suka minum obat?\npasien: Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa.\nperawat: Di rumah atau di kos atau yang merokok?\npasien: Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok.\nperawat: Ada banyak alergi atau asma?\npasien: Kalau asma tidak ada, alergi yang kurang saya tahu.",
+        "input_sha256": "d2c8e9b4753dd65691e6f088b1ea943b9bf49dd97f61de262ebb7a6eaadfc9fb"
+      }
+    },
+    {
+      "stage": "manual_reference_wer",
+      "at_utc": "2026-11-10T16:11:52.020795Z",
+      "data": {
+        "status": "scored_provisional",
+        "reference": "Selamat siang, Mas. Ada keluhan apa hari ini? Siang, Mas. Saya batuk-batuk dari… lima hari lalu, eh, enam hari, Mas. Kalau malam makin parah. Batuknya berdahak atau kering? Kering, Mas. Tidak ada dahak. Tapi tenggorokan rasanya gatal dan agak perih. Ada sesak napas atau nyeri dada? Tidak sesak, Mas. Nyeri dada juga tidak ada. Cuma capek kalau batuknya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum ukur suhu. Hari ini kayaknya sudah tidak. Sudah minum obat? Baru minum obat batuk sirup dua kali, kemarin. Hari ini belum minum obat apa-apa. Di rumah atau kos ada yang merokok? Ada, Mas. Teman sekamar saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada riwayat alergi atau asma? Kalau asma tidak ada. Alergi… saya kurang tahu, Mas.",
+        "reference_source": "naskah_sementara",
+        "hypothesis_stage": "t0_stt",
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "input_sha256": "2e0372a7c3d8b39697826567d2d51dc612e8da5cd5058e1c5f0dd32305995c06",
+        "reviewer_id": "NASKAH-SEMENTARA",
+        "N": 130,
+        "S": 27,
+        "D": 2,
+        "I": 3,
+        "WER_persen": 24.615384615384617,
+        "normalisasi": "lowercase_unicode_words_v1"
+      }
+    },
+    {
+      "stage": "koreksi_fuzzy",
+      "at_utc": "2026-11-10T16:11:52.045271Z",
+      "data": {
+        "status": "success",
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "method_version": "fuzzy_v3",
+        "threshold": 0.82,
+        "lexicon_size": 104,
+        "elapsed_ms": 22,
+        "input_sha256": "2e0372a7c3d8b39697826567d2d51dc612e8da5cd5058e1c5f0dd32305995c06",
+        "changes": [],
+        "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batu-batu dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batunya berdahak atau kering? Kering mas, tidak berdahak. Lagi dengar rakan saya katan, tetap teris. Ada sesak napas atau miri dada? Tidak, sesak mas. Miri dada juga miri dada, cuma capek kalau batunya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak. Suka minum obat? Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kos atau yang merokok? Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok. Ada banyak alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu."
+      }
+    },
+    {
+      "stage": "koreksi_llm",
+      "at_utc": "2026-11-10T16:12:15.774844Z",
+      "data": {
+        "status": "success",
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "run": 1,
+        "attempts": 1,
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "sampling": "provider_default",
+        "prompt_version": "koreksi_llm_v1",
+        "prompt_sha256": "a17550a215b054eaa93dbc958cfa4a62676ba410aac6c505edee0cf378cf5ac6",
+        "input_sha256": "2e0372a7c3d8b39697826567d2d51dc612e8da5cd5058e1c5f0dd32305995c06",
+        "elapsed_ms": 23726,
+        "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batunya berdahak atau kering? Kering mas, tidak berdahak. Lagi dengar rekan saya kata, tetep terus. Ada sesak napas atau nyeri dada? Tidak, sesak mas. Nyeri dada juga nyeri dada, cuma capek kalau batunya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak. Suka minum obat? Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kos atau yang merokok? Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok. Ada banyak alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu."
+      }
+    },
+    {
+      "stage": "koreksi_llm",
+      "at_utc": "2026-11-10T16:12:33.025943Z",
+      "data": {
+        "status": "success",
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "run": 2,
+        "attempts": 2,
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "sampling": "provider_default",
+        "prompt_version": "koreksi_llm_v1",
+        "prompt_sha256": "a17550a215b054eaa93dbc958cfa4a62676ba410aac6c505edee0cf378cf5ac6",
+        "input_sha256": "2e0372a7c3d8b39697826567d2d51dc612e8da5cd5058e1c5f0dd32305995c06",
+        "elapsed_ms": 17248,
+        "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batunya berdahak atau kering? Kering mas, tidak berdahak. Lagi dengar rekan saya kata, tetep terus. Ada sesak napas atau nyeri dada? Tidak, sesak mas. Nyeri dada juga nyeri dada, cuma capek kalau batunya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak. Suka minum obat? Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kos ada yang merokok? Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok. Ada riwayat alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu."
+      }
+    },
+    {
+      "stage": "koreksi_llm",
+      "at_utc": "2026-11-10T16:12:34.596687Z",
+      "data": {
+        "status": "success",
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "run": 3,
+        "attempts": 1,
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "sampling": "provider_default",
+        "prompt_version": "koreksi_llm_v1",
+        "prompt_sha256": "a17550a215b054eaa93dbc958cfa4a62676ba410aac6c505edee0cf378cf5ac6",
+        "input_sha256": "2e0372a7c3d8b39697826567d2d51dc612e8da5cd5058e1c5f0dd32305995c06",
+        "elapsed_ms": 1567,
+        "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batunya berdahak atau kering? Kering mas, tidak berdahak. Lagi dengan rekan saya katan, tetap terus. Ada sesak napas atau nyeri dada? Tidak, sesak mas. Nyeri dada juga nyeri dada, cuma capek kalau batunya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak. Suka minum obat? Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kos atau yang merokok? Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok. Ada banyak alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu."
+      }
+    },
+    {
+      "stage": "koreksi_metrik",
+      "at_utc": "2026-11-10T16:12:34.644981Z",
+      "data": {
+        "status": "scored_provisional",
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "reviewer_id": "NASKAH-SEMENTARA",
+        "input_sha256": "2e0372a7c3d8b39697826567d2d51dc612e8da5cd5058e1c5f0dd32305995c06",
+        "kondisi": {
+          "mentah": {
+            "N": 130,
+            "S": 27,
+            "D": 2,
+            "I": 3,
+            "WER_persen": 24.615384615384617,
+            "normalisasi": "lowercase_unicode_words_v1"
+          },
+          "fuzzy": {
+            "N": 130,
+            "S": 27,
+            "D": 2,
+            "I": 3,
+            "WER_persen": 24.615384615384617,
+            "normalisasi": "lowercase_unicode_words_v1",
+            "dampak": {
+              "N": 130,
+              "kata_cocok_mentah": 101,
+              "kata_cocok_koreksi": 101,
+              "benar_jadi_salah": 0,
+              "salah_jadi_benar": 0,
+              "negasi": {
+                "total": 8,
+                "benar_mentah": 7,
+                "benar_koreksi": 7
+              },
+              "angka": {
+                "total": 3,
+                "benar_mentah": 1,
+                "benar_koreksi": 1
+              },
+              "metode": "penjajaran_levenshtein_leksikal_v1"
+            }
+          },
+          "llm": [
+            {
+              "N": 130,
+              "S": 22,
+              "D": 2,
+              "I": 3,
+              "WER_persen": 20.76923076923077,
+              "normalisasi": "lowercase_unicode_words_v1",
+              "dampak": {
+                "N": 130,
+                "kata_cocok_mentah": 101,
+                "kata_cocok_koreksi": 106,
+                "benar_jadi_salah": 0,
+                "salah_jadi_benar": 5,
+                "negasi": {
+                  "total": 8,
+                  "benar_mentah": 7,
+                  "benar_koreksi": 7
+                },
+                "angka": {
+                  "total": 3,
+                  "benar_mentah": 1,
+                  "benar_koreksi": 1
+                },
+                "metode": "penjajaran_levenshtein_leksikal_v1"
+              }
+            },
+            {
+              "N": 130,
+              "S": 20,
+              "D": 2,
+              "I": 3,
+              "WER_persen": 19.23076923076923,
+              "normalisasi": "lowercase_unicode_words_v1",
+              "dampak": {
+                "N": 130,
+                "kata_cocok_mentah": 101,
+                "kata_cocok_koreksi": 108,
+                "benar_jadi_salah": 0,
+                "salah_jadi_benar": 7,
+                "negasi": {
+                  "total": 8,
+                  "benar_mentah": 7,
+                  "benar_koreksi": 7
+                },
+                "angka": {
+                  "total": 3,
+                  "benar_mentah": 1,
+                  "benar_koreksi": 1
+                },
+                "metode": "penjajaran_levenshtein_leksikal_v1"
+              }
+            },
+            {
+              "N": 130,
+              "S": 23,
+              "D": 2,
+              "I": 3,
+              "WER_persen": 21.53846153846154,
+              "normalisasi": "lowercase_unicode_words_v1",
+              "dampak": {
+                "N": 130,
+                "kata_cocok_mentah": 101,
+                "kata_cocok_koreksi": 105,
+                "benar_jadi_salah": 0,
+                "salah_jadi_benar": 4,
+                "negasi": {
+                  "total": 8,
+                  "benar_mentah": 7,
+                  "benar_koreksi": 7
+                },
+                "angka": {
+                  "total": 3,
+                  "benar_mentah": 1,
+                  "benar_koreksi": 1
+                },
+                "metode": "penjajaran_levenshtein_leksikal_v1"
+              }
+            }
+          ]
+        },
+        "llm_konsistensi_wer_antar_pemanggilan_persen": 3.0534351145038165,
+        "waktu_tambahan_ms": {
+          "fuzzy": 22,
+          "llm": [
+            23726,
+            17248,
+            1567
+          ]
+        },
+        "catatan": "Acuan sementara dari naskah; bukan transkrip manual."
+      }
+    },
+    {
+      "stage": "dokumentasi_koreksi",
+      "at_utc": "2026-11-10T16:13:03.439076Z",
+      "data": {
+        "status": "success",
+        "input_label": "mentah",
+        "percobaan_lima_kolom": 2,
+        "percobaan_pengkajian": 1,
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "input_sha256": "2e0372a7c3d8b39697826567d2d51dc612e8da5cd5058e1c5f0dd32305995c06",
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a",
+        "pengkajian_version": "pengkajian_v1",
+        "pengkajian_prompt_sha256": "6536f6f999e3b46fb3f764edf509aefbb439eb5f650062e1c5982ac6cfecde59",
+        "elapsed_ms": 28781,
+        "draft": {
+          "ringkasan": "Pasien mengeluh batuk kering sejak 6 hari lalu yang memberat di malam hari, disertai sempat meriang kemarin sore dan kelelahan akibat batuk.",
+          "keluhan_utama": "Batuk kering yang memberat di malam hari",
+          "durasi_gejala": "6 hari",
+          "riwayat_kesehatan": "Tidak ada riwayat asma; tidak merokok tetapi tinggal dengan teman yang merokok; baru minum obat batuk sirup dua kali kemarin.",
+          "hasil_anamnesis": "Batuk kering tanpa dahak, tidak ada sesak napas, nyeri dada disangkal (hanya merasa capek jika batuk lama), sempat meriang kemarin sore tanpa pengukuran suhu dan hari ini sudah membaik, belum minum obat hari ini, riwayat alergi tidak diketahui pasti."
+        },
+        "pengkajian": {
+          "pk_keluhan_utama": "Batuk",
+          "pk_riwayat_penyakit_sekarang": "Onset sejak 5 hari lalu, dikoreksi menjadi 6 hari. Perjalanan: kalau malam makin parah. Faktor yang memperberat/meringankan: tidak disebutkan. Gejala penyerta yang disebut ada: kemarin sore sempat meriang, cuma capek kalau batunya lama. Gejala penyerta yang disangkal: batuk berdahak (batuknya kering), sesak napas (disebut \"Tidak, sesak mas\", pasien menyangkal sesak), hari ini kayaknya sudah tidak meriang.",
+          "pk_riwayat_penyakit_dahulu": "Penyakit: tidak disebutkan. Alergi: kurang tahu (\"alergi yang kurang saya tahu\"). Asma: tidak ada (\"Kalau asma tidak ada\").",
+          "pk_riwayat_penyakit_keluarga": "Tidak disebutkan penyakit keluarga. Paparan lingkungan: ada teman-teman pasien yang merokok di kamar.",
+          "pk_pola_nutrisi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_eliminasi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_aktivitas": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_istirahat_tidur": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_kebersihan_diri": "Tidak disebutkan dalam percakapan.",
+          "pk_kebiasaan_merokok_alkohol": "Pasien sendiri tidak merokok; ada teman-teman pasien yang merokok di kamar; alkohol tidak disebutkan.",
+          "pk_terapi_obat_digunakan": "Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa.",
+          "pk_data_subjektif": "- saya batu-batu dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah\n- Kering mas, tidak berdahak\n- Tidak, sesak mas\n- Miri dada juga miri dada, cuma capek kalau batunya lama\n- Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak\n- Baru minum obat batu sirup dua kali kemarin. Hari ini belum minum obat apa-apa\n- Ada mas teman-teman saya yang merokok di kamar. Kalau saya sendiri tidak merokok\n- Kalau asma tidak ada, alergi yang kurang saya tahu",
+          "pk_belum_tergali": "- pola_nutrisi\n- pola_eliminasi\n- pola_aktivitas\n- pola_istirahat_tidur\n- pola_kebersihan_diri"
+        },
+        "konformitas": {
+          "versi": "pengkajian_v1",
+          "bagian_total": 13,
+          "bagian_ada": 13,
+          "bagian_kosong": [],
+          "bagian_terisi_dari_percakapan": 8,
+          "bagian_tidak_disebutkan": [
+            "pk_pola_nutrisi",
+            "pk_pola_eliminasi",
+            "pk_pola_aktivitas",
+            "pk_pola_istirahat_tidur",
+            "pk_pola_kebersihan_diri"
+          ],
+          "format_lengkap": true,
+          "penanda_diagnosis": [],
+          "nama_penyakit_tidak_di_sumber": [],
+          "angka_tidak_di_sumber": [],
+          "catatan": "Pemeriksaan struktur dan pagar saja; kesesuaian isi dinilai manusia/LLM-judge."
+        }
+      }
+    },
+    {
+      "stage": "dokumentasi_koreksi",
+      "at_utc": "2026-11-10T16:13:07.178235Z",
+      "data": {
+        "status": "success",
+        "input_label": "fuzzy",
+        "percobaan_lima_kolom": 1,
+        "percobaan_pengkajian": 1,
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "input_sha256": "2e0372a7c3d8b39697826567d2d51dc612e8da5cd5058e1c5f0dd32305995c06",
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a",
+        "pengkajian_version": "pengkajian_v1",
+        "pengkajian_prompt_sha256": "6536f6f999e3b46fb3f764edf509aefbb439eb5f650062e1c5982ac6cfecde59",
+        "elapsed_ms": 3734,
+        "draft": {
+          "ringkasan": "Pasien mengeluhkan batuk kering sejak 5-6 hari yang lalu yang memburuk pada malam hari, disertai sempat meriang kemarin sore, dan memiliki riwayat paparan asap rokok dari teman sekamar.",
+          "keluhan_utama": "Batuk kering",
+          "durasi_gejala": "5 sampai 6 hari",
+          "riwayat_kesehatan": "Tidak ada riwayat asma, alergi tidak diketahui, tidak merokok tetapi terpapar asap rokok dari teman sekamar",
+          "hasil_anamnesis": "Batuk kering sejak 5-6 hari lalu (makin parah malam hari), tidak berdahak, tidak ada sesak napas, nyeri dada disangkal (hanya merasa capek jika batuk lama), sempat meriang kemarin sore dan hari ini sudah membaik, sudah minum obat batuk sirup dua kali kemarin dan hari ini belum minum obat."
+        },
+        "pengkajian": {
+          "pk_keluhan_utama": "Batuk",
+          "pk_riwayat_penyakit_sekarang": "Onset 5 hari lalu, ralat 6 hari lalu; perjalanan penyakit: batuk makin parah kalau malam; faktor yang memperberat: tidak disebutkan; faktor yang meringankan: tidak disebutkan; gejala penyerta: disebut ada (meriang kemarin sore, capek kalau batunya lama), disangkal (batuk berdahak, sesak napas, meriang hari ini).",
+          "pk_riwayat_penyakit_dahulu": "Penyakit: tidak disebutkan; alergi: kurang tahu; asma: tidak ada.",
+          "pk_riwayat_penyakit_keluarga": "Ada teman-teman di kamar yang merokok.",
+          "pk_pola_nutrisi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_eliminasi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_aktivitas": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_istirahat_tidur": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_kebersihan_diri": "Tidak disebutkan dalam percakapan.",
+          "pk_kebiasaan_merokok_alkohol": "Pasien sendiri tidak merokok.",
+          "pk_terapi_obat_digunakan": "Obat batu sirup sudah diminum dua kali kemarin, hari ini belum minum obat apa-apa.",
+          "pk_data_subjektif": "- saya batu-batu dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah\n- Kering mas, tidak berdahak\n- Tidak, sesak mas\n- Miri dada juga miri dada, cuma capek kalau batunya lama\n- Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak\n- Baru minum obat batu sirup dua kali kemarin\n- Hari ini belum minum obat apa-apa\n- Ada mas teman-teman saya yang merokok di kamar\n- Kalau saya sendiri tidak merokok\n- Kalau asma tidak ada, alergi yang kurang saya tahu",
+          "pk_belum_tergali": "- pola_nutrisi\n- pola_eliminasi\n- pola_aktivitas\n- pola_istirahat_tidur\n- pola_kebersihan_diri"
+        },
+        "konformitas": {
+          "versi": "pengkajian_v1",
+          "bagian_total": 13,
+          "bagian_ada": 13,
+          "bagian_kosong": [],
+          "bagian_terisi_dari_percakapan": 8,
+          "bagian_tidak_disebutkan": [
+            "pk_pola_nutrisi",
+            "pk_pola_eliminasi",
+            "pk_pola_aktivitas",
+            "pk_pola_istirahat_tidur",
+            "pk_pola_kebersihan_diri"
+          ],
+          "format_lengkap": true,
+          "penanda_diagnosis": [],
+          "nama_penyakit_tidak_di_sumber": [],
+          "angka_tidak_di_sumber": [],
+          "catatan": "Pemeriksaan struktur dan pagar saja; kesesuaian isi dinilai manusia/LLM-judge."
+        }
+      }
+    },
+    {
+      "stage": "dokumentasi_koreksi",
+      "at_utc": "2026-11-10T16:13:18.085739Z",
+      "data": {
+        "status": "success",
+        "input_label": "llm_1",
+        "percobaan_lima_kolom": 1,
+        "percobaan_pengkajian": 1,
+        "attempt_id": "A1",
+        "audio_variant": "raw",
+        "input_sha256": "15d5efa76f81b6b1a1307bc68ea9cbe52617f924126b292f923239307da559e0",
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a",
+        "pengkajian_version": "pengkajian_v1",
+        "pengkajian_prompt_sha256": "6536f6f999e3b46fb3f764edf509aefbb439eb5f650062e1c5982ac6cfecde59",
+        "elapsed_ms": 10902,
+        "draft": {
+          "ringkasan": "Pasien mengeluhkan batuk kering sejak 5-6 hari yang lalu yang memburuk pada malam hari. Terdapat riwayat meriang kemarin sore dan paparan asap rokok dari teman sekamar. Pasien sudah minum obat batuk sirup dua kali kemarin.",
+          "keluhan_utama": "Batuk kering yang makin parah pada malam hari",
+          "durasi_gejala": "5 sampai 6 hari",
+          "riwayat_kesehatan": "Tidak ada riwayat asma, alergi tidak diketahui, tidak merokok tetapi terpapar asap rokok dari teman",
+          "hasil_anamnesis": "Batuk kering tanpa dahak, tidak ada sesak napas, tidak ada nyeri dada, kemarin sore sempat meriang tetapi hari ini sudah membaik, sudah minum obat batuk sirup dua kali kemarin dan hari ini belum minum obat."
+        },
+        "pengkajian": {
+          "pk_keluhan_utama": "Batuk-batuk",
+          "pk_riwayat_penyakit_sekarang": "Onset: 5 hari lalu, eh 6 hari. Perjalanan: kalau malam makin parah. Faktor yang memperberat/meringankan: tidak disebutkan. Gejala penyerta: batuk kering, tidak berdahak (disebut); sesak napas (disangkal); nyeri dada, cuma capek kalau batunya lama (disebut); demam atau meriang: kemarin sore sempat meriang, tapi belum bersuhu, hari ini kayaknya sudah tidak (disebut).",
+          "pk_riwayat_penyakit_dahulu": "Asma: tidak ada. Alergi: kurang tahu.",
+          "pk_riwayat_penyakit_keluarga": "Ada teman-teman pasien yang merokok di kamar.",
+          "pk_pola_nutrisi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_eliminasi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_aktivitas": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_istirahat_tidur": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_kebersihan_diri": "Tidak disebutkan dalam percakapan.",
+          "pk_kebiasaan_merokok_alkohol": "Pasien sendiri tidak merokok.",
+          "pk_terapi_obat_digunakan": "Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa.",
+          "pk_data_subjektif": "- saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah\n- Kering mas, tidak berdahak\n- Tidak, sesak mas\n- Nyeri dada juga nyeri dada, cuma capek kalau batunya lama\n- Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah tidak\n- Baru minum obat batuk sirup dua kali kemarin\n- Hari ini belum minum obat apa-apa\n- Ada mas teman-teman saya yang merokok di kamar\n- Kalau saya sendiri tidak merokok\n- Kalau asma tidak ada, alergi yang kurang saya tahu",
+          "pk_belum_tergali": "- pola_nutrisi\n- pola_eliminasi\n- pola_aktivitas\n- pola_istirahat_tidur\n- pola_kebersihan_diri"
+        },
+        "konformitas": {
+          "versi": "pengkajian_v1",
+          "bagian_total": 13,
+          "bagian_ada": 13,
+          "bagian_kosong": [],
+          "bagian_terisi_dari_percakapan": 8,
+          "bagian_tidak_disebutkan": [
+            "pk_pola_nutrisi",
+            "pk_pola_eliminasi",
+            "pk_pola_aktivitas",
+            "pk_pola_istirahat_tidur",
+            "pk_pola_kebersihan_diri"
+          ],
+          "format_lengkap": true,
+          "penanda_diagnosis": [],
+          "nama_penyakit_tidak_di_sumber": [],
+          "angka_tidak_di_sumber": [],
+          "catatan": "Pemeriksaan struktur dan pagar saja; kesesuaian isi dinilai manusia/LLM-judge."
+        }
+      }
+    },
+    {
+      "stage": "stt_start",
+      "at_utc": "2026-11-10T16:13:18.091134Z",
+      "data": {
+        "attempt_id": "A2",
+        "status": "started",
+        "audio_variant": "praproses",
+        "request": {
+          "speaker_labels": true,
+          "speakers_expected": 2,
+          "language_code": "id",
+          "punctuate": true,
+          "format_text": true
+        }
+      }
+    },
+    {
+      "stage": "t0_stt",
+      "at_utc": "2026-11-10T16:13:30.770891Z",
+      "data": {
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "status": "success",
+        "elapsed_ms": 12676,
+        "stt_processing_ms": 12675,
+        "audio_duration_ms_provider": 53000,
+        "speakers_detected": 2,
+        "evidence": {
+          "route": "direct",
+          "request": {
+            "speaker_labels": true,
+            "speakers_expected": 2,
+            "language_code": "id",
+            "punctuate": true,
+            "format_text": true
+          },
+          "response": {
+            "id": "01facae3-04bd-4db7-8e4a-8adf419ec594",
+            "status": "completed",
+            "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya patah-patah dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Patuhnya berdahak atau kering? Kering mas, tidak berdahak. Di tenggorokan saya katal dan agak beris. Ada susah napas atau miri dada? Tidak, susah mas. Miri dada juga tidak ada, cuma capek kalau patuhnya lama. Ada demam atau meriang? Kemarin sore sempal meriang, tapi saya belum mau bersuhu hari ini, kayaknya sudah tidak. Suka minum obat? Baru minum ubat batu sirup dua kali kemarin. Hari ini belum minum ubat apa-apa. Di rumah atau di kosat yang merokok? Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada rewayat alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya toholin.",
+            "words": [
+              {
+                "text": "Selamat",
+                "start": 1330,
+                "end": 1590,
+                "confidence": 0.9094238,
+                "speaker": "A"
+              },
+              {
+                "text": "siang",
+                "start": 1590,
+                "end": 1810,
+                "confidence": 0.86157227,
+                "speaker": "A"
+              },
+              {
+                "text": "mas,",
+                "start": 1810,
+                "end": 2070,
+                "confidence": 0.53,
+                "speaker": "A"
+              },
+              {
+                "text": "ada",
+                "start": 2130,
+                "end": 2270,
+                "confidence": 0.8256836,
+                "speaker": "A"
+              },
+              {
+                "text": "keluhan",
+                "start": 2270,
+                "end": 2470,
+                "confidence": 0.3329773,
+                "speaker": "A"
+              },
+              {
+                "text": "apa",
+                "start": 2470,
+                "end": 2650,
+                "confidence": 0.8183594,
+                "speaker": "A"
+              },
+              {
+                "text": "hari",
+                "start": 2650,
+                "end": 2830,
+                "confidence": 0.85595703,
+                "speaker": "A"
+              },
+              {
+                "text": "ini?",
+                "start": 2830,
+                "end": 3090,
+                "confidence": 0.844,
+                "speaker": "A"
+              },
+              {
+                "text": "Selamat",
+                "start": 3310,
+                "end": 3510,
+                "confidence": 0.88720703,
+                "speaker": "B"
+              },
+              {
+                "text": "siang",
+                "start": 3510,
+                "end": 3690,
+                "confidence": 0.82592773,
+                "speaker": "B"
+              },
+              {
+                "text": "mas,",
+                "start": 3690,
+                "end": 3870,
+                "confidence": 0.825,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 3910,
+                "end": 4030,
+                "confidence": 0.5605469,
+                "speaker": "B"
+              },
+              {
+                "text": "patah-patah",
+                "start": 4030,
+                "end": 4470,
+                "confidence": 0.608,
+                "speaker": "B"
+              },
+              {
+                "text": "dari",
+                "start": 4470,
+                "end": 4690,
+                "confidence": 0.49682617,
+                "speaker": "B"
+              },
+              {
+                "text": "5",
+                "start": 4690,
+                "end": 4910,
+                "confidence": 0.42285156,
+                "speaker": "B"
+              },
+              {
+                "text": "hari",
+                "start": 4910,
+                "end": 5230,
+                "confidence": 0.84277344,
+                "speaker": "B"
+              },
+              {
+                "text": "lalu,",
+                "start": 5230,
+                "end": 5730,
+                "confidence": 0.473,
+                "speaker": "B"
+              },
+              {
+                "text": "eh",
+                "start": 6010,
+                "end": 6170,
+                "confidence": 0.73828125,
+                "speaker": "B"
+              },
+              {
+                "text": "6",
+                "start": 6170,
+                "end": 6410,
+                "confidence": 0.56640625,
+                "speaker": "B"
+              },
+              {
+                "text": "hari",
+                "start": 6410,
+                "end": 6590,
+                "confidence": 0.8666992,
+                "speaker": "B"
+              },
+              {
+                "text": "mas,",
+                "start": 6590,
+                "end": 6990,
+                "confidence": 0.587,
+                "speaker": "B"
+              },
+              {
+                "text": "kalau",
+                "start": 7310,
+                "end": 7470,
+                "confidence": 0.7583008,
+                "speaker": "B"
+              },
+              {
+                "text": "malam",
+                "start": 7470,
+                "end": 7910,
+                "confidence": 0.92993164,
+                "speaker": "B"
+              },
+              {
+                "text": "makin",
+                "start": 7910,
+                "end": 8270,
+                "confidence": 0.83496094,
+                "speaker": "B"
+              },
+              {
+                "text": "parah.",
+                "start": 8270,
+                "end": 8950,
+                "confidence": 0.766,
+                "speaker": "B"
+              },
+              {
+                "text": "Patuhnya",
+                "start": 9450,
+                "end": 9930,
+                "confidence": 0.54557294,
+                "speaker": "A"
+              },
+              {
+                "text": "berdahak",
+                "start": 9930,
+                "end": 10310,
+                "confidence": 0.5891927,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 10310,
+                "end": 10510,
+                "confidence": 0.67285156,
+                "speaker": "A"
+              },
+              {
+                "text": "kering?",
+                "start": 10510,
+                "end": 10810,
+                "confidence": 0.972,
+                "speaker": "A"
+              },
+              {
+                "text": "Kering",
+                "start": 11410,
+                "end": 11770,
+                "confidence": 0.8964844,
+                "speaker": "B"
+              },
+              {
+                "text": "mas,",
+                "start": 11770,
+                "end": 12010,
+                "confidence": 0.876,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak",
+                "start": 12090,
+                "end": 12250,
+                "confidence": 0.5024371,
+                "speaker": "B"
+              },
+              {
+                "text": "berdahak.",
+                "start": 12250,
+                "end": 12830,
+                "confidence": 0.759,
+                "speaker": "B"
+              },
+              {
+                "text": "Di",
+                "start": 13030,
+                "end": 13230,
+                "confidence": 0.10003662,
+                "speaker": "B"
+              },
+              {
+                "text": "tenggorokan",
+                "start": 13230,
+                "end": 13710,
+                "confidence": 0.3568727,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 13710,
+                "end": 13890,
+                "confidence": 0.77978516,
+                "speaker": "B"
+              },
+              {
+                "text": "katal",
+                "start": 13890,
+                "end": 14370,
+                "confidence": 0.5452881,
+                "speaker": "B"
+              },
+              {
+                "text": "dan",
+                "start": 14370,
+                "end": 14550,
+                "confidence": 0.45141602,
+                "speaker": "B"
+              },
+              {
+                "text": "agak",
+                "start": 14550,
+                "end": 14750,
+                "confidence": 0.79589844,
+                "speaker": "B"
+              },
+              {
+                "text": "beris.",
+                "start": 14750,
+                "end": 15290,
+                "confidence": 0.766,
+                "speaker": "B"
+              },
+              {
+                "text": "Ada",
+                "start": 15530,
+                "end": 15870,
+                "confidence": 0.84033203,
+                "speaker": "A"
+              },
+              {
+                "text": "susah",
+                "start": 15870,
+                "end": 16130,
+                "confidence": 0.5996094,
+                "speaker": "A"
+              },
+              {
+                "text": "napas",
+                "start": 16130,
+                "end": 16390,
+                "confidence": 0.77246094,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 16390,
+                "end": 16570,
+                "confidence": 0.76416016,
+                "speaker": "A"
+              },
+              {
+                "text": "miri",
+                "start": 16570,
+                "end": 16770,
+                "confidence": 0.5527344,
+                "speaker": "A"
+              },
+              {
+                "text": "dada?",
+                "start": 16770,
+                "end": 17030,
+                "confidence": 0.863,
+                "speaker": "A"
+              },
+              {
+                "text": "Tidak,",
+                "start": 17610,
+                "end": 17910,
+                "confidence": 0.583,
+                "speaker": "B"
+              },
+              {
+                "text": "susah",
+                "start": 18050,
+                "end": 18470,
+                "confidence": 0.9406738,
+                "speaker": "B"
+              },
+              {
+                "text": "mas.",
+                "start": 18470,
+                "end": 18650,
+                "confidence": 0.807,
+                "speaker": "B"
+              },
+              {
+                "text": "Miri",
+                "start": 18810,
+                "end": 18990,
+                "confidence": 0.8701172,
+                "speaker": "B"
+              },
+              {
+                "text": "dada",
+                "start": 18990,
+                "end": 19270,
+                "confidence": 0.9223633,
+                "speaker": "B"
+              },
+              {
+                "text": "juga",
+                "start": 19270,
+                "end": 19470,
+                "confidence": 0.69140625,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak",
+                "start": 19470,
+                "end": 19690,
+                "confidence": 0.5118387,
+                "speaker": "B"
+              },
+              {
+                "text": "ada,",
+                "start": 19690,
+                "end": 19990,
+                "confidence": 0.757,
+                "speaker": "B"
+              },
+              {
+                "text": "cuma",
+                "start": 20090,
+                "end": 20310,
+                "confidence": 0.6933594,
+                "speaker": "B"
+              },
+              {
+                "text": "capek",
+                "start": 20310,
+                "end": 20830,
+                "confidence": 0.875,
+                "speaker": "B"
+              },
+              {
+                "text": "kalau",
+                "start": 20830,
+                "end": 21130,
+                "confidence": 0.5678711,
+                "speaker": "B"
+              },
+              {
+                "text": "patuhnya",
+                "start": 21130,
+                "end": 21550,
+                "confidence": 0.92561847,
+                "speaker": "B"
+              },
+              {
+                "text": "lama.",
+                "start": 21550,
+                "end": 21830,
+                "confidence": 0.881,
+                "speaker": "B"
+              },
+              {
+                "text": "Ada",
+                "start": 22710,
+                "end": 22930,
+                "confidence": 0.8339844,
+                "speaker": "A"
+              },
+              {
+                "text": "demam",
+                "start": 22930,
+                "end": 23250,
+                "confidence": 0.75927734,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 23250,
+                "end": 23430,
+                "confidence": 0.72216797,
+                "speaker": "A"
+              },
+              {
+                "text": "meriang?",
+                "start": 23430,
+                "end": 23730,
+                "confidence": 0.916,
+                "speaker": "A"
+              },
+              {
+                "text": "Kemarin",
+                "start": 24250,
+                "end": 24650,
+                "confidence": 0.74560547,
+                "speaker": "B"
+              },
+              {
+                "text": "sore",
+                "start": 24650,
+                "end": 25030,
+                "confidence": 0.19873047,
+                "speaker": "B"
+              },
+              {
+                "text": "sempal",
+                "start": 25030,
+                "end": 25390,
+                "confidence": 0.6848958,
+                "speaker": "B"
+              },
+              {
+                "text": "meriang,",
+                "start": 25390,
+                "end": 25970,
+                "confidence": 0.694,
+                "speaker": "B"
+              },
+              {
+                "text": "tapi",
+                "start": 26170,
+                "end": 26390,
+                "confidence": 0.32694373,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 26390,
+                "end": 26570,
+                "confidence": 0.84521484,
+                "speaker": "B"
+              },
+              {
+                "text": "belum",
+                "start": 26570,
+                "end": 26770,
+                "confidence": 0.77783203,
+                "speaker": "B"
+              },
+              {
+                "text": "mau",
+                "start": 26770,
+                "end": 26950,
+                "confidence": 0.23388672,
+                "speaker": "B"
+              },
+              {
+                "text": "bersuhu",
+                "start": 26950,
+                "end": 27350,
+                "confidence": 0.820638,
+                "speaker": "B"
+              },
+              {
+                "text": "hari",
+                "start": 27350,
+                "end": 27630,
+                "confidence": 0.5214844,
+                "speaker": "B"
+              },
+              {
+                "text": "ini,",
+                "start": 27630,
+                "end": 27850,
+                "confidence": 0.676,
+                "speaker": "B"
+              },
+              {
+                "text": "kayaknya",
+                "start": 27970,
+                "end": 28230,
+                "confidence": 0.5534668,
+                "speaker": "B"
+              },
+              {
+                "text": "sudah",
+                "start": 28230,
+                "end": 28410,
+                "confidence": 0.55029297,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak.",
+                "start": 28410,
+                "end": 28730,
+                "confidence": 0.656,
+                "speaker": "B"
+              },
+              {
+                "text": "Suka",
+                "start": 29210,
+                "end": 29630,
+                "confidence": 0.67089844,
+                "speaker": "A"
+              },
+              {
+                "text": "minum",
+                "start": 29630,
+                "end": 29850,
+                "confidence": 0.95751953,
+                "speaker": "A"
+              },
+              {
+                "text": "obat?",
+                "start": 29850,
+                "end": 30130,
+                "confidence": 0.978,
+                "speaker": "A"
+              },
+              {
+                "text": "Baru",
+                "start": 30693,
+                "end": 30953,
+                "confidence": 0.6246338,
+                "speaker": "B"
+              },
+              {
+                "text": "minum",
+                "start": 30953,
+                "end": 31193,
+                "confidence": 0.90185547,
+                "speaker": "B"
+              },
+              {
+                "text": "ubat",
+                "start": 31193,
+                "end": 31593,
+                "confidence": 0.7381592,
+                "speaker": "B"
+              },
+              {
+                "text": "batu",
+                "start": 31593,
+                "end": 32033,
+                "confidence": 0.4696045,
+                "speaker": "B"
+              },
+              {
+                "text": "sirup",
+                "start": 32033,
+                "end": 32453,
+                "confidence": 0.8696289,
+                "speaker": "B"
+              },
+              {
+                "text": "dua",
+                "start": 32453,
+                "end": 32773,
+                "confidence": 0.39208984,
+                "speaker": "B"
+              },
+              {
+                "text": "kali",
+                "start": 32773,
+                "end": 33133,
+                "confidence": 0.8535156,
+                "speaker": "B"
+              },
+              {
+                "text": "kemarin.",
+                "start": 33133,
+                "end": 33773,
+                "confidence": 0.569,
+                "speaker": "B"
+              },
+              {
+                "text": "Hari",
+                "start": 34233,
+                "end": 34393,
+                "confidence": 0.73291016,
+                "speaker": "B"
+              },
+              {
+                "text": "ini",
+                "start": 34393,
+                "end": 34673,
+                "confidence": 0.81152344,
+                "speaker": "B"
+              },
+              {
+                "text": "belum",
+                "start": 34673,
+                "end": 35053,
+                "confidence": 0.7480469,
+                "speaker": "B"
+              },
+              {
+                "text": "minum",
+                "start": 35053,
+                "end": 36153,
+                "confidence": 0.9055176,
+                "speaker": "B"
+              },
+              {
+                "text": "ubat",
+                "start": 36153,
+                "end": 36353,
+                "confidence": 0.9301758,
+                "speaker": "B"
+              },
+              {
+                "text": "apa-apa.",
+                "start": 36353,
+                "end": 36913,
+                "confidence": 0.86,
+                "speaker": "B"
+              },
+              {
+                "text": "Di",
+                "start": 37513,
+                "end": 37673,
+                "confidence": 0.69970703,
+                "speaker": "A"
+              },
+              {
+                "text": "rumah",
+                "start": 37673,
+                "end": 37953,
+                "confidence": 0.9145508,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 37953,
+                "end": 38233,
+                "confidence": 0.7607422,
+                "speaker": "A"
+              },
+              {
+                "text": "di",
+                "start": 38233,
+                "end": 38393,
+                "confidence": 0.5263672,
+                "speaker": "A"
+              },
+              {
+                "text": "kosat",
+                "start": 38393,
+                "end": 38593,
+                "confidence": 0.31066895,
+                "speaker": "A"
+              },
+              {
+                "text": "yang",
+                "start": 38593,
+                "end": 38733,
+                "confidence": 0.5942383,
+                "speaker": "A"
+              },
+              {
+                "text": "merokok?",
+                "start": 38733,
+                "end": 39053,
+                "confidence": 0.923,
+                "speaker": "A"
+              },
+              {
+                "text": "Ada",
+                "start": 39873,
+                "end": 40373,
+                "confidence": 0.90283203,
+                "speaker": "B"
+              },
+              {
+                "text": "teman-teman",
+                "start": 40373,
+                "end": 40893,
+                "confidence": 0.47,
+                "speaker": "B"
+              },
+              {
+                "text": "semalaman",
+                "start": 40893,
+                "end": 41313,
+                "confidence": 0.35665384,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 41313,
+                "end": 41633,
+                "confidence": 0.7661133,
+                "speaker": "B"
+              },
+              {
+                "text": "merokok",
+                "start": 41633,
+                "end": 42053,
+                "confidence": 0.86279297,
+                "speaker": "B"
+              },
+              {
+                "text": "di",
+                "start": 42053,
+                "end": 42233,
+                "confidence": 0.8769531,
+                "speaker": "B"
+              },
+              {
+                "text": "kamar.",
+                "start": 42233,
+                "end": 42553,
+                "confidence": 0.789,
+                "speaker": "B"
+              },
+              {
+                "text": "Kalau",
+                "start": 42773,
+                "end": 42993,
+                "confidence": 0.68115234,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 42993,
+                "end": 43433,
+                "confidence": 0.13586426,
+                "speaker": "B"
+              },
+              {
+                "text": "sendiri",
+                "start": 43433,
+                "end": 43793,
+                "confidence": 0.625,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak",
+                "start": 43793,
+                "end": 44033,
+                "confidence": 0.48016405,
+                "speaker": "B"
+              },
+              {
+                "text": "merokok.",
+                "start": 44033,
+                "end": 44533,
+                "confidence": 0.948,
+                "speaker": "B"
+              },
+              {
+                "text": "Ada",
+                "start": 45153,
+                "end": 45373,
+                "confidence": 0.6796875,
+                "speaker": "A"
+              },
+              {
+                "text": "rewayat",
+                "start": 45373,
+                "end": 45753,
+                "confidence": 0.37302652,
+                "speaker": "A"
+              },
+              {
+                "text": "alergi",
+                "start": 45753,
+                "end": 46053,
+                "confidence": 0.8588867,
+                "speaker": "A"
+              },
+              {
+                "text": "atau",
+                "start": 46053,
+                "end": 46253,
+                "confidence": 0.7241211,
+                "speaker": "A"
+              },
+              {
+                "text": "asma?",
+                "start": 46253,
+                "end": 46533,
+                "confidence": 0.892,
+                "speaker": "A"
+              },
+              {
+                "text": "Kalau",
+                "start": 46873,
+                "end": 47153,
+                "confidence": 0.8339844,
+                "speaker": "B"
+              },
+              {
+                "text": "asma",
+                "start": 47153,
+                "end": 47453,
+                "confidence": 0.89746094,
+                "speaker": "B"
+              },
+              {
+                "text": "tidak",
+                "start": 47453,
+                "end": 47673,
+                "confidence": 0.5492765,
+                "speaker": "B"
+              },
+              {
+                "text": "ada,",
+                "start": 47673,
+                "end": 48053,
+                "confidence": 0.658,
+                "speaker": "B"
+              },
+              {
+                "text": "alergi",
+                "start": 48173,
+                "end": 48633,
+                "confidence": 0.90445966,
+                "speaker": "B"
+              },
+              {
+                "text": "yang",
+                "start": 48633,
+                "end": 48833,
+                "confidence": 0.8120117,
+                "speaker": "B"
+              },
+              {
+                "text": "kurang",
+                "start": 48833,
+                "end": 49133,
+                "confidence": 0.9343262,
+                "speaker": "B"
+              },
+              {
+                "text": "saya",
+                "start": 49133,
+                "end": 49293,
+                "confidence": 0.54589844,
+                "speaker": "B"
+              },
+              {
+                "text": "toholin.",
+                "start": 49293,
+                "end": 49773,
+                "confidence": 0.53,
+                "speaker": "B"
+              }
+            ],
+            "utterances": [
+              {
+                "speaker": "A",
+                "text": "Selamat siang mas, ada keluhan apa hari ini?",
+                "confidence": 0.7472467,
+                "start": 1330,
+                "end": 3090,
+                "words": [
+                  {
+                    "text": "Selamat",
+                    "start": 1330,
+                    "end": 1590,
+                    "confidence": 0.9094238,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "siang",
+                    "start": 1590,
+                    "end": 1810,
+                    "confidence": 0.86157227,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "mas,",
+                    "start": 1810,
+                    "end": 2070,
+                    "confidence": 0.53,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "ada",
+                    "start": 2130,
+                    "end": 2270,
+                    "confidence": 0.8256836,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "keluhan",
+                    "start": 2270,
+                    "end": 2470,
+                    "confidence": 0.3329773,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "apa",
+                    "start": 2470,
+                    "end": 2650,
+                    "confidence": 0.8183594,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "hari",
+                    "start": 2650,
+                    "end": 2830,
+                    "confidence": 0.85595703,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "ini?",
+                    "start": 2830,
+                    "end": 3090,
+                    "confidence": 0.844,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Selamat siang mas, saya patah-patah dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.",
+                "confidence": 0.7052772,
+                "start": 3310,
+                "end": 8950,
+                "words": [
+                  {
+                    "text": "Selamat",
+                    "start": 3310,
+                    "end": 3510,
+                    "confidence": 0.88720703,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "siang",
+                    "start": 3510,
+                    "end": 3690,
+                    "confidence": 0.82592773,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas,",
+                    "start": 3690,
+                    "end": 3870,
+                    "confidence": 0.825,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 3910,
+                    "end": 4030,
+                    "confidence": 0.5605469,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "patah-patah",
+                    "start": 4030,
+                    "end": 4470,
+                    "confidence": 0.608,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dari",
+                    "start": 4470,
+                    "end": 4690,
+                    "confidence": 0.49682617,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "5",
+                    "start": 4690,
+                    "end": 4910,
+                    "confidence": 0.42285156,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "hari",
+                    "start": 4910,
+                    "end": 5230,
+                    "confidence": 0.84277344,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "lalu,",
+                    "start": 5230,
+                    "end": 5730,
+                    "confidence": 0.473,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "eh",
+                    "start": 6010,
+                    "end": 6170,
+                    "confidence": 0.73828125,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "6",
+                    "start": 6170,
+                    "end": 6410,
+                    "confidence": 0.56640625,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "hari",
+                    "start": 6410,
+                    "end": 6590,
+                    "confidence": 0.8666992,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas,",
+                    "start": 6590,
+                    "end": 6990,
+                    "confidence": 0.587,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kalau",
+                    "start": 7310,
+                    "end": 7470,
+                    "confidence": 0.7583008,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "malam",
+                    "start": 7470,
+                    "end": 7910,
+                    "confidence": 0.92993164,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "makin",
+                    "start": 7910,
+                    "end": 8270,
+                    "confidence": 0.83496094,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "parah.",
+                    "start": 8270,
+                    "end": 8950,
+                    "confidence": 0.766,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Patuhnya berdahak atau kering?",
+                "confidence": 0.69490427,
+                "start": 9450,
+                "end": 10810,
+                "words": [
+                  {
+                    "text": "Patuhnya",
+                    "start": 9450,
+                    "end": 9930,
+                    "confidence": 0.54557294,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "berdahak",
+                    "start": 9930,
+                    "end": 10310,
+                    "confidence": 0.5891927,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 10310,
+                    "end": 10510,
+                    "confidence": 0.67285156,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "kering?",
+                    "start": 10510,
+                    "end": 10810,
+                    "confidence": 0.972,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Kering mas, tidak berdahak. Di tenggorokan saya katal dan agak beris.",
+                "confidence": 0.62083805,
+                "start": 11410,
+                "end": 15290,
+                "words": [
+                  {
+                    "text": "Kering",
+                    "start": 11410,
+                    "end": 11770,
+                    "confidence": 0.8964844,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas,",
+                    "start": 11770,
+                    "end": 12010,
+                    "confidence": 0.876,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak",
+                    "start": 12090,
+                    "end": 12250,
+                    "confidence": 0.5024371,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "berdahak.",
+                    "start": 12250,
+                    "end": 12830,
+                    "confidence": 0.759,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "Di",
+                    "start": 13030,
+                    "end": 13230,
+                    "confidence": 0.10003662,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tenggorokan",
+                    "start": 13230,
+                    "end": 13710,
+                    "confidence": 0.3568727,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 13710,
+                    "end": 13890,
+                    "confidence": 0.77978516,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "katal",
+                    "start": 13890,
+                    "end": 14370,
+                    "confidence": 0.5452881,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dan",
+                    "start": 14370,
+                    "end": 14550,
+                    "confidence": 0.45141602,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "agak",
+                    "start": 14550,
+                    "end": 14750,
+                    "confidence": 0.79589844,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "beris.",
+                    "start": 14750,
+                    "end": 15290,
+                    "confidence": 0.766,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Ada susah napas atau miri dada?",
+                "confidence": 0.73204947,
+                "start": 15530,
+                "end": 17030,
+                "words": [
+                  {
+                    "text": "Ada",
+                    "start": 15530,
+                    "end": 15870,
+                    "confidence": 0.84033203,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "susah",
+                    "start": 15870,
+                    "end": 16130,
+                    "confidence": 0.5996094,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "napas",
+                    "start": 16130,
+                    "end": 16390,
+                    "confidence": 0.77246094,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 16390,
+                    "end": 16570,
+                    "confidence": 0.76416016,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "miri",
+                    "start": 16570,
+                    "end": 16770,
+                    "confidence": 0.5527344,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "dada?",
+                    "start": 16770,
+                    "end": 17030,
+                    "confidence": 0.863,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Tidak, susah mas. Miri dada juga tidak ada, cuma capek kalau patuhnya lama.",
+                "confidence": 0.77124983,
+                "start": 17610,
+                "end": 21830,
+                "words": [
+                  {
+                    "text": "Tidak,",
+                    "start": 17610,
+                    "end": 17910,
+                    "confidence": 0.583,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "susah",
+                    "start": 18050,
+                    "end": 18470,
+                    "confidence": 0.9406738,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mas.",
+                    "start": 18470,
+                    "end": 18650,
+                    "confidence": 0.807,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "Miri",
+                    "start": 18810,
+                    "end": 18990,
+                    "confidence": 0.8701172,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dada",
+                    "start": 18990,
+                    "end": 19270,
+                    "confidence": 0.9223633,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "juga",
+                    "start": 19270,
+                    "end": 19470,
+                    "confidence": 0.69140625,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak",
+                    "start": 19470,
+                    "end": 19690,
+                    "confidence": 0.5118387,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ada,",
+                    "start": 19690,
+                    "end": 19990,
+                    "confidence": 0.757,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "cuma",
+                    "start": 20090,
+                    "end": 20310,
+                    "confidence": 0.6933594,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "capek",
+                    "start": 20310,
+                    "end": 20830,
+                    "confidence": 0.875,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kalau",
+                    "start": 20830,
+                    "end": 21130,
+                    "confidence": 0.5678711,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "patuhnya",
+                    "start": 21130,
+                    "end": 21550,
+                    "confidence": 0.92561847,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "lama.",
+                    "start": 21550,
+                    "end": 21830,
+                    "confidence": 0.881,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Ada demam atau meriang?",
+                "confidence": 0.8078574,
+                "start": 22710,
+                "end": 23730,
+                "words": [
+                  {
+                    "text": "Ada",
+                    "start": 22710,
+                    "end": 22930,
+                    "confidence": 0.8339844,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "demam",
+                    "start": 22930,
+                    "end": 23250,
+                    "confidence": 0.75927734,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 23250,
+                    "end": 23430,
+                    "confidence": 0.72216797,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "meriang?",
+                    "start": 23430,
+                    "end": 23730,
+                    "confidence": 0.916,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Kemarin sore sempal meriang, tapi saya belum mau bersuhu hari ini, kayaknya sudah tidak.",
+                "confidence": 0.5917851,
+                "start": 24250,
+                "end": 28730,
+                "words": [
+                  {
+                    "text": "Kemarin",
+                    "start": 24250,
+                    "end": 24650,
+                    "confidence": 0.74560547,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sore",
+                    "start": 24650,
+                    "end": 25030,
+                    "confidence": 0.19873047,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sempal",
+                    "start": 25030,
+                    "end": 25390,
+                    "confidence": 0.6848958,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "meriang,",
+                    "start": 25390,
+                    "end": 25970,
+                    "confidence": 0.694,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tapi",
+                    "start": 26170,
+                    "end": 26390,
+                    "confidence": 0.32694373,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 26390,
+                    "end": 26570,
+                    "confidence": 0.84521484,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "belum",
+                    "start": 26570,
+                    "end": 26770,
+                    "confidence": 0.77783203,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "mau",
+                    "start": 26770,
+                    "end": 26950,
+                    "confidence": 0.23388672,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "bersuhu",
+                    "start": 26950,
+                    "end": 27350,
+                    "confidence": 0.820638,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "hari",
+                    "start": 27350,
+                    "end": 27630,
+                    "confidence": 0.5214844,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ini,",
+                    "start": 27630,
+                    "end": 27850,
+                    "confidence": 0.676,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kayaknya",
+                    "start": 27970,
+                    "end": 28230,
+                    "confidence": 0.5534668,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sudah",
+                    "start": 28230,
+                    "end": 28410,
+                    "confidence": 0.55029297,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak.",
+                    "start": 28410,
+                    "end": 28730,
+                    "confidence": 0.656,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Suka minum obat?",
+                "confidence": 0.868806,
+                "start": 29210,
+                "end": 30130,
+                "words": [
+                  {
+                    "text": "Suka",
+                    "start": 29210,
+                    "end": 29630,
+                    "confidence": 0.67089844,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "minum",
+                    "start": 29630,
+                    "end": 29850,
+                    "confidence": 0.95751953,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "obat?",
+                    "start": 29850,
+                    "end": 30130,
+                    "confidence": 0.978,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Baru minum ubat batu sirup dua kali kemarin. Hari ini belum minum ubat apa-apa.",
+                "confidence": 0.7433329,
+                "start": 30693,
+                "end": 36913,
+                "words": [
+                  {
+                    "text": "Baru",
+                    "start": 30693,
+                    "end": 30953,
+                    "confidence": 0.6246338,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "minum",
+                    "start": 30953,
+                    "end": 31193,
+                    "confidence": 0.90185547,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ubat",
+                    "start": 31193,
+                    "end": 31593,
+                    "confidence": 0.7381592,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "batu",
+                    "start": 31593,
+                    "end": 32033,
+                    "confidence": 0.4696045,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sirup",
+                    "start": 32033,
+                    "end": 32453,
+                    "confidence": 0.8696289,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "dua",
+                    "start": 32453,
+                    "end": 32773,
+                    "confidence": 0.39208984,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kali",
+                    "start": 32773,
+                    "end": 33133,
+                    "confidence": 0.8535156,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kemarin.",
+                    "start": 33133,
+                    "end": 33773,
+                    "confidence": 0.569,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "Hari",
+                    "start": 34233,
+                    "end": 34393,
+                    "confidence": 0.73291016,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ini",
+                    "start": 34393,
+                    "end": 34673,
+                    "confidence": 0.81152344,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "belum",
+                    "start": 34673,
+                    "end": 35053,
+                    "confidence": 0.7480469,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "minum",
+                    "start": 35053,
+                    "end": 36153,
+                    "confidence": 0.9055176,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ubat",
+                    "start": 36153,
+                    "end": 36353,
+                    "confidence": 0.9301758,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "apa-apa.",
+                    "start": 36353,
+                    "end": 36913,
+                    "confidence": 0.86,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Di rumah atau di kosat yang merokok?",
+                "confidence": 0.6756106,
+                "start": 37513,
+                "end": 39053,
+                "words": [
+                  {
+                    "text": "Di",
+                    "start": 37513,
+                    "end": 37673,
+                    "confidence": 0.69970703,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "rumah",
+                    "start": 37673,
+                    "end": 37953,
+                    "confidence": 0.9145508,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 37953,
+                    "end": 38233,
+                    "confidence": 0.7607422,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "di",
+                    "start": 38233,
+                    "end": 38393,
+                    "confidence": 0.5263672,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "kosat",
+                    "start": 38393,
+                    "end": 38593,
+                    "confidence": 0.31066895,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "yang",
+                    "start": 38593,
+                    "end": 38733,
+                    "confidence": 0.5942383,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "merokok?",
+                    "start": 38733,
+                    "end": 39053,
+                    "confidence": 0.923,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok.",
+                "confidence": 0.65787715,
+                "start": 39873,
+                "end": 44533,
+                "words": [
+                  {
+                    "text": "Ada",
+                    "start": 39873,
+                    "end": 40373,
+                    "confidence": 0.90283203,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "teman-teman",
+                    "start": 40373,
+                    "end": 40893,
+                    "confidence": 0.47,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "semalaman",
+                    "start": 40893,
+                    "end": 41313,
+                    "confidence": 0.35665384,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 41313,
+                    "end": 41633,
+                    "confidence": 0.7661133,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "merokok",
+                    "start": 41633,
+                    "end": 42053,
+                    "confidence": 0.86279297,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "di",
+                    "start": 42053,
+                    "end": 42233,
+                    "confidence": 0.8769531,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kamar.",
+                    "start": 42233,
+                    "end": 42553,
+                    "confidence": 0.789,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "Kalau",
+                    "start": 42773,
+                    "end": 42993,
+                    "confidence": 0.68115234,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 42993,
+                    "end": 43433,
+                    "confidence": 0.13586426,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "sendiri",
+                    "start": 43433,
+                    "end": 43793,
+                    "confidence": 0.625,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak",
+                    "start": 43793,
+                    "end": 44033,
+                    "confidence": 0.48016405,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "merokok.",
+                    "start": 44033,
+                    "end": 44533,
+                    "confidence": 0.948,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "Ada rewayat alergi atau asma?",
+                "confidence": 0.70554435,
+                "start": 45153,
+                "end": 46533,
+                "words": [
+                  {
+                    "text": "Ada",
+                    "start": 45153,
+                    "end": 45373,
+                    "confidence": 0.6796875,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "rewayat",
+                    "start": 45373,
+                    "end": 45753,
+                    "confidence": 0.37302652,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "alergi",
+                    "start": 45753,
+                    "end": 46053,
+                    "confidence": 0.8588867,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "atau",
+                    "start": 46053,
+                    "end": 46253,
+                    "confidence": 0.7241211,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "asma?",
+                    "start": 46253,
+                    "end": 46533,
+                    "confidence": 0.892,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "Kalau asma tidak ada, alergi yang kurang saya toholin.",
+                "confidence": 0.74060196,
+                "start": 46873,
+                "end": 49773,
+                "words": [
+                  {
+                    "text": "Kalau",
+                    "start": 46873,
+                    "end": 47153,
+                    "confidence": 0.8339844,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "asma",
+                    "start": 47153,
+                    "end": 47453,
+                    "confidence": 0.89746094,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "tidak",
+                    "start": 47453,
+                    "end": 47673,
+                    "confidence": 0.5492765,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "ada,",
+                    "start": 47673,
+                    "end": 48053,
+                    "confidence": 0.658,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "alergi",
+                    "start": 48173,
+                    "end": 48633,
+                    "confidence": 0.90445966,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "yang",
+                    "start": 48633,
+                    "end": 48833,
+                    "confidence": 0.8120117,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "kurang",
+                    "start": 48833,
+                    "end": 49133,
+                    "confidence": 0.9343262,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "saya",
+                    "start": 49133,
+                    "end": 49293,
+                    "confidence": 0.54589844,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "toholin.",
+                    "start": 49293,
+                    "end": 49773,
+                    "confidence": 0.53,
+                    "speaker": "B"
+                  }
+                ]
+              }
+            ],
+            "audio_duration": 53,
+            "language_code": "id",
+            "language_confidence": null,
+            "speech_model": null,
+            "speech_models": [
+              "universal-3-5-pro",
+              "universal-2"
+            ],
+            "speech_model_used": "universal-2",
+            "confidence": 0.7034764
+          }
+        },
+        "plain_text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya patah-patah dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Patuhnya berdahak atau kering? Kering mas, tidak berdahak. Di tenggorokan saya katal dan agak beris. Ada susah napas atau miri dada? Tidak, susah mas. Miri dada juga tidak ada, cuma capek kalau patuhnya lama. Ada demam atau meriang? Kemarin sore sempal meriang, tapi saya belum mau bersuhu hari ini, kayaknya sudah tidak. Suka minum obat? Baru minum ubat batu sirup dua kali kemarin. Hari ini belum minum ubat apa-apa. Di rumah atau di kosat yang merokok? Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada rewayat alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya toholin.",
+        "segments": [
+          {
+            "speaker": "perawat",
+            "text": "Selamat siang mas, ada keluhan apa hari ini?",
+            "start_ms": 1330
+          },
+          {
+            "speaker": "pasien",
+            "text": "Selamat siang mas, saya patah-patah dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.",
+            "start_ms": 3310
+          },
+          {
+            "speaker": "perawat",
+            "text": "Patuhnya berdahak atau kering?",
+            "start_ms": 9450
+          },
+          {
+            "speaker": "pasien",
+            "text": "Kering mas, tidak berdahak. Di tenggorokan saya katal dan agak beris.",
+            "start_ms": 11410
+          },
+          {
+            "speaker": "perawat",
+            "text": "Ada susah napas atau miri dada?",
+            "start_ms": 15530
+          },
+          {
+            "speaker": "pasien",
+            "text": "Tidak, susah mas. Miri dada juga tidak ada, cuma capek kalau patuhnya lama.",
+            "start_ms": 17610
+          },
+          {
+            "speaker": "perawat",
+            "text": "Ada demam atau meriang?",
+            "start_ms": 22710
+          },
+          {
+            "speaker": "pasien",
+            "text": "Kemarin sore sempal meriang, tapi saya belum mau bersuhu hari ini, kayaknya sudah tidak.",
+            "start_ms": 24250
+          },
+          {
+            "speaker": "perawat",
+            "text": "Suka minum obat?",
+            "start_ms": 29210
+          },
+          {
+            "speaker": "pasien",
+            "text": "Baru minum ubat batu sirup dua kali kemarin. Hari ini belum minum ubat apa-apa.",
+            "start_ms": 30693
+          },
+          {
+            "speaker": "perawat",
+            "text": "Di rumah atau di kosat yang merokok?",
+            "start_ms": 37513
+          },
+          {
+            "speaker": "pasien",
+            "text": "Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok.",
+            "start_ms": 39873
+          },
+          {
+            "speaker": "perawat",
+            "text": "Ada rewayat alergi atau asma?",
+            "start_ms": 45153
+          },
+          {
+            "speaker": "pasien",
+            "text": "Kalau asma tidak ada, alergi yang kurang saya toholin.",
+            "start_ms": 46873
+          }
+        ],
+        "shared_input": "perawat: Selamat siang mas, ada keluhan apa hari ini?\npasien: Selamat siang mas, saya patah-patah dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.\nperawat: Patuhnya berdahak atau kering?\npasien: Kering mas, tidak berdahak. Di tenggorokan saya katal dan agak beris.\nperawat: Ada susah napas atau miri dada?\npasien: Tidak, susah mas. Miri dada juga tidak ada, cuma capek kalau patuhnya lama.\nperawat: Ada demam atau meriang?\npasien: Kemarin sore sempal meriang, tapi saya belum mau bersuhu hari ini, kayaknya sudah tidak.\nperawat: Suka minum obat?\npasien: Baru minum ubat batu sirup dua kali kemarin. Hari ini belum minum ubat apa-apa.\nperawat: Di rumah atau di kosat yang merokok?\npasien: Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok.\nperawat: Ada rewayat alergi atau asma?\npasien: Kalau asma tidak ada, alergi yang kurang saya toholin.",
+        "input_sha256": "bcab79d596aaba5cf607e8f6e558c39ea921500d301033ebf470bdfd3104f60b"
+      }
+    },
+    {
+      "stage": "manual_reference_wer",
+      "at_utc": "2026-11-10T16:13:30.781096Z",
+      "data": {
+        "status": "scored_provisional",
+        "reference": "Selamat siang, Mas. Ada keluhan apa hari ini? Siang, Mas. Saya batuk-batuk dari… lima hari lalu, eh, enam hari, Mas. Kalau malam makin parah. Batuknya berdahak atau kering? Kering, Mas. Tidak ada dahak. Tapi tenggorokan rasanya gatal dan agak perih. Ada sesak napas atau nyeri dada? Tidak sesak, Mas. Nyeri dada juga tidak ada. Cuma capek kalau batuknya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum ukur suhu. Hari ini kayaknya sudah tidak. Sudah minum obat? Baru minum obat batuk sirup dua kali, kemarin. Hari ini belum minum obat apa-apa. Di rumah atau kos ada yang merokok? Ada, Mas. Teman sekamar saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada riwayat alergi atau asma? Kalau asma tidak ada. Alergi… saya kurang tahu, Mas.",
+        "reference_source": "naskah_sementara",
+        "hypothesis_stage": "t0_stt",
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "input_sha256": "1693d2429955c96b822b0feddc822409b86f480a8a302b8ba8da362eb3ae8d38",
+        "reviewer_id": "NASKAH-SEMENTARA",
+        "N": 130,
+        "S": 30,
+        "D": 1,
+        "I": 1,
+        "WER_persen": 24.615384615384617,
+        "normalisasi": "lowercase_unicode_words_v1"
+      }
+    },
+    {
+      "stage": "koreksi_fuzzy",
+      "at_utc": "2026-11-10T16:13:30.788096Z",
+      "data": {
+        "status": "success",
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "method_version": "fuzzy_v3",
+        "threshold": 0.82,
+        "lexicon_size": 104,
+        "elapsed_ms": 3,
+        "input_sha256": "1693d2429955c96b822b0feddc822409b86f480a8a302b8ba8da362eb3ae8d38",
+        "changes": [
+          {
+            "dari": "katal",
+            "ke": "gatal",
+            "kemiripan": 0.9
+          },
+          {
+            "dari": "rewayat",
+            "ke": "riwayat",
+            "kemiripan": 0.857
+          }
+        ],
+        "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya patah-patah dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Patuhnya berdahak atau kering? Kering mas, tidak berdahak. Di tenggorokan saya gatal dan agak beris. Ada susah napas atau miri dada? Tidak, susah mas. Miri dada juga tidak ada, cuma capek kalau patuhnya lama. Ada demam atau meriang? Kemarin sore sempal meriang, tapi saya belum mau bersuhu hari ini, kayaknya sudah tidak. Suka minum obat? Baru minum ubat batu sirup dua kali kemarin. Hari ini belum minum ubat apa-apa. Di rumah atau di kosat yang merokok? Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada riwayat alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya toholin."
+      }
+    },
+    {
+      "stage": "koreksi_llm",
+      "at_utc": "2026-11-10T16:13:57.388929Z",
+      "data": {
+        "status": "success",
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "run": 1,
+        "attempts": 1,
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "sampling": "provider_default",
+        "prompt_version": "koreksi_llm_v1",
+        "prompt_sha256": "a17550a215b054eaa93dbc958cfa4a62676ba410aac6c505edee0cf378cf5ac6",
+        "input_sha256": "1693d2429955c96b822b0feddc822409b86f480a8a302b8ba8da362eb3ae8d38",
+        "elapsed_ms": 26597,
+        "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batuknya berdahak atau kering? Kering mas, tidak berdahak. Di tenggorokan saya gatal dan agak perih. Ada susah napas atau nyeri dada? Tidak, susah mas. Nyeri dada juga tidak ada, cuma capek kalau batuknya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum ukur suhu hari ini, kayaknya sudah tidak. Suka minum obat? Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kosan yang merokok? Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada riwayat alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu."
+      }
+    },
+    {
+      "stage": "koreksi_llm",
+      "at_utc": "2026-11-10T16:13:58.669090Z",
+      "data": {
+        "status": "success",
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "run": 2,
+        "attempts": 1,
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "sampling": "provider_default",
+        "prompt_version": "koreksi_llm_v1",
+        "prompt_sha256": "a17550a215b054eaa93dbc958cfa4a62676ba410aac6c505edee0cf378cf5ac6",
+        "input_sha256": "1693d2429955c96b822b0feddc822409b86f480a8a302b8ba8da362eb3ae8d38",
+        "elapsed_ms": 1276,
+        "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batuknya berdahak atau kering? Kering mas, tidak berdahak. Di tenggorokan saya gatal dan agak perih. Ada susah napas atau nyeri dada? Tidak, susah mas. Nyeri dada juga tidak ada, cuma capek kalau batuknya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum ukur suhu hari ini, kayaknya sudah tidak. Suka minum obat? Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kosan yang merokok? Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada riwayat alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu."
+      }
+    },
+    {
+      "stage": "koreksi_llm",
+      "at_utc": "2026-11-10T16:14:09.455973Z",
+      "data": {
+        "status": "success",
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "run": 3,
+        "attempts": 1,
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "sampling": "provider_default",
+        "prompt_version": "koreksi_llm_v1",
+        "prompt_sha256": "a17550a215b054eaa93dbc958cfa4a62676ba410aac6c505edee0cf378cf5ac6",
+        "input_sha256": "1693d2429955c96b822b0feddc822409b86f480a8a302b8ba8da362eb3ae8d38",
+        "elapsed_ms": 10783,
+        "text": "Selamat siang mas, ada keluhan apa hari ini? Selamat siang mas, saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah. Batuknya berdahak atau kering? Kering mas, tidak berdahak. Di tenggorokan saya gatal dan agak perih. Ada susah napas atau nyeri dada? Tidak, susah mas. Nyeri dada juga tidak ada, cuma capek kalau batuknya lama. Ada demam atau meriang? Kemarin sore sempat meriang, tapi saya belum ukur suhu hari ini, kayaknya sudah tidak. Suka minum obat? Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa. Di rumah atau di kosan yang merokok? Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok. Ada riwayat alergi atau asma? Kalau asma tidak ada, alergi yang kurang saya tahu."
+      }
+    },
+    {
+      "stage": "koreksi_metrik",
+      "at_utc": "2026-11-10T16:14:09.487955Z",
+      "data": {
+        "status": "scored_provisional",
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "reviewer_id": "NASKAH-SEMENTARA",
+        "input_sha256": "1693d2429955c96b822b0feddc822409b86f480a8a302b8ba8da362eb3ae8d38",
+        "kondisi": {
+          "mentah": {
+            "N": 130,
+            "S": 30,
+            "D": 1,
+            "I": 1,
+            "WER_persen": 24.615384615384617,
+            "normalisasi": "lowercase_unicode_words_v1"
+          },
+          "fuzzy": {
+            "N": 130,
+            "S": 28,
+            "D": 1,
+            "I": 1,
+            "WER_persen": 23.076923076923077,
+            "normalisasi": "lowercase_unicode_words_v1",
+            "dampak": {
+              "N": 130,
+              "kata_cocok_mentah": 99,
+              "kata_cocok_koreksi": 101,
+              "benar_jadi_salah": 0,
+              "salah_jadi_benar": 2,
+              "negasi": {
+                "total": 8,
+                "benar_mentah": 8,
+                "benar_koreksi": 8
+              },
+              "angka": {
+                "total": 3,
+                "benar_mentah": 1,
+                "benar_koreksi": 1
+              },
+              "metode": "penjajaran_levenshtein_leksikal_v1"
+            }
+          },
+          "llm": [
+            {
+              "N": 130,
+              "S": 15,
+              "D": 1,
+              "I": 1,
+              "WER_persen": 13.076923076923077,
+              "normalisasi": "lowercase_unicode_words_v1",
+              "dampak": {
+                "N": 130,
+                "kata_cocok_mentah": 99,
+                "kata_cocok_koreksi": 114,
+                "benar_jadi_salah": 0,
+                "salah_jadi_benar": 15,
+                "negasi": {
+                  "total": 8,
+                  "benar_mentah": 8,
+                  "benar_koreksi": 8
+                },
+                "angka": {
+                  "total": 3,
+                  "benar_mentah": 1,
+                  "benar_koreksi": 1
+                },
+                "metode": "penjajaran_levenshtein_leksikal_v1"
+              }
+            },
+            {
+              "N": 130,
+              "S": 15,
+              "D": 1,
+              "I": 1,
+              "WER_persen": 13.076923076923077,
+              "normalisasi": "lowercase_unicode_words_v1",
+              "dampak": {
+                "N": 130,
+                "kata_cocok_mentah": 99,
+                "kata_cocok_koreksi": 114,
+                "benar_jadi_salah": 0,
+                "salah_jadi_benar": 15,
+                "negasi": {
+                  "total": 8,
+                  "benar_mentah": 8,
+                  "benar_koreksi": 8
+                },
+                "angka": {
+                  "total": 3,
+                  "benar_mentah": 1,
+                  "benar_koreksi": 1
+                },
+                "metode": "penjajaran_levenshtein_leksikal_v1"
+              }
+            },
+            {
+              "N": 130,
+              "S": 15,
+              "D": 1,
+              "I": 1,
+              "WER_persen": 13.076923076923077,
+              "normalisasi": "lowercase_unicode_words_v1",
+              "dampak": {
+                "N": 130,
+                "kata_cocok_mentah": 99,
+                "kata_cocok_koreksi": 114,
+                "benar_jadi_salah": 0,
+                "salah_jadi_benar": 15,
+                "negasi": {
+                  "total": 8,
+                  "benar_mentah": 8,
+                  "benar_koreksi": 8
+                },
+                "angka": {
+                  "total": 3,
+                  "benar_mentah": 1,
+                  "benar_koreksi": 1
+                },
+                "metode": "penjajaran_levenshtein_leksikal_v1"
+              }
+            }
+          ]
+        },
+        "llm_konsistensi_wer_antar_pemanggilan_persen": 0.0,
+        "waktu_tambahan_ms": {
+          "fuzzy": 3,
+          "llm": [
+            26597,
+            1276,
+            10783
+          ]
+        },
+        "catatan": "Acuan sementara dari naskah; bukan transkrip manual."
+      }
+    },
+    {
+      "stage": "dokumentasi_koreksi",
+      "at_utc": "2026-11-10T16:14:36.385720Z",
+      "data": {
+        "status": "success",
+        "input_label": "mentah",
+        "percobaan_lima_kolom": 1,
+        "percobaan_pengkajian": 2,
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "input_sha256": "1693d2429955c96b822b0feddc822409b86f480a8a302b8ba8da362eb3ae8d38",
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a",
+        "pengkajian_version": "pengkajian_v1",
+        "pengkajian_prompt_sha256": "6536f6f999e3b46fb3f764edf509aefbb439eb5f650062e1c5982ac6cfecde59",
+        "elapsed_ms": 26891,
+        "draft": {
+          "ringkasan": "Pasien mengeluhkan batuk kering sejak 5-6 hari yang lalu, memberat pada malam hari, disertai tenggorokan gatal dan suara serak. Sempat mengalami meriang kemarin sore. Pasien perokok pasif karena tinggal bersama teman-teman yang merokok.",
+          "keluhan_utama": "Batuk kering, tenggorokan gatal, dan suara serak",
+          "durasi_gejala": "5 sampai 6 hari",
+          "riwayat_kesehatan": "Tidak ada riwayat asma, riwayat alergi kurang diketahui; tidak merokok tetapi terpapar asap rokok dari teman serumah",
+          "hasil_anamnesis": "Batuk kering tanpa dahak, memburuk di malam hari. Tidak ada sesak napas, tidak ada nyeri dada, hanya merasa lelah jika batuk terlalu lama. Sempat meriang kemarin sore, belum mengukur suhu hari ini dan merasa sudah tidak demam. Sudah minum obat batuk sirup dua kali kemarin, hari ini belum minum obat."
+        },
+        "pengkajian": {
+          "pk_keluhan_utama": "Patah-patah (batuk-batuk)",
+          "pk_riwayat_penyakit_sekarang": "Onset: dari 5 hari lalu, eh 6 hari. Perjalanan penyakit: kalau malam makin parah, batuk kering tidak berdahak, di tenggorokan gatal dan agak beris, cuma capek kalau batuknya lama. Faktor yang memperberat: malam hari, batuk lama. Faktor yang meringankan: tidak disebutkan. Gejala penyerta: disebut ada (kemarin sore sempat meriang, tapi kayaknya sudah tidak), disangkal (susah napas tidak ada, nyeri dada tidak ada, demam hari ini belum ukur suhu tapi kayaknya sudah tidak ada).",
+          "pk_riwayat_penyakit_dahulu": "Penyakit: tidak disebutkan. Alergi: kurang saya tahu. Asma: tidak ada.",
+          "pk_riwayat_penyakit_keluarga": "Tidak disebutkan. Paparan lingkungan: ada teman-teman semalaman merokok di kamar.",
+          "pk_pola_nutrisi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_eliminasi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_aktivitas": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_istirahat_tidur": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_kebersihan_diri": "Tidak disebutkan dalam percakapan.",
+          "pk_kebiasaan_merokok_alkohol": "Pasien sendiri tidak merokok.",
+          "pk_terapi_obat_digunakan": "Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa.",
+          "pk_data_subjektif": "- Saya patah-patah dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.\n- Kering mas, tidak berdahak.\n- Di tenggorokan saya gatal dan agak beris.\n- Tidak, susah mas (mengenai susah napas).\n- Nyeri dada juga tidak ada, cuma capek kalau batuknya lama.\n- Kemarin sore sempat meriang, tapi saya belum ukur suhu hari ini, kayaknya sudah tidak.\n- Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa.\n- Ada teman-teman semalaman saya merokok di kamar.\n- Kalau saya sendiri tidak merokok.\n- Kalau asma tidak ada, alergi yang kurang saya tahu.",
+          "pk_belum_tergali": "- pola_nutrisi\n- pola_eliminasi\n- pola_aktivitas\n- pola_istirahat_tidur\n- pola_kebersihan_diri"
+        },
+        "konformitas": {
+          "versi": "pengkajian_v1",
+          "bagian_total": 13,
+          "bagian_ada": 13,
+          "bagian_kosong": [],
+          "bagian_terisi_dari_percakapan": 8,
+          "bagian_tidak_disebutkan": [
+            "pk_pola_nutrisi",
+            "pk_pola_eliminasi",
+            "pk_pola_aktivitas",
+            "pk_pola_istirahat_tidur",
+            "pk_pola_kebersihan_diri"
+          ],
+          "format_lengkap": true,
+          "penanda_diagnosis": [],
+          "nama_penyakit_tidak_di_sumber": [],
+          "angka_tidak_di_sumber": [],
+          "catatan": "Pemeriksaan struktur dan pagar saja; kesesuaian isi dinilai manusia/LLM-judge."
+        }
+      }
+    },
+    {
+      "stage": "dokumentasi_koreksi",
+      "at_utc": "2026-11-10T16:14:41.038973Z",
+      "data": {
+        "status": "success",
+        "input_label": "fuzzy",
+        "percobaan_lima_kolom": 1,
+        "percobaan_pengkajian": 1,
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "input_sha256": "4c552ba7c0c975c7fed05b7d948a257936123b97af3441fbf26e31ead4782138",
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a",
+        "pengkajian_version": "pengkajian_v1",
+        "pengkajian_prompt_sha256": "6536f6f999e3b46fb3f764edf509aefbb439eb5f650062e1c5982ac6cfecde59",
+        "elapsed_ms": 4648,
+        "draft": {
+          "ringkasan": "Pasien mengeluh batuk kering sejak 5-6 hari lalu yang memberat pada malam hari, disertai gatal dan rasa risih di tenggorokan, serta kelelahan saat batuk lama. Terdapat riwayat meriang kemarin sore dan paparan asap rokok dari teman serumah. Pasien sudah minum obat batuk sirup dua kali kemarin.",
+          "keluhan_utama": "Batuk kering",
+          "durasi_gejala": "5 sampai 6 hari",
+          "riwayat_kesehatan": "Tidak ada riwayat asma; riwayat alergi tidak diketahui secara pasti. Terpapar asap rokok dari teman serumah.",
+          "hasil_anamnesis": "Batuk kering, memberat malam hari, tidak berdahak. Tenggorokan gatal dan risih. Tidak ada sesak napas maupun nyeri dada, tetapi merasa capek jika batuk lama. Sempat meriang kemarin sore, hari ini belum diukur suhu tubuhnya. Telah minum obat batuk sirup dua kali kemarin, hari ini belum minum obat. Pasien tidak merokok, namun ada teman yang merokok di kamar."
+        },
+        "pengkajian": {
+          "pk_keluhan_utama": "Patah-patah (batuk-batuk)",
+          "pk_riwayat_penyakit_sekarang": "Onset dari 5 hari lalu, dikoreksi menjadi 6 hari. Perjalanan: kalau malam makin parah. Faktor yang memperberat: tidak disebutkan. Faktor yang meringankan: tidak disebutkan. Gejala penyerta yang disebut ada: batuk kering, tenggorokan gatal dan agak beris, capek kalau batuknya lama, kemarin sore sempat meriang. Gejala penyerta yang disangkal: batuk berdahak, susah napas, nyeri dada, demam (hari ini kayaknya sudah tidak), hari ini belum minum obat apa-apa.",
+          "pk_riwayat_penyakit_dahulu": "Penyakit: tidak disebutkan. Alergi: kurang tahu (kurang saya toholin). Asma: tidak ada.",
+          "pk_riwayat_penyakit_keluarga": "Ada teman-teman semalaman merokok di kamar pasien.",
+          "pk_pola_nutrisi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_eliminasi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_aktivitas": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_istirahat_tidur": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_kebersihan_diri": "Tidak disebutkan dalam percakapan.",
+          "pk_kebiasaan_merokok_alkohol": "Pasien sendiri tidak merokok.",
+          "pk_terapi_obat_digunakan": "Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa.",
+          "pk_data_subjektif": "- Saya patah-patah dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.\n- Kering mas, tidak berdahak.\n- Di tenggorokan saya gatal dan agak beris.\n- Tidak, susah mas.\n- Nyeri dada juga tidak ada, cuma capek kalau batuknya lama.\n- Kemarin sore sempat meriang, tapi saya belum mau bersuhu hari ini, kayaknya sudah tidak.\n- Baru minum obat batuk sirup dua kali kemarin.\n- Hari ini belum minum obat apa-apa.\n- Ada teman-teman semalaman saya merokok di kamar.\n- Kalau saya sendiri tidak merokok.\n- Kalau asma tidak ada, alergi yang kurang saya toholin.",
+          "pk_belum_tergali": "- pola_nutrisi\n- pola_eliminasi\n- pola_aktivitas\n- pola_istirahat_tidur\n- pola_kebersihan_diri"
+        },
+        "konformitas": {
+          "versi": "pengkajian_v1",
+          "bagian_total": 13,
+          "bagian_ada": 13,
+          "bagian_kosong": [],
+          "bagian_terisi_dari_percakapan": 8,
+          "bagian_tidak_disebutkan": [
+            "pk_pola_nutrisi",
+            "pk_pola_eliminasi",
+            "pk_pola_aktivitas",
+            "pk_pola_istirahat_tidur",
+            "pk_pola_kebersihan_diri"
+          ],
+          "format_lengkap": true,
+          "penanda_diagnosis": [],
+          "nama_penyakit_tidak_di_sumber": [],
+          "angka_tidak_di_sumber": [],
+          "catatan": "Pemeriksaan struktur dan pagar saja; kesesuaian isi dinilai manusia/LLM-judge."
+        }
+      }
+    },
+    {
+      "stage": "dokumentasi_koreksi",
+      "at_utc": "2026-11-10T16:14:44.981196Z",
+      "data": {
+        "status": "success",
+        "input_label": "llm_1",
+        "percobaan_lima_kolom": 1,
+        "percobaan_pengkajian": 1,
+        "attempt_id": "A2",
+        "audio_variant": "praproses",
+        "input_sha256": "d84c20c529a41d024f0dac76eea9645917fc0d9c5fe38af3b36b8f0b40816bd3",
+        "provider": "gemini",
+        "credential_slot_id": "skrip-pembuat",
+        "model": "gemini-3.5-flash-lite",
+        "format": "gemini",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a",
+        "pengkajian_version": "pengkajian_v1",
+        "pengkajian_prompt_sha256": "6536f6f999e3b46fb3f764edf509aefbb439eb5f650062e1c5982ac6cfecde59",
+        "elapsed_ms": 3935,
+        "draft": {
+          "ringkasan": "Pasien mengeluh batuk kering sejak 5-6 hari yang lalu yang memberat pada malam hari disertai tenggorokan gatal dan perih, serta sempat mengalami meriang kemarin sore.",
+          "keluhan_utama": "Batuk kering",
+          "durasi_gejala": "5 sampai 6 hari",
+          "riwayat_kesehatan": "Tidak ada riwayat asma, riwayat alergi tidak diketahui secara pasti. Terpapar asap rokok dari teman di kamar.",
+          "hasil_anamnesis": "Batuk kering sejak 5-6 hari lalu, memberat pada malam hari. Tenggorokan gatal dan perih. Tidak ada sesak napas maupun nyeri dada, merasa capek jika batuk lama. Sempat meriang kemarin sore, hari ini belum diukur suhunya dan dirasa sudah membaik. Belum minum obat apa pun hari ini, kemarin sudah minum obat batuk sirup dua kali. Tidak merokok, tetapi ada teman yang merokok di dalam kamar."
+        },
+        "pengkajian": {
+          "pk_keluhan_utama": "Batuk kering dari 5 hari lalu, eh 6 hari, yang makin parah kalau malam, disertai tenggorokan gatal dan agak perih.",
+          "pk_riwayat_penyakit_sekarang": "Onset: 5 hari lalu, dikoreksi menjadi 6 hari lalu. Perjalanan: Batuk kering tidak berdahak, makin parah kalau malam. Faktor yang memperberat: Batuk yang lama membuat capek. Faktor yang meringankan: Tidak disebutkan. Gejala penyerta: Tenggorokan gatal dan agak perih (disebut ada), susah napas (disangkal), nyeri dada (disangkal), demam atau meriang (kemarin sore sempat meriang, tapi hari ini belum ukur suhu dan kayaknya sudah tidak).",
+          "pk_riwayat_penyakit_dahulu": "Penyakit: Tidak disebutkan. Alergi: Kurang tahu. Asma: Tidak ada.",
+          "pk_riwayat_penyakit_keluarga": "Teman-teman semalaman merokok di kamar pasien.",
+          "pk_pola_nutrisi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_eliminasi": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_aktivitas": "Capek kalau batuknya lama.",
+          "pk_pola_istirahat_tidur": "Tidak disebutkan dalam percakapan.",
+          "pk_pola_kebersihan_diri": "Tidak disebutkan dalam percakapan.",
+          "pk_kebiasaan_merokok_alkohol": "Pasien sendiri tidak merokok; ada teman-teman yang merokok di kamar pasien semalaman.",
+          "pk_terapi_obat_digunakan": "Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa.",
+          "pk_data_subjektif": "- Saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah.\n- Kering mas, tidak berdahak.\n- Di tenggorokan saya gatal dan agak perih.\n- Tidak, susah mas (terkait susah napas).\n- Nyeri dada juga tidak ada, cuma capek kalau batuknya lama.\n- Kemarin sore sempat meriang, tapi saya belum ukur suhu hari ini, kayaknya sudah tidak.\n- Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa.\n- Ada teman-teman semalaman saya merokok di kamar. Kalau saya sendiri tidak merokok.\n- Kalau asma tidak ada, alergi yang kurang saya tahu.",
+          "pk_belum_tergali": "- pola_nutrisi\n- pola_eliminasi\n- pola_istirahat_tidur\n- pola_kebersihan_diri"
+        },
+        "konformitas": {
+          "versi": "pengkajian_v1",
+          "bagian_total": 13,
+          "bagian_ada": 13,
+          "bagian_kosong": [],
+          "bagian_terisi_dari_percakapan": 9,
+          "bagian_tidak_disebutkan": [
+            "pk_pola_nutrisi",
+            "pk_pola_eliminasi",
+            "pk_pola_istirahat_tidur",
+            "pk_pola_kebersihan_diri"
+          ],
+          "format_lengkap": true,
+          "penanda_diagnosis": [],
+          "nama_penyakit_tidak_di_sumber": [],
+          "angka_tidak_di_sumber": [],
+          "catatan": "Pemeriksaan struktur dan pagar saja; kesesuaian isi dinilai manusia/LLM-judge."
+        }
+      }
+    }
+  ]
+}

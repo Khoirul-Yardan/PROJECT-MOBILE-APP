@@ -1,4 +1,4 @@
-# PRD Inti — AI Hub
+# PRD Inti — NAWALA
 
 > **Status: dokumen acuan utama**, ditulis per **5 Oktober 2026** langsung dari sistem yang sudah berjalan (bukan rencana). Menggantikan tiga PRD lama (`PRD-Hub-Multi-Provider-AI-Agent-VPN.md`, `PRD-AI-Hub-Jarvis-BPJS.md`, `PRD-Dokumentasi-Percakapan-Perawat-Pasien.md`) sebagai **acuan fitur yang berlaku** — ketiganya tetap disimpan sebagai arsip sejarah/konteks tujuan awal, tapi berisi fitur yang **sudah dihapus** (Friend System, wake word "Halo Jarvis", TTS, review-dokter-berbasis-akun) dan tidak lagi mencerminkan produk sebenarnya.
 >
@@ -8,7 +8,7 @@
 
 ## 1. Ringkasan Produk
 
-**AI Hub** adalah aplikasi mobile Android yang menjadi hub terpusat untuk:
+**NAWALA** adalah aplikasi mobile Android yang menjadi hub terpusat untuk:
 - Mengobrol dengan berbagai provider AI (ChatGPT, Claude, Gemini, OpenRouter) dan agent (Hermes, OpenClaw) lewat satu antarmuka, dengan API key milik pengguna sendiri (*bring-your-own-key*).
 - Menghubungkan VPN pribadi (WireGuard real, OpenVPN/SSH sebagai config).
 - Mendokumentasikan percakapan perawat-pasien secara otomatis lewat **Bot BPJS** — rekam suara, dapat draf dokumentasi dari AI, edit, lalu kirim ke dokter lewat kanal apa pun yang sudah dipakai (WhatsApp, email, cetak).
@@ -22,7 +22,7 @@ Arsitekturnya **hybrid**: hampir seluruh UI berjalan sebagai SPA web (disajikan 
 ### 2.1 Tujuan
 
 1. Satu aplikasi untuk berganti-ganti provider/agent AI tanpa harus membuka banyak aplikasi terpisah.
-2. Pengguna bebas memakai API key sendiri (tidak ada server AI Hub yang jadi perantara/biaya tambahan) — kunci dienkripsi dan disinkronkan lewat akun, bukan hanya tersimpan di satu device.
+2. Pengguna bebas memakai API key sendiri (tidak ada server NAWALA yang jadi perantara/biaya tambahan) — kunci dienkripsi dan disinkronkan lewat akun, bukan hanya tersimpan di satu device.
 3. Bot BPJS mempercepat dokumentasi klinis perawat-pasien secara nyata di lapangan, tanpa menambah syarat administratif baru (akun dokter, approval, dsb.) yang justru menghambat pemakaian.
 4. VPN bawaan untuk akses jaringan pribadi, dengan WireGuard sebagai protokol utama yang benar-benar berfungsi.
 5. Iterasi produk cepat — mayoritas fitur bisa diperbarui tanpa rilis ulang aplikasi ke store.
@@ -30,7 +30,7 @@ Arsitekturnya **hybrid**: hampir seluruh UI berjalan sebagai SPA web (disajikan 
 ### 2.2 Non-Tujuan (sengaja tidak dikerjakan)
 
 - **Bukan** platform sosial/pertemanan — Friend System sempat ada lalu **dihapus total** karena menambah friksi tanpa manfaat sepadan.
-- **Bukan** penyedia model AI sendiri — semua panggilan AI memakai API key milik pengguna, langsung ke vendor (tidak ada proxy/server AI Hub yang menangani request).
+- **Bukan** penyedia model AI sendiri — semua panggilan AI memakai API key milik pengguna, langsung ke vendor (tidak ada proxy/server NAWALA yang menangani request).
 - **Bukan** sistem yang memutuskan diagnosis medis atau memproses klaim BPJS — murni alat bantu dokumentasi; keputusan klinis dan administratif tetap di tangan tenaga medis dan sistem BPJS resmi.
 - **Bukan** asisten suara pasif dengan wake word — "Halo Jarvis" dan TTS sempat direncanakan, tidak pernah benar-benar jadi wake-word pasif, dan akhirnya dihapus total dari produk atas keputusan eksplisit.
 
@@ -115,7 +115,7 @@ Detail kolom dan relasi: lihat `docs/diagram-alur.md` §3.
 ## 6. Arsitektur (ringkasan)
 
 - **Native (Flutter)**: shell tipis — splash screen, WebView persisten, jembatan (`NativeBridge`) 7 jenis pesan, layar Bot BPJS sepenuhnya native (mikrofon/STT), penyimpanan config VPN (Keystore/Keychain), dan koneksi WireGuard sungguhan.
-- **Web (SPA vanilla JS, Docker/nginx)**: seluruh UI lainnya — Login, Home, Chat, Riwayat, Bot Hub, VPN status, Settings, Provider & Agent, Activity Log. Memanggil Supabase dan vendor AI langsung dari klien, tanpa server perantara AI Hub.
+- **Web (SPA vanilla JS, Docker/nginx)**: seluruh UI lainnya — Login, Home, Chat, Riwayat, Bot Hub, VPN status, Settings, Provider & Agent, Activity Log. Memanggil Supabase dan vendor AI langsung dari klien, tanpa server perantara NAWALA.
 - **Backend**: Supabase (Auth, PostgreSQL + RLS, Realtime) — satu-satunya backend, tidak ada server aplikasi kustom.
 
 Detail dan diagram: `docs/RINCIAN-SISTEM.md` §3, `docs/diagram-alur.md` §2.

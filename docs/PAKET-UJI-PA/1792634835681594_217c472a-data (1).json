@@ -1,0 +1,593 @@
+{
+  "archive_id": "1792634835681594_217c472a",
+  "events": [
+    {
+      "stage": "session",
+      "at_utc": "2026-10-22T02:07:15.776174Z",
+      "data": {
+        "schema_version": 1,
+        "protocol": "PA-BPJS-2026-10-22-v2",
+        "source_revision": "89704d3",
+        "platform": "android",
+        "os_version": "X6851-15.1.2.185(OP001PF001AZ)",
+        "recording_code": "SMOKE-SYNTH-20261022-01",
+        "pair_code": "",
+        "condition": "C0",
+        "condition_label": "Tenang, 50 cm, suara biasa",
+        "speaker_codes": "SYNTH-ZIRA-DAVID",
+        "device": "Infinix-X6851-import-Windows-TTS",
+        "distance_cm_reported": 50.0,
+        "language_reported": "Indonesia",
+        "mode": "dialog",
+        "study_phase": "pilot",
+        "material_id": "SMOKE-SYNTH",
+        "repetition": 1,
+        "notes": "Synthetic integration smoke only. Not PA data. No human recording. Distance not applicable.",
+        "consent_simulated_external_processing": true,
+        "recorder_request": {
+          "encoder": "aacLc",
+          "sampleRate": 44100,
+          "numChannels": 1
+        },
+        "metadata_note": "Konfigurasi perekam diminta; verifikasi format aktual dari berkas. SNR/F0 tidak diukur otomatis."
+      }
+    },
+    {
+      "stage": "audio",
+      "at_utc": "2026-10-22T02:07:16.162966Z",
+      "data": {
+        "source": "import",
+        "file": "audio.wav",
+        "sha256": "49535a8a872b6a73bf4c91708f7c0dda95850cf03a5fafacfd543213207ffbd0",
+        "bytes": 766498,
+        "recorder_elapsed_ms": null,
+        "status": "saved"
+      }
+    },
+    {
+      "stage": "stt_start",
+      "at_utc": "2026-10-22T02:07:19.229211Z",
+      "data": {
+        "attempt_id": "A1",
+        "status": "started",
+        "request": {
+          "speaker_labels": true,
+          "speakers_expected": 2,
+          "language_code": "id",
+          "punctuate": true,
+          "format_text": true
+        }
+      }
+    },
+    {
+      "stage": "t0_stt",
+      "at_utc": "2026-10-22T02:07:45.382752Z",
+      "data": {
+        "attempt_id": "A1",
+        "status": "success",
+        "elapsed_ms": 26150,
+        "stt_processing_ms": 26137,
+        "audio_duration_ms_provider": 18000,
+        "speakers_detected": 2,
+        "evidence": {
+          "route": "relay",
+          "request": {
+            "speaker_labels": true,
+            "speakers_expected": 2,
+            "language_code": "id",
+            "punctuate": true,
+            "format_text": true
+          },
+          "response": {
+            "id": "d8cdfd4c-5def-4144-8395-624b2c60af26",
+            "status": "completed",
+            "text": "APA KALUHAN ANDA HARIINI SAYA SAKIT KAPALA SIJAK DUAHARI SAYA TIDAK DEMAM APAKA ANDA MARASA MUAL TIDAK MUAL SAYA BELUM MINAMOBA",
+            "words": [
+              {
+                "text": "APA",
+                "start": 82,
+                "end": 542,
+                "confidence": 0.5006714,
+                "speaker": "A"
+              },
+              {
+                "text": "KALUHAN",
+                "start": 542,
+                "end": 1042,
+                "confidence": 0.55322266,
+                "speaker": "A"
+              },
+              {
+                "text": "ANDA",
+                "start": 1042,
+                "end": 1322,
+                "confidence": 0.5369568,
+                "speaker": "A"
+              },
+              {
+                "text": "HARIINI",
+                "start": 1322,
+                "end": 2162,
+                "confidence": 0.63116455,
+                "speaker": "A"
+              },
+              {
+                "text": "SAYA",
+                "start": 2162,
+                "end": 4202,
+                "confidence": 0.53323364,
+                "speaker": "B"
+              },
+              {
+                "text": "SAKIT",
+                "start": 4202,
+                "end": 4642,
+                "confidence": 0.76123047,
+                "speaker": "B"
+              },
+              {
+                "text": "KAPALA",
+                "start": 4642,
+                "end": 5102,
+                "confidence": 0.71240234,
+                "speaker": "B"
+              },
+              {
+                "text": "SIJAK",
+                "start": 5102,
+                "end": 5522,
+                "confidence": 0.59106445,
+                "speaker": "B"
+              },
+              {
+                "text": "DUAHARI",
+                "start": 5522,
+                "end": 6122,
+                "confidence": 0.67057294,
+                "speaker": "B"
+              },
+              {
+                "text": "SAYA",
+                "start": 6122,
+                "end": 7482,
+                "confidence": 0.7687988,
+                "speaker": "B"
+              },
+              {
+                "text": "TIDAK",
+                "start": 7482,
+                "end": 7902,
+                "confidence": 0.7682292,
+                "speaker": "B"
+              },
+              {
+                "text": "DEMAM",
+                "start": 7902,
+                "end": 8622,
+                "confidence": 0.7495117,
+                "speaker": "B"
+              },
+              {
+                "text": "APAKA",
+                "start": 8622,
+                "end": 10702,
+                "confidence": 0.8421224,
+                "speaker": "A"
+              },
+              {
+                "text": "ANDA",
+                "start": 10702,
+                "end": 10962,
+                "confidence": 0.8535156,
+                "speaker": "A"
+              },
+              {
+                "text": "MARASA",
+                "start": 10962,
+                "end": 11422,
+                "confidence": 0.5586751,
+                "speaker": "A"
+              },
+              {
+                "text": "MUAL",
+                "start": 11422,
+                "end": 11822,
+                "confidence": 0.5930176,
+                "speaker": "A"
+              },
+              {
+                "text": "TIDAK",
+                "start": 11822,
+                "end": 13882,
+                "confidence": 0.8986003,
+                "speaker": "B"
+              },
+              {
+                "text": "MUAL",
+                "start": 13882,
+                "end": 14442,
+                "confidence": 0.90722656,
+                "speaker": "B"
+              },
+              {
+                "text": "SAYA",
+                "start": 14442,
+                "end": 15602,
+                "confidence": 0.8808594,
+                "speaker": "B"
+              },
+              {
+                "text": "BELUM",
+                "start": 15602,
+                "end": 15922,
+                "confidence": 0.7757161,
+                "speaker": "B"
+              },
+              {
+                "text": "MINAMOBA",
+                "start": 15922,
+                "end": 16502,
+                "confidence": 0.732666,
+                "speaker": "B"
+              }
+            ],
+            "utterances": [
+              {
+                "speaker": "A",
+                "text": "APA KALUHAN ANDA HARIINI",
+                "confidence": 0.55550385,
+                "start": 82,
+                "end": 2162,
+                "words": [
+                  {
+                    "text": "APA",
+                    "start": 82,
+                    "end": 542,
+                    "confidence": 0.5006714,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "KALUHAN",
+                    "start": 542,
+                    "end": 1042,
+                    "confidence": 0.55322266,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "ANDA",
+                    "start": 1042,
+                    "end": 1322,
+                    "confidence": 0.5369568,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "HARIINI",
+                    "start": 1322,
+                    "end": 2162,
+                    "confidence": 0.63116455,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "SAYA SAKIT KAPALA SIJAK DUAHARI SAYA TIDAK DEMAM",
+                "confidence": 0.69438046,
+                "start": 2162,
+                "end": 8622,
+                "words": [
+                  {
+                    "text": "SAYA",
+                    "start": 2162,
+                    "end": 4202,
+                    "confidence": 0.53323364,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "SAKIT",
+                    "start": 4202,
+                    "end": 4642,
+                    "confidence": 0.76123047,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "KAPALA",
+                    "start": 4642,
+                    "end": 5102,
+                    "confidence": 0.71240234,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "SIJAK",
+                    "start": 5102,
+                    "end": 5522,
+                    "confidence": 0.59106445,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "DUAHARI",
+                    "start": 5522,
+                    "end": 6122,
+                    "confidence": 0.67057294,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "SAYA",
+                    "start": 6122,
+                    "end": 7482,
+                    "confidence": 0.7687988,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "TIDAK",
+                    "start": 7482,
+                    "end": 7902,
+                    "confidence": 0.7682292,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "DEMAM",
+                    "start": 7902,
+                    "end": 8622,
+                    "confidence": 0.7495117,
+                    "speaker": "B"
+                  }
+                ]
+              },
+              {
+                "speaker": "A",
+                "text": "APAKA ANDA MARASA MUAL",
+                "confidence": 0.7118327,
+                "start": 8622,
+                "end": 11822,
+                "words": [
+                  {
+                    "text": "APAKA",
+                    "start": 8622,
+                    "end": 10702,
+                    "confidence": 0.8421224,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "ANDA",
+                    "start": 10702,
+                    "end": 10962,
+                    "confidence": 0.8535156,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "MARASA",
+                    "start": 10962,
+                    "end": 11422,
+                    "confidence": 0.5586751,
+                    "speaker": "A"
+                  },
+                  {
+                    "text": "MUAL",
+                    "start": 11422,
+                    "end": 11822,
+                    "confidence": 0.5930176,
+                    "speaker": "A"
+                  }
+                ]
+              },
+              {
+                "speaker": "B",
+                "text": "TIDAK MUAL SAYA BELUM MINAMOBA",
+                "confidence": 0.8390137,
+                "start": 11822,
+                "end": 16502,
+                "words": [
+                  {
+                    "text": "TIDAK",
+                    "start": 11822,
+                    "end": 13882,
+                    "confidence": 0.8986003,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "MUAL",
+                    "start": 13882,
+                    "end": 14442,
+                    "confidence": 0.90722656,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "SAYA",
+                    "start": 14442,
+                    "end": 15602,
+                    "confidence": 0.8808594,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "BELUM",
+                    "start": 15602,
+                    "end": 15922,
+                    "confidence": 0.7757161,
+                    "speaker": "B"
+                  },
+                  {
+                    "text": "MINAMOBA",
+                    "start": 15922,
+                    "end": 16502,
+                    "confidence": 0.732666,
+                    "speaker": "B"
+                  }
+                ]
+              }
+            ],
+            "audio_duration": 18,
+            "language_code": "id",
+            "language_confidence": null,
+            "speech_model": null,
+            "speech_models": [
+              "universal-3-5-pro",
+              "universal-2"
+            ],
+            "speech_model_used": "universal-2",
+            "confidence": 0.7056885
+          }
+        },
+        "plain_text": "APA KALUHAN ANDA HARIINI SAYA SAKIT KAPALA SIJAK DUAHARI SAYA TIDAK DEMAM APAKA ANDA MARASA MUAL TIDAK MUAL SAYA BELUM MINAMOBA",
+        "segments": [
+          {
+            "speaker": "perawat",
+            "text": "APA KALUHAN ANDA HARIINI",
+            "start_ms": 82
+          },
+          {
+            "speaker": "pasien",
+            "text": "SAYA SAKIT KAPALA SIJAK DUAHARI SAYA TIDAK DEMAM",
+            "start_ms": 2162
+          },
+          {
+            "speaker": "perawat",
+            "text": "APAKA ANDA MARASA MUAL",
+            "start_ms": 8622
+          },
+          {
+            "speaker": "pasien",
+            "text": "TIDAK MUAL SAYA BELUM MINAMOBA",
+            "start_ms": 11822
+          }
+        ],
+        "shared_input": "perawat: APA KALUHAN ANDA HARIINI\npasien: SAYA SAKIT KAPALA SIJAK DUAHARI SAYA TIDAK DEMAM\nperawat: APAKA ANDA MARASA MUAL\npasien: TIDAK MUAL SAYA BELUM MINAMOBA",
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708"
+      }
+    },
+    {
+      "stage": "llm_start",
+      "at_utc": "2026-10-22T02:08:42.607970Z",
+      "data": {
+        "status": "started",
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "provider": "openrouter",
+        "model": "openrouter/auto",
+        "format": "openai",
+        "sampling": "provider_default",
+        "system_prompt": "Kamu asisten dokumentasi klinis untuk perawat. Dari transkrip percakapan perawat-pasien berikut, susun draf dokumentasi dalam format JSON PERSIS seperti ini, tanpa teks lain di luar JSON: {\"ringkasan\": \"...\", \"keluhan_utama\": \"...\", \"durasi_gejala\": \"...\", \"riwayat_kesehatan\": \"...\", \"hasil_anamnesis\": \"...\"}. Tulis dalam Bahasa Indonesia, ringkas, dan hanya berdasarkan isi transkrip — jangan mengarang data yang tidak disebutkan.",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a"
+      }
+    },
+    {
+      "stage": "d0_draft",
+      "at_utc": "2026-10-22T02:08:43.102207Z",
+      "data": {
+        "status": "failed",
+        "elapsed_ms": 495,
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "draft": null
+      }
+    },
+    {
+      "stage": "baseline_start",
+      "at_utc": "2026-10-22T02:16:10.408024Z",
+      "data": {
+        "status": "started",
+        "reviewer_id": "SMOKE-AUTOMATION",
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "pilot_same_device": false
+      }
+    },
+    {
+      "stage": "baseline_final",
+      "at_utc": "2026-10-22T02:16:32.769679Z",
+      "data": {
+        "status": "completed",
+        "reviewer_id": "SMOKE-AUTOMATION",
+        "elapsed_ms": 22286,
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "document": {
+          "ringkasan": "",
+          "keluhan_utama": "",
+          "durasi_gejala": "",
+          "riwayat_kesehatan": "",
+          "hasil_anamnesis": ""
+        }
+      }
+    },
+    {
+      "stage": "llm_start",
+      "at_utc": "2026-10-22T02:24:43.392864Z",
+      "data": {
+        "status": "started",
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "provider": "gemini",
+        "credential_slot_id": "63d1a5d8-8449-4ad9-941a-9d577ff32310",
+        "model": "gemini-flash-latest",
+        "format": "gemini",
+        "sampling": "provider_default",
+        "system_prompt": "Kamu asisten dokumentasi klinis untuk perawat. Dari transkrip percakapan perawat-pasien berikut, susun draf dokumentasi dalam format JSON PERSIS seperti ini, tanpa teks lain di luar JSON: {\"ringkasan\": \"...\", \"keluhan_utama\": \"...\", \"durasi_gejala\": \"...\", \"riwayat_kesehatan\": \"...\", \"hasil_anamnesis\": \"...\"}. Tulis dalam Bahasa Indonesia, ringkas, dan hanya berdasarkan isi transkrip — jangan mengarang data yang tidak disebutkan.",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a"
+      }
+    },
+    {
+      "stage": "d0_draft",
+      "at_utc": "2026-10-22T02:24:43.724416Z",
+      "data": {
+        "status": "failed",
+        "elapsed_ms": 340,
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "draft": null
+      }
+    },
+    {
+      "stage": "llm_start",
+      "at_utc": "2026-10-22T02:31:49.464990Z",
+      "data": {
+        "status": "started",
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "provider": "gemini",
+        "credential_slot_id": "63d1a5d8-8449-4ad9-941a-9d577ff32310",
+        "model": "gemini-flash-latest",
+        "format": "gemini",
+        "sampling": "provider_default",
+        "system_prompt": "Kamu asisten dokumentasi klinis untuk perawat. Dari transkrip percakapan perawat-pasien berikut, susun draf dokumentasi dalam format JSON PERSIS seperti ini, tanpa teks lain di luar JSON: {\"ringkasan\": \"...\", \"keluhan_utama\": \"...\", \"durasi_gejala\": \"...\", \"riwayat_kesehatan\": \"...\", \"hasil_anamnesis\": \"...\"}. Tulis dalam Bahasa Indonesia, ringkas, dan hanya berdasarkan isi transkrip — jangan mengarang data yang tidak disebutkan.",
+        "prompt_sha256": "2f55e82bd66a81a4de4a54ab5e435d7a9b89caf35b035158eac506ec4ef4b17a"
+      }
+    },
+    {
+      "stage": "d0_draft",
+      "at_utc": "2026-10-22T02:32:50.171389Z",
+      "data": {
+        "status": "success",
+        "elapsed_ms": 60710,
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "draft": {
+          "ringkasan": "Pasien mengeluh sakit kepala sejak 2 hari yang lalu, tidak disertai demam maupun mual, dan belum meminum obat.",
+          "keluhan_utama": "Sakit kepala",
+          "durasi_gejala": "2 hari",
+          "riwayat_kesehatan": "Belum meminum obat",
+          "hasil_anamnesis": "Pasien mengalami sakit kepala selama dua hari. Gejala demam dan mual disangkal. Pasien menyatakan belum mengonsumsi obat apa pun."
+        }
+      }
+    },
+    {
+      "stage": "proposed_start",
+      "at_utc": "2026-10-22T02:32:50.182730Z",
+      "data": {
+        "status": "started",
+        "reviewer_id": "SMOKE-AUTOMATION",
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "pilot_same_device": true
+      }
+    },
+    {
+      "stage": "proposed_final",
+      "at_utc": "2026-10-22T02:33:52.209689Z",
+      "data": {
+        "status": "completed",
+        "reviewer_id": "SMOKE-AUTOMATION",
+        "elapsed_ms": 62019,
+        "input_sha256": "94cda3eb6e357d55ac1b40d545349167c102f50e72940542aa7e5cbcb03d6708",
+        "document": {
+          "ringkasan": "Pasien mengeluh sakit kepala sejak 2 hari yang lalu, tidak disertai demam maupun mual, dan belum meminum obat.",
+          "keluhan_utama": "Sakit kepala",
+          "durasi_gejala": "2 hari",
+          "riwayat_kesehatan": "Belum meminum obat",
+          "hasil_anamnesis": "Pasien mengalami sakit kepala selama dua hari. Gejala demam dan mual disangkal. Pasien menyatakan belum mengonsumsi obat apa pun."
+        }
+      }
+    }
+  ]
+}

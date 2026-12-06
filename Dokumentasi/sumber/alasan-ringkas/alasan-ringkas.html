@@ -1,0 +1,217 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Alasan Memilih Fuzzy dan LLM</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#243744;margin:0;font-size:11.5px;line-height:1.5}
+.page{width:210mm;height:297mm;padding:13mm 15mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.kicker{color:#17766b;font-size:9.5px;font-weight:700;letter-spacing:1.5px;margin-bottom:6px}
+h1{font-size:27px;line-height:1.15;margin:0 0 6px;letter-spacing:-.5px}
+h2{font-size:14.5px;color:#244e57;margin:15px 0 6px}
+.lead{font-size:12.5px;color:#5d6e78;margin:0 0 10px}
+p{margin:5px 0}
+svg{display:block;width:78%;margin:0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border-radius:8px;padding:10px 12px;border:1px solid #d5e0e3}
+.card h3{margin:0 0 4px;font-size:13px}
+.fz{background:#fbf5e8;border-color:#e6d3a3}.fz h3{color:#946b12}
+.ll{background:#e9f3fb;border-color:#b5d3ea}.ll h3{color:#1f5f8f}
+.card ul{margin:4px 0 0;padding-left:16px}.card li{margin:3px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{border-top:3px solid #237b6b;padding-top:6px}.step b{color:#237b6b}
+table{width:100%;border-collapse:collapse;font-size:10px;line-height:1.4}
+th{background:#233f50;color:#fff;padding:6px 8px;text-align:left}
+td{padding:7px 8px;border-bottom:1px solid #dbe4e6;vertical-align:top}
+td:first-child{font-weight:700;width:19%}
+td:nth-child(2){width:25%}td:nth-child(3){width:22%}td:nth-child(4){width:34%}
+tr.pick{background:#eaf4f0}
+.note{border-left:4px solid #c99b3b;background:#fbf5e8;padding:8px 12px;margin:10px 0;font-size:11px}
+.ok{border-left:4px solid #237b6b;background:#eaf4f0;padding:8px 12px;margin:10px 0}
+.sub{font-size:10.3px;color:#5d6e78}
+.refs{font-size:8.2px;line-height:1.3;color:#4d5f6a;margin-top:12px}.refs p{margin:3px 0}
+footer{position:absolute;bottom:8mm;left:15mm;right:15mm;border-top:1px solid #cfd9df;padding-top:5px;display:flex;justify-content:space-between;font-size:8.5px;color:#647680}
+.mini{font-size:10.5px;color:#33444f}
+.why{border-left:4px solid #17766b;background:#eef6f4;padding:6px 10px;margin:6px 0;font-size:10.8px}
+.why b{color:#17766b}
+td.n{font-weight:400}
+.study{border:1px solid #d5e0e3;border-left:5px solid #c99b3b;border-radius:6px;padding:7px 12px;margin:6px 0;font-size:10.6px;line-height:1.4}
+.study h3{margin:0 0 3px;font-size:12.5px}.study p{margin:2px 0}
+.study.fz{background:#fbf5e8}.study.fz h3{color:#946b12}
+.study.ll{background:#e9f3fb;border-left-color:#4a90c2}.study.ll h3{color:#1f5f8f}
+.study.gr{background:#eef6f4;border-left-color:#237b6b}.study.gr h3{color:#17766b}
+.gap{color:#7a2e22}.gap b{color:#a93226}
+.flow{display:flex;align-items:stretch;gap:4px;margin:6px 0}
+.flow div{flex:1;background:#eef3f5;border:1px solid #d5e0e3;border-radius:6px;padding:5px 8px;font-size:10.3px;line-height:1.35}
+.flow b{display:block;color:#244e57}.flow span{color:#4d5f6a}
+.flow i{align-self:center;font-style:normal;color:#647680;font-size:14px}
+.ok,.note{margin:6px 0;padding:6px 12px}.refs{font-size:7.8px;margin-top:4px}.refs p{margin:2px 0}
+</style><body>
+
+<section class="page">
+<div class="kicker">RINGKASAN METODE · NAWALA</div>
+<h1>Kenapa memakai Fuzzy dan LLM<br>untuk memperbaiki hasil STT?</h1>
+<p class="lead" style="margin-bottom:4px">Fuzzy menilai kemiripan bentuk kata, LLM menilai konteks kalimat. Keduanya tidak butuh data latih dan dapat diukur secara adil pada rekaman yang sama.</p>
+
+<h2>1. Masalahnya</h2>
+<p>Mesin STT sering salah menulis kata, terutama istilah kesehatan, ejaan, dan logat. Salah satu huruf saja bisa mengubah makna catatan pengkajian. Jadi setelah STT perlu satu langkah <b>koreksi</b>, dan seberapa baik koreksinya harus bisa diukur terhadap transkrip acuan.</p>
+<svg viewBox="0 0 740 215" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
+ <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6e78"/></marker></defs>
+ <rect x="4" y="75" width="105" height="62" rx="10" fill="#eaf4f0" stroke="#237b6b"/>
+ <text x="56" y="100" text-anchor="middle" font-size="22">🎙️</text>
+ <text x="56" y="122" text-anchor="middle" font-weight="700" fill="#1d5f52">Rekaman</text>
+ <text x="56" y="134" text-anchor="middle" font-size="9.5" fill="#5d6e78">perawat–pasien</text>
+ <path d="M109 106H140" stroke="#5d6e78" stroke-width="2" marker-end="url(#a)"/>
+ <rect x="142" y="75" width="105" height="62" rx="10" fill="#f1f3f5" stroke="#8a99a3"/>
+ <text x="194" y="103" text-anchor="middle" font-weight="700" fill="#33444f">STT</text>
+ <text x="194" y="119" text-anchor="middle" font-size="9.5" fill="#5d6e78">AssemblyAI</text>
+ <path d="M247 106H278" stroke="#5d6e78" stroke-width="2" marker-end="url(#a)"/>
+ <rect x="280" y="62" width="150" height="88" rx="10" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+ <text x="355" y="82" text-anchor="middle" font-weight="700" fill="#a93226">Transkrip mentah</text>
+ <text x="355" y="104" text-anchor="middle" font-size="11.5">“pasien <tspan fill="#c0392b" font-weight="700" text-decoration="underline">mutah</tspan> sejak pagi,</text>
+ <text x="355" y="120" text-anchor="middle" font-size="11.5">tidak <tspan fill="#c0392b" font-weight="700" text-decoration="underline">demem</tspan>”</text>
+ <text x="355" y="141" text-anchor="middle" font-size="9" fill="#5d6e78">(contoh buatan)</text>
+ <path d="M430 100L470 52" stroke="#5d6e78" stroke-width="2" marker-end="url(#a)" fill="none"/>
+ <path d="M430 112L470 162" stroke="#5d6e78" stroke-width="2" marker-end="url(#a)" fill="none"/>
+ <rect x="472" y="18" width="150" height="66" rx="10" fill="#fbf5e8" stroke="#c99b3b"/>
+ <text x="547" y="40" text-anchor="middle" font-weight="700" fill="#946b12">Fuzzy matching</text>
+ <text x="547" y="58" text-anchor="middle" font-size="10.5">kemiripan bentuk kata</text>
+ <text x="547" y="74" text-anchor="middle" font-size="10.5" fill="#946b12">mutah → muntah</text>
+ <rect x="472" y="132" width="150" height="66" rx="10" fill="#e9f3fb" stroke="#4a90c2"/>
+ <text x="547" y="154" text-anchor="middle" font-weight="700" fill="#1f5f8f">LLM post-correction</text>
+ <text x="547" y="172" text-anchor="middle" font-size="10.5">koherensi konteks kalimat</text>
+ <text x="547" y="188" text-anchor="middle" font-size="10.5" fill="#1f5f8f">sesuai keluhan pasien</text>
+ <path d="M622 51L650 90" stroke="#5d6e78" stroke-width="2" marker-end="url(#a)" fill="none"/>
+ <path d="M622 165L650 122" stroke="#5d6e78" stroke-width="2" marker-end="url(#a)" fill="none"/>
+ <rect x="652" y="82" width="86" height="48" rx="10" fill="#233f50"/>
+ <text x="695" y="103" text-anchor="middle" fill="#fff" font-weight="700">Evaluasi</text>
+ <text x="695" y="119" text-anchor="middle" fill="#cfe0e8" font-size="9.5">vs transkrip acuan</text>
+</svg>
+
+<h2>2. Dua cara koreksi yang diuji</h2>
+<div class="two">
+ <div class="card fz"><h3>FUZZY</h3>
+  <p>Fuzzy digunakan untuk mencari kata yang paling mirip. Setiap kata hasil STT dibandingkan dengan daftar istilah (kamus). Bila tingkat kemiripan hurufnya melewati ambang, kata itu diganti dengan istilah yang paling mirip.</p>
+  <p><b>Cara menghitung “mirip”:</b> dihitung berapa huruf yang perlu ditambah, dihapus, atau diganti agar satu kata menjadi kata lain (jarak Levenshtein [2]). Skornya 0 sampai 1, dan kata hanya diganti bila skor <b>minimal 0,82</b> (mirip 82%).</p>
+  <p><i>mutah</i> → <i>muntah</i>: cukup menambah 1 huruf dari 6, skor 0,83, maka diganti. <i>mual</i> → <i>muat</i>: 1 huruf berbeda dari 4, skor 0,75, maka dibiarkan. Setiap penggantian dicatat agar bisa ditelusuri.</p>
+  <ul><li><b>Keterbatasan:</b> hanya menilai bentuk huruf, tidak memahami arti kalimat</li></ul></div>
+ <div class="card ll"><h3>LLM</h3>
+  <p>LLM (<i>large language model</i>) digunakan untuk membaca seluruh kalimat, lalu memperbaiki kata yang janggal menurut konteksnya. Model diberi transkrip beserta instruksi (<i>prompt</i>) tanpa dilatih ulang [3][7].</p>
+  <p>Pada sistem kami, setiap rekaman dikoreksi tiga kali panggilan agar konsistensi hasilnya dapat diukur.</p>
+  <ul><li>Memahami konteks keluhan dalam kalimat</li><li><b>Keterbatasan:</b> dapat mengubah kata yang sudah benar, hasil bisa berbeda tiap panggilan, ada biaya dan waktu proses</li></ul></div>
+</div>
+
+<h2>3. Alur pengujian</h2>
+<p>Penelitian ini membandingkan koreksi berbasis kemiripan kata (fuzzy) dan berbasis konteks kalimat (LLM) dengan alur berikut:</p>
+<div class="flow">
+ <div><b>1. Rekaman</b><span>percakapan perawat–pasien (simulasi)</span></div><i>→</i>
+ <div><b>2. STT</b><span>AssemblyAI menghasilkan transkrip mentah</span></div><i>→</i>
+ <div><b>3. Koreksi</b><span>fuzzy 1 kali dan LLM 3 kali</span></div><i>→</i>
+ <div><b>4. Penilaian</b><span>metrik terhadap acuan manual</span></div>
+</div>
+<p style="margin-top:8px">Agar hasilnya dapat dibandingkan, kondisi uji dibuat sama:</p>
+<div class="three">
+ <div class="step"><b>① Masukan sama</b><p>Transkrip AssemblyAI yang sama untuk semua metode [5].</p></div>
+ <div class="step"><b>② Tugas sama</b><p>Hanya memperbaiki teks; tiap metode diuji sendiri-sendiri.</p></div>
+ <div class="step"><b>③ Penilaian sama</b><p>Acuan manual yang sama: WER, angka/negasi utuh, kata benar yang dirusak, waktu proses.</p></div>
+</div>
+<div class="note"><b>Catatan:</b> “setara” hanya soal kondisi uji, bukan berarti kemampuan atau biayanya sama. Transkrip asli selalu disimpan di samping hasil koreksi, dan perawat meninjau hasil akhir.</div>
+
+<footer><span>NAWALA · Dasar pemilihan metode koreksi STT</span><span>18 November 2026 · 1 / 3</span></footer>
+</section>
+
+<section class="page">
+<div class="kicker">RINGKASAN METODE · NAWALA</div>
+<h1 style="font-size:23px">4. Metode lain, dan kenapa tidak dipakai</h1>
+<p class="sub">Ada lima cara yang lazim di literatur, masing-masing dengan sumbernya. Dua dipilih; tiga tidak, dengan alasan yang praktis.</p>
+<table>
+<tr><th>Cara</th><th>Cara kerjanya</th><th>Kenapa dipakai / tidak</th></tr>
+<tr class="pick"><td>Fuzzy ✔</td><td>Cari kata kamus yang paling mirip bentuknya [2].</td><td class="n"><b>Dipakai.</b> Sederhana, murah, bisa dilacak, dan satu entri (“muntah”) sudah menangkap “mutah” dan “muntahh”.</td></tr>
+<tr class="pick"><td>LLM ✔</td><td>Model bahasa memperbaiki kalimat berdasarkan instruksi [3][7].</td><td class="n"><b>Dipakai.</b> Satu-satunya yang paham konteks, dan cukup dengan instruksi, tanpa melatih model.</td></tr>
+<tr><td>Aturan manual (regex)</td><td>Menulis sendiri pola “kalau muncul X, ganti Y” [1].</td><td class="n">Tidak dipilih sebagai metode utama: tiap kesalahan baru butuh aturan tulis tangan. Diuji [8]: 2 kata diperbaiki.</td></tr>
+<tr><td>Pencocokan persis (<i>exact matching</i>)</td><td>Mengganti hanya jika kata salahnya sama persis dengan daftar pasangan salah → benar. Ini bentuk paling sederhana, dan menjadi lawan dari pencocokan hampiran yang dibahas Navarro [2].</td><td class="n">Tidak dipakai. “mutah” terdaftar tapi “muntahh” lolos, sehingga semua varian harus didaftar satu per satu. Diatasi fuzzy [2]. Diuji [8]: 4 kata diperbaiki.</td></tr>
+<tr><td>CSC (koreksi ejaan kontekstual)</td><td>Model yang melihat kata di sekitarnya; dilatih dari ribuan pasangan teks “hasil STT – teks benar” [4].</td><td class="n">Tidak dipakai: kami belum punya data rekaman perawat–pasien sebanyak itu untuk melatihnya.</td></tr>
+</table>
+<p class="sub">Pertimbangan rancangan dari pustaka; hasil uji pembanding ada di [8] (regex dan exact diuji; CSC hanya dibandingkan dalam versi sederhana).</p>
+
+<h2>5. Alasan memilih Fuzzy dan LLM</h2>
+<div class="two">
+ <div class="card fz"><h3>FUZZY dipilih karena</h3>
+  <ul><li><b>Tidak butuh data latih.</b> Cukup daftar istilah dan ambang kemiripan.</li>
+  <li><b>Menangkap variasi ejaan.</b> Satu entri “muntah” sudah mencakup “mutah” dan “muntahh”, tanpa mendaftar tiap varian [2].</li>
+  <li><b>Dapat diaudit.</b> Setiap penggantian tercatat, sejalan dengan aturan bahwa transkrip asli tetap terlihat.</li></ul></div>
+ <div class="card ll"><h3>LLM dipilih karena</h3>
+  <ul><li><b>Memahami konteks.</b> Dapat memilih kata yang cocok dengan isi kalimat, hal yang tidak bisa dilakukan pencocokan bentuk kata [3][7].</li>
+  <li><b>Tidak perlu pelatihan ulang.</b> Cukup instruksi, sesuai jumlah rekaman kami yang terbatas [3].</li>
+  <li><b>Sudah diteliti untuk bahasa Indonesia.</b> Koreksi ASR dengan LLM pada data Indonesia menurunkan CER [7].</li></ul></div>
+</div>
+<div class="ok"><b>Dipasangkan karena prinsipnya berlawanan pada bahan yang sama.</b> Fuzzy menilai bentuk kata, LLM menilai isi kalimat. Dengan transkrip AssemblyAI yang sama, selisih skor keduanya menunjukkan seberapa besar manfaat konteks.</div>
+
+<h2>6. Kenapa LLM dijalankan 3 kali, sedangkan Fuzzy cukup 1 kali?</h2>
+<div class="two">
+ <div class="card fz"><h3>FUZZY: 1 kali</h3>
+  <p><b>Karena hasilnya selalu sama.</b> Fuzzy bekerja dengan aturan tetap (daftar istilah dan ambang 0,82), jadi transkrip yang sama pasti dikoreksi dengan cara yang sama. Diulang berapa kali pun hasilnya identik, sehingga satu kali sudah cukup.</p></div>
+ <div class="card ll"><h3>LLM: 3 kali</h3>
+  <p><b>Karena hasilnya bisa berbeda-beda.</b> LLM tidak selalu menjawab sama untuk masukan yang sama. Satu hasil bisa kebetulan bagus atau buruk, sehingga belum bisa dianggap mewakili kemampuan LLM. Maka LLM dijalankan 3 kali pada transkrip yang sama.</p></div>
+</div>
+<div class="ok"><b>Tiga hasil LLM itu dipakai untuk:</b>
+ <ul style="margin:4px 0 0;padding-left:18px"><li><b>Mengambil nilai rata-rata WER,</b> supaya penilaian tidak bergantung pada satu hasil saja.</li>
+ <li><b>Mengukur kestabilan:</b> bila ketiga hasil hampir sama, LLM stabil; bila berbeda jauh, LLM kurang stabil.</li></ul>
+ <p style="margin:5px 0 0">Perbandingan tetap adil karena kedua metode dinilai pada transkrip yang sama. Jumlah ulangan hanya menyesuaikan sifat masing-masing metode. Angka 3 dipilih karena sudah menghasilkan tiga pasangan hasil untuk dibandingkan, dengan biaya dan waktu API yang masih wajar.</p></div>
+
+<footer><span>NAWALA · Dasar pemilihan metode koreksi STT</span><span>18 November 2026 · 2 / 3</span></footer>
+</section>
+
+<section class="page">
+<div class="kicker">RINGKASAN METODE · NAWALA</div>
+<h1 style="font-size:23px">7. Penelitian terdahulu sebagai dasar penelitian</h1>
+<p class="sub">Tiga penelitian dipakai sebagai dasar inti penelitian ini. Untuk masing-masing: apa yang dibahas, hasilnya, bagian yang dipakai, dan celah yang diisi PA ini.</p>
+
+<div class="study fz">
+ <h3>Wang dkk. (2021) [4] <span class="sub">· koreksi neural setelah ASR</span></h3>
+ <p><b>Membahas</b> modul koreksi neural ringan yang dipasang di atas mesin ASR untuk memperbaiki kata-kata khusus, tanpa melatih ulang seluruh ASR.</p>
+ <p><b>Hasil:</b> WER turun dari 30,4% menjadi 16,1%.</p>
+ <p><b>Dipakai sebagai dasar:</b> bukti bahwa koreksi setelah STT bermanfaat, dan bahwa istilah khusus (seperti istilah kesehatan) adalah sasaran yang tepat.</p>
+ <p class="gap"><b>Celah:</b> modul ini harus dilatih dengan banyak pasangan teks, dan tidak diuji pada percakapan perawat–pasien berbahasa Indonesia. PA ini menguji dua metode tanpa pelatihan pada domain tersebut.</p>
+</div>
+
+<div class="study ll">
+ <h3>Naderi dkk. (2024) [3] <span class="sub">· LLM + skor keyakinan ASR</span></h3>
+ <p><b>Membahas</b> penyambungan LLM ke keluaran ASR melalui instruksi (<i>prompt</i>) dan skor keyakinan mesin sebagai pengendali agar LLM tidak asal mengubah kata.</p>
+ <p><b>Hasil:</b> campuran. Model Tiny membaik (8,51% → 6,65%), tetapi Large V3 memburuk (3,11% → 3,34%).</p>
+ <p><b>Dipakai sebagai dasar:</b> LLM dapat membantu sekaligus merusak kata yang sudah benar. Karena itu transkrip asli selalu disimpan dan kerusakan diukur.</p>
+ <p class="gap"><b>Celah:</b> skor keyakinan per kata belum tersedia di pipeline NAWALA, dan domainnya bukan percakapan kesehatan berbahasa Indonesia. PA ini menggantinya dengan pengukuran eksplisit: kata benar yang dirusak, angka, dan negasi.</p>
+</div>
+
+<div class="study gr">
+ <h3>Li dkk. (2024) [7] <span class="sub">· koreksi ASR dengan LLM, data Indonesia</span></h3>
+ <p><b>Membahas</b> koreksi hasil ASR memakai LLM pada data berbahasa Indonesia.</p>
+ <p><b>Hasil:</b> CER turun dari 4,28% menjadi 2,11%.</p>
+ <p><b>Dipakai sebagai dasar:</b> LLM layak dicoba untuk bahasa Indonesia.</p>
+ <p class="gap"><b>Celah:</b> bukan domain kesehatan, dan tidak membandingkannya dengan fuzzy pada keluaran STT yang sama.</p>
+</div>
+
+<p class="mini">Navarro (2001) [2] bukan pembanding hasil, melainkan landasan teori pencocokan kata hampiran untuk fuzzy. WER = kesalahan per kata; CER = kesalahan per huruf. Angka antarstudi tidak boleh dibandingkan langsung.</p>
+
+<h2 style="margin-top:8px">8. Yang baru dari penelitian ini</h2>
+<p class="sub">Ketiga penelitian di atas belum menjawab tiga hal berikut, dan PA ini mengisinya.</p>
+<div class="three">
+ <div class="step"><b>① Domain</b><p>Percakapan perawat–pasien berbahasa Indonesia: 5 topik, 2 kelompok usia, 3 kondisi rekaman (rancangan 30 rekaman) [5][6].</p></div>
+ <div class="step"><b>② Pengujian langsung</b><p>Tanpa koreksi, fuzzy, dan LLM menerima keluaran AssemblyAI yang sama. Belum ada studi yang membandingkan fuzzy dan LLM begini.</p></div>
+ <div class="step"><b>③ Risiko ikut diukur</b><p>Bukan hanya WER: angka, negasi, kata benar yang dirusak, waktu proses, dan variasi tiga panggilan LLM.</p></div>
+</div>
+<div class="ok"><b>Kontribusi:</b> penelitian ini mengevaluasi fuzzy dan LLM secara terkontrol pada transkrip AssemblyAI untuk dokumentasi percakapan perawat–pasien berbahasa Indonesia. Penelitian ini berfokus pada <b>penerapan dan evaluasi</b> metode yang sudah ada, bukan pada pembuatan algoritma baru [5].</div>
+<div class="note"><b>Batas klaim:</b> baru uji awal 3 rekaman dengan acuan sementara. Regex dan exact sudah diuji sebagai pembanding [8]; CSC hanya dalam versi sederhana. Fuzzy disetel pada rekaman 17–18. Fuzzy dan LLM tampak lebih baik pada data ini, tetapi belum dapat dinyatakan unggul secara statistik, dan tidak ada klaim “pertama di dunia” [6][8].</div>
+<p class="sub"><b>Arah lanjutan (belum dikerjakan):</b> fuzzy lalu LLM berurutan; LLM dengan skor keyakinan seperti B; CSC versi penuh setelah data cukup. Ringkasan penelitian A dan B diambil dari judul dan temuan yang dikutip; cek ulang ke abstrak aslinya.</p>
+
+<div class="refs"><b>Sumber</b>
+<p>[1] Python Software Foundation. <i>Regular Expression HOWTO</i>.</p>
+<p>[2] Navarro, G. (2001). A Guided Tour to Approximate String Matching. <i>ACM Computing Surveys</i>, 33(1), 31–88. DOI 10.1145/375360.375365</p>
+<p>[3] Naderi, M., dkk. (2024). Towards interfacing large language models with ASR systems using confidence measures and prompting. <i>Interspeech</i>, 2980–2984. DOI 10.21437/Interspeech.2024-989</p>
+<p>[4] Wang, X., dkk. (2021). A Light-Weight Contextual Spelling Correction Model for Customizing Transducer-Based Speech Recognition Systems. <i>Interspeech</i>, 1982–1986. DOI 10.21437/Interspeech.2021-379</p>
+<p>[5] Rancangan PA v4 (3 November 2026), <i>Perbandingan-Metode-Word-Error-PA-v4.pdf</i>.</p>
+<p>[6] Laporan Uji 3 Rekaman (10 November 2026), <i>Laporan-10-11/</i>.</p>
+<p>[7] Li, S., dkk. (2024). Investigating ASR Error Correction with Large Language Model and Multilingual 1-best Hypotheses. <i>Interspeech</i>, 1315–1319. DOI 10.21437/Interspeech.2024-368</p>
+<p>[8] Laporan Uji Metode Koreksi Pembanding (18 November 2026), <i>Laporan-Uji-Metode-Pembanding.pdf</i>.</p></div>
+
+<footer><span>NAWALA · Dasar pemilihan metode koreksi STT</span><span>18 November 2026 · 3 / 3</span></footer>
+</section>
+</body></html>

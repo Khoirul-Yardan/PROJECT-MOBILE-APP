@@ -1,5 +1,7 @@
 // Shell panel admin: login, sidebar, router hash.
 import { api, h, esc, icon, toast, setToken } from './lib.js';
+import dashboard from './pages/dashboard.js';
+import usage from './pages/usage.js';
 import resource from './pages/resource.js';
 import users from './pages/users.js';
 import maintenance from './pages/maintenance.js';
@@ -12,10 +14,10 @@ let me = null;
 let disposeShell = () => {};
 
 const NAV = [
-  { group: 'Operasional', items: [['#/maintenance', 'Maintenance', 'tool']] },
-  { group: 'Konten', items: [['#/r/rag_documents', 'Basis pengetahuan RAG', 'db']] },
-  { group: 'AI', items: [['#/keys', 'Kunci API bawaan', 'shield']] },
-  { group: 'Sistem', items: [['#/system', 'Status & Setup', 'pulse']] },
+  { group: 'Operasional', items: [['#/dashboard', 'Dashboard', 'home'], ['#/users', 'Akun pengguna', 'users'], ['#/maintenance', 'Maintenance', 'tool']] },
+  { group: 'Konten', items: [['#/r/announcements', 'Pengumuman', 'bell'], ['#/r/rag_documents', 'Basis pengetahuan RAG', 'db']] },
+  { group: 'AI', items: [['#/keys', 'Kunci API bawaan', 'shield'], ['#/usage', 'Pemakaian AI', 'layers']] },
+  { group: 'Sistem', items: [['#/r/admin_audit_log', 'Audit log', 'log'], ['#/system', 'Status & Setup', 'pulse']] },
 ];
 
 function renderLogin(message = '') {
@@ -76,7 +78,7 @@ let token = 0;
 async function route() {
   const view = rootEl.querySelector('#view');
   if (!view) return;
-  const hash = location.hash || '#/maintenance';
+  const hash = location.hash || '#/dashboard';
   rootEl.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.href === hash));
   const my = ++token;
   const box = document.createElement('div');
@@ -84,10 +86,11 @@ async function route() {
   try {
     if (kind === 'r') await resource(box, arg, schema);
     else if (kind === 'users') await users(box);
+    else if (kind === 'usage') await usage(box);
     else if (kind === 'maintenance') await maintenance(box);
     else if (kind === 'system') await system(box);
     else if (kind === 'keys') await keys(box);
-    else await maintenance(box);
+    else await dashboard(box);
   } catch (e) {
     box.innerHTML = `<div class="notice bad"><div><b>Halaman gagal dimuat</b><p>${esc(e.message)}</p></div></div>`;
   }

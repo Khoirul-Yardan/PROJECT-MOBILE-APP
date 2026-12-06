@@ -8,7 +8,7 @@ Mastra adalah framework. Untuk server contoh **milik kita sendiri**, bukan membe
 
 - `GOOGLE_API_KEY`: key model Google milik pemilik server, sudah berada pada `.env` lokal; jangan dibagikan ke pemakai Chat.
 - `AI_HUB_AGENT_TOKEN`: token akses server kita, berbeda dari key Google.
-- Kode koneksi AI Hub: mengemas URL server, ID `ai-hub`, dan token agent. Pengguna menempelkannya di **Hubungkan Agent**.
+- Kode koneksi NAWALA: mengemas URL server, ID `ai-hub`, dan token agent. Pengguna menempelkannya di **Hubungkan Agent**.
 
 Dari root proyek, buat file baru (jangan timpa file kode yang ada):
 
@@ -62,7 +62,7 @@ python mastra-test/scripts/desktop_bridge.py --allow-control --minutes 60
 
 Koordinat adalah piksel layar utama. Tombol yang diizinkan: TAB, ESC, UP, DOWN, LEFT, RIGHT. Satu aksi per pesan; tidak ada shell, pengetikan bebas, Enter, upload, atau loop kontrol otonom. Screenshot dapat dipakai pengguna untuk menentukan koordinat. Bridge mati otomatis setelah durasinya atau saat Ctrl+C. Beri akses token agent hanya kepada pemilik laptop selama fitur desktop diaktifkan. Permintaan berasal dari pemegang token agent, bukan identitas Supabase yang diverifikasi server.
 
-Perintah `/computer` diproses deterministik oleh adapter yang sudah terautentikasi. Panggilan otomatis model, isi screenshot, dan riwayat percakapan tidak dapat mengizinkan aksi. Endpoint BYOK lama tidak memiliki akses bridge. Studio menampilkan tool beserta petunjuknya; aksi desktop harus dikirim melalui Chat AI Hub.
+Perintah `/computer` diproses deterministik oleh adapter yang sudah terautentikasi. Panggilan otomatis model, isi screenshot, dan riwayat percakapan tidak dapat mengizinkan aksi. Endpoint BYOK lama tidak memiliki akses bridge. Studio menampilkan tool beserta petunjuknya; aksi desktop harus dikirim melalui Chat NAWALA.
 
 ## Bukti yang sudah dijalankan
 

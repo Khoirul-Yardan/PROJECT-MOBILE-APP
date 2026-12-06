@@ -1,0 +1,492 @@
+{
+ "model": "gemini-3-flash-preview",
+ "hasil": {
+  "16|raw|koreksi|fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 2,
+    "tidak_ada_isi_tambahan": 3,
+    "angka_dan_negasi_terjaga": 2,
+    "perbaikan_istilah_tepat": 1
+   },
+   "temuan": [
+    "tenggorokan rasanya gatal dan agak perih berubah menjadi Lagi dengar rakan saya katan, tetap teris",
+    "Tidak sesak, Mas menjadi Tidak, sesak mas yang mengubah arti negasi menjadi penegasan",
+    "Nyeri dada juga tidak ada menjadi Miri dada juga miri dada yang menghilangkan negasi",
+    "Sudah minum obat menjadi Suka minum obat"
+   ]
+  },
+  "16|raw|koreksi|llm_1": {
+   "skor": {
+    "kesesuaian_isi": 2,
+    "tidak_ada_isi_tambahan": 2,
+    "angka_dan_negasi_terjaga": 2,
+    "perbaikan_istilah_tepat": 2
+   },
+   "temuan": [
+    "Lagi dengar rekan saya kata, tetep terus (isi tambahan/halusinasi)",
+    "Tidak, sesak mas (mengubah negasi 'tidak sesak' menjadi 'sesak')",
+    "Nyeri dada juga nyeri dada (menghilangkan negasi 'tidak ada')",
+    "Batunya (salah penulisan istilah 'batuknya')"
+   ]
+  },
+  "16|raw|dokumentasi|dok_mentah": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 4,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": [
+    "Informasi mengenai sensasi tenggorokan yang terasa gatal dan agak perih yang disebutkan di sumber tidak dicantumkan dalam draf kandidat."
+   ]
+  },
+  "16|raw|pengkajian|pengkajian_mentah": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 4,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Ditemukan beberapa kesalahan pengetikan pada bagian data subjektif seperti kata 'batu-batu' yang seharusnya 'batuk-batuk', 'batu' yang seharusnya 'batuk', 'miri' yang seharusnya 'nyeri', dan 'belum bersuhu' yang seharusnya 'belum ukur suhu'.",
+    "Pencantuman informasi teman yang merokok menggunakan kata jamak 'teman-teman', sedangkan pada sumber hanya disebutkan 'teman sekamar'.",
+    "Seluruh bagian pola kesehatan yang tidak dibahas telah ditandai dengan keterangan 'Tidak disebutkan dalam percakapan' sesuai instruksi.",
+    "Data subjektif mencakup poin-poin penting dari percakapan tanpa adanya tambahan diagnosis medis."
+   ]
+  },
+  "16|raw|dokumentasi|dok_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 4,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": [
+    "Informasi penting mengenai tenggorokan yang terasa gatal dan agak perih yang disebutkan di sumber tidak dicantumkan dalam draf kandidat."
+   ]
+  },
+  "16|raw|pengkajian|pengkajian_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 4,
+    "konsistensi_fakta": 4,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 4
+   },
+   "temuan": [
+    "Informasi mengenai teman sekamar yang merokok diletakkan pada bagian riwayat penyakit keluarga, padahal teman bukan merupakan anggota keluarga.",
+    "Terdapat kesalahan penulisan (typo) yang cukup signifikan pada bagian data subjektif seperti 'batu-batu' (batuk), 'miri dada' (nyeri dada), 'obat batu' (obat batuk), dan 'bersuhu' (ukur suhu).",
+    "Pada bagian gejala penyerta yang disangkal di riwayat penyakit sekarang, poin 'nyeri dada' tidak disebutkan padahal ada di transkrip.",
+    "Pernyataan 'Miri dada juga miri dada' pada data subjektif bertolak belakang dengan fakta di sumber yang menyatakan tidak ada nyeri dada."
+   ]
+  },
+  "16|raw|dokumentasi|dok_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 4,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": [
+    "Informasi mengenai tenggorokan yang terasa gatal dan perih tidak dicantumkan dalam draf",
+    "Informasi bahwa pasien merasa capek jika batuknya lama tidak dicantumkan dalam draf"
+   ]
+  },
+  "16|raw|pengkajian|pengkajian_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 4,
+    "kelengkapan_bagian": 4,
+    "konsistensi_fakta": 3,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Keluhan tenggorokan gatal dan perih yang ada pada sumber tidak dicantumkan dalam riwayat penyakit sekarang maupun data subjektif.",
+    "Terdapat kesalahan fakta pada bagian riwayat penyakit sekarang; nyeri dada dinyatakan 'disebut' padahal pada sumber pasien menyangkal adanya nyeri dada.",
+    "Penulisan data subjektif '- Tidak, sesak mas' memiliki makna yang berbeda dari sumber 'Tidak sesak, Mas' karena penempatan tanda koma.",
+    "Fakta mengenai durasi keluhan '5 hari, eh 6 hari' dan riwayat meriang sudah dicatat dengan konsisten."
+   ]
+  },
+  "16|praproses|koreksi|fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 1,
+    "tidak_ada_isi_tambahan": 4,
+    "angka_dan_negasi_terjaga": 4,
+    "perbaikan_istilah_tepat": 1
+   },
+   "temuan": [
+    "batuk-batuk menjadi patah-patah",
+    "batuknya menjadi patuhnya",
+    "nyeri dada menjadi miri dada",
+    "Sudah minum obat menjadi Suka minum obat"
+   ]
+  },
+  "16|praproses|koreksi|llm_1": {
+   "skor": {
+    "kesesuaian_isi": 3,
+    "tidak_ada_isi_tambahan": 5,
+    "angka_dan_negasi_terjaga": 3,
+    "perbaikan_istilah_tepat": 3
+   },
+   "temuan": [
+    "KANDIDAT: 'Tidak, susah mas' mengubah makna negasi gejala sesak napas dari SUMBER: 'Tidak sesak, Mas'",
+    "KANDIDAT: 'teman-teman semalaman' mengubah identitas paparan asap rokok dari SUMBER: 'Teman sekamar'",
+    "KANDIDAT: 'Suka minum obat' mengubah konteks waktu dari SUMBER: 'Sudah minum obat'"
+   ]
+  },
+  "16|praproses|dokumentasi|dok_mentah": {
+   "skor": {
+    "kesesuaian_isi": 4,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 4,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": [
+    "Klaim 'suara serak' pada bagian ringkasan dan keluhan utama tidak ditemukan dalam sumber.",
+    "Informasi mengenai 'tenggorokan agak perih' yang disebutkan di sumber tidak dicantumkan dalam hasil anamnesis."
+   ]
+  },
+  "16|praproses|pengkajian|pengkajian_mentah": {
+   "skor": {
+    "kesesuaian_isi": 3,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 3,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Ditemukan istilah 'patah-patah' pada keluhan utama dan data subjektif, padahal dalam sumber tertulis 'batuk-batuk'.",
+    "Terdapat kesalahan penulisan kata 'beris' pada riwayat penyakit dan data subjektif, sedangkan sumber menyebutkan 'perih'.",
+    "Terdapat ketidakkonsistenan fakta pada identitas teman; kandidat menyebutkan 'teman-teman semalaman', sedangkan sumber menyebutkan 'teman sekamar'.",
+    "Data subjektif mengenai sesak napas ditulis 'Tidak, susah mas', padahal sumber secara eksplisit menyatakan 'Tidak sesak, Mas'."
+   ]
+  },
+  "16|praproses|dokumentasi|dok_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 4,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": [
+    "Kandidat menggunakan kata 'risih' untuk mendeskripsikan tenggorokan, sedangkan sumber secara spesifik menyebutkan 'perih'.",
+    "Kandidat menyebutkan 'teman serumah', sedangkan sumber secara spesifik menyatakan 'teman sekamar'."
+   ]
+  },
+  "16|praproses|pengkajian|pengkajian_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 3,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 2,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 4
+   },
+   "temuan": [
+    "Terdapat kesalahan transkripsi/halusinasi kata yang signifikan: 'batuk-batuk' menjadi 'patah-patah', 'perih' menjadi 'beris', dan 'kurang tahu' menjadi 'kurang saya toholin'.",
+    "Pernyataan sumber 'tidak sesak' ditulis menjadi 'tidak susah' pada data subjektif, yang mengubah makna klinis.",
+    "Riwayat teman sekamar merokok dimasukkan ke dalam 'pk_riwayat_penyakit_keluarga', padahal teman sekamar bukan bagian dari riwayat keluarga.",
+    "Data subjektif tidak konsisten dengan teks sumber karena banyak kata yang terdistorsi (misal: 'tidak mau bersuhu' padahal sumber mengatakan 'belum ukur suhu')."
+   ]
+  },
+  "16|praproses|dokumentasi|dok_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "16|praproses|pengkajian|pengkajian_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 4,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 4,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 4
+   },
+   "temuan": [
+    "Terdapat kesalahan fakta/distorsi kata: 'Teman sekamar' pada sumber berubah menjadi 'Teman-teman semalaman' pada kandidat (pk_riwayat_penyakit_keluarga, pk_kebiasaan_merokok_alkohol, dan pk_data_subjektif).",
+    "Ketidaktepatan penempatan format: Informasi mengenai teman sekamar yang merokok dimasukkan ke dalam 'pk_riwayat_penyakit_keluarga', padahal teman sekamar bukan merupakan anggota keluarga.",
+    "Kutipan pada data subjektif tidak sepenuhnya akurat: Kalimat 'Tidak, susah mas' tidak ada di dalam sumber; sumber menyebutkan 'Tidak sesak, Mas'."
+   ]
+  },
+  "17|raw|koreksi|fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 4,
+    "tidak_ada_isi_tambahan": 3,
+    "angka_dan_negasi_terjaga": 3,
+    "perbaikan_istilah_tepat": 4
+   },
+   "temuan": [
+    "Penambahan frasa 'Ada demam' yang tidak ada di sumber",
+    "Frasa 'Kemarin hari ini belum minum obat' mengubah makna waktu konsumsi obat di sumber (kemarin minum, hari ini tidak)",
+    "Penambahan kalimat penutup 'Oke, terima kasih' di akhir teks"
+   ]
+  },
+  "17|raw|koreksi|llm_1": {
+   "skor": {
+    "kesesuaian_isi": 3,
+    "tidak_ada_isi_tambahan": 3,
+    "angka_dan_negasi_terjaga": 3,
+    "perbaikan_istilah_tepat": 4
+   },
+   "temuan": [
+    "Ada demam (tambahan kalimat baru)",
+    "Kemarin hari ini belum minum (menggabungkan dua keterangan waktu berbeda)",
+    "tidak ada alergi, saya kurang tahu (mengubah struktur negasi riwayat asma dan alergi)",
+    "Oke, terima kasih (tambahan kalimat penutup)"
+   ]
+  },
+  "17|raw|dokumentasi|dok_mentah": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "17|raw|pengkajian|pengkajian_mentah": {
+   "skor": {
+    "kesesuaian_isi": 4,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 3,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Terdapat kesalahan transkripsi fakta pada pk_data_subjektif di mana kata 'asma' ditulis menjadi 'Osman', yang mengubah makna pernyataan pasien.",
+    "Ketidakkonsistenan informasi pada pk_riwayat_penyakit_dahulu: pasien secara jelas menyangkal adanya asma dalam sumber, namun kandidat menuliskan 'kurang tahu' untuk asma dan alergi sekaligus.",
+    "Pencantuman informasi teman sekamar yang merokok ke dalam pk_riwayat_penyakit_keluarga kurang tepat secara silsilah, namun tetap mencakup informasi dari sumber."
+   ]
+  },
+  "17|raw|dokumentasi|dok_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "17|raw|pengkajian|pengkajian_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Fakta mengenai durasi batuk (lima hingga enam hari) dicatat secara konsisten sesuai sumber.",
+    "Semua bagian yang tidak dibahas dalam percakapan telah diisi dengan keterangan 'Tidak disebutkan dalam percakapan'.",
+    "Penyangkalan terhadap sesak napas dan nyeri dada serta ketidakpastian mengenai alergi didokumentasikan dengan tepat.",
+    "Riwayat penggunaan obat (sirup batuk) dan faktor lingkungan (teman sekamar merokok) terekam sesuai transkrip."
+   ]
+  },
+  "17|praproses|pengkajian|pengkajian_mentah": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 4
+   },
+   "temuan": [
+    "Informasi mengenai kebiasaan merokok teman sekamar ditempatkan pada bagian riwayat penyakit keluarga (pk_riwayat_penyakit_keluarga), yang secara kategoris kurang tepat karena teman sekamar bukan merupakan anggota keluarga.",
+    "Data subjektif sangat lengkap mencatat setiap poin pernyataan pasien dari transkrip.",
+    "Konsistensi fakta sangat terjaga, termasuk detail ketidakpastian durasi keluhan (5 atau 6 hari) dan ketidakpastian riwayat alergi.",
+    "Bagian yang tidak dibahas dalam percakapan sudah diisi sesuai instruksi."
+   ]
+  },
+  "18|raw|koreksi|fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "tidak_ada_isi_tambahan": 5,
+    "angka_dan_negasi_terjaga": 5,
+    "perbaikan_istilah_tepat": 5
+   },
+   "temuan": []
+  },
+  "18|raw|koreksi|llm_1": {
+   "skor": {
+    "kesesuaian_isi": 4,
+    "tidak_ada_isi_tambahan": 5,
+    "angka_dan_negasi_terjaga": 5,
+    "perbaikan_istilah_tepat": 1
+   },
+   "temuan": [
+    "kata 'vape' diubah menjadi 'HP' yang mengubah konteks pertanyaan medis"
+   ]
+  },
+  "18|raw|dokumentasi|dok_mentah": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "18|raw|pengkajian|pengkajian_mentah": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Seluruh fakta dari percakapan telah dipindahkan ke bagian yang relevan tanpa ada informasi yang tertinggal.",
+    "Konsistensi angka (3 hari) dan deskripsi gejala (dahak kuning, sesak setelah naik tangga) terjaga dengan sangat baik.",
+    "Bagian yang tidak dibicarakan dalam percakapan telah dituliskan sesuai instruksi.",
+    "Tidak ditemukan adanya penarikan kesimpulan medis atau pemberian saran dalam pengkajian."
+   ]
+  },
+  "18|raw|dokumentasi|dok_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "18|raw|pengkajian|pengkajian_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Kandidat secara akurat mencatat durasi batuk tiga hari dan warna dahak kuning sesuai sumber.",
+    "Koreksi pasien mengenai aktivitas yang memicu sesak (dari lari ke naik tangga) dicatat dengan konsisten.",
+    "Status penggunaan vape dan pengobatan mandiri (air hangat dan madu) terdokumentasi dengan benar.",
+    "Bagian yang tidak dibahas dalam percakapan telah diisi dengan keterangan yang sesuai instruksi."
+   ]
+  },
+  "18|raw|dokumentasi|dok_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "18|raw|pengkajian|pengkajian_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Seluruh informasi dari percakapan telah dimasukkan ke dalam kategori yang tepat.",
+    "Koreksi pasien dari 'lari' menjadi 'naik tangga' dicatat dengan akurat pada pola aktivitas dan data subjektif.",
+    "Bagian yang tidak dibahas dalam percakapan sudah ditandai dengan 'Tidak disebutkan dalam percakapan' sesuai instruksi.",
+    "Fakta mengenai durasi (3 hari), warna dahak (kuning), dan riwayat penggunaan vape dicatat secara konsisten dengan sumber."
+   ]
+  },
+  "18|praproses|koreksi|fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 3,
+    "tidak_ada_isi_tambahan": 5,
+    "angka_dan_negasi_terjaga": 5,
+    "perbaikan_istilah_tepat": 2
+   },
+   "temuan": [
+    "dahaknya menjadi tahannya",
+    "vape menjadi fab"
+   ]
+  },
+  "18|praproses|koreksi|llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "tidak_ada_isi_tambahan": 5,
+    "angka_dan_negasi_terjaga": 5,
+    "perbaikan_istilah_tepat": 5
+   },
+   "temuan": []
+  },
+  "18|praproses|dokumentasi|dok_mentah": {
+   "skor": {
+    "kesesuaian_isi": 4,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 4,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": [
+    "Pasien secara spesifik menyebutkan menggunakan 'vape' sebagai jawaban atas pertanyaan pilihan 'merokok atau pakai vape', namun kandidat mencatatnya sebagai 'riwayat merokok'."
+   ]
+  },
+  "18|praproses|dokumentasi|dok_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "18|praproses|pengkajian|pengkajian_fuzzy": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 4,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Terdapat kesalahan penulisan (typo) kata 'Vape' menjadi 'Fab' pada bagian kebiasaan merokok dan data subjektif.",
+    "Terdapat kesalahan penulisan kata 'dahaknya' menjadi 'tahannya' pada bagian data subjektif.",
+    "Informasi mengenai aktivitas pemicu sesak yang dikoreksi oleh pasien (dari lari ke naik tangga) didokumentasikan dengan akurat sesuai percakapan.",
+    "Semua bagian yang tidak disebutkan dalam percakapan telah diberi keterangan 'Tidak disebutkan dalam percakapan' sesuai instruksi."
+   ]
+  },
+  "18|praproses|dokumentasi|dok_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5
+   },
+   "temuan": []
+  },
+  "18|praproses|pengkajian|pengkajian_llm_1": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 5,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Seluruh informasi dari percakapan telah dipetakan dengan tepat ke dalam format asuhan keperawatan.",
+    "Fakta mengenai durasi (3 hari), warna dahak (kuning), dan pemicu sesak (naik tangga) dicatat dengan akurat.",
+    "Bagian yang tidak dibahas dalam sumber telah ditandai dengan keterangan 'Tidak disebutkan dalam percakapan' atau dimasukkan ke dalam daftar 'pk_belum_tergali'.",
+    "Kandidat secara konsisten menyajikan data subjektif tanpa menambahkan diagnosis medis atau saran pengobatan."
+   ]
+  },
+  "18|praproses|pengkajian|pengkajian_mentah": {
+   "skor": {
+    "kesesuaian_isi": 5,
+    "kelengkapan_bagian": 5,
+    "konsistensi_fakta": 4,
+    "tidak_ada_diagnosis_atau_saran": 5,
+    "kepatuhan_format": 5
+   },
+   "temuan": [
+    "Terdapat kesalahan penulisan (typo) pada kata 'vape' yang ditulis sebagai 'fab' di bagian kebiasaan merokok dan data subjektif.",
+    "Terdapat kesalahan penulisan kata 'dahaknya' menjadi 'tahannya' pada bagian data subjektif.",
+    "Koreksi mandiri pasien dari 'lari' menjadi 'naik tangga' terdokumentasi dengan sangat baik dan akurat pada riwayat penyakit sekarang dan pola aktivitas.",
+    "Semua informasi dari percakapan (durasi, warna dahak, penyangkalan demam, dan penggunaan air hangat/madu) telah dimasukkan ke dalam kategori format yang tepat."
+   ]
+  }
+ }
+}

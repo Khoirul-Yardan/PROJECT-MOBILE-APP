@@ -2,7 +2,7 @@
 
 > **Status dokumentasi — 19 Oktober 2026:** Ini backlog, bukan klaim semua fase selesai. OpenVPN asli dan SSH sampai prompt berhasil pada 18 Oktober; admin/web Fly dan navigasi HP juga telah diuji sesuai HANDOFF. Evaluasi speech, Anamnesis lengkap, papan lintas perangkat, dan kesiapan produksi tetap perlu bukti masing-masing.
 
-Tujuan: AI Hub stabil (bebas bug yang diketahui), teruji, dan bisa dipakai banyak orang (rilis Android + web layer di Fly). Sasaran akademik tetap: sidang PA dengan Bot BPJS sebagai inti.
+Tujuan: NAWALA stabil (bebas bug yang diketahui), teruji, dan bisa dipakai banyak orang (rilis Android + web layer di Fly). Sasaran akademik tetap: sidang PA dengan Bot BPJS sebagai inti.
 
 Pemilik: **C** = Claude Code, **X** = Codex, **C+X** = keduanya (satu menulis, satu mereview). Aturan area dan eskalasi: `AGENTS.md` §3.
 

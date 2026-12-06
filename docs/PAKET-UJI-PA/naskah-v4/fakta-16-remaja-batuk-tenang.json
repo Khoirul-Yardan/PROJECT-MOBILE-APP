@@ -1,0 +1,97 @@
+{
+  "scenario_number": 16,
+  "catatan": "Pencocokan kata kunci hanya perkiraan kelengkapan (kata ada di dokumentasi), tidak memeriksa makna/negasi secara penuh. Penilaian fakta tetap oleh manusia. Fakta disusun dari naskah fiktif, bukan dari transkrip acuan.",
+  "fakta": [
+    {
+      "label": "Batuk kering (tanpa dahak)",
+      "any": [
+        "kering"
+      ]
+    },
+    {
+      "label": "Durasi 6 hari (koreksi diri dari 5 hari)",
+      "any": [
+        "enam hari",
+        "6 hari"
+      ]
+    },
+    {
+      "label": "Memberat pada malam hari",
+      "any": [
+        "malam"
+      ]
+    },
+    {
+      "label": "Tenggorokan gatal / perih",
+      "any": [
+        "gatal",
+        "perih"
+      ]
+    },
+    {
+      "label": "Tidak sesak napas",
+      "any": [
+        "tidak sesak",
+        "tanpa sesak",
+        "menyangkal sesak",
+        "sesak napas tidak",
+        "tidak ada sesak"
+      ]
+    },
+    {
+      "label": "Nyeri dada tidak ada",
+      "any": [
+        "nyeri dada"
+      ]
+    },
+    {
+      "label": "Sempat meriang kemarin sore",
+      "any": [
+        "meriang"
+      ]
+    },
+    {
+      "label": "Suhu belum diukur",
+      "any": [
+        "belum ukur",
+        "belum diukur",
+        "tidak diukur",
+        "belum mengukur"
+      ]
+    },
+    {
+      "label": "Obat batuk sirup dua kali kemarin",
+      "any": [
+        "sirup"
+      ]
+    },
+    {
+      "label": "Teman sekamar merokok di kamar",
+      "any": [
+        "sekamar"
+      ]
+    },
+    {
+      "label": "Pasien sendiri tidak merokok",
+      "any": [
+        "tidak merokok",
+        "bukan perokok",
+        "tidak ada merokok"
+      ]
+    },
+    {
+      "label": "Riwayat asma tidak ada",
+      "any": [
+        "asma"
+      ]
+    },
+    {
+      "label": "Alergi: pasien kurang tahu",
+      "any": [
+        "kurang tahu",
+        "tidak tahu",
+        "tidak diketahui"
+      ]
+    }
+  ]
+}

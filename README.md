@@ -91,6 +91,18 @@ Masuk ke http://localhost:8095 (nama pengguna `admin`, atau `ADMIN_USER` bila di
 
 Rincian: [docs/PANEL-ADMIN.md](docs/PANEL-ADMIN.md).
 
+### LLM lokal (Ollama)
+
+1. Pasang Ollama (https://ollama.com) di komputer yang menjalankan Docker, lalu unduh model, mis. `ollama pull qwen2.5:7b`.
+2. Perbesar konteks agar transkrip panjang tidak terpotong diam-diam: atur variabel lingkungan `OLLAMA_CONTEXT_LENGTH=8192`, lalu mulai ulang Ollama.
+3. Panel → Kunci API bawaan → Tambah kunci → **Ollama / LLM lokal**. Isi model persis seperti di `ollama list`, tekan Simpan, lalu **Tes**.
+4. Di aplikasi pilih AI tersebut (bertanda "bawaan").
+
+- Server Linux: atur `OLLAMA_HOST=0.0.0.0` agar terjangkau dari Docker, **tutup port 11434 dari internet**, dan isi `RELAY_BLOCK_PRIVATE=1` di `web/.env`.
+- Ollama lokal tidak bisa dipakai oleh deployment Fly.
+- Transkripsi suara tetap memakai AssemblyAI (internet); yang lokal hanya LLM.
+- Jawaban dibatasi sekitar 100 detik; pilih model yang sesuai kemampuan komputer.
+
 ## 4. Menjalankan di HP lewat ADB
 
 ### 4.1 Siapkan HP (sekali saja)

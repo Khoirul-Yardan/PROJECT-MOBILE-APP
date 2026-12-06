@@ -1,0 +1,152 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Dokumentasi RAG NAWALA</title><style>
+@page { size:A4; margin:16mm 15mm; }
+body { font:10.5pt/1.55 'Segoe UI',Arial,sans-serif; color:#2c221d; margin:0; }
+h1 { font-size:22pt; margin:0 0 4px; } h2 { font-size:14pt; color:#8a3f2c; border-bottom:2px solid #ead9c4; padding-bottom:4px; margin:22px 0 10px; break-after:avoid; }
+h3 { font-size:11.5pt; margin:14px 0 6px; break-after:avoid; } p { margin:6px 0; }
+.page { break-before:page; } .page > h2:first-child { margin-top:0; }
+table { width:100%; border-collapse:collapse; margin:8px 0; font-size:9.5pt; } th,td { border:1px solid #d9c7b4; padding:5px 7px; text-align:left; vertical-align:top; } th { background:#f4e9da; } tr { break-inside:avoid; }
+figure { margin:10px 0 16px; break-inside:avoid; } figure img { display:block; width:auto; max-width:100%; max-height:98mm; margin:0 auto; border:1px solid #d9c7b4; border-radius:8px; }
+figcaption { margin-top:6px; font-size:9.5pt; } figcaption ol { margin:3px 0; padding-left:20px; }
+.note { background:#fbf3e6; border-left:4px solid #c98a3d; padding:8px 12px; margin:10px 0; break-inside:avoid; }
+.doc { border:1px solid #d9c7b4; border-radius:8px; padding:8px 12px; margin:8px 0; break-inside:avoid; } .doc h3 { margin:0; } .doc small { color:#8a3f2c; } .doc p { white-space:pre-line; font-size:9.5pt; }
+code { background:#f1ebe4; padding:1px 4px; border-radius:4px; font-size:9pt; } a { color:#8a3f2c; word-break:break-all; }
+svg { display:block; width:100%; max-height:150mm; height:auto; break-inside:avoid; margin:6px 0; }
+svg rect, svg .dec path { fill:#fff; stroke:#6b5a50; stroke-width:1.2; } svg .user rect { fill:#f6e0d6; } svg .data rect { fill:#e3ebe1; } svg .ext rect { fill:#eeeae6; stroke-dasharray:5 4; } svg .dec path { fill:#f9edd3; }
+svg rect.zone { fill:#fbf8f4; stroke:#c9b49e; stroke-dasharray:7 5; }
+.kecil svg { max-height:108mm; }
+svg text { font-family:'Segoe UI',Arial,sans-serif; fill:#2c221d; } svg .t { font-size:13.5px; font-weight:700; text-anchor:middle; } svg .s { font-size:12px; text-anchor:middle; } svg .l { font-size:11.5px; fill:#6b5a50; } svg .z { font-size:12.5px; font-weight:700; fill:#8a3f2c; }
+svg .a { fill:none; stroke:#6b5a50; stroke-width:1.4; }
+</style></head><body>
+<h1>Dokumentasi RAG NAWALA</h1>
+<p>Sumber, isi, desain sistem, dan cara pakai. Keadaan per 27 November 2026.</p>
+
+<h2>1. RAG</h2>
+<p><b>RAG</b> (<i>Retrieval-Augmented Generation</i>) artinya: sebelum AI menjawab, aplikasi lebih dulu <b>mencari kutipan yang cocok</b> dari kumpulan rujukan, lalu <b>menyertakan kutipan itu</b> bersama pertanyaan. Ibaratnya ujian buku terbuka: AI diberi halaman yang relevan sebelum menjawab.</p>
+<p>Di NAWALA pengguna cukup <b>memilih satu peran: Perawat atau Dokter</b>. Pengguna tidak bisa mengunggah, menambah, atau mengubah dokumen. Isi rujukan ditetapkan sementara oleh pengembang.</p>
+<table><tr><th>Pilihan</th><th>Cara AI menjawab</th><th>Jumlah dokumen</th></tr>
+<tr><td><b>Perawat</b></td><td>Bantu menyusun dokumentasi keperawatan dan pertanyaan anamnesis yang runtut. Jawab ringkas dalam poin. Tandai informasi yang belum ditanyakan atau belum lengkap.</td><td>9</td></tr><tr><td><b>Dokter</b></td><td>Mulai dengan ringkasan satu-dua kalimat, lalu poin temuan yang dilaporkan pasien, lalu daftar informasi yang belum lengkap. Gunakan istilah klinis yang lazim. Pisahkan jelas apa yang dikatakan pasien dari apa yang bukan.</td><td>5</td></tr></table>
+
+<h2>2. Sumber RAG</h2>
+<p><b>Sumbernya adalah 11 ringkasan panduan umum yang disimpan di dalam aplikasi.</b> Isinya tidak diambil dari internet saat dipakai, bukan data pasien, dan bukan unggahan pengguna.</p>
+<h3>Rujukan pembanding untuk pemeriksaan</h3>
+<p>Tautan ini ditemukan lewat pencarian pada 27 November 2026 untuk bahan pencocokan. Tautan ini bukan dasar penulisan teks dan belum dicocokkan kalimat demi kalimat.</p>
+<table><tr><th>Topik</th><th>Rujukan</th></tr><tr><td>Menanyakan nyeri (PQRST)</td><td><a href="https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/11:_Comfort/11.03:_Pain_Assessment_Methods">Open RN, Nursing Fundamentals: Pain Assessment Methods</a></td></tr><tr><td>Kebersihan tangan 5 momen</td><td><a href="https://www.afro.who.int/sites/default/files/2017-06/Hand_Hygiene_Why_How_and_When_Brochure.pdf">WHO, Hand Hygiene: Why, How and When</a></td></tr><tr><td>Catatan SOAP</td><td><a href="https://www.ncbi.nlm.nih.gov/books/NBK482263/">StatPearls, SOAP Notes (NCBI Bookshelf)</a></td></tr><tr><td>Melapor dengan SBAR</td><td><a href="https://www.ihi.org/resources/Pages/Tools/sbartoolkit.aspx">Institute for Healthcare Improvement, SBAR Tool</a></td></tr><tr><td>Teach-back</td><td><a href="https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html">AHRQ, Health Literacy Toolkit, Tool 5</a></td></tr></table>
+<p>Topik lain belum diberi rujukan resmi.</p>
+
+<h2>3. Metode pencarian: BM25</h2>
+<p><b>BM25</b> (singkatan dari <i>Best Matching 25</i>) adalah metode untuk <b>mengurutkan dokumen menurut kecocokan kata</b> dengan pertanyaan. Angka 25 menunjukkan urutan versi rumus yang dikembangkan para penelitinya. Metode ini lazim dipakai pada mesin pencari.</p>
+<table><tr><th>Yang dinilai</th><th>Penjelasan</th><th>Contoh</th></tr>
+<tr><td><b>Seberapa sering kata muncul</b></td><td>Dokumen yang lebih sering memuat kata pertanyaan mendapat nilai lebih tinggi. Pengulangan berikutnya menambah nilai makin sedikit.</td><td>Dokumen yang membahas "nyeri" berkali-kali.</td></tr>
+<tr><td><b>Seberapa langka kata itu</b></td><td>Kata yang hanya ada di sedikit dokumen dianggap lebih penting.</td><td>"nyeri" lebih menentukan daripada "pasien".</td></tr>
+<tr><td><b>Panjang dokumen</b></td><td>Dokumen panjang tidak otomatis menang hanya karena memuat lebih banyak kata.</td><td>Ringkasan pendek yang tepat tetap bisa teratas.</td></tr></table>
+<p>BM25 dipilih karena berjalan langsung di perangkat, ringan, dan hasilnya mudah dijelaskan. Kekurangannya, sinonim bisa terlewat, misalnya "sakit" tidak dianggap sama dengan "nyeri".</p>
+<p>Rujukan: <a href="https://doi.org/10.1561/1500000019">Robertson &amp; Zaragoza (2009), BM25 and Beyond</a>. Gagasan RAG: <a href="https://arxiv.org/abs/2005.11401">Lewis dkk. (2020)</a>.</p>
+
+<h2>4. Arti singkatan</h2>
+<table><tr><th>Singkatan</th><th>Kepanjangan</th><th>Arti ringkas</th></tr>
+<tr><td><b>RAG</b></td><td>Retrieval-Augmented Generation</td><td>AI mencari rujukan dulu, baru menjawab.</td></tr>
+<tr><td><b>BM25</b></td><td>Best Matching 25</td><td>Metode mengurutkan dokumen menurut kecocokan kata.</td></tr>
+<tr><td><b>PQRST</b></td><td>Provokes, Quality, Region, Severity, Time</td><td>Panduan menanyakan nyeri: pemicu, rasa, lokasi, tingkat, dan waktu.</td></tr>
+<tr><td><b>SOAP</b></td><td>Subjektif, Objektif, Asesmen, Perencanaan</td><td>Format catatan: keluhan pasien, hasil pengamatan, masalah keperawatan, dan rencana.</td></tr>
+<tr><td><b>SBAR</b></td><td>Situation, Background, Assessment, Recommendation</td><td>Urutan melapor ke dokter: keadaan, latar belakang, temuan, dan permintaan.</td></tr>
+<tr><td><b>SAMPLE</b></td><td>Sign/Symptom, Allergies, Medications, Past history, Last oral intake, Events</td><td>Pengingat anamnesis: gejala, alergi, obat, riwayat, makan atau minum terakhir, dan kejadian.</td></tr>
+<tr><td><b>NRS</b></td><td>Numeric Rating Scale</td><td>Skala nyeri 0 sampai 10 menurut pasien.</td></tr>
+<tr><td><b>TTV</b></td><td>Tanda-Tanda Vital</td><td>Tekanan darah, nadi, napas, dan suhu.</td></tr>
+<tr><td><b>SpO2</b></td><td>Saturasi oksigen perifer</td><td>Kadar oksigen darah yang diukur di ujung jari.</td></tr>
+<tr><td><b>GCS</b></td><td>Glasgow Coma Scale</td><td>Skala tingkat kesadaran.</td></tr>
+<tr><td><b>WHO</b></td><td>World Health Organization</td><td>Organisasi Kesehatan Dunia.</td></tr></table>
+<p><b>Teach-back</b> bukan singkatan. Artinya pasien diminta mengulang penjelasan dengan kata-katanya sendiri.</p>
+
+<div class="page"><h2>5. Desain sistem</h2>
+<h3>Gambar 1. Bagian-bagian sistem</h3><svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b5a50"/></marker></defs><rect class="zone" x="8" y="8" width="704" height="334" rx="14"/><text class="z" x="24" y="32">Di perangkat pengguna (browser Chrome / aplikasi)</text><g class="user"><rect x="30" y="52" width="200" height="76" rx="10"/>
+<text class="t" x="130" y="74">1. Pilihan peran</text><text class="s" x="130" y="93">Perawat atau Dokter</text><text class="s" x="130" y="109">(atau RAG mati)</text></g><g class="data"><rect x="490" y="52" width="200" height="76" rx="10"/>
+<text class="t" x="590" y="74">Sumber rujukan tetap</text><text class="s" x="590" y="93">11 dokumen panduan</text><text class="s" x="590" y="109">ditetapkan pengembang</text></g><g class="user"><rect x="30" y="230" width="200" height="76" rx="10"/>
+<text class="t" x="130" y="252">2. Pertanyaan</text><text class="s" x="130" y="271">diketik pengguna</text><text class="s" x="130" y="287">di halaman Chat</text></g><g class=""><rect x="260" y="140" width="200" height="76" rx="10"/>
+<text class="t" x="360" y="162">3. Mesin pencari</text><text class="s" x="360" y="181">metode BM25</text><text class="s" x="360" y="197">maksimal 4 kutipan</text></g><g class=""><rect x="490" y="230" width="200" height="76" rx="10"/>
+<text class="t" x="590" y="252">4. Penyusun pesan</text><text class="s" x="590" y="271">gaya jawab + kutipan</text><text class="s" x="590" y="287">+ batas keselamatan</text></g><path class="a" d="M230 90 H360 V140" marker-end="url(#m)"/><text class="l" x="290" y="82" text-anchor="start">peran</text><path class="a" d="M490 90 H400 V140" marker-end="url(#m)"/><text class="l" x="420" y="82" text-anchor="start">dokumen</text><path class="a" d="M230 268 H360 V216" marker-end="url(#m)"/><text class="l" x="250" y="260" text-anchor="start">kata-kata</text><path class="a" d="M460 178 H590 V230" marker-end="url(#m)"/><text class="l" x="470" y="170" text-anchor="start">kutipan cocok</text><g class="ext"><rect x="490" y="376" width="200" height="76" rx="10"/>
+<text class="t" x="590" y="398">5. Layanan AI (internet)</text><text class="s" x="590" y="417">provider pilihan pengguna</text><text class="s" x="590" y="433">mis. Gemini, OpenRouter</text></g><g class="user"><rect x="30" y="376" width="260" height="76" rx="10"/>
+<text class="t" x="160" y="398">6. Jawaban di Chat</text><text class="s" x="160" y="417">dibaca dan diperiksa pengguna</text></g><path class="a" d="M590 306 V376" marker-end="url(#m)"/><text class="l" x="582" y="362" text-anchor="end">pesan + pertanyaan</text><path class="a" d="M490 414 H290" marker-end="url(#m)"/><text class="l" x="390" y="406" text-anchor="middle">jawaban</text></svg>
+<p>Kotak 1 sampai 4 berjalan di perangkat pengguna. Setelah itu pertanyaan dan kutipan yang cocok dikirim ke layanan AI pilihan pengguna, lalu jawabannya tampil di Chat.</p></div>
+
+<div class="page"><h2>6. Alur setiap kali pesan dikirim</h2>
+<h3>Gambar 2. Alur kerja</h3><div class="kecil"><svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b5a50"/></marker></defs><g class="user"><rect x="230" y="8" width="260" height="44" rx="10"/>
+<text class="t" x="360" y="30">Pengguna menekan tombol kirim</text></g><path class="a" d="M360 52 V82" marker-end="url(#m)"/><g class="dec"><path d="M360 84 L470 124 L360 164 L250 124 Z"/><text class="t" x="360" y="129">RAG menyala?</text></g><path class="a" d="M470 124 H530" marker-end="url(#m)"/><text class="l" x="482" y="116" text-anchor="start">tidak</text><g class="ext"><rect x="532" y="94" width="180" height="60" rx="10"/>
+<text class="t" x="622" y="116">Chat biasa</text><text class="s" x="622" y="135">tanpa rujukan</text></g><path class="a" d="M360 164 V196" marker-end="url(#m)"/><text class="l" x="370" y="184" text-anchor="start">ya</text><g class=""><rect x="210" y="198" width="300" height="60" rx="10"/>
+<text class="t" x="360" y="220">Ambil dokumen sesuai peran</text><text class="s" x="360" y="239">Perawat 9 dokumen, Dokter 5 dokumen</text></g><path class="a" d="M360 258 V286" marker-end="url(#m)"/><g class=""><rect x="210" y="288" width="300" height="60" rx="10"/>
+<text class="t" x="360" y="310">Cocokkan kata pertanyaan</text><text class="s" x="360" y="329">setiap dokumen diberi skor (BM25)</text></g><path class="a" d="M360 348 V374" marker-end="url(#m)"/><g class="dec"><path d="M360 376 L490 416 L360 456 L230 416 Z"/><text class="t" x="360" y="421">Ada skor ≥ 0,8?</text></g><path class="a" d="M490 416 H530" marker-end="url(#m)"/><text class="l" x="500" y="408" text-anchor="start">tidak</text><g class=""><rect x="532" y="378" width="180" height="76" rx="10"/>
+<text class="t" x="622" y="400">Tanpa kutipan</text><text class="s" x="622" y="419">hanya gaya jawab</text><text class="s" x="622" y="435">+ batas keselamatan</text></g><path class="a" d="M230 416 H190" marker-end="url(#m)"/><text class="l" x="218" y="408" text-anchor="end">ya</text><g class=""><rect x="8" y="378" width="180" height="76" rx="10"/>
+<text class="t" x="98" y="400">Ambil kutipan</text><text class="s" x="98" y="419">maksimal 4</text><text class="s" x="98" y="435">yang paling cocok</text></g><path class="a" d="M98 454 V524 H208" marker-end="url(#m)"/><path class="a" d="M622 454 V524 H512" marker-end="url(#m)"/><g class="user"><rect x="210" y="494" width="300" height="60" rx="10"/>
+<text class="t" x="360" y="516">Kirim ke AI, tampilkan jawaban</text><text class="s" x="360" y="535">jawaban muncul di Chat</text></g></svg></div>
+<h3 style="break-before:page;margin-top:0">Memahami skor</h3>
+<p><b>Skor adalah nilai kecocokan antara pertanyaan dan satu dokumen.</b> Makin banyak dan makin khas kata yang sama, makin tinggi skornya.</p>
+<table><tr><th>Aturan</th><th>Artinya</th></tr>
+<tr><td>Skor tinggi</td><td>Dokumen lebih cocok, sehingga berada di urutan atas.</td></tr>
+<tr><td>Skor minimal 0,8</td><td>Di bawah angka ini dokumen dianggap kurang cocok dan tidak dipakai.</td></tr>
+<tr><td>Paling banyak 4 dokumen</td><td>Hanya empat skor tertinggi yang dikirim ke AI.</td></tr>
+<tr><td>Bukan nilai 0 sampai 100</td><td>Skor 4,40 bukan berarti 4,4 persen dan bukan ukuran kebenaran. Skor hanya dipakai untuk membandingkan dokumen pada pertanyaan yang sama.</td></tr></table>
+<h3>Contoh nyata (peran Perawat)</h3>
+<p>Pertanyaan: <b>"Bagaimana cara menanyakan nyeri pada pasien?"</b>. Kata umum seperti "bagaimana" dan "pada" diabaikan.</p>
+<table><tr><th>Urutan</th><th>Dokumen terambil</th><th>Kata yang cocok</th><th>Skor</th></tr><tr><td>1</td><td>Menanyakan dan mencatat nyeri (PQRST)</td><td>menanyakan, nyeri, pasien</td><td>4,40</td></tr><tr><td>2</td><td>Teach-back: memastikan pasien paham</td><td>cara, pasien</td><td>2,68</td></tr><tr><td>3</td><td>Batas peran AI di NAWALA</td><td>nyeri, pasien</td><td>1,48</td></tr><tr><td>4</td><td>Singkatan dan istilah dokumentasi umum</td><td>nyeri</td><td>1,05</td></tr></table>
+<p>Dokumen nyeri berada paling atas karena skornya tertinggi. Pertanyaan di luar topik, misalnya "cuaca hari ini", tidak mengambil dokumen apa pun.</p>
+<h3 style="break-before:page;margin-top:0">Cara skor dihitung</h3>
+<p>Setiap kata pertanyaan yang ada di dokumen mendapat poin, lalu <b>semua poin dijumlahkan</b>.</p>
+<div class="note"><b>Poin satu kata = nilai kelangkaan × nilai kemunculan</b></div>
+<table><tr><th>Bagian</th><th>Dihitung dari</th></tr>
+<tr><td><b>Nilai kelangkaan</b></td><td>Di berapa dokumen kata itu ada, dari 9 dokumen Perawat. Makin sedikit, makin besar nilainya.</td></tr>
+<tr><td><b>Nilai kemunculan</b></td><td>Berapa kali kata itu muncul di dokumen tersebut (termasuk judul), disesuaikan dengan panjang dokumen.</td></tr></table>
+<h3>Hitungan dokumen "Menanyakan dan mencatat nyeri (PQRST)"</h3>
+<p>Kata "bagaimana" dan "pada" dibuang. Akhiran kata dipangkas, sehingga "menanyakan" dibaca "menanya". Angka dasarnya:</p>
+<table><tr><th>Angka</th><th>Asalnya</th></tr>
+<tr><td><b>9</b></td><td>Jumlah dokumen peran Perawat.</td></tr>
+<tr><td><b>63</b></td><td>Jumlah kata di dokumen nyeri, setelah kata umum dibuang.</td></tr>
+<tr><td><b>57,6</b></td><td>Rata-rata jumlah kata dari 9 dokumen.</td></tr>
+<tr><td><b>1,5</b> dan <b>0,75</b></td><td>Pengaturan baku BM25 yang dipasang di aplikasi. Yang pertama membatasi pengaruh pengulangan kata, yang kedua mengatur pengaruh panjang dokumen.</td></tr></table>
+
+<h3>Langkah 1. Nilai kelangkaan</h3>
+<p>Rumusnya: ln(1 + (jumlah dokumen − dokumen berisi kata + 0,5) ÷ (dokumen berisi kata + 0,5)). "ln" adalah logaritma natural, tersedia di kalkulator. Angka 0,5 adalah bagian rumus baku.</p>
+<table><tr><th>Kata</th><th>Ada di berapa dokumen</th><th>Hitungan</th><th>Nilai kelangkaan</th></tr>
+<tr><td>menanyakan</td><td>1 dari 9</td><td>ln(1 + (9 − 1 + 0,5) ÷ (1 + 0,5))</td><td><b>1,90</b></td></tr><tr><td>nyeri</td><td>3 dari 9</td><td>ln(1 + (9 − 3 + 0,5) ÷ (3 + 0,5))</td><td><b>1,05</b></td></tr><tr><td>pasien</td><td>7 dari 9</td><td>ln(1 + (9 − 7 + 0,5) ÷ (7 + 0,5))</td><td><b>0,29</b></td></tr></table>
+
+<h3>Langkah 2. Penyesuaian panjang dokumen</h3>
+<p>Dihitung sekali untuk satu dokumen:</p>
+<div class="note">1,5 × (1 − 0,75 + 0,75 × 63 ÷ 57,6) = <b>1,61</b></div>
+
+<h3 style="break-before:page;margin-top:0">Langkah 3. Nilai kemunculan</h3>
+<p>Rumusnya: (kemunculan × 2,5) ÷ (kemunculan + 1,61). Angka 2,5 berasal dari 1,5 + 1.</p>
+<table><tr><th>Kata</th><th>Muncul di dokumen nyeri</th><th>Hitungan</th><th>Nilai kemunculan</th></tr>
+<tr><td>menanyakan</td><td>1 kali</td><td>(1 × 2,5) ÷ (1 + 1,61)</td><td><b>0,96</b></td></tr><tr><td>nyeri</td><td>6 kali</td><td>(6 × 2,5) ÷ (6 + 1,61)</td><td><b>1,97</b></td></tr><tr><td>pasien</td><td>4 kali</td><td>(4 × 2,5) ÷ (4 + 1,61)</td><td><b>1,78</b></td></tr></table>
+
+<h3>Langkah 4. Kalikan lalu jumlahkan</h3>
+<table><tr><th>Kata</th><th>Kelangkaan × kemunculan</th><th>Poin</th></tr>
+<tr><td>cara</td><td>tidak ada di dokumen ini</td><td>0</td></tr><tr><td>menanyakan</td><td>1,90 × 0,96</td><td>1,82</td></tr><tr><td>nyeri</td><td>1,05 × 1,97</td><td>2,07</td></tr><tr><td>pasien</td><td>0,29 × 1,78</td><td>0,51</td></tr>
+<tr><td colspan="2"><b>Skor (jumlah semua poin)</b></td><td><b>4,40</b></td></tr></table>
+<p>Angka ditampilkan dengan pembulatan dua desimal, sehingga hasil hitung manual bisa berbeda 0,01. Aplikasi menghitung semuanya otomatis.</p>
+<h3>Batas yang selalu ikut dikirim</h3>
+<div class="note">Batas tetap: jangan menetapkan diagnosis, jangan menyarankan obat atau dosis, dan jangan menggantikan penilaian dokter. Angka seperti skala nyeri adalah laporan pasien, bukan keputusan klinis.</div>
+<p>AI juga diminta mengakui bila rujukan tidak memuat jawaban. Jawabannya tetap harus diperiksa.</p></div>
+
+<div class="page"><h2>7. Letak fitur dan cara pakai</h2>
+<h3>Langkah 1. Buka menu</h3>
+<figure><img src="rag/1-menu.png" alt="Menu Pengaturan"/><figcaption><b>Menu Pengaturan</b><ol><li>Klik <b>More</b>.</li><li>Klik <b>Basis Pengetahuan (RAG)</b>.</li></ol></figcaption></figure>
+<h3>Langkah 2. Pilih peran</h3>
+<figure><img src="rag/2-pilih.png" alt="Halaman Basis Pengetahuan"/><figcaption><b>Halaman Basis Pengetahuan</b><ol><li>Kartu <b>Perawat</b>. Tanda "Dipakai di Chat" berarti sedang aktif.</li><li>Kartu <b>Dokter</b>. Klik untuk memilihnya.</li><li>Daftar dokumen milik peran yang aktif.</li></ol></figcaption></figure>
+<figure><img src="rag/3-dokter.png" alt="Setelah memilih Dokter"/><figcaption><b>Setelah memilih Dokter</b><ol><li>Tanda aktif pindah ke kartu Dokter.</li><li>Daftar berubah menjadi 5 dokumen.</li></ol></figcaption></figure>
+<h3>Langkah 3. Baca isi rujukan (bila perlu)</h3>
+<figure><img src="rag/4-isi.png" alt="Isi satu dokumen"/><figcaption><b>Isi satu dokumen</b><ol><li>Klik judul untuk membuka atau menutup isinya.</li></ol></figcaption></figure>
+<h3>Langkah 4. Bertanya di Chat</h3>
+<figure><img src="rag/5-chat.png" alt="Halaman Chat"/><figcaption><b>Halaman Chat</b><ol><li>Pilih <b>RAG · Perawat</b>, <b>RAG · Dokter</b>, atau <b>RAG mati</b>.</li><li><b>Lihat isi</b> membuka halaman Basis Pengetahuan.</li><li>Tulis pertanyaan.</li><li>Tekan tombol kirim.</li></ol></figcaption></figure>
+</div>
+
+<div class="page"><h2>8. Isi lengkap rujukan</h2>
+<div class="doc"><h3>1. Batas peran AI di NAWALA</h3><small>Dipakai peran: Perawat dan Dokter</small><p>AI di NAWALA hanya membantu mengekstrak, meringkas, menyusun struktur, dan memeriksa kelengkapan dokumentasi percakapan perawat-pasien.
+AI tidak menetapkan diagnosis, tidak menyarankan obat atau dosis, dan tidak menggantikan penilaian dokter.
+Angka seperti skala nyeri adalah laporan pasien, bukan keputusan klinis. Transkrip asli harus tetap tersimpan dan terlihat berdampingan dengan hasil AI. Perawat dapat mengedit hasil sebelum dibagikan. Verifikasi diagnosis dilakukan dokter di luar aplikasi.</p></div><div class="doc"><h3>2. Menanyakan dan mencatat nyeri (PQRST)</h3><small>Dipakai peran: Perawat dan Dokter</small><p>Gunakan PQRST saat pasien melaporkan nyeri. P (Provokes): apa yang memicu atau meredakan. Q (Quality): seperti apa rasanya, misalnya tertusuk, berdenyut, panas, tertekan. R (Region/Radiation): lokasi dan apakah menjalar. S (Severity): skala nyeri 0-10 menurut pasien (NRS), 0 tidak nyeri dan 10 nyeri terhebat. T (Time): kapan mulai, berapa lama, terus-menerus atau hilang timbul.
+Catat angka dan kata-kata pasien apa adanya sebagai laporan pasien. Jangan menyimpulkan penyebab nyeri. Ringkasan panduan umum; ikuti SOP institusi bila berbeda.</p></div><div class="doc"><h3>3. Kebersihan tangan: 5 momen (WHO)</h3><small>Dipakai peran: Perawat dan Dokter</small><p>Lima momen kebersihan tangan: (1) sebelum kontak dengan pasien, (2) sebelum tindakan bersih atau aseptik, (3) setelah berisiko terpapar cairan tubuh, (4) setelah kontak dengan pasien, (5) setelah kontak dengan lingkungan sekitar pasien.
+Cuci tangan dengan sabun dan air mengalir sekitar 40-60 detik; gosok tangan dengan cairan berbasis alkohol sekitar 20-30 detik bila tangan tidak tampak kotor. Ringkasan panduan umum; ikuti SOP institusi bila berbeda.</p></div><div class="doc"><h3>4. Alur anamnesis keperawatan</h3><small>Dipakai peran: Perawat</small><p>Urutan anamnesis yang runtut: identitas dan sapaan; keluhan utama dengan kata pasien; riwayat keluhan sekarang (mulai kapan, sifat, lokasi, memburuk atau membaik oleh apa, keluhan penyerta); riwayat penyakit dahulu; alergi (obat, makanan); obat yang sedang dikonsumsi termasuk herbal; riwayat penyakit keluarga; kebiasaan (merokok, alkohol, tidur, makan); lalu tanyakan apakah ada yang ingin disampaikan lagi.
+Singkatan SAMPLE membantu: Sign/Symptom, Allergies, Medications, Past history, Last oral intake, Events. Tandai butir yang belum ditanyakan sebagai "belum ditanyakan", bukan "tidak ada". Ringkasan panduan umum; ikuti SOP institusi bila berbeda.</p></div><div class="doc"><h3>5. Format catatan SOAP</h3><small>Dipakai peran: Perawat</small><p>S (Subjektif): apa yang dikatakan pasien atau keluarga, ditulis dekat dengan kata aslinya. O (Objektif): hasil yang diamati atau diukur, misalnya tanda vital dan pemeriksaan fisik oleh perawat. A (Asesmen): masalah keperawatan yang dikenali perawat, bukan diagnosis medis. P (Perencanaan): tindakan keperawatan dan hal yang dilaporkan atau dikonsultasikan.
+Pisahkan jelas ucapan pasien dari pengamatan perawat. Hasil ekstraksi AI harus dicek dan diedit perawat sebelum dibagikan. Ringkasan panduan umum; ikuti SOP institusi bila berbeda.</p></div><div class="doc"><h3>6. Melapor ke dokter dengan SBAR</h3><small>Dipakai peran: Perawat</small><p>S (Situation): sebutkan siapa pasien dan masalah yang dilaporkan sekarang. B (Background): latar singkat, misalnya alasan datang, riwayat penting, alergi, obat. A (Assessment): temuan yang diukur atau dilaporkan pasien, termasuk tanda vital terbaru. R (Recommendation): apa yang perawat minta atau tanyakan kepada dokter, misalnya mohon dinilai atau mohon instruksi.
+Sampaikan ringkas, berurutan, dan sebut batas informasi yang belum diperoleh. Ringkasan panduan umum; ikuti SOP institusi bila berbeda.</p></div><div class="doc"><h3>7. Tanda vital: rujukan umum dewasa</h3><small>Dipakai peran: Perawat</small><p>Rujukan umum untuk dewasa istirahat (bukan batas keputusan): tekanan darah sekitar 90/60 sampai 120/80 mmHg, nadi 60-100 kali per menit, napas 12-20 kali per menit, suhu sekitar 36,5-37,5 derajat Celsius, saturasi oksigen 95 persen atau lebih.
+Nilai di luar rentang atau perubahan mendadak dilaporkan sesuai protokol ruangan dan dikonsultasikan ke dokter; AI tidak menafsirkan angka menjadi diagnosis. Ringkasan panduan umum; ikuti SOP institusi bila berbeda.</p></div><div class="doc"><h3>8. Teach-back: memastikan pasien paham</h3><small>Dipakai peran: Perawat</small><p>Setelah memberi penjelasan atau edukasi, minta pasien mengulang dengan kata-katanya sendiri, misalnya "Supaya saya yakin sudah menjelaskan dengan jelas, coba ceritakan bagaimana Ibu/Bapak akan melakukannya di rumah." Bila ada yang keliru, jelaskan ulang dengan cara lain, lalu minta mengulang lagi. Catat apa yang sudah dipahami dan yang masih perlu dijelaskan.</p></div><div class="doc"><h3>9. Singkatan dan istilah dokumentasi umum</h3><small>Dipakai peran: Perawat</small><p>KU keluhan utama. RPS riwayat penyakit sekarang. RPD riwayat penyakit dahulu. RPK riwayat penyakit keluarga. TTV tanda-tanda vital. TD tekanan darah. N nadi. RR frekuensi napas. S suhu. SpO2 saturasi oksigen. NRS skala nyeri numerik 0-10. GCS skala kesadaran. BAB buang air besar. BAK buang air kecil. Anamnesis wawancara riwayat kesehatan. Asesmen penilaian kondisi.</p></div><div class="doc"><h3>10. Cara membaca dokumentasi percakapan perawat-pasien</h3><small>Dipakai peran: Dokter</small><p>Urutan membaca yang disarankan: (1) ringkasan satu-dua kalimat, (2) keluhan dan hal yang dilaporkan pasien, (3) hal yang diamati atau diukur perawat, (4) informasi yang belum lengkap atau belum ditanyakan, (5) transkrip asli untuk memeriksa kebenaran kutipan.
+Isi dokumentasi adalah laporan pasien dan hasil ekstraksi otomatis dari percakapan; keputusan diagnosis tetap di tangan dokter dan verifikasi dilakukan di luar aplikasi. Bila ringkasan dan transkrip berbeda, transkrip asli yang menjadi acuan.</p></div><div class="doc"><h3>11. Daftar periksa kelengkapan anamnesis untuk peninjau</h3><small>Dipakai peran: Dokter</small><p>Periksa apakah ada: keluhan utama; onset dan durasi; sifat dan lokasi; skala nyeri bila ada nyeri; gejala penyerta; faktor memperberat dan meringankan; riwayat penyakit dahulu; alergi; obat yang sedang dikonsumsi; riwayat keluarga; kebiasaan; tanda vital. Butir yang tidak ada di transkrip sebaiknya ditandai "tidak terdokumentasi", bukan dianggap negatif.</p></div></div>
+
+</body></html>

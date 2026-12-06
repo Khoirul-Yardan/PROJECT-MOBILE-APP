@@ -329,3 +329,17 @@ Format:
 ## K-045 — Kop Beranda dan nama NAWALA di panel (4 Desember 2026, Claude Code)
 - Apa: emblem dan nama NAWALA disatukan di kop Beranda; stempel emblem di kartu sapaan dihapus; panel admin memakai nama dan emblem NAWALA. Claude mengedit web atas permintaan pengguna.
 - Dampak PA: tampilan saja.
+
+## K-046 — Panel admin: menu operasional dikembalikan, Pemakaian AI, Tes kunci (4 Desember 2026, Claude Code)
+- Apa: menu Dashboard, Akun pengguna, Pengumuman, dan Audit log tampil lagi (sebelumnya disembunyikan K-040). Baru: halaman Pemakaian AI (jumlah permintaan 7 hari per pengguna per kunci bawaan) dan tombol Tes pada tiap kunci (permintaan baca saja ke penyedia). Profil dan tabel metadata tetap tersembunyi.
+- Kenapa/dasar: permintaan pengguna 4 Desember 2026 agar sistem mudah dikelola.
+- Pagar §2: tidak ada isi percakapan/pasien; yang tampil hanya email akun dan angka pemakaian. Kunci dan balasan penyedia tidak dikirim ke browser. Tanpa perubahan skema/RLS.
+- Dampak ke PA: tidak ada pada pipeline.
+- Batas: Tes tidak memeriksa saldo/kuota; belum dicoba dengan kunci asli; halaman diperiksa dengan database tiruan.
+
+## K-047 — LLM lokal (Ollama) sebagai AI bawaan (4 Desember 2026, Claude Code)
+- Apa: panel admin bisa menambah "Ollama / LLM lokal" (format openai, alamat jaringan sendiri, http dan tanpa kunci). Relay yang memanggilnya, sehingga web dan Bot BPJS memakainya tanpa perubahan aplikasi. Cadangan otomatis tidak menyeberang antara lokal dan internet. Compose menambah host-gateway dan meneruskan RELAY_BLOCK_PRIVATE.
+- Kenapa/dasar: permintaan pengguna 4 Desember 2026.
+- Pagar §2: prompt dan larangan diagnosis tidak berubah. Teks percakapan pada pilihan lokal tidak dikirim ke penyedia LLM luar; STT tetap AssemblyAI. Tanpa perubahan skema/RLS.
+- Dampak ke PA: LLM lokal adalah kondisi uji berbeda; catat nama model dan jangan campur dengan hasil LLM lain.
+- Batas: diuji dengan server tiruan; Ollama asli belum dicoba.

@@ -1,0 +1,17 @@
+NASKAH (bukan transkrip acuan). Data fiktif. Rekaman 16: remaja, topik Batuk, kondisi tenang (C0). Naskah = Dialog 1.
+Acuan WER harus dibuat dari audio oleh dua orang, bukan dari naskah ini.
+
+Perawat: Selamat siang, Mas. Ada keluhan apa hari ini?
+Pasien: Siang, Mas. Saya batuk-batuk dari… lima hari lalu, eh, enam hari, Mas. Kalau malam makin parah.
+Perawat: Batuknya berdahak atau kering?
+Pasien: Kering, Mas. Tidak ada dahak. Tapi tenggorokan rasanya gatal dan agak perih.
+Perawat: Ada sesak napas atau nyeri dada?
+Pasien: Tidak sesak, Mas. Nyeri dada juga tidak ada. Cuma capek kalau batuknya lama.
+Perawat: Ada demam atau meriang?
+Pasien: Kemarin sore sempat meriang, tapi saya belum ukur suhu. Hari ini kayaknya sudah tidak.
+Perawat: Sudah minum obat?
+Pasien: Baru minum obat batuk sirup dua kali, kemarin. Hari ini belum minum obat apa-apa.
+Perawat: Di rumah atau kos ada yang merokok?
+Pasien: Ada, Mas. Teman sekamar saya merokok di kamar. Kalau saya sendiri tidak merokok.
+Perawat: Ada riwayat alergi atau asma?
+Pasien: Kalau asma tidak ada. Alergi… saya kurang tahu, Mas.

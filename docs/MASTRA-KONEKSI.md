@@ -6,17 +6,17 @@ Tambahan: [cara mendapatkan kode lokal, screenshot laptop, kontrol terbatas, dan
 
 Daftar pola key, perbedaan provider/agent/harness, dan sumber resmi: [Kompatibilitas agent](AGENT-KOMPATIBILITAS.md). Versi terbaru sudah dibangun ke Docker lokal; belum dipublikasikan ke Fly.
 
-## Untuk pengguna AI Hub
+## Untuk pengguna NAWALA
 
-1. Minta **kode koneksi AI Hub** dari pemilik agent Mastra. Awal kode: `aihub-mastra-v1.`.
+1. Minta **kode koneksi NAWALA** dari pemilik agent Mastra. Awal kode: `aihub-mastra-v1.`.
 2. Buka **Hubungkan Agent**, lalu tempel seluruh kode ke kolom tunggal **API key, token, atau URL agent**. Status **Terbaca: Mastra** muncul. Tidak perlu URL atau key Gemini/OpenAI/Claude terpisah; tidak ada kartu agent terpisah.
 3. Periksa tujuan server yang tampil, lalu tekan **Periksa koneksi Mastra**. Token dikirim ke server tersebut untuk autentikasi dan discovery. Tidak ada percakapan yang dikirim pada tahap ini.
 4. Periksa nama agent, provider, dan model yang dilaporkan server, lalu **Simpan & Hubungkan Agent**.
 5. Pilih agent di Chat. `/skills` memuat kemampuan yang dipublikasikan pemilik server. Model tidak dipilih dari UI: pemilik agent yang mengaturnya.
 
-Identitas/provider adalah deklarasi server, bukan verifikasi independen oleh AI Hub. Jika provider atau model tidak diumumkan, AI Hub tidak menebaknya. Model ditampilkan sebagai “diatur server”. Nama/provider disimpan sebagai label saat koneksi dibuat; hubungkan ulang jika ingin memperbarui label setelah pemilik mengganti konfigurasinya.
+Identitas/provider adalah deklarasi server, bukan verifikasi independen oleh NAWALA. Jika provider atau model tidak diumumkan, NAWALA tidak menebaknya. Model ditampilkan sebagai “diatur server”. Nama/provider disimpan sebagai label saat koneksi dibuat; hubungkan ulang jika ingin memperbarui label setelah pemilik mengganti konfigurasinya.
 
-API key biasa tidak cukup untuk menemukan server Mastra yang berbeda-beda. Kode ini mengemas endpoint, agent ID, dan token sehingga cukup sekali tempel. Ini **format integrasi AI Hub**, bukan API key universal/resmi Mastra dan bukan token platform Mastra yang otomatis kompatibel.
+API key biasa tidak cukup untuk menemukan server Mastra yang berbeda-beda. Kode ini mengemas endpoint, agent ID, dan token sehingga cukup sekali tempel. Ini **format integrasi NAWALA**, bukan API key universal/resmi Mastra dan bukan token platform Mastra yang otomatis kompatibel.
 
 ### Input bertahap: token atau URL juga diterima
 
@@ -26,9 +26,9 @@ Pilihan tambahan mendukung Hermes A2A, Hermes API Server, OpenClaw, dan API Open
 
 ## Untuk pemilik agent: provider tetap bebas
 
-Agent tetap menggunakan provider, model, tools, dan credential yang sudah dikonfigurasi pemiliknya. Key provider tidak diberikan kepada pengguna AI Hub. Pemilik harus menyediakan adapter HTTP di bawah ini; server Mastra tanpa adapter belum kompatibel.
+Agent tetap menggunakan provider, model, tools, dan credential yang sudah dikonfigurasi pemiliknya. Key provider tidak diberikan kepada pengguna NAWALA. Pemilik harus menyediakan adapter HTTP di bawah ini; server Mastra tanpa adapter belum kompatibel.
 
-Implementasi yang bisa dipakai ulang: `mastra-test/src/mastra/connection-adapter.ts` (memakai `@mastra/core/server` dan `zod`). Salin file ini ke proyek Mastra Anda, lalu tambahkan hasil `connectionRoutes(...)` ke `server.apiRoutes` pada instance Mastra. Registrasikan agent yang sudah ada pada `agents` seperti biasa. Jangan mengganti model agent dengan model dari pengguna AI Hub.
+Implementasi yang bisa dipakai ulang: `mastra-test/src/mastra/connection-adapter.ts` (memakai `@mastra/core/server` dan `zod`). Salin file ini ke proyek Mastra Anda, lalu tambahkan hasil `connectionRoutes(...)` ke `server.apiRoutes` pada instance Mastra. Registrasikan agent yang sudah ada pada `agents` seperti biasa. Jangan mengganti model agent dengan model dari pengguna NAWALA.
 
 Contoh konfigurasi (variabel `existingAgent` menunjuk agent Anda yang sudah dibuat):
 
@@ -60,11 +60,11 @@ const routes = connectionRoutes({
 
 Token akses harus acak, minimal 16 karakter (disarankan 32 byte acak), berbeda dari API key provider. Adapter contoh memvalidasi satu token per agent, sehingga menggantinya mencabut semua kode yang memakai token lama. Untuk token per pengguna/expiry/rate limiting, pemilik perlu menambahkan pengelolaan token di server. Contoh ini tidak otomatis menerbitkan akun atau billing.
 
-Adapter tidak memasang memory/storage/tracing. Jika agent Anda memakai fitur tersebut, pemilik wajib menjaga pemisahan sesi dan aturan retensi; protokol ini hanya mengirim riwayat sesi aktif dan **tidak membawa identitas akun AI Hub yang terverifikasi**. Jangan mengikat semua pemanggil ke satu thread memory. Uji dengan data fiktif; koneksi ini adalah Chat umum, bukan jalur dokumentasi pasien.
+Adapter tidak memasang memory/storage/tracing. Jika agent Anda memakai fitur tersebut, pemilik wajib menjaga pemisahan sesi dan aturan retensi; protokol ini hanya mengirim riwayat sesi aktif dan **tidak membawa identitas akun NAWALA yang terverifikasi**. Jangan mengikat semua pemanggil ke satu thread memory. Uji dengan data fiktif; koneksi ini adalah Chat umum, bukan jalur dokumentasi pasien.
 
 ## Membuat kode koneksi
 
-Di checkout AI Hub, isi `.env` lokal `mastra-test` dengan `AI_HUB_AGENT_TOKEN` yang sama seperti server. Jangan commit file tersebut. Dari direktori `mastra-test`, jalankan:
+Di checkout NAWALA, isi `.env` lokal `mastra-test` dengan `AI_HUB_AGENT_TOKEN` yang sama seperti server. Jangan commit file tersebut. Dari direktori `mastra-test`, jalankan:
 
 ```powershell
 node --env-file=.env scripts/connection-code.mjs https://agent.example.com asisten-saya pemilik.connection.txt
@@ -100,9 +100,9 @@ Dari `mastra-test` buat kode:
 node --env-file=.env scripts/connection-code.mjs http://localhost:8090/mastra ai-hub lokal.connection.txt
 ```
 
-Buka AI Hub pada `http://localhost:8090`, tempel kode tersebut. Untuk HP via USB gunakan `adb reverse tcp:8090 tcp:8090` dan origin localhost yang sama. Endpoint localhost merujuk perangkat yang melakukan koneksi; untuk pengguna lain gunakan domain HTTPS yang benar-benar dapat dijangkau, bukan localhost pemilik.
+Buka NAWALA pada `http://localhost:8090`, tempel kode tersebut. Untuk HP via USB gunakan `adb reverse tcp:8090 tcp:8090` dan origin localhost yang sama. Endpoint localhost merujuk perangkat yang melakukan koneksi; untuk pengguna lain gunakan domain HTTPS yang benar-benar dapat dijangkau, bukan localhost pemilik.
 
-Koneksi same-origin menuju server langsung melalui nginx; koneksi server lain memakai relay web/native yang sudah ada. Aturan jaringan relay tetap berlaku, termasuk pemblokiran target privat pada deployment yang mengaktifkannya. Endpoint `/mastra` pada nginx hanya membuka kontrak AI Hub, bukan Studio/API Mastra umum.
+Koneksi same-origin menuju server langsung melalui nginx; koneksi server lain memakai relay web/native yang sudah ada. Aturan jaringan relay tetap berlaku, termasuk pemblokiran target privat pada deployment yang mengaktifkannya. Endpoint `/mastra` pada nginx hanya membuka kontrak NAWALA, bukan Studio/API Mastra umum.
 
 ## Kontrak HTTP agent
 
@@ -123,6 +123,6 @@ Kredensial lama `format: mastra` tetap memakai kontrak BYOK `ai-hub-mastra-v1` d
 
 Validasi otomatis: `npm run typecheck`, `npm test`, `npm run build` dari `mastra-test`, serta `python web/tests/mastra_skills_smoke.py` dari root. Tes memakai fixture tanpa key nyata atau panggilan model berbayar: validasi kode, isolasi identitas, token ditolak, autentikasi discovery/chat, override model ditolak, batas body, penyembunyian error, UI deteksi provider, penyimpanan hanya token, chat tanpa parameter model, dan regresi koneksi lama.
 
-Uji pemilik sebelum dibagikan: jalankan server, buat kode, hubungkan di AI Hub, kirim pesan fiktif, cek `/skills`, mulai sesi baru, lalu rotasi token dan pastikan kode lama ditolak. Ulangi dari perangkat pengguna sesungguhnya. Tes fixture tidak membuktikan akses/kuota provider atau kompatibilitas server pihak ketiga yang belum memasang adapter.
+Uji pemilik sebelum dibagikan: jalankan server, buat kode, hubungkan di NAWALA, kirim pesan fiktif, cek `/skills`, mulai sesi baru, lalu rotasi token dan pastikan kode lama ditolak. Ulangi dari perangkat pengguna sesungguhnya. Tes fixture tidak membuktikan akses/kuota provider atau kompatibilitas server pihak ketiga yang belum memasang adapter.
 
-Dasar API: dokumentasi `@mastra/core` terpasang versi 1.78.0, [custom API routes Mastra](https://mastra.ai/docs/server/custom-api-routes). Format koneksi dan kontrak HTTP pada halaman ini adalah milik AI Hub.
+Dasar API: dokumentasi `@mastra/core` terpasang versi 1.78.0, [custom API routes Mastra](https://mastra.ai/docs/server/custom-api-routes). Format koneksi dan kontrak HTTP pada halaman ini adalah milik NAWALA.

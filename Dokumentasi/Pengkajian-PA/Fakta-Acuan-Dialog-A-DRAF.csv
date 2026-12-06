@@ -1,0 +1,32 @@
+id_fakta,giliran,fakta_acuan_dari_naskah,status
+FA01,A04,Nyeri pada perut bagian atas,Draf; sesuaikan dengan audio aktual
+FA02,A04,Mual,Draf; sesuaikan dengan audio aktual
+FA03,A06,Datang kemarin karena nyeri mengganggu makan menurut pasien,Draf; sesuaikan dengan audio aktual
+FA04,A06,Diminta menginap untuk pemeriksaan lebih lanjut menurut pasien,Draf; sesuaikan dengan audio aktual
+FA05,A08,Nyeri mulai dua hari lalu,Draf; sesuaikan dengan audio aktual
+FA06,A08,Mual mulai kemarin sore,Draf; sesuaikan dengan audio aktual
+FA07,A10,Nyeri terasa perih,Draf; sesuaikan dengan audio aktual
+FA08,A10,Nyeri tidak menjalar,Draf; sesuaikan dengan audio aktual
+FA09,A12,Nyeri hilang timbul,Draf; sesuaikan dengan audio aktual
+FA10,A12,Nyeri lebih perih ketika terlambat makan menurut pasien,Draf; sesuaikan dengan audio aktual
+FA11,A14 dan A36,Skala nyeri kini enam dari sepuluh setelah koreksi dari tujuh,Draf; sesuaikan dengan audio aktual
+FA12,A16 dan A36,Pasien tidak muntah,Draf; sesuaikan dengan audio aktual
+FA13,A18,Pasien tidak merasa demam; bukan hasil pengukuran suhu,Draf; sesuaikan dengan audio aktual
+FA14,A20,Pernah perih serupa sekitar setahun lalu,Draf; sesuaikan dengan audio aktual
+FA15,A20,Pernah diberi tahu memiliki tekanan darah tinggi menurut pasien,Draf; sesuaikan dengan audio aktual
+FA16,A22,Menggunakan obat tekanan darah setiap pagi menurut pasien,Draf; sesuaikan dengan audio aktual
+FA17,A22,Nama obat tidak diingat,Draf; sesuaikan dengan audio aktual
+FA18,A22,Dosis obat tidak diingat,Draf; sesuaikan dengan audio aktual
+FA19,A24,Riwayat alergi obat tidak diketahui,Draf; sesuaikan dengan audio aktual
+FA20,A26,Belum pernah operasi menurut pasien,Draf; sesuaikan dengan audio aktual
+FA21,A26,Pernah dirawat dua tahun lalu,Draf; sesuaikan dengan audio aktual
+FA22,A26,Nama penyakit saat perawatan dahulu tidak diingat,Draf; sesuaikan dengan audio aktual
+FA23,A28,Makan sekitar setengah porsi,Draf; sesuaikan dengan audio aktual
+FA24,A28,Minum seperti biasa menurut pasien,Draf; sesuaikan dengan audio aktual
+FA25,A30,Tidur semalam sekitar empat jam,Draf; sesuaikan dengan audio aktual
+FA26,A30,Tidur terganggu karena perut tidak nyaman menurut pasien,Draf; sesuaikan dengan audio aktual
+FA27,A30,Ke kamar mandi masih dapat sendiri menurut pasien,Draf; sesuaikan dengan audio aktual
+FA28,A32,Buang air kecil seperti biasa menurut pasien,Draf; sesuaikan dengan audio aktual
+FA29,A32,Buang air besar terakhir kemarin,Draf; sesuaikan dengan audio aktual
+FA30,A32,Tidak ada keluhan buang air besar menurut pasien,Draf; sesuaikan dengan audio aktual
+FA31,A34,Pasien khawatir keluhan lama sembuh,Draf; sesuaikan dengan audio aktual

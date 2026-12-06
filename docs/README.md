@@ -1,4 +1,4 @@
-# Indeks Dokumentasi AI Hub
+# Indeks Dokumentasi NAWALA
 
 Diselaraskan **19 Oktober 2026**. Untuk laporan terbaru, buka [progres 2 Try and error sistem.docx](<../Dokumentasi/Progres 2/progres 2 Try and error sistem.docx>). Mulai membaca status aplikasi dari [Progres](Progres.md) dan [Rincian Sistem](RINCIAN-SISTEM.md).
 

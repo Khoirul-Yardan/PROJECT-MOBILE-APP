@@ -1,10 +1,10 @@
-# Dokumentasi Seluruh Sistem AI Hub
+# Dokumentasi Seluruh Sistem NAWALA
 
 **Snapshot kode: 20 Oktober 2026.** Dokumen ini berada di root `PROJECT MOBILE APP` sesuai permintaan pengguna. Isinya menjelaskan implementasi pada checkout lokal, bukan klaim bahwa seluruh fitur sudah lolos uji produksi. Versi dependensi berasal dari manifest proyek; tanda `^` adalah rentang yang diminta, bukan bukti versi SDK yang terpasang di setiap komputer.
 
 ## 1. Tujuan, pengguna, dan batas sistem
 
-AI Hub adalah aplikasi Android hybrid. Flutter menyediakan shell dan kemampuan perangkat; sebagian besar antarmuka menggunakan SPA vanilla JavaScript yang dimuat dalam satu WebView persisten. SPA juga dapat dibuka langsung dari browser untuk pengembangan dan fitur web.
+NAWALA adalah aplikasi Android hybrid. Flutter menyediakan shell dan kemampuan perangkat; sebagian besar antarmuka menggunakan SPA vanilla JavaScript yang dimuat dalam satu WebView persisten. SPA juga dapat dibuka langsung dari browser untuk pengembangan dan fitur web.
 
 Fokus Proyek Akhir D3 PENS Lamongan adalah **otomatisasi dokumentasi percakapan perawat–pasien menggunakan Speech-to-Text dan Large Language Model, sebagai pendukung verifikasi diagnosis oleh dokter**. Fitur chat multi-provider, agent, VPN, SSH, dan computer use merupakan kemampuan pendukung/eksperimen aplikasi, bukan hasil utama evaluasi speech PA.
 
@@ -21,7 +21,7 @@ Android
   Flutter shell + WebView ───────────────┐
   mikrofon / TTS / VPN / SSH / ekspor    │
               ↕ NativeBridge           │
-Browser ───────────────→ SPA AI Hub ←───┘
+Browser ───────────────→ SPA NAWALA ←───┘
                          │
                          ├─ Supabase Auth / Postgres + RLS / Realtime
                          ├─ API provider langsung: Gemini, OpenAI, Claude, dll.
@@ -47,7 +47,7 @@ Supabase adalah backend data utama. Tidak ada backend AI tunggal yang memproses 
 | nginx | Melayani file statis; proxy `/relay/` dan kontrak `/mastra/` | `web/nginx.conf.template` |
 | Relay Node | HTTP agent, proxy AssemblyAI dengan key bersama opsional | `web/relay/server.js` |
 | Supabase | Auth, data akun, sesi/transkrip/dokumen, kredensial dan Realtime | `app/supabase/schema.sql`, `web/public/db.js` |
-| Mastra | Agent Gemini, tools hitung/waktu, adapter koneksi AI Hub, desktop eksplisit | `mastra-test/src/mastra/` |
+| Mastra | Agent Gemini, tools hitung/waktu, adapter koneksi NAWALA, desktop eksplisit | `mastra-test/src/mastra/` |
 | Bridge Windows | Screenshot layar utama, aksi pointer/tombol terbatas | `mastra-test/scripts/desktop_bridge.py` |
 | Admin | Manajemen akun, konfigurasi operasional, metadata, status, audit | `admin/server.js`, `admin/lib/` |
 
@@ -286,9 +286,9 @@ Native secure storage berbeda dari derivasi web tersebut. Jangan memasukkan key 
 | `GOOGLE_API_KEY` | Key model pemilik server contoh | Server Mastra → Google |
 | `AI_HUB_AGENT_TOKEN` | Akses adapter Mastra | Client Chat → server Mastra |
 | `AI_HUB_DESKTOP_TOKEN` | Akses bridge host | Mastra Docker → bridge Windows |
-| `aihub-mastra-v1.…` | Kode AI Hub berisi endpoint, agent ID, token agent | Ditempel pengguna pada Hubungkan Agent |
+| `aihub-mastra-v1.…` | Kode NAWALA berisi endpoint, agent ID, token agent | Ditempel pengguna pada Hubungkan Agent |
 
-Kode koneksi bukan API key universal dari Mastra dan base64url bukan enkripsi. Server pihak lain perlu memasang adapter AI Hub. `mastra-test` contoh memakai `google/gemini-2.5-flash`; provider/model agent lain mengikuti pemilik server. Referensi resmi untuk eksplorasi model: [Mastra model router](https://mastra.ai/models).
+Kode koneksi bukan API key universal dari Mastra dan base64url bukan enkripsi. Server pihak lain perlu memasang adapter NAWALA. `mastra-test` contoh memakai `google/gemini-2.5-flash`; provider/model agent lain mengikuti pemilik server. Referensi resmi untuk eksplorasi model: [Mastra model router](https://mastra.ai/models).
 
 ### 8.2 Kontrak HTTP
 
@@ -301,7 +301,7 @@ Kode koneksi bukan API key universal dari Mastra dan base64url bukan enkripsi. S
 
 URL dari web Docker menambahkan prefix `/mastra`. nginx hanya meneruskan route integrasi yang diizinkan; Studio/API generik tidak dibuka lewat prefix itu. Port Studio 4111 dipublikasikan hanya di loopback laptop. Token kosong tidak membuat endpoint agent menjadi publik.
 
-Adapter membatasi input 256 KiB, maksimal 100 pesan, maksimal 16.000 karakter per pesan. Tools umum adalah `calculate` dan `current_time`. Memory/tracing bersama tidak dipasang pada contoh agar riwayat tetap dimiliki akun AI Hub. Token contoh berlaku per agent, bukan identitas Supabase yang diverifikasi oleh server Mastra; jangan membagikan token desktop pribadi kepada pihak lain.
+Adapter membatasi input 256 KiB, maksimal 100 pesan, maksimal 16.000 karakter per pesan. Tools umum adalah `calculate` dan `current_time`. Memory/tracing bersama tidak dipasang pada contoh agar riwayat tetap dimiliki akun NAWALA. Token contoh berlaku per agent, bukan identitas Supabase yang diverifikasi oleh server Mastra; jangan membagikan token desktop pribadi kepada pihak lain.
 
 ### 8.3 Screenshot dan kontrol desktop
 

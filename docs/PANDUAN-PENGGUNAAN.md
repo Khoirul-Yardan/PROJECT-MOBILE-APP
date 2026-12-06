@@ -1,4 +1,4 @@
-# Panduan Pemakaian AI Hub — dari nol sampai jalan
+# Panduan Pemakaian NAWALA — dari nol sampai jalan
 
 > **Status dokumentasi — 19 Oktober 2026:** Panduan diperbarui untuk tiga modul Bot Hub dan admin sederhana. Keberadaan langkah penggunaan tidak berarti semua skenario telah diuji pada perangkat; batas pembuktian ada di [Progres.md](Progres.md).
 

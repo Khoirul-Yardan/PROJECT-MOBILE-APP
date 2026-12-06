@@ -1,0 +1,124 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Penelitian Pembanding dan Daftar Pustaka</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#243744;margin:0;font-size:11px;line-height:1.5}
+.page{width:210mm;height:297mm;padding:13mm 15mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.kicker{color:#17766b;font-size:9.5px;font-weight:700;letter-spacing:1.5px;margin-bottom:6px}
+h1{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.4px}
+h2{font-size:13.5px;color:#244e57;margin:13px 0 5px}
+p{margin:4px 0}.sub{font-size:10px;color:#5d6e78}
+table{width:100%;border-collapse:collapse;font-size:9.6px;line-height:1.4}
+th{background:#233f50;color:#fff;padding:5px 7px;text-align:left}
+td{padding:6px 7px;border-bottom:1px solid #dbe4e6;vertical-align:top}
+td:first-child{font-weight:700;width:14%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border-radius:8px;padding:9px 11px;border:1px solid #d5e0e3}
+.card h3{margin:0 0 3px;font-size:12px}.card ul{margin:3px 0 0;padding-left:15px}.card li{margin:2px 0}
+.fz{background:#fbf5e8;border-color:#e6d3a3}.fz h3{color:#946b12}
+.ll{background:#e9f3fb;border-color:#b5d3ea}.ll h3{color:#1f5f8f}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.step{border-top:3px solid #237b6b;padding-top:5px}.step b{color:#237b6b}
+.note{border-left:4px solid #c99b3b;background:#fbf5e8;padding:7px 11px;margin:9px 0;font-size:10.3px}
+.ok{border-left:4px solid #237b6b;background:#eaf4f0;padding:7px 11px;margin:9px 0}
+.ref{margin:7px 0;padding-left:22px;text-indent:-22px;font-size:10px;line-height:1.45}
+.ref .lk{display:block;text-indent:0;font-size:9.2px;color:#1f5f8f;word-break:break-all}
+.ref .ak{color:#237b6b;font-weight:700}
+footer{position:absolute;bottom:8mm;left:15mm;right:15mm;border-top:1px solid #cfd9df;padding-top:5px;display:flex;justify-content:space-between;font-size:8.5px;color:#647680}
+</style><body>
+
+<section class="page">
+<div class="kicker">TINJAUAN PUSTAKA · NAWALA</div>
+<h1>Penelitian pembanding untuk koreksi hasil STT: apa yang dikerjakan, mengapa, dan yang belum terjawab</h1>
+<p class="sub">Setiap pustaka di dokumen ini sudah dibuka dan dicek ke sumber aslinya (abstrak, tabel hasil, DOI, tautan unduh) pada 17 November 2026. Angka dikutip dari tabel makalah, bukan dari ringkasan pihak ketiga.</p>
+
+<h2>1. Empat penelitian yang dijadikan acuan</h2>
+<table>
+<tr><th>Penelitian</th><th>Apa yang dikerjakan</th><th>Mengapa dikerjakan</th><th>Hasil terverifikasi</th><th>Batasnya bagi PA ini</th></tr>
+<tr><td>A. Wang dkk. 2021 [1]<br>Microsoft</td><td>Model koreksi ejaan neural ringan di atas keluaran ASR <i>transducer</i>, dibantu daftar konteks (misal nama kontak).</td><td>ASR sulit mengenali kata yang bergantung konteks dan baru diketahui saat dipakai; melatih ulang ASR tiap kali tidak praktis.</td><td>WER 30,4% → 16,1% pada <b>set nama</b> (turun 47%). Pada <b>set umum</b> justru naik 13,4% → 13,7%.</td><td>Butuh pelatihan; bukan bahasa Indonesia, bukan domain kesehatan; kata yang benar ikut sedikit rusak di set umum.</td></tr>
+<tr><td>B. Naderi dkk. 2024 [2]<br>Idiap</td><td>ChatGPT mengoreksi transkrip Whisper lewat <i>prompt</i>; skor keyakinan ASR dipakai menyaring agar kata yang sudah benar tidak diubah.</td><td>LLM bisa memanfaatkan konteks, tetapi mengoreksi tanpa kendali berisiko merusak transkrip yang sudah akurat.</td><td>LibriSpeech dev-clean, WER: Tiny 8,51 → 6,65; Medium 4,12 → 3,50; <b>Large V3 3,11 → 3,34 (memburuk)</b>.</td><td>Bahasa Inggris, buku audio, bukan percakapan; tanpa pembanding fuzzy; model ASR yang kuat justru dirugikan.</td></tr>
+<tr><td>C. Li dkk. 2024 [3]<br>NICT/NTU</td><td>LLM multibahasa (Qwen1.5-7B) di-<i>fine-tune</i> untuk mengoreksi 1-best dari 5 sistem ASR, 20 bahasa.</td><td>Masukan N-best lambat atau tidak selalu tersedia; 1-best lebih umum dan praktis.</td><td>Indonesia, CER: MMS 8,60 → 3,97; Whisper v3 4,28 → 2,11; tetapi <b>OWSM 7,62 → 8,60 (memburuk)</b>.</td><td>Memakai <i>fine-tuning</i> (700 kalimat per bahasa), bukan sekadar <i>prompt</i>; kalimat baca, bukan percakapan kesehatan.</td></tr>
+<tr><td>D. Chen dkk. 2023 [4]<br>NTU dkk.</td><td>Benchmark HyPoradise: 334 ribu pasangan hipotesis N-best dan transkrip acuan untuk koreksi generatif berbasis LLM.</td><td>Menguji apakah LLM dapat meniru manusia yang memakai konteks bahasa saat suara bising.</td><td>Koreksi LLM mengungguli <i>reranking</i> N-best, bahkan dapat memulihkan kata yang tidak ada di daftar N-best.</td><td>Memerlukan N-best; AssemblyAI di NAWALA memberi 1-best sehingga tidak langsung berlaku.</td></tr>
+</table>
+<p class="sub">Dasar fuzzy: Navarro (2001) [5] adalah kajian pustaka tentang pencocokan string dengan toleransi kesalahan (jarak edit). Ini landasan teori, bukan penelitian yang membandingkan hasil koreksi STT.</p>
+
+<h2>2. Yang dipelajari dari tiap penelitian</h2>
+<div class="two">
+ <div class="card fz"><h3>Dari A: kamus konteks dan risiko koreksi berlebih</h3>
+  <ul><li>Daftar konteks (nama) terbukti memperbaiki kata khusus. Padanan tanpa pelatihan di PA ini: <b>kamus istilah kesehatan + fuzzy matching</b>.</li>
+  <li>Koreksi yang agresif sedikit merugikan teks umum (13,4 → 13,7). Maka <b>kata benar yang dirusak</b> harus diukur.</li></ul></div>
+ <div class="card ll"><h3>Dari B, C, D: LLM efektif tetapi tidak selalu</h3>
+  <ul><li>LLM membantu ASR yang lemah, merugikan ASR yang kuat (B: Large V3; C: OWSM). Hasilnya <b>bergantung pada kualitas STT awal</b>.</li>
+  <li>Cukup 1-best (C), sesuai keluaran AssemblyAI. Koreksi LLM layak dicoba untuk bahasa Indonesia (C, aksara Latin).</li></ul></div>
+</div>
+
+<footer><span>NAWALA · Penelitian pembanding</span><span>17 November 2026 · 1 / 3</span></footer>
+</section>
+
+<section class="page">
+<div class="kicker">TINJAUAN PUSTAKA · NAWALA</div>
+<h1 style="font-size:21px">3. Dari pembanding ke pilihan fuzzy dan LLM</h1>
+<table>
+<tr><th>Pertimbangan PA</th><th>Neural CSC (A)</th><th>LLM (B, C, D)</th><th>Fuzzy + kamus (dasar [1][5])</th></tr>
+<tr><td>Data latih</td><td>Perlu pasangan teks STT–acuan</td><td>B: cukup <i>prompt</i>. C: perlu <i>fine-tuning</i></td><td>Tidak perlu; cukup kamus dan ambang</td></tr>
+<tr><td>Dapat diaudit</td><td>Kotak hitam</td><td>Hasil bisa berbeda tiap panggilan</td><td>Tiap penggantian dapat ditelusuri</td></tr>
+<tr><td>Memakai konteks kalimat</td><td>Hanya daftar konteks</td><td>Ya</td><td>Tidak, hanya kemiripan kata</td></tr>
+<tr><td>Risiko merusak</td><td>Ada (A, set umum)</td><td>Ada (B, C)</td><td>Ada bila ambang terlalu longgar; harus diukur</td></tr>
+<tr><td>Kesiapan data PA</td><td>Korpus belum ada</td><td>Siap dengan <i>prompt</i></td><td>Siap</td></tr>
+</table>
+<div class="ok"><b>Alasan memilih keduanya.</b> A menunjukkan koreksi pasca-ASR bermanfaat tetapi menuntut data latih yang belum ada. B dan C menunjukkan LLM murah dipasang tetapi hasilnya naik-turun. Maka PA ini memakai dua metode tanpa pelatihan yang prinsipnya berbeda, <b>fuzzy (kemiripan bentuk, transparan)</b> dan <b>LLM (konteks kalimat, fleksibel)</b>, pada keluaran STT yang sama, sehingga manfaat konteks dan risikonya dapat dipisahkan dan diukur.</div>
+<p class="sub">Pemilihan ini merupakan penalaran desain dari pustaka di atas. Dalam penelusuran saya belum menemukan studi yang membandingkan fuzzy matching dan LLM langsung untuk koreksi ASR; itu bukan bukti tidak ada, sehingga klaim kebaruan global sebaiknya tidak dibuat.</p>
+
+<h2>4. Celah yang dapat diisi PA ini</h2>
+<div class="three">
+ <div class="step"><b>① Domain dan bahasa</b><p>A, B, D berbahasa Inggris dan umum; C mencakup bahasa Indonesia tetapi berupa kalimat baca multibahasa. Percakapan perawat–pasien berbahasa Indonesia (logat, istilah kesehatan, disfluensi) belum diuji.</p></div>
+ <div class="step"><b>② Pembanding langsung</b><p>Tidak ada pembandingan fuzzy vs LLM pada masukan identik. PA ini mengujinya dengan tiga kondisi: tanpa koreksi, fuzzy, LLM.</p></div>
+ <div class="step"><b>③ Ukuran risiko klinis</b><p>Semua studi memakai WER/CER. Keutuhan angka, negasi, dan kata benar yang dirusak (relevan untuk dokumentasi kesehatan) belum menjadi ukuran utama.</p></div>
+</div>
+<div class="three" style="margin-top:9px">
+ <div class="step"><b>④ Ketergantungan pada STT</b><p>B dan C menunjukkan LLM merugikan STT yang kuat. Apakah AssemblyAI pada rekaman perawat–pasien termasuk yang dirugikan perlu diuji, bukan diasumsikan.</p></div>
+ <div class="step"><b>⑤ Konsistensi antarpanggilan</b><p>Variasi hasil LLM pada masukan sama tidak menjadi fokus studi di atas. PA ini mencatat tiga panggilan per rekaman.</p></div>
+ <div class="step"><b>⑥ Kendali kata yakin</b><p>B menyaring koreksi memakai skor keyakinan. Penerapannya pada pipeline AssemblyAI belum dikerjakan; kandidat penelitian lanjutan.</p></div>
+</div>
+
+<h2>5. Arah lanjutan (di luar cakupan uji awal)</h2>
+<p>(a) Gabungan fuzzy lalu LLM; (b) LLM dengan penyaring keyakinan seperti B; (c) neural CSC seperti A setelah korpus perawat–pasien cukup; (d) pembanding <i>regex</i>, exact matching, dan CSC (versi sederhana) sudah diuji pada tiga rekaman (laporan 18 November 2026); yang belum diuji adalah CSC versi penuh serta regex dan exact dengan aturan yang lebih lengkap.</p>
+<div class="note"><b>Batas klaim.</b> Dokumen ini meringkas pustaka, bukan hasil pengujian PA. Uji awal masih 3 rekaman; keunggulan fuzzy atau LLM belum dapat dinyatakan. Transkrip asli tetap disimpan berdampingan dengan hasil koreksi dan ditinjau perawat.</div>
+
+<footer><span>NAWALA · Penelitian pembanding</span><span>17 November 2026 · 2 / 3</span></footer>
+</section>
+
+<section class="page">
+<div class="kicker">TINJAUAN PUSTAKA · NAWALA</div>
+<h1 style="font-size:21px">Daftar Pustaka</h1>
+<p class="sub">Semua dapat dicari lewat judul atau DOI dan diunduh gratis tanpa login (tautan PDF sudah diuji terbuka pada 17 November 2026). Akses: arXiv dan ISCA Archive terbuka; salinan [5] berada di laman penulisnya.</p>
+
+<div class="ref">[1] Wang, X., Liu, Y., Zhao, S., &amp; Li, J. (2021). A Light-Weight Contextual Spelling Correction Model for Customizing Transducer-Based Speech Recognition Systems. <i>Proc. Interspeech 2021</i>, 1982–1986. DOI: 10.21437/Interspeech.2021-379
+ <span class="lk"><span class="ak">PDF gratis:</span> https://arxiv.org/pdf/2108.07493 · <span class="ak">Arsip resmi:</span> https://www.isca-archive.org/interspeech_2021/wang21q_interspeech.html</span></div>
+
+<div class="ref">[2] Naderi, M., Hermann, E., Nanchen, A., Hovsepyan, S., &amp; Magimai.-Doss, M. (2024). Towards interfacing large language models with ASR systems using confidence measures and prompting. <i>Proc. Interspeech 2024</i>, 2980–2984. DOI: 10.21437/Interspeech.2024-989
+ <span class="lk"><span class="ak">PDF gratis:</span> https://arxiv.org/pdf/2407.21414 (arXiv:2407.21414)</span></div>
+
+<div class="ref">[3] Li, S., Chen, C., Kwok, C. Y., Chu, C., Chng, E. S., &amp; Kawai, H. (2024). Investigating ASR Error Correction with Large Language Model and Multilingual 1-best Hypotheses. <i>Proc. Interspeech 2024</i>, 1315–1319. DOI: 10.21437/Interspeech.2024-368
+ <span class="lk"><span class="ak">PDF gratis:</span> https://www.isca-archive.org/interspeech_2024/li24h_interspeech.pdf</span></div>
+
+<div class="ref">[4] Chen, C., Hu, Y., Yang, C.-H. H., Siniscalchi, S. M., Chen, P.-Y., &amp; Chng, E. S. (2023). HyPoradise: An Open Baseline for Generative Speech Recognition with Large Language Models. <i>Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track</i>. DOI: 10.48550/arXiv.2309.15701
+ <span class="lk"><span class="ak">PDF gratis:</span> https://arxiv.org/pdf/2309.15701</span></div>
+
+<div class="ref">[5] Navarro, G. (2001). A Guided Tour to Approximate String Matching. <i>ACM Computing Surveys, 33</i>(1), 31–88. DOI: 10.1145/375360.375365
+ <span class="lk"><span class="ak">PDF gratis (laman penulis):</span> https://users.dcc.uchile.cl/~gnavarro/ps/acmcs01.1.pdf</span></div>
+
+<h2>Catatan verifikasi terhadap dokumen sebelumnya</h2>
+<p class="sub">Pengecekan ke makalah asli menemukan beberapa hal yang perlu dibetulkan di <i>Alasan-Fuzzy-dan-LLM-Ringkas.pdf</i>:</p>
+<table>
+<tr><th>Klaim lama</th><th>Hasil pengecekan</th></tr>
+<tr><td>Wang 2021: WER 30,4% → 16,1%</td><td>Benar, tetapi hanya pada <b>set nama</b>; pada set umum WER naik 13,4% → 13,7%.</td></tr>
+<tr><td>Li 2024: CER Indonesia 4,28% → 2,11%</td><td>Benar, tetapi hanya untuk <b>Whisper v3</b>. Pada OWSM v3.1 justru memburuk (7,62 → 8,60).</td></tr>
+<tr><td>Li 2024 dipakai sebagai dasar "LLM tanpa pelatihan ulang"</td><td>Makalah itu <b>melakukan <i>fine-tuning</i></b> Qwen1.5-7B (700 kalimat per bahasa). Dasar "cukup <i>prompt</i>" adalah Naderi 2024 [2].</td></tr>
+<tr><td>Naderi 2024: Tiny 8,51 → 6,65; Large V3 3,11 → 3,34</td><td>Benar (LibriSpeech dev-clean, gpt-3.5-turbo-1106, bahasa Inggris).</td></tr>
+<tr><td>Motivasi A dan B</td><td>Sekarang dikutip dari abstrak masing-masing makalah (lihat tabel bagian 1).</td></tr>
+</table>
+
+<footer><span>NAWALA · Penelitian pembanding</span><span>17 November 2026 · 3 / 3</span></footer>
+</section>
+</body></html>

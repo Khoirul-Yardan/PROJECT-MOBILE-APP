@@ -485,3 +485,6 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Admin (area Claude) diubah: menu tinggal Maintenance, Basis pengetahuan RAG, Status. Tabel baru `rag_documents` di `schema-admin.sql` (belum dijalankan di Supabase).
 - Untuk Codex (web): `web/tests/admin_smoke.py` bagian browser masih mengharapkan menu lama (Dashboard, Akun pengguna, dst.) dan gagal; sesuaikan ke tiga menu. Bagian API masih lulus.
 - Untuk Codex (web, setelah pengguna menjalankan SQL): `web/public/rag.js` membaca `rag_documents` (active) lewat `sb` dan menggabungkannya dengan `SEED_DOCS` (field: title, scope, body->text, keywords, source); gagal baca = pakai seed saja (RAG tidak boleh menghalangi chat). Dart `bpjs_rag.dart` kembar: pembaruan perlu keputusan terpisah karena menyentuh kondisi eksperimen PA.
+
+## 2026-12-04 — Claude Code -> Codex: menu admin berubah (K-046)
+- Menu: Dashboard, Akun pengguna, Maintenance, Pengumuman, RAG, Kunci API, Pemakaian AI, Audit log, Status. `web/tests/admin_smoke.py` bagian browser masih mengharapkan Profil pengguna dan Sesi Bot BPJS yang tetap tersembunyi; mohon disesuaikan. Status: menunggu.

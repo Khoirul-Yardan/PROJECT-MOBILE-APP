@@ -1,0 +1,6 @@
+﻿status,segmen,acuan_asumsi_belum_diverifikasi,hipotesis_STT_asli,S,D,I,N,WER_persen
+ILUSTRASI_BUKAN_HASIL_PA,1,Apa keluhan Anda hari ini,APA KALUHAN ANDA HARIINI,2,1,0,5,60.0
+ILUSTRASI_BUKAN_HASIL_PA,2,Saya sakit kepala sejak dua hari saya tidak demam,SAYA SAKIT KAPALA SIJAK DUAHARI SAYA TIDAK DEMAM,3,1,0,9,44.444444
+ILUSTRASI_BUKAN_HASIL_PA,3,Apakah Anda merasa mual,APAKA ANDA MARASA MUAL,2,0,0,4,50.0
+ILUSTRASI_BUKAN_HASIL_PA,4,Tidak mual saya belum minum obat,TIDAK MUAL SAYA BELUM MINAMOBA,1,1,0,6,33.333333
+ILUSTRASI_BUKAN_HASIL_PA,GABUNGAN,Apa keluhan Anda hari ini Saya sakit kepala sejak dua hari saya tidak demam Apakah Anda merasa mual Tidak mual saya belum minum obat,APA KALUHAN ANDA HARIINI SAYA SAKIT KAPALA SIJAK DUAHARI SAYA TIDAK DEMAM APAKA ANDA MARASA MUAL TIDAK MUAL SAYA BELUM MINAMOBA,8,3,0,24,45.833333

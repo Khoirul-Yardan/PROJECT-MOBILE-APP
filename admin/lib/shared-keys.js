@@ -13,11 +13,72 @@ const ENDPOINTS = {
   anthropic: 'https://api.anthropic.com/v1/messages',
 };
 
+// LLM di jaringan sendiri (mis. Ollama): boleh http dan tanpa kunci.
+const LOCAL_HOST = /^(localhost|127\.[\d.]+|10\.[\d.]+|192\.168\.[\d.]+|172\.(1[6-9]|2\d|3[01])\.[\d.]+|host\.docker\.internal|ollama)$/;
+export const isLocal = (url) => { try { return LOCAL_HOST.test(new URL(url).hostname); } catch { return false; } };
+
 export function encrypt(text, secret = SECRET) {
   const iv = crypto.randomBytes(12);
   const c = crypto.createCipheriv('aes-256-gcm', crypto.createHash('sha256').update(secret).digest(), iv);
   const data = Buffer.concat([c.update(text, 'utf8'), c.final()]);
   return [iv, c.getAuthTag(), data].map((b) => b.toString('base64')).join('.');
+}
+
+export function decrypt(value, secret = SECRET) {
+  const [iv, tag, data] = value.split('.').map((p) => Buffer.from(p, 'base64'));
+  const d = crypto.createDecipheriv('aes-256-gcm', crypto.createHash('sha256').update(secret).digest(), iv);
+  d.setAuthTag(tag);
+  return Buffer.concat([d.update(data), d.final()]).toString('utf8');
+}
+
+// Permintaan baca saja (daftar model/transkrip): tidak memakai kuota dan tidak
+// mengirim isi apa pun. Hanya membuktikan kunci diterima, bukan saldo cukup.
+export function testRequest(row, secret) {
+  const base = String(row.endpoint || '').replace(/\/+$/, '');
+  if (row.format === 'assemblyai') return { url: 'https://api.assemblyai.com/v2/transcript?limit=1', headers: { authorization: secret } };
+  if (row.format === 'gemini') return { url: `${base}/${row.model}`, headers: { 'x-goog-api-key': secret } };
+  if (row.format === 'anthropic') return { url: base.replace(/\/messages$/, '/models'), headers: { 'x-api-key': secret, 'anthropic-version': '2023-06-01' } };
+  return { url: base.replace(/\/chat\/completions$/, '/models'), headers: { authorization: `Bearer ${secret}` } };
+}
+
+// Isi balasan penyedia tidak diteruskan: bisa memuat potongan kunci.
+export function testResult(status) {
+  if (status >= 200 && status < 300) return { ok: true, message: 'Kunci diterima penyedia. Sisa saldo/kuota tidak ikut diperiksa.' };
+  if (status === 401 || status === 403) return { ok: false, message: `Kunci ditolak penyedia (${status}).` };
+  if (status === 429) return { ok: false, message: 'Kuota atau batas laju sedang habis (429).' };
+  if (status === 404) return { ok: false, message: 'Alamat atau model tidak ditemukan (404). Periksa model; layanan kompatibel OpenAI tertentu tidak bisa dites.' };
+  return { ok: false, message: `Penyedia menjawab ${status}.` };
+}
+
+async function testKey(row) {
+  let secret;
+  try { secret = decrypt(row.encrypted_key); }
+  catch { return { ok: false, message: 'Kunci tidak bisa dibuka: SHARED_KEY_SECRET berbeda. Isi ulang kunci.' }; }
+  const { url, headers } = testRequest(row, secret);
+  try {
+    const res = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(15000) });
+    await res.body?.cancel();
+    return testResult(res.status);
+  } catch { return { ok: false, message: 'Penyedia tidak bisa dihubungi dari server admin.' }; }
+}
+
+// Pemakaian 7 hari: hanya angka per pengguna per kunci, tanpa isi percakapan.
+export async function usageReport() {
+  const since = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+  const [usage, keys, users] = await Promise.all([
+    sb.list('shared_ai_usage', { filters: [`day=gte.${since}`], order: 'day.desc,used.desc', limit: 1000 }),
+    sb.list(TABLE, { select: 'id,label,format,daily_limit', limit: 100 }),
+    sb.listUsers(1, 1000),
+  ]);
+  const key = new Map(keys.rows.map((r) => [r.id, r]));
+  const email = new Map((users.users || []).map((u) => [u.id, u.email]));
+  return {
+    today: new Date().toISOString().slice(0, 10),
+    rows: usage.rows.map((r) => ({
+      day: r.day, used: r.used, email: email.get(r.user_id) || r.user_id,
+      label: key.get(r.key_id)?.label || '(terhapus)', limit: key.get(r.key_id)?.daily_limit ?? null,
+    })),
+  };
 }
 
 const bad = (error, status = 400) => ({ status, body: { error } });
@@ -31,7 +92,8 @@ function clean(body, current) {
   if (!row.label || row.label.length > 60) return { error: 'Nama wajib diisi (maksimal 60 karakter)' };
   if (!(row.format in ENDPOINTS)) return { error: 'Jenis penyedia tidak dikenal' };
   row.endpoint = row.format === 'assemblyai' ? '' : row.endpoint || ENDPOINTS[row.format];
-  if (row.endpoint && !/^https:\/\/\S+$/.test(row.endpoint)) return { error: 'Alamat API harus https://' };
+  const local = row.format === 'openai' && isLocal(row.endpoint);
+  if (row.endpoint && !(local ? /^https?:\/\/\S+$/ : /^https:\/\/\S+$/).test(row.endpoint)) return { error: 'Alamat API harus https:// (http hanya untuk LLM lokal)' };
   row.model = row.format === 'assemblyai' ? '' : String(row.model || '').replace(/^models\//, '');
   if (row.format !== 'assemblyai' && !/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(row.model)) return { error: 'Model wajib diisi, mis. gemini-2.5-flash' };
   const limit = row.daily_limit ?? 50;
@@ -42,7 +104,7 @@ function clean(body, current) {
   return { row };
 }
 
-export async function keysApi(method, id, body) {
+export async function keysApi(method, id, body, action) {
   if (SECRET.length < 16) return bad('SHARED_KEY_SECRET (minimal 16 karakter) belum diisi di server admin', 503);
   if (method === 'GET' && !id) {
     const { rows } = await sb.list(TABLE, { order: 'created_at', limit: 100 });
@@ -50,13 +112,21 @@ export async function keysApi(method, id, body) {
   }
   const fields = Object.keys(body || {}).filter((f) => f !== 'key').concat(body?.key ? ['key'] : []);
   if (method === 'POST' && !id) {
-    if (!String(body.key || '').trim()) return bad('Kunci API wajib diisi');
+    if (!String(body.key || '').trim()) {
+      if (!isLocal(body.endpoint)) return bad('Kunci API wajib diisi');
+      body = { ...body, key: 'lokal' };
+    }
     const { row, error } = clean(body, { active: true });
     if (error) return bad(error);
     const saved = await sb.insert(TABLE, row);
     return { status: 201, body: visible(saved), audit: 'create', target: saved.id, fields };
   }
   if (id && !/^[0-9a-f-]{36}$/i.test(id)) return bad('ID tidak valid');
+  if (method === 'POST' && id && action === 'test') {
+    const row = (await sb.list(TABLE, { filters: [`id=eq.${id}`], limit: 1 })).rows[0];
+    if (!row) return bad('Data tidak ditemukan', 404);
+    return { status: 200, body: await testKey(row), audit: 'test', target: id, fields: [] };
+  }
   if (method === 'PATCH' && id) {
     const current = (await sb.list(TABLE, { filters: [`id=eq.${id}`], limit: 1 })).rows[0];
     if (!current) return bad('Data tidak ditemukan', 404);
