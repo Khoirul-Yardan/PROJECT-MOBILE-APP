@@ -38,6 +38,8 @@
   ["menyusun analisa data DS DO", ["seed-ds-do","seed-format-askep"]],
   ["pasien meralat lamanya keluhan, yang dipakai yang mana", ["seed-catat-fakta"]],
   ["pemeriksaan head to toe ada di lembar mana", ["seed-format-askep"]],
+  ["bagaimana cara berbicara dengan pasien yang tenggorokan sakit", ["seed-komunikasi-pasien"]],
+  ["apa saja isi menu dokumentasi dan riwayat", ["seed-dokumentasi-nawala"]],
   ["harga tiket kereta ke Surabaya", []],
   ["buatkan puisi tentang hujan", []]
  ]

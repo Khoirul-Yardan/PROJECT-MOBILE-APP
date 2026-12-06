@@ -646,11 +646,8 @@ export default async function render(root) {
       const action = requestEntry.format === 'mastra-agent' ? extractAgentAction(reply) : { text: reply, route: null };
       list.push({ text: action.text, fromMe: false, ragSources: rag.sources, ragProfile: rag.profile?.name });
       saveMessage(requestEntry.id, requestEntry.label, sessionId, 'assistant', action.text);
-      if (action.route) {
-        setTimeout(() => {
-          if (disposed || entry?.id !== requestEntry.id) return;
-          navigate(action.route);
-        }, 1200);
+      if (action.route && !disposed && entry?.id === requestEntry.id) {
+        navigate(action.route);
       }
     } catch (e) {
       list.push({ text: e.message, fromMe: false, isError: true });
@@ -678,6 +675,10 @@ export default async function render(root) {
     });
   }
 
+  // Jangan biarkan tombol Kirim mencuri fokus dari textarea di HP, supaya
+  // keyboard tidak turun dulu dan membatalkan/menunda ketukan kirim.
+  sendEl.addEventListener('pointerdown', (e) => e.preventDefault());
+  sendEl.addEventListener('mousedown', (e) => e.preventDefault());
   sendEl.onclick = send;
   inputEl.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) {

@@ -8,7 +8,7 @@ export const menus = {
   chat: { rute: '/chat', arti: 'Chat dengan agent/AI' },
   riwayat: { rute: '/history', arti: 'Riwayat percakapan' },
   bot: { rute: '/bots', arti: 'Daftar bot, termasuk Bot BPJS dan Anamnesis Terpandu' },
-  tinjau_bpjs: { rute: '/bpjs', arti: 'Tinjau hasil Bot BPJS (transkrip dan dokumentasi)' },
+  tinjau_bpjs: { rute: '/bpjs', arti: 'Dokumentasi & Riwayat (hasil Bot BPJS, Anamnesis Terpandu, Papan Komunikasi)' },
   papan_komunikasi: { rute: '/papan-komunikasi', arti: 'Papan komunikasi' },
   vpn: { rute: '/vpn', arti: 'VPN' },
   terminal: { rute: '/terminal', arti: 'Terminal' },
@@ -75,7 +75,7 @@ export function navigationMarker(result: { toolResults?: Step['toolResults']; st
 // adalah nama/alias satu menu; kalimat bebas tetap diserahkan ke agent.
 const aliases: Record<MenuId, string[]> = {
   beranda: ['beranda', 'home', 'halaman utama'], chat: ['chat', 'obrolan'], riwayat: ['riwayat', 'riwayat chat', 'history'],
-  bot: ['bot', 'bots', 'bot bpjs', 'anamnesis', 'anamnesis terpandu'], tinjau_bpjs: ['tinjau bpjs', 'review bpjs', 'hasil bpjs'],
+  bot: ['bot', 'bots', 'bot bpjs', 'anamnesis', 'anamnesis terpandu'], tinjau_bpjs: ['tinjau bpjs', 'review bpjs', 'hasil bpjs', 'dokumentasi', 'dokumentasi dan riwayat', 'dokumentasi & riwayat', 'riwayat bpjs'],
   papan_komunikasi: ['papan komunikasi', 'papan'], vpn: ['vpn'], terminal: ['terminal'],
   pengaturan: ['pengaturan', 'settings', 'setting'], profil: ['profil', 'akun', 'akun saya'],
   kunci_api: ['kunci api', 'api key', 'koneksi agent', 'provider'], aktivitas: ['aktivitas'],

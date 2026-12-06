@@ -30,7 +30,7 @@
   [
    "seed-soap",
    "seed-catat-fakta",
-   "seed-obat-alergi"
+   "seed-format-askep"
   ]
  ],
  [
@@ -61,15 +61,16 @@
   "apakah AI boleh menentukan diagnosa",
   [
    "seed-batas-ai",
-   "seed-soap",
-   "seed-ttv"
+   "seed-dokumentasi-nawala",
+   "seed-soap"
   ]
  ],
  [
   "pasien batuk berdahak sudah tiga minggu, apa yang perlu ditanyakan",
   [
    "seed-napas",
-   "seed-demam"
+   "seed-demam",
+   "seed-dokumentasi-nawala"
   ]
  ],
  [
@@ -102,8 +103,7 @@
  [
   "bagian apa saja di format asuhan keperawatan",
   [
-   "seed-format-askep",
-   "seed-soap"
+   "seed-format-askep"
   ]
  ],
  [
@@ -220,6 +220,19 @@
   "pemeriksaan head to toe ada di lembar mana",
   [
    "seed-format-askep"
+  ]
+ ],
+ [
+  "bagaimana cara berbicara dengan pasien yang tenggorokan sakit",
+  [
+   "seed-komunikasi-pasien"
+  ]
+ ],
+ [
+  "apa saja isi menu dokumentasi dan riwayat",
+  [
+   "seed-dokumentasi-nawala",
+   "seed-istilah"
   ]
  ],
  [

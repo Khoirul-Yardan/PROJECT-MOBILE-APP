@@ -126,6 +126,20 @@ Nilai di luar rentang atau perubahan mendadak dilaporkan sesuai protokol ruangan
     text: `Urutan: data awal (No. RM, ruang, tanggal); identitas pasien dan penanggung jawab; riwayat kesehatan (keluhan utama, penyakit sekarang, dahulu, keluarga); pola kebiasaan sebelum dan saat masuk rumah sakit (kebersihan diri, aktivitas, nutrisi, eliminasi, istirahat tidur); pemeriksaan fisik dan head to toe; terapi obat; pemeriksaan penunjang; analisa data; diagnosa keperawatan; perencanaan; tindakan; evaluasi SOAP. NAWALA hanya mengisi bagian yang diucapkan dalam percakapan; sisanya diisi perawat.`,
   },
   {
+    id: 'seed-komunikasi-pasien', scope: 'perawat',
+    keywords: 'komunikasi berbicara bicara suara serak tenggorokan nyeri menelan papan tulis isyarat tertutup terapeutik',
+    source: 'Ringkasan panduan komunikasi terapeutik keperawatan untuk NAWALA.',
+    title: 'Komunikasi dengan pasien yang sulit atau nyeri berbicara',
+    text: `Saat pasien mengalami nyeri tenggorokan, suara serak, batuk berat, atau sesak saat berbicara: (1) anjurkan pasien berbicara seperlunya saja agar iritasi atau kelelahan tidak bertambah; (2) sediakan media alternatif seperti kertas dan pulpen, papan tulis kecil, atau Papan Komunikasi di NAWALA; (3) utamakan pertanyaan tertutup yang bisa dijawab singkat (ya/tidak, anggukan/gelengan, atau tunjuk skala angka); (4) berbicara dengan pelan, jelas, dan beri jeda agar pasien tidak terburu-buru. Tetap catat jawaban singkat atau isyarat pasien apa adanya sebagai laporan pasien.`,
+  },
+  {
+    id: 'seed-dokumentasi-nawala', scope: 'perawat',
+    keywords: 'dokumentasi riwayat menu bpjs anamnesis papan komunikasi ekspor pdf edit transkrip status siap dikirim',
+    source: 'Panduan sistem NAWALA (menu Dokumentasi & Riwayat /bpjs).',
+    title: 'Dokumentasi & Riwayat di NAWALA (fleksibel sesuai kebutuhan)',
+    text: `Menu Dokumentasi & Riwayat (/bpjs, dapat dibuka lewat Bot Hub atau Pengaturan) menghimpun catatan dari tiga sumber: Bot BPJS (rekaman percakapan perawat-pasien), Anamnesis Terpandu (sesi tanya-jawab terstruktur), dan Papan Komunikasi (pilihan sentuhan pasien). Di dalamnya perawat dapat: melihat transkrip asli berdampingan dengan ringkasan dan format pengkajian AI; memeriksa asal tiap data (ucapan pasien, STT, AI, atau sentuhan); menyunting draf sebelum dibagikan; mengekspor teks atau laporan PDF; serta menandai status Siap Dikirim atau Sudah Dikirim. AI membantu menyusun atau merapikan catatan secara fleksibel sesuai kebutuhan perawat, bukan menetapkan diagnosis.`,
+  },
+  {
     id: 'seed-baca-dokumentasi', scope: 'dokter',
     keywords: 'baca tinjau ringkasan transkrip dokter',
     source: 'Aturan proyek NAWALA.',

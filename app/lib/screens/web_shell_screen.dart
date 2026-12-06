@@ -65,7 +65,7 @@ class _WebShellScreenState extends State<WebShellScreen> {
           },
         ),
       )
-      ..loadRequest(Uri.parse(WebHubConfig.baseUrl));
+      ..loadRequest(Uri.parse(WebHubConfig.initialUrl));
   }
 
   FlutterTts? _tts;
