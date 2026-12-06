@@ -9,6 +9,7 @@ import { MEDICAL_SYSTEM_PROMPT } from '../providers.js';
 import { skillsFor, providerSkills } from '../skills.js';
 import { showChatProgress } from '../chat-progress.js';
 import { ragForMessage, listProfiles, getPrefs, setEnabled, setActive } from '../rag.js';
+import { activeMcpTools, callMcpTool } from '../mcp.js';
 import { extractAgentAction, looksLikeTranscript, chooseTranscriptAction } from '../agent-actions.js';
 
 // Telegram-style skill commands: type "/" as the first character, or tap
@@ -29,6 +30,7 @@ const shared = {
   session: new Map(), // entry.id -> open session id
   inflight: new Map(), // entry.id -> Promise of the reply being fetched
   startedAt: new Map(), // Waktu asli dipertahankan saat pengguna berpindah menu.
+  aborts: new Map(), // entry.id -> { cancelled: boolean }
   lastEntryId: null,
 };
 
@@ -133,7 +135,10 @@ export default async function render(root) {
     modelEl.hidden = !entry || NO_MODEL_FORMATS.has(entry.format) || ['mastra-agent', 'openclaw-http'].includes(entry.format);
     if (entry) modelEl.querySelector('.current-model').textContent = modelLabel(entry);
     modelEl.disabled = sending;
-    sendEl.disabled = sending || !entry;
+    sendEl.disabled = !entry;
+    sendEl.innerHTML = sending ? '&#9632;' : '&#8594;';
+    sendEl.setAttribute('aria-label', sending ? 'Hentikan jawaban' : 'Kirim pesan');
+    sendEl.title = sending ? 'Hentikan' : 'Kirim';
     skillBtnEl.disabled = sending || !entry;
     newSessionEl.disabled = sending || !entry;
     pickerEl.querySelectorAll('button').forEach((b) => { b.disabled = sending; });
@@ -517,6 +522,7 @@ export default async function render(root) {
     if (sending) clearProgress = showChatProgress(messagesEl, {
       provider: entry.label,
       startedAt: shared.startedAt.get(entry.id) ?? Date.now(),
+      onStop: () => stopInflight(entry),
     });
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
@@ -555,9 +561,48 @@ export default async function render(root) {
         if (loaded === false) break;
         const own = providerSkills(target).map((s) => s.cmd);
         const remote = (agentSkillsByEntry.get(target.id) || []).map((s) => `/${s.name}`);
-        list.push({ text: [...own, ...remote].length
-          ? `Kemampuan ${target.label}: ${[...own, ...remote].join(', ')}. Pilih lewat tombol /. Tools agent dipilih oleh agent berdasarkan permintaan.`
-          : `Tidak ada tools tambahan yang terhubung untuk model/endpoint ${target.label} ini. Perintah umum tetap tersedia.`, fromMe: false, local: true });
+        const common = ['/ringkas', '/jelaskan', '/terjemah', '/mcp'];
+        const mcpCount = (await activeMcpTools()).length;
+        const parts = [];
+        if (own.length) parts.push(`Bawaan ${target.label}: ${own.join(', ')}`);
+        if (remote.length) parts.push(`Tool agent: ${remote.join(', ')}`);
+        parts.push(`Perintah umum: ${common.join(', ')}`);
+        if (mcpCount) parts.push(`MCP aktif: ${mcpCount} tool (ketik /mcp untuk daftar)`);
+        list.push({ text: `${parts.join('\n')}\n\nKetuk tombol "/" untuk memilih perintah.`, fromMe: false, local: true });
+        break;
+      }
+      case '/mcp': {
+        if (!arg) {
+          const mcpTools = await activeMcpTools();
+          list.push({
+            text: mcpTools.length
+              ? `Tool MCP aktif:\n${mcpTools.map((t) => `• ${t.name} (${t.serverName})${t.description ? ` — ${t.description}` : ''}`).join('\n')}\n\nPakai: /mcp <nama_tool> {"key":"value"}`
+              : 'Belum ada tool MCP yang aktif. Hubungkan server MCP di menu Lainnya → Server MCP.',
+            fromMe: false,
+            local: true,
+          });
+          break;
+        }
+        const sp = arg.indexOf(' ');
+        const toolName = sp === -1 ? arg : arg.slice(0, sp).trim();
+        const rawArgs = sp === -1 ? '' : arg.slice(sp + 1).trim();
+        let parsedArgs = {};
+        if (rawArgs) {
+          try { parsedArgs = JSON.parse(rawArgs); }
+          catch { parsedArgs = { input: rawArgs, query: rawArgs }; }
+        }
+        try {
+          const res = await callMcpTool(toolName, parsedArgs);
+          list.push({ text: `[MCP · ${res.server} · ${toolName}]\n${res.text}`, fromMe: false, isError: res.isError, local: true });
+        } catch (err) {
+          list.push({ text: err.message || String(err), fromMe: false, isError: true });
+        }
+        break;
+      }
+      case '/ringkas':
+      case '/jelaskan':
+      case '/terjemah': {
+        list.push({ text: `Pakai: ${cmd} <teks atau topik>`, fromMe: false, isError: true });
         break;
       }
       default: {
@@ -589,7 +634,18 @@ export default async function render(root) {
     }
     inputEl.value = '';
 
-    // Only our own 3 meta-commands get intercepted locally — anything else
+    const promptTemplates = {
+      '/ringkas': (a) => `Ringkas teks berikut menjadi poin-poin inti yang jelas:\n\n${a}`,
+      '/jelaskan': (a) => `Jelaskan topik berikut dengan bahasa yang sederhana dan mudah dipahami:\n\n${a}`,
+      '/terjemah': (a) => `Terjemahkan teks berikut (jika bahasa Inggris ke Indonesia, jika bahasa Indonesia ke Inggris) secara alami:\n\n${a}`,
+    };
+    const matchedTemplate = Object.keys(promptTemplates).find((k) => text.startsWith(`${k} `));
+    if (matchedTemplate) {
+      const arg = text.slice(matchedTemplate.length + 1).trim();
+      if (arg) text = promptTemplates[matchedTemplate](arg);
+    }
+
+    // Only our own meta-commands get intercepted locally — anything else
     // starting with "/" (including an agent-skill command like "/web ..."
     // inserted from the palette above) is just sent through as the message
     // text as-is. The agent reads it in plain language and decides on its
@@ -606,6 +662,8 @@ export default async function render(root) {
     messagesByEntry.set(entry.id, list);
     list.push({ text, fromMe: true });
     sending = true;
+    const cancelState = { cancelled: false };
+    shared.aborts.set(requestEntry.id, cancelState);
     shared.startedAt.set(requestEntry.id, Date.now());
     updateModel();
     renderMessages();
@@ -622,12 +680,13 @@ export default async function render(root) {
       const asked = history.filter((m) => m.role === 'user');
       const ragQuery = text.split(/\s+/).length < 6 && asked.length > 1 ? `${asked[asked.length - 2].text} ${text}` : text;
       const rag = await ragForMessage(ragQuery);
+      if (cancelState.cancelled) return;
       const systemText = [rag.system, systemPrompt].filter(Boolean).join('\n\n');
       const reply = await sendChat(
         requestEntry,
         systemText ? [{ role: 'system', text: systemText }, ...history] : history,
         { tools: activeTools(requestEntry), onModelChange(result) {
-          if (disposed) return;
+          if (disposed || cancelState.cancelled) return;
           updateModel();
           if (result.changed) {
             noticeEl.hidden = false;
@@ -637,11 +696,12 @@ export default async function render(root) {
           }
         },
         onSlotChange(newSlotLabel) {
-          if (disposed) return;
+          if (disposed || cancelState.cancelled) return;
           noticeEl.hidden = false;
           noticeEl.textContent = `Kunci sebelumnya kena limit — otomatis dialihkan ke kunci "${newSlotLabel}".`;
         } }
       );
+      if (cancelState.cancelled) return;
       // Penanda navigasi agent Mastra dibuang dari teks, lalu halaman dibuka bila rutenya diizinkan.
       const action = requestEntry.format === 'mastra-agent' ? extractAgentAction(reply) : { text: reply, route: null };
       list.push({ text: action.text, fromMe: false, ragSources: rag.sources, ragProfile: rag.profile?.name });
@@ -650,25 +710,45 @@ export default async function render(root) {
         navigate(action.route);
       }
     } catch (e) {
-      list.push({ text: e.message, fromMe: false, isError: true });
+      if (!cancelState.cancelled) list.push({ text: e.message, fromMe: false, isError: true });
     } finally {
-      shared.inflight.delete(requestEntry.id);
-      shared.startedAt.delete(requestEntry.id);
+      if (!cancelState.cancelled) {
+        shared.inflight.delete(requestEntry.id);
+        shared.startedAt.delete(requestEntry.id);
+        shared.aborts.delete(requestEntry.id);
+      }
     }
     })();
     shared.inflight.set(requestEntry.id, task);
-    watchInflight(requestEntry);
+    watchInflight(requestEntry, cancelState);
+  }
+
+  function stopInflight(target = entry) {
+    if (!target) return;
+    const cancelState = shared.aborts.get(target.id);
+    if (cancelState) cancelState.cancelled = true;
+    shared.inflight.delete(target.id);
+    shared.startedAt.delete(target.id);
+    shared.aborts.delete(target.id);
+    if (entry?.id === target.id) {
+      sending = false;
+      const list = messagesByEntry.get(target.id) || [];
+      list.push({ text: 'Permintaan dihentikan.', fromMe: false, local: true });
+      messagesByEntry.set(target.id, list);
+      updateModel();
+      renderMessages();
+    }
   }
 
   /** Re-renders once the reply for `target` arrives, but only if this view
    * instance is still alive and still showing that provider. A view opened
    * mid-request attaches here too, so the answer appears without retyping. */
-  function watchInflight(target) {
+  function watchInflight(target, cancelState = shared.aborts.get(target.id)) {
     const task = shared.inflight.get(target.id);
     if (!task) return;
     sending = true;
     task.finally(() => {
-      if (disposed || entry?.id !== target.id) return;
+      if (disposed || entry?.id !== target.id || cancelState?.cancelled) return;
       sending = false;
       updateModel();
       renderMessages();
@@ -679,7 +759,7 @@ export default async function render(root) {
   // keyboard tidak turun dulu dan membatalkan/menunda ketukan kirim.
   sendEl.addEventListener('pointerdown', (e) => e.preventDefault());
   sendEl.addEventListener('mousedown', (e) => e.preventDefault());
-  sendEl.onclick = send;
+  sendEl.onclick = () => { if (sending) stopInflight(); else send(); };
   inputEl.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer: coarse)').matches) {
       e.preventDefault();

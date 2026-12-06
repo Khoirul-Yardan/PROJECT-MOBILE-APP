@@ -14,6 +14,7 @@
 export const BUILTIN_PROFILES = [
   {
     id: 'perawat',
+    mode: 'medis',
     name: 'Perawat',
     description: 'Dokumentasi keperawatan, anamnesis, SOAP, SBAR, dan istilah.',
     persona:
@@ -24,12 +25,22 @@ export const BUILTIN_PROFILES = [
   },
   {
     id: 'dokter',
+    mode: 'medis',
     name: 'Dokter',
     description: 'Gaya ringkasan untuk peninjau dokumentasi: inti dulu, hal yang belum lengkap ditandai.',
     persona:
       'Pengguna sedang meninjau dokumentasi percakapan perawat-pasien. Mulai dengan ringkasan satu-dua kalimat, '
       + 'lalu poin temuan yang dilaporkan pasien, lalu daftar informasi yang belum lengkap. '
       + 'Gunakan istilah klinis yang lazim. Pisahkan jelas apa yang dikatakan pasien dari apa yang bukan.',
+  },
+  {
+    id: 'umum',
+    mode: 'umum',
+    name: 'Umum',
+    description: 'Asisten serbaguna untuk ringkasan, penjelasan, penulisan, dan produktivitas harian.',
+    persona:
+      'Pengguna memakai NAWALA dalam mode umum. Jawab jelas, ringkas, dan langsung ke inti pertanyaan. '
+      + 'Bantu meringkas, menjelaskan konsep, menerjemahkan, atau menyusun tulisan tanpa memaksakan format medis atau keperawatan.',
   },
 ];
 

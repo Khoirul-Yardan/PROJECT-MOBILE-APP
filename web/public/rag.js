@@ -1,24 +1,31 @@
 // Status RAG di perangkat. Sumbernya tetap (rag-seed.js) dan pengguna hanya
 // memilih peran (K-035), jadi tidak ada unggahan atau penyimpanan dokumen.
 // Hanya potongan relevan yang ikut ke provider AI pilihan pengguna saat chat.
+// Mode 'umum' dan 'medis' dipisah agar rujukan umum dan klinis tidak bercampur.
 import { sb } from './db.js';
 import { BUILTIN_PROFILES, search, buildSystemText } from './rag-core.js';
 import { SEED_DOCS } from './rag-seed.js';
+import { cachedWorkspaceMode } from './workspace-mode.js';
 
-const SHARED = 'all'; // dokumen untuk semua peran
-const DEFAULT_PREFS = { enabled: true, active: 'perawat' };
+const SHARED = 'all'; // dokumen untuk semua peran medis
 
 async function prefsKey() {
   const { data } = await sb.auth.getSession();
   return `nawala.rag.${data.session?.user?.id ?? 'anon'}`;
 }
 
+function profilesForCurrentMode() {
+  const mode = cachedWorkspaceMode();
+  return BUILTIN_PROFILES.filter((p) => p.mode === mode);
+}
+
 export async function getPrefs() {
+  const allowed = profilesForCurrentMode();
+  const defaultActive = allowed[0]?.id || 'perawat';
   let raw = null;
   try { raw = JSON.parse(localStorage.getItem(await prefsKey()) || 'null'); } catch { /* pakai bawaan */ }
-  const p = { ...DEFAULT_PREFS, ...(raw && typeof raw === 'object' ? raw : {}) };
-  // Pilihan lama (Umum/Pasien/profil buatan sendiri) tidak ada lagi.
-  if (!BUILTIN_PROFILES.some((x) => x.id === p.active)) p.active = DEFAULT_PREFS.active;
+  const p = { enabled: true, active: defaultActive, ...(raw && typeof raw === 'object' ? raw : {}) };
+  if (!allowed.some((x) => x.id === p.active)) p.active = defaultActive;
   return { enabled: !!p.enabled, active: p.active };
 }
 
@@ -27,7 +34,7 @@ async function savePrefs(p) {
 }
 
 export async function listProfiles() {
-  return BUILTIN_PROFILES;
+  return profilesForCurrentMode();
 }
 
 export async function activeProfile() {
@@ -43,8 +50,9 @@ export async function setEnabled(enabled) {
   return savePrefs({ ...(await getPrefs()), enabled: !!enabled });
 }
 
-/** Dokumen yang berlaku untuk peran: miliknya sendiri + yang dibagi ke semua. */
+/** Dokumen yang berlaku untuk peran: umum terpisah penuh dari medis. */
 export function docsForProfile(profileId) {
+  if (profileId === 'umum') return SEED_DOCS.filter((d) => d.scope === 'umum');
   return SEED_DOCS.filter((d) => d.scope === SHARED || d.scope === profileId);
 }
 

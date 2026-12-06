@@ -204,7 +204,7 @@
 :root[data-theme="minimal"] .module-card .card-action { width:auto; padding:0; border:0; background:none; color:var(--accent); }
 /* Pratinjau memperlihatkan susunan, bukan hanya palet. */
 .theme-preview[data-theme="nawala"] { background:var(--bg); }
-.theme-preview[data-theme="nawala"] .preview-heading { width:28px; height:28px; font-size:0; background:url('assets/nawala-emblem.png') center/contain no-repeat; }
+.theme-preview[data-theme="nawala"] .preview-heading { width:28px; height:28px; font-size:0; background:url('assets/nawala-emblem.png?v=2') center/contain no-repeat; }
 .theme-preview[data-theme="nawala"] :is(.preview-card,.preview-nav) { width:100%; border-radius:0; border-width:1px 0; box-shadow:none; }
 .theme-preview[data-theme="nawala"] .preview-card { background:#443129; border:0; border-radius:12px 12px 26px 12px; }
 .theme-preview[data-theme="nawala"] .preview-card i { background:white; }

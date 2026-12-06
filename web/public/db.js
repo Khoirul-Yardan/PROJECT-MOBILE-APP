@@ -16,7 +16,8 @@ export function onAuthChange(handler) {
   return () => data.subscription.unsubscribe();
 }
 
-export const signUpWithEmail = (email, password) => sb.auth.signUp({ email, password });
+export const signUpWithEmail = (email, password, metadata) =>
+  sb.auth.signUp({ email, password, ...(metadata ? { options: { data: metadata } } : {}) });
 export const signInWithEmail = (email, password) =>
   sb.auth.signInWithPassword({ email, password });
 export const signOut = () => sb.auth.signOut();

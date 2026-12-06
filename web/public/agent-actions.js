@@ -18,6 +18,7 @@ const MENUS = {
   '/settings/apikeys': 'Kunci API dan koneksi agent',
   '/settings/activity': 'Aktivitas akun',
   '/settings/rag': 'Basis pengetahuan (RAG)',
+  '/settings/mcp': 'Server MCP',
 };
 
 const MARKER = /\s*\[\[aihub-buka:([^\]\s]{1,80})\]\]\s*/g;

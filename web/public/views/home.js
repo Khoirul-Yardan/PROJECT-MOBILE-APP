@@ -1,85 +1,173 @@
-﻿import { h, icon, escapeHtml, initial, logoSvg } from '../ui.js';
-import { currentUser, myProfile, fetchActivity, watchActivity } from '../db.js';
-import { listRegisteredProviders } from '../ai.js';
+import { h, icon, escapeHtml, initial, logoSvg } from '../ui.js';
+import { currentUser, myProfile, fetchNurseBpjsSessions, watchBpjsSessions } from '../db.js';
+import { listConversations } from '../chat-history.js';
+import { Native } from '../bridge.js';
 import { navigate } from '../router.js';
-import { illustration } from '../illustrations.js';
+import { getWorkspaceMode } from '../workspace-mode.js';
+
+const STATUS_LABEL = {
+  recording: 'Merekam',
+  processing: 'Diproses',
+  siap_dikirim: 'Siap Dikirim',
+  terkirim: 'Sudah Dikirim',
+};
+
+function fmtTime(iso) {
+  return new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
 
 export default async function render(root) {
   const [user, profile] = await Promise.all([currentUser(), myProfile()]);
-  const name = profile?.display_name || user?.email?.split('@')[0] || 'Explorer';
+  const mode = getWorkspaceMode(user);
+  const name = profile?.display_name || user?.email?.split('@')[0] || 'Pengguna';
   const hour = new Date().getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
+
   const el = h(`
     <div class="page home-page">
       <div class="topbar">
-        <h1 class="home-brand">${logoSvg(48)}<span><span class="wordmark">NAWALA</span><span class="home-brand-sub">Beranda</span></span></h1>
+        <h1 class="home-brand">${logoSvg(48)}<span><span class="wordmark">NAWALA</span><span class="home-brand-sub">${mode === 'umum' ? 'Mode Umum' : 'Mode Medis / RS'}</span></span></h1>
         <div class="row" style="gap:6px;">
           <button class="icon-button" data-go="/settings/activity" aria-label="Lihat aktivitas">${icon('bell')}</button>
           <button class="avatar" data-go="/settings/profile" aria-label="Buka profil">${escapeHtml(initial(name))}</button>
         </div>
       </div>
       <section class="home-greeting">
-        <div><p class="greeting-line">${greeting},</p><h2>${escapeHtml(name)}</h2>
-        <p class="muted small">Ruang untuk ide dan pekerjaanmu.</p></div>
+        <div>
+          <p class="greeting-line">${greeting},</p>
+          <h2>${escapeHtml(name)}</h2>
+          <p class="muted small">${mode === 'umum' ? 'Tanya jawab, cari ide, dan lanjutkan obrolan AI Anda di satu tempat.' : 'Rekam percakapan perawat-pasien, rapikan jadi draf dokumentasi, lalu tinjau sebelum dibagikan.'}</p>
+        </div>
       </section>
-      <div class="collection-heading"><h2>Ruang kerjamu</h2><span class="collection-note">Pilih, buka, mulai.</span></div>
-      <div class="module-grid">
-        <button class="card tappable module-card" data-go="/settings/apikeys">
-          ${illustration('providers')}<span class="module-mark" aria-hidden="true">${icon('layers')}</span>
-          <div class="card-copy"><h3>Asisten AI</h3><p id="provider-count">Memuat...</p></div>
-          <span class="card-action">Kelola provider <span aria-hidden="true">↗</span></span>
-        </button>
-        <button class="card tappable module-card" data-go="/chat">
-          ${illustration('chat')}<span class="module-mark" aria-hidden="true">${icon('chat')}</span>
-          <div class="card-copy"><h3>Chat AI</h3><p>Diskusi dan kembangkan ide</p></div>
-          <span class="card-action">Mulai chat <span aria-hidden="true">↗</span></span>
-        </button>
-        <button class="card tappable module-card" data-go="/bots">
-          ${illustration('bot')}<span class="module-mark" aria-hidden="true">${icon('bot')}</span>
-          <div class="card-copy"><h3>Bot Hub</h3><p>Bantuan untuk tugas harian</p></div>
-          <span class="card-action">Jelajahi bot <span aria-hidden="true">↗</span></span>
-        </button>
-        <button class="card tappable module-card" data-go="/vpn">
-          ${illustration('vpn')}<span class="module-mark" aria-hidden="true">${icon('shield')}</span>
-          <div class="card-copy"><h3>Koneksi VPN</h3><p>Atur server dan koneksimu</p></div>
-          <span class="card-action">Kelola koneksi <span aria-hidden="true">↗</span></span>
-        </button>
+      <div id="home-overview" class="row" style="gap:10px;margin-bottom:18px;"></div>
+      <div class="collection-heading"><h2>${mode === 'umum' ? 'Mulai cepat' : 'Mulai dokumentasi'}</h2><span class="collection-note">${mode === 'umum' ? 'Langsung tanya AI.' : 'Pilih cara mencatat pasien.'}</span></div>
+      <div id="home-actions" style="display:grid;gap:10px;margin-bottom:22px;"></div>
+      <div class="row-between">
+        <h2 class="section-title" style="margin:0;">${mode === 'umum' ? 'Obrolan AI terakhir' : 'Dokumentasi pasien terbaru'}</h2>
+        <button class="btn-text" data-go="${mode === 'umum' ? '/history' : '/bpjs'}">Lihat semua</button>
       </div>
-      <div class="row-between" style="margin-top:22px;">
-        <h2 class="section-title" style="margin:0;">Aktivitas terbaru</h2>
-        <button class="btn-text" data-go="/settings/activity">Lihat semua</button>
-      </div>
-      <div id="recent-activity" aria-live="polite"><p class="muted small">Memuat aktivitas...</p></div>
-      <button class="card tappable chat-cta" data-go="/chat">
-        <div class="row"><span class="feature-icon tone-blue">${icon('chat')}</span><div><h3>Ada ide hari ini?</h3><p>Mulai percakapan dengan asisten AI pilihanmu.</p></div></div>
-        <span class="cta-label">Mulai chat &rarr;</span>
-      </button>
+      <div id="home-recent" aria-live="polite"><p class="muted small">Memuat...</p></div>
     </div>`);
   root.appendChild(el);
   el.querySelectorAll('[data-go]').forEach((button) => {
     button.onclick = () => navigate(button.dataset.go);
   });
-  const registered = await listRegisteredProviders();
-  el.querySelector('#provider-count').textContent =
-    registered.length === 0 ? 'Hubungkan provider & agent' : `${registered.length} asisten terhubung`;
 
+  const overviewEl = el.querySelector('#home-overview');
+  const actionsEl = el.querySelector('#home-actions');
+  const recentEl = el.querySelector('#home-recent');
   let disposed = false;
-  async function refreshActivity() {
-    const rows = await fetchActivity();
+
+  if (mode === 'umum') {
+    const startChat = h(`
+      <button type="button" class="card tappable row" style="text-align:left;justify-content:space-between;">
+        <div class="row"><span class="feature-icon tone-blue">${icon('chat')}</span><div><strong>Mulai Chat Baru</strong><p class="muted small" style="margin:2px 0 0;">Tanya jawab atau diskusi ide dengan AI.</p></div></div>
+        <span aria-hidden="true">→</span>
+      </button>`);
+    startChat.onclick = () => navigate('/chat');
+    actionsEl.appendChild(startChat);
+
+    const convs = await listConversations().catch(() => []);
     if (disposed) return;
-    const list = el.querySelector('#recent-activity');
-    list.replaceChildren();
-    if (!rows.length) {
-      list.appendChild(h('<div class="empty-state">Belum ada aktivitas. Mulai chat atau atur provider AI pertamamu.</div>'));
+
+    overviewEl.innerHTML = `
+      <button type="button" class="card tappable grow" data-ov="/history" style="text-align:left;padding:14px;">
+        <strong style="display:block;font-size:13px;">Obrolan tersimpan</strong>
+        <span class="muted small" style="display:block;margin-top:2px;">Riwayat diskusi AI Anda</span>
+        <strong style="display:block;font-size:20px;margin-top:8px;">${convs.length} obrolan</strong>
+      </button>
+      <button type="button" class="card tappable grow" data-ov="/chat" style="text-align:left;padding:14px;">
+        <strong style="display:block;font-size:13px;">Asisten AI</strong>
+        <span class="muted small" style="display:block;margin-top:2px;">Siap menjawab pertanyaan</span>
+        <strong style="display:block;font-size:15px;margin-top:10px;">Buka Chat ↗</strong>
+      </button>`;
+    overviewEl.querySelectorAll('[data-ov]').forEach((b) => { b.onclick = () => navigate(b.dataset.ov); });
+
+    recentEl.replaceChildren();
+    if (!convs.length) {
+      recentEl.appendChild(h('<div class="empty-state">Belum ada obrolan. Ketuk "Mulai Chat Baru" untuk memulai.</div>'));
+    } else {
+      for (const c of convs.slice(0, 3)) {
+        const item = h(`
+          <button type="button" class="card tappable row" style="width:100%;text-align:left;margin-top:8px;">
+            <span class="feature-icon tone-blue">${icon('chat')}</span>
+            <div class="grow">
+              <strong style="display:block;">${escapeHtml(c.label)}</strong>
+              <span class="muted small">${escapeHtml((c.lastMessage || '').slice(0, 70))}</span>
+            </div>
+            <span class="muted small">${escapeHtml(fmtTime(c.lastAt))}</span>
+          </button>`);
+        item.onclick = () => navigate(`/chat?provider=${encodeURIComponent(c.id)}&session=${encodeURIComponent(c.sessionId)}`);
+        recentEl.appendChild(item);
+      }
+    }
+    return { dispose() { disposed = true; } };
+  }
+
+  // Mode Tenaga Medis / RS
+  const quickBpjs = h(`
+    <button type="button" class="card tappable row" style="text-align:left;justify-content:space-between;">
+      <div class="row"><span class="feature-icon tone-blue">${icon('bot')}</span><div><strong>Rekam Percakapan Pasien (Bot BPJS)</strong><p class="muted small" style="margin:2px 0 0;">Rekam obrolan perawat &amp; pasien; sistem otomatis merapikan draf dokumentasi.</p></div></div>
+      <span aria-hidden="true">→</span>
+    </button>`);
+  quickBpjs.onclick = () => Native.openBotBpjs();
+
+  const quickRow = h(`
+    <div class="row" style="gap:10px;">
+      <button type="button" class="card tappable grow" id="quick-anamnesis" style="text-align:left;padding:12px 14px;">
+        <strong>Anamnesis Terpandu</strong>
+        <p class="muted small" style="margin:2px 0 0;">Panduan tanya-jawab keluhan lewat suara</p>
+      </button>
+      <button type="button" class="card tappable grow" id="quick-papan" style="text-align:left;padding:12px 14px;">
+        <strong>Papan Komunikasi Pasien</strong>
+        <p class="muted small" style="margin:2px 0 0;">Pasien sentuh keluhan jika sulit bicara</p>
+      </button>
+    </div>`);
+  quickRow.querySelector('#quick-anamnesis').onclick = () => Native.openAnamnesisTerpandu();
+  quickRow.querySelector('#quick-papan').onclick = () => navigate('/papan-komunikasi');
+  actionsEl.append(quickBpjs, quickRow);
+
+  async function refreshMedis() {
+    const sessions = await fetchNurseBpjsSessions().catch(() => []);
+    if (disposed) return;
+    const readyCount = sessions.filter((s) => s.status === 'siap_dikirim').length;
+    const sentCount = sessions.filter((s) => s.status === 'terkirim').length;
+    overviewEl.innerHTML = `
+      <button type="button" class="card tappable grow" data-ov="/bpjs" style="text-align:left;padding:14px;">
+        <strong style="display:block;font-size:13px;">Dokumentasi siap dikirim</strong>
+        <span class="muted small" style="display:block;margin-top:2px;">Sudah dirapikan, menunggu dicek atau dibagikan</span>
+        <strong style="display:block;font-size:20px;margin-top:8px;">${readyCount} sesi</strong>
+      </button>
+      <button type="button" class="card tappable grow" data-ov="/bpjs" style="text-align:left;padding:14px;">
+        <strong style="display:block;font-size:13px;">Dokumentasi sudah dikirim</strong>
+        <span class="muted small" style="display:block;margin-top:2px;">Catatan pasien yang sudah selesai dibagikan</span>
+        <strong style="display:block;font-size:20px;margin-top:8px;">${sentCount} sesi</strong>
+      </button>`;
+    overviewEl.querySelectorAll('[data-ov]').forEach((b) => { b.onclick = () => navigate(b.dataset.ov); });
+
+    recentEl.replaceChildren();
+    if (!sessions.length) {
+      recentEl.appendChild(h('<div class="empty-state">Belum ada dokumentasi sesi. Ketuk "Mulai Rekam (Bot BPJS)" untuk memulai.</div>'));
       return;
     }
-    for (const row of rows.slice(0, 3)) {
-      const mark = row.category === 'VPN' ? 'shield' : row.category === 'AI' ? 'chat' : 'document';
-      const tone = row.category === 'VPN' ? 'tone-green' : 'tone-blue';
-      list.appendChild(h(`<div class="row activity-row"><span class="feature-icon ${tone}">${icon(mark)}</span><div class="grow"><strong>${escapeHtml(row.title)}</strong><time>${escapeHtml(new Date(row.created_at).toLocaleString('id-ID', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }))}</time></div></div>`));
+    for (const s of sessions.slice(0, 3)) {
+      const label = STATUS_LABEL[s.status] || s.status || 'Sesi';
+      const tone = s.status === 'terkirim' ? 'pill--ok' : 'pill--warn';
+      const item = h(`
+        <button type="button" class="card tappable row" style="width:100%;text-align:left;margin-top:8px;">
+          <span class="feature-icon">${icon('document')}</span>
+          <div class="grow">
+            <strong style="display:block;">Pasien: ${escapeHtml(s.pasien_nama || '-')}</strong>
+            <span class="muted small">Tujuan: ${escapeHtml(s.dokter_nama || 'Dokter')} · ${escapeHtml(fmtTime(s.created_at))}</span>
+          </div>
+          <span class="pill ${tone}">${escapeHtml(label)}</span>
+        </button>`);
+      item.onclick = () => navigate('/bpjs');
+      recentEl.appendChild(item);
     }
   }
-  await refreshActivity();
-  const unwatch = watchActivity(() => refreshActivity());
+
+  await refreshMedis();
+  const unwatch = watchBpjsSessions(() => refreshMedis());
   return { dispose() { disposed = true; unwatch(); } };
 }

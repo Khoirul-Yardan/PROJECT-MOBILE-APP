@@ -54,7 +54,7 @@ export function initial(name) {
 
 // Nama helper dipertahankan agar pemanggil lama tetap kompatibel.
 export function logoSvg(size = 44) {
-  return `<img class="brand-emblem" src="assets/nawala-emblem.png" width="${size}" height="${size}" alt="Logo NAWALA" />`;
+  return `<img class="brand-emblem" src="assets/nawala-emblem.png?v=2" width="${size}" height="${size}" alt="Logo NAWALA" />`;
 }
 
 export function escapeHtml(value) {

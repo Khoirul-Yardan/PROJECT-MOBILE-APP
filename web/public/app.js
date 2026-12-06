@@ -21,6 +21,7 @@ import apikeys from './views/apikeys.js';
 import addApiKey from './views/add-api-key.js';
 import activity from './views/activity.js';
 import rag from './views/rag.js';
+import mcpView from './views/mcp.js';
 import bpjsReview from './views/bpjs-review.js';
 import papanKomunikasi, { patientView } from './views/papan-komunikasi.js';
 
@@ -57,6 +58,7 @@ route('/settings/apikeys', guard(apikeys));
 route('/settings/add-api-key', guard(addApiKey));
 route('/settings/activity', guard(activity));
 route('/settings/rag', guard(rag));
+route('/settings/mcp', guard(mcpView));
 route('/bpjs', guard(bpjsReview));
 route('/papan-komunikasi', guard(papanKomunikasi));
 // Tautan pasien/keluarga: sengaja tanpa guard (tanpa login).

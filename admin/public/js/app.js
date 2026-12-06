@@ -46,7 +46,7 @@ function renderShell() {
   disposeShell();
   const shell = h(`<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Navigasi admin">
     <button class="btn btn-sm menu-toggle" id="close-menu" style="margin-bottom:14px">${icon('menu')} Tutup menu</button>
-    <div class="brand"><img src="/nawala-emblem.png" alt="" width="34" height="34" style="object-fit:contain"><div>NAWALA<small>PANEL ADMIN</small></div></div>
+    <div class="brand"><img src="/nawala-emblem.png?v=2" alt="" width="34" height="34" style="object-fit:contain"><div>NAWALA<small>PANEL ADMIN</small></div></div>
     <nav class="nav">${NAV.map((g) => `<div class="nav-group">${esc(g.group)}</div>${g.items.map(([href, label, ic]) => `<a href="${href}" data-href="${href}">${icon(ic)}<span>${esc(label)}</span></a>`).join('')}`).join('')}</nav>
     <div class="sidebar-foot"><div class="small muted" style="margin-bottom:8px">Masuk sebagai <b>${esc(me.user)}</b></div>
       <button class="btn btn-sm" id="logout">${icon('out')} Keluar</button></div>

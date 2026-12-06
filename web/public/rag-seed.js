@@ -154,4 +154,25 @@ Isi dokumentasi adalah laporan pasien dan hasil ekstraksi otomatis dari percakap
     title: 'Daftar periksa kelengkapan anamnesis untuk peninjau',
     text: `Periksa apakah ada: keluhan utama; onset dan durasi; sifat dan lokasi; skala nyeri bila ada nyeri; gejala penyerta; faktor memperberat dan meringankan; riwayat penyakit dahulu; alergi; obat yang sedang dikonsumsi; riwayat keluarga; kebiasaan; tanda vital. Butir yang tidak ada di transkrip sebaiknya ditandai "tidak terdokumentasi", bukan dianggap negatif.`,
   },
+  {
+    id: 'seed-umum-ringkas', scope: 'umum',
+    keywords: 'ringkas rangkuman catatan poin inti dokumen bacaan',
+    source: 'Panduan penggunaan umum NAWALA.',
+    title: 'Cara meringkas dan menyusun catatan di NAWALA',
+    text: `Untuk meringkas teks atau catatan panjang: (1) mulai dari inti atau kesimpulan utama dalam 1-2 kalimat; (2) lanjutkan dengan poin-poin penting yang berurutan; (3) cantumkan tindak lanjut atau pertanyaan terbuka bila ada. Anda juga bisa memakai perintah /ringkas diikuti teks di kolom Chat.`,
+  },
+  {
+    id: 'seed-umum-komunikasi', scope: 'umum',
+    keywords: 'menulis pesan email sopan jelas terjemah bahasa jelaskan',
+    source: 'Panduan penggunaan umum NAWALA.',
+    title: 'Menyusun tulisan, penjelasan, dan terjemahan',
+    text: `Saat meminta AI membantu menulis pesan, email, atau laporan: sebutkan tujuan, penerima, dan nada bahasa yang diinginkan (resmi, santai, atau singkat). Gunakan /jelaskan <topik> untuk penjelasan sederhana, atau /terjemah <teks> untuk menerjemahkan antar bahasa.`,
+  },
+  {
+    id: 'seed-umum-mcp-skills', scope: 'umum',
+    keywords: 'mcp skill perintah slash tools hubungkan server pengaturan',
+    source: 'Panduan fitur NAWALA.',
+    title: 'Memakai perintah "/" (Skills) dan Server MCP',
+    text: `Ketik "/" di kotak pesan Chat untuk melihat daftar perintah cepat seperti /ringkas, /jelaskan, /terjemah, /system, /skills, dan /mcp. Untuk menghubungkan alat atau layanan eksternal lewat MCP (Model Context Protocol), buka menu Lainnya -> Server MCP, masukkan URL server MCP, lalu uji koneksi untuk memuat daftar tool-nya.`,
+  },
 ];

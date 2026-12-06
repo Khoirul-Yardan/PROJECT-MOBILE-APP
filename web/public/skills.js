@@ -12,6 +12,10 @@
 // simulated: a toggle only exists if the provider's API genuinely supports it.
 
 export const COMMON_SKILLS = [
+  { cmd: '/ringkas', label: 'Ringkas teks menjadi poin inti', hint: '/ringkas <teks>', needsArgs: true },
+  { cmd: '/jelaskan', label: 'Jelaskan topik dengan sederhana', hint: '/jelaskan <topik>', needsArgs: true },
+  { cmd: '/terjemah', label: 'Terjemahkan (ID ↔ EN)', hint: '/terjemah <teks>', needsArgs: true },
+  { cmd: '/mcp', label: 'Lihat atau jalankan tool MCP', hint: '/mcp [nama_tool] [argumen]', needsArgs: false },
   { cmd: '/system', label: 'Atur instruksi sistem', hint: '/system <instruksi untuk AI>', needsArgs: true },
   { cmd: '/clear', label: 'Bersihkan percakapan ini', hint: '/clear', needsArgs: false },
   { cmd: '/help', label: 'Lihat semua perintah', hint: '/help', needsArgs: false },
@@ -53,13 +57,15 @@ export function providerSkills(entry) {
     // imply that hosted Responses tools are available there.
     const model = entry.model || '';
     if (/^gpt-4o(?:-mini)?(?:-\d{4}-\d{2}-\d{2})?$/.test(model)) return [search];
-    if (/^(?:gpt-4\.1(?:-mini)?|gpt-5(?:\.\d+)?(?:-mini)?)(?:-\d{4}-\d{2}-\d{2})?$/.test(model)) return [search, code];
+    if (/^(?:gpt-4\.1(?:-mini|-nano)?|gpt-5(?:\.\d+)?(?:-mini|-nano)?|o[34](?:-mini)?)(?:-\d{4}-\d{2}-\d{2})?$/.test(model)) return [search, code];
   }
   if (entry.format === 'openai' && host === 'openrouter.ai') return [search];
   if (entry.format === 'anthropic' && host === 'api.anthropic.com'
-    && /^claude-(?:(?:sonnet|opus|haiku)-4|3-7-sonnet|3-5-sonnet)/.test(entry.model || '')) return [search];
+    && /^claude-(?:(?:sonnet|opus|haiku)-4|3-7-sonnet|3-5-(?:sonnet|haiku))/.test(modelOrEmpty(entry))) return [search];
   return [];
 }
+
+function modelOrEmpty(entry) { return entry.model || ''; }
 
 /** Common + provider-specific, in menu order. */
 export function skillsFor(entry) {
