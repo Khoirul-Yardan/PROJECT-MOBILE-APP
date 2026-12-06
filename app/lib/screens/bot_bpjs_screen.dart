@@ -469,6 +469,10 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
 
     const keptNote =
         ' Rekaman disimpan sementara di perangkat; tekan "Proses ulang rekaman" setelah koneksi pulih.';
+    // Ambil daftar kredensial AI paralel dengan proses STT agar tidak menunggu berurutan.
+    final credentialsFuture = BpjsAiService.availableCredentials()
+        .timeout(const Duration(seconds: 20))
+        .catchError((_) => const <BpjsAiCredential>[]);
     SttResult stt;
     try {
       stt = await _transcribeWithFallback(File(audioPath));
@@ -519,15 +523,15 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       setState(() => _processingNote = 'Menyimpan sesi ke database...');
     }
 
-    // Log aktivitas hanya pelengkap: jaringan lambat tidak boleh menahan proses.
-    try {
-      await SupabaseService.logActivity(
+    // Log aktivitas hanya pelengkap: kirim di latar agar tidak menahan penyimpanan sesi.
+    unawaited(
+      SupabaseService.logActivity(
         category: 'Bots',
         title: 'Bot BPJS — sesi direkam',
         subtitle: 'Menyusun dokumentasi sesuai form BPJS',
         badge: 'Info',
-      ).timeout(const Duration(seconds: 10));
-    } catch (_) {}
+      ).timeout(const Duration(seconds: 10)).catchError((_) {}),
+    );
 
     final createdAt = _sessionCreatedAt ?? DateTime.now();
     // Proses ulang memakai sesi yang sudah terbuat, bukan membuat sesi kedua.
@@ -568,13 +572,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     _pendingAudioPath = null;
     await _deleteAudioFile(audioPath);
 
-    if (mounted) setState(() => _processingNote = 'Mengambil koneksi AI...');
-    var credentials = const <BpjsAiCredential>[];
-    try {
-      credentials = await BpjsAiService.availableCredentials().timeout(
-        const Duration(seconds: 20),
-      );
-    } catch (_) {}
+    final credentials = await credentialsFuture;
     var credential = credentials.firstOrNull;
     if (mounted) {
       setState(() => _processingNote = 'Menyusun draf dokumentasi...');
@@ -626,10 +624,17 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
         .map((s) => '${s['speaker']}: ${s['text']}')
         .join('\n');
     final llmWatch = Stopwatch()..start();
-    final generated = await BpjsAiService.generateWithFallback(
+    final draftFuture = BpjsAiService.generateWithFallback(
       credentials,
       transcriptText,
     );
+    final pengkajianFuture = credential != null
+        ? BpjsAiService.generatePengkajian(
+            credential: credential,
+            transcriptText: transcriptText,
+          )
+        : Future<Map<String, String>?>.value(null);
+    final (generated, pengkajianRaw) = await (draftFuture, pengkajianFuture).wait;
     Map<String, dynamic> draft;
     if (generated != null) {
       credential = generated.$1;
@@ -645,18 +650,10 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       };
     }
     _providerLabel = generated == null ? null : credential?.label;
-    // Format asuhan keperawatan (panggilan terpisah; lima kolom di atas tidak
-    // berubah dan metrik hanya menghitung lima kolom itu).
-    Map<String, String>? pengkajian;
-    if (credential != null && !draft.containsKey('catatan')) {
-      if (mounted) {
-        setState(() => _processingNote = 'Menyusun format pengkajian...');
-      }
-      pengkajian = await BpjsAiService.generatePengkajian(
-        credential: credential,
-        transcriptText: transcriptText,
-      );
-    }
+    // Format asuhan keperawatan (lima kolom di atas tidak berubah dan metrik
+    // hanya menghitung lima kolom itu).
+    final Map<String, String>? pengkajian =
+        !draft.containsKey('catatan') ? pengkajianRaw : null;
     llmWatch.stop();
     _metrics = _buildMetrics(
       stt,

@@ -267,7 +267,7 @@ class AssemblyAiService {
   ) async {
     final deadline = DateTime.now().add(const Duration(minutes: 5));
     while (DateTime.now().isBefore(deadline)) {
-      await Future.delayed(const Duration(seconds: 3));
+      await Future.delayed(const Duration(milliseconds: 1200));
       final res = await http
           .get(Uri.parse('$base/transcript/$transcriptId'), headers: headers)
           .timeout(const Duration(seconds: 30));

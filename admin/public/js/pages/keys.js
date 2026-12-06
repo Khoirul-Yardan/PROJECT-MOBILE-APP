@@ -10,6 +10,12 @@ const TYPES = [
 ];
 // "ollama" hanya pilihan di layar: disimpan sebagai openai dengan alamat lokal.
 const OLLAMA_URL = 'http://host.docker.internal:11434/v1/chat/completions';
+const MODELS = {
+  gemini: ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'],
+  openai: ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini', 'gpt-4.1'],
+  anthropic: ['claude-sonnet-4-5', 'claude-haiku-4-5', 'claude-opus-4-5'],
+  ollama: ['llama3.2', 'qwen2.5', 'gemma3'],
+};
 
 export default async function keys(root) {
   const reload = async () => { root.replaceChildren(); await keys(root); };
@@ -49,22 +55,42 @@ function form(row, done) {
   modal(row ? 'Ubah kunci' : 'Tambah kunci', (body, close) => {
     body.innerHTML = `<form>
       <div class="field"><label for="format">Jenis</label><select id="format" ${row ? 'disabled' : ''}>${TYPES.map(([v, l]) => `<option value="${v}" ${row?.format === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-      <div class="field"><label for="label">Nama yang dilihat pengguna</label><input id="label" maxlength="60" required value="${esc(row?.label || '')}"></div>
+      <div class="field" data-label><label for="label">Nama yang dilihat pengguna</label><input id="label" maxlength="60" value="${esc(row?.label || '')}"></div>
       <div class="field"><label for="key">Kunci API</label><input id="key" type="password" autocomplete="new-password" ${row ? 'placeholder="Kosongkan bila tidak diganti"' : 'required'}><p class="hint" data-local hidden>Boleh dikosongkan: Ollama tidak memakai kunci.</p></div>
-      <div class="field" data-ai><label for="model">Model</label><input id="model" value="${esc(row?.model || '')}" placeholder="mis. gemini-2.5-flash"></div>
+      <div class="field" data-ai><label for="model-select">Model</label><select id="model-select"></select><input id="model-custom" value="${esc(row?.model || '')}" placeholder="Ketik nama model..." hidden style="margin-top:8px"></div>
       <div class="field" data-ai><label for="endpoint">Alamat API (kosong = bawaan penyedia)</label><input id="endpoint" value="${esc(row?.endpoint || '')}"></div>
       <div class="field"><label for="limit">Batas per pengguna per hari</label><input id="limit" type="number" min="1" max="10000" value="${esc(row?.daily_limit ?? 50)}"></div>
       <div class="field inline"><input type="checkbox" id="active" ${row?.active !== false ? 'checked' : ''}><label for="active">Aktif</label></div>
       <p class="error-text" hidden></p>
       <div class="modal-actions"><button class="btn btn-primary" type="submit">Simpan</button></div></form>`;
     const $ = (s) => body.querySelector(s);
+    const syncModelCustom = () => {
+      const custom = $('#model-select').value === '__custom';
+      $('#model-custom').hidden = !custom;
+      $('#model-custom').required = custom && $('#format').value !== 'assemblyai';
+    };
+    const fillModels = (type, currentModel) => {
+      const list = MODELS[type] || [];
+      const sel = $('#model-select');
+      sel.innerHTML = list.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('')
+        + '<option value="__custom">Lainnya (ketik manual)...</option>';
+      if (currentModel && list.includes(currentModel)) sel.value = currentModel;
+      else if (currentModel) { sel.value = '__custom'; $('#model-custom').value = currentModel; }
+      else sel.value = list[0] || '__custom';
+      syncModelCustom();
+    };
+    $('#model-select').onchange = syncModelCustom;
     const sync = () => {
       const type = $('#format').value;
-      body.querySelectorAll('[data-ai]').forEach((el) => { el.hidden = type === 'assemblyai'; });
+      const isAssembly = type === 'assemblyai';
+      body.querySelectorAll('[data-ai]').forEach((el) => { el.hidden = isAssembly; });
+      $('[data-label]').hidden = isAssembly;
+      $('#label').required = !isAssembly;
       body.querySelector('[data-local]').hidden = type !== 'ollama';
+      fillModels(type, row?.model || '');
       if (row) return;
       $('#key').required = type !== 'ollama';
-      $('#model').placeholder = type === 'ollama' ? 'persis seperti di "ollama list"' : 'mis. gemini-2.5-flash';
+      $('#model-custom').placeholder = type === 'ollama' ? 'persis seperti di "ollama list"' : 'mis. gemini-2.5-flash';
       if (type === 'ollama') $('#endpoint').value = OLLAMA_URL;
       else if ($('#endpoint').value === OLLAMA_URL) $('#endpoint').value = '';
     };
@@ -72,8 +98,11 @@ function form(row, done) {
     sync();
     $('form').onsubmit = async (e) => {
       e.preventDefault();
-      const data = { label: $('#label').value, model: $('#model').value, daily_limit: Number($('#limit').value), active: $('#active').checked };
-      if (!row) data.format = $('#format').value === 'ollama' ? 'openai' : $('#format').value;
+      const type = $('#format').value;
+      const label = type === 'assemblyai' ? ($('#label').value.trim() || 'AssemblyAI') : $('#label').value;
+      const model = $('#model-select').value === '__custom' ? $('#model-custom').value : $('#model-select').value;
+      const data = { label, model, daily_limit: Number($('#limit').value), active: $('#active').checked };
+      if (!row) data.format = type === 'ollama' ? 'openai' : type;
       if (!row || $('#endpoint').value !== row.endpoint) data.endpoint = $('#endpoint').value;
       if ($('#key').value) data.key = $('#key').value;
       try {

@@ -15,7 +15,13 @@ export function mountNavigation() {
   const nav = h(`<nav class="web-nav" aria-label="Navigasi utama" hidden><div class="nav-brand">${logoSvg(34)}<strong>NAWALA</strong><span>Ruang untuk ide besarmu.</span></div></nav>`);
   for (const [path, mark, label] of items) {
     const button = h(`<button type="button" data-path="${path}">${icon(mark)}<span>${label}</span></button>`);
-    button.onclick = () => navigate(path);
+    button.onclick = () => {
+      nav.querySelectorAll('button').forEach((b) => {
+        if (b === button) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      });
+      navigate(path);
+    };
     nav.appendChild(button);
   }
   document.body.appendChild(nav);

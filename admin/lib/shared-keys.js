@@ -89,8 +89,9 @@ function clean(body, current) {
   for (const f of ['label', 'format', 'endpoint', 'model']) if (body[f] !== undefined) row[f] = String(body[f]).trim();
   if (body.daily_limit !== undefined) row.daily_limit = Number(body.daily_limit);
   if (body.active !== undefined) row.active = !!body.active;
-  if (!row.label || row.label.length > 60) return { error: 'Nama wajib diisi (maksimal 60 karakter)' };
   if (!(row.format in ENDPOINTS)) return { error: 'Jenis penyedia tidak dikenal' };
+  if (row.format === 'assemblyai' && !row.label) row.label = 'AssemblyAI';
+  if (!row.label || row.label.length > 60) return { error: 'Nama wajib diisi (maksimal 60 karakter)' };
   row.endpoint = row.format === 'assemblyai' ? '' : row.endpoint || ENDPOINTS[row.format];
   const local = row.format === 'openai' && isLocal(row.endpoint);
   if (row.endpoint && !(local ? /^https?:\/\/\S+$/ : /^https:\/\/\S+$/).test(row.endpoint)) return { error: 'Alamat API harus https:// (http hanya untuk LLM lokal)' };

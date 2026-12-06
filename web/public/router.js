@@ -28,6 +28,23 @@ async function render(root, fallback) {
   const path = (location.hash || `#${fallback}`).slice(1).split('?')[0];
   const view = routes.get(path) ?? routes.get(fallback);
 
+  if (current?.dispose) {
+    try {
+      current.dispose();
+    } catch (e) {
+      console.error('[router] dispose failed for previous view', e);
+    }
+    current = null;
+  }
+
+  // Beri umpan balik visual cepat jika view butuh >40ms (mis. menunggu jaringan),
+  // tanpa membuat layar terasa membeku di halaman lama.
+  const loadingTimer = setTimeout(() => {
+    if (myToken !== renderToken) return;
+    root.innerHTML = '<div class="page" style="display:grid;place-items:center;min-height:40vh;"><p class="muted small">Memuat...</p></div>';
+    window.scrollTo(0, 0);
+  }, 40);
+
   // Views call container.appendChild(...) themselves, so give each render
   // attempt its own detached container — concurrent attempts can never
   // stomp on the same live DOM node while they're both mid-flight.
@@ -39,6 +56,8 @@ async function render(root, fallback) {
   } catch (e) {
     console.error('[router] view failed to render', path, e);
     failed = true;
+  } finally {
+    clearTimeout(loadingTimer);
   }
 
   // A newer render started (and possibly already finished) while this one
@@ -51,14 +70,6 @@ async function render(root, fallback) {
       /* the view's container was never attached; nothing to clean up */
     }
     return;
-  }
-
-  if (current?.dispose) {
-    try {
-      current.dispose();
-    } catch (e) {
-      console.error('[router] dispose failed for previous view', e);
-    }
   }
 
   if (failed) {
