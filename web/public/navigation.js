@@ -51,7 +51,7 @@ export function mountNavigation() {
   function sync() {
     renderButtons(cachedWorkspaceMode());
     const path = (location.hash || '#/home').slice(1).split('?')[0];
-    nav.hidden = path === '/login' || path === '/p';
+    nav.hidden = path === '/login' || path === '/p' || path === '/welcome';
     document.body.classList.toggle('has-web-nav', !nav.hidden);
     document.body.classList.toggle('is-chat', path === '/chat');
     const selected = path.startsWith('/settings')

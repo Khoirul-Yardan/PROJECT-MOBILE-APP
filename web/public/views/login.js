@@ -1,7 +1,7 @@
 import { h, toast, logoSvg } from '../ui.js';
 import { signInWithEmail, signUpWithEmail } from '../db.js';
 import { navigate } from '../router.js';
-import { MODES, getWorkspaceMode, setWorkspaceMode } from '../workspace-mode.js';
+import { getWorkspaceMode, setWorkspaceMode } from '../workspace-mode.js';
 
 export default async function render(root) {
   let isRegister = false;
@@ -27,17 +27,6 @@ export default async function render(root) {
         <label for="password">Kata sandi</label>
         <input id="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" />
       </div>
-      <div id="mode-field" class="field" hidden>
-        <label>Bagaimana Anda akan menggunakan NAWALA?</label>
-        <div class="mode-choices" style="display:grid;gap:8px;margin-top:6px;">
-          ${MODES.map((m, idx) => `
-            <label class="card row" style="padding:10px 12px;gap:10px;cursor:pointer;align-items:flex-start;">
-              <input type="radio" name="workspace_mode" value="${m.id}" ${idx === 0 ? 'checked' : ''} style="width:auto;margin-top:3px;" />
-              <span><strong style="display:block;font-size:14px;">${m.title}</strong><small class="muted">${m.description}</small></span>
-            </label>
-          `).join('')}
-        </div>
-      </div>
       <p id="error" class="error-text" role="alert" style="display:none;"></p>
       <button id="submit" class="btn btn-primary">Masuk</button>
       <button id="toggle" class="btn btn-text login-toggle">
@@ -52,14 +41,12 @@ export default async function render(root) {
   const submitEl = el.querySelector('#submit');
   const toggleEl = el.querySelector('#toggle');
   const errorEl = el.querySelector('#error');
-  const modeFieldEl = el.querySelector('#mode-field');
 
   function refresh() {
     titleEl.textContent = isRegister ? 'Buat akun' : 'Masuk';
     submitEl.textContent = loading ? 'Menyimpan…' : isRegister ? 'Buat akun' : 'Masuk';
     submitEl.disabled = loading;
     toggleEl.disabled = loading;
-    modeFieldEl.hidden = !isRegister;
     el.querySelector('#password').autocomplete = isRegister ? 'new-password' : 'current-password';
     toggleEl.textContent = isRegister
       ? 'Sudah punya akun? Masuk'
@@ -89,21 +76,32 @@ export default async function render(root) {
     errorEl.style.display = 'none';
     refresh();
     try {
-      const chosenMode = el.querySelector('input[name="workspace_mode"]:checked')?.value || 'umum';
       const { error, data } = isRegister
-        ? await signUpWithEmail(email, password, { workspace_mode: chosenMode })
-        : await signInWithEmail(email, password);
+          ? await signUpWithEmail(email, password)
+          : await signInWithEmail(email, password);
       if (error) throw error;
       if (!data.session) {
-        if (isRegister) await setWorkspaceMode(chosenMode, { syncRemote: false });
+        if (isRegister) {
+          try { localStorage.setItem('nawala.pending_welcome', '1'); } catch { /* ignore */ }
+        }
         errorEl.textContent = isRegister
           ? 'Akun dibuat. Cek email untuk konfirmasi, lalu masuk.'
           : 'Tidak bisa masuk.';
         errorEl.style.display = 'block';
         return;
       }
-      const activeMode = isRegister ? chosenMode : getWorkspaceMode(data.user);
-      await setWorkspaceMode(activeMode, { syncRemote: false, syncRag: isRegister });
+      if (isRegister) {
+        navigate('/welcome');
+        return;
+      }
+      let pendingWelcome = false;
+      try { pendingWelcome = localStorage.getItem('nawala.pending_welcome') === '1'; } catch { /* ignore */ }
+      if (pendingWelcome && !data.user?.user_metadata?.onboarded) {
+        navigate('/welcome');
+        return;
+      }
+      const activeMode = getWorkspaceMode(data.user);
+      await setWorkspaceMode(activeMode, { syncRemote: false, syncRag: false });
       toast('Berhasil masuk.');
       navigate('/home');
     } catch (e) {
@@ -116,6 +114,4 @@ export default async function render(root) {
   };
 
   refresh();
-
-  return {};
 }
