@@ -1,75 +1,600 @@
-import { h, toast, logoSvg } from '../ui.js';
+import { h, toast, logoSvg, icon } from '../ui.js';
 import { signInWithEmail, signUpWithEmail } from '../db.js';
 import { navigate } from '../router.js';
 import { getWorkspaceMode, setWorkspaceMode } from '../workspace-mode.js';
 
+const SLIDES = [
+  {
+    art: 'chat',
+    tone: 'var(--butter)',
+    tag: '01 · ASISTEN HARIAN',
+    title: 'Tanya & rapikan catatan dalam hitungan detik',
+    desc: 'Ngobrol dengan AI untuk mencari ide, merangkum bacaan panjang, atau menerjemahkan bahasa dengan kalimat sehari-hari.',
+    points: [
+      'Bahasa santai, jawaban langsung rapi dan mudah dibaca',
+      'Bantu meringkas teks panjang dan menerjemahkan bahasa',
+    ],
+  },
+  {
+    art: 'voice',
+    tone: 'var(--mint)',
+    tag: '02 · CATATAN SUARA',
+    title: 'Ubah percakapan menjadi dokumentasi rapi',
+    desc: 'Rekam tanya jawab secara langsung — cocok untuk mencatat konsultasi perawat-pasien maupun rangkuman diskusi agar tidak terlewat.',
+    points: [
+      'Otomatis menyusun poin penting dan memisahkan pembicara',
+      'Transkrip asli tetap tersimpan dan bisa diedit sebelum dibagikan',
+    ],
+  },
+  {
+    art: 'modes',
+    tone: 'var(--sky)',
+    tag: '03 · SESUAI KEBUTUHAN',
+    title: 'Satu aplikasi, dua tampilan yang menyesuaikan Anda',
+    desc: 'Gunakan Mode Umum untuk asisten harian yang ringkas, atau aktifkan Mode Medis untuk pencatatan pasien. Bisa diganti kapan saja.',
+    points: [
+      'Tersedia Papan Komunikasi sentuh untuk pasien yang sulit bicara',
+      'Riwayat obrolan dan catatan tersimpan aman di akun Anda',
+    ],
+  },
+];
+
+function slideIllustration(kind) {
+  if (kind === 'chat') {
+    return `
+      <svg viewBox="0 0 300 148" fill="none" aria-hidden="true">
+        <circle cx="92" cy="74" r="56" fill="var(--accent-tint)" opacity=".75"/>
+        <circle cx="222" cy="44" r="24" fill="var(--lilac)" opacity=".85"/>
+        <rect x="26" y="24" width="164" height="44" rx="14" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.8"/>
+        <circle cx="46" cy="46" r="10" fill="var(--lilac)" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <path d="M64 41h96M64 52h64" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+        <rect x="86" y="76" width="188" height="58" rx="16" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.8"/>
+        <rect x="98" y="88" width="22" height="22" rx="7" fill="var(--accent-tint)" stroke="var(--line-strong)" stroke-width="1.4"/>
+        <path d="M109 93l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="var(--accent)"/>
+        <path d="M130 94h122M130 105h104M130 116h74" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+      </svg>`;
+  }
+  if (kind === 'voice') {
+    return `
+      <svg viewBox="0 0 300 148" fill="none" aria-hidden="true">
+        <circle cx="204" cy="76" r="56" fill="var(--butter)" opacity=".7"/>
+        <rect x="22" y="42" width="102" height="64" rx="16" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.8"/>
+        <rect x="35" y="57" width="26" height="34" rx="13" fill="var(--accent)" stroke="var(--line-strong)" stroke-width="1.5"/>
+        <path d="M72 68v12M81 60v28M90 64v20M99 56v36M108 67v14" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M132 74h18m0 0-5-5m5 5-5 5" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="158" y="20" width="120" height="108" rx="16" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.8"/>
+        <rect x="172" y="34" width="54" height="14" rx="7" fill="var(--accent-tint)"/>
+        <path d="M172 62h90M172 75h78M172 88h86" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" opacity=".75"/>
+        <rect x="172" y="101" width="90" height="16" rx="8" fill="var(--ok-tint)"/>
+        <path d="M180 109l3 3 6-6" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M195 109h54" stroke="var(--ok)" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+  }
+  return `
+    <svg viewBox="0 0 300 148" fill="none" aria-hidden="true">
+      <circle cx="150" cy="74" r="58" fill="var(--accent-tint)" opacity=".6"/>
+      <rect x="24" y="28" width="114" height="94" rx="16" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.8"/>
+      <rect x="36" y="40" width="68" height="20" rx="10" fill="var(--butter)" stroke="var(--line-strong)" stroke-width="1.2"/>
+      <text x="70" y="53.5" text-anchor="middle" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="700">Umum</text>
+      <path d="M36 74h86M36 87h70M36 100h54" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+      <rect x="162" y="28" width="114" height="94" rx="16" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.8"/>
+      <rect x="174" y="40" width="68" height="20" rx="10" fill="var(--mint)" stroke="var(--line-strong)" stroke-width="1.2"/>
+      <text x="208" y="53.5" text-anchor="middle" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="700">Medis</text>
+      <path d="M174 74h86M174 87h76M174 100h62" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" opacity=".72"/>
+      <circle cx="150" cy="74" r="17" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/>
+      <path d="M144 70h12m0 0-3-3m3 3-3 3M156 78h-12m0 0 3-3m-3 3 3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+}
+
+function friendlyAuthError(err) {
+  const msg = String(err?.message || err || '');
+  const low = msg.toLowerCase();
+  if (low.includes('invalid login credentials')) return 'Email atau kata sandi belum sesuai. Periksa kembali lalu coba lagi.';
+  if (low.includes('email not confirmed')) return 'Email belum dikonfirmasi. Cek kotak masuk atau folder spam Anda.';
+  if (low.includes('user already registered')) return 'Email ini sudah terdaftar. Silakan masuk melalui tab Masuk.';
+  if (low.includes('rate limit')) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
+  if (low.includes('failed to fetch') || low.includes('network')) return 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.';
+  return msg || 'Terjadi kendala saat memproses. Silakan coba lagi.';
+}
+
 export default async function render(root) {
   let isRegister = false;
   let loading = false;
+  let showAuth = false;
+  let slideIdx = 0;
 
   const el = h(`
-    <div class="page login-page">
-      <section class="login-showcase">
-        <div class="brand-mark login-brand">${logoSvg(52)}<span>NAWALA</span><span class="edition-tag">RUANG IDEMU</span></div>
-        <h2>Ide besar.<br>Mulai dari sini.</h2>
-        <p>Asisten AI, pekerjaan, dan koneksi.<br>Satu ruang untuk semuanya.</p>
-        <div class="login-tags"><span>Berpikir</span><span>Berkarya</span><span>Terhubung</span></div>
-      </section>
-      <section class="login-form">
-      <span class="eyebrow">SELAMAT DATANG KEMBALI</span>
-      <h1 id="title" class="login-title">Masuk</h1>
-      <p class="muted login-intro">Gunakan akun asli agar percakapan dan sesi dokumentasi tersimpan aman untukmu.</p>
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" type="email" autocomplete="email" placeholder="nama@instansi.go.id" />
+    <div class="page login-page nw-ob">
+      <style>
+        .page.login-page.nw-ob {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 14px;
+          width: 100%;
+          max-width: 480px;
+          min-height: calc(100dvh - 56px);
+          margin: 0 auto;
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+          overflow: visible;
+        }
+        .nw-ob-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .nw-ob-brand {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-width: 0;
+        }
+        .nw-ob-brand strong {
+          display: block;
+          font-size: 16px;
+          letter-spacing: .06em;
+          line-height: 1.1;
+        }
+        .nw-ob-brand span {
+          display: block;
+          font-size: 11px;
+          color: var(--ink-muted);
+          margin-top: 2px;
+        }
+        .nw-ob-skip {
+          flex-shrink: 0;
+          min-height: 38px;
+          padding: 7px 14px;
+          border: 1px solid var(--line-strong);
+          border-radius: 999px;
+          background: var(--surface);
+          color: var(--ink);
+          font-size: 12px;
+          font-weight: 600;
+          box-shadow: 0 2px 0 var(--line-strong);
+        }
+        .nw-ob-main {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          min-width: 0;
+        }
+        .nw-ob-card {
+          background: var(--surface);
+          border: 1.5px solid var(--line-strong);
+          border-radius: var(--radius-lg);
+          overflow: hidden;
+          box-shadow: var(--shadow);
+          animation: nw-in .26s ease;
+        }
+        .nw-ob-hero {
+          position: relative;
+          padding: 18px 18px 12px;
+          border-bottom: 1px solid var(--line);
+          overflow: hidden;
+        }
+        .nw-ob-hero-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          margin-bottom: 10px;
+        }
+        .nw-ob-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: var(--surface);
+          border: 1px solid var(--line-strong);
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: .7px;
+          color: var(--accent-ink);
+        }
+        .nw-ob-step-count {
+          font-size: 11px;
+          font-weight: 700;
+          color: var(--ink-muted);
+        }
+        .nw-ob-art {
+          width: 100%;
+          max-width: 300px;
+          margin: 0 auto;
+        }
+        .nw-ob-art svg {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        .nw-ob-body {
+          padding: 20px 20px 22px;
+        }
+        .nw-ob-body h1 {
+          margin: 0 0 8px;
+          font-size: 21px;
+          line-height: 1.25;
+          letter-spacing: -.02em;
+        }
+        .nw-ob-desc {
+          margin: 0;
+          font-size: 13.5px;
+          line-height: 1.58;
+          color: var(--ink-muted);
+        }
+        .nw-ob-points {
+          display: grid;
+          gap: 9px;
+          margin-top: 16px;
+          padding-top: 14px;
+          border-top: 1px solid var(--line);
+        }
+        .nw-ob-point {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          font-size: 13px;
+          line-height: 1.45;
+          color: var(--ink);
+        }
+        .nw-ob-check {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          background: var(--accent-tint);
+          color: var(--accent-ink);
+          flex-shrink: 0;
+          margin-top: 1px;
+        }
+        .nw-ob-foot {
+          display: grid;
+          gap: 10px;
+          margin-top: 14px;
+        }
+        .nw-ob-dots {
+          display: flex;
+          justify-content: center;
+          gap: 7px;
+          margin-bottom: 2px;
+        }
+        .nw-ob-dot {
+          width: 8px;
+          height: 8px;
+          min-height: 8px;
+          border-radius: 999px;
+          border: 0;
+          padding: 0;
+          background: var(--line-strong);
+          opacity: .24;
+          transition: width .2s ease, opacity .2s ease, background .2s ease;
+        }
+        .nw-ob-dot[aria-current="step"] {
+          width: 26px;
+          opacity: 1;
+          background: var(--accent);
+        }
+        .nw-ob-actions {
+          display: flex;
+          gap: 10px;
+        }
+        .nw-ob-actions .btn-prev {
+          flex: 0 0 auto;
+          width: auto;
+          min-width: 112px;
+        }
+        .nw-ob-actions .btn-next {
+          flex: 1;
+        }
+        .nw-auth-card {
+          padding: 22px 20px 24px;
+        }
+        .nw-auth-back {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          min-height: 36px;
+          padding: 4px 0;
+          margin-bottom: 10px;
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--accent-ink);
+        }
+        .auth-tabs {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 6px;
+          padding: 4px;
+          border-radius: var(--radius-sm);
+          background: var(--surface-sunken);
+          border: 1px solid var(--line);
+          margin-bottom: 16px;
+        }
+        .auth-tab {
+          min-height: 40px;
+          border: 0;
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 600;
+          background: transparent;
+          color: var(--ink-muted);
+        }
+        .auth-tab[aria-selected="true"] {
+          background: var(--surface);
+          color: var(--ink);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+        }
+        .pw-wrap { position: relative; }
+        .pw-toggle {
+          position: absolute;
+          right: 8px;
+          top: 50%;
+          transform: translateY(-50%);
+          border: 0;
+          background: none;
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--accent-ink);
+          padding: 8px 10px;
+        }
+        .nw-auth-note {
+          margin: 14px 0 0;
+          text-align: center;
+          font-size: 12px;
+          color: var(--ink-muted);
+        }
+        @keyframes nw-in {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: none; }
+        }
+        @media (min-width: 700px) {
+          .page.login-page.nw-ob {
+            max-width: 500px;
+            justify-content: center;
+            gap: 18px;
+          }
+          .nw-ob-main { flex: 0 1 auto; }
+          .nw-ob-body { padding: 24px 26px 26px; }
+          .nw-auth-card { padding: 28px 26px; }
+        }
+        @media (max-width: 359px) {
+          .nw-ob-hero { padding: 14px 14px 10px; }
+          .nw-ob-body { padding: 16px; }
+          .nw-ob-body h1 { font-size: 19px; }
+          .nw-ob-actions { flex-direction: column-reverse; }
+          .nw-ob-actions .btn-prev { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .nw-ob-card { animation: none; }
+        }
+      </style>
+
+      <header class="nw-ob-top">
+        <div class="nw-ob-brand">
+          ${logoSvg(40)}
+          <div>
+            <strong>NAWALA</strong>
+            <span>Asisten AI &amp; Catatan Rapi</span>
+          </div>
+        </div>
+        <button type="button" class="nw-ob-skip" id="ob-skip">Lewati</button>
+      </header>
+
+      <div id="landing-section" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="nw-ob-main" id="ob-slide-box" aria-live="polite"></div>
+        <div class="nw-ob-foot">
+          <div class="nw-ob-dots" id="ob-dots" role="group" aria-label="Navigasi slide pengenalan"></div>
+          <div class="nw-ob-actions">
+            <button type="button" class="btn btn-outline btn-prev" id="ob-prev" hidden>← Sebelumnya</button>
+            <button type="button" class="btn btn-primary btn-next" id="ob-next">Lanjut →</button>
+          </div>
+          <button type="button" class="btn btn-outline" id="ob-login">Sudah punya akun? Masuk</button>
+        </div>
       </div>
-      <div class="field">
-        <label for="password">Kata sandi</label>
-        <input id="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" />
-      </div>
-      <p id="error" class="error-text" role="alert" style="display:none;"></p>
-      <button id="submit" class="btn btn-primary">Masuk</button>
-      <button id="toggle" class="btn btn-text login-toggle">
-        Belum punya akun? Daftar
-      </button>
-      </section>
+
+      <main id="auth-section" class="nw-ob-main" hidden>
+        <form id="auth-form" class="nw-ob-card nw-auth-card" novalidate>
+          <button type="button" class="nw-auth-back" id="back-landing">← Lihat pengenalan aplikasi</button>
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab" id="tab-login" role="tab" aria-selected="true">Masuk</button>
+            <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Buat Akun</button>
+          </div>
+          <h1 id="title" style="margin:0 0 4px;font-size:22px;">Masuk</h1>
+          <p class="muted small" id="auth-desc" style="margin:0 0 18px;">Masuk untuk melanjutkan percakapan dan catatan Anda.</p>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" placeholder="nama@email.com" />
+          </div>
+          <div class="field">
+            <label for="password">Kata sandi</label>
+            <div class="pw-wrap">
+              <input id="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" style="padding-right:64px;" />
+              <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Tampilkan kata sandi">Lihat</button>
+            </div>
+          </div>
+          <p id="error" class="error-text" role="alert" style="display:none;"></p>
+          <button type="submit" id="submit" class="btn btn-primary" style="margin-top:6px;">Masuk</button>
+          <p class="nw-auth-note" id="auth-note">Akun baru akan dipandu memilih tampilan yang paling sesuai dalam 2 langkah singkat.</p>
+        </form>
+      </main>
     </div>
   `);
   root.appendChild(el);
 
+  const landingEl = el.querySelector('#landing-section');
+  const authEl = el.querySelector('#auth-section');
+  const authForm = el.querySelector('#auth-form');
+  const skipBtn = el.querySelector('#ob-skip');
+  const slideBox = el.querySelector('#ob-slide-box');
+  const dotsEl = el.querySelector('#ob-dots');
+  const prevBtn = el.querySelector('#ob-prev');
+  const nextBtn = el.querySelector('#ob-next');
+  const loginBtn = el.querySelector('#ob-login');
+  const tabLogin = el.querySelector('#tab-login');
+  const tabRegister = el.querySelector('#tab-register');
   const titleEl = el.querySelector('#title');
+  const descEl = el.querySelector('#auth-desc');
+  const noteEl = el.querySelector('#auth-note');
   const submitEl = el.querySelector('#submit');
-  const toggleEl = el.querySelector('#toggle');
   const errorEl = el.querySelector('#error');
+  const emailEl = el.querySelector('#email');
+  const pwEl = el.querySelector('#password');
+  const pwToggle = el.querySelector('#pw-toggle');
 
-  function refresh() {
-    titleEl.textContent = isRegister ? 'Buat akun' : 'Masuk';
-    submitEl.textContent = loading ? 'Menyimpan…' : isRegister ? 'Buat akun' : 'Masuk';
-    submitEl.disabled = loading;
-    toggleEl.disabled = loading;
-    el.querySelector('#password').autocomplete = isRegister ? 'new-password' : 'current-password';
-    toggleEl.textContent = isRegister
-      ? 'Sudah punya akun? Masuk'
-      : 'Belum punya akun? Daftar';
+  function renderSlide() {
+    const s = SLIDES[slideIdx];
+    const total = SLIDES.length;
+    slideBox.innerHTML = `
+      <article class="nw-ob-card">
+        <div class="nw-ob-hero" style="background:${s.tone};">
+          <div class="nw-ob-hero-top">
+            <span class="nw-ob-tag">${s.tag}</span>
+            <span class="nw-ob-step-count">${slideIdx + 1} dari ${total}</span>
+          </div>
+          <div class="nw-ob-art">${slideIllustration(s.art)}</div>
+        </div>
+        <div class="nw-ob-body">
+          <h1>${s.title}</h1>
+          <p class="nw-ob-desc">${s.desc}</p>
+          <div class="nw-ob-points">
+            ${s.points.map((pt) => `
+              <div class="nw-ob-point">
+                <span class="nw-ob-check" aria-hidden="true">✓</span>
+                <span>${pt}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </article>`;
+    dotsEl.innerHTML = SLIDES.map((_, i) =>
+      `<button type="button" class="nw-ob-dot" data-dot="${i}" aria-label="Slide ${i + 1} dari ${total}" ${i === slideIdx ? 'aria-current="step"' : ''}></button>`
+    ).join('');
+    dotsEl.querySelectorAll('[data-dot]').forEach((d) => {
+      d.onclick = () => {
+        slideIdx = Number(d.dataset.dot);
+        renderSlide();
+      };
+    });
+    prevBtn.hidden = slideIdx === 0;
+    const isLast = slideIdx === total - 1;
+    nextBtn.textContent = isLast ? 'Mulai & Buat Akun' : 'Lanjut →';
   }
 
-  toggleEl.onclick = () => {
-    isRegister = !isRegister;
+  let touchStartX = 0;
+  slideBox.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  slideBox.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) < 40) return;
+    if (dx < 0 && slideIdx < SLIDES.length - 1) {
+      slideIdx++;
+      renderSlide();
+    } else if (dx > 0 && slideIdx > 0) {
+      slideIdx--;
+      renderSlide();
+    }
+  }, { passive: true });
+
+  const onKeyDown = (e) => {
+    if (showAuth) return;
+    if (e.key === 'ArrowRight' && slideIdx < SLIDES.length - 1) {
+      slideIdx++;
+      renderSlide();
+    } else if (e.key === 'ArrowLeft' && slideIdx > 0) {
+      slideIdx--;
+      renderSlide();
+    }
+  };
+  window.addEventListener('keydown', onKeyDown);
+
+  prevBtn.onclick = () => {
+    if (slideIdx > 0) {
+      slideIdx--;
+      renderSlide();
+    }
+  };
+  nextBtn.onclick = () => {
+    if (slideIdx < SLIDES.length - 1) {
+      slideIdx++;
+      renderSlide();
+    } else {
+      openAuth(true);
+    }
+  };
+  loginBtn.onclick = () => openAuth(false);
+  skipBtn.onclick = () => openAuth(false);
+
+  function openAuth(registerMode) {
+    isRegister = registerMode;
+    showAuth = true;
+    errorEl.style.display = 'none';
+    refresh();
+    setTimeout(() => emailEl.focus(), 50);
+  }
+
+  function refresh() {
+    landingEl.style.display = showAuth ? 'none' : 'flex';
+    skipBtn.hidden = showAuth;
+    authEl.hidden = !showAuth;
+    tabLogin.setAttribute('aria-selected', String(!isRegister));
+    tabRegister.setAttribute('aria-selected', String(isRegister));
+    titleEl.textContent = isRegister ? 'Buat akun baru' : 'Masuk';
+    descEl.textContent = isRegister
+      ? 'Daftar dengan email Anda, lalu pilih tampilan yang paling cocok.'
+      : 'Masuk untuk melanjutkan percakapan dan catatan Anda.';
+    noteEl.hidden = !isRegister;
+    submitEl.textContent = loading ? 'Memproses…' : isRegister ? 'Buat akun' : 'Masuk';
+    submitEl.disabled = loading;
+    pwEl.autocomplete = isRegister ? 'new-password' : 'current-password';
+  }
+
+  tabLogin.onclick = () => {
+    isRegister = false;
     errorEl.style.display = 'none';
     refresh();
   };
+  tabRegister.onclick = () => {
+    isRegister = true;
+    errorEl.style.display = 'none';
+    refresh();
+  };
+  pwToggle.onclick = () => {
+    const show = pwEl.type === 'password';
+    pwEl.type = show ? 'text' : 'password';
+    pwToggle.textContent = show ? 'Tutup' : 'Lihat';
+  };
+  el.querySelector('#back-landing').onclick = () => {
+    showAuth = false;
+    errorEl.style.display = 'none';
+    renderSlide();
+    refresh();
+  };
 
-  submitEl.onclick = async () => {
-    const email = el.querySelector('#email').value.trim();
-    const password = el.querySelector('#password').value;
+  authForm.onsubmit = async (e) => {
+    e.preventDefault();
+    if (loading) return;
+    const email = emailEl.value.trim();
+    const password = pwEl.value;
     if (!email.includes('@')) {
-      errorEl.textContent = 'Masukkan email yang valid.';
+      errorEl.textContent = 'Masukkan alamat email yang valid.';
       errorEl.style.display = 'block';
+      emailEl.focus();
       return;
     }
     if (password.length < 6) {
-      errorEl.textContent = 'Password minimal 6 karakter.';
+      errorEl.textContent = 'Kata sandi minimal 6 karakter.';
       errorEl.style.display = 'block';
+      pwEl.focus();
       return;
     }
     loading = true;
@@ -77,16 +602,16 @@ export default async function render(root) {
     refresh();
     try {
       const { error, data } = isRegister
-          ? await signUpWithEmail(email, password)
-          : await signInWithEmail(email, password);
+        ? await signUpWithEmail(email, password)
+        : await signInWithEmail(email, password);
       if (error) throw error;
       if (!data.session) {
         if (isRegister) {
           try { localStorage.setItem('nawala.pending_welcome', '1'); } catch { /* ignore */ }
         }
         errorEl.textContent = isRegister
-          ? 'Akun dibuat. Cek email untuk konfirmasi, lalu masuk.'
-          : 'Tidak bisa masuk.';
+          ? 'Akun berhasil dibuat. Cek email Anda untuk konfirmasi, lalu masuk.'
+          : 'Tidak dapat masuk dengan akun ini.';
         errorEl.style.display = 'block';
         return;
       }
@@ -104,8 +629,8 @@ export default async function render(root) {
       await setWorkspaceMode(activeMode, { syncRemote: false, syncRag: false });
       toast('Berhasil masuk.');
       navigate('/home');
-    } catch (e) {
-      errorEl.textContent = e.message || String(e);
+    } catch (err) {
+      errorEl.textContent = friendlyAuthError(err);
       errorEl.style.display = 'block';
     } finally {
       loading = false;
@@ -113,5 +638,12 @@ export default async function render(root) {
     }
   };
 
+  renderSlide();
   refresh();
+
+  return {
+    dispose() {
+      window.removeEventListener('keydown', onKeyDown);
+    },
+  };
 }

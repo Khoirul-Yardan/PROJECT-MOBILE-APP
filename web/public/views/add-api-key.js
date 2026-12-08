@@ -41,8 +41,8 @@ export default async function render(root) {
   if (oauthProviders.length > 0) {
     const loginCard = h(`
       <div class="card form-panel" id="oauth-card">
-        <div class="item-title" style="margin-bottom:4px;">Login dengan akun</div>
-        <p class="muted small" style="margin:0 0 12px;">Tanpa tempel key — masuk ke akun provider, key dibuat otomatis.</p>
+        <div class="item-title" style="margin-bottom:4px;">Login dengan akun (tanpa salin key)</div>
+        <p class="muted small" style="margin:0 0 12px;">OpenRouter mendukung login akun langsung — 1 login bisa mengakses model GPT, Claude, Gemini, dan Llama. (OpenAI, Anthropic, dan Google belum menyediakan OAuth API langsung, jadi tetap memakai API key.)</p>
       </div>
     `);
     oauthProviders.forEach((p) => {
@@ -71,6 +71,15 @@ export default async function render(root) {
         <p class="field-hint">Jenis provider dikenali otomatis dari kunci API.</p>
       </div>
       <div id="detect-result" style="margin-top:14px;"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
+        <p class="muted small" style="margin:0 0 8px;">Belum punya API key? Buka halaman resmi untuk login &amp; salin key:</p>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <a class="btn btn-outline" style="width:auto;padding:6px 10px;min-height:0;font-size:12px;" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini (Google) ↗</a>
+          <a class="btn btn-outline" style="width:auto;padding:6px 10px;min-height:0;font-size:12px;" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">ChatGPT (OpenAI) ↗</a>
+          <a class="btn btn-outline" style="width:auto;padding:6px 10px;min-height:0;font-size:12px;" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Claude (Anthropic) ↗</a>
+          <a class="btn btn-outline" style="width:auto;padding:6px 10px;min-height:0;font-size:12px;" href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq (Gratis) ↗</a>
+        </div>
+      </div>
     </div>
   `);
   el.appendChild(pasteCard);

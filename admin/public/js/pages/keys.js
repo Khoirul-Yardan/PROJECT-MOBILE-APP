@@ -28,26 +28,49 @@ export default async function keys(root) {
   }
   root.querySelector('#add').onclick = () => form(null, reload);
   if (!rows.length) { root.append(h('<div class="card"><p class="muted">Belum ada kunci bawaan.</p></div>')); return; }
+  const groups = new Map();
   for (const row of rows) {
-    const card = h(`<div class="card"><div class="actions" style="justify-content:space-between"><div><h3 style="margin:0">${esc(row.label)}</h3>
-      <p class="muted small">${esc(TYPES.find((t) => t[0] === row.format)?.[1] || row.format)}${row.model ? ` · ${esc(row.model)}` : ''} · kunci ••••${esc(row.last4)} · ${esc(row.daily_limit)}x per pengguna per hari</p></div>
-      <div class="actions"><span class="pill ${row.active ? 'ok' : ''}">${row.active ? 'Aktif' : 'Mati'}</span>
-      <button class="btn btn-sm" data-test>${icon('pulse')} Tes</button><button class="btn btn-sm" data-edit>${icon('edit')} Ubah</button><button class="btn btn-sm" data-del>${icon('trash')} Hapus</button></div></div></div>`);
-    card.querySelector('[data-test]').onclick = async (e) => {
-      const btn = e.currentTarget;
-      btn.disabled = true;
-      try {
-        const r = await api(`/keys/${row.id}/test`, { method: 'POST' });
-        toast(`${row.label}: ${r.message}`, !r.ok);
-      } catch (ex) { toast(ex.message, true); }
-      btn.disabled = false;
-    };
-    card.querySelector('[data-edit]').onclick = () => form(row, reload);
-    card.querySelector('[data-del]').onclick = async () => {
-      if (!await confirmBox('Hapus kunci', `Hapus "${row.label}"? Pengguna langsung tidak bisa memakainya.`)) return;
-      try { await api(`/keys/${row.id}`, { method: 'DELETE' }); toast('Kunci dihapus'); await reload(); } catch (e) { toast(e.message, true); }
-    };
-    root.append(card);
+    const key = row.format || 'other';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  for (const [format, list] of groups) {
+    const typeLabel = TYPES.find((t) => t[0] === format)?.[1] || format;
+    const activeCount = list.filter((r) => r.active).length;
+    const poolNote = format === 'assemblyai'
+      ? `${activeCount} kunci aktif (otomatis cadangan bila habis)`
+      : `${activeCount} kunci aktif · tampil sebagai 1 pilihan di sisi pengguna`;
+    const groupBox = h(`<div class="card" style="padding:14px 16px;">
+      <div class="actions" style="justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line, #e5e7eb)">
+        <div><h3 style="margin:0">${esc(typeLabel)}</h3><p class="muted small" style="margin:2px 0 0">${esc(poolNote)}</p></div>
+        <span class="pill ${activeCount ? 'ok' : ''}">${list.length} kunci</span>
+      </div>
+      <div class="pool-rows" style="display:grid;gap:10px;"></div>
+    </div>`);
+    const poolRows = groupBox.querySelector('.pool-rows');
+    for (const row of list) {
+      const item = h(`<div class="actions" style="justify-content:space-between;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.025);">
+        <div><strong>${esc(row.label)}</strong>
+          <p class="muted small" style="margin:2px 0 0">${row.model ? `${esc(row.model)} · ` : ''}kunci ••••${esc(row.last4)} · ${esc(row.daily_limit)}x/user/hari</p></div>
+        <div class="actions"><span class="pill ${row.active ? 'ok' : ''}">${row.active ? 'Aktif' : 'Mati'}</span>
+          <button class="btn btn-sm" data-test>${icon('pulse')} Tes</button><button class="btn btn-sm" data-edit>${icon('edit')} Ubah</button><button class="btn btn-sm" data-del>${icon('trash')} Hapus</button></div></div>`);
+      item.querySelector('[data-test]').onclick = async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        try {
+          const r = await api(`/keys/${row.id}/test`, { method: 'POST' });
+          toast(`${row.label}: ${r.message}`, !r.ok);
+        } catch (ex) { toast(ex.message, true); }
+        btn.disabled = false;
+      };
+      item.querySelector('[data-edit]').onclick = () => form(row, reload);
+      item.querySelector('[data-del]').onclick = async () => {
+        if (!await confirmBox('Hapus kunci', `Hapus "${row.label}"? Pengguna langsung tidak bisa memakainya.`)) return;
+        try { await api(`/keys/${row.id}`, { method: 'DELETE' }); toast('Kunci dihapus'); await reload(); } catch (e) { toast(e.message, true); }
+      };
+      poolRows.append(item);
+    }
+    root.append(groupBox);
   }
 }
 

@@ -26,7 +26,7 @@ export async function listShared() {
       format: k.format,
       endpoint: `${location.origin}/relay/shared/${k.id}${k.format === 'gemini' ? '/models' : ''}`,
       model: k.model,
-      slotCount: 1,
+      slotCount: k.poolCount || 1,
       shared: true,
     }));
   } catch {

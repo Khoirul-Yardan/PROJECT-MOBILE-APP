@@ -52,9 +52,15 @@ async function userOf(req) {
 
 const activeKeys = (filter) => db(`shared_ai_keys?active=is.true&${filter}&order=created_at`);
 
-async function withinLimit(userId, key) {
+async function withinLimit(userId, key, totalLimit = key.daily_limit) {
   const used = await db('rpc/bump_shared_usage', { method: 'POST', body: JSON.stringify({ p_user: userId, p_key: key.id }) });
-  return used <= key.daily_limit;
+  return used <= totalLimit;
+}
+
+const POOL_NAMES = { gemini: 'Gemini', openai: 'ChatGPT', anthropic: 'Claude' };
+
+function poolKey(row) {
+  return `${row.format}:${isLocal(row.endpoint) ? 'local' : 'cloud'}`;
 }
 
 /** Semua kunci AssemblyAI aktif, urut sesuai waktu ditambahkan. */
@@ -109,7 +115,19 @@ async function handleShared(req, res, path) {
   if (!userId) return fail(res, 401, 'Silakan masuk akun terlebih dahulu.');
   if (path === '/shared') {
     const rows = await activeKeys('format=neq.assemblyai');
-    return reply(res, 200, { keys: rows.map((r) => ({ id: r.id, label: r.label, format: r.format, model: r.model })) });
+    const groups = new Map();
+    for (const r of rows) {
+      const g = poolKey(r);
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(r);
+    }
+    const pooled = [...groups.values()].map((list) => {
+      const first = list[0];
+      const local = isLocal(first.endpoint);
+      const label = list.length > 1 ? (local ? 'LLM Lokal' : (POOL_NAMES[first.format] || first.label)) : first.label;
+      return { id: first.id, label, format: first.format, model: first.model, poolCount: list.length };
+    });
+    return reply(res, 200, { keys: pooled });
   }
   const id = path.split('/')[2];
   if (!/^[0-9a-f-]{36}$/i.test(id || '')) return fail(res, 404, 'Tidak ditemukan.');
@@ -124,18 +142,20 @@ async function handleShared(req, res, path) {
   if (req.method !== 'POST') return fail(res, 405, 'Metode tidak didukung.');
   let body;
   try { body = await readJson(req); } catch { return fail(res, 400, 'Permintaan tidak valid.'); }
-  if (!(await withinLimit(userId, key))) return fail(res, 429, 'Batas harian AI bawaan habis. Coba besok atau pakai kunci sendiri.');
-  const out = await forward(key, body);
+  const same = (await activeKeys(`format=eq.${key.format}`)).filter((k) => isLocal(k.endpoint) === isLocal(key.endpoint));
+  const totalLimit = same.reduce((sum, k) => sum + (Number(k.daily_limit) || 0), 0) || key.daily_limit;
+  if (!(await withinLimit(userId, key, totalLimit))) return fail(res, 429, 'Batas harian AI bawaan habis. Coba besok atau pakai kunci sendiri.');
+  const out = await forward(key, body, same);
   res.writeHead(out.status, { 'Content-Type': 'application/json' });
   res.end(out.text);
 }
 
 /** Kunci yang dipilih dulu; bila habis, pindah ke kunci lain berjenis sama
  * (bentuk permintaannya sama), dengan model milik kunci tersebut (K-044). */
-async function forward(chosen, body) {
+async function forward(chosen, body, sameList) {
   // Cadangan tidak boleh menyeberang lokal <-> internet: percakapan yang dipilih
   // diproses LLM lokal tidak boleh terkirim ke penyedia luar.
-  const same = (await activeKeys(`format=eq.${chosen.format}`)).filter((k) => isLocal(k.endpoint) === isLocal(chosen.endpoint));
+  const same = sameList || (await activeKeys(`format=eq.${chosen.format}`)).filter((k) => isLocal(k.endpoint) === isLocal(chosen.endpoint));
   const isResting = (k) => resting.get(k.id) > Date.now();
   const queue = [chosen, ...same.filter((k) => k.id !== chosen.id)].sort((a, b) => isResting(a) - isResting(b));
   let result;
