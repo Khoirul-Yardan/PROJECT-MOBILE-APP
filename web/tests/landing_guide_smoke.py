@@ -79,6 +79,20 @@ def main():
             page.wait_for_timeout(150)
             assert not no_overlap(page),(width,'expanded',no_overlap(page))
             page.locator('#guide-script summary').click()
+        for width in [1024,1440]:
+            page.set_viewport_size({'width':width,'height':1000})
+            jump(page,'cara-kerja')
+            page.wait_for_function('document.getElementById("guide").dataset.section==="cara-kerja"')
+            page.wait_for_timeout(850)
+            dock=page.locator('[data-guide-dock="cara-kerja"]').bounding_box()
+            steps=page.locator('.step-list').bounding_box()
+            preview=page.locator('.workflow-screen').bounding_box()
+            assert abs(dock['x']-steps['x'])<1, 'guide aligns with step column'
+            assert 0<=dock['y']-steps['y']-steps['height']<=21, 'guide sits directly below steps'
+            assert dock['x']+dock['width']<=preview['x'], 'guide stays beside preview'
+            assert abs(dock['y']+dock['height']-preview['y']-preview['height'])<2, 'columns end together'
+            assert not no_overlap(page)
+            page.locator('.workflow').screenshot(path=str(OUTPUT/f'workflow-{width}.png'))
         page.set_viewport_size({'width':390,'height':844})
         for target in ['top','cara-kerja','mode','unduh']:
             jump(page,target)

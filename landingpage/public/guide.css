@@ -85,6 +85,14 @@
   .feature-explain { margin-top: 16px; }
   #mode > .guide-dock, #cara-kerja .section > .guide-dock { margin-inline: 0; }
   .download-section > .guide-dock { margin-inline: 0; }
+  .workflow { gap: 20px 48px; align-items: start; }
+  .workflow .step-list { grid-column: 1; grid-row: 1; }
+  .workflow .step { padding-block: 17px; }
+  .workflow > .guide-dock { grid-column: 1; grid-row: 2; align-self: start; max-width: none; margin: 0; }
+  .workflow > .guide-dock:not(.has-guide) { display: none; }
+  .workflow .workflow-screen { grid-column: 2; grid-row: 1; align-self: stretch; display: flex; flex-direction: column; }
+  .workflow:has(> .has-guide) .workflow-screen { grid-row: 1 / span 2; }
+  .workflow #step-preview { flex: 1; }
 }
 .section-heading > p, .mode-panel p { font-size: 15px; }
 .card-note, .clinical-note, .download-note { font-size: 12px; }

@@ -41,6 +41,15 @@
     docks.set(id, dock);
   }
 
+  // Keep the desktop narrator beside the preview, while mobile keeps its reading order.
+  const desktopLayout = matchMedia('(min-width: 851px)');
+  function placeWorkflowDock() {
+    const host = document.querySelector(desktopLayout.matches ? '#cara-kerja .workflow' : hosts['cara-kerja']);
+    host.append(docks.get('cara-kerja'));
+  }
+  placeWorkflowDock();
+  desktopLayout.addEventListener('change', () => { placeWorkflowDock(); place(); });
+
   function setStatus(text) { if (status.textContent !== text) status.textContent = text; }
   function voiceUI() {
     play.setAttribute('aria-pressed', String(voiceEnabled));
