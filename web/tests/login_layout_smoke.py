@@ -35,7 +35,11 @@ def main():
             for width in [320,390,768,1024,1440]:
                 page.set_viewport_size({'width': width, 'height': 900})
                 page.goto(origin + '/#/login')
-                page.locator('#ob-next').wait_for()
+                page.locator('#auth-form').wait_for()
+                assert not page.locator('#landing-section').is_visible()
+                assert page.locator('#email').evaluate('(e)=>e!==document.activeElement'), 'do not open keyboard on arrival'
+                page.screenshot(path=str(output/f'login-mobile-first-{width}.png'), full_page=True)
+                page.locator('#back-landing').click()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                 assert page.locator('.nw-welcome').is_visible() == (width >= 900)
                 page.screenshot(path=str(output/f'welcome-{width}.png'), full_page=True)
@@ -48,15 +52,28 @@ def main():
                 assert page.locator('#password').get_attribute('autocomplete') == 'new-password'
                 page.locator('#submit').click()
                 assert page.locator('#error').is_visible()
+                assert page.locator('#email').get_attribute('aria-invalid') == 'true'
                 page.locator('#tab-login').click()
+                page.locator('#email').fill('fictional@example.test')
+                page.locator('#email').press('Enter')
+                assert page.locator('#password').evaluate('(e)=>e===document.activeElement')
                 page.locator('#password').fill('fictional-password')
                 page.locator('#pw-toggle').click()
                 assert page.locator('#password').get_attribute('type') == 'text'
+                assert page.locator('#pw-toggle').get_attribute('aria-label') == 'Sembunyikan kata sandi'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                 page.screenshot(path=str(output/f'login-{width}.png'), full_page=True)
                 page.locator('#back-landing').click()
                 assert page.locator('#ob-next').is_visible()
                 page.reload()
+            page.set_viewport_size({'width':390,'height':400})
+            page.locator('#auth-form').wait_for()
+            page.evaluate('document.body.classList.add("keyboard-open")')
+            page.locator('#password').fill('fictional-password')
+            page.locator('#submit').scroll_into_view_if_needed()
+            assert page.locator('#submit').bounding_box()['y'] >= 0
+            assert page.locator('#submit').bounding_box()['y'] + page.locator('#submit').bounding_box()['height'] <= 400
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert not errors, errors
             browser.close()
         print('PASS: welcome/login at 5 widths; slides, login/register, validation, password visibility, back navigation; no live auth requests.')

@@ -100,7 +100,7 @@ function friendlyAuthError(err) {
 export default async function render(root) {
   let isRegister = false;
   let loading = false;
-  let showAuth = false;
+  let showAuth = true;
   let slideIdx = 0;
 
   const el = h(`
@@ -328,7 +328,7 @@ export default async function render(root) {
           background: transparent;
           color: var(--ink-muted);
         }
-        .auth-tab[aria-selected="true"] {
+        .auth-tab[aria-pressed="true"] {
           background: var(--surface);
           color: var(--ink);
           box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
@@ -386,8 +386,35 @@ export default async function render(root) {
         .nw-auth-card { padding: 26px; }
         .nw-auth-card input { min-height: 50px; background: var(--surface); }
         .nw-auth-card .btn-primary { min-height: 50px; }
-        .nw-auth-card #title { font-size: 28px !important; letter-spacing: -.7px; margin-top: 24px !important; }
+        .nw-auth-card #title { font-size: 28px; letter-spacing: -.7px; margin: 0 0 8px; }
+        .nw-auth-card #auth-desc { margin: 0 0 22px; font-size: 14px; line-height: 1.6; }
+        .nw-auth-card .field label { font-size: 14px; margin-bottom: 8px; }
+        .nw-auth-card input { font-size: 16px; }
+        .nw-auth-card .pw-toggle { min-width: 54px; min-height: 44px; }
+        .nw-auth-help { margin: 7px 0 0; font-size: 12px; color: var(--ink-muted); }
+        .nw-auth-card .nw-auth-back { display: flex; justify-content: center; width: 100%; min-height: 44px; margin: 16px 0 0; }
+        .nw-auth-card input[aria-invalid="true"] { border-color: var(--bad); }
+        .nw-auth-card .error-text { padding: 10px 12px; border-radius: 10px; background: var(--bad-tint); }
         .nw-auth-back { font-size: 12px; }
+        @media (max-width: 899px) {
+          #app:has(.nw-ob) { padding: max(16px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom)); }
+          .page.login-page.nw-ob { gap: 24px; margin: 0 auto; }
+          .nw-ob-top { padding: 16px; border: 1px solid #665234; border-radius: 18px; background: #1e211e; }
+          .nw-ob-brand strong { color: #fff4db; letter-spacing: .1em; }
+          .nw-ob-brand span { color: #d3bf98; font-size: 11px; }
+          .nw-ob-skip { padding: 8px 10px; min-height: 44px; font-size: 11px; }
+          .nw-auth-card { border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 0 2px; animation: none; }
+          .nw-auth-card #title { font-size: 30px; line-height: 1.2; }
+          .nw-auth-card #auth-desc { max-width: 320px; margin-bottom: 20px; }
+          .nw-auth-card .auth-tabs { margin-bottom: 24px; }
+          .nw-auth-card .auth-tab { min-height: 44px; font-size: 14px; }
+          .nw-auth-card input { min-height: 54px; border-radius: 14px; padding-inline: 14px; }
+          .nw-auth-card .field { margin-bottom: 18px; }
+          .nw-auth-card .btn-primary { min-height: 54px; border-radius: 14px; font-size: 16px; }
+          .nw-auth-card .nw-auth-back { margin-top: 14px; font-size: 13px; }
+          body.keyboard-open .nw-ob-top { display: none; }
+          body.keyboard-open .nw-auth-card #auth-desc { margin-bottom: 12px; }
+        }
         @media (min-width: 900px) {
           #app:has(.nw-ob) { max-width: 1160px; padding: 36px; }
           .page.login-page.nw-ob { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); max-width: none; gap: 32px 48px; align-items: center; }
@@ -439,28 +466,29 @@ export default async function render(root) {
       </div>
 
       <main id="auth-section" class="nw-ob-main" hidden>
-        <form id="auth-form" class="nw-ob-card nw-auth-card" novalidate>
-          <button type="button" class="nw-auth-back" id="back-landing">← Lihat pengenalan aplikasi</button>
-          <div class="auth-tabs" role="tablist">
-            <button type="button" class="auth-tab" id="tab-login" role="tab" aria-selected="true">Masuk</button>
-            <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Buat Akun</button>
+        <form id="auth-form" class="nw-ob-card nw-auth-card" novalidate aria-labelledby="title">
+          <h1 id="title">Selamat datang.</h1>
+          <p class="muted" id="auth-desc">Masuk untuk melanjutkan percakapan dan catatan Anda.</p>
+          <div class="auth-tabs" role="group" aria-label="Pilih masuk atau buat akun">
+            <button type="button" class="auth-tab" id="tab-login" aria-pressed="true">Masuk</button>
+            <button type="button" class="auth-tab" id="tab-register" aria-pressed="false">Buat akun</button>
           </div>
-          <h1 id="title" style="margin:0 0 4px;font-size:22px;">Masuk</h1>
-          <p class="muted small" id="auth-desc" style="margin:0 0 18px;">Masuk untuk melanjutkan percakapan dan catatan Anda.</p>
           <div class="field">
             <label for="email">Email</label>
-            <input id="email" type="email" autocomplete="email" placeholder="nama@email.com" />
+            <input id="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="next" autocapitalize="none" spellcheck="false" placeholder="nama@email.com" aria-describedby="error" required />
           </div>
           <div class="field">
             <label for="password">Kata sandi</label>
             <div class="pw-wrap">
-              <input id="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" style="padding-right:64px;" />
-              <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Tampilkan kata sandi">Lihat</button>
+              <input id="password" type="password" autocomplete="current-password" enterkeyhint="done" placeholder="Masukkan kata sandi" style="padding-right:70px;" aria-describedby="pw-help error" required />
+              <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Tampilkan kata sandi" aria-pressed="false">Lihat</button>
             </div>
+            <p id="pw-help" class="nw-auth-help" hidden>Gunakan minimal 6 karakter.</p>
           </div>
           <p id="error" class="error-text" role="alert" style="display:none;"></p>
           <button type="submit" id="submit" class="btn btn-primary" style="margin-top:6px;">Masuk</button>
           <p class="nw-auth-note" id="auth-note">Akun baru akan dipandu memilih tampilan yang paling sesuai dalam 2 langkah singkat.</p>
+          <button type="button" class="nw-auth-back" id="back-landing">Baru mengenal NAWALA? Lihat fitur →</button>
         </form>
       </main>
     </div>
@@ -486,6 +514,18 @@ export default async function render(root) {
   const emailEl = el.querySelector('#email');
   const pwEl = el.querySelector('#password');
   const pwToggle = el.querySelector('#pw-toggle');
+  for (const input of [emailEl, pwEl]) {
+    input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
+      errorEl.style.display = 'none';
+    });
+  }
+  emailEl.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      pwEl.focus();
+    }
+  });
 
   function renderSlide() {
     const s = SLIDES[slideIdx];
@@ -583,32 +623,43 @@ export default async function render(root) {
     landingEl.style.display = showAuth ? 'none' : 'flex';
     skipBtn.hidden = showAuth;
     authEl.hidden = !showAuth;
-    tabLogin.setAttribute('aria-selected', String(!isRegister));
-    tabRegister.setAttribute('aria-selected', String(isRegister));
-    titleEl.textContent = isRegister ? 'Buat akun baru' : 'Masuk';
+    tabLogin.setAttribute('aria-pressed', String(!isRegister));
+    tabRegister.setAttribute('aria-pressed', String(isRegister));
+    titleEl.textContent = isRegister ? 'Mulai bersama NAWALA.' : 'Selamat datang.';
     descEl.textContent = isRegister
       ? 'Daftar dengan email Anda, lalu pilih tampilan yang paling cocok.'
       : 'Masuk untuk melanjutkan percakapan dan catatan Anda.';
     noteEl.hidden = !isRegister;
+    el.querySelector('#pw-help').hidden = !isRegister;
     submitEl.textContent = loading ? 'Memproses…' : isRegister ? 'Buat akun' : 'Masuk';
     submitEl.disabled = loading;
+    tabLogin.disabled = loading;
+    tabRegister.disabled = loading;
+    el.querySelector('#back-landing').disabled = loading;
+    authForm.setAttribute('aria-busy', String(loading));
     pwEl.autocomplete = isRegister ? 'new-password' : 'current-password';
   }
 
   tabLogin.onclick = () => {
     isRegister = false;
     errorEl.style.display = 'none';
+    emailEl.removeAttribute('aria-invalid');
+    pwEl.removeAttribute('aria-invalid');
     refresh();
   };
   tabRegister.onclick = () => {
     isRegister = true;
     errorEl.style.display = 'none';
+    emailEl.removeAttribute('aria-invalid');
+    pwEl.removeAttribute('aria-invalid');
     refresh();
   };
   pwToggle.onclick = () => {
     const show = pwEl.type === 'password';
     pwEl.type = show ? 'text' : 'password';
     pwToggle.textContent = show ? 'Tutup' : 'Lihat';
+    pwToggle.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    pwToggle.setAttribute('aria-pressed', String(show));
   };
   el.querySelector('#back-landing').onclick = () => {
     showAuth = false;
@@ -622,13 +673,17 @@ export default async function render(root) {
     if (loading) return;
     const email = emailEl.value.trim();
     const password = pwEl.value;
-    if (!email.includes('@')) {
+    emailEl.removeAttribute('aria-invalid');
+    pwEl.removeAttribute('aria-invalid');
+    if (!email || emailEl.validity.typeMismatch) {
+      emailEl.setAttribute('aria-invalid', 'true');
       errorEl.textContent = 'Masukkan alamat email yang valid.';
       errorEl.style.display = 'block';
       emailEl.focus();
       return;
     }
     if (password.length < 6) {
+      pwEl.setAttribute('aria-invalid', 'true');
       errorEl.textContent = 'Kata sandi minimal 6 karakter.';
       errorEl.style.display = 'block';
       pwEl.focus();

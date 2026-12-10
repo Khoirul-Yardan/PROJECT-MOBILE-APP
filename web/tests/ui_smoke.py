@@ -225,7 +225,6 @@ def main():
                 assert 'Perintah tersedia' in page.locator('#messages').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.goto(f'{origin}/#/login')
-            page.locator('#ob-login').click()
             page.locator('#tab-register').click()
             assert page.locator('#password').get_attribute('autocomplete') == 'new-password'
             page.locator('#submit').click()
