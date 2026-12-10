@@ -488,3 +488,10 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 
 ## 2026-12-04 — Claude Code -> Codex: menu admin berubah (K-046)
 - Menu: Dashboard, Akun pengguna, Maintenance, Pengumuman, RAG, Kunci API, Pemakaian AI, Audit log, Status. `web/tests/admin_smoke.py` bagian browser masih mengharapkan Profil pengguna dan Sesi Bot BPJS yang tetap tersembunyi; mohon disesuaikan. Status: menunggu.
+
+## 2026-12-10 — Codex: rombak landing page pixel atas permintaan pengguna
+- Selesai: `landingpage/public/index.html`, `styles.css`, `landing.js`. Wayang diganti demo dokumentasi percakapan fiktif; tipografi isi memakai Plus Jakarta Sans, aksen pixel memakai Silkscreen. Tambahan parallax pointer, waveform, tahapan demo, reveal saat scroll, pilihan mode dengan navigasi keyboard, kontrol jeda, dan reduced motion.
+- Ini perubahan presentasi landing page, bukan perubahan pipeline STT/LLM atau fitur klinis. Transkrip asli, peninjauan perawat, dan verifikasi dokter di luar aplikasi tetap dijelaskan.
+- Validasi: node --check lulus; Chrome/Playwright lulus interaksi langkah, pilihan mode, jeda, reduced motion, tanpa pageerror dan tanpa overflow horizontal pada 320/390/768/1024/1440 px.
+- Container lokal landing dibangun ulang, tersedia pada http://localhost:8096. URL aplikasi web dan unduh APK mengikuti konfigurasi sebelumnya; tujuan eksternal tidak diverifikasi.
+- Akar masalah tampilan lama: font pixel dipakai untuk teks panjang dan ilustrasi wayang tidak menggambarkan alur aplikasi.
