@@ -93,6 +93,19 @@ def main():
             assert abs(dock['y']+dock['height']-preview['y']-preview['height'])<2, 'columns end together'
             assert not no_overlap(page)
             page.locator('.workflow').screenshot(path=str(OUTPUT/f'workflow-{width}.png'))
+            for target,container in [('mode','.mode-layout'),('unduh','.download-box')]:
+                jump(page,target)
+                page.wait_for_function('(id)=>document.getElementById("guide").dataset.section===id',arg=target)
+                page.wait_for_timeout(850)
+                dock=page.locator(f'[data-guide-dock="{target}"]')
+                assert dock.evaluate('(e)=>e.parentElement.matches(".mode-layout,.download-box")'), 'guide belongs inside its section layout'
+                d=dock.bounding_box()
+                c=page.locator(container).bounding_box()
+                assert d['x']>=c['x'] and d['x']+d['width']<=c['x']+c['width']+1
+                assert d['y']+d['height']<=c['y']+c['height']+1
+                assert not no_overlap(page),(width,target,no_overlap(page))
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.locator(container).screenshot(path=str(OUTPUT/f'{target}-{width}.png'))
         page.set_viewport_size({'width':390,'height':844})
         for target in ['top','cara-kerja','mode','unduh']:
             jump(page,target)

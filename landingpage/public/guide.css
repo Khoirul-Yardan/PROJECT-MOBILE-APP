@@ -93,6 +93,17 @@
   .workflow .workflow-screen { grid-column: 2; grid-row: 1; align-self: stretch; display: flex; flex-direction: column; }
   .workflow:has(> .has-guide) .workflow-screen { grid-row: 1 / span 2; }
   .workflow #step-preview { flex: 1; }
+  .mode-layout { gap: 20px 48px; align-items: start; }
+  .mode-layout > div:first-child { grid-column: 1; grid-row: 1; }
+  .mode-layout > .guide-dock { grid-column: 1; grid-row: 2; max-width: none; align-self: start; }
+  .mode-layout > .guide-dock:not(.has-guide), .download-box > .guide-dock:not(.has-guide) { display: none; }
+  .mode-layout > .mode-panel { grid-column: 2; grid-row: 1; align-self: stretch; }
+  .mode-layout:has(> .has-guide) > .mode-panel { grid-row: 1 / span 2; }
+  .download-box:has(> .has-guide) { display: grid; grid-template-columns: minmax(0,1fr) minmax(340px,1fr); column-gap: 36px; padding: 36px; }
+  .download-box:has(> .has-guide) > :not(.guide-dock) { grid-column: 1; }
+  .download-box:has(> .has-guide) > .download-emblem { display: none; }
+  .download-box > .guide-dock { grid-column: 2; grid-row: 1 / span 5; max-width: none; align-self: center; }
+  .download-box:has(> .has-guide) h2 { font-size: clamp(32px,3.2vw,46px); }
 }
 .section-heading > p, .mode-panel p { font-size: 15px; }
 .card-note, .clinical-note, .download-note { font-size: 12px; }

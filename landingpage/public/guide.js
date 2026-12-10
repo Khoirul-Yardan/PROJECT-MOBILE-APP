@@ -43,12 +43,14 @@
 
   // Keep the desktop narrator beside the preview, while mobile keeps its reading order.
   const desktopLayout = matchMedia('(min-width: 851px)');
-  function placeWorkflowDock() {
-    const host = document.querySelector(desktopLayout.matches ? '#cara-kerja .workflow' : hosts['cara-kerja']);
-    host.append(docks.get('cara-kerja'));
+  function placeSectionDocks() {
+    const desktopHosts = { 'cara-kerja': '#cara-kerja .workflow', mode: '#mode .mode-layout', unduh: '#unduh .download-box' };
+    for (const [id, selector] of Object.entries(desktopHosts)) {
+      document.querySelector(desktopLayout.matches ? selector : hosts[id]).append(docks.get(id));
+    }
   }
-  placeWorkflowDock();
-  desktopLayout.addEventListener('change', () => { placeWorkflowDock(); place(); });
+  placeSectionDocks();
+  desktopLayout.addEventListener('change', () => { placeSectionDocks(); place(); });
 
   function setStatus(text) { if (status.textContent !== text) status.textContent = text; }
   function voiceUI() {
