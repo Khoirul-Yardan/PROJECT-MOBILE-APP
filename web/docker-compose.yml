@@ -76,3 +76,14 @@ services:
     volumes:
       # Satu sumber SQL: file yang sama dipakai halaman "Status & Setup".
       - ../app/supabase/schema-admin.sql:/app/schema-admin.sql:ro
+
+  # Landing page promosi & unduh APK (port terpisah 8096 agar tidak bercampur dengan web app 8090).
+  landing:
+    build:
+      context: ../landingpage
+    container_name: ai-hub-landing
+    ports:
+      - "8096:80"
+    restart: unless-stopped
+    volumes:
+      - ../NAWALA.apk:/usr/share/nginx/html/NAWALA.apk:ro

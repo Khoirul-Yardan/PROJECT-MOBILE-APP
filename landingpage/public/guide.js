@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const root = document.getElementById('guide');
   const launcher = document.getElementById('guide-launcher');
   const character = document.getElementById('guide-character');
@@ -16,15 +16,30 @@
   audio.preload = 'none';
   audio.volume = .85;
   const stops = {
-    top: { x: .96, short: 'Aku bisa menemanimu mengenal NAWALA. Ketuk aku untuk mendengar, lalu gulir halaman.', next: 'Lihat fitur' },
-    fitur: { x: .04, short: 'Di sini ada dokumentasi percakapan, asisten AI, dan bantuan komunikasi pasien.', next: 'Cara kerjanya' },
-    'cara-kerja': { x: .84, short: 'Rekam, susun catatan, lalu tinjau. Coba tekan salah satu langkah untuk melihat contohnya.', next: 'Pilih mode' },
-    mode: { x: .16, short: 'Pilih tab penggunaan umum atau layanan kesehatan untuk melihat perbedaannya.', next: 'Cara mulai' },
-    unduh: { x: .9, short: 'Pilih Android untuk fitur mikrofon, atau buka versi web langsung dari browser.', next: 'Ke awal' },
+    top: { side: 'left', short: 'Aku bisa menemanimu mengenal NAWALA. Ketuk aku untuk mendengar, lalu gulir halaman.', next: 'Lihat dokumentasi' },
+    'fitur-rekam': { side: 'left', short: 'Rekam percakapan perawat dan pasien. Baca transkrip aslinya, lalu periksa draf sebelum dibagikan.', next: 'Asisten AI' },
+    'fitur-ai': { side: 'left', short: 'Asisten AI membantu bertanya, merangkum teks, dan mengembangkan ide. Coba minta penjelasan yang lebih sederhana.', next: 'Komunikasi pasien' },
+    'fitur-komunikasi': { side: 'right', short: 'Pasien bisa menyampaikan kebutuhan melalui papan sentuh. Pertanyaan suara terstandar tersedia di Anamnesis Terpandu.', next: 'Cara kerjanya' },
+    'cara-kerja': { side: 'left', short: 'Rekam, susun catatan, lalu tinjau. Coba tekan salah satu langkah untuk melihat contohnya.', next: 'Pilih mode' },
+    mode: { side: 'right', short: 'Pilih tab penggunaan umum atau layanan kesehatan untuk melihat perbedaannya.', next: 'Cara mulai' },
+    unduh: { side: 'left', short: 'Pilih Android untuk fitur mikrofon, atau buka versi web langsung dari browser.', next: 'Ke awal' },
   };
   let sections = [], current = null, loading = null;
   let visible = true, voiceEnabled = false, generation = 0, mode = 'idle';
-  let settleTimer, walkTimer, scrollFrame, lastX = innerWidth, playedSection = null;
+  let settleTimer, walkTimer, scrollFrame, playedSection = null, travel = null;
+  const docks = new Map();
+  const hosts = { top: '.hero-copy', 'cara-kerja': '#cara-kerja .section', mode: '#mode', unduh: '#unduh' };
+  for (const [id, stop] of Object.entries(stops)) {
+    let dock = document.querySelector(`[data-guide-dock="${id}"]`);
+    if (!dock) {
+      dock = document.createElement('div');
+      dock.className = 'guide-dock';
+      dock.dataset.guideDock = id;
+      dock.dataset.guideLabel = 'NAWALA / Pemandu halaman';
+      document.querySelector(hosts[id]).append(dock);
+    }
+    docks.set(id, dock);
+  }
 
   function setStatus(text) { if (status.textContent !== text) status.textContent = text; }
   function voiceUI() {
@@ -48,34 +63,57 @@
     motion.setAttribute('aria-label', enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot');
     motion.title = enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot';
     motion.disabled = reduced.matches;
+    if (!enabled) travel?.cancel();
   }
   setMotion(!reduced.matches);
   reduced.addEventListener('change', () => setMotion(!reduced.matches));
   motion.addEventListener('click', () => setMotion(root.classList.contains('guide-still')));
 
-  function place({ walk = false, depart = false } = {}) {
+  function sizeDock() {
+    const dock = docks.get(current?.id || 'top');
+    if (dock && visible) dock.style.minHeight = `${Math.max(innerWidth <= 540 ? 210 : 250, root.offsetHeight + 8)}px`;
+  }
+  function place({ walk = false } = {}) {
     if (!visible) return;
-    const position = stops[current?.id || 'top'];
-    const width = root.offsetWidth;
-    const inset = innerWidth <= 540 ? 10 : 24;
-    const room = Math.max(0, innerWidth - width - inset * 2);
-    let x = inset + room * position.x;
-    if (depart) x = Math.max(inset, Math.min(innerWidth - width - inset, x + (position.x > .5 ? -35 : 35)));
-    const y = Math.max(88, innerHeight - root.offsetHeight - (innerWidth <= 540 ? 12 : 22));
-    root.dataset.direction = x < lastX ? 'left' : 'right';
-    root.dataset.side = position.x < .5 ? 'left' : 'right';
-    root.style.setProperty('--guide-x', `${Math.round(x)}px`);
-    root.style.setProperty('--guide-y', `${Math.round(y)}px`);
-    lastX = x;
+    const id = current?.id || 'top';
+    const dock = docks.get(id);
+    const previous = root.getBoundingClientRect();
+    const moved = root.parentElement !== dock;
+    const focus = root.contains(document.activeElement) ? document.activeElement : null;
+    travel?.cancel();
+    docks.forEach((slot, key) => {
+      slot.classList.toggle('has-guide', key === id);
+      document.getElementById(key)?.setAttribute('data-guide-active', String(key === id));
+    });
+    if (moved) {
+      dock.append(root);
+      focus?.focus({ preventScroll: true });
+    }
+    root.dataset.side = stops[id].side;
+    sizeDock();
+    const target = root.getBoundingClientRect();
+    root.dataset.direction = target.left < previous.left ? 'left' : 'right';
+    // Animate between nearby points; large scroll jumps should not fly across reading content.
+    if (walk && moved && !reduced.matches && !root.classList.contains('guide-still') && !document.body.classList.contains('motion-paused') &&
+        previous.bottom > 90 && previous.top < innerHeight && target.bottom > 90 && target.top < innerHeight) {
+      travel = root.animate([
+        { transform: `translate(${previous.left - target.left}px, ${previous.top - target.top}px)` },
+        { transform: 'translate(0, 0)' },
+      ], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' });
+    }
     if (walk) {
       clearTimeout(walkTimer);
       root.dataset.walking = 'true';
       walkTimer = setTimeout(() => { root.dataset.walking = 'false'; }, 1150);
     }
   }
+  function dockVisible() {
+    const rect = root.getBoundingClientRect();
+    return rect.bottom > 100 && rect.top < innerHeight - 70;
+  }
   function visibleSection() {
     let selected = sections[0];
-    const line = Math.min(innerHeight * .36, 320);
+    const line = Math.min(Math.max(innerHeight * .6, 260), 520);
     for (const section of sections) {
       if (document.getElementById(section.id).getBoundingClientRect().top <= line) selected = section;
     }
@@ -184,11 +222,27 @@
     stop();
     document.getElementById(next.id).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
   });
+  document.querySelectorAll('[data-guide-target]').forEach(button => {
+    button.addEventListener('click', async () => {
+      if (!sections.length) await initialize();
+      const section = sections.find(item => item.id === button.dataset.guideTarget);
+      if (!section) return;
+      visible = true;
+      root.hidden = false;
+      launcher.hidden = true;
+      render(section);
+      place({ walk: true });
+      voiceEnabled = true;
+      voiceUI();
+      docks.get(section.id).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
+      speak();
+    });
+  });
   audio.addEventListener('ended', () => {
     mode = 'idle'; root.dataset.speaking = 'false';
     caption.textContent = current.id === 'unduh' ? 'Sudah sampai akhir. Kamu bisa mulai memakai NAWALA atau menjelajahi halaman lagi.' : 'Bagian ini sudah selesai. Mau ikut aku ke bagian berikutnya?';
     setStatus('Gulir halaman atau tekan tombol lanjut.');
-    place({ walk: true, depart: true });
+    place();
   });
   audio.addEventListener('error', () => {
     if (!visible || !audio.getAttribute('src')) return;
@@ -212,12 +266,12 @@
     settleTimer = setTimeout(() => {
       if (!visible || !voiceEnabled || document.hidden) return;
       render(visibleSection());
-      if (current?.id !== playedSection && mode !== 'playing' && mode !== 'loading') speak();
+      if (dockVisible() && current?.id !== playedSection && mode !== 'playing' && mode !== 'loading') speak();
     }, 1200);
   }, { passive: true });
   addEventListener('resize', () => place());
-  if ('ResizeObserver' in window) new ResizeObserver(() => place()).observe(root);
-  script.addEventListener('toggle', () => place());
+  if ('ResizeObserver' in window) new ResizeObserver(sizeDock).observe(root);
+  script.addEventListener('toggle', sizeDock);
   root.hidden = false;
   place();
   initialize();

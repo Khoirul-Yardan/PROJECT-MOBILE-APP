@@ -9,11 +9,25 @@
       "sourceHash": "303865dc0a5f"
     },
     {
-      "id": "fitur",
-      "title": "Apa saja yang bisa dibantu?",
-      "text": "Ada tiga bantuan utama di sini. Dokumentasi percakapan, asisten untuk bertanya dan merangkum, serta papan komunikasi sentuh untuk pasien. Hasil dokumentasi masih berupa draf. Perawat perlu memeriksanya sebelum membagikan.",
-      "audio": "guide/audio/fitur-5d490f2b0361.mp3",
-      "sourceHash": "5d490f2b0361"
+      "id": "fitur-rekam",
+      "title": "Rekam percakapan, tinjau hasilnya",
+      "text": "Di bagian ini, NAWALA membantu merekam percakapan perawat dan pasien. Suara diubah menjadi transkrip dan draf catatan. Transkrip asli tetap bisa dibaca. Perawat perlu memeriksa dan memperbaiki hasilnya sebelum dibagikan.",
+      "audio": "guide/audio/fitur-rekam-385cc5c16e67.mp3",
+      "sourceHash": "385cc5c16e67"
+    },
+    {
+      "id": "fitur-ai",
+      "title": "Bertanya dan merangkum dengan AI",
+      "text": "Kalau ingin bertanya, merangkum teks, atau mengembangkan ide, gunakan asisten chat AI. Kamu juga bisa meminta penjelasan yang lebih sederhana. Untuk dokumentasi kesehatan, AI membantu merapikan informasi, bukan menetapkan diagnosis.",
+      "audio": "guide/audio/fitur-ai-c6f76aa1e0ca.mp3",
+      "sourceHash": "c6f76aa1e0ca"
+    },
+    {
+      "id": "fitur-komunikasi",
+      "title": "Bantu pasien menyampaikan kebutuhan",
+      "text": "Papan komunikasi sentuh membantu pasien menyampaikan kebutuhan, misalnya meminta minum atau bantuan. Anamnesis Terpandu menyediakan pertanyaan terstandar melalui suara. Pilih bantuan yang sesuai dengan kebutuhan komunikasi pasien.",
+      "audio": "guide/audio/fitur-komunikasi-9f93086c76cd.mp3",
+      "sourceHash": "9f93086c76cd"
     },
     {
       "id": "cara-kerja",
@@ -41,6 +55,6 @@
     "provider": "Gemini",
     "model": "gemini-3.8-flash-tts",
     "voice": "Puck",
-    "generatedAt": "2026-12-10T06:03:57.356031+00:00"
+    "generatedAt": "2026-12-10T06:42:02.587179+00:00"
   }
 }

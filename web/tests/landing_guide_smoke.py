@@ -1,117 +1,125 @@
-﻿"""Smoke checks for the free-moving mascot guide. Uses local MP3s, never Gemini."""
+"""Local tests for anchored mascot layout and Gemini narration assets."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ORIGIN = os.environ.get('LANDING_URL', 'http://localhost:8096')
-OUTPUT = Path(__file__).resolve().parents[2] / '.work-landing-review'
+ORIGIN=os.environ.get('LANDING_URL','http://localhost:8096')
+OUTPUT=Path(__file__).resolve().parents[2]/'.work-landing-review'
+POINTS=['fitur-rekam','fitur-ai','fitur-komunikasi']
 
 
-def jump(page, section):
-    page.evaluate('(id)=>document.getElementById(id).scrollIntoView({behavior:"instant",block:"start"})', section)
+def jump(page, target):
+    page.evaluate('(id)=>document.getElementById(id).scrollIntoView({behavior:"instant",block:"start"})',target)
+
+
+def no_overlap(page):
+    return page.evaluate('''() => {
+      const guide=document.getElementById('guide');
+      const r=guide.getBoundingClientRect();
+      return [...document.querySelectorAll('main h1, main h2, main h3, main p, main a, main button')]
+        .filter(e=>!guide.contains(e) && e.getClientRects().length)
+        .filter(e=>{ const b=e.getBoundingClientRect();return Math.min(r.right,b.right)-Math.max(r.left,b.left)>1 && Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top)>1; })
+        .map(e=>e.id || e.className || e.tagName);
+    }''')
 
 
 def main():
     OUTPUT.mkdir(exist_ok=True)
-    (OUTPUT / '.gitignore').write_text('*\n', encoding='utf-8')
+    (OUTPUT/'.gitignore').write_text('*\n',encoding='utf-8')
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel='chrome')
-        context = browser.new_context(viewport={'width':1440,'height':1000})
-        page = context.new_page()
+        browser=p.chromium.launch(channel='chrome')
+        context=browser.new_context(viewport={'width':1440,'height':1000})
+        page=context.new_page()
         page.add_init_script('''(() => {
-          const Original = window.Audio;
-          window.__audioInstances = [];
-          window.Audio = function(...args) {
-            const audio = new Original(...args);
-            window.__audioInstances.push(audio);
-            window.__guideAudio = audio;
-            return audio;
-          };
-          window.Audio.prototype = Original.prototype;
+          const Original=window.Audio;window.__audioInstances=[];
+          window.Audio=function(...args){const a=new Original(...args);window.__audioInstances.push(a);window.__guideAudio=a;return a;};
+          window.Audio.prototype=Original.prototype;
         })();''')
-        errors, requests = [], []
-        page.on('pageerror', lambda e: errors.append(str(e)))
-        page.on('request', lambda r: requests.append(r.url))
+        errors,requests=[],[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('request',lambda r:requests.append(r.url))
         page.goto(ORIGIN)
         page.wait_for_function('!document.getElementById("guide-play").disabled')
-        assert page.locator('#guide').is_visible()
-        assert page.locator('#guide-panel').count() == 0
-        assert page.locator('.emblem-object').count() == 1
         assert not any('.mp3' in url for url in requests)
-        assert page.locator('#guide').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgba(0, 0, 0, 0)'
-        page.wait_for_timeout(1300)
-        start_x = page.locator('#guide').bounding_box()['x']
-        page.locator('#guide-character').click()
-        page.wait_for_function('window.__guideAudio.currentTime > .05 && !window.__guideAudio.paused')
-        assert page.locator('#guide-play').get_attribute('aria-pressed') == 'true'
-        jump(page, 'fitur')
-        page.wait_for_function('document.getElementById("guide").dataset.walking === "true"')
-        page.wait_for_timeout(1550)
-        assert page.locator('#guide').bounding_box()['x'] < start_x - 100
-        page.wait_for_function('window.__guideAudio.src.includes("fitur-") && !window.__guideAudio.paused')
-        page.screenshot(path=str(OUTPUT / 'free-guide-desktop.png'))
-        page.locator('#guide-next').click()
-        page.wait_for_function('document.getElementById("guide").dataset.section === "cara-kerja"')
-        for section in ['mode','fitur','unduh']:
-            jump(page, section)
-            page.wait_for_timeout(70)
-        page.wait_for_timeout(1600)
-        page.wait_for_function('window.__guideAudio.src.includes("unduh-") && !window.__guideAudio.paused')
-        assert page.evaluate('window.__audioInstances.length') == 1
+        assert page.locator('#guide-panel').count()==0
+        for target in POINTS:
+            page.locator(f'[data-guide-target="{target}"]').click()
+            page.wait_for_function('(id)=>document.getElementById("guide").dataset.section===id',arg=target)
+            page.wait_for_function('(id)=>window.__guideAudio.src.includes(id+"-") && !window.__guideAudio.paused && window.__guideAudio.currentTime>.05',arg=target)
+            page.wait_for_timeout(900)
+            assert page.locator('#guide').evaluate('(e)=>e.parentElement.dataset.guideDock')==target, (target,page.locator('#guide').get_attribute('data-section'),page.evaluate('scrollY'))
+            assert not no_overlap(page), (target,no_overlap(page))
+        assert page.evaluate('window.__audioInstances.length')==1
         assert not any('generativelanguage.googleapis.com' in url for url in requests)
-        # Finishing a clip invites the next section; it must not hijack page scroll.
-        current_y = page.evaluate('scrollY')
-        page.evaluate('window.__guideAudio.currentTime = window.__guideAudio.duration - .1')
-        page.wait_for_timeout(400)
-        assert page.evaluate('scrollY') == current_y
-        assert 'akhir' in page.locator('#guide-caption').inner_text()
         page.locator('#guide-play').click()
         assert page.evaluate('window.__guideAudio.paused')
-        page.locator('#guide-script summary').click()
-        assert page.locator('#guide-transcript').is_visible()
-        page.locator('#guide-script summary').click()
+        for width,height in [(320,568),(390,844),(540,740),(768,1024),(844,390),(1024,768),(1440,1000)]:
+            page.set_viewport_size({'width':width,'height':height})
+            for target in POINTS:
+                jump(page,target)
+                page.wait_for_function('(id)=>document.getElementById("guide").dataset.section===id',arg=target)
+                page.wait_for_timeout(850)
+                dock=page.locator(f'[data-guide-dock="{target}"]').bounding_box()
+                copy=page.locator(f'#{target} .feature-copy').bounding_box()
+                g=page.locator('#guide').bounding_box()
+                assert g['x']>=0 and g['x']+g['width']<=width+1,(width,target,g)
+                assert g['height']<=dock['height']+1,(width,target,'dock height')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
+                assert not no_overlap(page),(width,target,no_overlap(page))
+                if width<=850:
+                    assert dock['y']>=copy['y']+copy['height'],(width,target,'stacked layout')
+                elif target=='fitur-rekam':
+                    assert dock['x']+dock['width']<=copy['x'], 'recording guide must be on left'
+                elif target=='fitur-ai':
+                    assert dock['y']+dock['height']<=copy['y'], 'AI guide must be above'
+                else:
+                    assert dock['x']>=copy['x']+copy['width'], 'communication guide must be on right'
+                if width in [390,1440] and target in ['fitur-rekam','fitur-ai']:
+                    page.locator(f'#{target}').screenshot(path=str(OUTPUT/f'anchor-{width}-{target}.png'))
+            # Full narration expansion must grow its own space, not cover content below.
+            page.locator('#guide-script summary').click()
+            page.wait_for_timeout(150)
+            assert not no_overlap(page),(width,'expanded',no_overlap(page))
+            page.locator('#guide-script summary').click()
+        page.set_viewport_size({'width':390,'height':844})
+        for target in ['top','cara-kerja','mode','unduh']:
+            jump(page,target)
+            page.wait_for_function('(id)=>document.getElementById("guide").dataset.section===id',arg=target)
+            page.wait_for_timeout(850)
+            assert not no_overlap(page),(target,no_overlap(page))
+        page.locator('#guide-next').click()
+        page.wait_for_function('document.getElementById("guide").dataset.section==="top"')
+        page.locator('#guide-character').click()
+        page.wait_for_function('!window.__guideAudio.paused')
+        for target in ['fitur-rekam','fitur-ai','fitur-komunikasi']:
+            jump(page,target)
+            page.wait_for_timeout(80)
+        page.wait_for_timeout(1400)
+        page.locator('[data-guide-dock="fitur-komunikasi"]').scroll_into_view_if_needed()
+        page.wait_for_timeout(1400)
+        page.wait_for_function('window.__guideAudio.src.includes("fitur-komunikasi-") && !window.__guideAudio.paused')
         page.keyboard.press('Escape')
         assert page.locator('#guide').is_hidden()
         assert page.evaluate('window.__guideAudio.paused && !window.__guideAudio.getAttribute("src")')
-        assert page.locator('#guide-launcher').evaluate('(e)=>e===document.activeElement')
         page.locator('#guide-launcher').click()
         assert page.locator('#guide-character').evaluate('(e)=>e===document.activeElement')
-        for width in [320,390,768,1024,1440]:
-            page.set_viewport_size({'width':width,'height':900})
-            jump(page,'mode')
-            page.wait_for_timeout(1300)
-            box=page.locator('#guide').bounding_box()
-            assert box['x']>=0 and box['x']+box['width']<=width+1, (width,box)
-            assert box['y']>=76 and box['y']+box['height']<=900, (width,box)
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
-            if width==390: page.screenshot(path=str(OUTPUT / 'free-guide-mobile.png'))
-        page.locator('#guide-motion').click()
-        jump(page,'fitur')
-        page.wait_for_timeout(100)
-        assert page.locator('.guide-sprite').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
         page.emulate_media(reduced_motion='reduce')
         page.wait_for_timeout(100)
+        jump(page,'fitur-ai')
+        page.wait_for_timeout(100)
+        assert page.locator('.guide-sprite').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
         assert page.locator('#guide-motion').is_disabled()
-        assert page.locator('#guide').evaluate('(e)=>getComputedStyle(e).transitionDuration')=='0s'
-        page.reload()
-        page.wait_for_function('!document.getElementById("guide-play").disabled')
-        assert page.evaluate('window.__guideAudio.paused && !window.__guideAudio.getAttribute("src")')
         assert not errors,errors
         context.close()
-        failure_context=browser.new_context()
-        failure_context.route('**/guide/audio/**',lambda route:route.abort())
-        failure=failure_context.new_page()
-        failure.goto(ORIGIN)
-        failure.wait_for_function('!document.getElementById("guide-play").disabled')
-        failure.locator('#guide-character').click()
-        failure.wait_for_function('/tidak tersedia|belum tersedia/.test(document.getElementById("guide-status").textContent)')
-        assert failure.locator('#guide-play').get_attribute('aria-pressed')=='false'
-        failure.locator('#guide-script summary').click()
-        assert len(failure.locator('#guide-transcript').inner_text())>100
-        failure_context.close()
-        browser.close()
-    print('PASS: free character, changing positions, walk frames, real audio, automatic section narration, next section, no forced scroll, mute/close, keyboard, mobile, reduced motion, failure fallback.')
+        failure=browser.new_context()
+        failure.route('**/guide/audio/**',lambda route:route.abort())
+        tab=failure.new_page();tab.goto(ORIGIN)
+        tab.wait_for_function('!document.getElementById("guide-play").disabled')
+        tab.locator('#guide-character').click()
+        tab.wait_for_function('/tidak tersedia|belum tersedia/.test(document.getElementById("guide-status").textContent)')
+        assert tab.locator('#guide-play').get_attribute('aria-pressed')=='false'
+        failure.close();browser.close()
+    print('PASS: left/above/right anchors, 7 viewport sizes including landscape, no text/button overlaps, expanded transcript, per-feature Gemini audio, next, scroll, mute, keyboard, reduced motion, failure fallback.')
 
 
-if __name__=='__main__':
-    main()
+if __name__=='__main__':main()

@@ -1,0 +1,463 @@
+{
+  "url": "https://tala.hcm-lab.id/",
+  "title": "Tala · Asisten AI untuk dosen PENS",
+  "description": "Tala adalah asisten AI di Android untuk dosen PENS: bertanya lewat percakapan, membuka presensi ETHOL sesuai jadwal, dan menyiapkan Kinerja PBM di MIS untuk Anda tinjau.",
+  "scrapedAt": "2026-12-10T04:44:35.777Z",
+  "colors": {
+    "bg": "#f7f7f5",
+    "bgSecondary": "#e9e9ec",
+    "text": "#17181c",
+    "textSecondary": "#666666",
+    "primary": "#b05500",
+    "secondary": "#3b6fe0",
+    "border": "#e9e9ec",
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "button",
+        "count": 1,
+        "area": 599397,
+        "contrast": "dark"
+      },
+      {
+        "hex": "#e9e9ec",
+        "role": "block",
+        "count": 1,
+        "area": 192341,
+        "contrast": "dark"
+      },
+      {
+        "hex": "#b05500",
+        "role": "text-accent",
+        "count": 1,
+        "area": 42047,
+        "contrast": "light"
+      },
+      {
+        "hex": "#f1f4f8",
+        "role": "block",
+        "count": 1,
+        "area": 22647,
+        "contrast": "dark"
+      },
+      {
+        "hex": "#3fa55b",
+        "role": "badge",
+        "count": 1,
+        "area": 8569,
+        "contrast": "light"
+      },
+      {
+        "hex": "#3b6fe0",
+        "role": "badge",
+        "count": 1,
+        "area": 8169,
+        "contrast": "light"
+      },
+      {
+        "hex": "#14213d",
+        "role": "text-accent",
+        "count": 1,
+        "area": 1250,
+        "contrast": "light"
+      },
+      {
+        "hex": "#e07a1f",
+        "role": "badge",
+        "count": 1,
+        "area": 597,
+        "contrast": "dark"
+      },
+      {
+        "hex": "#7c5bd6",
+        "role": "badge",
+        "count": 1,
+        "area": 597,
+        "contrast": "light"
+      },
+      {
+        "hex": "#2a8c9c",
+        "role": "badge",
+        "count": 1,
+        "area": 597,
+        "contrast": "light"
+      },
+      {
+        "hex": "#8a3f00",
+        "role": "text-accent",
+        "count": 1,
+        "area": 300,
+        "contrast": "light"
+      },
+      {
+        "hex": "#1f2f4f",
+        "role": "text-accent",
+        "count": 1,
+        "area": 250,
+        "contrast": "light"
+      },
+      {
+        "hex": "#d9547a",
+        "role": "badge",
+        "count": 1,
+        "area": 204,
+        "contrast": "dark"
+      },
+      {
+        "hex": "#d9a21b",
+        "role": "badge",
+        "count": 1,
+        "area": 204,
+        "contrast": "dark"
+      }
+    ]
+  },
+  "typography": {
+    "headingFont": {
+      "family": "ui-serif, \"New York\", \"Iowan Old Style\", Charter, Georgia, \"Noto Serif\", \"Times New Roman\", serif",
+      "cleanFamily": "ui-serif",
+      "weights": [
+        "400"
+      ],
+      "usedFor": "heading",
+      "fallback": "sans-serif"
+    },
+    "bodyFont": {
+      "family": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "cleanFamily": "Inter",
+      "weights": [
+        "400"
+      ],
+      "usedFor": "body",
+      "fallback": "sans-serif",
+      "realUrl": "https://tala.hcm-lab.id/landing/inter.woff2"
+    },
+    "fontSizes": [
+      57.6,
+      40,
+      18.4,
+      16.8,
+      16,
+      15.68,
+      15.2,
+      14.72,
+      14.4,
+      14.08
+    ],
+    "lineHeights": [],
+    "details": [
+      {
+        "role": "H1",
+        "size": 57.6,
+        "weight": "400",
+        "lineHeight": "62.208px",
+        "letterSpacing": "-1.152px",
+        "font": "ui-serif"
+      },
+      {
+        "role": "H2",
+        "size": 40,
+        "weight": "400",
+        "lineHeight": "46px",
+        "letterSpacing": "-0.6px",
+        "font": "ui-serif"
+      },
+      {
+        "role": "H3",
+        "size": 16.8,
+        "weight": "600",
+        "lineHeight": "26.88px",
+        "letterSpacing": "-0.168px",
+        "font": "Inter"
+      },
+      {
+        "role": "Body",
+        "size": 16.8,
+        "weight": "400",
+        "lineHeight": "26.88px",
+        "letterSpacing": "normal",
+        "font": "Inter"
+      },
+      {
+        "role": "Small",
+        "size": 12.48,
+        "weight": "400",
+        "lineHeight": "19.968px",
+        "letterSpacing": "normal",
+        "font": "Inter"
+      }
+    ]
+  },
+  "spacing": {
+    "base": 7,
+    "common": [
+      {
+        "value": 7,
+        "count": 6,
+        "role": "element"
+      },
+      {
+        "value": 18,
+        "count": 6,
+        "role": "element"
+      },
+      {
+        "value": 28,
+        "count": 5,
+        "role": "card"
+      },
+      {
+        "value": 2,
+        "count": 3,
+        "role": "element"
+      },
+      {
+        "value": 3,
+        "count": 3,
+        "role": "element"
+      },
+      {
+        "value": 12,
+        "count": 3,
+        "role": "element"
+      },
+      {
+        "value": 4,
+        "count": 1,
+        "role": "element"
+      },
+      {
+        "value": 8,
+        "count": 1,
+        "role": "element"
+      }
+    ]
+  },
+  "borderRadius": [
+    {
+      "value": 50,
+      "count": 16,
+      "role": "card"
+    },
+    {
+      "value": 16,
+      "count": 8,
+      "role": "card"
+    },
+    {
+      "value": 10,
+      "count": 1,
+      "role": "button"
+    },
+    {
+      "value": 20,
+      "count": 1,
+      "role": "card"
+    },
+    {
+      "value": 37,
+      "count": 1,
+      "role": "card"
+    },
+    {
+      "value": 46,
+      "count": 1,
+      "role": "card"
+    }
+  ],
+  "shadows": [
+    {
+      "value": "rgba(20, 20, 30, 0.06) 0px 1px 2px 0px, rgba(20, 20, 30, 0.22) 0px 12px 32px -14px",
+      "count": 9,
+      "level": "low"
+    },
+    {
+      "value": "rgba(10, 10, 40, 0.6) 0px 8px 28px -10px",
+      "count": 1,
+      "level": "deep"
+    },
+    {
+      "value": "rgba(20, 22, 52, 0.55) 0px 40px 80px -30px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px inset",
+      "count": 1,
+      "level": "deep"
+    },
+    {
+      "value": "rgba(176, 85, 0, 0.933) 0px 0px 0px 0.802517px",
+      "count": 1,
+      "level": "low"
+    }
+  ],
+  "components": {
+    "primaryButton": {
+      "bg": "#ffffff",
+      "border": "0.8px solid rgba(255, 255, 255, 0.7)",
+      "borderRadius": 50,
+      "color": "#14213d",
+      "fontSize": 13.3333,
+      "fontWeight": "400",
+      "paddingH": 0,
+      "paddingV": 0,
+      "variant": "filled"
+    },
+    "secondaryButton": {
+      "bg": "#b05500",
+      "border": "0.8px solid rgba(0, 0, 0, 0)",
+      "borderRadius": 16,
+      "color": "#ffffff",
+      "fontSize": 13.76,
+      "fontWeight": "600",
+      "paddingH": 11,
+      "paddingV": 11,
+      "variant": "filled"
+    },
+    "buttons": [
+      {
+        "bg": "#ffffff",
+        "border": "0.8px solid rgba(255, 255, 255, 0.7)",
+        "borderRadius": 50,
+        "color": "#14213d",
+        "fontSize": 13.3333,
+        "fontWeight": "400",
+        "paddingH": 0,
+        "paddingV": 0,
+        "variant": "filled"
+      },
+      {
+        "bg": "#ffffff",
+        "border": "",
+        "borderRadius": 999,
+        "color": "#17181c",
+        "fontSize": 15.68,
+        "fontWeight": "600",
+        "paddingH": 24,
+        "paddingV": 0,
+        "variant": "pill"
+      },
+      {
+        "bg": "#ffffff",
+        "border": "0.8px solid rgb(228, 228, 224)",
+        "borderRadius": 16,
+        "color": "#17181c",
+        "fontSize": 16,
+        "fontWeight": "400",
+        "paddingH": 0,
+        "paddingV": 0,
+        "variant": "filled"
+      },
+      {
+        "bg": "#b05500",
+        "border": "0.8px solid rgba(0, 0, 0, 0)",
+        "borderRadius": 16,
+        "color": "#ffffff",
+        "fontSize": 13.76,
+        "fontWeight": "600",
+        "paddingH": 11,
+        "paddingV": 11,
+        "variant": "filled"
+      },
+      {
+        "bg": "transparent",
+        "border": "0.8px solid rgb(228, 228, 224)",
+        "borderRadius": 999,
+        "color": "#5d6470",
+        "fontSize": 13.12,
+        "fontWeight": "600",
+        "paddingH": 14,
+        "paddingV": 7,
+        "variant": "pill"
+      },
+      {
+        "bg": "#b05500",
+        "border": "",
+        "borderRadius": 999,
+        "color": "#ffffff",
+        "fontSize": 15.68,
+        "fontWeight": "600",
+        "paddingH": 24,
+        "paddingV": 0,
+        "variant": "pill"
+      }
+    ],
+    "card": {
+      "bg": "#ffffff",
+      "borderRadius": 16,
+      "padding": 14,
+      "shadow": "rgba(20, 20, 30, 0.06) 0px 1px 2px 0px, rgba(20, 20, 30, 0.22) 0px 12px 32px -14px"
+    }
+  },
+  "fontFaces": [
+    {
+      "family": "Inter",
+      "src": "https://tala.hcm-lab.id/landing/inter.woff2",
+      "style": "",
+      "weight": "100 900"
+    }
+  ],
+  "cssCustomProperties": [
+    {
+      "name": "--page",
+      "value": "#F7F7F5",
+      "category": "color"
+    },
+    {
+      "name": "--card",
+      "value": "#FFFFFF",
+      "category": "color"
+    },
+    {
+      "name": "--text",
+      "value": "#17181C",
+      "category": "color"
+    },
+    {
+      "name": "--muted",
+      "value": "#5D6470",
+      "category": "color"
+    },
+    {
+      "name": "--faint",
+      "value": "#8A919C",
+      "category": "color"
+    },
+    {
+      "name": "--line",
+      "value": "#E4E4E0",
+      "category": "color"
+    },
+    {
+      "name": "--accent",
+      "value": "#B05500",
+      "category": "color"
+    },
+    {
+      "name": "--on-accent",
+      "value": "#FFFFFF",
+      "category": "color"
+    },
+    {
+      "name": "--cream",
+      "value": "#FFE8B3",
+      "category": "color"
+    },
+    {
+      "name": "--serif",
+      "value": "ui-serif, \"New York\", \"Iowan Old Style\", \"Charter\", Georgia, \"Noto Serif\", \"Times New Roman\", serif",
+      "category": "other"
+    },
+    {
+      "name": "--shadow",
+      "value": "0 1px 2px rgb(20 20 30 / .06), 0 12px 32px -14px rgb(20 20 30 / .22)",
+      "category": "color"
+    }
+  ],
+  "tags": [
+    "light",
+    "rounded",
+    "colorful",
+    "serif"
+  ],
+  "mood": "Friendly, approachable design with rounded shapes and generous whitespace.",
+  "heroHeadline": "Asisten akademik untuk dosen PENS.Dari bertanya sampai mengisi MIS.",
+  "heroSubtitle": "Tala menjawab pertanyaan, membuka presensi ETHOL sesuai jadwal, dan menyiapkan Kinerja PBM untuk Anda tinjau. Cukup lewat percakapan, dengan persetujuan Anda di setiap langkah penting.",
+  "isJapanese": false
+}
