@@ -68,12 +68,10 @@ def main():
                 assert not no_overlap(page),(width,target,no_overlap(page))
                 if width<=850:
                     assert dock['y']>=copy['y']+copy['height'],(width,target,'stacked layout')
-                elif target=='fitur-rekam':
-                    assert dock['x']+dock['width']<=copy['x'], 'recording guide must be on left'
-                elif target=='fitur-ai':
-                    assert dock['y']+dock['height']<=copy['y'], 'AI guide must be above'
                 else:
-                    assert dock['x']>=copy['x']+copy['width'], 'communication guide must be on right'
+                    assert dock['x']>=copy['x']+copy['width'], 'guide shares the feature card on the right'
+                    for inactive in set(POINTS)-{target}:
+                        assert not page.locator(f'[data-guide-dock="{inactive}"]').is_visible(), 'inactive guide must not reserve a column'
                 if width in [390,1440] and target in ['fitur-rekam','fitur-ai']:
                     page.locator(f'#{target}').screenshot(path=str(OUTPUT/f'anchor-{width}-{target}.png'))
             # Full narration expansion must grow its own space, not cover content below.
@@ -119,7 +117,7 @@ def main():
         tab.wait_for_function('/tidak tersedia|belum tersedia/.test(document.getElementById("guide-status").textContent)')
         assert tab.locator('#guide-play').get_attribute('aria-pressed')=='false'
         failure.close();browser.close()
-    print('PASS: left/above/right anchors, 7 viewport sizes including landscape, no text/button overlaps, expanded transcript, per-feature Gemini audio, next, scroll, mute, keyboard, reduced motion, failure fallback.')
+    print('PASS: integrated desktop cards without empty docks, mobile stacking, 7 viewport sizes including landscape, no text/button overlaps, expanded transcript, per-feature Gemini audio, next, scroll, mute, keyboard, reduced motion, failure fallback.')
 
 
 if __name__=='__main__':main()

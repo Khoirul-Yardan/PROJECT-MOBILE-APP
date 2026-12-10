@@ -58,22 +58,33 @@
 /* A dismissed guide must not leave a reserved hole behind. */
 .guide-dock:not(.has-guide) { min-height: 0 !important; margin-block: 0 !important; }
 .guide-dock:not(.has-guide)::before { display: none; }
-/* Desktop: anchor the guide to the column it explains, not to the page centre. */
+/* Desktop: the guide shares the feature card; inactive docks reserve no column. */
 @media(min-width:851px) {
-  .guide-dock { max-width: 540px; }
-  .guide { grid-template-columns: 144px minmax(0,1fr); gap: 24px; align-items: center; }
-  .guide[data-side="right"] { grid-template-columns: minmax(0,1fr) 144px; }
-  .guide-character { width: 144px; height: 154px; }
-  .guide-walker, .guide-sprite { width: 144px; height: 144px; }
-  .guide-shadow { left: 39px; }
-  .guide-bubble { padding: 14px 18px 10px; }
+  .guide-dock { max-width: 620px; min-height: 0 !important; }
+  .guide { position: relative; grid-template-columns: 104px minmax(0,1fr); gap: 16px; align-items: center; }
+  .guide[data-side="right"] { grid-template-columns: minmax(0,1fr) 104px; }
+  .guide-character { width: 104px; height: 114px; }
+  .guide-walker, .guide-sprite { width: 104px; height: 104px; }
+  .guide-shadow { left: 23px; width: 58px; }
+  .guide-bubble { padding: 12px 16px 8px; background: #211f1a; color: var(--ink); border-color: #685335; box-shadow: none; }
+  .guide-bubble::after { background: #211f1a; border-color: #685335; }
   .guide-bubble::after { top: 48px; }
-  .guide-controls { gap: 6px; }
-  .feature-point-left .guide-dock { justify-self: end; }
-  .feature-point-right .guide-dock { justify-self: start; }
-  .feature-point-above .guide-dock { max-width: 680px; }
+  #guide-heading, #guide-close, #guide-next { color: var(--gold); }
+  #guide-status, #guide-script summary { color: #c5b28e; }
+  .guide-controls { gap: 4px; }
+  .hero-copy > .guide-dock { margin-top: 20px; }
+  .feature-tour { gap: 20px; }
+  .feature-point { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 28px; padding: 28px; border: 1px solid #5a452a; border-radius: 14px; background: #171715; align-items: center; }
+  .feature-point .feature-copy { grid-column: 1 / -1; grid-row: 1; max-width: none; }
+  .feature-copy p { max-width: 760px; }
+  .feature-point[data-guide-active="true"] .feature-copy { grid-column: 1; }
+  .feature-point .guide-dock { grid-column: 2; grid-row: 1; justify-self: end; }
+  .feature-point .guide-dock:not(.has-guide) { display: none; }
+  .feature-copy .card-top { margin-bottom: 16px; }
+  .feature-copy h3 { font-size: clamp(26px,2.4vw,34px); margin-bottom: 12px; }
+  .feature-explain { margin-top: 16px; }
   #mode > .guide-dock, #cara-kerja .section > .guide-dock { margin-inline: 0; }
-  .download-section > .guide-dock { margin-inline: 0; margin-left: 65px; }
+  .download-section > .guide-dock { margin-inline: 0; }
 }
 .section-heading > p, .mode-panel p { font-size: 15px; }
 .card-note, .clinical-note, .download-note { font-size: 12px; }
