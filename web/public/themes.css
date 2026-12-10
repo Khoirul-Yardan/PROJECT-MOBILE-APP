@@ -228,3 +228,63 @@
 :root[data-theme="nawala"] .home-page .home-greeting { min-height:0; border-radius:24px 24px 56px 24px; }
 :root[data-theme="nawala"] .home-page .home-greeting h2 { font-size:28px; margin:8px 0 10px; }
 :root[data-theme="nawala"] .home-page .home-greeting .muted { max-width:240px; }
+
+/* The companion stays inside content layout and only appears in the NAWALA theme. */
+.nawala-companion { display:none; }
+:root[data-theme="nawala"] .nawala-companion {
+  display:block; flex-shrink:0; width:112px; height:140px;
+  background:url('assets/nawala-mascot-laptop.png') center/contain no-repeat;
+  filter:drop-shadow(0 7px 6px #75532c12); pointer-events:none;
+}
+:root[data-theme="nawala"] .nawala-companion--hero { background-image:url('assets/nawala-mascot-hero.png'); }
+:root[data-theme="nawala"] .home-page .home-greeting {
+  display:grid; grid-template-columns:minmax(0,1fr) 124px; align-items:center; gap:12px;
+  padding:24px; border:1px solid #e7d9c4; border-radius:28px; margin-bottom:20px;
+  background:radial-gradient(ellipse at 90% 70%,#f3d99e85,transparent 65%),#f1e9dc;
+}
+:root[data-theme="nawala"] .home-page .home-greeting::before { width:160px; height:160px; border:1px dashed #d5bd92; right:-30px; bottom:-35px; }
+:root[data-theme="nawala"] .home-page .home-greeting::after { content:none; }
+:root[data-theme="nawala"] .home-greeting .nawala-companion { width:124px; height:170px; }
+:root[data-theme="nawala"] .home-page .home-greeting h2 { font-size:28px; overflow-wrap:anywhere; }
+:root[data-theme="nawala"] .home-page .home-greeting .muted { max-width:360px; color:var(--ink-muted); line-height:1.7; }
+:root[data-theme="nawala"] .greeting-line { font-size:12px; color:var(--accent-ink); }
+:root[data-theme="nawala"] .page-intro { gap:12px; padding:20px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(130deg,#f3e5d5,#f5f0e7); }
+:root[data-theme="nawala"] .page-intro::after { content:none; }
+:root[data-theme="nawala"] .page-intro .nawala-companion { width:90px; height:128px; }
+:root[data-theme="nawala"] .illustrated-empty > .card-art { display:none; }
+:root[data-theme="nawala"] .illustrated-empty > .nawala-companion { width:150px; height:150px; margin:0 auto 12px; }
+:root[data-theme="nawala"] .illustrated-empty { border:1px dashed var(--line); border-radius:24px; background:var(--surface); }
+:root[data-theme="nawala"] .chat-welcome { border:0; background:transparent; }
+:root[data-theme="nawala"] #home-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+:root[data-theme="nawala"] #home-overview .card { border:1px solid var(--line); border-radius:20px; box-shadow:none; }
+:root[data-theme="nawala"] #home-overview .card:first-child { background:#f5ead5; }
+:root[data-theme="nawala"] #home-overview .card:last-child { background:#edece1; }
+:root[data-theme="nawala"] #home-actions > button.card { border:1px solid #e0cbb9; background:linear-gradient(120deg,#f5dfd4,#f7eee3); border-radius:22px; padding:18px; box-shadow:none; }
+:root[data-theme="nawala"] #home-actions > div.row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+:root[data-theme="nawala"] #home-actions .card .row { min-width:0; }
+:root[data-theme="nawala"] #home-actions > button.card > .row { flex:1; }
+:root[data-theme="nawala"] #home-actions > button.card > .row > div { flex:1; }
+:root[data-theme="nawala"] #home-actions .feature-icon { flex-shrink:0; }
+:root[data-theme="nawala"] #home-recent .empty-state { border:1px dashed #d9c8b3; background:#fbf8f2; border-radius:20px; margin-top:14px; padding:24px 18px; }
+:root[data-theme="nawala"] .web-nav button[aria-current="page"] { background:#f1e2c3; color:#67441e; border-color:transparent; }
+:root[data-theme="nawala"] .web-nav { border:1px solid var(--line); }
+:root[data-theme="nawala"] .prompt-button { border-color:var(--line); border-radius:16px; background:var(--surface); box-shadow:none; }
+:root[data-theme="nawala"] .settings-menu { border:1px solid var(--line); border-radius:22px; }
+:root[data-theme="nawala"] .settings-page [data-mode-pill] { flex-shrink:0; white-space:nowrap; }
+:root[data-theme="nawala"] .nw-welcome { background:radial-gradient(ellipse at 80% 25%,#edd8ae,transparent 65%),#efe7d9; border-color:var(--line); color:var(--ink); }
+:root[data-theme="nawala"] .nw-welcome h2 { color:var(--ink); }
+:root[data-theme="nawala"] .nw-welcome h2 span, :root[data-theme="nawala"] .nw-welcome-kicker { color:var(--accent); }
+:root[data-theme="nawala"] .nw-welcome p { color:var(--ink-muted); }
+:root[data-theme="nawala"] .nw-welcome-tags span { background:var(--surface); border-color:var(--line); color:var(--accent-ink); }
+.theme-preview[data-theme="nawala"] .preview-card { background:#f1e9dc url('assets/nawala-mascot-laptop.png') right center/58px auto no-repeat; border:1px solid #e0cdb0; border-radius:14px; }
+.theme-preview[data-theme="nawala"] .preview-card i { background:#a7774c; width:35%; }
+@media(max-width:359px) {
+  :root[data-theme="nawala"] .home-page .home-greeting { padding:18px 14px; grid-template-columns:minmax(0,1fr) 88px; gap:8px; }
+  :root[data-theme="nawala"] .home-greeting .nawala-companion { width:88px; height:145px; }
+  :root[data-theme="nawala"] .home-page .home-greeting h2 { font-size:24px; }
+  :root[data-theme="nawala"] .page-intro { padding:16px; }
+  :root[data-theme="nawala"] .page-intro .nawala-companion { width:68px; height:110px; }
+}
+@media(max-width:899px) and (max-height:650px) {
+  :root[data-theme="nawala"] .chat-welcome > .nawala-companion { width:90px; height:90px; margin-bottom:6px; }
+}

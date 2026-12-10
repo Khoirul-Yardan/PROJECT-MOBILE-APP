@@ -1,4 +1,4 @@
-import { h, icon, escapeHtml, initial, logoSvg } from '../ui.js';
+import { h, icon, escapeHtml, initial, logoSvg, nawalaCompanion } from '../ui.js';
 import { currentUser, myProfile, fetchNurseBpjsSessions, watchBpjsSessions } from '../db.js';
 import { listConversations } from '../chat-history.js';
 import { Native } from '../bridge.js';
@@ -38,6 +38,7 @@ export default async function render(root) {
           <h2>${escapeHtml(name)}</h2>
           <p class="muted small">${mode === 'umum' ? 'Tanya jawab, cari ide, dan lanjutkan obrolan AI Anda di satu tempat.' : 'Rekam percakapan perawat-pasien, rapikan jadi draf dokumentasi, lalu tinjau sebelum dibagikan.'}</p>
         </div>
+        ${nawalaCompanion(mode === 'medis' ? 'hero' : 'laptop')}
       </section>
       <div id="home-overview" class="row" style="gap:10px;margin-bottom:18px;"></div>
       <div class="collection-heading"><h2>${mode === 'umum' ? 'Mulai cepat' : 'Mulai dokumentasi'}</h2><span class="collection-note">${mode === 'umum' ? 'Langsung tanya AI.' : 'Pilih cara mencatat pasien.'}</span></div>

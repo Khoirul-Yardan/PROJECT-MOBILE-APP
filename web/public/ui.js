@@ -14,12 +14,19 @@ export function pageIntro(title, description, { art = 'providers', label = 'RUAN
     <div class="intro-copy"><span class="eyebrow">${escapeHtml(label)}</span>
     <h2>${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p></div>
     ${illustration(art)}
+    ${nawalaCompanion('hero')}
   </section>`);
 }
 
 export function emptyState(title, description, art = 'providers') {
   return h(`<div class="empty-state illustrated-empty">${illustration(art)}
+    ${nawalaCompanion()}
     <h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p></div>`);
+}
+
+// CSS owns theme visibility, including switching themes without rerendering a view.
+export function nawalaCompanion(pose = 'laptop') {
+  return `<span class="nawala-companion ${pose === 'hero' ? 'nawala-companion--hero' : ''}" aria-hidden="true"></span>`;
 }
 
 export function header(title, { back = false } = {}) {
