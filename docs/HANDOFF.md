@@ -495,3 +495,9 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Validasi: node --check lulus; Chrome/Playwright lulus interaksi langkah, pilihan mode, jeda, reduced motion, tanpa pageerror dan tanpa overflow horizontal pada 320/390/768/1024/1440 px.
 - Container lokal landing dibangun ulang, tersedia pada http://localhost:8096. URL aplikasi web dan unduh APK mengikuti konfigurasi sebelumnya; tujuan eksternal tidak diverifikasi.
 - Akar masalah tampilan lama: font pixel dipakai untuk teks panjang dan ilustrasi wayang tidak menggambarkan alur aplikasi.
+
+## 2026-12-10 — Codex: penyelarasan landing dengan identitas logo NAWALA
+- Permintaan lanjutan pengguna: desain sebelumnya terlalu generik, sesuaikan logo dan tambahkan 3D.
+- Selesai: logo asli menggantikan monogram N; palet arang, emas, dan marun; teks fungsi lebih langsung; fitur memakai kolom editorial. Hero memakai perspektif CSS 3D dengan emblem berlapis, cincin sirkuit, pedestal, gerakan melayang, serta tilt mengikuti pointer. Tidak menambah dependency.
+- Validasi: node --check; Chrome/Playwright pada 320/390/768/1024/1440 px; tilt, langkah demo, tab mode, pause dan reduced motion lulus tanpa error JS. Screenshot desktop/mobile ditinjau.
+- Akar masalah desain sebelumnya: identitas warna dan monogram dibuat tanpa merujuk visual logo asli.

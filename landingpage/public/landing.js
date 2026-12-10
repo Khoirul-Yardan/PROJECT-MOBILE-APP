@@ -1,4 +1,4 @@
-﻿const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const world = document.querySelector('.demo-world');
 const motionButton = document.querySelector('#motion-toggle');
 const status = document.querySelector('#demo-status');
@@ -41,6 +41,7 @@ updateMotion();
 
 // Movement stays inside the illustration so the main copy remains steady.
 const layers = world.querySelectorAll('[data-depth]');
+const artifact = world.querySelector('.artifact');
 world.addEventListener('pointermove', (event) => {
   if (paused || reducedMotion.matches || event.pointerType !== 'mouse') return;
   cancelAnimationFrame(frame);
@@ -48,6 +49,8 @@ world.addEventListener('pointermove', (event) => {
   const x = (event.clientX - rect.left) / rect.width - 0.5;
   const y = (event.clientY - rect.top) / rect.height - 0.5;
   frame = requestAnimationFrame(() => {
+    artifact.style.setProperty('--rx', `${-5 - y * 14}deg`);
+    artifact.style.setProperty('--ry', `${-13 + x * 28}deg`);
     layers.forEach((layer) => {
       layer.style.setProperty('--px', `${x * Number(layer.dataset.depth)}px`);
       layer.style.setProperty('--py', `${y * Number(layer.dataset.depth)}px`);
@@ -56,6 +59,8 @@ world.addEventListener('pointermove', (event) => {
 });
 world.addEventListener('pointerleave', () => {
   cancelAnimationFrame(frame);
+  artifact.style.removeProperty('--rx');
+  artifact.style.removeProperty('--ry');
   layers.forEach((layer) => {
     layer.style.setProperty('--px', '0px');
     layer.style.setProperty('--py', '0px');
@@ -63,7 +68,7 @@ world.addEventListener('pointerleave', () => {
 });
 
 const previews = [
-  { icon: '▥', label: 'DENGARKAN DENGAN UTUH', title: 'Hadir untuk percakapannya.', description: 'Mulai sesi dokumentasi di Android. Percakapan perawat–pasien menjadi sumber catatan Anda.', detail: 'PERAWAT <span>↔</span> PASIEN' },
+  { icon: '▥', label: 'DENGARKAN DENGAN UTUH', title: 'Rekam percakapan perawat-pasien.', description: 'Mulai sesi dokumentasi di Android. Percakapan perawat–pasien menjadi sumber catatan Anda.', detail: 'PERAWAT <span>↔</span> PASIEN' },
   { icon: '≡', label: 'KONTEKS TETAP BERSAMA ANDA', title: 'Suara menjadi catatan.', description: 'NAWALA mengubah suara menjadi transkrip, lalu membantu merapikan informasi ke dalam draf. Transkrip asli tetap tersedia untuk dibandingkan.', detail: 'TRANSKRIP <span>→</span> DRAF' },
   { icon: '✓', label: 'ANDA YANG MEMEGANG KENDALI', title: 'Baca. Periksa. Sempurnakan.', description: 'Perawat meninjau dan mengedit draf sebelum membagikannya. Dokumen membantu proses verifikasi oleh dokter di luar aplikasi.', detail: 'TINJAU <span>→</span> BAGIKAN' },
 ];
@@ -84,8 +89,8 @@ steps.forEach((button, index) => {
   });
 });
 const modes = {
-  umum: { label: 'RUANG 01 / UMUM', title: 'Ide datang. Mulai obrolan.', description: 'Tempat untuk bertanya, mengeksplorasi ide, dan merapikan informasi bersama asisten AI.', items: ['Diskusi dan eksplorasi ide', 'Ringkasan dan terjemahan teks', 'Koneksi tool melalui server MCP'] },
-  medis: { label: 'RUANG 02 / LAYANAN KESEHATAN', title: 'Hadir, dengarkan, dokumentasikan.', description: 'Ruang untuk membantu dokumentasi percakapan perawat–pasien, dengan transkrip asli sebagai acuan peninjauan.', items: ['Dokumentasi percakapan melalui Bot BPJS', 'Anamnesis Terpandu dengan pertanyaan TTS', 'Papan komunikasi sentuh untuk pasien'] },
+  umum: { label: 'RUANG 01 / UMUM', title: 'Tanya dan olah informasi.', description: 'Tempat untuk bertanya, mengeksplorasi ide, dan merapikan informasi bersama asisten AI.', items: ['Diskusi dan eksplorasi ide', 'Ringkasan dan terjemahan teks', 'Koneksi tool melalui server MCP'] },
+  medis: { label: 'RUANG 02 / LAYANAN KESEHATAN', title: 'Dokumentasi untuk perawat.', description: 'Ruang untuk membantu dokumentasi percakapan perawat–pasien, dengan transkrip asli sebagai acuan peninjauan.', items: ['Dokumentasi percakapan melalui Bot BPJS', 'Anamnesis Terpandu dengan pertanyaan TTS', 'Papan komunikasi sentuh untuk pasien'] },
 };
 const tabs = [...document.querySelectorAll('[data-mode]')];
 function selectMode(tab) {
