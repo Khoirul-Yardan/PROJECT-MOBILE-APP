@@ -1,0 +1,10 @@
+NAWALA navigation atlas
+Sources: LOGO/icon.png and LOGO/button menu.png (user-supplied references).
+Generated with built-in image_gen, transparent_background=true.
+Derived illustration; source reference files remain unchanged.
+Layout: 4 columns x 2 rows. Row 1: home, bot, document, chat.
+Row 2: book, history, settings, more.
+Labels are rendered in HTML, not baked into the image.
+
+Prompt:
+Use case: background-extraction / UI sprite atlas. Edit target Image 1 icon.png, supporting visual reference Image 2 button menu.png. Create ONE production-ready square transparent sprite atlas with exactly 8 navigation icons in a perfectly regular 4-column by 2-row grid of equal square cells, no visible grid. Each icon centered in its cell with generous transparent padding of about 18% on every side, identical scale. Row 1 from left: HOME house, BOT white robot head with golden eyes, DOCUMENT paper with folded corner, CHAT speech bubble with three dots. Row 2 from left: BOOK open book, HISTORY circular counterclockwise arrow with clock, SETTINGS cog wheel, MORE four rounded square tiles. Preserve the supplied black charcoal and shiny warm golden pixel-art style, cream highlights, black pixel outlines, ornamental square gold frames and small cloud flourishes from the menu reference. Use only icons, remove ALL words and labels and title ribbons. Actual transparent alpha outside each icon; remove checkerboard and white backdrop completely. No characters, no extra symbols, no outer background or atlas frame, no shadows extending across cells. Precise equal-cell positioning is essential for CSS sprites. Keep recognizable bold silhouettes readable at 32 pixels.

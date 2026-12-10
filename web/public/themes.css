@@ -288,3 +288,53 @@
 @media(max-width:899px) and (max-height:650px) {
   :root[data-theme="nawala"] .chat-welcome > .nawala-companion { width:90px; height:90px; margin-bottom:6px; }
 }
+
+/* Transparent 4 x 2 atlas derived from the user's NAWALA icon/menu references.
+   Keep the original SVG paths for every other theme and accessible HTML labels. */
+:root[data-theme="nawala"] .icon[data-nawala-icon] {
+  background-image:url('assets/nawala-menu-atlas.png'); background-size:400% 200%;
+  background-repeat:no-repeat; image-rendering:auto; flex-shrink:0;
+}
+:root[data-theme="nawala"] .icon[data-nawala-icon] > * { visibility:hidden; }
+:root[data-theme="nawala"] [data-nawala-icon="home"] { background-position:0 0; }
+:root[data-theme="nawala"] [data-nawala-icon="bot"] { background-position:33.333333% 0; }
+:root[data-theme="nawala"] [data-nawala-icon="document"] { background-position:66.666667% 0; }
+:root[data-theme="nawala"] [data-nawala-icon="chat"] { background-position:100% 0; }
+:root[data-theme="nawala"] [data-nawala-icon="history"] { background-position:33.333333% 100%; }
+:root[data-theme="nawala"] [data-nawala-icon="more"] { background-position:100% 100%; }
+:root[data-theme="nawala"] .feature-icon:has([data-nawala-icon]) { width:44px; height:44px; background:transparent; border:0; padding:0; }
+:root[data-theme="nawala"] .feature-icon .icon[data-nawala-icon] { width:44px; height:44px; }
+:root[data-theme="nawala"] .icon-button .icon[data-nawala-icon] { width:32px; height:32px; }
+:root[data-theme="nawala"] .prompt-button .icon[data-nawala-icon] { width:30px; height:30px; }
+:root[data-theme="nawala"] .web-nav { padding:8px 6px; gap:4px; border-color:#d8be88; box-shadow:0 5px 24px #70501d18; }
+:root[data-theme="nawala"] .web-nav button { gap:0; min-height:78px; border:1px solid transparent; background:transparent; border-radius:14px; padding:2px; }
+:root[data-theme="nawala"] .web-nav button .icon { width:44px; height:44px; transition:transform .15s ease; }
+:root[data-theme="nawala"] .web-nav button > span:last-child {
+  display:flex; align-items:center; justify-content:center; width:100%; min-height:26px;
+  padding:3px 1px; border:1px solid #b98a38; border-radius:4px 4px 9px 9px;
+  background:linear-gradient(#302c27,#191a1b); color:#fff1cf;
+  font-size:10px; line-height:1.25; font-weight:600; overflow-wrap:anywhere;
+}
+:root[data-theme="nawala"] .web-nav button[aria-current="page"] { background:#f5e5bf; border-color:#c49a4a; box-shadow:0 0 0 2px #ead29b55; }
+:root[data-theme="nawala"] .web-nav button[aria-current="page"] > span:last-child { background:linear-gradient(#ffe3a0,#e8b958); color:#30220d; border-color:#a97520; }
+:root[data-theme="nawala"] .web-nav button:active .icon { transform:translateY(2px); }
+@media(max-width:1023px) {
+  :root[data-theme="nawala"] body.has-web-nav { --nav-space:116px; }
+  :root[data-theme="nawala"] body.has-web-nav::after { height:calc(124px + env(safe-area-inset-bottom,0px)); }
+  :root[data-theme="nawala"] body.keyboard-open { --nav-space:0px; }
+}
+@media(max-width:359px) {
+  :root[data-theme="nawala"] .web-nav { width:calc(100% - 20px); gap:2px; padding-inline:4px; }
+  :root[data-theme="nawala"] .web-nav button > span:last-child { font-size:9px; letter-spacing:-.25px; }
+  :root[data-theme="nawala"] .web-nav button { padding-inline:0; }
+  :root[data-theme="nawala"] .web-nav button .icon { width:40px; height:40px; }
+}
+@media(min-width:1024px) {
+  :root[data-theme="nawala"] .web-nav { padding:18px 10px; gap:10px; }
+  :root[data-theme="nawala"] .web-nav button { min-height:62px; padding:5px; gap:4px; border:1px solid #d5bf95; background:#f8f1e4; }
+  :root[data-theme="nawala"] .web-nav button > span:last-child { width:auto; flex:1; min-height:32px; font-size:11px; padding-inline:4px; }
+  :root[data-theme="nawala"] .web-nav button .icon { width:40px; height:40px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root[data-theme="nawala"] .web-nav button .icon { transition:none; }
+}

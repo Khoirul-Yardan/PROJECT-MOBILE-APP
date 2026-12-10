@@ -42,6 +42,11 @@ def main():
                         page.locator(selector).wait_for()
                         mascot=page.locator(selector+' > .nawala-companion').first
                         assert mascot.is_visible(), (mode,width,route)
+                        nav_icon=page.locator('.web-nav [data-nawala-icon]').first
+                        assert 'nawala-menu-atlas.png' in nav_icon.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                        for button in page.locator('.web-nav button').all():
+                            assert button.bounding_box()['height'] >= 44
+                            assert button.locator('span').last.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'), (mode,width,route,'menu label clipped')
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (mode,width,route)
                         if route=='home':
                             text=page.locator('.home-greeting > div').bounding_box()
@@ -52,6 +57,7 @@ def main():
                         for theme in ['default','studio','parchment']:
                             page.evaluate('(t)=>window.aiHubTheme.set(t)',theme)
                             assert not mascot.is_visible(), (theme,route)
+                            assert nav_icon.evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
                         page.evaluate('window.aiHubTheme.set("nawala")')
                         assert mascot.is_visible()
                         page.wait_for_load_state('networkidle')
@@ -63,6 +69,10 @@ def main():
             page.locator('[data-choice="nawala"]').click()
             page.reload()
             assert page.locator('[data-choice="nawala"]').get_attribute('aria-pressed')=='true'
+            for destination in ['home','bots','bpjs','chat','settings']:
+                page.locator(f'.web-nav [data-path="/{destination}"]').click()
+                page.wait_for_url(f'**/#/{destination}')
+                assert page.locator(f'.web-nav [data-path="/{destination}"]').get_attribute('aria-current')=='page'
             assert not errors,errors
             browser.close()
         print('PASS: NAWALA companions on 4 routes x 4 widths x 2 workspace modes; no horizontal overflow; other themes hide companions; theme preference persists.')
