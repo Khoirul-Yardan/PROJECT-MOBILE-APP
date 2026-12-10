@@ -501,3 +501,9 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Selesai: logo asli menggantikan monogram N; palet arang, emas, dan marun; teks fungsi lebih langsung; fitur memakai kolom editorial. Hero memakai perspektif CSS 3D dengan emblem berlapis, cincin sirkuit, pedestal, gerakan melayang, serta tilt mengikuti pointer. Tidak menambah dependency.
 - Validasi: node --check; Chrome/Playwright pada 320/390/768/1024/1440 px; tilt, langkah demo, tab mode, pause dan reduced motion lulus tanpa error JS. Screenshot desktop/mobile ditinjau.
 - Akar masalah desain sebelumnya: identitas warna dan monogram dibuat tanpa merujuk visual logo asli.
+
+## 2026-12-10 — Codex: maskot pada landing page
+- Atas permintaan pengguna, referensi `LOGO/maskot.png` diolah dengan image_gen bawaan menjadi dua aset PNG transparan: `landingpage/public/nawala-mascot-hero.png` dan `nawala-mascot-laptop.png`. Ini hasil ekstraksi generatif berdasarkan pose asli; file referensi tidak diubah. Prompt disimpan di `landingpage/mascot-assets.txt`.
+- Pose berdiri ditempatkan dalam adegan perspektif hero, pose laptop pada bagian unduh. Logo navigasi tetap asli. Styling terpisah di `mascot.css`, gerakan mengikuti kontrol pause/reduced-motion yang sudah ada.
+- Validasi Chrome: alpha kedua aset tersedia; gambar termuat; tilt, jeda animasi, reduced motion, mode dan lebar 320/390/768/1024/1440 px lulus tanpa error JS. Screenshot desktop, ponsel, dan bagian unduh ditinjau.
+- Akar kebutuhan pemrosesan: pola checkerboard pada referensi merupakan piksel RGB, bukan transparansi alpha.

@@ -1,0 +1,101 @@
+/* Keep the character and product preview on separate depth planes. */
+.mascot-scene {
+  inset: 0 0 90px;
+}
+
+.mascot-object {
+  position: absolute;
+  width: 410px;
+  left: -25px;
+  top: 10px;
+  transform-style: preserve-3d;
+  animation: mascot-breathe 6s ease-in-out infinite;
+}
+
+.mascot-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  transform: translateZ(38px);
+  filter: drop-shadow(0 20px 24px #0008);
+}
+
+.mascot-scene .artifact-ring {
+  left: -20px;
+  top: 65px;
+  opacity: .55;
+}
+
+.mascot-scene .ring-front {
+  top: 195px;
+}
+
+.mascot-scene .pedestal {
+  top: 475px;
+  left: 20px;
+  opacity: .65;
+}
+
+.mascot-scene .c-one { left: -15px; }
+.mascot-scene .c-two { top: 110px; right: 20px; }
+.demo-world .app-window { width: 310px; top: 325px; right: -5px; }
+
+.download-box { padding-right: 400px; }
+.download-mascot {
+  position: absolute;
+  width: 340px;
+  height: auto;
+  right: 35px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-3deg);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 15px 20px #0006);
+  pointer-events: none;
+}
+
+@keyframes mascot-breathe {
+  0%, 100% { transform: translateY(0) rotateZ(-1deg); }
+  50% { transform: translateY(-9px) rotateZ(1deg); }
+}
+
+@media (max-width: 1150px) and (min-width: 851px) {
+  .mascot-object { width: 350px; left: -20px; }
+  .mascot-scene .pedestal { top: 410px; left: 0; }
+  .demo-world .app-window { top: 365px; width: 290px; }
+  .download-box { padding-right: 320px; }
+  .download-mascot { width: 280px; right: 20px; }
+}
+
+@media (max-width: 850px) {
+  .mascot-object { width: 400px; left: 0; }
+  .demo-world .app-window { top: 340px; right: 0; }
+  .download-box { padding-right: 270px; }
+  .download-mascot { width: 255px; right: 10px; }
+}
+
+@media (max-width: 540px) {
+  .demo-world { height: 840px; }
+  .mascot-object { width: 305px; left: calc(50% - 152px); top: 0; }
+  .mascot-scene .artifact-ring { left: calc(50% - 150px); top: 30px; }
+  .mascot-scene .ring-front { top: 115px; }
+  .mascot-scene .pedestal { left: calc(50% - 125px); top: 350px; }
+  .mascot-scene .c-one { left: 5px; top: 40px; }
+  .mascot-scene .c-two { right: 8px; }
+  .demo-world .app-window { top: 370px; width: calc(100% - 14px); right: 7px; }
+  .download-box { padding: 35px 24px 0; }
+  .download-mascot {
+    position: relative;
+    width: 230px;
+    max-width: 100%;
+    top: auto;
+    right: auto;
+    margin: 10px auto 0;
+    display: block;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-object { animation: none; }
+}

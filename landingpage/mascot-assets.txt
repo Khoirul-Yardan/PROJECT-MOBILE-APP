@@ -1,0 +1,13 @@
+NAWALA mascot landing assets — 2026-12-10
+
+Source: LOGO/maskot.png (user-supplied reference sheet).
+Method: built-in image_gen, background-extraction edits, transparent_background=true.
+The reference sheet is untouched. Outputs are generated cutouts based on the original poses, not pixel-exact crops.
+
+Output: public/nawala-mascot-hero.png
+Prompt:
+Use case: background-extraction. Edit target: supplied NAWALA mascot reference sheet. Create ONE clean transparent PNG cutout of ONLY the large standing full-body character at upper left, INCLUDING his floating small white-black-gold robot companion and golden geometric object above his raised hand. Remove all the other head expressions and all bottom poses. Remove the baked checkerboard completely and use genuine transparent alpha outside character, robot, and gold effects. Preserve precisely the original character design, face, black hair, gold eyes, black long coat with gold cloud embroideries, white inner shirt, black pants and boots, pixel art edges, original pose and original proportions. Do not redesign, add text, background, new props or shadows on a floor. Fit the full character boots through hair and his robot within the image with modest transparent margins. Asset for a dark gold landing page.
+
+Output: public/nawala-mascot-laptop.png
+Prompt:
+Use case: background-extraction. Edit target: supplied mascot sheet. Extract ONLY the bottom center pose: black-haired gold-eyed NAWALA boy seated cross-legged using a gold laptop with N mark, and the small floating white-black-gold robot beside him with the tiny ellipsis speech bubble. Preserve character design, pixel art, pose, expression, black/gold cloud embroidered coat and all original details. Remove ALL other poses and the checkerboard background. Genuine transparent alpha background around this single isolated pose and robot. No new objects, no redesign, no extra text, no ground shadow. Modest transparent margins, clean pixel edges. This will be a small supporting illustration on the dark NAWALA landing page.
