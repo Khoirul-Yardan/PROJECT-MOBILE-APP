@@ -1,242 +1,224 @@
-(() => {
+﻿(() => {
   const root = document.getElementById('guide');
-  const panel = document.getElementById('guide-panel');
   const launcher = document.getElementById('guide-launcher');
+  const character = document.getElementById('guide-character');
   const heading = document.getElementById('guide-heading');
+  const caption = document.getElementById('guide-caption');
   const transcript = document.getElementById('guide-transcript');
   const status = document.getElementById('guide-status');
   const play = document.getElementById('guide-play');
   const replay = document.getElementById('guide-replay');
-  const follow = document.getElementById('guide-follow');
   const motion = document.getElementById('guide-motion');
-  const speed = document.getElementById('guide-speed');
-  const compact = document.getElementById('guide-compact');
+  const nextButton = document.getElementById('guide-next');
+  const script = document.getElementById('guide-script');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const audio = new Audio();
   audio.preload = 'none';
-  audio.volume = 0.85;
-  let sections = [];
-  let current = null;
-  let open = false;
-  let loading = null;
-  let generation = 0;
-  let settleTimer;
-  let walkTimer;
-  let scrollFrame;
-  let lastY = scrollY;
-  let playedSection = null;
-  let mode = 'idle';
+  audio.volume = .85;
+  const stops = {
+    top: { x: .96, short: 'Aku bisa menemanimu mengenal NAWALA. Ketuk aku untuk mendengar, lalu gulir halaman.', next: 'Lihat fitur' },
+    fitur: { x: .04, short: 'Di sini ada dokumentasi percakapan, asisten AI, dan bantuan komunikasi pasien.', next: 'Cara kerjanya' },
+    'cara-kerja': { x: .84, short: 'Rekam, susun catatan, lalu tinjau. Coba tekan salah satu langkah untuk melihat contohnya.', next: 'Pilih mode' },
+    mode: { x: .16, short: 'Pilih tab penggunaan umum atau layanan kesehatan untuk melihat perbedaannya.', next: 'Cara mulai' },
+    unduh: { x: .9, short: 'Pilih Android untuk fitur mikrofon, atau buka versi web langsung dari browser.', next: 'Ke awal' },
+  };
+  let sections = [], current = null, loading = null;
+  let visible = true, voiceEnabled = false, generation = 0, mode = 'idle';
+  let settleTimer, walkTimer, scrollFrame, lastX = innerWidth, playedSection = null;
 
-  function setStatus(text) {
-    if (status.textContent !== text) status.textContent = text;
+  function setStatus(text) { if (status.textContent !== text) status.textContent = text; }
+  function voiceUI() {
+    play.setAttribute('aria-pressed', String(voiceEnabled));
+    play.textContent = voiceEnabled ? 'Suara aktif' : 'Dengarkan';
+    play.setAttribute('aria-label', voiceEnabled ? 'Matikan suara pemandu' : 'Aktifkan suara pemandu mengikuti halaman');
+    character.setAttribute('aria-label', voiceEnabled ? 'Matikan suara maskot NAWALA' : 'Ketuk maskot untuk mendengarkan penjelasan');
   }
-
-  function setMode(value) {
-    mode = value;
-    root.dataset.speaking = String(value === 'playing');
-    play.textContent = value === 'playing' ? 'Jeda' : value === 'paused' ? 'Lanjutkan' : 'Dengarkan';
-  }
-
   function stop() {
-    generation += 1;
+    generation++;
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
-    setMode('idle');
+    mode = 'idle';
+    root.dataset.speaking = 'false';
   }
-
-  function allowMotion() {
-    motion.checked = !reduced.matches;
+  function setMotion(on) {
+    const enabled = on && !reduced.matches;
+    root.classList.toggle('guide-still', !enabled);
+    motion.setAttribute('aria-pressed', String(enabled));
+    motion.setAttribute('aria-label', enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot');
+    motion.title = enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot';
     motion.disabled = reduced.matches;
-    root.classList.toggle('guide-still', !motion.checked);
   }
-  allowMotion();
-  reduced.addEventListener('change', allowMotion);
-  motion.addEventListener('change', () => root.classList.toggle('guide-still', !motion.checked));
+  setMotion(!reduced.matches);
+  reduced.addEventListener('change', () => setMotion(!reduced.matches));
+  motion.addEventListener('click', () => setMotion(root.classList.contains('guide-still')));
 
-  function setCompact(value) {
-    root.classList.toggle('guide-compact', value);
-    compact.setAttribute('aria-pressed', String(value));
-    compact.textContent = value ? 'Perbesar' : 'Ringkas';
+  function place({ walk = false, depart = false } = {}) {
+    if (!visible) return;
+    const position = stops[current?.id || 'top'];
+    const width = root.offsetWidth;
+    const inset = innerWidth <= 540 ? 10 : 24;
+    const room = Math.max(0, innerWidth - width - inset * 2);
+    let x = inset + room * position.x;
+    if (depart) x = Math.max(inset, Math.min(innerWidth - width - inset, x + (position.x > .5 ? -35 : 35)));
+    const y = Math.max(88, innerHeight - root.offsetHeight - (innerWidth <= 540 ? 12 : 22));
+    root.dataset.direction = x < lastX ? 'left' : 'right';
+    root.dataset.side = position.x < .5 ? 'left' : 'right';
+    root.style.setProperty('--guide-x', `${Math.round(x)}px`);
+    root.style.setProperty('--guide-y', `${Math.round(y)}px`);
+    lastX = x;
+    if (walk) {
+      clearTimeout(walkTimer);
+      root.dataset.walking = 'true';
+      walkTimer = setTimeout(() => { root.dataset.walking = 'false'; }, 1150);
+    }
   }
-  compact.addEventListener('click', () => setCompact(!root.classList.contains('guide-compact')));
-
   function visibleSection() {
-    const readingLine = Math.min(innerHeight * 0.36, 320);
     let selected = sections[0];
+    const line = Math.min(innerHeight * .36, 320);
     for (const section of sections) {
-      const element = document.getElementById(section.id);
-      if (element && element.getBoundingClientRect().top <= readingLine) selected = section;
+      if (document.getElementById(section.id).getBoundingClientRect().top <= line) selected = section;
     }
     return selected;
   }
-
   function render(section) {
     if (!section || section.id === current?.id) return;
     stop();
     current = section;
+    root.dataset.section = section.id;
     heading.textContent = section.title;
+    caption.textContent = stops[section.id].short;
     transcript.textContent = section.text;
-    document.getElementById('guide-position').textContent = `BAGIAN ${sections.indexOf(section) + 1} DARI ${sections.length}`;
-    document.getElementById('guide-jump').href = `#${section.id}`;
+    nextButton.textContent = `${stops[section.id].next} →`;
     play.disabled = !section.audio;
     replay.disabled = !section.audio;
-    follow.disabled = !section.audio;
-    setStatus(section.audio ? 'Siap dibacakan. Suara buatan AI.' : 'Audio belum tersedia. Penjelasan tetap bisa dibaca.');
+    setStatus(voiceEnabled ? 'Sebentar, aku ke sana…' : 'Ketuk aku untuk mendengar');
+    place({ walk: true });
   }
-
-  async function speak({ restart = false } = {}) {
-    if (!open || !current?.audio || document.hidden) return;
-    if (mode === 'playing' && !restart) {
-      audio.pause();
-      setMode('paused');
-      follow.checked = false;
-      setStatus('Dijeda. Penjelasan otomatis ikut dimatikan.');
-      return;
-    }
-    if (restart || mode !== 'paused') {
-      stop();
-      audio.src = current.audio;
-    }
+  async function speak() {
+    if (!visible || !voiceEnabled || !current?.audio || document.hidden) return;
+    stop();
     const request = generation;
-    audio.playbackRate = Number(speed.value);
+    audio.src = current.audio;
+    mode = 'loading';
     setStatus('Menyiapkan suara…');
     try {
       await audio.play();
-      if (request !== generation || !open) return;
-      setMode('playing');
+      if (request !== generation || !visible || !voiceEnabled) return;
+      mode = 'playing';
+      root.dataset.speaking = 'true';
       playedSection = current.id;
-      setStatus('Sedang menjelaskan. Suara buatan AI.');
+      caption.textContent = stops[current.id].short;
+      setStatus('Aku sedang menjelaskan · suara AI');
     } catch (error) {
-      if (request !== generation || !open) return;
-      setMode('idle');
-      follow.checked = false;
-      setStatus(error.name === 'NotAllowedError'
-        ? 'Ketuk Dengarkan untuk mengizinkan suara.'
-        : 'Suara belum bisa diputar. Baca penjelasan atau coba lagi.');
+      if (request !== generation || !visible) return;
+      voiceEnabled = false;
+      mode = 'idle';
+      voiceUI();
+      setStatus(error.name === 'NotAllowedError' ? 'Ketuk aku lagi untuk mengizinkan suara.' : 'Suara belum tersedia. Teks tetap bisa dibaca.');
     }
   }
-
-  async function loadSections() {
+  async function load() {
     if (sections.length) return;
-    if (!loading) {
-      loading = fetch('guide/narration.json', { cache: 'no-cache' })
-        .then((response) => {
-          if (!response.ok) throw new Error('Narration unavailable');
-          return response.json();
-        })
-        .then((data) => {
-          // Only known same-origin audio assets are accepted from the manifest.
-          sections = data.sections.filter((section) => document.getElementById(section.id)).map((section) => ({
-            id: section.id, title: String(section.title), text: String(section.text),
-            audio: /^guide\/audio\/[a-z0-9-]+\.mp3$/.test(section.audio || '') ? section.audio : null,
-          }));
-          if (!sections.length) throw new Error('No narration');
-        })
-        .catch((error) => { loading = null; throw error; });
-    }
+    if (!loading) loading = fetch('guide/narration.json', { cache: 'no-cache' })
+      .then(response => { if (!response.ok) throw new Error('Unavailable'); return response.json(); })
+      .then(data => {
+        sections = data.sections.filter(s => stops[s.id] && document.getElementById(s.id)).map(s => ({
+          id: s.id, title: String(s.title), text: String(s.text),
+          audio: /^guide\/audio\/[a-z0-9-]+\.mp3$/.test(s.audio || '') ? s.audio : null,
+        }));
+        if (!sections.length) throw new Error('Empty');
+      }).catch(error => { loading = null; throw error; });
     await loading;
   }
-
-  launcher.addEventListener('click', async () => {
-    open = true;
-    setCompact(false);
-    panel.hidden = false;
-    launcher.hidden = true;
-    root.dataset.open = 'true';
-    launcher.setAttribute('aria-expanded', 'true');
-    heading.focus({ preventScroll: true });
-    try {
-      await loadSections();
-      if (open) render(visibleSection());
-    } catch {
-      transcript.textContent = 'Penjelasan belum bisa dimuat. Kamu tetap bisa menjelajahi halaman. Tutup lalu buka pemandu untuk mencoba lagi.';
-      setStatus('Periksa koneksi internet, lalu coba lagi.');
+  async function initialize() {
+    try { await load(); if (visible) render(visibleSection()); }
+    catch {
+      caption.textContent = 'Penjelasan belum bisa dimuat. Ketuk aku untuk mencoba lagi.';
+      setStatus('Periksa koneksi internet.');
     }
-  });
-
+  }
+  async function toggleVoice() {
+    if (voiceEnabled) {
+      voiceEnabled = false;
+      clearTimeout(settleTimer);
+      stop();
+      voiceUI();
+      setStatus('Suara dimatikan. Aku tetap menemanimu.');
+      return;
+    }
+    if (!sections.length) await initialize();
+    if (!current?.audio) return;
+    voiceEnabled = true;
+    voiceUI();
+    speak();
+  }
+  character.addEventListener('click', toggleVoice);
+  play.addEventListener('click', toggleVoice);
+  replay.addEventListener('click', () => { voiceEnabled = true; voiceUI(); speak(); });
   function close() {
-    open = false;
-    clearTimeout(settleTimer);
-    clearTimeout(walkTimer);
-    stop();
-    follow.checked = false;
-    setStatus('Suara berhenti. Tekan Dengarkan untuk mulai lagi.');
+    visible = false;
+    voiceEnabled = false;
+    clearTimeout(settleTimer); clearTimeout(walkTimer);
+    stop(); voiceUI();
+    root.hidden = true;
     root.dataset.walking = 'false';
-    root.dataset.open = 'false';
-    panel.hidden = true;
     launcher.hidden = false;
-    launcher.setAttribute('aria-expanded', 'false');
     launcher.focus({ preventScroll: true });
   }
   document.getElementById('guide-close').addEventListener('click', close);
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && open) { event.preventDefault(); close(); }
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && visible) { event.preventDefault(); close(); } });
+  launcher.addEventListener('click', () => {
+    visible = true;
+    root.hidden = false;
+    launcher.hidden = true;
+    render(visibleSection());
+    place();
+    setStatus('Ketuk aku untuk mendengar');
+    character.focus({ preventScroll: true });
+    if (!sections.length) initialize();
   });
-  play.addEventListener('click', () => speak());
-  replay.addEventListener('click', () => speak({ restart: true }));
-  speed.addEventListener('change', () => { audio.playbackRate = Number(speed.value); });
-  follow.addEventListener('change', () => {
-    if (follow.checked) {
-      // Leave room to read and scroll the page while listening on a phone.
-      if (innerWidth <= 540) {
-        setCompact(true);
-        compact.focus({ preventScroll: true });
-      }
-      if (mode !== 'playing') speak({ restart: true });
-      else setStatus('Penjelasan otomatis aktif saat berganti bagian.');
-    } else {
-      stop();
-      setStatus('Penjelasan otomatis dimatikan. Tekan Dengarkan untuk memutar.');
-    }
+  nextButton.addEventListener('click', () => {
+    if (!sections.length) return;
+    const next = sections[(sections.indexOf(current) + 1) % sections.length];
+    stop();
+    document.getElementById(next.id).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
   });
-  document.getElementById('guide-jump').addEventListener('click', () => {
-    // Close on small screens so the destination is not covered by the guide.
-    if (innerWidth <= 540) close();
-  });
-
   audio.addEventListener('ended', () => {
-    setMode('idle');
-    setStatus(follow.checked ? 'Selesai. Gulir ke bagian berikutnya untuk lanjut.' : 'Selesai. Tekan Ulangi jika ingin mendengar lagi.');
+    mode = 'idle'; root.dataset.speaking = 'false';
+    caption.textContent = current.id === 'unduh' ? 'Sudah sampai akhir. Kamu bisa mulai memakai NAWALA atau menjelajahi halaman lagi.' : 'Bagian ini sudah selesai. Mau ikut aku ke bagian berikutnya?';
+    setStatus('Gulir halaman atau tekan tombol lanjut.');
+    place({ walk: true, depart: true });
   });
   audio.addEventListener('error', () => {
-    if (!open || !audio.getAttribute('src')) return;
-    setMode('idle');
-    follow.checked = false;
-    setStatus('Audio tidak tersedia. Penjelasan teks tetap bisa dibaca.');
+    if (!visible || !audio.getAttribute('src')) return;
+    voiceEnabled = false; mode = 'idle'; root.dataset.speaking = 'false'; voiceUI();
+    setStatus('Audio tidak tersedia. Teks tetap bisa dibaca.');
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      stop();
-      follow.checked = false;
-      clearTimeout(settleTimer);
-      clearTimeout(walkTimer);
-      root.dataset.walking = 'false';
-      if (open) setStatus('Suara dihentikan saat berpindah tab. Tekan Dengarkan untuk lanjut.');
+      voiceEnabled = false; stop(); voiceUI();
+      clearTimeout(settleTimer); clearTimeout(walkTimer); root.dataset.walking = 'false';
+      setStatus('Suara berhenti. Ketuk aku untuk lanjut.');
     }
   });
-
   addEventListener('scroll', () => {
-    if (!open || !sections.length) return;
+    if (!visible || !sections.length) return;
     clearTimeout(settleTimer);
-    clearTimeout(walkTimer);
-    root.dataset.direction = scrollY >= lastY ? 'down' : 'up';
-    lastY = scrollY;
-    root.dataset.walking = 'true';
-    walkTimer = setTimeout(() => { root.dataset.walking = 'false'; }, 650);
-    if (!scrollFrame) {
-      scrollFrame = requestAnimationFrame(() => {
-        scrollFrame = null;
-        const next = visibleSection();
-        if (next?.id !== current?.id) render(next);
-      });
-    }
-    // Debounce narration, not scrolling. Fast scrolls should never queue voices.
-    settleTimer = setTimeout(() => {
-      if (!open || !follow.checked || document.hidden) return;
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = null;
       render(visibleSection());
-      if (current?.id !== playedSection && mode !== 'playing') speak({ restart: true });
-    }, 900);
+    });
+    settleTimer = setTimeout(() => {
+      if (!visible || !voiceEnabled || document.hidden) return;
+      render(visibleSection());
+      if (current?.id !== playedSection && mode !== 'playing' && mode !== 'loading') speak();
+    }, 1200);
   }, { passive: true });
+  addEventListener('resize', () => place());
+  if ('ResizeObserver' in window) new ResizeObserver(() => place()).observe(root);
+  script.addEventListener('toggle', () => place());
   root.hidden = false;
+  place();
+  initialize();
 })();

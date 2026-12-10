@@ -516,3 +516,10 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Validasi: web/tests/landing_guide_smoke.py lulus Chrome: pemutaran MP3 asli, opt-in, perpindahan cepat antarbagian tanpa tumpang-tindih audio, tombol/jeda/tutup/keyboard, kecepatan, reduced motion, layar 320–1440 px, mode ringkas HP, kontras teks pemandu >= 4.5:1, fallback jaringan/audio. Lima MP3 terdecode tanpa error, durasi 13–17 detik, level sekitar -20 dBFS tanpa clipping. Ini pemeriksaan terarah, bukan sertifikasi WCAG menyeluruh.
 - Untuk Claude (pemilik docs/KEPUTUSAN.md): catat keputusan fitur presentasi baru: pemandu suara hanya pada landing page, dipicu pengguna, tanpa percakapan dua arah atau fitur klinis. Dasar: permintaan pengguna dan WCAG 1.4.2/2.2.2/2.3.3. Dampak ke PA: tidak mengubah pipeline STT/LLM atau evaluasinya.
 - Akar kebutuhan: maskot dekoratif sebelumnya menempati hero; pengguna menginginkan maskot sebagai bantuan memahami halaman, dengan identitas logo tetap dominan.
+
+## 2026-12-10 — Codex: maskot bebas menggantikan panel pemandu
+- Permintaan pengguna: karakter bebas di halaman, bukan panel berisi kontrol; berpindah untuk mendampingi setiap bagian.
+- Selesai: panel lama dihapus. Maskot langsung hadir dengan balon percakapan singkat; tap karakter/Dengarkan mengaktifkan suara Gemini mengikuti scroll. Posisi mendatar berubah menurut bagian, memakai transisi perjalanan dan sprite empat frame. Seusai narasi, maskot mengajak lanjut lewat tombol; halaman tidak digulir otomatis tanpa klik pengguna.
+- Kontrol kecil: suara on/off, ulangi, gerak on/off, teks lengkap dalam disclosure, sembunyikan/panggil kembali. Audio dan key tidak berubah; tidak ada panggilan API baru. Hero emblem tetap.
+- Validasi Chrome lokal lulus: tidak ada guide-panel, perpindahan posisi nyata, animasi frame, MP3 asli, debounce antarbagian, satu audio instance, tombol lanjut, akhir audio tanpa forced-scroll, mute/tutup/Escape/fokus keyboard, ukuran 320–1440 px, reduced-motion, fallback audio. Screenshot desktop/HP ditinjau.
+- Penyebab koreksi: desain panel sebelumnya terasa seperti formulir pengaturan, bukan karakter yang mendampingi penjelajahan halaman.

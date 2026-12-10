@@ -2,18 +2,18 @@
 
 ## Memakai pemandu
 
-1. Buka landing page, lalu tekan **Butuh penjelasan?**.
-2. Baca teks atau tekan **Dengarkan**. Membuka panel saja tidak memutar suara.
-3. Aktifkan **Jelaskan otomatis saat saya menggulir** untuk narasi mengikuti bagian halaman.
-4. **Ringkas** menyisakan kontrol pemutaran dan cuplikan teks. **Perbesar** menampilkan teks dan pengaturan lengkap. Pada HP, mode otomatis memilih panel ringkas agar halaman masih dapat digulir.
-5. **Jeda** juga mematikan mode otomatis. Menutup panel, menekan Escape, atau berpindah tab menghentikan suara. Tidak ada autoplay yang disimpan lintas kunjungan.
+1. Maskot muncul langsung sebagai karakter bebas, dengan balon percakapan kecil. Tidak ada panel, bingkai karakter, formulir, atau autoplay suara.
+2. Ketuk karakter atau **Dengarkan** untuk mengaktifkan narasi Gemini yang mengikuti bagian halaman saat menggulir. Ketuk **Suara aktif** untuk mematikannya.
+3. Maskot berjalan ke posisi berbeda saat bagian berganti. Setelah narasi selesai, ia mengajak melanjutkan; tombol di balon menggulir ke bagian berikutnya hanya setelah diklik pengguna.
+4. **Teks lengkap** membuka naskah narasi. Tombol ulang memutar kembali. Tombol gerakan mematikan animasi tanpa menghilangkan penjelasan.
+5. Tombol × atau Escape menyembunyikan karakter dan menghentikan suara. **Panggil NAWALA** mengembalikannya dalam keadaan senyap. Berpindah tab juga mematikan suara. Tidak ada autoplay yang disimpan lintas kunjungan.
 
 ## Aset dan optimasi
 
 - `public/guide.js`, `public/guide.css`: pemandu vanilla JS/CSS, satu instance Audio. Tidak ada SDK AI di browser.
 - `public/guide/narration.json`: teks yang sama dengan narasi, urutan bagian, lokasi MP3, model dan voice.
 - `public/guide/audio/*.mp3`: lima narasi Gemini 3.8 Flash TTS dengan voice Puck, 24 kHz mono / 64 kbps. Sekitar 600 KB total, 13–17 detik per bagian.
-- `public/guide/mascot-walk.png`: empat frame dalam grid 2×2, 512×512, PNG RGBA, sekitar 184 KB. CSS mengganti background-position hanya saat menggulir. File baru dimuat saat panel dibuka.
+- `public/guide/mascot-walk.png`: empat frame dalam grid 2×2, 512×512, PNG RGBA, sekitar 184 KB. CSS mengganti background-position saat karakter berpindah; gerakan kecil menemani narasi. Sprite dimuat saat karakter muncul, audio tetap sesuai permintaan.
 - MP3 baru diunduh saat diputar, tanpa preload. Nama audio memakai hash teks/model/gaya untuk cache immutable. JSON/CSS/JS direvalidasi; teks dikompresi gzip.
 - Hero dijeda ketika tidak terlihat. Pemandu menghormati reduced motion, tombol animasi, dan jeda animasi halaman.
 - Tidak ada key di aset publik, manifest, atau source code. Key hanya dibaca dari environment proses generator dan tidak dipertahankan sesudah proses selesai.
@@ -45,7 +45,7 @@ node --check landingpage/public/guide.js
 python web/tests/landing_guide_smoke.py
 ```
 
-Smoke test memakai Chrome terpasang dan `http://localhost:8096`, tanpa menghubungi Google/Supabase. Mencakup pemutaran MP3 nyata, opt-in, debounce scroll, jeda/tutup, keyboard, mode ringkas, teks pemandu berkontras minimal 4.5:1, reduced motion, viewport 320–1440 px, serta kegagalan audio/manifest. Screenshot lokal di `.work-landing-review/` diabaikan Git. Pemeriksaan ini tidak berarti audit atau sertifikasi seluruh WCAG selesai.
+Smoke test memakai Chrome terpasang dan `http://localhost:8096`, tanpa menghubungi Google/Supabase. Mencakup karakter tanpa panel, perpindahan posisi, frame berjalan, pemutaran MP3 nyata, opt-in, debounce scroll, mute/tutup, keyboard, tombol bagian berikutnya, reduced motion, viewport 320–1440 px, serta kegagalan audio. Narasi selesai tidak boleh menggulir halaman sendiri. Screenshot lokal di `.work-landing-review/` diabaikan Git. Pemeriksaan ini tidak berarti audit atau sertifikasi seluruh WCAG selesai.
 
 Acuan yang dibaca:
 

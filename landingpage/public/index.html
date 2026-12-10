@@ -54,28 +54,21 @@
 <section class="section wrap" id="mode"><div class="mode-layout reveal"><div><span class="eyebrow">03 / RUANG KERJA</span><h2>Satu NAWALA.<br>Sesuai kebutuhan Anda.</h2><p class="section-copy">Ruang untuk produktivitas sehari-hari, atau untuk mendampingi dokumentasi layanan kesehatan.</p><div class="mode-tabs" role="tablist" aria-label="Mode aplikasi"><button id="tab-umum" role="tab" aria-selected="true" aria-controls="mode-panel" data-mode="umum">Penggunaan umum</button><button id="tab-medis" role="tab" aria-selected="false" aria-controls="mode-panel" tabindex="-1" data-mode="medis">Perawat / layanan kesehatan</button></div></div><div class="mode-panel" id="mode-panel" role="tabpanel" aria-labelledby="tab-umum" tabindex="0"><span class="pixel-label">RUANG 01 / UMUM</span><h3>Tanya dan olah informasi.</h3><p>Tempat untuk bertanya, mengeksplorasi ide, dan merapikan informasi bersama asisten AI.</p><ul><li>Diskusi dan eksplorasi ide</li><li>Ringkasan dan terjemahan teks</li><li>Koneksi tool melalui server MCP</li></ul></div></div></section>
 <section class="download-section wrap" id="unduh"><div class="download-box reveal"><img class="download-emblem" src="nawala-emblem.png" alt="" aria-hidden="true"><span class="eyebrow">NAWALA UNTUK ANDROID & WEB</span><h2>Siap untuk<br>percakapan berikutnya.</h2><p>Gunakan Android untuk fitur mikrofon native,<br>atau buka aplikasi web langsung dari browser.</p><div class="actions"><a class="button lime" href="/NAWALA.apk" download="NAWALA.apk">Unduh APK Android <span aria-hidden="true">↓</span></a><a class="button outline" href="https://violin-intervention-docs-crm.trycloudflare.com/" target="_blank" rel="noopener">Buka versi web <span aria-hidden="true">↗</span></a></div><span class="download-note">Unduh APK → izinkan instalasi jika diminta → masuk atau daftar.</span></div></section>
 </main><footer class="wrap footer"><a class="brand" href="#top"><img class="brand-emblem" src="nawala-emblem.png" alt=""><span>NAWALA</span></a><p>Percakapan bermakna. Catatan tertata.</p><a href="#top">Kembali ke atas ↑</a></footer>
-<aside class="guide" id="guide" aria-label="Pemandu halaman NAWALA" hidden>
-  <button class="guide-launcher" id="guide-launcher" type="button" aria-expanded="false" aria-controls="guide-panel">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 8c2 2 2 6 0 8M20 5c4 4 4 10 0 14"/></svg>
-    <span>Butuh penjelasan?</span>
-  </button>
-  <section class="guide-panel" id="guide-panel" aria-labelledby="guide-heading" hidden>
-    <div class="guide-topbar"><span>Pemandu NAWALA</span><div class="guide-window-actions"><button id="guide-compact" type="button" aria-pressed="false">Ringkas</button><button id="guide-close" type="button" aria-label="Tutup pemandu dan hentikan suara">×</button></div></div>
-    <div class="guide-intro">
-      <div class="guide-stage" aria-hidden="true"><div class="guide-walker"><div class="guide-sprite"></div></div><span class="guide-floor"></span></div>
-      <div><span class="guide-position" id="guide-position">BAGIAN 1 DARI 5</span><h2 id="guide-heading" tabindex="-1">Kenalan dengan NAWALA</h2><span class="guide-caption">Penjelasan singkat untuk bagian ini.</span></div>
+<aside class="guide" id="guide" aria-label="Maskot pemandu NAWALA" hidden>
+  <div class="guide-bubble" id="guide-bubble">
+    <div class="guide-bubble-head"><span id="guide-heading">Kenalan dengan NAWALA</span><button id="guide-close" type="button" aria-label="Sembunyikan maskot dan hentikan suara">&times;</button></div>
+    <p id="guide-caption">Aku bisa menjelaskan halaman ini. Ketuk aku untuk mulai mendengarkan.</p>
+    <div class="guide-bubble-footer"><span id="guide-status" role="status" aria-live="polite">Suara belum aktif</span><button id="guide-next" type="button">Lanjut &rarr;</button></div>
+    <details id="guide-script"><summary>Teks lengkap</summary><p id="guide-transcript">Menyiapkan penjelasan...</p></details>
+  </div>
+  <div class="guide-character-row">
+    <button id="guide-character" class="guide-character" type="button" aria-label="Dengarkan penjelasan maskot NAWALA"><span class="guide-walker"><span class="guide-sprite" aria-hidden="true"></span></span><span class="guide-shadow" aria-hidden="true"></span></button>
+    <div class="guide-controls">
+      <button id="guide-play" type="button" aria-pressed="false" disabled>Dengarkan</button>
+      <button id="guide-replay" type="button" aria-label="Ulangi penjelasan" title="Ulangi penjelasan" disabled>&#8635;</button>
+      <button id="guide-motion" type="button" aria-pressed="true" aria-label="Jeda gerak maskot" title="Jeda gerak maskot">&#10022;</button>
     </div>
-    <p class="guide-transcript" id="guide-transcript">Menyiapkan penjelasan…</p>
-    <p class="guide-status" id="guide-status" role="status" aria-live="polite">Suara belum aktif.</p>
-    <div class="guide-playback">
-      <button id="guide-play" type="button" disabled>Dengarkan</button>
-      <button id="guide-replay" type="button" disabled aria-label="Ulangi penjelasan dari awal">Ulangi</button>
-      <label class="guide-speed">Kecepatan<select id="guide-speed" aria-label="Kecepatan suara"><option value="0.85">0,85×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select></label>
-    </div>
-    <label class="guide-option"><input id="guide-follow" type="checkbox" disabled>Jelaskan otomatis saat saya menggulir</label>
-    <label class="guide-option"><input id="guide-motion" type="checkbox">Animasi maskot</label>
-    <p class="guide-hint">Teks selalu bisa dibaca. Tutup panel untuk menghentikan suara.</p>
-    <a class="guide-jump" id="guide-jump" href="#top">Lihat bagian ini ↑</a>
-  </section>
+  </div>
 </aside>
+<button class="guide-recall" id="guide-launcher" type="button" hidden>Panggil NAWALA</button>
 </body></html>
