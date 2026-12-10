@@ -109,11 +109,11 @@ export default async function render(root) {
         .page.login-page.nw-ob {
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
-          gap: 14px;
+          justify-content: flex-start;
+          gap: 24px;
           width: 100%;
           max-width: 480px;
-          min-height: calc(100dvh - 56px);
+          min-height: 0;
           margin: 0 auto;
           padding: 0;
           border: 0;
@@ -376,6 +376,35 @@ export default async function render(root) {
         @media (prefers-reduced-motion: reduce) {
           .nw-ob-card { animation: none; }
         }
+        .nw-welcome { display: none; }
+        .nw-ob-top { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+        .nw-ob-card { border-color: var(--line); box-shadow: 0 12px 36px #182b2010; }
+        .nw-ob-skip { box-shadow: none; border-color: var(--line); }
+        .nw-ob-hero { padding: 22px 20px 18px; }
+        .nw-ob-body { padding: 24px; }
+        .nw-ob-foot { gap: 14px; margin-top: 22px; }
+        .nw-auth-card { padding: 26px; }
+        .nw-auth-card input { min-height: 50px; background: var(--surface); }
+        .nw-auth-card .btn-primary { min-height: 50px; }
+        .nw-auth-card #title { font-size: 28px !important; letter-spacing: -.7px; margin-top: 24px !important; }
+        .nw-auth-back { font-size: 12px; }
+        @media (min-width: 900px) {
+          #app:has(.nw-ob) { max-width: 1160px; padding: 36px; }
+          .page.login-page.nw-ob { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); max-width: none; gap: 32px 48px; align-items: center; }
+          .nw-ob-top { grid-column: 1 / -1; }
+          .nw-welcome { display: flex; flex-direction: column; align-self: stretch; justify-content: center; grid-column: 1; grid-row: 2; padding: 38px; border: 1px solid #665234; border-radius: 28px; background: radial-gradient(ellipse at 70% 25%,#44331f,transparent 65%),#191b1a; color: #eee9de; overflow: hidden; }
+          .nw-welcome-kicker { color: #e9bd68; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+          .nw-welcome h2 { font-size: clamp(32px,3.4vw,46px); font-weight: 500; letter-spacing: -1.6px; line-height: 1.15; color: #fff7e8; margin: 20px 0 16px; }
+          .nw-welcome h2 span { color: #edbb59; }
+          .nw-welcome p { font-size: 14px; line-height: 1.85; color: #c5c2b8; margin: 0; }
+          .nw-welcome-art { display: grid; place-items: center; margin: 26px 0; background: radial-gradient(circle,#edbb591c,transparent 65%); }
+          .nw-welcome-art img { width: 210px; height: 210px; object-fit: contain; filter: drop-shadow(0 12px 18px #0006); image-rendering: pixelated; }
+          .nw-welcome-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+          .nw-welcome-tags span { padding: 6px 10px; border: 1px solid #635238; border-radius: 99px; color: #e6cf9e; font-size: 11px; }
+          #landing-section, #auth-section { grid-column: 2; grid-row: 2; min-width: 0; }
+          .nw-ob-body h1 { font-size: 25px; }
+          .nw-auth-card { padding: 32px; }
+        }
       </style>
 
       <header class="nw-ob-top">
@@ -386,10 +415,18 @@ export default async function render(root) {
             <span>Asisten AI &amp; Catatan Rapi</span>
           </div>
         </div>
-        <button type="button" class="nw-ob-skip" id="ob-skip">Lewati</button>
+        <button type="button" class="nw-ob-skip" id="ob-skip">Masuk ke akun →</button>
       </header>
 
-      <div id="landing-section" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+      <aside class="nw-welcome" aria-label="Selamat datang di NAWALA">
+        <span class="nw-welcome-kicker">Ruang untuk setiap percakapan</span>
+        <h2>Percakapan bermakna.<br><span>Catatan tertata.</span></h2>
+        <p>Tempat untuk bertanya, merapikan ide, dan menyusun dokumentasi percakapan yang bisa Anda tinjau kembali.</p>
+        <div class="nw-welcome-art"><img src="assets/nawala-emblem.png" alt="" /></div>
+        <div class="nw-welcome-tags"><span>Asisten harian</span><span>Catatan percakapan</span><span>Umum &amp; Medis</span></div>
+      </aside>
+
+      <div id="landing-section" style="display:flex;flex-direction:column;">
         <div class="nw-ob-main" id="ob-slide-box" aria-live="polite"></div>
         <div class="nw-ob-foot">
           <div class="nw-ob-dots" id="ob-dots" role="group" aria-label="Navigasi slide pengenalan"></div>

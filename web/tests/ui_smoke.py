@@ -140,7 +140,7 @@ def main():
                 assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
                 assert page.title() == 'NAWALA'
                 assert page.locator('img[src*="nawala-crest"]').count() == 0
-                assert page.locator('link[rel="icon"]').get_attribute('href') == 'assets/nawala-crest.png'
+                assert page.locator('link[rel="icon"]').get_attribute('href').split('?')[0] == 'assets/nawala-emblem.png'
                 if theme in ['nawala', 'studio', 'parchment']:
                     for width in [320, 390, 1280]:
                         page.set_viewport_size({'width':width, 'height':844})
@@ -225,7 +225,8 @@ def main():
                 assert 'Perintah tersedia' in page.locator('#messages').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.goto(f'{origin}/#/login')
-            page.locator('#toggle').click()
+            page.locator('#ob-login').click()
+            page.locator('#tab-register').click()
             assert page.locator('#password').get_attribute('autocomplete') == 'new-password'
             page.locator('#submit').click()
             assert page.locator('#error').is_visible()
