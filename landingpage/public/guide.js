@@ -93,13 +93,21 @@
     sizeDock();
     const target = root.getBoundingClientRect();
     root.dataset.direction = target.left < previous.left ? 'left' : 'right';
-    // Animate between nearby points; large scroll jumps should not fly across reading content.
-    if (walk && moved && !reduced.matches && !root.classList.contains('guide-still') && !document.body.classList.contains('motion-paused') &&
+    // Walk only between nearby anchors; long jumps would drag the bubble across reading content.
+    const distance = Math.hypot(target.left - previous.left, target.top - previous.top);
+    const canWalk = !reduced.matches && !root.classList.contains('guide-still') && !document.body.classList.contains('motion-paused');
+    if (walk && moved && canWalk && distance < 520 &&
         previous.bottom > 90 && previous.top < innerHeight && target.bottom > 90 && target.top < innerHeight) {
       travel = root.animate([
         { transform: `translate(${previous.left - target.left}px, ${previous.top - target.top}px)` },
         { transform: 'translate(0, 0)' },
-      ], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' });
+      ], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)' });
+    } else if (walk && moved && canWalk) {
+      // Far anchors: appear in place so the yellow bubble never crosses body copy.
+      travel = root.animate([
+        { opacity: .35, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 240, easing: 'ease-out' });
     }
     if (walk) {
       clearTimeout(walkTimer);
@@ -122,6 +130,9 @@
   function render(section) {
     if (!section || section.id === current?.id) return;
     stop();
+    // A section change invalidates the "already narrated here" flag; otherwise a
+    // stopped playback from an earlier visit can suppress the next narration.
+    playedSection = null;
     current = section;
     root.dataset.section = section.id;
     heading.textContent = section.title;
@@ -201,6 +212,8 @@
     stop(); voiceUI();
     root.hidden = true;
     root.dataset.walking = 'false';
+    root.parentElement?.classList.remove('has-guide');
+    root.parentElement?.style.removeProperty('min-height');
     launcher.hidden = false;
     launcher.focus({ preventScroll: true });
   }

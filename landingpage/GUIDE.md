@@ -4,9 +4,10 @@
 
 1. Maskot muncul langsung sebagai karakter bebas, dengan balon percakapan kecil. Tidak ada panel, bingkai karakter, formulir, atau autoplay suara.
 2. Ketuk karakter atau **Dengarkan** untuk mengaktifkan narasi Gemini yang mengikuti bagian halaman saat menggulir. Ketuk **Suara aktif** untuk mematikannya.
-3. Maskot berjalan ke posisi berbeda saat bagian berganti. Setelah narasi selesai, ia mengajak melanjutkan; tombol di balon menggulir ke bagian berikutnya hanya setelah diklik pengguna.
+3. Maskot berjalan ke posisi berbeda saat bagian berganti. Untuk jarak dekat ia berjalan; untuk lompatan jauh ia muncul di posisi baru agar balon tidak menyeberangi teks bacaan. Setelah narasi selesai, ia mengajak melanjutkan; tombol di balon menggulir ke bagian berikutnya hanya setelah diklik pengguna.
 4. **Teks lengkap** membuka naskah narasi. Tombol ulang memutar kembali. Tombol gerakan mematikan animasi tanpa menghilangkan penjelasan.
-5. Tombol × atau Escape menyembunyikan karakter dan menghentikan suara. **Panggil NAWALA** mengembalikannya dalam keadaan senyap. Berpindah tab juga mematikan suara. Tidak ada autoplay yang disimpan lintas kunjungan.
+5. Di desktop, setiap posisi maskot menempel pada kolom yang sedang dijelaskan (kiri untuk dokumentasi dan alur, kanan untuk komunikasi), bukan mengambang di tengah halaman. Saat maskot ditutup, ruang cadangannya ikut menciut sehingga tidak meninggalkan lubang kosong.
+6. Tombol × atau Escape menyembunyikan karakter dan menghentikan suara. **Panggil NAWALA** mengembalikannya dalam keadaan senyap. Berpindah tab juga mematikan suara. Tidak ada autoplay yang disimpan lintas kunjungan.
 
 ## Aset dan optimasi
 
