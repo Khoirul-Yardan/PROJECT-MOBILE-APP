@@ -100,7 +100,7 @@ function friendlyAuthError(err) {
 export default async function render(root) {
   let isRegister = false;
   let loading = false;
-  let showAuth = true;
+  let showAuth = false;
   let slideIdx = 0;
 
   const el = h(`
@@ -396,6 +396,10 @@ export default async function render(root) {
         .nw-auth-card input[aria-invalid="true"] { border-color: var(--bad); }
         .nw-auth-card .error-text { padding: 10px 12px; border-radius: 10px; background: var(--bad-tint); }
         .nw-auth-back { font-size: 12px; }
+        .nw-ob-dot { position: relative; width: 28px; height: 28px; min-height: 28px; background: transparent; opacity: 1; }
+        .nw-ob-dot::after { content: ''; position: absolute; width: 7px; height: 7px; left: 50%; top: 50%; transform: translate(-50%,-50%); border-radius: 99px; background: var(--line); }
+        .nw-ob-dot[aria-current="step"] { width: 32px; background: transparent; }
+        .nw-ob-dot[aria-current="step"]::after { width: 24px; background: var(--accent); }
         @media (max-width: 899px) {
           #app:has(.nw-ob) { padding: max(16px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom)); }
           .page.login-page.nw-ob { gap: 24px; margin: 0 auto; }
@@ -403,6 +407,18 @@ export default async function render(root) {
           .nw-ob-brand strong { color: #fff4db; letter-spacing: .1em; }
           .nw-ob-brand span { color: #d3bf98; font-size: 11px; }
           .nw-ob-skip { padding: 8px 10px; min-height: 44px; font-size: 11px; }
+          #ob-slide-box .nw-ob-card { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+          .nw-ob-hero { padding: 16px 16px 12px; border: 1px solid var(--line); border-radius: 20px; }
+          .nw-ob-art { max-width: 260px; }
+          .nw-ob-body { padding: 22px 2px 0; }
+          .nw-ob-body h1 { font-size: 25px; line-height: 1.2; letter-spacing: -.6px; margin-bottom: 12px; }
+          .nw-ob-desc { font-size: 14px; line-height: 1.65; }
+          .nw-ob-points { margin-top: 16px; padding-top: 14px; gap: 10px; }
+          .nw-ob-point { font-size: 12px; }
+          .nw-ob-foot { margin-top: 14px; gap: 10px; }
+          .nw-ob-dots { gap: 2px; margin: 0; }
+          .nw-ob-actions .btn { min-height: 52px; border-radius: 14px; font-size: 15px; }
+          #ob-login { min-height: 44px; border: 0; box-shadow: none; background: transparent; font-size: 13px; }
           .nw-auth-card { border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 0 2px; animation: none; }
           .nw-auth-card #title { font-size: 30px; line-height: 1.2; }
           .nw-auth-card #auth-desc { max-width: 320px; margin-bottom: 20px; }
@@ -442,7 +458,7 @@ export default async function render(root) {
             <span>Asisten AI &amp; Catatan Rapi</span>
           </div>
         </div>
-        <button type="button" class="nw-ob-skip" id="ob-skip">Masuk ke akun →</button>
+        <button type="button" class="nw-ob-skip" id="ob-skip">Lewati →</button>
       </header>
 
       <aside class="nw-welcome" aria-label="Selamat datang di NAWALA">
