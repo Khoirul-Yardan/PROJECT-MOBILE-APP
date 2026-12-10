@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "top",
+      "title": "Kenalan dengan NAWALA",
+      "text": "Halo, aku pemandu NAWALA. Aplikasi ini membantu mengubah percakapan perawat dan pasien menjadi catatan. Kamu tetap bisa membaca transkrip asli dan memperbaiki hasilnya. Gulir pelan-pelan, ya. Aku akan menjelaskan setiap bagian.",
+      "audio": "guide/audio/top-303865dc0a5f.mp3",
+      "sourceHash": "303865dc0a5f"
+    },
+    {
+      "id": "fitur",
+      "title": "Apa saja yang bisa dibantu?",
+      "text": "Ada tiga bantuan utama di sini. Dokumentasi percakapan, asisten untuk bertanya dan merangkum, serta papan komunikasi sentuh untuk pasien. Hasil dokumentasi masih berupa draf. Perawat perlu memeriksanya sebelum membagikan.",
+      "audio": "guide/audio/fitur-5d490f2b0361.mp3",
+      "sourceHash": "5d490f2b0361"
+    },
+    {
+      "id": "cara-kerja",
+      "title": "Tiga langkah dokumentasi",
+      "text": "Caranya ada tiga langkah. Rekam percakapan perawat dan pasien, ubah menjadi transkrip dan draf, lalu tinjau hasilnya. Kamu bisa menekan tiap langkah untuk melihat penjelasan. AI tidak menetapkan diagnosis. Verifikasi dokter dilakukan di luar aplikasi.",
+      "audio": "guide/audio/cara-kerja-f74719a043e1.mp3",
+      "sourceHash": "f74719a043e1"
+    },
+    {
+      "id": "mode",
+      "title": "Pilih sesuai kebutuhan",
+      "text": "Pilih penggunaan umum untuk berdiskusi dan merapikan informasi. Pilih layanan kesehatan untuk melihat bantuan dokumentasi perawat dan komunikasi pasien. Dua tombol di bagian ini hanya memperlihatkan pilihan mode, belum membuat akun atau mengubah pengaturanmu.",
+      "audio": "guide/audio/mode-9f79953bd36d.mp3",
+      "sourceHash": "9f79953bd36d"
+    },
+    {
+      "id": "unduh",
+      "title": "Mulai memakai NAWALA",
+      "text": "Untuk merekam dengan mikrofon ponsel, pilih Unduh APK Android. Kalau ingin membuka aplikasi lewat browser, pilih Buka versi web. Setelah masuk ke aplikasi, kamu bisa mendaftar atau masuk ke akunmu. Pilih yang paling sesuai dengan perangkatmu.",
+      "audio": "guide/audio/unduh-8725375435ea.mp3",
+      "sourceHash": "8725375435ea"
+    }
+  ],
+  "voice": {
+    "provider": "Gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Puck",
+    "generatedAt": "2026-12-10T06:03:57.356031+00:00"
+  }
+}

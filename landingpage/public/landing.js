@@ -7,6 +7,7 @@ let paused = reducedMotion.matches;
 let phase = 0;
 let timer;
 let frame;
+let heroVisible = true;
 
 for (let i = 0; i < 44; i += 1) {
   const bar = document.createElement('i');
@@ -28,7 +29,7 @@ function updateMotion() {
     phase = 2;
   } else {
     timer = window.setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || !heroVisible) return;
       phase = (phase + 1) % 3;
       showPhase();
     }, 2800);
@@ -38,6 +39,18 @@ function updateMotion() {
 motionButton.addEventListener('click', () => { paused = !paused; updateMotion(); });
 reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; updateMotion(); });
 updateMotion();
+
+// Offscreen demos should not consume animation work while reading lower sections.
+function updateHeroVisibility() {
+  world.classList.toggle('hero-idle', document.hidden || !heroVisible);
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    updateHeroVisibility();
+  }).observe(world);
+}
+document.addEventListener('visibilitychange', updateHeroVisibility);
 
 // Movement stays inside the illustration so the main copy remains steady.
 const layers = world.querySelectorAll('[data-depth]');
