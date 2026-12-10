@@ -8,8 +8,10 @@ const SLIDES = [
     art: 'chat',
     tone: 'var(--butter)',
     tag: '01 · ASISTEN HARIAN',
-    title: 'Tanya & rapikan catatan dalam hitungan detik',
-    desc: 'Ngobrol dengan AI untuk mencari ide, merangkum bacaan panjang, atau menerjemahkan bahasa dengan kalimat sehari-hari.',
+    title: 'Teman berpikir,\nsetiap hari.',
+    greeting: 'Hai, aku NAWALA! Ada ide yang ingin kita rapikan?',
+    mascot: 'laptop',
+    desc: 'Tanya, cari ide, rangkum bacaan, atau terjemahkan teks. Mulai dari satu percakapan sederhana.',
     points: [
       'Bahasa santai, jawaban langsung rapi dan mudah dibaca',
       'Bantu meringkas teks panjang dan menerjemahkan bahasa',
@@ -19,8 +21,10 @@ const SLIDES = [
     art: 'voice',
     tone: 'var(--mint)',
     tag: '02 · CATATAN SUARA',
-    title: 'Ubah percakapan menjadi dokumentasi rapi',
-    desc: 'Rekam tanya jawab secara langsung — cocok untuk mencatat konsultasi perawat-pasien maupun rangkuman diskusi agar tidak terlewat.',
+    title: 'Dari percakapan,\njadi catatan.',
+    greeting: 'Aku bantu merapikan. Kamu tetap meninjau hasilnya.',
+    mascot: 'hero',
+    desc: 'Susun percakapan perawat-pasien menjadi draf dokumentasi, lalu periksa kembali dengan transkrip aslinya.',
     points: [
       'Otomatis menyusun poin penting dan memisahkan pembicara',
       'Transkrip asli tetap tersimpan dan bisa diedit sebelum dibagikan',
@@ -30,7 +34,9 @@ const SLIDES = [
     art: 'modes',
     tone: 'var(--sky)',
     tag: '03 · SESUAI KEBUTUHAN',
-    title: 'Satu aplikasi, dua tampilan yang menyesuaikan Anda',
+    title: 'Satu NAWALA,\ndua ruang untukmu.',
+    greeting: 'Untuk keseharian atau layanan kesehatan? Pilih ruangmu.',
+    mascot: 'laptop',
     desc: 'Gunakan Mode Umum untuk asisten harian yang ringkas, atau aktifkan Mode Medis untuk pencatatan pasien. Bisa diganti kapan saja.',
     points: [
       'Tersedia Papan Komunikasi sentuh untuk pasien yang sulit bicara',
@@ -403,9 +409,9 @@ export default async function render(root) {
         @media (max-width: 899px) {
           #app:has(.nw-ob) { padding: max(16px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom)); }
           .page.login-page.nw-ob { gap: 24px; margin: 0 auto; }
-          .nw-ob-top { padding: 16px; border: 1px solid #665234; border-radius: 18px; background: #1e211e; }
-          .nw-ob-brand strong { color: #fff4db; letter-spacing: .1em; }
-          .nw-ob-brand span { color: #d3bf98; font-size: 11px; }
+          .nw-ob-top { padding: 0; border: 0; border-radius: 0; background: transparent; }
+          .nw-ob-brand strong { color: var(--ink); letter-spacing: .1em; }
+          .nw-ob-brand span { color: var(--ink-muted); font-size: 11px; }
           .nw-ob-skip { padding: 8px 10px; min-height: 44px; font-size: 11px; }
           #ob-slide-box .nw-ob-card { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
           .nw-ob-hero { padding: 16px 16px 12px; border: 1px solid var(--line); border-radius: 20px; }
@@ -448,6 +454,45 @@ export default async function render(root) {
           .nw-ob-body h1 { font-size: 25px; }
           .nw-auth-card { padding: 32px; }
         }
+        .nw-ob-hero { border: 0; border-radius: 26px; padding: 16px; background: radial-gradient(ellipse at 72% 60%,var(--slide-tone),transparent 72%),var(--surface-sunken); }
+        .nw-ob-hero-top { margin-bottom: 0; position: relative; z-index: 2; }
+        .nw-scene-label { font-size: 10px; font-weight: 700; letter-spacing: .8px; color: var(--ink-muted); }
+        .nw-ob-step-count { padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+        .nw-scene { position: relative; height: 220px; isolation: isolate; }
+        .nw-scene::before { content: ''; position: absolute; width: 185px; height: 185px; right: -10px; top: 20px; border: 1px dashed var(--line); border-radius: 50%; z-index: -1; }
+        .nw-scene::after { content: '✦'; position: absolute; right: 4px; top: 12px; color: var(--accent); font-size: 24px; }
+        .nw-mascot { position: absolute; width: 205px; height: 220px; object-fit: contain; right: -20px; bottom: -10px; filter: drop-shadow(0 8px 5px #62462418); pointer-events: none; }
+        .nw-mascot[data-pose="hero"] { width: 174px; right: -4px; bottom: -6px; }
+        .nw-mascot-speech { position: absolute; left: 0; top: 20px; width: 49%; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.6; box-shadow: 0 4px 12px #62462408; z-index: 1; }
+        .nw-scene .nw-ob-art { position: absolute; left: -8px; bottom: 12px; width: 51%; max-width: 190px; transform: rotate(-5deg); }
+        .nw-ob-body h1 { white-space: pre-line; }
+        .nw-ob-body > .nw-ob-tag { margin-bottom: 12px; padding: 0; background: transparent; border: 0; font-size: 10px; letter-spacing: 1.3px; }
+        .nw-ob-points { border: 0; padding-top: 0; }
+        .nw-ob-point { padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+        .nw-auth-card { position: relative; }
+        .nw-auth-mascot { float: right; width: 76px; height: 86px; object-fit: contain; margin: -8px -6px 0 8px; }
+        .nw-auth-card .auth-tabs { clear: both; }
+        @media (max-width: 899px) {
+          .page.login-page.nw-ob { gap: 20px; }
+          .nw-ob-body { padding-top: 20px; }
+          .nw-ob-body h1 { font-size: 30px; letter-spacing: -1px; }
+          .nw-ob-points { gap: 8px; }
+          .nw-ob-foot { margin-top: 8px; }
+          .nw-ob-skip { background: transparent; border-color: var(--line); }
+        }
+        @media (max-width: 359px) {
+          .nw-ob-hero { padding: 12px; }
+          .nw-mascot { width: 170px; right: -20px; }
+          .nw-mascot[data-pose="hero"] { width: 150px; right: -8px; }
+          .nw-mascot-speech { font-size: 11px; padding: 10px; }
+          .nw-ob-body h1 { font-size: 27px; }
+        }
+        @media (max-width: 899px) and (max-height: 740px) {
+          .nw-scene { height: 180px; }
+          .nw-mascot { height: 185px; width: 175px; }
+          .nw-mascot[data-pose="hero"] { width: 145px; }
+          .nw-scene::before { width: 150px; height: 150px; }
+        }
       </style>
 
       <header class="nw-ob-top">
@@ -483,6 +528,7 @@ export default async function render(root) {
 
       <main id="auth-section" class="nw-ob-main" hidden>
         <form id="auth-form" class="nw-ob-card nw-auth-card" novalidate aria-labelledby="title">
+          <img class="nw-auth-mascot" src="assets/nawala-mascot-laptop.png" alt="" width="76" height="86" />
           <h1 id="title">Selamat datang.</h1>
           <p class="muted" id="auth-desc">Masuk untuk melanjutkan percakapan dan catatan Anda.</p>
           <div class="auth-tabs" role="group" aria-label="Pilih masuk atau buat akun">
@@ -548,14 +594,19 @@ export default async function render(root) {
     const total = SLIDES.length;
     slideBox.innerHTML = `
       <article class="nw-ob-card">
-        <div class="nw-ob-hero" style="background:${s.tone};">
+        <div class="nw-ob-hero" style="--slide-tone:${s.tone};">
           <div class="nw-ob-hero-top">
-            <span class="nw-ob-tag">${s.tag}</span>
+            <span class="nw-scene-label">KENALAN DENGAN NAWALA</span>
             <span class="nw-ob-step-count">${slideIdx + 1} dari ${total}</span>
           </div>
-          <div class="nw-ob-art">${slideIllustration(s.art)}</div>
+          <div class="nw-scene">
+            <p class="nw-mascot-speech">${s.greeting}</p>
+            <div class="nw-ob-art">${slideIllustration(s.art)}</div>
+            <img class="nw-mascot" data-pose="${s.mascot}" src="assets/nawala-mascot-${s.mascot}.png" alt="Maskot NAWALA bersama robot pendamping" width="205" height="220" />
+          </div>
         </div>
         <div class="nw-ob-body">
+          <span class="nw-ob-tag">${s.tag}</span>
           <h1>${s.title}</h1>
           <p class="nw-ob-desc">${s.desc}</p>
           <div class="nw-ob-points">

@@ -33,7 +33,7 @@ def main():
 
             page.route('**/*', intercept)
             for width in [320,390,768,1024,1440]:
-                page.set_viewport_size({'width': width, 'height': 900})
+                page.set_viewport_size({'width': width, 'height': 844})
                 page.goto(origin + '/#/login')
                 page.locator('#ob-next').wait_for()
                 assert page.locator('#landing-section').is_visible()
@@ -41,11 +41,17 @@ def main():
                 assert page.locator('#email').evaluate('(e)=>e!==document.activeElement'), 'do not open keyboard on arrival'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                 assert page.locator('.nw-welcome').is_visible() == (width >= 900)
+                page.wait_for_function('document.querySelector(".nw-mascot").complete && document.querySelector(".nw-mascot").naturalWidth > 0')
+                if width < 900:
+                    assert page.locator('.nw-ob-top').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgba(0, 0, 0, 0)'
                 page.screenshot(path=str(output/f'welcome-{width}.png'), full_page=True)
                 page.locator('#ob-next').click()
                 assert page.locator('[aria-current="step"]').get_attribute('data-dot') == '1'
+                page.wait_for_function('document.querySelector(".nw-mascot").complete && document.querySelector(".nw-mascot").naturalWidth > 0')
+                page.screenshot(path=str(output/f'welcome-voice-{width}.png'), full_page=True)
                 page.locator('#ob-next').click()
                 assert page.locator('[aria-current="step"]').get_attribute('data-dot') == '2'
+                page.screenshot(path=str(output/f'welcome-modes-{width}.png'), full_page=True)
                 page.locator('#ob-next').click()
                 assert page.locator('#tab-register').get_attribute('aria-pressed') == 'true'
                 page.locator('#back-landing').click()
