@@ -60,6 +60,18 @@
 .guide-dock:not(.has-guide)::before { display: none; }
 /* Desktop: anchor the guide to the column it explains, not to the page centre. */
 @media(min-width:851px) {
+  .guide-dock { max-width: 540px; }
+  .guide { grid-template-columns: 144px minmax(0,1fr); gap: 24px; align-items: center; }
+  .guide[data-side="right"] { grid-template-columns: minmax(0,1fr) 144px; }
+  .guide-character { width: 144px; height: 154px; }
+  .guide-walker, .guide-sprite { width: 144px; height: 144px; }
+  .guide-shadow { left: 39px; }
+  .guide-bubble { padding: 14px 18px 10px; }
+  .guide-bubble::after { top: 48px; }
+  .guide-controls { gap: 6px; }
+  .feature-point-left .guide-dock { justify-self: end; }
+  .feature-point-right .guide-dock { justify-self: start; }
+  .feature-point-above .guide-dock { max-width: 680px; }
   #mode > .guide-dock, #cara-kerja .section > .guide-dock { margin-inline: 0; }
   .download-section > .guide-dock { margin-inline: 0; margin-left: 65px; }
 }
