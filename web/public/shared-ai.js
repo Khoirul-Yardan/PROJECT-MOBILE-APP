@@ -22,7 +22,7 @@ export async function listShared() {
     return ((await res.json()).keys || []).map((k) => ({
       id: PREFIX + k.id,
       label: `${k.label} (bawaan)`,
-      type: 'chat',
+      type: ['mastra-agent', 'agentic'].includes(k.format) ? 'agent' : 'chat',
       format: k.format,
       endpoint: `${location.origin}/relay/shared/${k.id}${k.format === 'gemini' ? '/models' : ''}`,
       model: k.model,

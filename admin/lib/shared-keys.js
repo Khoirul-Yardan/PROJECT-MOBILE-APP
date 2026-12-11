@@ -11,6 +11,8 @@ const ENDPOINTS = {
   openai: 'https://api.openai.com/v1/chat/completions',
   gemini: 'https://generativelanguage.googleapis.com/v1beta/models',
   anthropic: 'https://api.anthropic.com/v1/messages',
+  'mastra-agent': '',
+  'agentic': '',
 };
 
 // LLM di jaringan sendiri (mis. Ollama): boleh http dan tanpa kunci.
@@ -35,6 +37,8 @@ export function decrypt(value, secret = SECRET) {
 // mengirim isi apa pun. Hanya membuktikan kunci diterima, bukan saldo cukup.
 export function testRequest(row, secret) {
   const base = String(row.endpoint || '').replace(/\/+$/, '');
+  if (row.format === 'mastra-agent') return { url: `${base}/capabilities`, headers: { authorization: `Bearer ${secret}` } };
+  if (row.format === 'agentic') return { url: `${base}/health`, headers: { authorization: `Bearer ${secret}` } };
   if (row.format === 'assemblyai') return { url: 'https://api.assemblyai.com/v2/transcript?limit=1', headers: { authorization: secret } };
   if (row.format === 'gemini') return { url: `${base}/${row.model}`, headers: { 'x-goog-api-key': secret } };
   if (row.format === 'anthropic') return { url: base.replace(/\/messages$/, '/models'), headers: { 'x-api-key': secret, 'anthropic-version': '2023-06-01' } };
@@ -57,6 +61,19 @@ async function testKey(row) {
   const { url, headers } = testRequest(row, secret);
   try {
     const res = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(15000) });
+    if (row.format === 'agentic' && res.ok) {
+      const body = await res.json().catch(() => ({}));
+      const data = body.data;
+      const expected = new URL(row.endpoint).pathname.split('/').at(-1);
+      const ok = data?.status === 'ok' && data.agentId === expected;
+      return { ok, message: ok ? 'Token diterima; agent eksternal siap digunakan.' : 'Respons health tidak cocok atau agent belum siap.' };
+    }
+    if (row.format === 'mastra-agent' && res.ok) {
+      const data = await res.json().catch(() => ({}));
+      const expected = new URL(row.endpoint).pathname.split('/').at(-1);
+      const ok = data.protocol === 'ai-hub-mastra-agent-v1' && data.agent?.id === expected;
+      return { ok, message: ok ? 'Token diterima dan identitas agent Mastra cocok.' : 'Endpoint bukan agent Mastra NAWALA yang sesuai.' };
+    }
     await res.body?.cancel();
     return testResult(res.status);
   } catch { return { ok: false, message: 'Penyedia tidak bisa dihubungi dari server admin.' }; }
@@ -84,7 +101,7 @@ export async function usageReport() {
 const bad = (error, status = 400) => ({ status, body: { error } });
 const visible = ({ encrypted_key, ...row }) => row;
 
-function clean(body, current) {
+export function clean(body, current) {
   const row = { ...current };
   for (const f of ['label', 'format', 'endpoint', 'model']) if (body[f] !== undefined) row[f] = String(body[f]).trim();
   if (body.daily_limit !== undefined) row.daily_limit = Number(body.daily_limit);
@@ -93,10 +110,19 @@ function clean(body, current) {
   if (row.format === 'assemblyai' && !row.label) row.label = 'AssemblyAI';
   if (!row.label || row.label.length > 60) return { error: 'Nama wajib diisi (maksimal 60 karakter)' };
   row.endpoint = row.format === 'assemblyai' ? '' : row.endpoint || ENDPOINTS[row.format];
-  const local = row.format === 'openai' && isLocal(row.endpoint);
+  const agent = ['mastra-agent', 'agentic'].includes(row.format);
+  const local = (row.format === 'openai' || agent) && isLocal(row.endpoint);
   if (row.endpoint && !(local ? /^https?:\/\/\S+$/ : /^https:\/\/\S+$/).test(row.endpoint)) return { error: 'Alamat API harus https:// (http hanya untuk LLM lokal)' };
-  row.model = row.format === 'assemblyai' ? '' : String(row.model || '').replace(/^models\//, '');
-  if (row.format !== 'assemblyai' && !/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(row.model)) return { error: 'Model wajib diisi, mis. gemini-2.5-flash' };
+  if (agent) {
+    try {
+      const url = new URL(row.endpoint);
+      const pattern = row.format === 'agentic' ? /^\/v1\/agents\/[\w-]{1,80}\/?$/ : /^\/ai-hub\/agents\/[\w-]{1,80}\/?$/;
+      if (url.username || url.password || url.search || url.hash || !pattern.test(url.pathname)) throw new Error();
+      row.endpoint = url.href.replace(/\/+$/, '');
+    } catch { return { error: row.format === 'agentic' ? 'Isi endpoint agent: https://server/v1/agents/slug-agent (tanpa /run)' : 'Isi endpoint lengkap Mastra: https://server/ai-hub/agents/ai-hub' }; }
+  }
+  row.model = row.format === 'assemblyai' || agent ? '' : String(row.model || '').replace(/^models\//, '');
+  if (row.format !== 'assemblyai' && !agent && !/^[A-Za-z0-9][A-Za-z0-9._:/-]*$/.test(row.model)) return { error: 'Model wajib diisi, mis. gemini-2.5-flash' };
   const limit = row.daily_limit ?? 50;
   if (!Number.isInteger(limit) || limit < 1 || limit > 10000) return { error: 'Batas harian 1 sampai 10000' };
   row.daily_limit = limit;
@@ -114,7 +140,7 @@ export async function keysApi(method, id, body, action) {
   const fields = Object.keys(body || {}).filter((f) => f !== 'key').concat(body?.key ? ['key'] : []);
   if (method === 'POST' && !id) {
     if (!String(body.key || '').trim()) {
-      if (!isLocal(body.endpoint)) return bad('Kunci API wajib diisi');
+      if (body.format !== 'openai' || !isLocal(body.endpoint)) return bad('Kunci API atau token agent wajib diisi');
       body = { ...body, key: 'lokal' };
     }
     const { row, error } = clean(body, { active: true });

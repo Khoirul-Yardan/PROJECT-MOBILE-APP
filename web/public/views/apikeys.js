@@ -48,9 +48,9 @@ export default async function render(root) {
             <div class="item-title">${escapeHtml(p.label)}</div>
             <div class="muted small">${p.type === 'agent' ? 'Agent' : 'Provider chat'}${p.slotCount > 1 ? ` · ${p.slotCount} kunci` : ''}</div>
           </div>
-          <span class="pill pill--ok">Tersambung</span>
-          <button class="icon-button" aria-label="Hapus semua kunci ${escapeHtml(p.label)}" data-remove>${icon('trash')}</button>
-          ${p.format !== 'openclaw' ? '<button class="provider-model-control" data-model><span class="model-caption">Pilih model</span><span class="current-model"></span><span aria-hidden="true">⌄</span></button>' : ''}
+          <span class="pill pill--ok">${p.shared ? 'Dikelola admin' : 'Tersambung'}</span>
+          ${p.shared ? '<button class="btn btn-outline" data-chat>Buka Chat</button>' : `<button class="icon-button" aria-label="Hapus semua kunci ${escapeHtml(p.label)}" data-remove>${icon('trash')}</button>`}
+          ${!p.shared && !['openclaw', 'mastra-agent', 'agentic'].includes(p.format) ? '<button class="provider-model-control" data-model><span class="model-caption">Pilih model</span><span class="current-model"></span><span aria-hidden="true">⌄</span></button>' : ''}
         </div>
       `);
       const modelButton = card.querySelector('[data-model]');
@@ -60,7 +60,9 @@ export default async function render(root) {
           if (await openModelPicker(p)) card.querySelector('.current-model').textContent = modelLabel(p);
         };
       }
-      card.querySelector('[data-remove]').onclick = async () => {
+      if (p.shared) card.querySelector('[data-chat]').onclick = () => navigate(`/chat?provider=${encodeURIComponent(p.id)}`);
+      const remove = card.querySelector('[data-remove]');
+      if (remove) remove.onclick = async () => {
         await removeProvider(p.id);
         await logActivity({ category: 'AI', title: 'API diputus', subtitle: p.label, badge: 'Info' });
         toast(`${p.label} dihapus.`);

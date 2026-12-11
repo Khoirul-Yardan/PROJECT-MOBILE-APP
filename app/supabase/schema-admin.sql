@@ -192,6 +192,11 @@ create table if not exists public.shared_ai_keys (
 alter table public.shared_ai_keys enable row level security;
 revoke all on public.shared_ai_keys from anon, authenticated;
 
+-- Agent bawaan memakai penyimpanan terenkripsi yang sama; hak akses tetap.
+alter table public.shared_ai_keys drop constraint if exists shared_ai_keys_format_check;
+alter table public.shared_ai_keys add constraint shared_ai_keys_format_check
+  check (format in ('assemblyai', 'openai', 'gemini', 'anthropic', 'mastra-agent', 'agentic'));
+
 create table if not exists public.shared_ai_usage (
   user_id uuid not null references auth.users (id) on delete cascade,
   key_id uuid not null references public.shared_ai_keys (id) on delete cascade,

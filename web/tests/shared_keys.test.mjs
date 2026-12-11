@@ -48,6 +48,8 @@ test('kunci tidak keluar ke klien dan hanya untuk pengguna login', async (t) => 
   const chat = { model: 'model-mahal', messages: [{ role: 'user', content: 'hai' }], tools: [1] };
   assert.equal((await call(`/shared/${ID}`, 'token-sah', chat)).status, 200);
   assert.deepEqual(seen, { auth: 'Bearer sk-asli', body: { model: 'model-admin', messages: chat.messages } });
+  // Dua slot lokal memberikan kuota gabungan 2; slot internet tidak dihitung.
+  assert.equal((await call(`/shared/${ID}`, 'token-sah', chat)).status, 200);
   assert.equal((await call(`/shared/${ID}`, 'token-sah', chat)).status, 429);
 
   // Kunci pertama habis di penyedia: pindah ke kunci cadangan sejenis.

@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import * as sb from './lib/supabase.js';
 import * as auth from './lib/auth.js';
 import { keysApi, usageReport } from './lib/shared-keys.js';
+import { cleanMobileConfig } from './lib/mobile-config.js';
 import { RESOURCES, cleanPayload, selectList, publicSchema } from './lib/resources.js';
 
 const PORT = Number(process.env.PORT || 8095);
@@ -112,6 +113,20 @@ async function api(req, res, url, session) {
   }
 
   if (parts[0] === 'usage' && m === 'GET') return send(res, 200, await usageReport());
+
+  if (parts.length === 1 && parts[0] === 'mobile') {
+    if (m === 'GET') {
+      const row = (await sb.list('app_settings', { filters: ['key=eq.mobile_web'], limit: 1 })).rows[0];
+      return send(res, 200, row?.value ?? { enabled: false, url: '' });
+    }
+    if (m === 'PUT') {
+      let value;
+      try { value = cleanMobileConfig(body); } catch (e) { throw new HttpError(400, e.message); }
+      await sb.upsert('app_settings', { key: 'mobile_web', value, is_public: true, updated_at: new Date().toISOString() }, 'key');
+      await audit(req, session, 'mobile.update', 'app_settings', 'mobile_web', { fields: ['enabled', 'url'] });
+      return send(res, 200, value);
+    }
+  }
 
   // ---- status sistem (web, relay, supabase, tabel) -----------------------
   if (parts[0] === 'status' && m === 'GET') {

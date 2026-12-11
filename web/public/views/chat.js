@@ -132,7 +132,7 @@ export default async function render(root) {
   const NO_MODEL_FORMATS = new Set(['openclaw', 'a2a', 'hermes-api']);
 
   function updateModel() {
-    modelEl.hidden = !entry || NO_MODEL_FORMATS.has(entry.format) || ['mastra-agent', 'openclaw-http'].includes(entry.format);
+    modelEl.hidden = !entry || entry.shared || NO_MODEL_FORMATS.has(entry.format) || ['mastra-agent', 'agentic', 'openclaw-http'].includes(entry.format);
     if (entry) modelEl.querySelector('.current-model').textContent = modelLabel(entry);
     modelEl.disabled = sending;
     sendEl.disabled = !entry;

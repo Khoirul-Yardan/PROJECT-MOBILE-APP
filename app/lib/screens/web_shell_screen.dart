@@ -58,14 +58,28 @@ class _WebShellScreenState extends State<WebShellScreen> {
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageFinished: (_) {
-            if (mounted) setState(() => _state = _LoadState.ready);
+            if (mounted && _state != _LoadState.failed) {
+              setState(() => _state = _LoadState.ready);
+            }
           },
-          onWebResourceError: (_) {
-            if (mounted) setState(() => _state = _LoadState.failed);
+          onWebResourceError: (error) {
+            if (mounted && error.isForMainFrame != false) {
+              setState(() => _state = _LoadState.failed);
+            }
           },
         ),
-      )
-      ..loadRequest(Uri.parse(WebHubConfig.initialUrl));
+      );
+    _loadConfiguredUrl();
+  }
+
+  Future<void> _loadConfiguredUrl() async {
+    await WebHubConfig.resolve();
+    if (!mounted) return;
+    try {
+      await _controller.loadRequest(Uri.parse(WebHubConfig.initialUrl));
+    } catch (_) {
+      if (mounted) setState(() => _state = _LoadState.failed);
+    }
   }
 
   FlutterTts? _tts;
@@ -366,7 +380,7 @@ class _WebShellScreenState extends State<WebShellScreen> {
 
   void _retry() {
     setState(() => _state = _LoadState.loading);
-    _controller.reload();
+    _loadConfiguredUrl();
   }
 
   @override
@@ -410,7 +424,7 @@ class _WebShellScreenState extends State<WebShellScreen> {
         ),
         const SizedBox(height: 6),
         Text(
-          'Pastikan kontainer web (web/) berjalan di ${WebHubConfig.baseUrl}.',
+          'Periksa koneksi internet. Jika alamat server baru saja diganti oleh admin, tekan Coba lagi.',
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
         ),

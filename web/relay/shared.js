@@ -3,6 +3,7 @@
 // memasang kunci asli. Isi percakapan dan kunci tidak pernah di-log.
 const crypto = require('crypto');
 const { exhausted } = require('./assembly');
+const agentic = require('./agentic');
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://zcydtoywdcfjmhofdwwq.supabase.co').replace(/\/+$/, '');
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY || '';
@@ -60,7 +61,68 @@ async function withinLimit(userId, key, totalLimit = key.daily_limit) {
 const POOL_NAMES = { gemini: 'Gemini', openai: 'ChatGPT', anthropic: 'Claude' };
 
 function poolKey(row) {
+  // Agent bisa memiliki tool/otorisasi berbeda meski format API sama.
+  if (['mastra-agent', 'agentic'].includes(row.format)) return `agent:${row.id}`;
   return `${row.format}:${isLocal(row.endpoint) ? 'local' : 'cloud'}`;
+}
+
+async function handleMastra(req, res, path, key, userId) {
+  const base = String(key.endpoint || '').replace(/\/+$/, '');
+  const suffix = path.slice(`/shared/${key.id}`.length);
+  const discovery = req.method === 'GET' && suffix === '/capabilities';
+  const chat = req.method === 'POST' && suffix === '/chat';
+  if (!discovery && !chat) return fail(res, 404, 'Rute agent tidak ditemukan.');
+  let messages;
+  if (chat) {
+    let body;
+    try { body = await readJson(req); } catch { return fail(res, 400, 'Permintaan tidak valid.'); }
+    if (!Array.isArray(body.messages) || !body.messages.length || body.messages.length > 100
+        || body.messages.some((m) => !m || !['user', 'assistant', 'system'].includes(m.role)
+          || typeof m.content !== 'string' || !m.content.length || m.content.length > 16000)
+        || body.messages.at(-1).role !== 'user') return fail(res, 400, 'Format pesan agent tidak valid.');
+    messages = body.messages.map(({ role, content }) => ({ role, content }));
+    if (!(await withinLimit(userId, key))) return fail(res, 429, 'Batas harian agent bawaan habis.');
+  }
+  try {
+    if (key.format === 'agentic') {
+      if (discovery) return reply(res, 200, { protocol: 'ai-hub-mastra-agent-v1', agent: { name: key.label }, skills: [] });
+      const upstream = await fetch(`${base}/run`, {
+        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(120000),
+        headers: { authorization: `Bearer ${decrypt(key.encrypted_key)}`, 'content-type': 'application/json', accept: 'text/event-stream' },
+        body: JSON.stringify(agentic.requestBody(userId, key.id, messages, SECRET)),
+      });
+      if (!upstream.ok) {
+        await upstream.body?.cancel();
+        return fail(res, upstream.status === 429 ? 429 : 502, `Agent eksternal menolak permintaan (HTTP ${upstream.status}). Periksa token, slug, dan status agent di panel admin.`);
+      }
+      let text;
+      try { text = await agentic.readResult(upstream); }
+      catch (e) { return fail(res, 502, e.message); }
+      return reply(res, 200, { protocol: 'ai-hub-mastra-agent-v1', text });
+    }
+    const upstream = await fetch(`${base}/${discovery ? 'capabilities' : 'chat'}`, {
+      method: discovery ? 'GET' : 'POST', redirect: 'error', signal: AbortSignal.timeout(120000),
+      headers: { authorization: `Bearer ${decrypt(key.encrypted_key)}`, 'content-type': 'application/json' },
+      ...(chat ? { body: JSON.stringify({ messages }) } : {}),
+    });
+    // Galat upstream dapat memuat token; jangan teruskan isi galatnya.
+    if (!upstream.ok) {
+      await upstream.body?.cancel();
+      return fail(res, upstream.status === 429 ? 429 : 502, 'Agent Mastra gagal merespons. Hubungi admin untuk memeriksa koneksi dan token.');
+    }
+    const data = await upstream.json();
+    const protocol = 'ai-hub-mastra-agent-v1';
+    if (data.protocol !== protocol) throw new Error();
+    if (chat) {
+      if (typeof data.text !== 'string' || !data.text.trim()) throw new Error();
+      return reply(res, 200, { protocol, text: data.text });
+    }
+    if (data.agent?.id !== new URL(base).pathname.split('/').at(-1)) throw new Error();
+    const skills = (Array.isArray(data.skills) ? data.skills : [])
+      .filter(s => s && typeof s.name === 'string' && /^[\w-]{1,80}$/.test(s.name)).slice(0, 100)
+      .map(s => ({ id: s.name, name: s.name, description: String(s.description || '').slice(0, 500) }));
+    return reply(res, 200, { protocol, agent: { id: data.agent.id, name: key.label }, skills });
+  } catch { return fail(res, 502, 'Server agent Mastra tidak dapat dihubungi atau respons tidak sesuai.'); }
 }
 
 /** Semua kunci AssemblyAI aktif, urut sesuai waktu ditambahkan. */
@@ -133,6 +195,7 @@ async function handleShared(req, res, path) {
   if (!/^[0-9a-f-]{36}$/i.test(id || '')) return fail(res, 404, 'Tidak ditemukan.');
   const [key] = await activeKeys(`id=eq.${id}&format=neq.assemblyai`);
   if (!key) return fail(res, 404, 'AI bawaan ini sudah dimatikan admin.');
+  if (['mastra-agent', 'agentic'].includes(key.format)) return handleMastra(req, res, path, key, userId);
   if (req.method === 'GET') {
     return reply(res, 200, {
       data: [{ id: key.model }],

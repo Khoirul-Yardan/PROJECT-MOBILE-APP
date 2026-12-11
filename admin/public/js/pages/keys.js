@@ -2,6 +2,8 @@
 import { api, esc, h, pageHead, toast, modal, confirmBox, icon } from '../lib.js';
 
 const TYPES = [
+  ['agentic', 'Mastra — Agentic Platform (API /v1)'],
+  ['mastra-agent', 'Mastra — agent bawaan'],
   ['assemblyai', 'AssemblyAI (transkripsi)'],
   ['openai', 'ChatGPT / kompatibel OpenAI'],
   ['gemini', 'Gemini'],
@@ -19,7 +21,7 @@ const MODELS = {
 
 export default async function keys(root) {
   const reload = async () => { root.replaceChildren(); await keys(root); };
-  root.append(pageHead('AI', 'Kunci API bawaan', 'Kunci di sini bisa dipakai semua pengguna yang login. Mereka tidak pernah menerima kuncinya. Kunci pribadi pengguna tidak tampil di panel ini. Boleh lebih dari satu kunci per jenis: bila satu habis, otomatis pindah ke kunci lain berjenis sama.',
+  root.append(pageHead('AI', 'API & Agent bawaan', 'Sediakan AI dan agent untuk pengguna yang login. Token tersimpan terenkripsi dan tetap berada di server. Kunci LLM sejenis dapat saling menjadi cadangan; setiap agent tetap terpisah.',
     `<button class="btn btn-primary" id="add">${icon('plus')} Tambah kunci</button>`));
   let rows = [];
   try { rows = (await api('/keys')).rows; } catch (e) {
@@ -37,7 +39,7 @@ export default async function keys(root) {
   for (const [format, list] of groups) {
     const typeLabel = TYPES.find((t) => t[0] === format)?.[1] || format;
     const activeCount = list.filter((r) => r.active).length;
-    const poolNote = format === 'assemblyai'
+    const poolNote = ['mastra-agent', 'agentic'].includes(format) ? 'Setiap agent tampil terpisah; token hanya digunakan oleh server.' : format === 'assemblyai'
       ? `${activeCount} kunci aktif (otomatis cadangan bila habis)`
       : `${activeCount} kunci aktif · tampil sebagai 1 pilihan di sisi pengguna`;
     const groupBox = h(`<div class="card" style="padding:14px 16px;">
@@ -80,7 +82,7 @@ function form(row, done) {
       <div class="field"><label for="format">Jenis</label><select id="format" ${row ? 'disabled' : ''}>${TYPES.map(([v, l]) => `<option value="${v}" ${row?.format === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="field" data-label><label for="label">Nama yang dilihat pengguna</label><input id="label" maxlength="60" value="${esc(row?.label || '')}"></div>
       <div class="field"><label for="key">Kunci API</label><input id="key" type="password" autocomplete="new-password" ${row ? 'placeholder="Kosongkan bila tidak diganti"' : 'required'}><p class="hint" data-local hidden>Boleh dikosongkan: Ollama tidak memakai kunci.</p></div>
-      <div class="field" data-ai><label for="model-select">Model</label><select id="model-select"></select><input id="model-custom" value="${esc(row?.model || '')}" placeholder="Ketik nama model..." hidden style="margin-top:8px"></div>
+      <div class="field" data-ai data-model><label for="model-select">Model</label><select id="model-select"></select><input id="model-custom" value="${esc(row?.model || '')}" placeholder="Ketik nama model..." hidden style="margin-top:8px"></div>
       <div class="field" data-ai><label for="endpoint">Alamat API (kosong = bawaan penyedia)</label><input id="endpoint" value="${esc(row?.endpoint || '')}"></div>
       <div class="field"><label for="limit">Batas per pengguna per hari</label><input id="limit" type="number" min="1" max="10000" value="${esc(row?.daily_limit ?? 50)}"></div>
       <div class="field inline"><input type="checkbox" id="active" ${row?.active !== false ? 'checked' : ''}><label for="active">Aktif</label></div>
@@ -90,7 +92,7 @@ function form(row, done) {
     const syncModelCustom = () => {
       const custom = $('#model-select').value === '__custom';
       $('#model-custom').hidden = !custom;
-      $('#model-custom').required = custom && $('#format').value !== 'assemblyai';
+      $('#model-custom').required = custom && !['assemblyai', 'mastra-agent', 'agentic'].includes($('#format').value);
     };
     const fillModels = (type, currentModel) => {
       const list = MODELS[type] || [];
@@ -106,7 +108,13 @@ function form(row, done) {
     const sync = () => {
       const type = $('#format').value;
       const isAssembly = type === 'assemblyai';
+      const isAgent = ['mastra-agent', 'agentic'].includes(type);
       body.querySelectorAll('[data-ai]').forEach((el) => { el.hidden = isAssembly; });
+      $('[data-model]').hidden = isAssembly || isAgent;
+      $('label[for="key"]').textContent = isAgent ? 'Token agent Mastra' : 'Kunci API';
+      $('label[for="endpoint"]').textContent = isAgent ? 'Endpoint agent (tanpa /run atau /chat)' : 'Alamat API (kosong = bawaan penyedia)';
+      $('#endpoint').placeholder = type === 'agentic' ? 'https://agentic-platform-api.hcm-lab.id/v1/agents/klaim-bpjs' : type === 'mastra-agent' ? 'https://server/ai-hub/agents/ai-hub' : '';
+      $('#endpoint').required = isAgent;
       $('[data-label]').hidden = isAssembly;
       $('#label').required = !isAssembly;
       body.querySelector('[data-local]').hidden = type !== 'ollama';
@@ -123,7 +131,7 @@ function form(row, done) {
       e.preventDefault();
       const type = $('#format').value;
       const label = type === 'assemblyai' ? ($('#label').value.trim() || 'AssemblyAI') : $('#label').value;
-      const model = $('#model-select').value === '__custom' ? $('#model-custom').value : $('#model-select').value;
+      const model = ['mastra-agent', 'agentic'].includes(type) ? '' : $('#model-select').value === '__custom' ? $('#model-custom').value : $('#model-select').value;
       const data = { label, model, daily_limit: Number($('#limit').value), active: $('#active').checked };
       if (!row) data.format = type === 'ollama' ? 'openai' : type;
       if (!row || $('#endpoint').value !== row.endpoint) data.endpoint = $('#endpoint').value;

@@ -72,6 +72,7 @@ export async function sendChat(entry, history, { onModelChange, onSlotChange, to
       return callWithRotation(entry, (apiKey) => callAnthropic(entry, apiKey, history, tools), onSlotChange);
     case 'mastra':
       return callWithRotation(entry, (apiKey) => callMastra(entry, apiKey, history), onSlotChange);
+    case 'agentic':
     case 'mastra-agent':
       return callWithRotation(entry, async (token) => {
         const body = await mastraAgentRequest(entry, 'chat', token, {
@@ -174,6 +175,10 @@ async function mastraAgentRequest(entry, path, token, payload) {
       ? await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(120000) })
       : await selfHostedFetch(url.toString(), options);
   } catch { throw new Error('Server agent Mastra tidak dapat dihubungi. Periksa koneksi atau hubungi pemilik agent.'); }
+  if (!res.ok && entry.shared) {
+    const error = await res.json().catch(() => ({}));
+    throw httpError(res.status, error.error?.message || 'Agent bawaan gagal merespons. Hubungi admin.');
+  }
   if (!res.ok) throw httpError(res.status, res.status === 401 || res.status === 403
     ? 'Token agent ditolak atau sudah dicabut. Minta kode koneksi baru dari pemilik agent.'
     : `Server agent Mastra gagal merespons (HTTP ${res.status}).`);

@@ -24,6 +24,7 @@ USER = {'id': 'fixture-user', 'email': 'contoh@example.test',
 PROFILE = {'id': USER['id'], 'display_name': 'Pengguna Contoh', 'role': 'perawat',
            'bio': '', 'created_at': USER['created_at']}
 CALLS = []
+SETTINGS = {}
 
 
 class Fixture(BaseHTTPRequestHandler):
@@ -44,6 +45,9 @@ class Fixture(BaseHTTPRequestHandler):
             table = parsed.path.rsplit('/', 1)[1]
             if self.command in ('GET', 'HEAD'):
                 rows = [PROFILE.copy()] if table == 'profiles' else []
+                if table == 'app_settings':
+                    key = query.get('key', ['eq.'])[0].removeprefix('eq.')
+                    rows = [SETTINGS[key]] if key in SETTINGS else []
                 if table == 'bpjs_sessions':
                     rows = [{'id': 'fixture-session', 'perawat_id': USER['id'], 'status': 'draft',
                              'created_at': USER['created_at'], 'updated_at': USER['created_at'],
@@ -52,6 +56,8 @@ class Fixture(BaseHTTPRequestHandler):
                 result = rows if columns == '*' else [{k: row[k] for k in columns.split(',') if k in row} for row in rows]
             else:
                 result = [{'id': payload.get('id', 'fixture-row'), **payload}]
+                if table == 'app_settings':
+                    SETTINGS[payload['key']] = payload
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Range', f'0-0/{len(result) if isinstance(result, list) else 1}')
@@ -76,6 +82,7 @@ def main():
            'SUPABASE_SERVICE_KEY': 'sb_secret_fixture_never_real',
            'ADMIN_USER': 'fixture-admin', 'ADMIN_PASSWORD': password,
            'SESSION_SECRET': 'fixture-session-secret-never-real',
+           'SHARED_KEY_SECRET': 'fixture-encryption-secret-never-real',
            'COOKIE_SECURE': 'false', 'TRUST_PROXY': 'false',
            'WEB_URL': fake_url, 'RELAY_URL': fake_url,
            'SETUP_SQL_PATH': str(ROOT / 'app/supabase/schema-admin.sql')}
@@ -171,7 +178,7 @@ def main():
             page.locator('.modal #dn').fill('Nama Browser')
             page.get_by_role('button', name='Simpan', exact=True).click()
             expect(page.locator('.modal')).to_have_count(0)
-            page.get_by_role('link', name='Profil pengguna', exact=True).click()
+            page.goto(origin + '/#/r/profiles')
             expect(page.get_by_role('cell', name='Pengguna Contoh', exact=True)).to_be_visible()
             expect(page.get_by_role('columnheader', name='role', exact=True)).to_have_count(0)
             page.get_by_role('button', name='Ubah', exact=True).click()
@@ -183,11 +190,20 @@ def main():
             assert page.locator('#sidebar').evaluate('(el) => el.inert')
             page.locator('#menu').click()
             expect(page.locator('#menu')).to_have_attribute('aria-expanded', 'true')
-            page.get_by_role('link', name='Sesi Bot BPJS', exact=True).click()
-            expect(page.get_by_role('heading', name='Sesi Bot BPJS', exact=True)).to_be_visible()
+            page.get_by_role('link', name='URL aplikasi mobile', exact=True).click()
+            expect(page.get_by_role('heading', name='URL aplikasi mobile', exact=True)).to_be_visible()
             expect(page.locator('#menu')).to_have_attribute('aria-expanded', 'false')
-            expect(page.get_by_text('Hanya metadata, hanya baca.', exact=True)).to_be_visible()
-            expect(page.get_by_role('button', name='Ubah', exact=True)).to_have_count(0)
+            page.locator('#mobile-url').fill('https://fixture-new.trycloudflare.com')
+            page.locator('#mobile-enabled').check()
+            page.get_by_role('button', name='Simpan URL mobile').click()
+            expect(page.locator('[data-result]')).to_contain_text('Tersimpan')
+            page.reload()
+            expect(page.locator('#mobile-url')).to_have_value('https://fixture-new.trycloudflare.com')
+            assert SETTINGS['mobile_web']['is_public'] is True
+            page.locator('#mobile-url').fill('https://user:secret@fixture.example')
+            page.get_by_role('button', name='Simpan URL mobile').click()
+            expect(page.locator('.error-text')).to_be_visible()
+            assert SETTINGS['mobile_web']['value']['url'] == 'https://fixture-new.trycloudflare.com'
             page.locator('#menu').click()
             page.get_by_role('button', name='Tutup menu', exact=True).first.click()
             expect(page.locator('#menu')).to_have_attribute('aria-expanded', 'false')
@@ -200,6 +216,22 @@ def main():
             page.set_viewport_size({'width': 1440, 'height': 1000})
             expect(page.locator('#menu')).to_be_hidden()
             assert not page.locator('#sidebar').evaluate('(el) => el.inert')
+            page.goto(origin + '/#/keys')
+            page.get_by_role('button', name='Tambah kunci').click()
+            page.locator('#format').select_option('agentic')
+            page.locator('#label').fill('Mastra fixture')
+            page.locator('#endpoint').fill('https://agentic-platform-api.hcm-lab.id/v1/agents/klaim-bpjs')
+            page.locator('#key').fill('fixture-agent-key-not-real')
+            expect(page.locator('[data-model]')).to_be_hidden()
+            page.locator('.modal button[type="submit"]').click()
+            expect(page.locator('.modal')).to_have_count(0)
+            saved = next(c[3] for c in reversed(CALLS) if c[0] == 'POST' and c[1] == '/rest/v1/shared_ai_keys')
+            assert saved['format'] == 'agentic' and saved['model'] == ''
+            assert saved['encrypted_key'] != 'fixture-agent-key-not-real'
+            assert saved['last4'] == 'real'
+            page.goto(origin + '/#/r/bpjs_sessions')
+            expect(page.get_by_text('Hanya metadata, hanya baca.', exact=True)).to_be_visible()
+            expect(page.get_by_role('button', name='Ubah', exact=True)).to_have_count(0)
             for resource in ('remote_bots', 'remote_providers', 'app_settings'):
                 page.goto(origin + '/#/r/' + resource)
                 expect(page.get_by_text('Tabel tidak dikenal.', exact=True)).to_be_visible()

@@ -7,6 +7,7 @@ import users from './pages/users.js';
 import maintenance from './pages/maintenance.js';
 import system from './pages/system.js';
 import keys from './pages/keys.js';
+import mobile from './pages/mobile.js';
 
 const rootEl = document.getElementById('root');
 let schema = {};
@@ -16,8 +17,8 @@ let disposeShell = () => {};
 const NAV = [
   { group: 'Operasional', items: [['#/dashboard', 'Dashboard', 'home'], ['#/users', 'Akun pengguna', 'users'], ['#/maintenance', 'Maintenance', 'tool']] },
   { group: 'Konten', items: [['#/r/announcements', 'Pengumuman', 'bell'], ['#/r/rag_documents', 'Basis pengetahuan RAG', 'db']] },
-  { group: 'AI', items: [['#/keys', 'Kunci API bawaan', 'shield'], ['#/usage', 'Pemakaian AI', 'layers']] },
-  { group: 'Sistem', items: [['#/r/admin_audit_log', 'Audit log', 'log'], ['#/system', 'Status & Setup', 'pulse']] },
+  { group: 'AI', items: [['#/keys', 'API & Agent bawaan', 'shield'], ['#/usage', 'Pemakaian AI', 'layers']] },
+  { group: 'Sistem', items: [['#/mobile', 'URL aplikasi mobile', 'sliders'], ['#/r/admin_audit_log', 'Audit log', 'log'], ['#/system', 'Status & Setup', 'pulse']] },
 ];
 
 function renderLogin(message = '') {
@@ -90,6 +91,7 @@ async function route() {
     else if (kind === 'maintenance') await maintenance(box);
     else if (kind === 'system') await system(box);
     else if (kind === 'keys') await keys(box);
+    else if (kind === 'mobile') await mobile(box);
     else await dashboard(box);
   } catch (e) {
     box.innerHTML = `<div class="notice bad"><div><b>Halaman gagal dimuat</b><p>${esc(e.message)}</p></div></div>`;
