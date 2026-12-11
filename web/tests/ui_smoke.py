@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'public'
 OUT = Path(tempfile.gettempdir()) / 'ai-hub-ui-preview'
 DB = """
 const __empty = { data: [], error: null, count: 0 };
+const fixtureUser = () => window.__workspaceUser || {id:'test', email:'andi@example.test', app_metadata:{workspace_mode:localStorage.getItem('nawala.workspace_mode') || 'medis'}};
 const __chain = () => { const h = {};
   for (const m of ['select','eq','order','limit','insert','delete','update','upsert','in','neq','gte','lte','range']) h[m] = () => h;
   h.maybeSingle = async () => ({ data: null, error: null });
@@ -23,10 +24,12 @@ const __chain = () => { const h = {};
   h.then = (ok, bad) => Promise.resolve(__empty).then(ok, bad);
   return h; };
 export const sb = { from: () => __chain(), auth: {
-  getSession: async () => ({ data: {session: location.hash === '#/login' ? null : {user: {id:'test'}}} }),
+  getSession: async () => ({ data: {session: location.hash === '#/login' ? null : {user: fixtureUser()}} }),
+  getUser: async () => ({data:{user:fixtureUser()},error:null}),
+  updateUser: async ({data}) => { const user=fixtureUser(); user.user_metadata={...user.user_metadata,...data}; window.__workspaceUser=user; return {data:{user},error:null}; },
   onAuthStateChange: () => ({data:{subscription:{unsubscribe(){}}}})
 }};
-export const currentUser = async () => ({id:'test', email:'andi@example.test'});
+export const currentUser = async () => fixtureUser();
 export const myProfile = async () => ({display_name:'Andi Setiawan',role:'perawat'});
 export const fetchActivity = async () => [
   {title:'Profil diperbarui',category:'System',created_at:'2026-09-25T10:00:00Z'},

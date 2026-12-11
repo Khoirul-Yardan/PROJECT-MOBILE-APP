@@ -91,6 +91,10 @@ export async function createUser(body) {
   const { data } = await call('/auth/v1/admin/users', { method: 'POST', body });
   return data;
 }
+export async function getUser(id) {
+  const { data } = await call(`/auth/v1/admin/users/${enc(id)}`);
+  return data?.user || data;
+}
 export async function updateUser(id, body) {
   const { data } = await call(`/auth/v1/admin/users/${enc(id)}`, { method: 'PUT', body });
   return data;

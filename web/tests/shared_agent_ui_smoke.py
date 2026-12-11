@@ -20,7 +20,7 @@ def main():
             def intercept(route):
                 url = route.request.url
                 if url == origin + '/db.js':
-                    route.fulfill(content_type='text/javascript', body=DB.replace("{user: {id:'test'}}", "{user: {id:'test'},access_token:'fixture-user-session'}"))
+                    route.fulfill(content_type='text/javascript', body=DB.replace("{user: fixtureUser()}", "{user: fixtureUser(),access_token:'fixture-user-session'}"))
                 elif url == origin + '/credentials.js':
                     route.fulfill(content_type='text/javascript', body=CREDENTIALS)
                 elif url == origin + '/relay/shared':
@@ -40,10 +40,10 @@ def main():
             assert entries[0]['type'] == 'agent' and entries[0]['shared'] is True
             page.evaluate('(entries) => {window.__fixtureProviders = entries}', entries)
             page.goto(origin + '/#/settings/apikeys')
-            expect(page.get_by_text('Dikelola admin', exact=True)).to_be_visible()
+            expect(page.get_by_text('Dikelola admin', exact=False)).to_be_visible()
             assert page.locator('.provider-entry [data-remove]').count() == 0
             assert page.locator('.provider-entry [data-model]').count() == 0
-            page.get_by_role('button', name='Buka Chat', exact=True).click()
+            page.get_by_role('button', name='Buka Chat', exact=False).click()
             page.locator('#input').fill('Halo, uji fiktif.')
             page.locator('#send').click()
             expect(page.locator('#messages')).to_contain_text('Koneksi fixture berhasil.')

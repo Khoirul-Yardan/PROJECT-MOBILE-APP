@@ -5,9 +5,27 @@
 import { sb } from './db.js';
 import { BUILTIN_PROFILES, search, buildSystemText } from './rag-core.js';
 import { SEED_DOCS } from './rag-seed.js';
-import { cachedWorkspaceMode } from './workspace-mode.js';
+import { cachedWorkspaceMode, refreshWorkspaceMode } from './workspace-mode.js';
 
 const SHARED = 'all'; // dokumen untuk semua peran medis
+let remoteDocs = [];
+let remoteStatus = '';
+
+// Tanpa cache lintas akun: hanya panduan aktif yang boleh dibaca lewat RLS.
+export async function loadDocuments() {
+  remoteDocs = [];
+  remoteStatus = '';
+  try {
+    const { data, error } = await sb.from('rag_documents')
+      .select('id,title,scope,body,keywords,source').eq('active', true).order('id').limit(1000);
+    if (error) throw error;
+    remoteDocs = (data || []).filter((d) => ['all', 'perawat', 'dokter', 'umum'].includes(d.scope) && typeof d.body === 'string')
+      .map((d) => ({ ...d, id: `admin:${d.id}`, text: d.body }));
+  } catch {
+    remoteStatus = 'Dokumen admin belum dapat dimuat. Rujukan bawaan tetap digunakan.';
+  }
+  return { warning: remoteStatus };
+}
 
 async function prefsKey() {
   const { data } = await sb.auth.getSession();
@@ -52,8 +70,9 @@ export async function setEnabled(enabled) {
 
 /** Dokumen yang berlaku untuk peran: umum terpisah penuh dari medis. */
 export function docsForProfile(profileId) {
-  if (profileId === 'umum') return SEED_DOCS.filter((d) => d.scope === 'umum');
-  return SEED_DOCS.filter((d) => d.scope === SHARED || d.scope === profileId);
+  const docs = [...SEED_DOCS, ...remoteDocs];
+  if (profileId === 'umum') return docs.filter((d) => d.scope === 'umum');
+  return docs.filter((d) => d.scope === SHARED || d.scope === profileId);
 }
 
 /**
@@ -62,15 +81,18 @@ export function docsForProfile(profileId) {
  */
 export async function ragForMessage(query) {
   try {
+    await refreshWorkspaceMode();
     if (!(await getPrefs()).enabled) return { system: '', sources: [], profile: null };
+    await loadDocuments();
     const profile = await activeProfile();
     const { text, used } = buildSystemText(profile, search(query, docsForProfile(profile.id)));
     return {
       system: text,
       profile,
+      warning: remoteStatus,
       sources: used.map((u, i) => ({ label: `S${i + 1}`, title: u.title, source: u.source })),
     };
   } catch {
-    return { system: '', sources: [], profile: null };
+    return { system: '', sources: [], profile: null, warning: 'Konteks RAG belum dapat disiapkan. Periksa koneksi dan coba lagi.' };
   }
 }

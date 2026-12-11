@@ -1,7 +1,7 @@
 import { h, toast, logoSvg, icon } from '../ui.js';
 import { signInWithEmail, signUpWithEmail } from '../db.js';
 import { navigate } from '../router.js';
-import { getWorkspaceMode, setWorkspaceMode } from '../workspace-mode.js';
+import { getWorkspaceMode } from '../workspace-mode.js';
 
 const SLIDES = [
   {
@@ -784,8 +784,7 @@ export default async function render(root) {
         navigate('/welcome');
         return;
       }
-      const activeMode = getWorkspaceMode(data.user);
-      await setWorkspaceMode(activeMode, { syncRemote: false, syncRag: false });
+      getWorkspaceMode(data.user);
       toast('Berhasil masuk.');
       navigate('/home');
     } catch (err) {

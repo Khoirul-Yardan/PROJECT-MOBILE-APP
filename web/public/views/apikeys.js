@@ -42,16 +42,22 @@ export default async function render(root) {
     }
     providers.forEach((p) => {
       const card = h(`
-        <div class="card row provider-entry">
-          <span class="feature-icon ${p.type === 'agent' ? 'tone-blue' : ''}">${icon('spark')}</span>
-          <div class="grow">
-            <div class="item-title">${escapeHtml(p.label)}</div>
-            <div class="muted small">${p.type === 'agent' ? 'Agent' : 'Provider chat'}${p.slotCount > 1 ? ` · ${p.slotCount} kunci` : ''}</div>
+        <article class="card provider-entry">
+          <div class="provider-entry-heading">
+            <span class="feature-icon ${p.type === 'agent' ? 'tone-blue' : ''}" aria-hidden="true">${icon('spark')}</span>
+            <div class="provider-entry-identity">
+              <h2 class="item-title">${escapeHtml(p.label.replace(/\s*\(bawaan\)$/i, ''))}</h2>
+              <p class="muted small">${p.type === 'agent' ? 'Agent' : 'Provider chat'}${p.slotCount > 1 ? ` · ${p.slotCount} kunci` : ''}</p>
+            </div>
+            <span class="pill">${p.shared ? 'Bawaan' : 'Pribadi'}</span>
           </div>
-          <span class="pill pill--ok">${p.shared ? 'Dikelola admin' : 'Tersambung'}</span>
-          ${p.shared ? '<button class="btn btn-outline" data-chat>Buka Chat</button>' : `<button class="icon-button" aria-label="Hapus semua kunci ${escapeHtml(p.label)}" data-remove>${icon('trash')}</button>`}
-          ${!p.shared && !['openclaw', 'mastra-agent', 'agentic'].includes(p.format) ? '<button class="provider-model-control" data-model><span class="model-caption">Pilih model</span><span class="current-model"></span><span aria-hidden="true">⌄</span></button>' : ''}
-        </div>
+          <p class="provider-entry-note muted small">${p.shared ? 'Dikelola admin · siap digunakan di Chat' : 'Kunci tersimpan di akun Anda'}</p>
+          ${!p.shared && !['openclaw', 'mastra-agent', 'agentic'].includes(p.format) ? '<button class="provider-model-control" data-model><span class="model-caption">Model</span><span class="current-model"></span><span aria-hidden="true">⌄</span></button>' : ''}
+          <div class="provider-entry-actions">
+            <button class="btn btn-outline" data-chat>Buka Chat <span aria-hidden="true">↗</span></button>
+            ${!p.shared ? `<button class="icon-button" aria-label="Hapus semua kunci ${escapeHtml(p.label)}" data-remove>${icon('trash')}</button>` : ''}
+          </div>
+        </article>
       `);
       const modelButton = card.querySelector('[data-model]');
       if (modelButton) {
@@ -60,13 +66,16 @@ export default async function render(root) {
           if (await openModelPicker(p)) card.querySelector('.current-model').textContent = modelLabel(p);
         };
       }
-      if (p.shared) card.querySelector('[data-chat]').onclick = () => navigate(`/chat?provider=${encodeURIComponent(p.id)}`);
+      card.querySelector('[data-chat]').onclick = () => navigate(`/chat?provider=${encodeURIComponent(p.id)}`);
       const remove = card.querySelector('[data-remove]');
       if (remove) remove.onclick = async () => {
+        remove.disabled = true;
+        try {
         await removeProvider(p.id);
         await logActivity({ category: 'AI', title: 'API diputus', subtitle: p.label, badge: 'Info' });
         toast(`${p.label} dihapus.`);
-        renderList();
+        await renderList();
+        } catch (error) { toast(error.message); remove.disabled = false; }
       };
 
       // Multiple key slots behind this one provider — list each inside the

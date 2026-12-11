@@ -1,12 +1,12 @@
 import { h, header, pageIntro, escapeHtml, toast } from '../ui.js';
-import { listProfiles, getPrefs, setActive, setEnabled, docsForProfile } from '../rag.js';
+import { listProfiles, getPrefs, setActive, setEnabled, docsForProfile, loadDocuments } from '../rag.js';
 
 export default async function render(root) {
   const el = h('<div class="page rag-page"></div>');
   el.appendChild(header('Basis Pengetahuan', { back: true }));
   el.appendChild(pageIntro(
     'Pilih rujukan untuk Chat.',
-    'Cukup pilih Perawat atau Dokter. Isinya sudah ditetapkan dan hanya berupa panduan umum.',
+    'Rujukan mengikuti ruang kerja Anda. Potongan yang relevan ikut dikirim ke provider pilihan saat Chat.',
     { label: 'RAG', tone: 'intro-lilac' },
   ));
   const body = h('<div class="rag-body"></div>');
@@ -14,11 +14,13 @@ export default async function render(root) {
   root.appendChild(el);
 
   async function draw() {
+    const { warning } = await loadDocuments();
     const [profiles, prefs] = await Promise.all([listProfiles(), getPrefs()]);
     const active = profiles.find((p) => p.id === prefs.active);
     const docs = docsForProfile(active.id);
     const on = (p) => prefs.enabled && p.id === active.id;
     body.innerHTML = `
+      ${warning ? `<p class="small" role="status">${escapeHtml(warning)}</p>` : ''}
       <h2 class="section-title">Pilih peran</h2>
       <div class="rag-profiles" role="group" aria-label="Pilih peran">
         ${profiles.map((p) => `<button type="button" class="card tappable rag-profile" data-id="${escapeHtml(p.id)}" aria-pressed="${on(p)}">

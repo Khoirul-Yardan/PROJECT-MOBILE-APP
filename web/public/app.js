@@ -6,6 +6,7 @@ import { mountMobileViewport } from './mobile.js';
 import { finishOAuthReturn } from './oauth.js';
 import { toast } from './ui.js';
 import { initRemoteConfig } from './remote-config.js';
+import { refreshWorkspaceMode } from './workspace-mode.js';
 
 import login from './views/login.js';
 import welcome from './views/welcome.js';
@@ -40,6 +41,19 @@ function guard(render) {
     if (loggedIn && PUBLIC_ROUTES.has(path)) {
       navigate('/home');
       return null;
+    }
+    if (loggedIn) {
+      try {
+        const mode = await refreshWorkspaceMode();
+        if (mode !== 'medis' && ['/bots', '/bpjs', '/papan-komunikasi'].includes(path)) {
+          toast('Ruang kerja medis memerlukan persetujuan admin.');
+          navigate('/settings');
+          return null;
+        }
+      } catch {
+        root.textContent = 'Belum dapat memeriksa ruang kerja. Periksa koneksi lalu buka kembali halaman ini.';
+        return null;
+      }
     }
     return render(root);
   };
@@ -80,6 +94,7 @@ initRemoteConfig();
 finishOAuthReturn().then((r) => {
   if (!r) return;
   toast(r.error ? `Login akun gagal: ${r.error}` : `${r.label} terhubung lewat login akun.`);
+  if (!r.error) navigate('/settings/apikeys');
 });
 
 // Re-render on sign-in/out so the guard above redirects appropriately, and

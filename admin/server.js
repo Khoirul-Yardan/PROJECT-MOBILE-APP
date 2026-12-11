@@ -12,6 +12,7 @@ import * as sb from './lib/supabase.js';
 import * as auth from './lib/auth.js';
 import { keysApi, usageReport } from './lib/shared-keys.js';
 import { cleanMobileConfig } from './lib/mobile-config.js';
+import { workspaceInfo, workspacePatch } from './lib/workspace.js';
 import { RESOURCES, cleanPayload, selectList, publicSchema } from './lib/resources.js';
 
 const PORT = Number(process.env.PORT || 8095);
@@ -221,6 +222,13 @@ async function api(req, res, url, session) {
   if (parts[0] === 'users') {
     const id = parts[1];
     if ('role' in body) throw new HttpError(400, 'Panel ini tidak mengatur peran pengguna');
+    if (id && parts[2] === 'workspace' && m === 'PATCH') {
+      const user = await sb.getUser(id);
+      const patch = workspacePatch(user, body);
+      await sb.updateUser(id, { app_metadata: patch });
+      await audit(req, session, `workspace.${body.action}`, 'users', id, { fields: ['workspace_mode', 'workspace_review'] });
+      return send(res, 200, { ok: true, workspace_mode: patch.workspace_mode });
+    }
     if (!id && m === 'GET') {
       const page = Math.max(1, Number(q.get('page')) || 1);
       const raw = await sb.listUsers(page, 25);
@@ -229,6 +237,7 @@ async function api(req, res, url, session) {
         id: u.id, email: u.email, created_at: u.created_at, last_sign_in_at: u.last_sign_in_at,
         banned_until: u.banned_until, confirmed: !!u.email_confirmed_at,
         provider: u.app_metadata?.provider || 'email',
+        ...workspaceInfo(u),
       }));
       if (term) users = users.filter((u) => (u.email || '').toLowerCase().includes(term));
       let profiles = [];
@@ -242,7 +251,7 @@ async function api(req, res, url, session) {
     if (!id && m === 'POST') {
       if (!body.email || !body.password) throw new HttpError(400, 'Email dan password wajib');
       if (String(body.password).length < 8) throw new HttpError(400, 'Password minimal 8 karakter');
-      const u = await sb.createUser({ email: body.email, password: body.password, email_confirm: true });
+      const u = await sb.createUser({ email: body.email, password: body.password, email_confirm: true, app_metadata: { workspace_mode: 'umum' } });
       await sb.upsert('profiles', { id: u.id, display_name: body.display_name || body.email.split('@')[0], role: 'general' }, 'id');
       await audit(req, session, 'create', 'users', u.id, { fields: ['email', 'display_name'] });
       return send(res, 201, { id: u.id });

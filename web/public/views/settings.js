@@ -1,11 +1,11 @@
 import { h, icon, initial, escapeHtml, pageIntro, toast } from '../ui.js';
 import { currentUser, signOut } from '../db.js';
 import { navigate } from '../router.js';
-import { MODES, getWorkspaceMode, setWorkspaceMode } from '../workspace-mode.js';
+import { MODES, getWorkspaceMode, workspaceRequest, requestWorkspaceMode } from '../workspace-mode.js';
 
 const TILES = [
   { icon: 'document', title: 'Dokumentasi &amp; Riwayat', subtitle: 'Lihat dan ekspor dokumentasi sesi.', go: '/bpjs', medisOnly: true },
-  { icon: 'spark', title: 'Basis Pengetahuan (RAG)', subtitle: 'Pilih rujukan Perawat atau Dokter untuk Chat.', go: '/settings/rag', medisOnly: true },
+  { icon: 'spark', title: 'Basis Pengetahuan (RAG)', subtitle: 'Lihat dan pilih rujukan Chat sesuai ruang kerja.', go: '/settings/rag' },
   { icon: 'lock', title: 'API &amp; Agent', subtitle: 'Kelola asisten yang terhubung.', go: '/settings/apikeys' },
   { icon: 'layers', title: 'Server MCP', subtitle: 'Hubungkan tool eksternal via Model Context Protocol.', go: '/settings/mcp' },
   { icon: 'shield', title: 'VPN', subtitle: 'Kelola koneksi dan akses aman.', go: '/vpn' },
@@ -16,7 +16,9 @@ const TILES = [
 
 export default async function render(root) {
   const user = await currentUser();
-  let mode = getWorkspaceMode(user);
+  const mode = getWorkspaceMode(user);
+  const request = workspaceRequest(user);
+  const pending = request?.status === 'pending';
   const themes = window.aiHubTheme.catalog;
   const el = h(`
     <div class="page settings-page">
@@ -24,13 +26,16 @@ export default async function render(root) {
       <button class="account-strip" id="account-link"><span class="avatar">${escapeHtml(initial(user?.email))}</span><span class="grow"><strong>Akun pribadimu</strong><span>${escapeHtml(user?.email ?? '')}</span></span><span aria-hidden="true">↗</span></button>
       <section class="card" style="margin-bottom:16px;" aria-labelledby="mode-title">
         <h3 id="mode-title" style="margin:0 0 4px;">Mode ruang kerja</h3>
-        <p class="muted small" style="margin:0 0 10px;">Sesuaikan tampilan Beranda dan menu navigasi dengan kebutuhanmu.</p>
-        <div style="display:grid;gap:8px;">
-          ${MODES.map((m) => `<button type="button" class="card tappable row" data-mode="${m.id}" aria-pressed="${String(m.id === mode)}" style="padding:10px 12px;text-align:left;justify-content:space-between;">
-            <span><strong style="display:block;font-size:14px;">${m.title}</strong><small class="muted">${m.description}</small></span>
-            <span class="pill ${m.id === mode ? 'pill--ok' : ''}" data-mode-pill>${m.id === mode ? 'Aktif' : 'Pilih'}</span>
-          </button>`).join('')}
-        </div>
+        <p><strong>${MODES.find((m) => m.id === mode).title}</strong> <span class="pill pill--ok">Aktif</span></p>
+        <p class="muted small">Ruang kerja ditetapkan admin. Ajukan perubahan jika kebutuhan Anda berbeda.</p>
+        <p id="workspace-status" class="small" role="status">${request ? escapeHtml(`${{ pending: 'Menunggu persetujuan admin', approved: 'Disetujui admin', rejected: 'Ditolak admin', superseded: 'Mode ditetapkan langsung oleh admin' }[request.status] || 'Sudah ditinjau'} · ${MODES.find((m) => m.id === request.mode).title}`) : ''}</p>
+        <form id="workspace-request" style="display:grid;gap:10px;">
+          <label class="small" for="requested-mode">Ruang kerja yang diajukan</label>
+          <select id="requested-mode" ${pending ? 'disabled' : ''}>${MODES.filter((m) => m.id !== mode).map((m) => `<option value="${m.id}">${m.title}</option>`).join('')}</select>
+          <label class="small" for="workspace-reason">Alasan (opsional, tanpa data pasien)</label>
+          <input id="workspace-reason" maxlength="300" placeholder="Contoh: diperlukan untuk pekerjaan perawat" ${pending ? 'disabled' : ''}>
+          <button class="btn btn-outline" ${pending ? 'disabled' : ''}>${pending ? 'Menunggu admin' : 'Ajukan perubahan'}</button>
+        </form>
       </section>
       <h2 class="section-title">Atur sesuai caramu</h2>
       <div id="tiles" class="settings-menu"></div>
@@ -91,20 +96,23 @@ export default async function render(root) {
   };
   renderTiles();
 
-  el.querySelectorAll('[data-mode]').forEach((btn) => {
-    btn.onclick = async () => {
-      mode = await setWorkspaceMode(btn.dataset.mode);
-      el.querySelectorAll('[data-mode]').forEach((b) => {
-        const active = b.dataset.mode === mode;
-        b.setAttribute('aria-pressed', String(active));
-        const pill = b.querySelector('[data-mode-pill]');
-        pill.className = `pill ${active ? 'pill--ok' : ''}`;
-        pill.textContent = active ? 'Aktif' : 'Pilih';
-      });
-      renderTiles();
-      toast(`Mode ${mode === 'umum' ? 'Penggunaan Umum' : 'Tenaga Medis / RS'} aktif.`);
-    };
-  });
+  el.querySelector('#workspace-request').onsubmit = async (event) => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector('button');
+    button.disabled = true;
+    try {
+      const saved = await requestWorkspaceMode(el.querySelector('#requested-mode').value, el.querySelector('#workspace-reason').value);
+      if (!saved) throw new Error('Mode sudah aktif. Buka ulang Pengaturan.');
+      el.querySelector('#workspace-status').textContent = 'Permintaan terkirim. Menunggu persetujuan admin.';
+      button.textContent = 'Menunggu admin';
+      el.querySelector('#requested-mode').disabled = true;
+      el.querySelector('#workspace-reason').disabled = true;
+      toast('Permintaan perubahan dikirim ke admin.');
+    } catch (error) {
+      el.querySelector('#workspace-status').textContent = error.message;
+      button.disabled = false;
+    }
+  };
 
   el.querySelector('#logout').onclick = async () => {
     await signOut();

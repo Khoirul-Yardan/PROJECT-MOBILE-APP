@@ -671,8 +671,6 @@ export default async function render(root) {
     saveMessage(requestEntry.id, requestEntry.label, sessionId, 'user', text);
     const task = (async () => {
     try {
-      const systemPrompt = systemPromptByEntry.get(entry.id)
-        || (entry.id === 'groq' || /api\.groq\.com/.test(entry.endpoint || '') ? MEDICAL_SYSTEM_PROMPT : undefined);
       const history = list.filter((m) => !m.isError && !m.local).map((m) => ({ role: m.fromMe ? 'user' : 'assistant', text: m.text }));
       // RAG: gaya jawab peran + kutipan rujukan bawaan. Tidak pernah menghalangi chat.
       // Pertanyaan lanjutan yang pendek ("lalu dicatat bagaimana?") dicari
@@ -681,6 +679,9 @@ export default async function render(root) {
       const ragQuery = text.split(/\s+/).length < 6 && asked.length > 1 ? `${asked[asked.length - 2].text} ${text}` : text;
       const rag = await ragForMessage(ragQuery);
       if (cancelState.cancelled) return;
+      if (rag.warning) toast(rag.warning);
+      const systemPrompt = systemPromptByEntry.get(requestEntry.id)
+        || (rag.profile?.mode === 'medis' && (requestEntry.id === 'groq' || /api\.groq\.com/.test(requestEntry.endpoint || '')) ? MEDICAL_SYSTEM_PROMPT : undefined);
       const systemText = [rag.system, systemPrompt].filter(Boolean).join('\n\n');
       const reply = await sendChat(
         requestEntry,

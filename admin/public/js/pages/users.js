@@ -16,10 +16,11 @@ export default async function users(root) {
       bar.querySelector('#count').textContent = `${d.total} akun`;
       if (!d.users.length) wrap.innerHTML = '<div class="empty">Tidak ada pengguna.</div>';
       else {
-        wrap.innerHTML = `<table><thead><tr><th>Email</th><th>Nama</th><th>Status</th><th>Dibuat</th><th>Login terakhir</th><th></th></tr></thead><tbody>${d.users.map((u, i) => {
+        wrap.innerHTML = `<table><thead><tr><th>Email</th><th>Nama</th><th>Status</th><th>Ruang kerja</th><th>Dibuat</th><th>Login terakhir</th><th></th></tr></thead><tbody>${d.users.map((u, i) => {
           const banned = u.banned_until && new Date(u.banned_until) > Date.now();
           return `<tr><td>${esc(u.email || '(tanpa email)')}<div class="muted small">${esc(u.provider)}</div></td><td>${esc(u.display_name) || '<span class="muted">—</span>'}</td>
             <td>${banned ? '<span class="pill bad">diblokir</span>' : u.confirmed ? '<span class="pill ok">aktif</span>' : '<span class="pill warn">belum konfirmasi</span>'}</td>
+            <td>${u.workspace_mode === 'medis' ? 'Medis' : 'Umum'}${u.workspace_request?.status === 'pending' ? `<div class="pill warn">Permintaan: ${u.workspace_request.mode === 'medis' ? 'Medis' : 'Umum'}</div>` : ''}</td>
             <td class="small">${esc(fmtDate(u.created_at))}</td><td class="small">${esc(fmtDate(u.last_sign_in_at))}</td>
             <td class="actions-cell"><button class="btn btn-sm" data-edit="${i}">${icon('edit')} Kelola</button></td></tr>`;
         }).join('')}</tbody></table>`;
@@ -63,6 +64,32 @@ export default async function users(root) {
           <span class="actions"><button type="button" class="btn" data-no>Tutup</button><button class="btn btn-primary">Simpan</button></span></div></form>`;
       body.querySelector('[data-no]').onclick = close;
       const err = (m) => { const er = body.querySelector('#err'); er.textContent = m; er.hidden = false; };
+      const workspace = h(`<section class="card" style="margin:16px 0;padding:16px;">
+        <h3>Ruang kerja</h3>
+        <p class="muted small">Mengatur menu aplikasi, bukan peran klinis atau akses data pasien.</p>
+        <label for="workspace-mode">Mode aktif</label>
+        <select id="workspace-mode"><option value="umum">Penggunaan Umum</option><option value="medis">Tenaga Medis / RS</option></select>
+        <button type="button" class="btn" data-workspace="set">Tetapkan mode</button>
+        ${u.workspace_request?.status === 'pending' ? `<div style="margin-top:16px;">
+          <strong>Permintaan: ${u.workspace_request.mode === 'medis' ? 'Tenaga Medis / RS' : 'Penggunaan Umum'}</strong>
+          <p>${esc(u.workspace_request.reason || 'Tanpa alasan tambahan')}</p>
+          <p class="muted small">${esc(fmtDate(u.workspace_request.requested_at))}</p>
+          <span class="actions"><button type="button" class="btn btn-primary" data-workspace="approve">Setujui</button><button type="button" class="btn" data-workspace="reject">Tolak</button></span>
+        </div>` : '<p class="muted small">Tidak ada permintaan yang menunggu.</p>'}
+      </section>`);
+      body.querySelector('#err').before(workspace);
+      workspace.querySelector('select').value = u.workspace_mode || 'umum';
+      workspace.querySelectorAll('[data-workspace]').forEach((button) => {
+        button.onclick = async () => {
+          workspace.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+          try {
+            await api(`/users/${u.id}/workspace`, { method: 'PATCH', body: {
+              action: button.dataset.workspace, mode: workspace.querySelector('select').value, request_id: u.workspace_request?.id,
+            } });
+            close(); toast('Ruang kerja diperbarui'); load();
+          } catch (ex) { err(ex.message); workspace.querySelectorAll('button').forEach((b) => { b.disabled = false; }); }
+        };
+      });
       body.querySelector('form').onsubmit = async (e) => {
         e.preventDefault();
         const payload = { display_name: body.querySelector('#dn').value };

@@ -40,6 +40,8 @@ class Fixture(BaseHTTPRequestHandler):
         if parsed.path == '/auth/v1/admin/users':
             result = {'users': [USER]} if self.command == 'GET' else {'id': 'new-fixture-user', 'email': payload['email']}
         elif parsed.path.startswith('/auth/v1/admin/users/'):
+            if self.command == 'PUT' and 'app_metadata' in payload:
+                USER['app_metadata'] = payload['app_metadata']
             result = USER
         elif parsed.path.startswith('/rest/v1/'):
             table = parsed.path.rsplit('/', 1)[1]
@@ -113,6 +115,7 @@ def main():
             raise AssertionError('Fixture admin server did not start')
 
         assert api('/api/schema')[0] == 401
+        assert api('/api/users/fixture-user/workspace', 'PATCH', {'action':'set', 'mode':'medis'})[0] == 401
         assert api('/api/login', 'POST', {'username': 'fixture-admin', 'password': password})[0] == 200
         schema = api('/api/schema')[1]
         for name in ('remote_bots', 'remote_providers', 'app_settings'):
@@ -123,6 +126,20 @@ def main():
         assert all(col['name'] != 'role' for col in schema['profiles']['columns'])
         assert 'role' not in api('/api/r/profiles')[1]['rows'][0]
         assert 'role' not in api('/api/users')[1]['users'][0]
+        USER['user_metadata'] = {'workspace_mode':'medis', 'workspace_request':{'id':'request1', 'mode':'medis', 'reason':'Kebutuhan pekerjaan', 'requested_at':'2026-12-11T00:00:00Z'}}
+        workspace_path = '/api/users/fixture-user/workspace'
+        assert api('/api/users')[1]['users'][0]['workspace_mode'] == 'umum', 'User metadata cannot grant a workspace'
+        assert api(workspace_path, 'PATCH', {'action':'set', 'mode':'dokter'})[0] == 400
+        assert api(workspace_path, 'PATCH', {'action':'approve', 'request_id':'stale'})[0] == 409
+        assert api(workspace_path, 'PATCH', {'action':'approve', 'request_id':'request1'})[0] == 200
+        assert USER['app_metadata']['workspace_mode'] == 'medis'
+        assert USER['app_metadata']['provider'] == 'email'
+        assert api(workspace_path, 'PATCH', {'action':'approve', 'request_id':'request1'})[0] == 409
+        USER['user_metadata']['workspace_request'] = {'id':'request2', 'mode':'umum'}
+        assert api(workspace_path, 'PATCH', {'action':'reject', 'request_id':'request2'})[0] == 200
+        assert USER['app_metadata']['workspace_mode'] == 'medis'
+        assert USER['app_metadata']['workspace_review']['status'] == 'rejected'
+        assert api(workspace_path, 'PATCH', {'action':'set', 'mode':'umum'})[0] == 200
 
         for path, method in [('/api/users', 'POST'), ('/api/users/fixture-user', 'PATCH'), ('/api/r/profiles/fixture-user', 'PATCH')]:
             before = len(CALLS)

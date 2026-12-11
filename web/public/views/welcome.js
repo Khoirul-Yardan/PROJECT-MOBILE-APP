@@ -1,7 +1,7 @@
 import { h, logoSvg, icon } from '../ui.js';
 import { sb } from '../db.js';
 import { navigate } from '../router.js';
-import { setWorkspaceMode } from '../workspace-mode.js';
+import { requestWorkspaceMode } from '../workspace-mode.js';
 
 export default async function render(root) {
   let step = 1;
@@ -250,7 +250,7 @@ export default async function render(root) {
       <div class="nw-w-card">
         <span class="eyebrow">LANGKAH 1 DARI 2</span>
         <h1>Pilih fokus penggunaan Anda</h1>
-        <p class="nw-w-sub">Pilihan ini hanya menyesuaikan tampilan awal beranda dan menu. Anda bebas menggantinya kapan saja di Pengaturan.</p>
+        <p class="nw-w-sub">Akun baru dimulai dengan ruang kerja Umum. Pilihan Medis diajukan kepada admin; perubahan berikutnya juga memerlukan persetujuan.</p>
         <div class="nw-w-options">
           <button type="button" class="nw-w-opt" data-pick="umum">
             <span class="nw-w-ico nw-w-ico--butter">${icon('chat')}</span>
@@ -336,12 +336,14 @@ export default async function render(root) {
     const fillEl = host.querySelector('#welcome-fill');
 
     const savePromise = (async () => {
+      await requestWorkspaceMode(chosenMode);
+      const { error } = await sb.auth.updateUser({
+        data: { experience_level: experienceLevel, onboarded: true },
+      });
+      if (error) throw error;
       try { localStorage.removeItem('nawala.pending_welcome'); } catch { /* ignore */ }
-      await setWorkspaceMode(chosenMode, { syncRemote: false, syncRag: true });
-      await sb.auth.updateUser({
-        data: { workspace_mode: chosenMode, experience_level: experienceLevel, onboarded: true },
-      }).catch(() => {});
-    })();
+      return null;
+    })().catch((error) => error);
 
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await wait(900);
@@ -351,14 +353,21 @@ export default async function render(root) {
     await wait(200);
     if (disposed) return;
     msgEl.textContent = chosenMode === 'medis'
-      ? 'Menyesuaikan alat pencatatan & dokumentasi…'
+      ? 'Mengajukan ruang kerja medis kepada admin…'
       : 'Menyiapkan asisten chat & catatan harian…';
     msgEl.style.opacity = '1';
 
-    await Promise.all([savePromise, wait(1000)]);
+    const [saveError] = await Promise.all([savePromise, wait(1000)]);
     if (disposed) return;
+    if (saveError) {
+      msgEl.textContent = saveError.message || 'Belum dapat menyimpan pilihan.';
+      const retry = h('<button class="btn btn-outline">Kembali ke Pengaturan</button>');
+      retry.onclick = () => navigate('/settings');
+      msgEl.after(retry);
+      return;
+    }
     fillEl.style.width = '100%';
-    msgEl.textContent = 'Semuanya siap! Membuka beranda…';
+    msgEl.textContent = chosenMode === 'medis' ? 'Pilihan tersimpan. Mode aktif mengikuti persetujuan admin.' : 'Semuanya siap! Membuka beranda…';
     await wait(500);
     if (!disposed) navigate('/home');
   }
