@@ -218,6 +218,8 @@ def main():
             assert not page.locator('#sidebar').evaluate('(el) => el.inert')
             page.goto(origin + '/#/keys')
             page.get_by_role('button', name='Tambah kunci').click()
+            assert page.locator('#format option[value="mastra-agent"]').count() == 0
+            expect(page.locator('#format option[value="agentic"]')).to_have_text('Mastra Platform')
             page.locator('#format').select_option('agentic')
             page.locator('#label').fill('Mastra fixture')
             page.locator('#endpoint').fill('https://agentic-platform-api.hcm-lab.id/v1/agents/klaim-bpjs')

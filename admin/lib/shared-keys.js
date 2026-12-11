@@ -139,6 +139,7 @@ export async function keysApi(method, id, body, action) {
   }
   const fields = Object.keys(body || {}).filter((f) => f !== 'key').concat(body?.key ? ['key'] : []);
   if (method === 'POST' && !id) {
+    if (body.format === 'mastra-agent') return bad('Untuk koneksi Mastra baru, gunakan Mastra Platform.');
     if (!String(body.key || '').trim()) {
       if (body.format !== 'openai' || !isLocal(body.endpoint)) return bad('Kunci API atau token agent wajib diisi');
       body = { ...body, key: 'lokal' };

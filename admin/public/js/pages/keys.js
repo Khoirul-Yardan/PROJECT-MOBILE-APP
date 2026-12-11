@@ -2,8 +2,7 @@
 import { api, esc, h, pageHead, toast, modal, confirmBox, icon } from '../lib.js';
 
 const TYPES = [
-  ['agentic', 'Mastra — Agentic Platform (API /v1)'],
-  ['mastra-agent', 'Mastra — agent bawaan'],
+  ['agentic', 'Mastra Platform'],
   ['assemblyai', 'AssemblyAI (transkripsi)'],
   ['openai', 'ChatGPT / kompatibel OpenAI'],
   ['gemini', 'Gemini'],
@@ -77,9 +76,12 @@ export default async function keys(root) {
 }
 
 function form(row, done) {
+  // Entri lama tetap bisa dimatikan/diperbaiki tanpa berubah protokol diam-diam.
+  // Untuk koneksi baru, hanya Mastra Platform yang ditawarkan.
+  const types = row ? [[row.format, TYPES.find(([id]) => id === row.format)?.[1] || 'Koneksi lama']] : TYPES;
   modal(row ? 'Ubah kunci' : 'Tambah kunci', (body, close) => {
     body.innerHTML = `<form>
-      <div class="field"><label for="format">Jenis</label><select id="format" ${row ? 'disabled' : ''}>${TYPES.map(([v, l]) => `<option value="${v}" ${row?.format === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="field"><label for="format">Jenis</label><select id="format" ${row ? 'disabled' : ''}>${types.map(([v, l]) => `<option value="${v}" ${row?.format === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="field" data-label><label for="label">Nama yang dilihat pengguna</label><input id="label" maxlength="60" value="${esc(row?.label || '')}"></div>
       <div class="field"><label for="key">Kunci API</label><input id="key" type="password" autocomplete="new-password" ${row ? 'placeholder="Kosongkan bila tidak diganti"' : 'required'}><p class="hint" data-local hidden>Boleh dikosongkan: Ollama tidak memakai kunci.</p></div>
       <div class="field" data-ai data-model><label for="model-select">Model</label><select id="model-select"></select><input id="model-custom" value="${esc(row?.model || '')}" placeholder="Ketik nama model..." hidden style="margin-top:8px"></div>
