@@ -194,9 +194,9 @@ def main():
             assert page.locator('.agent-card .pill--ok').count() == 3
             page.locator('#bpjs-review-link').click()
             page.locator('.bpjs-review-page').wait_for()
-            for target in ['/settings/apikeys', '/chat', '/bots', '/vpn']:
+            for target in ['/settings', '/chat', '/bots']:
                 page.goto(f'{origin}/#/home')
-                page.locator(f'.module-card[data-go="{target}"]').click()
+                page.locator(f'.web-nav [data-path="{target}"]').click()
                 page.wait_for_url(f'**/#{target}')
             page.goto(f'{origin}/#/chat')
             page.get_by_role('button', name='Cari ide').click()

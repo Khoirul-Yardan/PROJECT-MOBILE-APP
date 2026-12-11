@@ -43,7 +43,8 @@ def main():
                         mascot=page.locator(selector+' > .nawala-companion').first
                         assert mascot.is_visible(), (mode,width,route)
                         nav_icon=page.locator('.web-nav [data-nawala-icon]').first
-                        assert 'nawala-menu-atlas.png' in nav_icon.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                        assert nav_icon.evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
+                        assert nav_icon.locator(':scope > *').first.evaluate('(e)=>getComputedStyle(e).visibility') == 'visible'
                         for button in page.locator('.web-nav button').all():
                             assert button.bounding_box()['height'] >= 44
                             assert button.locator('span').last.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'), (mode,width,route,'menu label clipped')

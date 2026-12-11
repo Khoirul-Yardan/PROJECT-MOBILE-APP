@@ -1,0 +1,95 @@
+/* Identitas NAWALA: tinta, gading, dan marun. Konten utama tetap ringan
+   untuk dibaca; bidang gelap hanya menandai sapaan dan navigasi desktop. */
+:is(:root,.theme-preview)[data-theme="nawala"] {
+  --bg:#f5f3ee; --surface:#fffefa; --surface-sunken:#ebe8e1;
+  --ink:#252826; --ink-muted:#62655f; --ink-faint:#71746d;
+  --accent:#803c3d; --accent-ink:#703234; --accent-tint:#f1e3df;
+  --line:#deded5; --line-strong:#bfc2b7;
+  --mint:#e9eee6; --butter:#f1ead8; --sky:#e8eceb; --lilac:#eee5e2;
+  --radius:12px; --radius-lg:16px; --radius-sm:8px; --nav-radius:16px;
+  --shadow:none; --heading-font:var(--sans);
+}
+:root[data-theme="nawala"] .home-brand .wordmark { color:var(--ink); font-size:23px; letter-spacing:2.5px; }
+:root[data-theme="nawala"] .topbar { margin-bottom:20px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+:root[data-theme="nawala"] .topbar h1 { font-size:24px; letter-spacing:-.8px; }
+:root[data-theme="nawala"] .topbar h1::before { color:var(--ink-muted); letter-spacing:1.6px; }
+:root[data-theme="nawala"] .home-page .home-greeting {
+  display:grid; grid-template-columns:minmax(0,1fr) 100px; align-items:center; gap:14px;
+  padding:28px 24px; margin-bottom:18px; min-height:200px;
+  border:0; border-radius:14px; background:#282f2b; color:#fff9e9;
+}
+:root[data-theme="nawala"] .home-page .home-greeting::before,
+:root[data-theme="nawala"] .home-page .home-greeting::after { content:none; }
+:root[data-theme="nawala"] .home-page .home-greeting h2 {
+  font:400 clamp(30px,5vw,42px)/1.12 Georgia,'Times New Roman',serif;
+  letter-spacing:-1px; margin:8px 0 14px; color:#fff9e9; overflow-wrap:anywhere;
+}
+:root[data-theme="nawala"] .home-page .home-greeting .muted { color:#d1d6cb; line-height:1.7; max-width:400px; }
+:root[data-theme="nawala"] .greeting-line { color:#e2c28c; font-size:11px; letter-spacing:1.1px; text-transform:uppercase; }
+:root[data-theme="nawala"] .nawala-companion { filter:none; }
+:root[data-theme="nawala"] .home-greeting .nawala-companion { width:100px; height:148px; }
+:root[data-theme="nawala"] #home-overview { gap:0 !important; align-items:stretch; padding:4px 0 16px; border-bottom:1px solid var(--line); }
+:root[data-theme="nawala"] #home-overview .card:is(:first-child,:last-child) { background:transparent; }
+:root[data-theme="nawala"] #home-overview .card { border:0; border-radius:0; background:transparent; padding:12px 16px !important; }
+:root[data-theme="nawala"] #home-overview .card:first-child { border-right:1px solid var(--line); padding-left:0 !important; }
+:root[data-theme="nawala"] #home-overview .card strong:last-child { color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+:root[data-theme="nawala"] .collection-heading h2,
+:root[data-theme="nawala"] .section-title { font-size:17px; letter-spacing:-.4px; }
+:root[data-theme="nawala"] #home-actions > button.card { padding:20px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; background:var(--surface); }
+:root[data-theme="nawala"] #home-actions .card strong { line-height:1.5; }
+:root[data-theme="nawala"] #home-actions > .row .card { border-color:var(--line); background:transparent; }
+:root[data-theme="nawala"] #home-recent .empty-state { margin-top:14px; padding:24px 18px; border:1px solid var(--line); border-radius:10px; background:transparent; text-align:left; color:var(--ink-muted); }
+:root[data-theme="nawala"] .page-intro { padding:22px; background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; gap:16px; }
+:root[data-theme="nawala"] .page-intro::after { content:none; }
+:root[data-theme="nawala"] .page-intro h2 { font:400 28px/1.16 Georgia,'Times New Roman',serif; letter-spacing:-.7px; }
+:root[data-theme="nawala"] .page-intro .nawala-companion { width:76px; height:100px; }
+:root[data-theme="nawala"] .card.tappable:hover { border-color:var(--accent); background:var(--surface); }
+:root[data-theme="nawala"] :is(.settings-menu,#recent-activity) { border:1px solid var(--line); border-radius:12px; }
+:root[data-theme="nawala"] .settings-item { padding:18px 0; }
+:root[data-theme="nawala"] .feature-icon { border:0; border-radius:8px; background:var(--surface-sunken); color:var(--accent); }
+:root[data-theme="nawala"] .feature-icon:has([data-nawala-icon]) { width:40px; height:40px; padding:9px; background:var(--surface-sunken); }
+:root[data-theme="nawala"] .icon[data-nawala-icon] { background-image:none; }
+:root[data-theme="nawala"] .icon[data-nawala-icon] > * { visibility:visible; }
+:root[data-theme="nawala"] .feature-icon .icon[data-nawala-icon],
+:root[data-theme="nawala"] .icon-button .icon[data-nawala-icon],
+:root[data-theme="nawala"] .prompt-button .icon[data-nawala-icon] { width:22px; height:22px; }
+:root[data-theme="nawala"] .agent-card { position:relative; border:1px solid var(--line); background:var(--surface); padding:22px; }
+:root[data-theme="nawala"] .agent-card .card-art { display:none; }
+:root[data-theme="nawala"] .agent-card h3 { margin-top:18px; font-size:18px; }
+:root[data-theme="nawala"] .agent-card .card-action { margin-top:20px; color:var(--accent); }
+:root[data-theme="nawala"] .illustrated-empty { border:1px solid var(--line); border-radius:12px; }
+:root[data-theme="nawala"] .chat-welcome { border:0; }
+:root[data-theme="nawala"] .chat-welcome > .nawala-companion { width:90px; height:100px; margin-bottom:8px; }
+:root[data-theme="nawala"] .prompt-button { border-radius:8px; }
+:root[data-theme="nawala"] .web-nav { border:1px solid var(--line); padding:6px; gap:2px; background:var(--surface); box-shadow:0 4px 16px #2528260d; }
+:root[data-theme="nawala"] .web-nav button { min-height:56px; padding:6px 2px; gap:4px; border:0; border-radius:9px; background:transparent; }
+:root[data-theme="nawala"] .web-nav button .icon { width:22px; height:22px; }
+:root[data-theme="nawala"] .web-nav button > span:last-child { display:block; min-height:0; padding:0; border:0; border-radius:0; background:none; color:inherit; font-size:10px; line-height:1.4; letter-spacing:0; }
+:root[data-theme="nawala"] .web-nav button[aria-current="page"] { background:var(--accent-tint); color:var(--accent-ink); box-shadow:none; border:0; }
+:root[data-theme="nawala"] .web-nav button[aria-current="page"] > span:last-child { background:none; color:inherit; border:0; }
+.theme-preview[data-theme="nawala"] .preview-card { background:#282f2b; border:0; border-radius:6px; }
+.theme-preview[data-theme="nawala"] .preview-card i { background:#f6edda; width:70%; opacity:.7; }
+@media(max-width:1023px) {
+  :root[data-theme="nawala"] body.has-web-nav { --nav-space:90px; }
+  :root[data-theme="nawala"] body.has-web-nav::after { height:calc(98px + env(safe-area-inset-bottom,0px)); }
+  :root[data-theme="nawala"] body.keyboard-open { --nav-space:0px; }
+}
+@media(max-width:359px) {
+  :root[data-theme="nawala"] .home-page .home-greeting { padding:22px 18px; grid-template-columns:minmax(0,1fr) 68px; gap:10px; }
+  :root[data-theme="nawala"] .home-greeting .nawala-companion { width:68px; height:112px; }
+  :root[data-theme="nawala"] .page-intro { padding:18px 0; }
+  :root[data-theme="nawala"] .page-intro .nawala-companion { width:60px; height:82px; }
+  :root[data-theme="nawala"] .web-nav button > span:last-child { font-size:9px; }
+}
+@media(min-width:1024px) {
+  :root[data-theme="nawala"] .web-nav { padding:22px 14px; gap:8px; background:#282f2b; border:0; color:#fff9e9; }
+  :root[data-theme="nawala"] .nav-brand { border-color:#495148; }
+  :root[data-theme="nawala"] .nav-brand strong { font:600 20px Georgia,serif; letter-spacing:1px; }
+  :root[data-theme="nawala"] .nav-brand > span { color:#c9cfc3; }
+  :root[data-theme="nawala"] .web-nav button { min-height:48px; padding:12px; gap:12px; color:#d6dccf; }
+  :root[data-theme="nawala"] .web-nav button > span:last-child { width:auto; flex:1; text-align:left; font-size:12px; }
+  :root[data-theme="nawala"] .web-nav button[aria-current="page"] { background:#f1e8d5; color:#282f2b; }
+  :root[data-theme="nawala"] .web-nav button:focus-visible { outline-color:#e2c28c; }
+  :root[data-theme="nawala"] .home-page .home-greeting { padding:32px; grid-template-columns:minmax(0,1fr) 130px; }
+  :root[data-theme="nawala"] .home-greeting .nawala-companion { width:130px; height:160px; }
+}

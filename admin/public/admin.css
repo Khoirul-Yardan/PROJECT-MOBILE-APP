@@ -3,17 +3,17 @@
    tata letaknya desktop-first: sidebar + area kerja lebar. */
 :root {
   color-scheme:light;
-  --bg:#f7f8f2; --surface:#fffefa; --surface-sunken:#eeeee6;
+  --bg:#f5f3ee; --surface:#fffefa; --surface-sunken:#ebe8e1;
   --ink:#282d2b; --ink-muted:#616760; --ink-faint:#737970;
-  --accent:#286a64; --accent-ink:#1c504b; --accent-tint:#d4eee5;
+  --accent:#803c3d; --accent-ink:#703234; --accent-tint:#f1e3df;
   --ok:#285d48; --ok-tint:#dcecd3; --warn:#66528a; --warn-tint:#e7def6;
   --bad:#a83d3d; --bad-tint:#f9e3de; --info:#285c78; --info-tint:#dbedf7;
-  --line:#c1c7bd; --line-strong:#444d46;
-  --mint:#ccece3; --butter:#fff0b4; --sky:#d6eaf7; --lilac:#e7def6;
-  --radius:16px; --radius-sm:10px;
+  --line:#deded5; --line-strong:#bfc2b7;
+  --mint:#e9eee6; --butter:#f1ead8; --sky:#e8eceb; --lilac:#eee5e2;
+  --radius:12px; --radius-sm:8px;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"SFMono-Regular",Consolas,monospace;
-  --shadow:0 2px 0 var(--line-strong);
+  --shadow:none;
 }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
@@ -27,13 +27,15 @@ h1,h2,h3 { line-height:1.3; margin:0; font-weight:700; }
 
 /* ---- layout ---- */
 .shell { display:grid; grid-template-columns:248px minmax(0,1fr); min-height:100vh; }
-.sidebar { position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 14px; background:var(--surface); border-right:1px solid var(--line-strong); }
+.sidebar { position:sticky; top:0; height:100vh; overflow-y:auto; padding:24px 14px; background:#282f2b; color:#fff9e9; border-right:0; --ink:#fff9e9; --ink-muted:#c9cfc3; --accent:#e2c28c; --line:#495148; }
 .brand { display:flex; align-items:center; gap:10px; padding:4px 8px 18px; font-weight:700; font-size:17px; letter-spacing:-.4px; }
 .brand small { display:block; font:600 10px/1.3 var(--sans); letter-spacing:1.2px; color:var(--ink-muted); }
 .nav-group { margin:16px 0 6px 10px; font:600 10px/1.4 var(--sans); letter-spacing:1.2px; text-transform:uppercase; color:var(--ink-muted); }
 .nav a { display:flex; align-items:center; gap:10px; min-height:40px; padding:8px 10px; border:1px solid transparent; border-radius:var(--radius-sm); color:var(--ink); text-decoration:none; font-weight:600; font-size:13px; }
-.nav a:hover { background:var(--surface-sunken); }
-.nav a.active { background:var(--lilac); border-color:var(--line-strong); box-shadow:0 2px 0 var(--line-strong); }
+.nav a:hover { background:#39433b; }
+.nav a.active { background:#f1e8d5; color:#282f2b; border-color:transparent; box-shadow:none; }
+.nav a.active .icon { color:#803c3d; }
+.sidebar .btn { background:transparent; border-color:#677263; color:#fff9e9; box-shadow:none; }
 .nav a .icon { color:var(--accent); }
 .nav .badge-dot { margin-left:auto; width:9px; height:9px; border-radius:50%; background:var(--bad); }
 .sidebar-foot { margin-top:22px; padding:12px 8px 0; border-top:1px solid var(--line); }
@@ -55,7 +57,7 @@ h1,h2,h3 { line-height:1.3; margin:0; font-weight:700; }
 .stat { padding:16px; border:1px solid var(--line-strong); border-radius:var(--radius); box-shadow:var(--shadow); background:var(--surface); }
 .stat .num { font-size:30px; font-weight:700; letter-spacing:-1px; line-height:1.1; margin-top:6px; }
 .stat.t-mint { background:var(--mint); } .stat.t-butter { background:var(--butter); } .stat.t-sky { background:var(--sky); } .stat.t-lilac { background:var(--lilac); }
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:9px 16px; border:1px solid var(--line-strong); border-radius:var(--radius-sm); background:var(--surface); font-size:13px; font-weight:600; box-shadow:0 2px 0 var(--line-strong); white-space:nowrap; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:9px 16px; border:1px solid var(--line-strong); border-radius:var(--radius-sm); background:var(--surface); font-size:13px; font-weight:600; box-shadow:none; white-space:nowrap; }
 .btn:hover { background:var(--surface-sunken); }
 .btn:active { transform:translateY(1px); box-shadow:0 1px 0 var(--line-strong); }
 .btn-primary { background:var(--accent); color:#fff; box-shadow:0 3px 0 var(--line-strong); }

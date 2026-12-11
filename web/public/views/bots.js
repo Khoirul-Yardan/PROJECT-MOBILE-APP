@@ -70,7 +70,7 @@ export default async function render(root) {
     </div>
   `);
   root.appendChild(el);
-  el.querySelector('.topbar').after(pageIntro('Bantuan kecil. Dampak besar.', 'Pilih asisten sesuai kondisi pasien: rekam percakapan, papan sentuh, atau anamnesis terpandu.', { art: 'bot', label: 'KOLEKSI BOT', tone: 'intro-mint' }));
+  el.querySelector('.topbar').after(pageIntro('Alat pendamping perawatan', 'Pilih cara mencatat percakapan atau membantu pasien menyampaikan keluhan.', { art: 'bot', label: 'LAYANAN', tone: 'intro-mint' }));
 
   el.querySelector('#bpjs-review-link').onclick = () => navigate('/bpjs');
 
