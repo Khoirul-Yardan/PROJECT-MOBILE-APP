@@ -5,7 +5,7 @@
 
 export const BLANK = '________';
 export const SOURCE_MARK = ' (dari percakapan)';
-const NOT_MENTIONED = 'Tidak disebutkan dalam percakapan.';
+const NOT_EXTRACTED = 'Belum tersusun; periksa transkrip asli.';
 const NURSE_ONLY = 'Diisi perawat.';
 
 const CORE_ORDER = ['ringkasan', 'keluhan_utama', 'durasi_gejala', 'riwayat_kesehatan', 'hasil_anamnesis'];
@@ -50,7 +50,7 @@ export function formatDate(iso) {
 export const speakerLabel = (s) => (s === 'perawat' ? 'Perawat' : s === 'pasien' ? 'Pasien' : s ?? '-');
 
 export function pengkajianSections(structured, pasienNama) {
-  const v = (k) => String(structured[k] ?? '').trim() || NOT_MENTIONED;
+  const v = (k) => String(structured[k] ?? '').trim() || NOT_EXTRACTED;
   const row = (k, label) => ({ label: label ?? PK_LABELS[k], value: v(k), fromConversation: true });
   const blanks = (names) => names.map((label) => ({ label, value: '' }));
   const sec = (heading, rows, note, headers = [], tableRows = []) => ({ heading, rows, note, headers, tableRows });

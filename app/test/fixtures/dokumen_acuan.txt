@@ -40,18 +40,18 @@ Hubungan dengan pasien: ________
 
 2. Riwayat kesehatan
 a. Keluhan utama (dari percakapan): Batuk sejak tiga minggu
-b. Riwayat penyakit sekarang (dari percakapan): Tidak disebutkan dalam percakapan.
-c. Riwayat penyakit dahulu (dari percakapan): Tidak disebutkan dalam percakapan.
-d. Riwayat penyakit keluarga dan lingkungan (dari percakapan): Tidak disebutkan dalam percakapan.
+b. Riwayat penyakit sekarang (dari percakapan): Belum tersusun; periksa transkrip asli.
+c. Riwayat penyakit dahulu (dari percakapan): Belum tersusun; periksa transkrip asli.
+d. Riwayat penyakit keluarga dan lingkungan (dari percakapan): Belum tersusun; periksa transkrip asli.
 
 3. Pola kebiasaan sehari-hari
 (Format asli memisahkan "Sebelum MRS" dan "Saat MRS". Pemilahan itu dilakukan perawat.)
-Personal hygiene (kebersihan diri) (dari percakapan): Tidak disebutkan dalam percakapan.
-Aktivitas / ketergantungan (dari percakapan): Tidak disebutkan dalam percakapan.
-Pola nutrisi / metabolisme (dari percakapan): Tidak disebutkan dalam percakapan.
-Eliminasi (dari percakapan): Tidak disebutkan dalam percakapan.
-Istirahat / tidur (dari percakapan): Tidak disebutkan dalam percakapan.
-Kebiasaan merokok / alkohol (dari percakapan): Tidak disebutkan dalam percakapan.
+Personal hygiene (kebersihan diri) (dari percakapan): Belum tersusun; periksa transkrip asli.
+Aktivitas / ketergantungan (dari percakapan): Belum tersusun; periksa transkrip asli.
+Pola nutrisi / metabolisme (dari percakapan): Belum tersusun; periksa transkrip asli.
+Eliminasi (dari percakapan): Belum tersusun; periksa transkrip asli.
+Istirahat / tidur (dari percakapan): Belum tersusun; periksa transkrip asli.
+Kebiasaan merokok / alkohol (dari percakapan): Belum tersusun; periksa transkrip asli.
 
 4. Pemeriksaan fisik
 (Hasil pengamatan langsung perawat, bukan dari percakapan; Diisi perawat.)
@@ -73,7 +73,7 @@ f. Ekstremitas: ________
 
 6. Terapi obat
 (Hanya obat yang disebut pasien sudah digunakan; terapi yang diresepkan diisi perawat.)
-Obat yang sudah digunakan (menurut pasien) (dari percakapan): Tidak disebutkan dalam percakapan.
+Obat yang sudah digunakan (menurut pasien) (dari percakapan): Belum tersusun; periksa transkrip asli.
 Terapi dari ruangan / dokter: ________
 
 7. Pemeriksaan penunjang

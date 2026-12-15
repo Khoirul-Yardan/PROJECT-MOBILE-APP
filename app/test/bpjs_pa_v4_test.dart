@@ -218,14 +218,35 @@ void main() {
       final m = PengkajianFormat.parse(reply)!;
       expect(m['pk_keluhan_utama'], contains('enam hari'));
       expect(m['pk_data_subjektif'], '- Batuk kering\n- Tidak sesak');
-      expect(m['pk_pola_eliminasi'], PengkajianFormat.notMentioned);
+      expect(m['pk_pola_eliminasi'], PengkajianFormat.notExtracted);
+      expect(m['pk_pola_nutrisi'], PengkajianFormat.notMentioned);
       expect(m.keys.every(PengkajianFormat.isFormatKey), isTrue);
       expect(m.keys.toSet(), PengkajianFormat.labels.keys.toSet());
     });
 
-    test('tanpa keluhan utama atau bukan JSON ditolak', () {
+    test('tanpa isian valid atau bukan JSON ditolak', () {
       expect(PengkajianFormat.parse('maaf'), isNull);
       expect(PengkajianFormat.parse('{"keluhan_utama":""}'), isNull);
+      expect(
+        PengkajianFormat.parse('{"keluhan_utama":{"teks":"batuk"}}'),
+        isNull,
+      );
+      expect(PengkajianFormat.parse('{"diagnosis":"contoh"}'), isNull);
+    });
+
+    test('pengkajian parsial tanpa keluhan utama tetap disimpan', () {
+      final m = PengkajianFormat.parse(
+        '{"pola_istirahat_tidur":"Pasien sulit tidur", "riwayat_penyakit_dahulu":"Pasien tidak tahu"}',
+      )!;
+      expect(m['pk_keluhan_utama'], PengkajianFormat.notExtracted);
+      expect(m['pk_pola_istirahat_tidur'], 'Pasien sulit tidur');
+      expect(m['pk_riwayat_penyakit_dahulu'], 'Pasien tidak tahu');
+      final c = PengkajianFormat.conformity(
+        m,
+        'Pasien sulit tidur. Pasien tidak tahu.',
+      );
+      expect(c['bagian_belum_tersusun'], contains('pk_keluhan_utama'));
+      expect(c['bagian_terisi_dari_percakapan'], 2);
     });
 
     test('bagian milik perawat tetap kosong dan tidak ada isian diagnosis', () {
@@ -276,7 +297,12 @@ void main() {
       );
       expect(text, contains('BAGIAN A. RINGKASAN DOKUMENTASI'));
       expect(text, contains('FORMAT ASUHAN KEPERAWATAN'));
-      expect(text, contains('c. Riwayat penyakit dahulu (dari percakapan): Asma tidak ada'));
+      expect(
+        text,
+        contains(
+          'c. Riwayat penyakit dahulu (dari percakapan): Asma tidak ada',
+        ),
+      );
       expect(text, contains('b. Tekanan darah: ________'));
       expect(text, isNot(contains('PK KELUHAN UTAMA')));
     });

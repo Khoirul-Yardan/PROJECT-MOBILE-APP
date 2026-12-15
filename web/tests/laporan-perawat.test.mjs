@@ -14,3 +14,12 @@ assert.equal(kosong.length, 8);
 assert.ok(!reportHtml(kosong).includes('class="lap-value lap-talk"'));
 assert.ok(!reportHtml(reportSheets({ structured: { pk_keluhan_utama: '<img>' } })).includes('<img>'));
 console.log('PASS laporan-perawat');
+
+const partial = reportHtml(reportSheets({ structured: {
+  pk_pola_istirahat_tidur: 'Pasien sulit tidur',
+  pk_pola_nutrisi: 'Tidak disebutkan dalam percakapan.',
+}, transcript: [{ speaker: 'pasien', text: 'Saya sulit tidur.' }] }));
+assert.ok(partial.includes('Belum tersusun; periksa transkrip asli.'));
+assert.ok(partial.includes('Tidak disebutkan dalam percakapan.'));
+assert.ok(partial.includes('Pasien sulit tidur'));
+assert.ok(partial.includes('Pasien: Saya sulit tidur.'));

@@ -6,6 +6,7 @@
 import { speakerLabel } from './dokumen-format.js';
 
 const NOT_MENTIONED = 'Tidak disebutkan dalam percakapan.';
+const NOT_EXTRACTED = 'Belum tersusun; periksa transkrip asli.';
 
 export const hasReportData = (structured) => Object.keys(structured ?? {}).some((k) => k.startsWith('pk_'));
 
@@ -32,6 +33,14 @@ export const SAMPLE_REPORT = {
     { speaker: 'pasien', text: 'Saya batuk terus, sudah tiga minggu.' },
     { speaker: 'perawat', text: 'Batuknya berdahak atau kering?' },
     { speaker: 'pasien', text: 'Berdahak, warnanya putih kekuningan.' },
+    { speaker: 'perawat', text: 'Kapan dahaknya banyak? Sulit dikeluarkan? Ada demam atau sesak?' },
+    { speaker: 'pasien', text: 'Banyak pagi hari dan sulit keluar. Kadang demam malam, belum pernah ukur suhu. Tidak sesak.' },
+    { speaker: 'perawat', text: 'Di keluarga ada yang batuk lama? Bapak bekerja di mana?' },
+    { speaker: 'pasien', text: 'Setahu saya tidak ada. Saya di pabrik, banyak debu dan asap rokok.' },
+    { speaker: 'perawat', text: 'Ada perubahan berat badan? Merokok?' },
+    { speaker: 'pasien', text: 'Celana lebih longgar, belum menimbang. Merokok sekitar sepuluh batang sehari.' },
+    { speaker: 'perawat', text: 'Sudah memakai obat apa?' },
+    { speaker: 'pasien', text: 'Obat batuk berdahak dan parasetamol dari apotek. Saya minum selama tiga hari, lalu berhenti karena tidak ada perubahan.' },
   ],
 };
 
@@ -39,7 +48,7 @@ export const SAMPLE_REPORT = {
 export function reportSheets({ structured = {}, pasienNama = '', transcript = [] }) {
   // Tanpa format pengkajian, kolom percakapan dibiarkan kosong, bukan diisi tebakan.
   const filled = hasReportData(structured);
-  const v = (k) => (filled ? String(structured[k] ?? '').trim() || NOT_MENTIONED : '');
+  const v = (k) => (filled ? String(structured[k] ?? '').trim() || NOT_EXTRACTED : '');
   const talk = (label, key) => ({ label, value: v(key), talk: true });
   const blank = (label, value = '') => ({ label, value });
   const head = (text) => ({ type: 'head', text });

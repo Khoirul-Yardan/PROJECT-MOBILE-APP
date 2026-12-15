@@ -634,7 +634,10 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
             transcriptText: transcriptText,
           )
         : Future<Map<String, String>?>.value(null);
-    final (generated, pengkajianRaw) = await (draftFuture, pengkajianFuture).wait;
+    final (generated, pengkajianRaw) = await (
+      draftFuture,
+      pengkajianFuture,
+    ).wait;
     Map<String, dynamic> draft;
     if (generated != null) {
       credential = generated.$1;
@@ -652,8 +655,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     _providerLabel = generated == null ? null : credential?.label;
     // Format asuhan keperawatan (lima kolom di atas tidak berubah dan metrik
     // hanya menghitung lima kolom itu).
-    final Map<String, String>? pengkajian =
-        !draft.containsKey('catatan') ? pengkajianRaw : null;
+    // Kedua panggilan independen: hasil pengkajian tetap berguna saat ringkasan gagal.
+    final Map<String, String>? pengkajian = pengkajianRaw;
     llmWatch.stop();
     _metrics = _buildMetrics(
       stt,
@@ -661,6 +664,11 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       llmWatch.elapsedMilliseconds,
       aiUsed: credential != null && !draft.containsKey('catatan'),
     );
+    _metrics = {
+      ...?_metrics,
+      'pengkajian_versi': PengkajianFormat.version,
+      'pengkajian_berhasil': pengkajian != null,
+    };
     for (final c in _draftControllers.values) {
       c.dispose();
     }
@@ -832,7 +840,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
           ? 'Penyusunan AI masih gagal. Periksa koneksi atau kunci di Pengaturan → API & Agent.'
           : null;
       if (five != null) {
-        _draftControllers.clear();
+        _draftControllers.remove('catatan')?.dispose();
         _credential = credential;
         _providerLabel = credential?.label;
         _metrics = {
@@ -842,7 +850,21 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
           'disusun_ulang': true,
         };
       }
+      _metrics = {
+        ...?_metrics,
+        'pengkajian_versi': PengkajianFormat.version,
+        'pengkajian_berhasil': format != null,
+      };
       for (final e in {...?five, ...?format}.entries) {
+        final old = _draftControllers[e.key];
+        // Penyusunan ulang hanya melengkapi bagian gagal, menjaga suntingan perawat.
+        if (old != null &&
+            old.text.trim().isNotEmpty &&
+            old.text != PengkajianFormat.notExtracted &&
+            old.text != 'Belum tersusun otomatis. Lihat transkrip asli.') {
+          continue;
+        }
+        old?.dispose();
         _draftControllers[e.key] = TextEditingController(text: '${e.value}');
       }
     });
@@ -1448,10 +1470,19 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
 
   List<Widget> _aiView() => [
     const Text(
-      'Rangkuman AI dari transkrip. Ketuk kolom untuk mengedit. Suntingan disimpan saat disalin atau diekspor.',
+      'Draf AI, belum terverifikasi. Cocokkan dengan tab Transkrip dan ketuk kolom untuk mengedit. '
+      '“Tidak disebutkan” bukan berarti “tidak ada”. “Belum tersusun” berarti hasil belum tersedia. '
+      'Suntingan disimpan saat disalin atau diekspor.',
       style: TextStyle(fontSize: 12, color: AppColors.textMuted),
     ),
-    if (!_draftControllers.keys.any(PengkajianFormat.isFormatKey))
+    if (_draftControllers.containsKey('catatan') ||
+        !_draftControllers.keys.any(PengkajianFormat.isFormatKey) ||
+        _draftControllers.entries.any(
+          (e) =>
+              PengkajianFormat.isFormatKey(e.key) &&
+              (e.value.text.trim().isEmpty ||
+                  e.value.text == PengkajianFormat.notExtracted),
+        ))
       TextButton.icon(
         onPressed: _aiBusy ? null : _retryAi,
         icon: const Icon(Icons.refresh_rounded, size: 18),

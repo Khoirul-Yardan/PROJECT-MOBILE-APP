@@ -24,7 +24,7 @@ class BpjsLaporanPdf {
     String v(String key) {
       if (!filled) return '';
       final t = '${structured[key] ?? ''}'.trim();
-      return t.isEmpty ? PengkajianFormat.notMentioned : t;
+      return t.isEmpty ? PengkajianFormat.notExtracted : t;
     }
 
     const talkColor = PdfColor.fromInt(0xFFFDEBDD);

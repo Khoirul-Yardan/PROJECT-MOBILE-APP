@@ -290,7 +290,8 @@ export default async function render(root) {
   }
 
   const LEGEND = '<p class="muted small no-print"><span class="lap-key"></span> Bagian berwarna diisi otomatis dari percakapan dan wajib diperiksa. '
-    + 'Garis kosong diisi perawat; AI tidak mengisi diagnosa, pemeriksaan fisik, atau perencanaan. Geser tabel ke samping bila terpotong.</p>';
+    + '“Tidak disebutkan” berarti topik tidak ditemukan oleh AI; “belum tersusun” berarti hasil belum tersedia dan harus dicocokkan dengan transkrip. '
+    + 'Keduanya bukan berarti pasien tidak memiliki keluhan. Garis kosong diisi perawat; AI tidak mengisi diagnosa, pemeriksaan fisik, atau perencanaan. Geser tabel ke samping bila terpotong.</p>';
 
   function openSample() {
     const detailEl = detailShell('Contoh laporan', null);
