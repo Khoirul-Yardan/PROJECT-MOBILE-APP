@@ -1,0 +1,488 @@
+[
+  {
+    "text": "PERNYATAAN ORISINALITAS",
+    "physical_page": 4,
+    "label": "i",
+    "level": 0
+  },
+  {
+    "text": "PERNYATAAN PENGALIHAN HAK CIPTA",
+    "physical_page": 5,
+    "label": "ii",
+    "level": 0
+  },
+  {
+    "text": "ABSTRAK",
+    "physical_page": 6,
+    "label": "iii",
+    "level": 0
+  },
+  {
+    "text": "ABSTRACT",
+    "physical_page": 7,
+    "label": "iv",
+    "level": 0
+  },
+  {
+    "text": "KATA PENGANTAR",
+    "physical_page": 8,
+    "label": "v",
+    "level": 0
+  },
+  {
+    "text": "BAB 1 PENDAHULUAN",
+    "physical_page": 15,
+    "label": "1",
+    "level": 0
+  },
+  {
+    "text": "1.1 LATAR BELAKANG",
+    "physical_page": 15,
+    "label": "1",
+    "level": 1
+  },
+  {
+    "text": "1.2 PERMASALAHAN",
+    "physical_page": 18,
+    "label": "4",
+    "level": 1
+  },
+  {
+    "text": "1.3 BATASAN MASALAH",
+    "physical_page": 19,
+    "label": "5",
+    "level": 1
+  },
+  {
+    "text": "1.4 TUJUAN",
+    "physical_page": 20,
+    "label": "6",
+    "level": 1
+  },
+  {
+    "text": "1.5 MANFAAT",
+    "physical_page": 20,
+    "label": "6",
+    "level": 1
+  },
+  {
+    "text": "1.6 SISTEMATIKA PENULISAN",
+    "physical_page": 21,
+    "label": "7",
+    "level": 1
+  },
+  {
+    "text": "BAB 2 KAJIAN PUSTAKA",
+    "physical_page": 23,
+    "label": "9",
+    "level": 0
+  },
+  {
+    "text": "2.1 DESKRIPSI PERMASALAHAN",
+    "physical_page": 23,
+    "label": "9",
+    "level": 1
+  },
+  {
+    "text": "2.2 TEORI PENUNJANG",
+    "physical_page": 24,
+    "label": "10",
+    "level": 1
+  },
+  {
+    "text": "2.2.1 Dokumentasi Pengkajian dan Batas dengan Klaim",
+    "physical_page": 24,
+    "label": "10",
+    "level": 2
+  },
+  {
+    "text": "2.2.2 Speech-to-Text",
+    "physical_page": 25,
+    "label": "11",
+    "level": 2
+  },
+  {
+    "text": "2.2.3 Speaker Diarization dan Identifikasi Peran",
+    "physical_page": 26,
+    "label": "12",
+    "level": 2
+  },
+  {
+    "text": "2.2.4 Large Language Model untuk Dokumentasi Terstruktur",
+    "physical_page": 26,
+    "label": "12",
+    "level": 2
+  },
+  {
+    "text": "2.2.5 Metode Koreksi Transkrip",
+    "physical_page": 27,
+    "label": "13",
+    "level": 2
+  },
+  {
+    "text": "2.2.6 Metrik Evaluasi",
+    "physical_page": 27,
+    "label": "13",
+    "level": 2
+  },
+  {
+    "text": "2.2.7 Basis Pengetahuan RAG dan BM25",
+    "physical_page": 30,
+    "label": "16",
+    "level": 2
+  },
+  {
+    "text": "2.3 PENELITIAN TERKAIT",
+    "physical_page": 30,
+    "label": "16",
+    "level": 1
+  },
+  {
+    "text": "Tabel 2.1 Posisi penelitian terhadap pustaka terkait",
+    "physical_page": 31,
+    "label": "17",
+    "level": 9
+  },
+  {
+    "text": "BAB 3 DESAIN SISTEM",
+    "physical_page": 33,
+    "label": "19",
+    "level": 0
+  },
+  {
+    "text": "3.1 DESKRIPSI SOLUSI",
+    "physical_page": 33,
+    "label": "19",
+    "level": 1
+  },
+  {
+    "text": "Tabel 3.1 Status implementasi dan kebutuhan penguatan",
+    "physical_page": 35,
+    "label": "21",
+    "level": 9
+  },
+  {
+    "text": "3.2 PERANCANGAN SISTEM",
+    "physical_page": 35,
+    "label": "21",
+    "level": 1
+  },
+  {
+    "text": "3.2.1 Arsitektur sistem",
+    "physical_page": 36,
+    "label": "22",
+    "level": 2
+  },
+  {
+    "text": "Gambar 3.1 Arsitektur sistem",
+    "physical_page": 36,
+    "label": "22",
+    "level": 9
+  },
+  {
+    "text": "Gambar 3.2 Desain sistem",
+    "physical_page": 37,
+    "label": "23",
+    "level": 9
+  },
+  {
+    "text": "3.2.2 Kebutuhan sistem",
+    "physical_page": 37,
+    "label": "23",
+    "level": 2
+  },
+  {
+    "text": "Tabel 3.2 Kebutuhan sistem",
+    "physical_page": 38,
+    "label": "24",
+    "level": 9
+  },
+  {
+    "text": "3.2.3 Diagram aktivitas pemrosesan",
+    "physical_page": 39,
+    "label": "25",
+    "level": 2
+  },
+  {
+    "text": "Gambar 3.3 Diagram aktivitas pemrosesan",
+    "physical_page": 39,
+    "label": "25",
+    "level": 9
+  },
+  {
+    "text": "3.2.4 Rancangan basis data",
+    "physical_page": 39,
+    "label": "25",
+    "level": 2
+  },
+  {
+    "text": "Gambar 3.4 Diagram relasi entitas",
+    "physical_page": 40,
+    "label": "26",
+    "level": 9
+  },
+  {
+    "text": "Tabel 3.3 Fungsi tabel basis data",
+    "physical_page": 41,
+    "label": "27",
+    "level": 9
+  },
+  {
+    "text": "3.2.5 Tampilan prototipe NAWALA",
+    "physical_page": 42,
+    "label": "28",
+    "level": 2
+  },
+  {
+    "text": "Gambar 3.5 Halaman masuk aplikasi NAWALA",
+    "physical_page": 42,
+    "label": "28",
+    "level": 9
+  },
+  {
+    "text": "Gambar 3.6 Beranda NAWALA dalam Mode Medis",
+    "physical_page": 43,
+    "label": "29",
+    "level": 9
+  },
+  {
+    "text": "Gambar 3.7 Bot Hub pada aplikasi NAWALA",
+    "physical_page": 44,
+    "label": "30",
+    "level": 9
+  },
+  {
+    "text": "Gambar 3.8 Halaman dokumentasi pasien",
+    "physical_page": 45,
+    "label": "31",
+    "level": 9
+  },
+  {
+    "text": "Gambar 3.9 Contoh laporan perawat dengan data fiktif",
+    "physical_page": 46,
+    "label": "32",
+    "level": 9
+  },
+  {
+    "text": "Gambar 3.10 Landing page NAWALA",
+    "physical_page": 47,
+    "label": "33",
+    "level": 9
+  },
+  {
+    "text": "Gambar 3.11 Panel admin untuk pengaturan maintenance",
+    "physical_page": 47,
+    "label": "33",
+    "level": 9
+  },
+  {
+    "text": "3.2.6 Struktur dokumentasi dan aturan pemrosesan",
+    "physical_page": 48,
+    "label": "34",
+    "level": 2
+  },
+  {
+    "text": "Tabel 3.4 Skema dokumentasi terstruktur",
+    "physical_page": 48,
+    "label": "34",
+    "level": 9
+  },
+  {
+    "text": "3.2.7 Keamanan dan privasi data",
+    "physical_page": 49,
+    "label": "35",
+    "level": 2
+  },
+  {
+    "text": "3.2.8 Rancangan pengujian",
+    "physical_page": 49,
+    "label": "35",
+    "level": 2
+  },
+  {
+    "text": "3.2.9 Variabel dan analisis data",
+    "physical_page": 50,
+    "label": "36",
+    "level": 2
+  },
+  {
+    "text": "Tabel 3.5 Pemetaan permasalahan, solusi, tujuan, manfaat, dan pengujian",
+    "physical_page": 51,
+    "label": "37",
+    "level": 9
+  },
+  {
+    "text": "3.2.10 Validitas dan Batas Rancangan",
+    "physical_page": 51,
+    "label": "37",
+    "level": 2
+  },
+  {
+    "text": "BAB 4 EKSPERIMEN DAN ANALISIS",
+    "physical_page": 53,
+    "label": "39",
+    "level": 0
+  },
+  {
+    "text": "4.1 PARAMETER EKSPERIMEN",
+    "physical_page": 53,
+    "label": "39",
+    "level": 1
+  },
+  {
+    "text": "Tabel 4.1 Parameter eksperimen terbaru",
+    "physical_page": 53,
+    "label": "39",
+    "level": 9
+  },
+  {
+    "text": "4.2 KARAKTERISTIK DATA DAN KONDISI AKUSTIK",
+    "physical_page": 53,
+    "label": "39",
+    "level": 1
+  },
+  {
+    "text": "4.3 TEMPAT UJI COBA",
+    "physical_page": 54,
+    "label": "40",
+    "level": 1
+  },
+  {
+    "text": "4.4 WAKTU UJI COBA",
+    "physical_page": 54,
+    "label": "40",
+    "level": 1
+  },
+  {
+    "text": "4.5 SPESIFIKASI PERALATAN UJI COBA",
+    "physical_page": 54,
+    "label": "40",
+    "level": 1
+  },
+  {
+    "text": "Tabel 4.2 Informasi perangkat dan bukti yang masih perlu dilengkapi",
+    "physical_page": 54,
+    "label": "40",
+    "level": 9
+  },
+  {
+    "text": "4.6 HASIL EKSPERIMEN",
+    "physical_page": 55,
+    "label": "41",
+    "level": 1
+  },
+  {
+    "text": "4.6.1 Hasil praproses audio",
+    "physical_page": 55,
+    "label": "41",
+    "level": 2
+  },
+  {
+    "text": "Tabel 4.3 Perbandingan audio asli dan hasil praproses",
+    "physical_page": 55,
+    "label": "41",
+    "level": 9
+  },
+  {
+    "text": "4.6.2 Perbandingan metode koreksi",
+    "physical_page": 55,
+    "label": "41",
+    "level": 2
+  },
+  {
+    "text": "Tabel 4.4 Kesalahan kata menurut metode koreksi",
+    "physical_page": 56,
+    "label": "42",
+    "level": 9
+  },
+  {
+    "text": "Tabel 4.5 Perubahan hasil LLM menurut jenis sumber",
+    "physical_page": 56,
+    "label": "42",
+    "level": 9
+  },
+  {
+    "text": "Tabel 4.6 Perbandingan waktu dan batas interpretasi",
+    "physical_page": 57,
+    "label": "43",
+    "level": 9
+  },
+  {
+    "text": "Gambar 4.1 WER sebelum dan sesudah praproses, hasil eksploratif",
+    "physical_page": 57,
+    "label": "43",
+    "level": 9
+  },
+  {
+    "text": "Gambar 4.2 WER menurut jenis sumber, hasil eksploratif",
+    "physical_page": 58,
+    "label": "44",
+    "level": 9
+  },
+  {
+    "text": "4.7 ANALISIS HASIL EKSPERIMEN",
+    "physical_page": 58,
+    "label": "44",
+    "level": 1
+  },
+  {
+    "text": "BAB 5 PENUTUP",
+    "physical_page": 59,
+    "label": "45",
+    "level": 0
+  },
+  {
+    "text": "5.1 KESIMPULAN",
+    "physical_page": 59,
+    "label": "45",
+    "level": 1
+  },
+  {
+    "text": "5.2 SARAN",
+    "physical_page": 59,
+    "label": "45",
+    "level": 1
+  },
+  {
+    "text": "DAFTAR PUSTAKA",
+    "physical_page": 61,
+    "label": "47",
+    "level": 0
+  },
+  {
+    "text": "LAMPIRAN",
+    "physical_page": 65,
+    "label": "51",
+    "level": 0
+  },
+  {
+    "text": "LAMPIRAN A. IDENTITAS UNIT PENGUJIAN",
+    "physical_page": 65,
+    "label": "51",
+    "level": 1
+  },
+  {
+    "text": "Tabel A.1 Identitas unit uji, status acuan, dan WER",
+    "physical_page": 66,
+    "label": "52",
+    "level": 9
+  },
+  {
+    "text": "LAMPIRAN B. FORMAT CATATAN EVALUASI DAN KELUARAN DOKUMENTASI",
+    "physical_page": 67,
+    "label": "53",
+    "level": 1
+  },
+  {
+    "text": "Tabel B.1 Kolom catatan evaluasi",
+    "physical_page": 67,
+    "label": "53",
+    "level": 9
+  },
+  {
+    "text": "Tabel B.2 Contoh isi draf pengkajian, seluruh data fiktif",
+    "physical_page": 68,
+    "label": "54",
+    "level": 9
+  }
+]

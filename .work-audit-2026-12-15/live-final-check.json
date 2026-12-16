@@ -1,0 +1,76 @@
+{
+  "paragraphs": 511,
+  "tables": 18,
+  "images": 13,
+  "references": 33,
+  "reference_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "uncited": [],
+  "undefined": [],
+  "unresolved_tokens": [],
+  "legacy_result_occurrences": {
+    "18,1%": 0,
+    "13,8%": 0,
+    "19 dari 20": 0,
+    "98 kata": 0,
+    "2 kata dirusak": 0
+  },
+  "all_images_real": true,
+  "pages": 72,
+  "chapters": [
+    {
+      "page": 15,
+      "start": "BAB 1​\n​\nPENDAHULUAN \n \n1.1​ LATAR BELAKANG \nTransformasi digital pada pelayanan kesehatan mendorong pengelolaan \ninformasi pasien melalui r"
+    },
+    {
+      "page": 25,
+      "start": "BAB 2​\n​\nKAJIAN PUSTAKA \nBab 1 menunjukkan bahwa dokumentasi pengkajian dari percakapan \nperawat–pasien perlu mempertahankan fakta, atribusi"
+    },
+    {
+      "page": 35,
+      "start": "BAB 3​\n​\nDESAIN SISTEM \n \nBab ini menjelaskan rancangan NAWALA, alur dokumentasi, penyimpanan, \nserta pengujiannya. Fungsi yang tersedia pad"
+    },
+    {
+      "page": 53,
+      "start": "BAB 4​\nEKSPERIMEN DAN ANALISIS \nBab ini melaporkan analisis eksploratif arsip lokal yang tersedia, bukan hasil \nrekrutmen 20 peserta manusia"
+    },
+    {
+      "page": 61,
+      "start": "BAB 5 PENUTUP \n5.1 KESIMPULAN \n1. NAWALA menyediakan rancangan dokumentasi percakapan perawat-pasien \ndengan transkrip yang dapat diperiksa."
+    }
+  ],
+  "charts": []
+}

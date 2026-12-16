@@ -157,7 +157,7 @@ export const Native = {
    * TCP socket (dartssh2), which a WebView page can't open itself, so this
    * stays 100% native like Bot BPJS's microphone.
    */
-  openTerminal: () => call('open_terminal'),
+  openTerminal: (options = {}) => call('open_terminal', options),
   /** Pemilih file native (input[type=file] tidak jalan di WebView Android). */
   pickTextFile: () => call('pick_text_file', {}, 120000),
   signOut: () => call('sign_out'),

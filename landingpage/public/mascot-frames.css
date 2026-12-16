@@ -1,0 +1,33 @@
+/* Same untouched source and cell coordinates as the application mascot. */
+.guide .guide-sprite, .guide[data-walking="true"]:not(.guide-still) .guide-sprite {
+  background-image:url('guide/mascot-source.jpg');
+  background-size:1267.924528% 630%;
+  background-position:2.059774% 13.836478%;
+  height:auto; aspect-ratio:212 / 240; border-radius:12px;
+  filter:none; image-rendering:auto;
+  animation:guide-frames 1.8s steps(1,end) infinite;
+}
+.guide[data-anim="menyapa"] .guide-sprite { background-position-y:13.836478% !important; }
+.guide[data-anim="menunjuk"] .guide-sprite { background-position-y:41.116352% !important; }
+.guide[data-anim="berhasil"] .guide-sprite { background-position-y:68.474843% !important; }
+.guide[data-anim="berpikir"] .guide-sprite { background-position-y:95.676101% !important; }
+.guide .guide-walker { height:auto; aspect-ratio:212 / 240; transform:none; }
+.guide .guide-shadow { display:none; }
+@keyframes guide-frames {
+  0.0000% { background-position-x:2.059774%; }
+  8.3333% { background-position-x:10.783522%; }
+  16.6667% { background-position-x:19.466882%; }
+  25.0000% { background-position-x:28.190630%; }
+  33.3333% { background-position-x:36.914378%; }
+  41.6667% { background-position-x:45.597738%; }
+  50.0000% { background-position-x:54.321486%; }
+  58.3333% { background-position-x:63.045234%; }
+  66.6667% { background-position-x:71.768982%; }
+  75.0000% { background-position-x:80.492730%; }
+  83.3333% { background-position-x:89.216478%; }
+  91.6667%, 100% { background-position-x:97.940226%; }
+}
+.guide-preview .guide-sprite { animation:none !important; }
+@media(prefers-reduced-motion:reduce) {
+  .guide .guide-sprite { animation:none !important; }
+}

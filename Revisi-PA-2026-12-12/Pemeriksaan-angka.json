@@ -1,0 +1,16 @@
+{
+  "source": "Laporan jalur penelitian, 2 Desember 2026, lampiran; angka dibulatkan pada sumber",
+  "participant_counts": {
+    "improved": 13,
+    "same": 3,
+    "worse": 4
+  },
+  "means_from_rounded_rows": {
+    "STT": 9.45,
+    "Regex": 9.59,
+    "Exact": 10.175,
+    "CSC": 9.48,
+    "Fuzzy": 9.625000000000002,
+    "LLM": 7.689999999999998
+  }
+}

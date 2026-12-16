@@ -30,9 +30,30 @@ class VpnConfigService {
   // instead of failing fast, so every call here is time-boxed.
   static const _timeout = Duration(seconds: 3);
 
+  static Future<void> saveActiveInfo(Map<String, dynamic> info) async {
+    try {
+      await _storage
+          .write(key: 'vpn_active_info', value: jsonEncode(info))
+          .timeout(_timeout);
+    } catch (_) {
+      /* metadata opsional; tunnel tetap berjalan */
+    }
+  }
+
+  static Future<Map<String, dynamic>?> loadActiveInfo() async {
+    try {
+      final raw = await _storage.read(key: 'vpn_active_info').timeout(_timeout);
+      return raw == null ? null : jsonDecode(raw) as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<void> save(Map<String, dynamic> config) async {
     try {
-      await _storage.write(key: _key, value: jsonEncode(config)).timeout(_timeout);
+      await _storage
+          .write(key: _key, value: jsonEncode(config))
+          .timeout(_timeout);
     } catch (_) {
       // No secure-storage backend available (e.g. widget tests).
     }

@@ -75,6 +75,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   bool _aiBusy = false;
   // Isi yang terakhir tersimpan di database, untuk mengenali suntingan perawat.
   Map<String, dynamic> _savedDraft = {};
+  bool _documentSaved = false;
+  bool _savingEdits = false;
   BpjsAiCredential? _credential;
   String? _errorMessage;
   String? _processingNote;
@@ -690,6 +692,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       providerId: credential?.id,
       perbandingan: _metrics,
     );
+    _documentSaved = documentError == null;
     final failed = transcriptError ?? documentError;
     if (failed == null) {
       await BpjsSessionRepo.markStatus(sessionId, 'siap_dikirim');
@@ -779,6 +782,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
 
   /// Menyimpan suntingan perawat sebagai versi baru; draf AI asli tetap ada.
   Future<void> _saveEdits() async {
+    if (_savingEdits) return;
     final id = _sessionId;
     if (id == null) return;
     final edited = _editedDraft;
@@ -786,11 +790,12 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       for (final e in edited.entries)
         if ('${e.value}' != '${_savedDraft[e.key] ?? ''}') e.key,
     ];
-    if (changed.isEmpty) return;
+    if (changed.isEmpty && _documentSaved) return;
+    if (mounted) setState(() => _savingEdits = true);
     final metrics = <String, dynamic>{
       ...?_metrics,
-      'disunting_perawat': true,
-      'kolom_disunting': changed,
+      if (changed.isNotEmpty) 'disunting_perawat': true,
+      if (changed.isNotEmpty) 'kolom_disunting': changed,
     };
     final error = await BpjsSessionRepo.saveDocumentation(
       sessionId: id,
@@ -800,6 +805,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       perbandingan: metrics,
     );
     if (!mounted) return;
+    setState(() => _savingEdits = false);
     if (error != null) {
       setState(() => _errorMessage = 'Suntingan belum tersimpan ($error).');
       return;
@@ -807,6 +813,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     setState(() {
       _metrics = metrics;
       _savedDraft = edited;
+      _documentSaved = true;
+      _errorMessage = null;
     });
   }
 
@@ -994,6 +1002,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     _swapping = false;
     _swappedAfterDraft = false;
     _savedDraft = {};
+    _documentSaved = false;
     _credential = null;
   });
 
@@ -1469,6 +1478,13 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   ];
 
   List<Widget> _aiView() => [
+    OutlinedButton.icon(
+      onPressed: _savingEdits || _aiBusy ? null : _saveEdits,
+      icon: const Icon(Icons.save_outlined),
+      label: Text(
+        _savingEdits ? 'Menyimpan…' : 'Simpan draf / coba simpan ulang',
+      ),
+    ),
     const Text(
       'Draf AI, belum terverifikasi. Cocokkan dengan tab Transkrip dan ketuk kolom untuk mengedit. '
       '“Tidak disebutkan” bukan berarti “tidak ada”. “Belum tersusun” berarti hasil belum tersedia. '

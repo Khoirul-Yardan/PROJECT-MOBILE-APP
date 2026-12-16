@@ -1,0 +1,320 @@
+[
+  {
+    "physical": 1,
+    "number": "1",
+    "chars": 534,
+    "start": "PROYEK AKHIR PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN PERAWAT"
+  },
+  {
+    "physical": 2,
+    "number": "2",
+    "chars": 534,
+    "start": "PROYEK AKHIR PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN PERAWAT"
+  },
+  {
+    "physical": 3,
+    "number": "i",
+    "chars": 868,
+    "start": "i HALAMAN PENGESAHAN PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN"
+  },
+  {
+    "physical": 4,
+    "number": "ii",
+    "chars": 723,
+    "start": "ii PERNYATAAN ORISINALITAS Dengan ini saya menyatakan bahwa bagian atau keseluruhan proyek"
+  },
+  {
+    "physical": 5,
+    "number": "iii",
+    "chars": 746,
+    "start": "iii PERNYATAAN PENGALIHAN HAK CIPTA Dengan ini, saya yang bertanda tangan di bawah ini: Na"
+  },
+  {
+    "physical": 6,
+    "number": "iv",
+    "chars": 1460,
+    "start": "iv ABSTRAK Penelitian ini mengembangkan NAWALA, aplikasi Android untuk membantu dokumentas"
+  },
+  {
+    "physical": 7,
+    "number": "v",
+    "chars": 1451,
+    "start": "v ABSTRACT This study develops NAWALA, an Android application that supports documentation "
+  },
+  {
+    "physical": 8,
+    "number": "vi",
+    "chars": 1568,
+    "start": "vi KATA PENGANTAR Puji syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa sehingga pr"
+  },
+  {
+    "physical": 9,
+    "number": "vii",
+    "chars": 1198,
+    "start": "vii DAFTAR ISI PERNYATAAN ORISINALITAS PERNYATAAN PENGALIHAN HAK CIPTA ABSTRAK ABSTRACT KA"
+  },
+  {
+    "physical": 10,
+    "number": "viii",
+    "chars": 165,
+    "start": "viii BAB 5 PENUTUP 5.1 Kesimpulan 5.2 Saran DAFTAR PUSTAKA LAMPIRAN Lampiran A. Daftar Pes"
+  },
+  {
+    "physical": 11,
+    "number": "ix",
+    "chars": 625,
+    "start": "ix DAFTAR GAMBAR Gambar 3.1 Arsitektur sistem Gambar 3.2 Desain sistem Gambar 3.3 Diagram "
+  },
+  {
+    "physical": 12,
+    "number": "x",
+    "chars": 1399,
+    "start": "x DAFTAR TABEL Tabel 2.1 memetakan isi pustaka, batas cakupannya terhadap penelitian ini, "
+  },
+  {
+    "physical": 13,
+    "number": "1",
+    "chars": 2532,
+    "start": "1 BAB 1 PENDAHULUAN 1.1 Latar belakang Transformasi digital pada pelayanan kesehatan mendo"
+  },
+  {
+    "physical": 14,
+    "number": "2",
+    "chars": 2847,
+    "start": "2 Transkripsi otomatis belum dengan sendirinya menghasilkan dokumentasi yang ringkas dan t"
+  },
+  {
+    "physical": 15,
+    "number": "3",
+    "chars": 2890,
+    "start": "3 dikonfirmasi melalui observasi dan wawancara dengan pihak rumah sakit. Masukan awal dari"
+  },
+  {
+    "physical": 16,
+    "number": "4",
+    "chars": 2469,
+    "start": "4 metode koreksi lain (regex, exact matching, CSC, dan fuzzy) dalam memperbaiki transkrip "
+  },
+  {
+    "physical": 17,
+    "number": "5",
+    "chars": 2511,
+    "start": "5 percakapan untuk lima bagian pengkajian. Koreksi transkrip dibatasi pada pembetulan sala"
+  },
+  {
+    "physical": 18,
+    "number": "6",
+    "chars": 1965,
+    "start": "6 5. Membandingkan kualitas transkrip dan dokumentasi serta waktu penyelesaian antara kore"
+  },
+  {
+    "physical": 19,
+    "number": "7",
+    "chars": 513,
+    "start": "7 Bab 1 Pendahuluan Membahas latar belakang, permasalahan, batasan masalah, tujuan, manfaa"
+  },
+  {
+    "physical": 20,
+    "number": "8",
+    "chars": 2470,
+    "start": "8 BAB 2 KAJIAN PUSTAKA Bab 1 menunjukkan bahwa dokumentasi pengkajian dari percakapan pera"
+  },
+  {
+    "physical": 21,
+    "number": "9",
+    "chars": 2564,
+    "start": "9 dokter. Proses berbagi tidak membuktikan bahwa dokter telah menerima, membaca, atau memv"
+  },
+  {
+    "physical": 22,
+    "number": "10",
+    "chars": 2533,
+    "start": "10 2.2.2 Speech-to-Text Speech-to-Text (STT) mengubah sinyal ucapan menjadi teks. Hasil pe"
+  },
+  {
+    "physical": 23,
+    "number": "11",
+    "chars": 2629,
+    "start": "11 2.2.4 Large Language Model untuk Dokumentasi Terstruktur LLM dapat mengolah transkrip m"
+  },
+  {
+    "physical": 24,
+    "number": "12",
+    "chars": 2633,
+    "start": "12 menunjukkan lebih sedikit kesalahan pengenalan kata dan nilainya dapat melebihi 100% ji"
+  },
+  {
+    "physical": 25,
+    "number": "13",
+    "chars": 2570,
+    "start": "13 KA = (Wbenar) / (Wsejajar) × 100% (2.5) Wbenar adalah jumlah kata cocok dengan label pe"
+  },
+  {
+    "physical": 26,
+    "number": "14",
+    "chars": 2601,
+    "start": "14 2.2.7 Basis Pengetahuan RAG dan BM25 Retrieval-Augmented Generation (RAG) mencari rujuk"
+  },
+  {
+    "physical": 27,
+    "number": "15",
+    "chars": 755,
+    "start": "15 Pustaka Cakupan pembanding Tindak lanjut penelitian Tran et al. [15] STT 4 mesin pada 3"
+  },
+  {
+    "physical": 28,
+    "number": "16",
+    "chars": 2462,
+    "start": "16 BAB 3 DESAIN SISTEM Bab ini menjelaskan rancangan NAWALA, alur dokumentasi, penyimpanan"
+  },
+  {
+    "physical": 29,
+    "number": "17",
+    "chars": 2462,
+    "start": "17 5. Koreksi LLM diuji terhadap setiap metode koreksi lain (regex, exact matching, CSC, d"
+  },
+  {
+    "physical": 30,
+    "number": "18",
+    "chars": 589,
+    "start": "18 Chat umum, RAG, Papan Komunikasi, dan Anamnesis Terpandu merupakan fitur pendukung. Pad"
+  },
+  {
+    "physical": 31,
+    "number": "19",
+    "chars": 1474,
+    "start": "19 3.2.2 Kebutuhan sistem Kebutuhan sistem mencakup perekaman, transkripsi, penyusunan dra"
+  },
+  {
+    "physical": 32,
+    "number": "20",
+    "chars": 336,
+    "start": "20 Gambar 3.3 Diagram aktivitas pemrosesan 3.2.4 Rancangan basis data Basis data menggunak"
+  },
+  {
+    "physical": 33,
+    "number": "21",
+    "chars": 913,
+    "start": "21 Gambar 3.4 Diagram relasi entitas Tabel 3.3 Fungsi tabel basis data Penyimpanan Atribut"
+  },
+  {
+    "physical": 34,
+    "number": "22",
+    "chars": 1141,
+    "start": "22 Penyimpanan Atribut atau isi utama Fungsi dan status Lembar evaluasi CSV Kode rekaman, "
+  },
+  {
+    "physical": 35,
+    "number": "23",
+    "chars": 43,
+    "start": "23 Gambar 3.6 Fitur utama pada landing page"
+  },
+  {
+    "physical": 36,
+    "number": "24",
+    "chars": 48,
+    "start": "24 Gambar 3.7 Alur dokumentasi pada landing page"
+  },
+  {
+    "physical": 37,
+    "number": "25",
+    "chars": 40,
+    "start": "25 Gambar 3.8 Halaman masuk aplikasi web"
+  },
+  {
+    "physical": 38,
+    "number": "26",
+    "chars": 64,
+    "start": "26 Gambar 3.9 Beranda aplikasi; identitas dan riwayat disamarkan"
+  },
+  {
+    "physical": 39,
+    "number": "27",
+    "chars": 40,
+    "start": "27 Gambar 3.10 Bot Hub pada aplikasi web"
+  },
+  {
+    "physical": 40,
+    "number": "28",
+    "chars": 902,
+    "start": "28 Gambar 3.11 Lembar pertama contoh laporan perawat, data fiktif Sumber gambar: tangkapan"
+  },
+  {
+    "physical": 41,
+    "number": "29",
+    "chars": 2419,
+    "start": "29 Tabel 3.4 Skema dokumentasi terstruktur Kolom atau aturan Isi Kriteria pemeriksaan kelu"
+  },
+  {
+    "physical": 42,
+    "number": "30",
+    "chars": 2377,
+    "start": "30 A. Jumlah pemeran dalam setiap rekaman serta label perannya perlu dipastikan dari arsip"
+  },
+  {
+    "physical": 43,
+    "number": "31",
+    "chars": 1792,
+    "start": "31 No. Permasalahan Solusi Tujuan dan manfaat Pengujian 5 Manfaat belum terukur. Uji LLM t"
+  },
+  {
+    "physical": 44,
+    "number": "32",
+    "chars": 2022,
+    "start": "32 BAB 4 EKSPERIMEN DAN ANALISIS Bab ini memakai laporan pengujian 2 Desember 2026 sebagai"
+  },
+  {
+    "physical": 45,
+    "number": "33",
+    "chars": 1932,
+    "start": "33 pengumpulan data pelayanan nyata. Tanggal 2 Desember 2026 adalah tanggal laporan, bukan"
+  },
+  {
+    "physical": 46,
+    "number": "34",
+    "chars": 1671,
+    "start": "34 Laporan sumber menyebut nilai p setelah koreksi Holm sebesar 0,006 sampai 0,022 untuk p"
+  },
+  {
+    "physical": 47,
+    "number": "35",
+    "chars": 1431,
+    "start": "35 Gambar 4.2 Kesalahan kata rata-rata pada transkrip audio asli Sumber Gambar 4.1 dan 4.2"
+  },
+  {
+    "physical": 48,
+    "number": "36",
+    "chars": 2114,
+    "start": "36 BAB 5 PENUTUP 5.1 Kesimpulan 1. NAWALA menyediakan rancangan dokumentasi percakapan per"
+  },
+  {
+    "physical": 49,
+    "number": "37",
+    "chars": 2146,
+    "start": "37 DAFTAR PUSTAKA [1] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehata"
+  },
+  {
+    "physical": 50,
+    "number": "38",
+    "chars": 2415,
+    "start": "38 [9] A. Zolensky et al., \"Speaker role identification in clinical conversations,\" in Pac"
+  },
+  {
+    "physical": 51,
+    "number": "39",
+    "chars": 2000,
+    "start": "39 [19] S. Chondhekar et al., “When de-noising hurts: A systematic study of speech enhance"
+  },
+  {
+    "physical": 52,
+    "number": "40",
+    "chars": 1680,
+    "start": "40 LAMPIRAN Lampiran berisi informasi yang menunjang bahasan dalam buku proyek akhir ini, "
+  },
+  {
+    "physical": 53,
+    "number": "41",
+    "chars": 953,
+    "start": "41 Tabel B.1 Kolom catatan evaluasi Kolom Isi recording_id Kode peserta, misalnya peserta "
+  }
+]

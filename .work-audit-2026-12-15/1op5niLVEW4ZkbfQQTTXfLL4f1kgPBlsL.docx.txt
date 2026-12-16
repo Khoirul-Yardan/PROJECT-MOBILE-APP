@@ -1,0 +1,158 @@
+P0: LAPORAN PROGRES PROYEK AKHIR
+P1: 
+
+P2: Progres 2
+Try and Error Sistem AI Hub
+P3: Penambahan fitur komunikasi dan hasil percobaan sistem
+P4: 
+
+P5: Khoirul Yardan
+D3 PENS Lamongan
+19 Oktober 2026
+P6: 
+
+P7: Judul Proyek Akhir
+P8: Pengembangan Aplikasi Mobile untuk Otomatisasi Dokumentasi Percakapan Perawat-Pasien sebagai Pendukung Verifikasi Diagnosis Pasien Menggunakan Speech-to-Text dan Large Language Model.
+P9: 
+P10: 1. Perkembangan dari progres sebelumnya
+P11: Pada Progres 1, pengembangan berfokus pada Bot BPJS, mulai dari hasil transkrip, ringkasan, perbandingan hasil, hingga koreksi peran pembicara. Percobaan juga dilakukan pada Chat, VPN, dan Terminal. Progres 2 melanjutkan pekerjaan tersebut dengan penambahan fitur komunikasi, riwayat gabungan, serta panel admin.
+P12: Dua fitur yang saya tambahkan adalah Papan Komunikasi dan Anamnesis Terpandu. Keduanya sebelumnya sudah saya ajukan sebagai pilihan pengembangan speech. Karena masih menunggu jawaban dosen, saya melanjutkan implementasinya secara mandiri untuk dicoba dan dibahas pada bimbingan berikutnya.
+P13: 
+P14: Arah pengembangan
+P15: Bot BPJS tetap digunakan untuk mendokumentasikan percakapan perawat–pasien. LLM membantu menyusun draf, lalu perawat memeriksa dan menyunting hasilnya dengan melihat transkrip sumber. Dokter menerima dokumentasi untuk ditinjau di luar aplikasi. Papan dan Anamnesis menjadi fitur tambahan untuk membantu pengumpulan informasi.
+P16: Pembahasan berikut menggunakan tangkapan layar asli Progres 2 dan catatan pengujian yang sudah dilakukan. Hal yang masih perlu diuji dirangkum pada bagian akhir.
+P17: 
+P18: 2. Papan Komunikasi
+P19: Papan Komunikasi dibuat agar pasien dapat menyampaikan kebutuhan melalui pilihan sentuh. Pilihan yang tersedia mencakup keluhan dan kebutuhan sehari-hari, seperti nyeri, sesak napas, haus, mual, ke toilet, atau meminta bantuan mengubah posisi.
+P20: 
+P21: Gambar 1. Pilihan kebutuhan pada Papan Komunikasi.
+P22: Setiap pilihan dapat dibacakan melalui TTS dan masuk ke catatan. Untuk nyeri, tersedia pilihan lokasi tubuh dan skala 0–10. Angka tersebut merupakan jawaban pasien. Tombol “Minta obat” menyampaikan permintaan kepada perawat; sistem tidak menentukan obat yang harus diberikan.
+P23: 
+P24: 2.1 Ruangan dan tautan pasien
+P25: Pada tab Ruangan, perawat dapat membuat label tempat tidur atau ruangan, lalu membagikan tautannya kepada pasien atau keluarga. Gambar berikut memperlihatkan keadaan sebelum dan sesudah ruangan dibuat.
+P26: 
+P27: Ruangan yang dibuat memiliki tombol Salin tautan, Bagikan, Nonaktifkan, dan Hapus. Tautan digunakan untuk membuka papan dari perangkat lain. Pengujian berikutnya perlu memastikan bahwa pilihan dari perangkat pasien masuk ke catatan perawat dan tautan tidak dapat dipakai setelah dinonaktifkan.
+P28: 
+P29: 2.2 Catatan dari pilihan pasien
+P30: Pilihan pada papan dicatat beserta waktunya. Tab Catatan menyediakan tombol untuk menyalin informasi ke anamnesis dan membuka halaman dokumentasi.
+P31: 
+P32: Gambar 4. Catatan kebutuhan pasien dari Papan Komunikasi.
+P33: Pada contoh ini terdapat catatan Ke toilet, Ubah posisi, Mual, Haus, dan Lapar. Perawat dapat meninjau kembali urutannya sebelum memakai informasi tersebut dalam dokumentasi. Catatan pilihan perlu dikonfirmasi kepada pasien apabila maksudnya belum jelas.
+P34: 
+P35: 3. Anamnesis Terpandu
+P36: Anamnesis Terpandu dibuat untuk membantu pengisian informasi awal melalui tanya jawab yang berurutan. Sistem membacakan pertanyaan menggunakan TTS, pasien menjawab dengan suara, lalu STT mengubah jawaban menjadi teks. Perawat dapat memperbaiki teks sebelum melanjutkan.
+P37: 
+P38: Alur yang sudah dibuat
+P39: Perawat mengisi kode atau inisial pasien, lalu memulai sesi. Sistem membacakan satu pertanyaan, merekam jawaban, dan menampilkan hasil STT untuk diperiksa. Setelah semua jawaban selesai, LLM menyusunnya menjadi draf yang dapat ditinjau dan disimpan.
+P40: Contoh jawaban
+P41: Sistem: “Sejak kapan keluhan itu mulai Anda rasakan?”
+Pasien simulasi: “Sejak kemarin sore.”
+Perawat memeriksa hasil teks sebelum jawaban tersebut dipakai dalam draf.
+P42: Status saat ini
+P43: Alur tersebut sudah tersedia di kode, tetapi belum ada tangkapan layar sesi Anamnesis yang selesai pada Progres 2. Pada halaman riwayat, jumlah sesi Anamnesis masih nol. Pengujian dari pertanyaan pertama sampai penyimpanan hasil masih perlu dilakukan.
+P44: Suara yang mengajukan pertanyaan pada fitur ini adalah suara sistem, bukan rekaman perawat. Hal ini perlu dibedakan dari Bot BPJS yang merekam percakapan langsung perawat–pasien.
+P45: 
+P46: 4. Dokumentasi & Riwayat
+P47: Halaman dokumentasi menggabungkan hasil Bot BPJS, Anamnesis Terpandu, dan Papan Komunikasi. Pencarian serta filter disediakan agar catatan dari masing-masing fitur lebih mudah ditemukan.
+P48: 
+P49: Gambar 5. Riwayat gabungan dari tiga fitur pada Bot Hub.
+P50: Pada gambar terdapat tujuh entri: empat dari Bot BPJS, tiga dari Papan Komunikasi, dan belum ada dari Anamnesis. Status “Siap dikirim” atau “Sudah dikirim” menunjukkan tahap pengiriman dokumentasi, bukan hasil verifikasi dokter.
+P51: 
+P52: 5. Percobaan koneksi OpenVPN
+P53: Percobaan awal pada HP gagal dan menampilkan pesan “Server menolak login”. Pengisian ulang username dan password tidak menyelesaikan masalah. Pemeriksaan berikutnya menunjukkan server terjangkau, sehingga penelusuran dilanjutkan pada log koneksi.
+P54: 
+P55: Pada uji 18 Oktober, perbedaan ditemukan pada daftar cipher klien. Laptop menawarkan AES-128-CBC yang dipilih server, sedangkan klien aplikasi belum menyertakannya. Percobaan menambah opsi ncp-disable ditolak oleh mesin OpenVPN. Setelah AES-128-CBC dimasukkan ke data-ciphers, koneksi berhasil.
+P56: Hasil ini menunjukkan bahwa pesan login pada kegagalan awal belum menjelaskan penyebab sebenarnya. Teks galat perlu diperbaiki. Pengujian yang berhasil dilakukan pada Wi-Fi yang sama dengan laptop; jaringan seluler dan kestabilan koneksi masih perlu dicoba.
+P57: 
+P58: 6. Percobaan Terminal SSH
+P59: Terminal sempat gagal dengan pesan Connection timed out. Pada percobaan tersebut, VPN ternyata sudah berhenti setelah aplikasi di-force-stop. Setelah VPN dihubungkan kembali, login SSH berhasil dan terminal menampilkan prompt server.
+P60: 
+P61: Pengujian server asli dilakukan sampai login dan munculnya prompt; belum ada perintah yang dijalankan. Dari percobaan ini, koneksi VPN perlu diperiksa terlebih dahulu sebelum menghubungkan SSH ke server di belakang tunnel. Force-stop aplikasi juga perlu dihindari ketika VPN masih dibutuhkan.
+P62: 
+P63: 7. Panel Admin
+P64: Panel Admin ditambahkan untuk mengelola akun dan memantau kondisi sistem dari halaman terpisah. Admin masuk melalui form login, kemudian dapat melihat ringkasan pengguna, sesi, segmen transkrip, event papan, dan aktivitas admin.
+P65: 
+P66: Panel telah disederhanakan agar berfokus pada akun, metadata, maintenance, pengumuman, audit, dan status layanan. Menu katalog Bot, Provider AI, serta Pengaturan generik dihapus dari panel. Pengelolaan akun juga tidak lagi memakai pilihan peran dokter atau perawat.
+P67: Catatan pengujian 18 Oktober mencakup deployment di Fly, pemeriksaan halaman melalui desktop, dan navigasi pada Chrome di HP.
+P68: 
+P69: 7.1 Akun pengguna
+P70: Halaman Akun pengguna menyediakan daftar akun, status akses, waktu pembuatan, dan login terakhir. Tombol Tambah pengguna digunakan untuk membuat akun, sedangkan Kelola membuka pengaturan akun yang dipilih.
+P71: 
+P72: Gambar 12. Daftar akun pengguna pada panel admin.
+P73: Pada daftar terdapat akun aktif dan akun yang belum terkonfirmasi. Pengelolaan di halaman ini memakai akun umum tanpa pilihan peran. Isi percakapan pasien tidak ditampilkan pada halaman akun.
+P74: 
+P75: 7.2 Data sesi Bot BPJS
+P76: Daftar Sesi Bot BPJS digunakan untuk memeriksa record sesi yang tersimpan. Informasi yang ditampilkan meliputi ID sesi, ID pemilik, status, serta waktu dibuat dan diperbarui.
+P77: 
+P78: Gambar 13. Metadata sesi Bot BPJS.
+P79: Pada gambar terdapat empat sesi dengan status siap_dikirim dan terkirim. Panel menampilkan metadata untuk penelusuran operasional; isi percakapan dan dokumentasi pasien tetap diperiksa melalui akses pemilik sesi.
+P80: 
+P81: 7.3 Data dokumentasi LLM
+P82: Halaman Dokumentasi LLM menampilkan hubungan dokumen dengan sesi, provider yang digunakan, dan waktu penyimpanan. Informasi ini membantu memeriksa apakah record hasil pengolahan sudah tersedia di database.
+P83: 
+P84: Gambar 14. Metadata dokumen hasil pengolahan LLM.
+P85: Pada contoh terdapat empat record yang mencatat provider Hermes API Server dan Gemini. Isi ringkasan tidak ditampilkan pada panel ini. Penilaian ketepatan hasil LLM perlu dilakukan dengan membandingkan draf dan transkrip sumbernya.
+P86: 
+P87: 7.4 Segmen transkrip
+P88: Halaman Segmen transkrip menampilkan ID, sesi, label pembicara, posisi waktu, dan tanggal penyimpanan. Daftar ini membantu menelusuri segmen yang terkait dengan sesi tertentu.
+P89: 
+P90: Gambar 15. Metadata segmen transkrip yang tersimpan.
+P91: Pada gambar terdapat 11 segmen dengan label pembicara “perawat”. Ketepatan label tersebut belum dapat dinilai dari metadata saja. Pemeriksaan peran pembicara perlu dilakukan dengan melihat isi transkrip dan membandingkannya dengan percakapan yang direkam.
+P92: 
+P93: 7.5 Log aktivitas pengguna
+P94: Log aktivitas menampilkan kategori, status, dan waktu aktivitas. Pada gambar terlihat catatan kategori VPN dan AI yang dapat membantu menelusuri urutan percobaan sistem.
+P95: 
+P96: Gambar 16. Log aktivitas pengguna.
+P97: Satu percobaan dapat menghasilkan beberapa catatan. Karena itu, jumlah log tidak digunakan sebagai jumlah pengujian yang berhasil; hasilnya tetap dicocokkan dengan kondisi fitur saat diuji.
+P98: 
+P99: 7.6 Maintenance
+P100: Halaman Maintenance digunakan untuk mengatur pesan pemeliharaan dan waktu berlakunya. Pengelola dapat menentukan tampilan berupa banner atau blokir pada lapisan web.
+P101: 
+P102: Gambar 17. Pengaturan pesan dan jadwal maintenance.
+P103: Tautan pasien pada Papan Komunikasi dikecualikan dari blokir maintenance. Layar native Bot BPJS dan Anamnesis juga tidak otomatis tertutup oleh overlay web. Pengujian penerapan jadwal dan tampilan pada perangkat pengguna masih perlu dilengkapi.
+P104: 
+P105: 7.7 Pengumuman
+P106: Menu Pengumuman digunakan untuk menyampaikan informasi kepada pengguna. Form penambahan memuat judul, isi, jenis pengumuman, waktu mulai dan selesai, serta pilihan aktif.
+P107: 
+P108: Pada dokumentasi ini, daftar masih kosong dan form belum diisi. Langkah berikutnya adalah mencoba menyimpan satu pengumuman uji, memeriksa kemunculannya di aplikasi, lalu memastikan pengumuman berhenti tampil sesuai jadwal atau setelah dinonaktifkan.
+P109: 
+P110: 7.8 Audit log admin
+P111: Audit log mencatat tindakan admin beserta waktu dan objek yang dikelola. Pada contoh terlihat aktivitas login serta pengelolaan akun pengguna.
+P112: 
+P113: Gambar 20. Riwayat tindakan admin.
+P114: Catatan ini digunakan untuk menelusuri perubahan operasional pada panel. Audit admin terpisah dari catatan percakapan dan proses pemeriksaan dokumentasi oleh dokter.
+P115: 
+P116: 7.9 Status layanan
+P117: Halaman Status & Setup menampilkan kondisi koneksi Supabase, web, dan relay. Halaman ini juga memeriksa keberadaan tabel yang dipakai untuk maintenance, pengumuman, dan audit admin.
+P118: 
+P119: Gambar 21. Pemeriksaan layanan dan tabel panel admin.
+P120: Saat gambar diambil, ketiga layanan menunjukkan status OK dan tabel yang diperiksa sudah tersedia. Angka waktu respons pada layar merupakan hasil pemeriksaan saat itu. Komentar SQL yang masih menyebut katalog lama belum mengikuti penyederhanaan menu panel.
+P121: 
+P122: 8. Hasil sementara dan pekerjaan berikutnya
+P123: Progres 2 sudah mencakup Papan Komunikasi, alur Anamnesis Terpandu, riwayat gabungan, dan panel admin. Percobaan OpenVPN pada server asli berhasil setelah penyesuaian cipher. Terminal SSH juga berhasil login melalui VPN sampai menampilkan prompt.
+P124: Pekerjaan yang paling perlu dilanjutkan adalah pengujian satu sesi Anamnesis secara lengkap dan pengiriman pilihan papan dari perangkat pasien ke perawat. Untuk Bot BPJS, hasil STT dan draf LLM perlu dibandingkan menggunakan rekaman serta transkrip acuan yang sama.
+P125: 
+P126: Catatan untuk evaluasi
+P127: Pengujian speech memakai skenario fiktif. Keluaran STT sebelum koreksi disimpan agar dapat dibandingkan dengan hasil setelah pengolahan LLM. Pertanyaan TTS pada Anamnesis dicatat sebagai suara sistem, sehingga tidak tercampur dengan rekaman perawat pada pengujian Bot BPJS.
+P128: Bahan penyusunan
+P129: Laporan menggunakan gambar dalam folder Dokumentasi/Progres 2, dokumen pengajuan pemilihan speech, catatan percobaan VPN dan Terminal tanggal 18 Oktober, serta catatan pengembangan dan pengujian panel admin. Dokumen “Dokumentasi macam speech perawat dan pasien” digunakan sebagai acuan pembahasan jenis komunikasi.
+P130: 
+P131: Link Github : https://github.com/Khoirul-Yardan/PROJECT-MOBILE-APP
+T0: Bagian | Perkembangan | Papan Komunikasi | Pilihan kebutuhan pasien, suara dari pilihan, catatan, serta tautan ruangan. | Anamnesis Terpandu | Pertanyaan dibacakan sistem; jawaban suara diubah menjadi teks dan diperiksa sebelum dibuat draf. | Dokumentasi & Riwayat | Data Bot BPJS, Anamnesis, dan Papan dapat dicari dari satu halaman. | VPN dan Terminal | Percobaan menggunakan server asli, penelusuran kegagalan koneksi, dan hasil setelah perbaikan. | Panel Admin | Pengelolaan akun, pemantauan metadata, maintenance, pengumuman, dan status layanan.
+T1: 
+Gambar 2. Tab Ruangan sebelum ada ruangan. | 
+Gambar 3. Ruangan yang sudah dibuat beserta pilihan pengelolaannya.
+T2: Urutan | Informasi yang ditanyakan | 1 | Keluhan utama yang sedang dirasakan. | 2 | Waktu mulai atau durasi keluhan. | 3 | Lokasi keluhan dan tingkat beratnya. | 4 | Riwayat penyakit sebelumnya. | 5 | Alergi obat atau makanan. | 6 | Obat yang sedang rutin digunakan. | 7 | Keluhan lain yang ingin disampaikan.
+T3: 
+Gambar 6. Kegagalan koneksi pada percobaan awal. | 
+Gambar 7. VPN terhubung setelah penyesuaian cipher.
+T4: 
+Gambar 8. Koneksi SSH mengalami timeout saat VPN tidak aktif. | 
+Gambar 9. Terminal berhasil membuka shell server melalui VPN.
+T5: 
+Gambar 10. Form login Panel Admin. | 
+Gambar 11. Dashboard dan ringkasan data sistem.
+T6: 
+Gambar 18. Daftar pengumuman sebelum ada data. | 
+Gambar 19. Form penambahan pengumuman.
+T7: Pekerjaan | Yang perlu diperiksa | Bimbingan pemilihan speech | Membahas Papan Komunikasi dan Anamnesis Terpandu yang ditambahkan sambil menunggu jawaban pengajuan sebelumnya. | Anamnesis lengkap | Pertanyaan terdengar, jawaban STT dapat dikoreksi, draf tersimpan, dan sesi muncul kembali di riwayat. | Papan dua perangkat | Suara sesuai pilihan, catatan diterima pemilik ruangan, serta tautan nonaktif ditolak. | Evaluasi Bot BPJS | WER, kelengkapan, kesesuaian isi, factual consistency, dan waktu proses pada STT saja dibanding STT + LLM. | VPN dan Terminal | Perbaikan pesan galat, koneksi melalui jaringan seluler, dan kestabilan tunnel. | Maintenance/pengumuman | Penerapan jadwal dan perubahan tampilan pada perangkat pengguna.

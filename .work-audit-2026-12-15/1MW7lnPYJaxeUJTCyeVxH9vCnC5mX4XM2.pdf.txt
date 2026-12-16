@@ -1,0 +1,528 @@
+
+PAGE 1
+Pengujian 20 Peserta: Alasan, Hasil, dan Jalur Penelitian
+Pengembangan Aplikasi Mobile untuk Otomatisasi Dokumentasi Percakapan Perawat-Pasien sebagai Pendukung Verifikasi
+Diagnosis Pasien Menggunakan Speech-to-Text dan Large Language Model · 2 Desember 2026
+20 orang
+peserta berbeda, satu skenario
+masing-masing
+LLM terbaik
+lebih baik dari keempat metode
+koreksi lain (p Holm 0,006 sampai
+0,022)
+2 jalur utama
+penelitian: Fuzzy dan LLM; LLM
+dengan semua metode
+Isi: 1 Latar · 2 Mengapa 20 orang · 3 Cara pengujian · 4 Peserta dan dB · 5 Hasil 20 orang · 6 Jalur penelitian · Lampiran
+1. Latar belakang dan tujuan
+Pengamatan. Pada pengamatan awal penulis, sebagian perawat masih menulis catatan dengan tangan setelah
+selesai bertanya kepada pasien (belum menjadi data penelitian; akan dikonfirmasi lewat observasi di rumah sakit studi
+kasus). Gagasan: percakapan direkam sebagai audio, lalu aplikasi menyusun catatan yang sudah siap seperti catatan
+asli perawat; perawat tinggal memeriksa dan menyunting, sehingga alur pemeriksaan lebih cepat.
+Dasar. Dokumentasi memakan 35,3% waktu praktik perawat di 36 rumah sakit (Hendrich dkk., 2008). Pengenalan suara
+dapat membantu, tetapi hasilnya beragam (Blackley dkk., 2019; Sasseville dkk., 2025). Penelitian umumnya memakai
+percakapan dokter dan pasien berbahasa Inggris (Tran dkk., 2022); untuk bahasa Indonesia masih sangat sedikit (studi
+ePuskesmas, 2024). Satu negasi atau angka yang salah dengar bisa membalik makna (Ellis dkk., 2026), sehingga yang
+diuji adalah metode koreksi mana yang paling baik memperbaiki transkrip.
+Kontribusi. (1) Aplikasi dokumentasi otomatis dari audio untuk perawat berbahasa Indonesia, tanpa diagnosis oleh AI
+dan dengan transkrip asli tetap terlihat. (2) Perbandingan metode koreksi pada transkrip yang sama dengan banyak
+orang berbeda. (3) Temuan metode koreksi yang unggul pada STT modern. Ini bukan klaim pertama menggabungkan
+STT dan LLM; kontribusinya adalah evaluasi pada tugas, bahasa, dan pengguna tertentu.
+2. Mengapa pengujian diubah dari 1 orang 3 skenario menjadi 20 orang
+
+
+PAGE 2
+Dulu. Satu orang membawakan tiga skenario, dan metode koreksi disetel pada data yang sama atau tumpang tindih. Di
+bawah ini alasan mengapa diganti menjadi 20 orang.
+Mengapa kurang cocok. Penelitian kesehatan umumnya memakai banyak rekaman dari banyak orang: 36
+percakapan (Tran dkk., 2022), 500 rekaman medis pada sembilan kondisi derau (Chondhekar dkk., 2025), 99 dialog
+darurat dengan lima tingkat kebisingan (Moser dkk., 2025). Alasannya, ucapan dari satu orang saling terkait sehingga
+hasilnya hanya mewakili satu suara (Liu & Peng, 2019), dan pengujian yang baik memisahkan pembicara antara data
+belajar dan data uji; bila tidak, skor terlalu bagus (Liu dkk., 2023; EMO-SUPERB, 2024; WAXAL, 2026).
+Mengapa 20 orang dan desibel. Banyak penelitian melaporkan kebisingan dalam dB atau SNR: Moser dkk. memakai
+lima tingkat SNR, Chondhekar dkk. mencatat kebisingan rumah sakit sering melebihi 40 dB anjuran WHO, dan studi
+bahasa Sunda dan Jawa menemukan word error naik saat SNR turun (ASR Under Noise, 2025). Satu orang tidak bisa
+menunjukkan pengaruh dB pada banyak suara, maka dipakai 20 orang berbeda (10 remaja, 10 dewasa; perempuan
+dan laki-laki seimbang), satu skenario apa adanya, dengan dB tercatat per orang. Dua puluh cukup untuk hasil
+awal karena perekaman manusia dengan persetujuan memakan waktu; selisih kecil memerlukan lebih banyak
+pembicara (Fairness Benchmarking ASR, 2026).
+“Dibekukan” = pengaturan metode dikunci sebelum diuji. Daftar kata, ambang kemiripan, dan contoh untuk LLM
+ditetapkan dari data lama, lalu tidak diubah setelah hasil 20 orang terlihat. Ibaratnya ujian: soal tidak boleh dilihat saat belajar;
+bila metode disetel sambil melihat soal, nilainya tampak bagus tetapi tidak jujur (Raschka, 2018).
+Mengapa sesama metode koreksi. STT mentah lawan STT dengan LLM seperti membandingkan benang dengan kain
+jadi: yang satu belum diolah, yang lain sudah. Yang sebanding adalah sesama metode koreksi pada transkrip STT yang
+sama; STT tanpa koreksi hanya titik acuan.
+3. Cara pengujian
+Metode
+Cara kerja
+Regex
+Mengganti pola salah ketik yang ditulis sebagai aturan (mis. huruf yang berulang).
+Exact
+Mengganti kata salah menjadi benar bila persis ada pada daftar pasangan salah dan benar.
+CSC
+Memilih kata terdekat yang paling masuk akal menurut konteks kalimat (versi sederhana).
+Fuzzy
+Mengganti kata yang mirip istilah medis pada daftar, berdasarkan kemiripan huruf.
+LLM
+Model bahasa (Gemini) yang diminta hanya membetulkan salah dengar, tanpa menambah isi.
+STT: AssemblyAI dengan pengaturan seperti di aplikasi (bahasa Indonesia, 2 pembicara). Word error rate (WER):
+persentase kata yang salah, hilang, atau tersisip terhadap transkrip acuan; makin kecil makin baik.
+Dibekukan: metode dilatih dari 60 transkrip data lama, skenario yang sama dikeluarkan, lalu diuji pada 20 orang.
+LLM dijalankan 3 kali per peserta dan dirata-rata.
+Statistik: LLM dibandingkan dengan tiap metode lain pada peserta yang sama (bootstrap berpasangan untuk
+rentang 95%, uji Wilcoxon, koreksi Holm untuk empat perbandingan; Holm, 1979; Wilcoxon, 1945).
+
+
+PAGE 3
+4. Peserta dan tingkat dB
+Apa arti angka dB? Kebisingan latar adalah kerasnya bunyi sekitar saat audio diambil. Kejernihan suara (SNR)
+adalah selisih kerasnya suara percakapan dengan derau: SNR 33 dB berarti suara percakapan 33 dB lebih keras daripada
+derau, setara audio yang direkam di ruangan tertutup yang sunyi. Makin besar SNR makin jernih; selisih 10 dB
+terdengar kira-kira dua kali lebih keras. Tabel berikut mengaitkan angka dengan suasana sehari-hari, memakai 12 audio
+yang kebisingannya diketahui sebagai acuan.
+Kebisingan
+latar
+Setara dengan suasana sehari-hari
+Kejernihan suara (SNR)
+terukur pada audio acuan
+Artinya untuk transkrip
+35 dB
+Ruangan tertutup yang sunyi: kamar tidur
+malam hari, perpustakaan
+31–33 dB
+Suara percakapan jauh lebih keras
+daripada derau; sangat jernih
+50 dB
+Ruangan tertutup dengan AC atau kipas
+berdengung, hujan rintik, kantor yang tenang
+18–19 dB
+Derau terdengar, tetapi percakapan
+masih jelas
+60 dB
+Lingkungan ramai: warung kopi, ruang
+tunggu, percakapan biasa di sekitar
+12–13 dB
+Derau cukup mengganggu; suara
+pasien dapat tenggelam
+Angka di dalam lingkaran adalah nomor peserta pada tabel berikut; warna menunjukkan kelompok.
+No
+Kelompok
+Topik dialog
+Durasi
+Kebisingan latar
+Kejernihan suara (SNR)
+1
+Remaja
+perempuan
+Nyeri haid
+89,3 dtk
+setara 50 sampai 60 dB: antara ruangan ber-
+AC dan lingkungan ramai *
+16,1 dB: derau cukup terasa
+2
+Remaja
+perempuan
+Demam
+76,2 dtk
+setara 50 sampai 60 dB: antara ruangan ber-
+AC dan lingkungan ramai *
+14,6 dB: derau cukup terasa
+3
+Remaja
+perempuan
+Diare
+59,0 dtk
+setara 50 dB: ruangan tertutup dengan AC
+atau kipas *
+17,0 dB: derau terdengar,
+percakapan jelas
+4
+Remaja
+perempuan
+Cemas ujian
+82,0 dtk
+setara 50 dB: ruangan tertutup dengan AC
+atau kipas *
+17,2 dB: derau terdengar,
+percakapan jelas
+5
+Remaja
+perempuan
+Batuk
+berdahak
+66,7 dtk
+setara 50 sampai 60 dB: antara ruangan ber-
+AC dan lingkungan ramai *
+16,7 dB: derau cukup terasa
+6
+Remaja laki-laki
+Batuk
+52,1 dtk
+setara 50 sampai 60 dB: antara ruangan ber-
+AC dan lingkungan ramai *
+14,4 dB: derau cukup terasa
+7
+Remaja laki-laki
+Nyeri perut
+104,4
+dtk
+35 dB: ruangan tertutup yang sunyi
+31,6 dB: sangat jernih
+8
+Remaja laki-laki
+Obat dan
+rokok
+106,1
+dtk
+50 dB: ruangan tertutup dengan AC atau kipas
+18,9 dB: derau terdengar,
+percakapan jelas
+9
+Remaja laki-laki
+Menarik diri
+89,2 dtk
+60 dB: lingkungan ramai (warung kopi)
+12,6 dB: derau mengganggu
+10
+Remaja laki-laki
+Jatuh dan
+cedera
+102,8
+dtk
+50 dB: ruangan tertutup dengan AC atau kipas
+18,8 dB: derau terdengar,
+percakapan jelas
+
+
+PAGE 4
+No
+Kelompok
+Topik dialog
+Durasi
+Kebisingan latar
+Kejernihan suara (SNR)
+11
+Dewasa
+perempuan
+Mual saat
+hamil
+74,9 dtk
+setara 50 sampai 60 dB: antara ruangan ber-
+AC dan lingkungan ramai *
+16,0 dB: derau cukup terasa
+12
+Dewasa
+perempuan
+Sulit tidur
+68,0 dtk
+60 dB: lingkungan ramai (warung kopi)
+12,9 dB: derau mengganggu
+13
+Dewasa
+perempuan
+Nyeri lutut
+59,4 dtk
+35 dB: ruangan tertutup yang sunyi
+31,8 dB: sangat jernih
+14
+Dewasa
+perempuan
+Mudah lelah
+58,3 dtk
+50 dB: ruangan tertutup dengan AC atau kipas
+19,4 dB: derau terdengar,
+percakapan jelas
+15
+Dewasa
+perempuan
+Kontrol gula
+darah
+63,6 dtk
+60 dB: lingkungan ramai (warung kopi)
+12,6 dB: derau mengganggu
+16
+Dewasa laki-laki
+Batuk
+104,4
+dtk
+setara 35 sampai 50 dB: antara ruangan sunyi
+dan ruangan ber-AC *
+25,2 dB: jernih
+17
+Dewasa laki-laki
+Nyeri perut
+110,0
+dtk
+35 dB: ruangan tertutup yang sunyi
+31,2 dB: sangat jernih
+18
+Dewasa laki-laki
+Obat dan
+rokok
+111,6
+dtk
+50 dB: ruangan tertutup dengan AC atau kipas
+17,9 dB: derau terdengar,
+percakapan jelas
+19
+Dewasa laki-laki
+Menarik diri
+102,6
+dtk
+60 dB: lingkungan ramai (warung kopi)
+12,2 dB: derau mengganggu
+20
+Dewasa laki-laki
+Jatuh dan
+cedera
+110,0
+dtk
+35 dB: ruangan tertutup yang sunyi
+33,1 dB: sangat jernih
+* Rekaman langsung: kebisingan latar tidak diukur dengan alat, jadi yang tertulis adalah padanan dari SNR terhadap 12
+audio acuan; itu bukan ukuran kerasnya bunyi di ruangan aslinya.
+
+
+PAGE 5
+5. Hasil 20 orang: audio asli sampai setelah praproses
+Dua puluh orang diuji dengan audio asli (apa adanya), lalu dibandingkan dengan audio setelah praproses peredam
+derau.
+Audio asli: word error STT 9,5%. Dari lima metode koreksi, LLM paling baik (7,7%) dan lebih baik dari keempat
+metode lain (p Holm 0,006 sampai 0,022); metode lain hampir sama dengan tanpa koreksi, dan Exact paling buruk
+(10,2%).
+Setelah praproses: kejernihan suara naik dari 19,5 menjadi 26,9 dB, tetapi word error STT tidak berubah berarti
+(9,5% menjadi 9,9%).
+
+
+PAGE 6
+6. Jalur penelitian dari hasil tersebut
+Semua jalur membandingkan sesama metode koreksi dalam lingkup STT; STT tanpa koreksi hanya titik acuan.
+Jalur lain yang juga baik: (3) tahan terhadap kebisingan: metode koreksi mana yang tetap baik saat SNR turun
+(Moser dkk., 2025; Beyond WER, 2026); (4) kata klinis penting: metode mana yang paling menjaga negasi, angka, dan
+istilah medis (Ellis dkk., 2026). Pada data ini pola dB dengan word error belum jelas (korelasi -0,18), dan dari 202 kata
+penting tidak ada yang dirusak oleh metode koreksi apa pun.
+Rujukan
+1. Hendrich, A., dkk. (2008). A 36-hospital time and motion study. The Permanente Journal, 12(3), 25–34.
+2. Blackley, S. V., dkk. (2019). Speech recognition for clinical documentation from 1990 to 2018. JAMIA, 26(4), 324–338.
+3. Sasseville, M., dkk. (2025). The impact of AI scribes on streamlining clinical documentation. Healthcare, 13(12), 1447.
+4. Tran, B. D., dkk. (2022). Automatic speech recognition performance for digital scribe: four engines on 36 primary care conversations.
+AMIA Annual Symposium, 1072–1080.
+5. Ellis, Z., dkk. (2026). WER is unaware: assessing how ASR errors distort clinical understanding in patient facing dialogue.
+arXiv:2511.16544.
+6. Studi ePuskesmas (2024). Using LLM for real-time transcription and summarization of doctor-patient interactions into ePuskesmas in
+Indonesia. arXiv:2409.17054.
+7. Naderi, M., dkk. (2024). Towards interfacing large language models with ASR systems using confidence measures and prompting.
+arXiv:2407.21414.
+8. Moser dkk. (2025). Evaluasi enam sistem STT pada 99 dialog darurat medis dengan empat jenis derau dan lima tingkat SNR.
+PMC12628192.
+9. Chondhekar, S., dkk. (2025). When de-noising hurts: a systematic study of speech enhancement effects on modern medical ASR
+systems. arXiv:2512.17562.
+
+
+PAGE 7
+10. ASR Under Noise (2025). Exploring robustness for Sundanese and Javanese. arXiv:2509.25878.
+11. Beyond WER (2026). A paired acoustic stress test for ambient clinical scribes. arXiv:2606.05909.
+12. Liu, Z., & Peng, F. (2019). Statistical testing on ASR performance via blockwise bootstrap. arXiv:1912.09508.
+13. Liu, Z., Spence, J., & Prud'hommeaux, E. (2023). Investigating data partitioning strategies for crosslinguistic low-resource ASR
+evaluation. EACL.
+14. EMO-SUPERB (2024). An in-depth look at speech emotion recognition. arXiv:2402.13018.
+15. WAXAL (2026). A large-scale multilingual African language speech corpus. arXiv:2602.02734.
+16. Raschka, S. (2018). Model evaluation, model selection, and algorithm selection in machine learning. arXiv:1811.12808.
+17. Fairness Benchmarking ASR (2026). Responsible benchmarking of fairness for automatic speech recognition. arXiv:2605.10615.
+18. PMF-CEC (2025). Phoneme-augmented multimodal fusion for context-aware ASR error correction. arXiv:2506.11064.
+19. Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65–70.
+20. Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80–83.
+
+
+PAGE 8
+Lampiran. Hasil per peserta (word error %)
+No
+Topik
+SNR (dB)
+Tanpa koreksi
+Regex
+Exact
+CSC
+Fuzzy
+LLM
+1
+Nyeri haid
+16,1
+11,9
+11,9
+12,5
+11,9
+11,9
+11,3
+2
+Demam
+14,6
+9,6
+9,6
+12,2
+9,6
+10,9
+9,6
+3
+Diare
+17,0
+10,4
+10,4
+13,2
+10,4
+11,1
+13,0
+4
+Cemas ujian
+17,2
+3,8
+4,9
+5,5
+3,8
+4,4
+6,6
+5
+Batuk berdahak
+16,7
+5,7
+5,7
+6,4
+5,7
+6,4
+3,6
+6
+Batuk
+14,4
+23,3
+23,3
+23,3
+23,3
+23,3
+17,8
+7
+Nyeri perut
+31,6
+0,6
+1,7
+0,6
+0,6
+0,6
+0,6
+8
+Obat dan rokok
+18,9
+6,3
+6,9
+6,3
+6,3
+5,7
+2,9
+9
+Menarik diri
+12,6
+0,0
+0,0
+0,0
+0,6
+0,0
+0,0
+10
+Jatuh dan cedera
+18,8
+8,3
+8,3
+8,3
+8,3
+8,3
+1,8
+11
+Mual saat hamil
+16,0
+4,9
+4,9
+4,9
+4,9
+5,5
+7,9
+12
+Sulit tidur
+12,9
+17,4
+17,4
+19,3
+17,4
+17,4
+14,1
+13
+Nyeri lutut
+31,8
+9,0
+9,0
+11,0
+9,0
+9,0
+6,0
+14
+Mudah lelah
+19,4
+6,5
+6,5
+8,7
+6,5
+8,7
+7,6
+15
+Kontrol gula darah
+12,6
+23,6
+23,6
+23,6
+23,6
+23,6
+17,9
+16
+Batuk
+25,2
+29,8
+29,8
+29,8
+29,8
+28,8
+24,2
+17
+Nyeri perut
+31,2
+3,0
+3,0
+3,0
+3,0
+2,0
+1,0
+18
+Obat dan rokok
+17,9
+4,5
+4,5
+4,5
+4,5
+4,5
+3,0
+19
+Menarik diri
+12,2
+4,9
+4,9
+4,9
+4,9
+4,9
+2,7
+20
+Jatuh dan cedera
+33,1
+5,5
+5,5
+5,5
+5,5
+5,5
+2,2
+Hijau = word error turun (membaik), merah = naik (memburuk), abu-abu = sama. LLM: rata-rata 3 kali jalan.

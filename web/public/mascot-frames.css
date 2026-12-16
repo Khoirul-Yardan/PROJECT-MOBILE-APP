@@ -1,0 +1,32 @@
+/* Render complete cells directly from the supplied sheet, preserving hands, robot and effects.
+   Source is unchanged: 2688x1512; cell viewports 212x240, excluding labels and grid borders. */
+.nw-guide-sprite {
+  background-image:url('assets/nawala-mascot-source.jpg');
+  background-size:1267.924528% 630%;
+  background-position:2.059774% 13.836478%;
+  height:auto; aspect-ratio:212 / 240; border-radius:12px;
+  filter:none; animation:nw-guide-frames 1.8s steps(1,end) infinite;
+}
+.nw-guide-sprite[data-anim="menyapa"] { background-position-y:13.836478%; }
+.nw-guide-sprite[data-anim="menunjuk"] { background-position-y:41.116352%; }
+.nw-guide-sprite[data-anim="berhasil"] { background-position-y:68.474843%; }
+.nw-guide-sprite[data-anim="berpikir"] { background-position-y:95.676101%; }
+.nw-tut-layer.is-motion-paused .nw-guide-sprite { background-position-x:2.059774%; }
+.nw-guide-shadow { display:none; }
+@keyframes nw-guide-frames {
+  0.0000% { background-position-x:2.059774%; }
+  8.3333% { background-position-x:10.783522%; }
+  16.6667% { background-position-x:19.466882%; }
+  25.0000% { background-position-x:28.190630%; }
+  33.3333% { background-position-x:36.914378%; }
+  41.6667% { background-position-x:45.597738%; }
+  50.0000% { background-position-x:54.321486%; }
+  58.3333% { background-position-x:63.045234%; }
+  66.6667% { background-position-x:71.768982%; }
+  75.0000% { background-position-x:80.492730%; }
+  83.3333% { background-position-x:89.216478%; }
+  91.6667%, 100% { background-position-x:97.940226%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nw-guide-sprite { animation:none !important; background-position-x:2.059774%; }
+}

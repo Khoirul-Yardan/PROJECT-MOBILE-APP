@@ -7,6 +7,7 @@ import { loadState, saveState, flatten, activeProfile, profileSummary } from '..
 
 export default async function render(root) {
   let connected = false;
+  let live = null;
   // Banyak profil VPN (lihat vpn_profiles.js): `state` = semua profil + yang
   // aktif; `config` = profil aktif yang sudah diratakan, yaitu persis yang
   // dibaca tunnel native saat "Hubungkan".
@@ -18,6 +19,7 @@ export default async function render(root) {
   // tapping Hubungkan again fights the live connection.
   try {
     const st = Native.attached ? await Native.vpnState() : null;
+    live = st;
     if (st && st.connected) {
       connected = true;
       connectedSince = new Date();
@@ -28,7 +30,7 @@ export default async function render(root) {
 
   const el = h(`
     <div class="page vpn-page">
-      <div class="topbar"><h1>Koneksi VPN</h1></div>
+      <div class="topbar"><h1>VPN &amp; SSH</h1></div>
       <div class="vpn-hero">
         <div id="status-circle" role="status" aria-live="polite">
           <span id="status-icon" aria-hidden="true">${uiIcon('shield')}</span>
@@ -61,6 +63,8 @@ export default async function render(root) {
       </div>
       <button id="connect-btn" class="btn btn-primary vpn-connect">Hubungkan VPN</button>
       <p id="vpn-note" class="muted small vpn-note"></p>
+      <button type="button" id="open-ssh" class="btn btn-outline" style="width:100%;">Buka Terminal SSH</button>
+      <p class="muted small">VPN dapat digunakan tanpa SSH. SSH membuka shell ke satu server; jika server privat, hubungkan VPN yang sesuai terlebih dahulu.</p>
     </div>
   `);
   root.appendChild(el);
@@ -73,6 +77,11 @@ export default async function render(root) {
   const serverText = el.querySelector('#server-text');
 
   const noteEl = el.querySelector('#vpn-note');
+  const openSsh = async () => {
+    if (!Native.attached) { toast('Terminal SSH tersedia di aplikasi Android. Browser hanya pratinjau.'); return; }
+    await Native.openTerminal(config?.protocol === 'SSH' ? { profileId: config.id } : {});
+  };
+  el.querySelector('#open-ssh').onclick = openSsh;
 
   function updateNote() {
     if (!Native.attached) {
@@ -91,9 +100,9 @@ export default async function render(root) {
       return;
     }
     if (config.protocol === 'WireGuard' || config.protocol === 'OpenVPN') {
-      noteEl.textContent = `${config.protocol} membuka tunnel jaringan asli di HP — trafik benar-benar dialihkan lewat server ini saat Connect.`;
+      noteEl.textContent = `${config.protocol} dapat dipakai untuk aplikasi lain di HP. Trafik yang lewat VPN mengikuti rute profil/server; status terhubung belum membuktikan akses internet atau DNS berhasil.`;
     } else {
-      noteEl.textContent = `${config.protocol} baru tersimpan sebagai konfigurasi — tunnel jaringan asli untuk ${config.protocol} belum tersedia, jadi Connect belum benar-benar mengalihkan trafik.`;
+      noteEl.textContent = 'SSH membuka terminal ke satu server, bukan VPN untuk seluruh aplikasi. Gunakan tombol Buka Terminal SSH untuk memulai sesi.';
     }
   }
 
@@ -108,14 +117,15 @@ export default async function render(root) {
     icon.innerHTML = uiIcon(connected ? 'lock' : 'shield');
     text.textContent = connected ? 'Terhubung' : 'Belum terhubung';
     circle.classList.toggle('is-connected', connected);
-    btn.textContent = connected ? 'Putuskan koneksi' : 'Hubungkan VPN';
+    btn.textContent = connected ? 'Putuskan koneksi' : config?.protocol === 'SSH' ? 'Buka Terminal SSH' : 'Hubungkan VPN';
     const label = serverLabel(config);
     serverText.textContent = label
       ? `${config.name || config.protocol} · ${config.protocol}`
       : 'Belum ada server — ketuk untuk menambah';
     renderProfiles();
-    el.querySelector('#stat-host').textContent = connected ? label || '—' : '—';
-    el.querySelector('#stat-protocol').textContent = config?.protocol || '—';
+    if (connected && live?.name) serverText.textContent = `${live.name} · ${live.protocol}`;
+    el.querySelector('#stat-host').textContent = connected ? live?.server || label || '—' : '—';
+    el.querySelector('#stat-protocol').textContent = connected ? live?.protocol || config?.protocol || '—' : config?.protocol || '—';
     el.querySelector('#stat-since').textContent =
       connected && connectedSince
         ? connectedSince.toTimeString().slice(0, 5)
@@ -180,8 +190,9 @@ export default async function render(root) {
   }
 
   btn.onclick = async () => {
+    if (!connected && config?.protocol === 'SSH') { await openSsh(); return; }
     if (!connected && !config) {
-      toast('No VPN server configured yet — add one first.');
+      toast('Belum ada server VPN. Tambahkan profil terlebih dahulu.');
       navigate('/vpn-config');
       return;
     }
@@ -195,10 +206,15 @@ export default async function render(root) {
     let result;
     try {
       result = connected ? await Native.vpnDisconnect() : await Native.vpnConnect();
+    } catch {
+      toast('Koneksi belum dapat dipastikan. Periksa status VPN dan coba lagi.');
+      return;
     } finally {
       btn.disabled = false;
+      refresh();
     }
     connected = !!(result && result.connected);
+    live = result;
     connectedSince = connected ? new Date() : null;
     if (result && result.message) {
       toast(result.message);
@@ -214,10 +230,29 @@ export default async function render(root) {
     refresh();
   };
 
-  Native.on('vpn_status', (payload) => {
+  const off = Native.on('vpn_status', (payload) => {
+    live = payload;
     connected = !!payload?.connected;
+    connectedSince = connected ? (connectedSince || new Date()) : null;
     refresh();
   });
 
   refresh();
+  let checking = false;
+  let disposed = false;
+  const timer = setInterval(async () => {
+    if (!Native.attached || checking || btn.disabled || document.hidden) return;
+    checking = true;
+    try {
+      const status = await Native.vpnState();
+      if (disposed || !status || status.unknown) return;
+      live = status;
+      connected = status.connected === true;
+      connectedSince = connected ? (connectedSince || new Date()) : null;
+      refresh();
+    } catch {
+      // A transient bridge failure leaves the last known status intact until the next poll.
+    } finally { checking = false; }
+  }, 5000);
+  return { dispose() { disposed = true; clearInterval(timer); off(); } };
 }

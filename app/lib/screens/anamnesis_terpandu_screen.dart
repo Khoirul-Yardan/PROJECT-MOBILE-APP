@@ -14,7 +14,16 @@ import '../services/bpjs_service.dart';
 import '../services/assemblyai_service.dart';
 import '../services/web_hub_config.dart';
 
-enum _Stage { intro, asking, recording, transcribing, confirm, drafting, review, denied }
+enum _Stage {
+  intro,
+  asking,
+  recording,
+  transcribing,
+  confirm,
+  drafting,
+  review,
+  denied,
+}
 
 class _Question {
   const _Question(this.field, this.text);
@@ -41,11 +50,20 @@ const _fieldLabels = <String, String>{
 const _questions = <_Question>[
   _Question('keluhan_utama', 'Apa keluhan utama yang Anda rasakan saat ini?'),
   _Question('durasi_gejala', 'Sejak kapan keluhan itu mulai Anda rasakan?'),
-  _Question('lokasi_dan_berat', 'Di bagian tubuh mana keluhan itu terasa, dan seberapa berat dari nol sampai sepuluh?'),
-  _Question('riwayat_penyakit', 'Apakah Anda punya riwayat penyakit sebelumnya, misalnya darah tinggi, kencing manis, atau sakit jantung?'),
+  _Question(
+    'lokasi_dan_berat',
+    'Di bagian tubuh mana keluhan itu terasa, dan seberapa berat dari nol sampai sepuluh?',
+  ),
+  _Question(
+    'riwayat_penyakit',
+    'Apakah Anda punya riwayat penyakit sebelumnya, misalnya darah tinggi, kencing manis, atau sakit jantung?',
+  ),
   _Question('alergi', 'Apakah Anda punya alergi terhadap obat atau makanan?'),
   _Question('obat_rutin', 'Obat apa yang sedang rutin Anda minum?'),
-  _Question('keluhan_lain', 'Apakah ada keluhan lain yang ingin Anda sampaikan?'),
+  _Question(
+    'keluhan_lain',
+    'Apakah ada keluhan lain yang ingin Anda sampaikan?',
+  ),
 ];
 
 /// Guided anamnesis: the app asks (TTS), the patient answers by voice (STT),
@@ -60,7 +78,8 @@ const _questions = <_Question>[
 class AnamnesisTerpanduScreen extends StatefulWidget {
   const AnamnesisTerpanduScreen({super.key});
   @override
-  State<AnamnesisTerpanduScreen> createState() => _AnamnesisTerpanduScreenState();
+  State<AnamnesisTerpanduScreen> createState() =>
+      _AnamnesisTerpanduScreenState();
 }
 
 class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
@@ -170,9 +189,13 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
   Future<void> _startRecording() async {
     await _tts.stop();
     final dir = await getTemporaryDirectory();
-    final path = '${dir.path}/anamnesis_${DateTime.now().millisecondsSinceEpoch}.m4a';
+    final path =
+        '${dir.path}/anamnesis_${DateTime.now().millisecondsSinceEpoch}.m4a';
     try {
-      await _recorder.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: path);
+      await _recorder.start(
+        const RecordConfig(encoder: AudioEncoder.aacLc),
+        path: path,
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -198,6 +221,7 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
   Future<void> _stopAndTranscribe() async {
     _elapsedTimer?.cancel();
     final stopped = await _recorder.stop();
+    if (!mounted) return;
     setState(() => _stage = _Stage.transcribing);
     final audioPath = stopped ?? _recordingPath;
     if (audioPath == null || !await File(audioPath).exists()) {
@@ -210,12 +234,15 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
     }
     try {
       final stt = await _transcribe(File(audioPath));
+      if (!mounted) return;
       _answerCtrl.text = stt.plainText.trim();
       _pendingRaw = stt.plainText.trim();
       _pendingVoice = true;
       if (!mounted) return;
       setState(() {
-        _errorMessage = stt.plainText.trim().isEmpty ? 'Tidak ada ucapan terdengar. Ulangi atau ketik jawabannya.' : null;
+        _errorMessage = stt.plainText.trim().isEmpty
+            ? 'Tidak ada ucapan terdengar. Ulangi atau ketik jawabannya.'
+            : null;
         _stage = _Stage.confirm;
       });
     } catch (e) {
@@ -224,7 +251,9 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       _pendingRaw = '';
       _pendingVoice = false;
       setState(() {
-        _errorMessage = e is _NoKey ? 'Butuh kunci API AssemblyAI untuk mengenali suara. Ketik jawabannya atau coba lagi.' : 'Pengenalan suara gagal: $e';
+        _errorMessage = e is _NoKey
+            ? 'Butuh kunci API AssemblyAI untuk mengenali suara. Ketik jawabannya atau coba lagi.'
+            : 'Pengenalan suara gagal: $e';
         _stage = _Stage.confirm;
       });
     } finally {
@@ -240,7 +269,10 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
   /// the stored fallback.
   Future<SttResult> _transcribe(File file) async {
     try {
-      return await AssemblyAiService.transcribeWithDiarization(file, relayBaseUrl: WebHubConfig.baseUrl);
+      return await AssemblyAiService.transcribeWithDiarization(
+        file,
+        relayBaseUrl: WebHubConfig.baseUrl,
+      );
     } on AssemblyAiRelayNotConfiguredException {
       final apiKey = await AssemblyAiConfigService.load();
       if (apiKey == null || apiKey.isEmpty) throw _NoKey();
@@ -289,8 +321,16 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
     var offset = 0;
     for (var i = 0; i < _questions.length; i++) {
       if (_answers[i].isEmpty) continue;
-      segments.add({'speaker': 'perawat', 'text': _questions[i].text, 'offset': '$offset'});
-      segments.add({'speaker': 'pasien', 'text': _answers[i], 'offset': '${offset + 1}'});
+      segments.add({
+        'speaker': 'perawat',
+        'text': _questions[i].text,
+        'offset': '$offset',
+      });
+      segments.add({
+        'speaker': 'pasien',
+        'text': _answers[i],
+        'offset': '${offset + 1}',
+      });
       offset += 2;
     }
     if (segments.isEmpty) {
@@ -300,7 +340,9 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       });
       return;
     }
-    final transcriptText = segments.map((s) => '${s['speaker']}: ${s['text']}').join('\n');
+    final transcriptText = segments
+        .map((s) => '${s['speaker']}: ${s['text']}')
+        .join('\n');
 
     await SupabaseService.logActivity(
       category: 'Bots',
@@ -310,26 +352,35 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
     );
 
     final sessionId = await BpjsSessionRepo.createSession(
-      dokterNama: _doctorCtrl.text.trim().isEmpty ? 'Belum ditentukan' : _doctorCtrl.text.trim(),
+      dokterNama: _doctorCtrl.text.trim().isEmpty
+          ? 'Belum ditentukan'
+          : _doctorCtrl.text.trim(),
       pasienNama: _patientCtrl.text.trim(),
     );
     if (!mounted) return;
     if (sessionId == null) {
       setState(() {
-        _errorMessage = BpjsSessionRepo.lastError ?? 'Gagal membuat sesi — periksa koneksi internet dan coba lagi.';
+        _errorMessage =
+            BpjsSessionRepo.lastError ??
+            'Gagal membuat sesi — periksa koneksi internet dan coba lagi.';
         _stage = _Stage.intro;
       });
       return;
     }
     _sessionId = sessionId;
     _segments = segments;
-    final transcriptErr = await BpjsSessionRepo.replaceTranscript(sessionId, segments);
+    final transcriptErr = await BpjsSessionRepo.replaceTranscript(
+      sessionId,
+      segments,
+    );
 
-    final credential = await BpjsAiService.firstAvailableCredential();
-    Map<String, dynamic>? generated;
-    if (credential != null) {
-      generated = await BpjsAiService.generateDocumentation(credential: credential, transcriptText: transcriptText);
-    }
+    final result = await BpjsAiService.generateWithFallback(
+      await BpjsAiService.availableCredentials(),
+      transcriptText,
+    );
+    if (!mounted) return;
+    final credential = result?.$1;
+    final generated = result?.$2;
     if (generated != null) {
       _draft = generated;
       _draftNote = '';
@@ -361,6 +412,7 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
   }
 
   Future<void> _persist() async {
+    if (_saving) return;
     final sessionId = _sessionId;
     if (sessionId == null) return;
     if (mounted) setState(() => _saving = true);
@@ -432,23 +484,41 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
   }
 
   String get _draftText {
-    final buf = StringBuffer()
-      ..writeln('ANAMNESIS TERPANDU (DRAF - PERLU DISETUJUI PERAWAT)')
-      ..writeln('Pasien: ${_patientCtrl.text.trim()}')
-      ..writeln();
-    _draft.forEach((k, v) {
-      buf
-        ..writeln(k.replaceAll('_', ' ').toUpperCase())
-        ..writeln('$v')
-        ..writeln();
-    });
+    final buf =
+        StringBuffer(
+          BpjsExport.plainText(
+            dokterNama: _doctorCtrl.text.trim().isEmpty
+                ? 'Belum ditentukan'
+                : _doctorCtrl.text.trim(),
+            pasienNama: _patientCtrl.text.trim(),
+            createdAt: DateTime.now(),
+            structured: _draft,
+            transcript: _segments,
+            comparison: _metrics,
+          ),
+        )..writeln(
+          '\nSUMBER JAWABAN: pertanyaan standar sistem (TTS), bukan rekaman suara perawat.',
+        );
+    for (var i = 0; i < _questions.length; i++) {
+      buf.writeln(
+        '${_questions[i].text}\nJawaban akhir: ${_answers[i].isEmpty ? '(dilewati)' : _answers[i]}',
+      );
+      if (_viaVoice[i]) buf.writeln('STT mentah: ${_rawStt[i]}');
+    }
     return buf.toString();
   }
 
   Future<void> _copy() async {
+    await _persist();
     await Clipboard.setData(ClipboardData(text: _draftText));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Draf disalin')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          _saveError == null ? 'Draf dan sumber jawaban disalin' : 'Disalin dari perangkat; penyimpanan ke Dokumentasi belum berhasil.',
+        ),
+      ),
+    );
   }
 
   void _reset() {
@@ -474,7 +544,10 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       top: false,
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: _body()),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: _body(),
+        ),
       ),
     ),
   );
@@ -486,7 +559,12 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       const SizedBox(height: 80),
       const Center(child: CircularProgressIndicator()),
       const SizedBox(height: 16),
-      const Center(child: Text('Menyusun draf anamnesis...', style: TextStyle(color: AppColors.textMuted))),
+      const Center(
+        child: Text(
+          'Menyusun draf anamnesis...',
+          style: TextStyle(color: AppColors.textMuted),
+        ),
+      ),
     ],
     _ => _questionBody(),
   };
@@ -495,7 +573,10 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       ? const SizedBox.shrink()
       : Padding(
           padding: const EdgeInsets.only(top: 12),
-          child: Text(_errorMessage!, style: const TextStyle(color: AppColors.danger, fontSize: 13)),
+          child: Text(
+            _errorMessage!,
+            style: const TextStyle(color: AppColors.danger, fontSize: 13),
+          ),
         );
 
   List<Widget> _introBody() => [
@@ -508,9 +589,15 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('ASISTEN ANAMNESIS', style: TextStyle(fontSize: 10, letterSpacing: 1.4)),
+                Text(
+                  'ASISTEN ANAMNESIS',
+                  style: TextStyle(fontSize: 10, letterSpacing: 1.4),
+                ),
                 SizedBox(height: 10),
-                Text('Anamnesis Terpandu', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+                Text(
+                  'Anamnesis Terpandu',
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
+                ),
                 SizedBox(height: 6),
                 Text(
                   'Aplikasi membacakan $_questionsCount pertanyaan standar, pasien menjawab dengan suara, lalu jawaban disusun menjadi draf form.',
@@ -520,7 +607,11 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
             ),
           ),
           SizedBox(width: 12),
-          Icon(Icons.record_voice_over_outlined, size: 44, color: AppColors.accentInk),
+          Icon(
+            Icons.record_voice_over_outlined,
+            size: 44,
+            color: AppColors.accentInk,
+          ),
         ],
       ),
     ),
@@ -528,7 +619,10 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
     TextField(
       controller: _patientCtrl,
       textCapitalization: TextCapitalization.words,
-      decoration: const InputDecoration(labelText: 'Kode / inisial pasien', hintText: 'Jangan tulis nama lengkap'),
+      decoration: const InputDecoration(
+        labelText: 'Kode / inisial pasien',
+        hintText: 'Jangan tulis nama lengkap',
+      ),
     ),
     const SizedBox(height: 12),
     TextField(
@@ -557,13 +651,28 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
     final progress = (_index + 1) / _questions.length;
     return [
       const SizedBox(height: 12),
-      LinearProgressIndicator(value: progress, minHeight: 6, color: AppColors.accent, backgroundColor: AppColors.surfaceSunken),
+      LinearProgressIndicator(
+        value: progress,
+        minHeight: 6,
+        color: AppColors.accent,
+        backgroundColor: AppColors.surfaceSunken,
+      ),
       const SizedBox(height: 6),
-      Text('Pertanyaan ${_index + 1} dari ${_questions.length}', style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+      Text(
+        'Pertanyaan ${_index + 1} dari ${_questions.length}',
+        style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+      ),
       const SizedBox(height: 14),
       HubCard(
         fill: AppColors.mint,
-        child: Text(q.text, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600, height: 1.4)),
+        child: Text(
+          q.text,
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            height: 1.4,
+          ),
+        ),
       ),
       const SizedBox(height: 10),
       if (_stage == _Stage.asking)
@@ -572,7 +681,9 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
           child: TextButton.icon(
             onPressed: _speakQuestion,
             icon: const Icon(Icons.volume_up_outlined),
-            label: Text(_ttsReady ? 'Ulangi pertanyaan' : 'Suara tidak tersedia'),
+            label: Text(
+              _ttsReady ? 'Ulangi pertanyaan' : 'Suara tidak tersedia',
+            ),
           ),
         ),
       _error(),
@@ -601,7 +712,12 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          const Center(child: Text('Ketuk untuk menjawab', style: TextStyle(color: AppColors.textMuted))),
+          const Center(
+            child: Text(
+              'Ketuk untuk menjawab',
+              style: TextStyle(color: AppColors.textMuted),
+            ),
+          ),
           const SizedBox(height: 16),
           Row(
             children: [
@@ -617,7 +733,12 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
                 ),
               ),
               const SizedBox(width: 12),
-              Expanded(child: OutlinedButton(onPressed: _skip, child: const Text('Lewati'))),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: _skip,
+                  child: const Text('Lewati'),
+                ),
+              ),
             ],
           ),
         ];
@@ -641,19 +762,37 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          Center(child: Text('Merekam $mm:$ss — ketuk untuk selesai', style: const TextStyle(color: AppColors.textMuted))),
+          Center(
+            child: Text(
+              'Merekam $mm:$ss — ketuk untuk selesai',
+              style: const TextStyle(color: AppColors.textMuted),
+            ),
+          ),
         ];
       case _Stage.transcribing:
         return [
           const Center(child: CircularProgressIndicator()),
           const SizedBox(height: 10),
-          const Center(child: Text('Mengenali suara...', style: TextStyle(color: AppColors.textMuted))),
+          const Center(
+            child: Text(
+              'Mengenali suara...',
+              style: TextStyle(color: AppColors.textMuted),
+            ),
+          ),
         ];
       case _Stage.confirm:
         return [
-          const Text('Jawaban (periksa dan perbaiki bila salah dengar):', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+          const Text(
+            'Jawaban (periksa dan perbaiki bila salah dengar):',
+            style: TextStyle(fontSize: 12, color: AppColors.textMuted),
+          ),
           const SizedBox(height: 6),
-          TextField(controller: _answerCtrl, maxLines: 5, minLines: 3, decoration: const InputDecoration(hintText: 'Jawaban pasien')),
+          TextField(
+            controller: _answerCtrl,
+            maxLines: 5,
+            minLines: 3,
+            decoration: const InputDecoration(hintText: 'Jawaban pasien'),
+          ),
           const SizedBox(height: 14),
           Row(
             children: [
@@ -671,7 +810,9 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
               Expanded(
                 child: FilledButton(
                   onPressed: _acceptAnswer,
-                  child: Text(_index + 1 >= _questions.length ? 'Selesai' : 'Lanjut'),
+                  child: Text(
+                    _index + 1 >= _questions.length ? 'Selesai' : 'Lanjut',
+                  ),
                 ),
               ),
             ],
@@ -693,22 +834,38 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
     ),
     if (_draftNote.isNotEmpty) ...[
       const SizedBox(height: 8),
-      Text(_draftNote, style: const TextStyle(fontSize: 12, color: AppColors.danger)),
+      Text(
+        _draftNote,
+        style: const TextStyle(fontSize: 12, color: AppColors.danger),
+      ),
     ],
     const SizedBox(height: 12),
-    if (_saveError != null)
+    if (_saveError != null || !_docSaved)
       HubCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Belum tersimpan ke Dokumentasi', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.danger)),
+            const Text(
+              'Belum tersimpan ke Dokumentasi',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: AppColors.danger,
+              ),
+            ),
             const SizedBox(height: 4),
-            Text(_saveError!, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+            Text(
+              _saveError ?? 'Ada suntingan yang belum disimpan.',
+              style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+            ),
             const SizedBox(height: 10),
             FilledButton.icon(
               onPressed: _saving ? null : _persist,
               icon: _saving
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Icon(Icons.refresh),
               label: const Text('Simpan ulang'),
             ),
@@ -718,14 +875,23 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
     else
       const HubCard(
         fill: AppColors.mint,
-        child: Row(children: [
-          Icon(Icons.check_circle_outline, size: 20),
-          SizedBox(width: 8),
-          Expanded(child: Text('Tersimpan di Dokumentasi (menu Dokumentasi, filter Anamnesis).', style: TextStyle(fontSize: 13))),
-        ]),
+        child: Row(
+          children: [
+            Icon(Icons.check_circle_outline, size: 20),
+            SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Tersimpan di Dokumentasi (menu Dokumentasi, filter Anamnesis).',
+                style: TextStyle(fontSize: 13),
+              ),
+            ),
+          ],
+        ),
       ),
     const SizedBox(height: 14),
-    for (final e in _draft.entries.where((e) => '${e.value}'.trim().isNotEmpty)) ...[
+    for (final e in _draft.entries.where(
+      (e) => '${e.value}'.trim().isNotEmpty,
+    )) ...[
       HubCard(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
         child: Column(
@@ -733,18 +899,59 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
           children: [
             Text(
               _fieldLabels[e.key] ?? e.key.replaceAll('_', ' ').toUpperCase(),
-              style: const TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w700, color: AppColors.textMuted),
+              style: const TextStyle(
+                fontSize: 11,
+                letterSpacing: 1,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textMuted,
+              ),
             ),
             const SizedBox(height: 6),
-            SelectableText('${e.value}', style: const TextStyle(fontSize: 15, height: 1.4)),
+            TextFormField(
+              key: ValueKey('$_sessionId-${e.key}'),
+              initialValue: '${e.value}',
+              maxLines: null,
+              enabled: !_saving,
+              decoration: const InputDecoration(
+                helperText: 'Periksa terhadap sumber jawaban di bawah.',
+              ),
+              onChanged: (value) => setState(() {
+                _draft[e.key] = value;
+                _docSaved = false;
+                _metrics = {..._metrics, 'disunting_perawat': true};
+              }),
+            ),
           ],
         ),
       ),
       const SizedBox(height: 10),
     ],
-    FilledButton.icon(onPressed: _copy, icon: const Icon(Icons.copy), label: const Text('Salin draf')),
+    ExpansionTile(
+      title: const Text('Sumber jawaban & STT mentah'),
+      subtitle: const Text(
+        'Pertanyaan standar sistem (TTS), bukan rekaman perawat.',
+      ),
+      children: [
+        for (var i = 0; i < _questions.length; i++)
+          ListTile(
+            title: Text(_questions[i].text),
+            subtitle: SelectableText(
+              'Jawaban akhir: ${_answers[i].isEmpty ? '(dilewati)' : _answers[i]}'
+              '${_viaVoice[i] ? '\nSTT mentah: ${_rawStt[i]}' : ''}',
+            ),
+          ),
+      ],
+    ),
+    FilledButton.icon(
+      onPressed: _saving ? null : _copy,
+      icon: const Icon(Icons.copy),
+      label: const Text('Simpan & salin draf'),
+    ),
     const SizedBox(height: 10),
-    OutlinedButton(onPressed: _reset, child: const Text('Anamnesis baru')),
+    OutlinedButton(
+      onPressed: _saving || !_docSaved ? null : _reset,
+      child: const Text('Anamnesis baru'),
+    ),
   ];
 }
 

@@ -1,0 +1,225 @@
+R I N G K A S A N M E TO D E · N AWA L A
+Kenapa memakai Fuzzy dan LLM
+untuk memperbaiki hasil STT?
+Fuzzy menilai kemiripan bentuk kata, LLM menilai konteks kalimat. Keduanya tidak butuh data latih dan dapat diukur secara
+adil pada rekaman yang sama.
+1. Masalahnya
+Mesin STT sering salah menulis kata, terutama istilah kesehatan, ejaan, dan logat. Salah satu huruf saja bisa mengubah makna catatan
+pengkajian. Jadi setelah STT perlu satu langkah koreksi, dan seberapa baik koreksinya harus bisa diukur terhadap transkrip acuan.
+🎙️
+Rekaman
+perawat–pasien
+STT
+AssemblyAI
+Transkrip mentah
+“pasien mutah sejak pagi,
+tidak demem”
+(contoh buatan)
+Fuzzy matching
+kemiripan bentuk kata
+mutah → muntah
+LLM post-correction
+koherensi konteks kalimat
+sesuai keluhan pasien
+Evaluasi
+vs transkrip acuan
+2. Dua cara koreksi yang diuji
+FUZZY
+Fuzzy digunakan untuk mencari kata yang paling mirip.
+Setiap kata hasil STT dibandingkan dengan daftar istilah
+(kamus). Bila tingkat kemiripan hurufnya melewati ambang,
+kata itu diganti dengan istilah yang paling mirip.
+Cara menghitung “mirip”: dihitung berapa huruf yang
+perlu ditambah, dihapus, atau diganti agar satu kata menjadi
+kata lain (jarak Levenshtein [2]). Skornya 0 sampai 1, dan
+kata hanya diganti bila skor minimal 0,82 (mirip 82%).
+mutah → muntah: cukup menambah 1 huruf dari 6, skor
+0,83, maka diganti. mual → muat: 1 huruf berbeda dari 4,
+skor 0,75, maka dibiarkan. Setiap penggantian dicatat agar
+bisa ditelusuri.
+Keterbatasan: hanya menilai bentuk huruf, tidak
+memahami arti kalimat
+LLM
+LLM (large language model) digunakan untuk membaca
+seluruh kalimat, lalu memperbaiki kata yang janggal
+menurut konteksnya. Model diberi transkrip beserta instruksi
+(prompt) tanpa dilatih ulang [3][7].
+Pada sistem kami, setiap rekaman dikoreksi tiga kali
+panggilan agar konsistensi hasilnya dapat diukur.
+Memahami konteks keluhan dalam kalimat
+Keterbatasan: dapat mengubah kata yang sudah benar,
+hasil bisa berbeda tiap panggilan, ada biaya dan waktu
+proses
+3. Alur pengujian
+Penelitian ini membandingkan koreksi berbasis kemiripan kata (fuzzy) dan berbasis konteks kalimat (LLM) dengan alur berikut:
+1. Rekaman
+percakapan perawat–pasien
+(simulasi)
+→
+2. STT
+AssemblyAI menghasilkan
+transkrip mentah
+→
+3. Koreksi
+fuzzy 1 kali dan LLM 3 kali
+→
+4. Penilaian
+metrik terhadap acuan
+manual
+Agar hasilnya dapat dibandingkan, kondisi uji dibuat sama:
+① Masukan sama
+Transkrip AssemblyAI yang sama untuk
+semua metode [5].
+② Tugas sama
+Hanya memperbaiki teks; tiap metode diuji
+sendiri-sendiri.
+③ Penilaian sama
+Acuan manual yang sama: WER,
+angka/negasi utuh, kata benar yang
+dirusak, waktu proses.
+Catatan: “setara” hanya soal kondisi uji, bukan berarti kemampuan atau biayanya sama. Transkrip asli selalu disimpan di samping hasil
+koreksi, dan perawat meninjau hasil akhir.
+NAWALA · Dasar pemilihan metode koreksi STT
+18 November 2026 · 1 / 3
+
+R I N G K A S A N M E TO D E · N AWA L A
+4. Metode lain, dan kenapa tidak dipakai
+Ada lima cara yang lazim di literatur, masing-masing dengan sumbernya. Dua dipilih; tiga tidak, dengan alasan yang praktis.
+Cara
+Cara kerjanya
+Kenapa dipakai / tidak
+Fuzzy ✔
+Cari kata kamus yang paling mirip bentuknya [2].
+Dipakai. Sederhana, murah, bisa dilacak, dan
+satu entri (“muntah”) sudah menangkap
+“mutah” dan “muntahh”.
+LLM ✔
+Model bahasa memperbaiki kalimat berdasarkan
+instruksi [3][7].
+Dipakai. Satu-satunya yang paham konteks,
+dan cukup dengan instruksi, tanpa melatih
+model.
+Aturan manual (regex)
+Menulis sendiri pola “kalau muncul X, ganti Y” [1].
+Tidak dipilih sebagai metode utama: tiap
+kesalahan baru butuh aturan tulis tangan. Diuji
+[8]: 2 kata diperbaiki.
+Pencocokan persis (exact matching)
+Mengganti hanya jika kata salahnya sama persis
+dengan daftar pasangan salah → benar. Ini bentuk
+paling sederhana, dan menjadi lawan dari pencocokan
+hampiran yang dibahas Navarro [2].
+Tidak dipakai. “mutah” terdaftar tapi “muntahh”
+lolos, sehingga semua varian harus didaftar
+satu per satu. Diatasi fuzzy [2]. Diuji [8]: 4 kata
+diperbaiki.
+CSC (koreksi ejaan kontekstual)
+Model yang melihat kata di sekitarnya; dilatih dari
+ribuan pasangan teks “hasil STT – teks benar” [4].
+Tidak dipakai: kami belum punya data rekaman
+perawat–pasien sebanyak itu untuk melatihnya.
+Pertimbangan rancangan dari pustaka; hasil uji pembanding ada di [8] (regex dan exact diuji; CSC hanya dibandingkan dalam versi sederhana).
+5. Alasan memilih Fuzzy dan LLM
+FUZZY dipilih karena
+Tidak butuh data latih. Cukup daftar istilah dan ambang
+kemiripan.
+Menangkap variasi ejaan. Satu entri “muntah” sudah
+mencakup “mutah” dan “muntahh”, tanpa mendaftar tiap
+varian [2].
+Dapat diaudit. Setiap penggantian tercatat, sejalan
+dengan aturan bahwa transkrip asli tetap terlihat.
+LLM dipilih karena
+Memahami konteks. Dapat memilih kata yang cocok
+dengan isi kalimat, hal yang tidak bisa dilakukan
+pencocokan bentuk kata [3][7].
+Tidak perlu pelatihan ulang. Cukup instruksi, sesuai
+jumlah rekaman kami yang terbatas [3].
+Sudah diteliti untuk bahasa Indonesia. Koreksi ASR
+dengan LLM pada data Indonesia menurunkan CER [7].
+Dipasangkan karena prinsipnya berlawanan pada bahan yang sama. Fuzzy menilai bentuk kata, LLM menilai isi kalimat.
+Dengan transkrip AssemblyAI yang sama, selisih skor keduanya menunjukkan seberapa besar manfaat konteks.
+6. Kenapa LLM dijalankan 3 kali, sedangkan Fuzzy cukup 1 kali?
+FUZZY: 1 kali
+Karena hasilnya selalu sama. Fuzzy bekerja dengan aturan
+tetap (daftar istilah dan ambang 0,82), jadi transkrip yang
+sama pasti dikoreksi dengan cara yang sama. Diulang
+berapa kali pun hasilnya identik, sehingga satu kali sudah
+cukup.
+LLM: 3 kali
+Karena hasilnya bisa berbeda-beda. LLM tidak selalu
+menjawab sama untuk masukan yang sama. Satu hasil bisa
+kebetulan bagus atau buruk, sehingga belum bisa dianggap
+mewakili kemampuan LLM. Maka LLM dijalankan 3 kali pada
+transkrip yang sama.
+Tiga hasil LLM itu dipakai untuk:
+Mengambil nilai rata-rata WER, supaya penilaian tidak bergantung pada satu hasil saja.
+Mengukur kestabilan: bila ketiga hasil hampir sama, LLM stabil; bila berbeda jauh, LLM kurang stabil.
+Perbandingan tetap adil karena kedua metode dinilai pada transkrip yang sama. Jumlah ulangan hanya menyesuaikan sifat
+masing-masing metode. Angka 3 dipilih karena sudah menghasilkan tiga pasangan hasil untuk dibandingkan, dengan biaya dan
+waktu API yang masih wajar.
+NAWALA · Dasar pemilihan metode koreksi STT
+18 November 2026 · 2 / 3
+
+R I N G K A S A N M E TO D E · N AWA L A
+7. Penelitian terdahulu sebagai dasar penelitian
+Tiga penelitian dipakai sebagai dasar inti penelitian ini. Untuk masing-masing: apa yang dibahas, hasilnya, bagian yang dipakai, dan celah yang diisi
+PA ini.
+Wang dkk. (2021) [4] · koreksi neural setelah ASR
+Membahas modul koreksi neural ringan yang dipasang di atas mesin ASR untuk memperbaiki kata-kata khusus, tanpa melatih ulang
+seluruh ASR.
+Hasil: WER turun dari 30,4% menjadi 16,1%.
+Dipakai sebagai dasar: bukti bahwa koreksi setelah STT bermanfaat, dan bahwa istilah khusus (seperti istilah kesehatan) adalah sasaran
+yang tepat.
+Celah: modul ini harus dilatih dengan banyak pasangan teks, dan tidak diuji pada percakapan perawat–pasien berbahasa Indonesia. PA ini
+menguji dua metode tanpa pelatihan pada domain tersebut.
+Naderi dkk. (2024) [3] · LLM + skor keyakinan ASR
+Membahas penyambungan LLM ke keluaran ASR melalui instruksi (prompt) dan skor keyakinan mesin sebagai pengendali agar LLM tidak
+asal mengubah kata.
+Hasil: campuran. Model Tiny membaik (8,51% → 6,65%), tetapi Large V3 memburuk (3,11% → 3,34%).
+Dipakai sebagai dasar: LLM dapat membantu sekaligus merusak kata yang sudah benar. Karena itu transkrip asli selalu disimpan dan
+kerusakan diukur.
+Celah: skor keyakinan per kata belum tersedia di pipeline NAWALA, dan domainnya bukan percakapan kesehatan berbahasa Indonesia. PA
+ini menggantinya dengan pengukuran eksplisit: kata benar yang dirusak, angka, dan negasi.
+Li dkk. (2024) [7] · koreksi ASR dengan LLM, data Indonesia
+Membahas koreksi hasil ASR memakai LLM pada data berbahasa Indonesia.
+Hasil: CER turun dari 4,28% menjadi 2,11%.
+Dipakai sebagai dasar: LLM layak dicoba untuk bahasa Indonesia.
+Celah: bukan domain kesehatan, dan tidak membandingkannya dengan fuzzy pada keluaran STT yang sama.
+Navarro (2001) [2] bukan pembanding hasil, melainkan landasan teori pencocokan kata hampiran untuk fuzzy. WER = kesalahan per kata; CER =
+kesalahan per huruf. Angka antarstudi tidak boleh dibandingkan langsung.
+8. Yang baru dari penelitian ini
+Ketiga penelitian di atas belum menjawab tiga hal berikut, dan PA ini mengisinya.
+① Domain
+Percakapan perawat–pasien berbahasa
+Indonesia: 5 topik, 2 kelompok usia, 3
+kondisi rekaman (rancangan 30 rekaman)
+[5][6].
+② Pengujian langsung
+Tanpa koreksi, fuzzy, dan LLM menerima
+keluaran AssemblyAI yang sama. Belum
+ada studi yang membandingkan fuzzy dan
+LLM begini.
+③ Risiko ikut diukur
+Bukan hanya WER: angka, negasi, kata
+benar yang dirusak, waktu proses, dan
+variasi tiga panggilan LLM.
+Kontribusi: penelitian ini mengevaluasi fuzzy dan LLM secara terkontrol pada transkrip AssemblyAI untuk dokumentasi
+percakapan perawat–pasien berbahasa Indonesia. Penelitian ini berfokus pada penerapan dan evaluasi metode yang sudah
+ada, bukan pada pembuatan algoritma baru [5].
+Batas klaim: baru uji awal 3 rekaman dengan acuan sementara. Regex dan exact sudah diuji sebagai pembanding [8]; CSC hanya
+dalam versi sederhana. Fuzzy disetel pada rekaman 17–18. Fuzzy dan LLM tampak lebih baik pada data ini, tetapi belum dapat
+dinyatakan unggul secara statistik, dan tidak ada klaim “pertama di dunia” [6][8].
+Arah lanjutan (belum dikerjakan): fuzzy lalu LLM berurutan; LLM dengan skor keyakinan seperti B; CSC versi penuh setelah data cukup. Ringkasan
+penelitian A dan B diambil dari judul dan temuan yang dikutip; cek ulang ke abstrak aslinya.
+Sumber
+[1] Python Software Foundation. Regular Expression HOWTO.
+[2] Navarro, G. (2001). A Guided Tour to Approximate String Matching. ACM Computing Surveys, 33(1), 31–88. DOI 10.1145/375360.375365
+[3] Naderi, M., dkk. (2024). Towards interfacing large language models with ASR systems using confidence measures and prompting. Interspeech, 2980–2984. DOI 10.21437/Interspeech.2024-989
+[4] Wang, X., dkk. (2021). A Light-Weight Contextual Spelling Correction Model for Customizing Transducer-Based Speech Recognition Systems. Interspeech, 1982–1986. DOI
+10.21437/Interspeech.2021-379
+[5] Rancangan PA v4 (3 November 2026), Perbandingan-Metode-Word-Error-PA-v4.pdf.
+[6] Laporan Uji 3 Rekaman (10 November 2026), Laporan-10-11/.
+[7] Li, S., dkk. (2024). Investigating ASR Error Correction with Large Language Model and Multilingual 1-best Hypotheses. Interspeech, 1315–1319. DOI 10.21437/Interspeech.2024-368
+[8] Laporan Uji Metode Koreksi Pembanding (18 November 2026), Laporan-Uji-Metode-Pembanding.pdf.
+NAWALA · Dasar pemilihan metode koreksi STT
+18 November 2026 · 3 / 3

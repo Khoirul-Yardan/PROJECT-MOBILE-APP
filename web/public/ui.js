@@ -90,6 +90,7 @@ const ICONS = {
   trash: '<path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
   download: '<path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 0 1 5 .3c0 1.5-2.5 2-2.5 3.4"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/>',
 };
 export function icon(name) {
   const themed = { home:'home', bot:'bot', document:'document', chat:'chat', clock:'history', more:'more', layers:'more' }[name];

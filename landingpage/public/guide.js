@@ -28,6 +28,10 @@
   let visible = true, voiceEnabled = false, generation = 0, mode = 'idle';
   let settleTimer, walkTimer, scrollFrame, playedSection = null, travel = null;
   const docks = new Map();
+  const previews = new Map();
+  const moods = { top:'menyapa', 'fitur-rekam':'menunjuk', 'fitur-ai':'berpikir', 'fitur-komunikasi':'menunjuk', 'cara-kerja':'berpikir', mode:'menyapa', unduh:'berhasil' };
+  // Classes let static mobile cards share the guide styling without duplicate IDs.
+  root.querySelectorAll('[id]').forEach(node => node.classList.add(node.id));
   const hosts = { top: '.hero-copy', 'cara-kerja': '#cara-kerja .section', mode: '#mode', unduh: '#unduh' };
   for (const [id, stop] of Object.entries(stops)) {
     let dock = document.querySelector(`[data-guide-dock="${id}"]`);
@@ -51,6 +55,44 @@
   }
   placeSectionDocks();
   desktopLayout.addEventListener('change', () => { placeSectionDocks(); place(); });
+
+  function preparePreviews() {
+    for (const section of sections) {
+      if (previews.has(section.id)) continue;
+      const preview = root.cloneNode(true);
+      preview.removeAttribute('id');
+      preview.classList.add('guide-preview');
+      preview.hidden = false;
+      preview.dataset.anim = moods[section.id];
+      preview.dataset.side = stops[section.id].side;
+      preview.querySelectorAll('[id]').forEach(node => {
+        node.dataset.control = node.id;
+        node.removeAttribute('id');
+        node.removeAttribute('aria-live');
+        if (node.tagName === 'BUTTON') node.disabled = false;
+      });
+      preview.querySelector('.guide-heading').textContent = section.title;
+      preview.querySelector('.guide-caption').textContent = stops[section.id].short;
+      preview.querySelector('.guide-transcript').textContent = section.text;
+      preview.querySelector('.guide-status').textContent = 'Suara belum aktif';
+      preview.querySelector('.guide-next').textContent = `${stops[section.id].next} →`;
+      preview.querySelector('details').open = false;
+      preview.addEventListener('click', event => {
+        const control = event.target.closest('button, summary');
+        if (!control) return;
+        event.preventDefault();
+        visible = true;
+        root.hidden = false;
+        launcher.hidden = true;
+        render(section);
+        place();
+        if (control.tagName === 'SUMMARY') script.open = true;
+        else document.getElementById(control.dataset.control)?.click();
+      });
+      docks.get(section.id).append(preview);
+      previews.set(section.id, preview);
+    }
+  }
 
   function setStatus(text) { if (status.textContent !== text) status.textContent = text; }
   function voiceUI() {
@@ -81,6 +123,8 @@
   motion.addEventListener('click', () => setMotion(root.classList.contains('guide-still')));
 
   function sizeDock() {
+    // Mobile docks keep their height even when the guide moves to another section.
+    if (!desktopLayout.matches) return;
     const dock = docks.get(current?.id || 'top');
     if (dock && visible) dock.style.minHeight = `${Math.max(innerWidth <= 540 ? 210 : 250, root.offsetHeight + 8)}px`;
   }
@@ -96,6 +140,7 @@
       slot.classList.toggle('has-guide', key === id);
       document.getElementById(key)?.setAttribute('data-guide-active', String(key === id));
     });
+    previews.forEach((preview, key) => { preview.inert = key === id; });
     if (moved) {
       dock.append(root);
       focus?.focus({ preventScroll: true });
@@ -146,6 +191,7 @@
     playedSection = null;
     current = section;
     root.dataset.section = section.id;
+    root.dataset.anim = moods[section.id];
     heading.textContent = section.title;
     caption.textContent = stops[section.id].short;
     transcript.textContent = section.text;
@@ -188,6 +234,7 @@
           audio: /^guide\/audio\/[a-z0-9-]+\.mp3$/.test(s.audio || '') ? s.audio : null,
         }));
         if (!sections.length) throw new Error('Empty');
+        preparePreviews();
       }).catch(error => { loading = null; throw error; });
     await loading;
   }
@@ -224,6 +271,7 @@
     root.hidden = true;
     root.dataset.walking = 'false';
     root.parentElement?.classList.remove('has-guide');
+    previews.forEach(preview => { preview.inert = false; });
     root.parentElement?.style.removeProperty('min-height');
     launcher.hidden = false;
     launcher.focus({ preventScroll: true });

@@ -1,0 +1,588 @@
+
+PAGE 1
+Laporan Pengujian Praproses dan Koreksi Transkrip
+NAWALA · Proyek Akhir D3 PENS · 25 November 2026 · 20 peserta
+Kesimpulan
+6,8 dB
+kebisingan berkurang setelah praproses (kejernihan suara 17,6 → 24,4
+dB)
+18,1%
+word error STT
+saja
+13,8%
+setelah koreksi LLM (rata-rata 3 kali
+uji)
+Praproses menurunkan kebisingan rata-rata 6,8 dB pada 20 peserta; makin bising audionya, makin sedikit yang
+dapat dikurangi.
+LLM paling efektif memperbaiki word error: dari 18,1% menjadi 13,8%, dan 19 dari 20 peserta membaik. Metode
+lain tidak lebih baik daripada STT saja; Fuzzy aman dan cepat tetapi perbaikannya kecil.
+Rekomendasi: lanjutkan pengujian dengan Fuzzy dan LLM (bagian 4).
+1. Peserta dan alur uji
+Uji memakai 20 peserta, masing-masing satu dialog: 10 remaja dan 10 dewasa, masing-masing 5 perempuan dan 5 laki-
+laki. Tiap peserta membawakan satu dialog perawat-pasien dengan naskah rekaan (tanpa data pasien nyata).
+Peserta
+Kelompok
+Topik dialog
+1
+Remaja perempuan
+Nyeri haid
+2
+Remaja perempuan
+Demam
+3
+Remaja perempuan
+Diare
+4
+Remaja perempuan
+Cemas ujian
+5
+Remaja perempuan
+Batuk berdahak
+6
+Remaja laki-laki
+Batuk
+7
+Remaja laki-laki
+Nyeri perut
+8
+Remaja laki-laki
+Obat dan rokok
+9
+Remaja laki-laki
+Menarik diri
+10
+Remaja laki-laki
+Jatuh atau cedera
+11
+Dewasa perempuan
+Mual hamil
+12
+Dewasa perempuan
+Nyeri perut
+13
+Dewasa perempuan
+Obat dan rokok
+14
+Dewasa perempuan
+Menarik diri
+15
+Dewasa perempuan
+Jatuh atau cedera
+16
+Dewasa laki-laki
+Batuk
+17
+Dewasa laki-laki
+Nyeri perut
+18
+Dewasa laki-laki
+Obat dan rokok
+19
+Dewasa laki-laki
+Menarik diri
+20
+Dewasa laki-laki
+Jatuh atau cedera
+Alur: audio → praproses peredam derau → pengenalan suara (STT) → teks → koreksi dengan Regex, Exact, CSC, Fuzzy,
+atau LLM → teks hasil.
+Ukuran word error: persentase kata bermakna dalam naskah yang tidak tertangkap pada teks hasil. Makin kecil
+makin baik, dan arahnya sama dengan WER. Kata sambung dan sapaan tidak dihitung, sehingga ukuran ini tidak
+
+
+PAGE 2
+terpengaruh kalimat tambahan yang diucapkan peserta di luar naskah. Contoh: word error 18% berarti dari 100 kata
+bermakna, 18 kata salah atau hilang.
+2. Kebisingan pada audio dan hasil praproses
+Dua belas peserta (nomor 7–10, 12–15, dan 17–20) direkam pada empat tingkat kebisingan latar yang diatur, yaitu 35,
+50, 60, dan 65 dB; setiap tingkat diuji pada dua cara pengambilan (jarak 50 cm dengan suara pasien normal, dan jarak
+100 cm dengan suara pasien pelan) dan hasilnya dirata-rata. Delapan peserta lainnya direkam di ruangan biasa yang
+kebisingannya tidak diukur.
+dB (desibel) adalah satuan kerasnya bunyi: makin besar makin bising, dan setiap kenaikan 10 dB terdengar kira-kira dua
+kali lebih keras. Kejernihan suara (dB, perkiraan dari rekaman) adalah selisih keras suara percakapan dengan kebisingan;
+kenaikannya sama dengan kebisingan yang berkurang.
+Kebisingan
+latar
+Setara dengan
+Jumlah
+peserta
+Kejernihan suara
+sebelum praproses
+(dB)
+Kejernihan suara
+sesudah praproses
+(dB)
+Kebisingan
+berkurang (dB)
+35 dB
+Ruangan sunyi, seperti perpustakaan
+atau kamar tidur pada malam hari
+12
+28,2
+39,8
+11,6
+50 dB
+Hujan rintik, kulkas atau AC yang
+berdengung, percakapan pelan di
+ruangan sebelah
+12
+16,6
+26,1
+9,5
+60 dB
+Percakapan biasa, ruang tunggu atau
+kantor yang cukup ramai
+12
+11,9
+17,4
+5,5
+65 dB
+Rumah makan ramai, atau lalu lintas
+yang terdengar dari dalam ruangan
+12
+11,4
+16,2
+4,8
+Tidak diukur
+Ruangan biasa tempat audio direkam
+8
+17,1
+21,8
+4,7
+Rata-rata
+Seluruh peserta
+20
+17,6
+24,4
+6,8
+Setelah praproses, word error STT pada 20 peserta tidak berubah berarti: 18,1% menjadi 18,1%. Pada pasien yang
+berbicara pelan dari jarak 100 cm dengan kebisingan 60 dB, sebagian besar kata tetap hilang karena memang tidak
+terdengar.
+3. Hasil koreksi word error
+Lima metode memperbaiki teks hasil STT. Teks yang dikoreksi adalah hasil STT dari audio apa adanya.
+Metode
+Cara kerja
+Rujukan
+Regex
+Mengganti potongan huruf dengan aturan pola, mis. nafas → napas.
+Brill (1995) [1]
+Exact
+Kamus kata salah dan benar yang dicocokkan persis.
+Navarro (2001) [2]
+CSC
+Koreksi ejaan kontekstual (Contextual Spelling Correction): memilih pengganti dari
+kemiripan ejaan dan kata di sekitarnya (versi sederhana).
+Kernighan dkk. (1990) [3]; Wang
+dkk. (2021) [4]
+Fuzzy
+Mencocokkan kata dengan daftar istilah klinis berdasarkan kemiripan (kode sama
+dengan aplikasi).
+Navarro (2001) [2]
+LLM
+Model bahasa besar (Gemini 3.1 Flash-Lite) memperbaiki salah dengar menurut konteks;
+tidak boleh menambah informasi atau membuat diagnosis. Diuji 3 kali, dilaporkan rata-
+ratanya.
+Brown dkk. (2020) [5]; Naderi
+dkk. (2024) [6]; Li dkk. (2024) [7]
+Pelatihan dan keadilan uji. Setiap metode diuji sebelum dan sesudah dilatih. Pelatihan memakai pasangan transkrip
+dan naskah dari skenario lain, bukan dari skenario yang diuji (validasi silang per skenario [8]), sehingga naskah yang
+diuji tidak pernah dilihat saat pelatihan. LLM dilatih lewat contoh pola salah dengar pada instruksi (bobot model tidak
+diubah). Semua metode menerima teks yang sama dan dinilai dengan aturan yang sama. LLM dijalankan 3 kali dan
+angkanya adalah rata-rata 3 kali.
+
+
+PAGE 3
+Word error (%) setelah koreksi
+“Sebelum dilatih” adalah metode versi awal; “sesudah dilatih” adalah setelah metode belajar dari contoh kesalahan
+pada skenario lain. Makin kecil word error makin baik.
+Metode
+Sebelum dilatih
+Sesudah dilatih
+STT saja
+18,1
+Regex
+17,9
+-0,1 poin, sama
+18,3
++0,3 poin, lebih buruk
+Exact
+17,9
+-0,1 poin, sama
+18,3
++0,2 poin, lebih buruk
+CSC
+22,1
++4,0 poin, lebih buruk
+18,1
+0,0 poin, sama
+Fuzzy
+17,9
+-0,2 poin, lebih baik
+18,1
+0,0 poin, sama
+LLM
+13,7
+-4,4 poin, lebih baik
+13,8
+-4,3 poin, lebih baik
+Dari 20 peserta, word error 19 peserta turun dengan LLM, 1 tetap sama, dan 0 naik. Pelatihan tidak menambah hasil
+LLM (13,7% sebelum, 13,8% sesudah dilatih).
+LLM diuji 3 kali
+Word error (%)
+Sebelum dilatih
+Sesudah dilatih
+STT saja (pembanding)
+18,1
+18,1
+LLM jalan 1
+13,7
+13,7
+LLM jalan 2
+13,7
+13,8
+LLM jalan 3
+13,7
+13,8
+LLM rata-rata 3 jalan
+13,7
+13,8
+Warna dibandingkan STT saja: hijau = word error turun (membaik), merah = word error naik (memburuk), abu-abu
+= sama.
+Selisih antar-jalan paling besar hanya 0,1 poin.
+Seberapa banyak kata yang dibetulkan dan yang malah dirusak
+Angka berikut adalah jumlah kata, ditotal untuk 20 percakapan (sesudah dilatih; LLM rata-rata 3 kali). Kata salah yang
+dibetulkan = kata yang tadinya salah ditulis oleh STT dan menjadi benar setelah dikoreksi. Kata benar yang malah
+jadi salah = kata yang tadinya sudah benar tetapi berubah menjadi salah akibat koreksi. Koreksi yang baik
+membetulkan banyak kata dan hampir tidak merusak.
+
+
+PAGE 4
+Metode
+Kata salah yang
+dibetulkan
+Contoh (salah → benar)
+Kata benar yang
+malah jadi salah
+Contoh (benar → salah)
+Regex
+6
+nyarinya → nyerinya , nyari → nyeri ,
+orang → kurang
+11
+orang → kurang , melilit →
+lilit , pokoknya → kokoknya
+Exact
+3
+orang → kurang , pos → kos , nyarinya
+→ nyerinya
+7
+orang → kurang
+CSC
+1
+melaporkan → laporkan , memasukkan →
+memastikan , penggorokan →
+tenggorokan
+1
+belakangan → belakang
+Fuzzy
+10
+nyarinya → nyerinya , nyari → nyeri ,
+sebelit → sembelit
+7
+tangan → dengan , teras →
+terasa
+LLM
+98
+nyarinya → nyerinya , orang → kurang ,
+terpleset → terpeleset
+2
+besar → kecil , ada → lain ,
+hari → sampai
+Hijau = kata yang benar, merah = kata yang salah. Contoh kata diambil dari yang paling sering terjadi.
+Menurut kelompok peserta (word error %, sesudah dilatih)
+Kelompok (5 peserta)
+STT saja
+Regex
+Exact
+CSC
+Fuzzy
+LLM
+Remaja perempuan
+13,6
+13,8
+13,6
+13,6
+14,0
+10,9
+Remaja laki-laki
+21,6
+22,0
+21,7
+21,7
+21,5
+14,9
+Dewasa perempuan
+17,9
+18,0
+18,2
+17,9
+17,9
+14,0
+Dewasa laki-laki
+19,2
+19,6
+19,6
+19,2
+19,0
+15,3
+Word error (%) sesudah dilatih; makin kecil makin baik.
+Warna dibandingkan STT saja: hijau = word error turun (membaik), merah = word error naik (memburuk), abu-abu
+= sama.
+Hasil per peserta untuk semua metode
+Peserta
+Kelompok
+Topik dialog
+STT saja
+Regex
+Exact
+CSC
+Fuzzy
+LLM
+1
+Remaja perempuan
+Nyeri haid
+11,4
+12,7
+12,7
+11,4
+11,4
+7,6
+2
+Remaja perempuan
+Demam
+13,4
+13,4
+13,4
+13,4
+13,4
+10,0
+3
+Remaja perempuan
+Diare
+16,9
+16,9
+16,9
+16,9
+18,6
+13,6
+4
+Remaja perempuan
+Cemas ujian
+12,2
+12,2
+11,0
+12,2
+11,0
+9,8
+5
+Remaja perempuan
+Batuk berdahak
+13,8
+13,8
+13,8
+13,8
+15,5
+13,8
+6
+Remaja laki-laki
+Batuk
+26,6
+27,8
+26,6
+26,6
+26,6
+8,9
+7
+Remaja laki-laki
+Nyeri perut
+24,4
+23,6
+24,4
+24,4
+22,9
+20,4
+8
+Remaja laki-laki
+Obat dan rokok
+14,4
+15,1
+14,4
+14,3
+14,3
+11,6
+9
+Remaja laki-laki
+Menarik diri
+21,9
+22,8
+22,3
+22,6
+21,8
+19,6
+10
+Remaja laki-laki
+Jatuh atau cedera
+20,9
+20,7
+20,7
+20,9
+21,7
+14,3
+11
+Dewasa perempuan
+Mual hamil
+6,2
+6,2
+6,2
+6,2
+7,5
+2,5
+12
+Dewasa perempuan
+Nyeri perut
+23,3
+22,6
+23,3
+23,2
+22,4
+16,7
+13
+Dewasa perempuan
+Obat dan rokok
+20,4
+20,4
+20,4
+20,4
+20,4
+17,7
+14
+Dewasa perempuan
+Menarik diri
+20,2
+21,9
+21,9
+20,2
+20,2
+18,9
+15
+Dewasa perempuan
+Jatuh atau cedera
+19,3
+18,6
+19,3
+19,3
+18,8
+14,2
+16
+Dewasa laki-laki
+Batuk
+25,3
+25,3
+25,3
+25,3
+24,0
+16,7
+
+
+PAGE 5
+Peserta
+Kelompok
+Topik dialog
+STT saja
+Regex
+Exact
+CSC
+Fuzzy
+LLM
+17
+Dewasa laki-laki
+Nyeri perut
+22,2
+22,2
+22,2
+22,2
+22,1
+17,3
+18
+Dewasa laki-laki
+Obat dan rokok
+12,0
+12,0
+12,0
+11,9
+12,0
+10,7
+19
+Dewasa laki-laki
+Menarik diri
+20,9
+22,7
+22,7
+20,8
+20,8
+19,0
+20
+Dewasa laki-laki
+Jatuh atau cedera
+15,5
+15,5
+15,5
+15,5
+15,9
+12,7
+Word error (%) sesudah dilatih; makin kecil makin baik.
+Warna dibandingkan STT saja: hijau = word error turun (membaik), merah = word error naik (memburuk), abu-abu
+= sama.
+Contoh perbaikan nyata oleh LLM
+Peserta 1 (remaja perempuan, nyeri haid): 6 perubahan oleh LLM
+kah → kak
+nyambut → nyambung
+hide → haid
+hide → haid
+rangat → hangat
+Konsen → konsen
+Peserta 6 (remaja laki-laki, batuk): 16 perubahan oleh LLM (7 pertama)
+batu-batu hari → batuk-batuk dari
+nama → enam
+Batunya berda'ah → Batuknya berdarah
+berda'ah, → berdarah,
+ke atal, → gatal,
+napah → napas
+niri → nyeri
+4. Rekomendasi pengujian lanjut
+Gunakan Fuzzy dan LLM untuk pengujian berikutnya, karena dari lima metode yang diuji hanya keduanya yang hampir
+tidak merusak dan menunjukkan perbaikan word error (kecil pada Fuzzy, nyata pada LLM):
+LLM adalah metode utama (word error 18,1% menjadi 13,8%). Kekurangannya: butuh jaringan dan sekitar 2 sampai
+3 detik per transkrip, sehingga hasilnya harus ditampilkan berdampingan dengan transkrip asli dan disunting
+perawat.
+Fuzzy dipakai sebagai cadangan yang cepat dan tanpa jaringan bila LLM tidak tersedia; perbaikannya kecil tetapi
+hampir tidak merusak.
+Regex, Exact, dan CSC tidak perlu dilanjutkan: tidak lebih baik daripada STT saja (Regex membetulkan 6 kata tetapi
+merusak 11).
+Praproses tetap dipertahankan karena menurunkan kebisingan; ujinya dilanjutkan di HP pada kondisi paling sulit
+(pasien pelan dan jauh, kebisingan 60 dB ke atas), dengan HP diletakkan lebih dekat dengan pasien.
+Rujukan
+1. Brill, E. (1995). Transformation-based error-driven learning and natural language processing: a case study in part-of-speech
+tagging. Computational Linguistics, 21(4), 543–565.
+2. Navarro, G. (2001). A guided tour to approximate string matching. ACM Computing Surveys, 33(1), 31–88.
+3. Kernighan, M. D., Church, K. W., & Gale, W. A. (1990). A spelling correction program based on a noisy channel model. COLING.
+4. Wang, X., dkk. (2021). A light-weight contextual spelling correction model for customizing transducer-based speech
+recognition systems. Interspeech, 1982–1986.
+5. Brown, T., dkk. (2020). Language models are few-shot learners. NeurIPS.
+6. Naderi, M., dkk. (2024). Towards interfacing large language models with ASR systems using confidence measures and
+prompting. Interspeech, 2980–2984.
+
+
+PAGE 6
+7. Li, S., dkk. (2024). Investigating ASR error correction with large language model and multilingual 1-best hypotheses.
+Interspeech, 1315–1319.
+8. Kohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. IJCAI.

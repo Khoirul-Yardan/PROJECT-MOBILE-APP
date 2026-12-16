@@ -1,0 +1,414 @@
+Dokumentasi RAG NAWALA
+Sumber, isi, desain sistem, dan cara pakai. Keadaan per 27 November 2026.
+1. RAG
+RAG (Retrieval-Augmented Generation) artinya: sebelum AI menjawab, aplikasi lebih dulu mencari kutipan
+yang cocok dari kumpulan rujukan, lalu menyertakan kutipan itu bersama pertanyaan. Ibaratnya ujian buku
+terbuka: AI diberi halaman yang relevan sebelum menjawab.
+Di NAWALA pengguna cukup memilih satu peran: Perawat atau Dokter. Pengguna tidak bisa mengunggah,
+menambah, atau mengubah dokumen. Isi rujukan ditetapkan sementara oleh pengembang.
+Pilihan
+Cara AI menjawab
+Jumlah
+dokumen
+Perawat
+Bantu menyusun dokumentasi keperawatan dan pertanyaan anamnesis yang runtut. Jawab
+ringkas dalam poin. Tandai informasi yang belum ditanyakan atau belum lengkap.
+9
+Dokter
+Mulai dengan ringkasan satu-dua kalimat, lalu poin temuan yang dilaporkan pasien, lalu
+daftar informasi yang belum lengkap. Gunakan istilah klinis yang lazim. Pisahkan jelas apa
+yang dikatakan pasien dari apa yang bukan.
+5
+2. Sumber RAG
+Sumbernya adalah 11 ringkasan panduan umum yang disimpan di dalam aplikasi. Isinya tidak diambil
+dari internet saat dipakai, bukan data pasien, dan bukan unggahan pengguna.
+Rujukan pembanding untuk pemeriksaan
+Tautan ini ditemukan lewat pencarian pada 27 November 2026 untuk bahan pencocokan. Tautan ini bukan
+dasar penulisan teks dan belum dicocokkan kalimat demi kalimat.
+Topik
+Rujukan
+Menanyakan nyeri (PQRST)
+Open RN, Nursing Fundamentals: Pain Assessment Methods
+Kebersihan tangan 5 momen
+WHO, Hand Hygiene: Why, How and When
+Catatan SOAP
+StatPearls, SOAP Notes (NCBI Bookshelf)
+Melapor dengan SBAR
+Institute for Healthcare Improvement, SBAR Tool
+Teach-back
+AHRQ, Health Literacy Toolkit, Tool 5
+Topik lain belum diberi rujukan resmi.
+3. Metode pencarian: BM25
+BM25 (singkatan dari Best Matching 25) adalah metode untuk mengurutkan dokumen menurut kecocokan
+kata dengan pertanyaan. Angka 25 menunjukkan urutan versi rumus yang dikembangkan para penelitinya.
+Metode ini lazim dipakai pada mesin pencari.
+
+Yang dinilai
+Penjelasan
+Contoh
+Seberapa sering
+kata muncul
+Dokumen yang lebih sering memuat kata pertanyaan mendapat
+nilai lebih tinggi. Pengulangan berikutnya menambah nilai makin
+sedikit.
+Dokumen yang membahas
+"nyeri" berkali-kali.
+Seberapa langka
+kata itu
+Kata yang hanya ada di sedikit dokumen dianggap lebih penting.
+"nyeri" lebih menentukan
+daripada "pasien".
+Panjang
+dokumen
+Dokumen panjang tidak otomatis menang hanya karena memuat
+lebih banyak kata.
+Ringkasan pendek yang
+tepat tetap bisa teratas.
+BM25 dipilih karena berjalan langsung di perangkat, ringan, dan hasilnya mudah dijelaskan. Kekurangannya,
+sinonim bisa terlewat, misalnya "sakit" tidak dianggap sama dengan "nyeri".
+Rujukan: Robertson & Zaragoza (2009), BM25 and Beyond. Gagasan RAG: Lewis dkk. (2020).
+4. Arti singkatan
+Singkatan
+Kepanjangan
+Arti ringkas
+RAG
+Retrieval-Augmented Generation
+AI mencari rujukan dulu, baru menjawab.
+BM25
+Best Matching 25
+Metode mengurutkan dokumen menurut kecocokan
+kata.
+PQRST
+Provokes, Quality, Region, Severity, Time
+Panduan menanyakan nyeri: pemicu, rasa, lokasi,
+tingkat, dan waktu.
+SOAP
+Subjektif, Objektif, Asesmen, Perencanaan
+Format catatan: keluhan pasien, hasil pengamatan,
+masalah keperawatan, dan rencana.
+SBAR
+Situation, Background, Assessment,
+Recommendation
+Urutan melapor ke dokter: keadaan, latar belakang,
+temuan, dan permintaan.
+SAMPLE
+Sign/Symptom, Allergies, Medications, Past
+history, Last oral intake, Events
+Pengingat anamnesis: gejala, alergi, obat, riwayat,
+makan atau minum terakhir, dan kejadian.
+NRS
+Numeric Rating Scale
+Skala nyeri 0 sampai 10 menurut pasien.
+TTV
+Tanda-Tanda Vital
+Tekanan darah, nadi, napas, dan suhu.
+SpO2
+Saturasi oksigen perifer
+Kadar oksigen darah yang diukur di ujung jari.
+GCS
+Glasgow Coma Scale
+Skala tingkat kesadaran.
+WHO
+World Health Organization
+Organisasi Kesehatan Dunia.
+Teach-back bukan singkatan. Artinya pasien diminta mengulang penjelasan dengan kata-katanya sendiri.
+
+5. Desain sistem
+Gambar 1. Bagian-bagian sistem
+Di perangkat pengguna (browser Chrome / aplikasi)
+1. Pilihan peran
+Perawat atau Dokter
+(atau RAG mati)
+Sumber rujukan tetap
+11 dokumen panduan
+ditetapkan pengembang
+2. Pertanyaan
+diketik pengguna
+di halaman Chat
+3. Mesin pencari
+metode BM25
+maksimal 4 kutipan
+4. Penyusun pesan
+gaya jawab + kutipan
++ batas keselamatan
+peran
+dokumen
+kata-kata
+kutipan cocok
+5. Layanan AI (internet)
+provider pilihan pengguna
+mis. Gemini, OpenRouter
+6. Jawaban di Chat
+dibaca dan diperiksa pengguna
+pesan + pertanyaan
+jawaban
+Kotak 1 sampai 4 berjalan di perangkat pengguna. Setelah itu pertanyaan dan kutipan yang cocok dikirim ke
+layanan AI pilihan pengguna, lalu jawabannya tampil di Chat.
+
+6. Alur setiap kali pesan dikirim
+Gambar 2. Alur kerja
+Pengguna menekan tombol kirim
+RAG menyala?
+tidak
+Chat biasa
+tanpa rujukan
+ya
+Ambil dokumen sesuai peran
+Perawat 9 dokumen, Dokter 5 dokumen
+Cocokkan kata pertanyaan
+setiap dokumen diberi skor (BM25)
+Ada skor ≥ 0,8?
+tidak
+Tanpa kutipan
+hanya gaya jawab
++ batas keselamatan
+ya
+Ambil kutipan
+maksimal 4
+yang paling cocok
+Kirim ke AI, tampilkan jawaban
+jawaban muncul di Chat
+
+Memahami skor
+Skor adalah nilai kecocokan antara pertanyaan dan satu dokumen. Makin banyak dan makin khas kata
+yang sama, makin tinggi skornya.
+Aturan
+Artinya
+Skor tinggi
+Dokumen lebih cocok, sehingga berada di urutan atas.
+Skor minimal 0,8
+Di bawah angka ini dokumen dianggap kurang cocok dan tidak dipakai.
+Paling banyak 4
+dokumen
+Hanya empat skor tertinggi yang dikirim ke AI.
+Bukan nilai 0
+sampai 100
+Skor 4,40 bukan berarti 4,4 persen dan bukan ukuran kebenaran. Skor hanya dipakai untuk
+membandingkan dokumen pada pertanyaan yang sama.
+Contoh nyata (peran Perawat)
+Pertanyaan: "Bagaimana cara menanyakan nyeri pada pasien?". Kata umum seperti "bagaimana" dan
+"pada" diabaikan.
+Urutan
+Dokumen terambil
+Kata yang cocok
+Skor
+1
+Menanyakan dan mencatat nyeri (PQRST)
+menanyakan, nyeri, pasien
+4,40
+2
+Teach-back: memastikan pasien paham
+cara, pasien
+2,68
+3
+Batas peran AI di NAWALA
+nyeri, pasien
+1,48
+4
+Singkatan dan istilah dokumentasi umum
+nyeri
+1,05
+Dokumen nyeri berada paling atas karena skornya tertinggi. Pertanyaan di luar topik, misalnya "cuaca hari ini",
+tidak mengambil dokumen apa pun.
+
+Cara skor dihitung
+Setiap kata pertanyaan yang ada di dokumen mendapat poin, lalu semua poin dijumlahkan.
+Poin satu kata = nilai kelangkaan × nilai kemunculan
+Bagian
+Dihitung dari
+Nilai kelangkaan
+Di berapa dokumen kata itu ada, dari 9 dokumen Perawat. Makin sedikit, makin besar nilainya.
+Nilai
+kemunculan
+Berapa kali kata itu muncul di dokumen tersebut (termasuk judul), disesuaikan dengan panjang
+dokumen.
+Hitungan dokumen "Menanyakan dan mencatat nyeri (PQRST)"
+Kata "bagaimana" dan "pada" dibuang. Akhiran kata dipangkas, sehingga "menanyakan" dibaca "menanya".
+Angka dasarnya:
+Angka
+Asalnya
+9
+Jumlah dokumen peran Perawat.
+63
+Jumlah kata di dokumen nyeri, setelah kata umum dibuang.
+57,6
+Rata-rata jumlah kata dari 9 dokumen.
+1,5 dan
+0,75
+Pengaturan baku BM25 yang dipasang di aplikasi. Yang pertama membatasi pengaruh pengulangan kata,
+yang kedua mengatur pengaruh panjang dokumen.
+Langkah 1. Nilai kelangkaan
+Rumusnya: ln(1 + (jumlah dokumen − dokumen berisi kata + 0,5) ÷ (dokumen berisi kata + 0,5)). "ln" adalah
+logaritma natural, tersedia di kalkulator. Angka 0,5 adalah bagian rumus baku.
+Kata
+Ada di berapa dokumen
+Hitungan
+Nilai kelangkaan
+menanyakan
+1 dari 9
+ln(1 + (9 − 1 + 0,5) ÷ (1 + 0,5))
+1,90
+nyeri
+3 dari 9
+ln(1 + (9 − 3 + 0,5) ÷ (3 + 0,5))
+1,05
+pasien
+7 dari 9
+ln(1 + (9 − 7 + 0,5) ÷ (7 + 0,5))
+0,29
+Langkah 2. Penyesuaian panjang dokumen
+Dihitung sekali untuk satu dokumen:
+1,5 × (1 − 0,75 + 0,75 × 63 ÷ 57,6) = 1,61
+
+Langkah 3. Nilai kemunculan
+Rumusnya: (kemunculan × 2,5) ÷ (kemunculan + 1,61). Angka 2,5 berasal dari 1,5 + 1.
+Kata
+Muncul di dokumen nyeri
+Hitungan
+Nilai kemunculan
+menanyakan
+1 kali
+(1 × 2,5) ÷ (1 + 1,61)
+0,96
+nyeri
+6 kali
+(6 × 2,5) ÷ (6 + 1,61)
+1,97
+pasien
+4 kali
+(4 × 2,5) ÷ (4 + 1,61)
+1,78
+Langkah 4. Kalikan lalu jumlahkan
+Kata
+Kelangkaan × kemunculan
+Poin
+cara
+tidak ada di dokumen ini
+0
+menanyakan
+1,90 × 0,96
+1,82
+nyeri
+1,05 × 1,97
+2,07
+pasien
+0,29 × 1,78
+0,51
+Skor (jumlah semua poin)
+4,40
+Angka ditampilkan dengan pembulatan dua desimal, sehingga hasil hitung manual bisa berbeda 0,01. Aplikasi
+menghitung semuanya otomatis.
+Batas yang selalu ikut dikirim
+Batas tetap: jangan menetapkan diagnosis, jangan menyarankan obat atau dosis, dan jangan
+menggantikan penilaian dokter. Angka seperti skala nyeri adalah laporan pasien, bukan keputusan klinis.
+AI juga diminta mengakui bila rujukan tidak memuat jawaban. Jawabannya tetap harus diperiksa.
+
+7. Letak fitur dan cara pakai
+Langkah 1. Buka menu
+Menu Pengaturan
+1. Klik More.
+2. Klik Basis Pengetahuan (RAG).
+
+Langkah 2. Pilih peran
+Halaman Basis Pengetahuan
+1. Kartu Perawat. Tanda "Dipakai di Chat" berarti sedang aktif.
+2. Kartu Dokter. Klik untuk memilihnya.
+3. Daftar dokumen milik peran yang aktif.
+Setelah memilih Dokter
+1. Tanda aktif pindah ke kartu Dokter.
+2. Daftar berubah menjadi 5 dokumen.
+
+Langkah 3. Baca isi rujukan (bila perlu)
+Isi satu dokumen
+1. Klik judul untuk membuka atau menutup isinya.
+Langkah 4. Bertanya di Chat
+Halaman Chat
+1. Pilih RAG · Perawat, RAG · Dokter, atau RAG mati.
+2. Lihat isi membuka halaman Basis Pengetahuan.
+3. Tulis pertanyaan.
+4. Tekan tombol kirim.
+
+8. Isi lengkap rujukan
+1. Batas peran AI di NAWALA
+Dipakai peran: Perawat dan Dokter
+AI di NAWALA hanya membantu mengekstrak, meringkas, menyusun struktur, dan memeriksa kelengkapan
+dokumentasi percakapan perawat-pasien.
+AI tidak menetapkan diagnosis, tidak menyarankan obat atau dosis, dan tidak menggantikan penilaian dokter.
+Angka seperti skala nyeri adalah laporan pasien, bukan keputusan klinis. Transkrip asli harus tetap tersimpan dan
+terlihat berdampingan dengan hasil AI. Perawat dapat mengedit hasil sebelum dibagikan. Verifikasi diagnosis
+dilakukan dokter di luar aplikasi.
+2. Menanyakan dan mencatat nyeri (PQRST)
+Dipakai peran: Perawat dan Dokter
+Gunakan PQRST saat pasien melaporkan nyeri. P (Provokes): apa yang memicu atau meredakan. Q (Quality): seperti
+apa rasanya, misalnya tertusuk, berdenyut, panas, tertekan. R (Region/Radiation): lokasi dan apakah menjalar. S
+(Severity): skala nyeri 0-10 menurut pasien (NRS), 0 tidak nyeri dan 10 nyeri terhebat. T (Time): kapan mulai, berapa
+lama, terus-menerus atau hilang timbul.
+Catat angka dan kata-kata pasien apa adanya sebagai laporan pasien. Jangan menyimpulkan penyebab nyeri.
+Ringkasan panduan umum; ikuti SOP institusi bila berbeda.
+3. Kebersihan tangan: 5 momen (WHO)
+Dipakai peran: Perawat dan Dokter
+Lima momen kebersihan tangan: (1) sebelum kontak dengan pasien, (2) sebelum tindakan bersih atau aseptik, (3)
+setelah berisiko terpapar cairan tubuh, (4) setelah kontak dengan pasien, (5) setelah kontak dengan lingkungan
+sekitar pasien.
+Cuci tangan dengan sabun dan air mengalir sekitar 40-60 detik; gosok tangan dengan cairan berbasis alkohol sekitar
+20-30 detik bila tangan tidak tampak kotor. Ringkasan panduan umum; ikuti SOP institusi bila berbeda.
+4. Alur anamnesis keperawatan
+Dipakai peran: Perawat
+Urutan anamnesis yang runtut: identitas dan sapaan; keluhan utama dengan kata pasien; riwayat keluhan sekarang
+(mulai kapan, sifat, lokasi, memburuk atau membaik oleh apa, keluhan penyerta); riwayat penyakit dahulu; alergi
+(obat, makanan); obat yang sedang dikonsumsi termasuk herbal; riwayat penyakit keluarga; kebiasaan (merokok,
+alkohol, tidur, makan); lalu tanyakan apakah ada yang ingin disampaikan lagi.
+Singkatan SAMPLE membantu: Sign/Symptom, Allergies, Medications, Past history, Last oral intake, Events. Tandai
+butir yang belum ditanyakan sebagai "belum ditanyakan", bukan "tidak ada". Ringkasan panduan umum; ikuti SOP
+institusi bila berbeda.
+
+5. Format catatan SOAP
+Dipakai peran: Perawat
+S (Subjektif): apa yang dikatakan pasien atau keluarga, ditulis dekat dengan kata aslinya. O (Objektif): hasil yang
+diamati atau diukur, misalnya tanda vital dan pemeriksaan fisik oleh perawat. A (Asesmen): masalah keperawatan
+yang dikenali perawat, bukan diagnosis medis. P (Perencanaan): tindakan keperawatan dan hal yang dilaporkan atau
+dikonsultasikan.
+Pisahkan jelas ucapan pasien dari pengamatan perawat. Hasil ekstraksi AI harus dicek dan diedit perawat sebelum
+dibagikan. Ringkasan panduan umum; ikuti SOP institusi bila berbeda.
+6. Melapor ke dokter dengan SBAR
+Dipakai peran: Perawat
+S (Situation): sebutkan siapa pasien dan masalah yang dilaporkan sekarang. B (Background): latar singkat, misalnya
+alasan datang, riwayat penting, alergi, obat. A (Assessment): temuan yang diukur atau dilaporkan pasien, termasuk
+tanda vital terbaru. R (Recommendation): apa yang perawat minta atau tanyakan kepada dokter, misalnya mohon
+dinilai atau mohon instruksi.
+Sampaikan ringkas, berurutan, dan sebut batas informasi yang belum diperoleh. Ringkasan panduan umum; ikuti SOP
+institusi bila berbeda.
+7. Tanda vital: rujukan umum dewasa
+Dipakai peran: Perawat
+Rujukan umum untuk dewasa istirahat (bukan batas keputusan): tekanan darah sekitar 90/60 sampai 120/80 mmHg,
+nadi 60-100 kali per menit, napas 12-20 kali per menit, suhu sekitar 36,5-37,5 derajat Celsius, saturasi oksigen 95
+persen atau lebih.
+Nilai di luar rentang atau perubahan mendadak dilaporkan sesuai protokol ruangan dan dikonsultasikan ke dokter; AI
+tidak menafsirkan angka menjadi diagnosis. Ringkasan panduan umum; ikuti SOP institusi bila berbeda.
+8. Teach-back: memastikan pasien paham
+Dipakai peran: Perawat
+Setelah memberi penjelasan atau edukasi, minta pasien mengulang dengan kata-katanya sendiri, misalnya "Supaya
+saya yakin sudah menjelaskan dengan jelas, coba ceritakan bagaimana Ibu/Bapak akan melakukannya di rumah." Bila
+ada yang keliru, jelaskan ulang dengan cara lain, lalu minta mengulang lagi. Catat apa yang sudah dipahami dan
+yang masih perlu dijelaskan.
+9. Singkatan dan istilah dokumentasi umum
+Dipakai peran: Perawat
+KU keluhan utama. RPS riwayat penyakit sekarang. RPD riwayat penyakit dahulu. RPK riwayat penyakit keluarga. TTV
+tanda-tanda vital. TD tekanan darah. N nadi. RR frekuensi napas. S suhu. SpO2 saturasi oksigen. NRS skala nyeri
+numerik 0-10. GCS skala kesadaran. BAB buang air besar. BAK buang air kecil. Anamnesis wawancara riwayat
+kesehatan. Asesmen penilaian kondisi.
+
+10. Cara membaca dokumentasi percakapan perawat-pasien
+Dipakai peran: Dokter
+Urutan membaca yang disarankan: (1) ringkasan satu-dua kalimat, (2) keluhan dan hal yang dilaporkan pasien, (3) hal
+yang diamati atau diukur perawat, (4) informasi yang belum lengkap atau belum ditanyakan, (5) transkrip asli untuk
+memeriksa kebenaran kutipan.
+Isi dokumentasi adalah laporan pasien dan hasil ekstraksi otomatis dari percakapan; keputusan diagnosis tetap di
+tangan dokter dan verifikasi dilakukan di luar aplikasi. Bila ringkasan dan transkrip berbeda, transkrip asli yang
+menjadi acuan.
+11. Daftar periksa kelengkapan anamnesis untuk peninjau
+Dipakai peran: Dokter
+Periksa apakah ada: keluhan utama; onset dan durasi; sifat dan lokasi; skala nyeri bila ada nyeri; gejala penyerta;
+faktor memperberat dan meringankan; riwayat penyakit dahulu; alergi; obat yang sedang dikonsumsi; riwayat
+keluarga; kebiasaan; tanda vital. Butir yang tidak ada di transkrip sebaiknya ditandai "tidak terdokumentasi", bukan
+dianggap negatif.

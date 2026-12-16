@@ -1,0 +1,365 @@
+
+PAGE 1
+ 
+ 
+JUDUL PROYEK AKHIR 
+1.​ Nama Mahasiswa​​
+:  Khoirul Yardan Mauluddin Zhorif   
+2.​ NRP​
+​
+​
+: 3124521022  
+3.​ Kelas​
+​
+​
+:  IT-A 
+4.​ Jurusan/Program Studi​
+: Teknik Informatika/D3 Teknik Informatika​
+​
+​
+​
+​
+  PSDKU-Lamongan 
+5.​ Judul Proyek Akhir​
+: Pengembangan Aplikasi Mobile untuk Otomatisasi​
+​
+​
+​
+​
+  Dokumentasi Percakapan Perawat-Pasien sebagai​
+​
+​
+​
+​
+  Pendukung Verifikasi Diagnosis Pasien Menggunakan​
+​
+​
+​
+​
+  Speech-to-Text dan Large Language Model: Studi​
+​
+​
+​
+​
+  Kasus di Rumah Sakit Ahmad Yani Surabaya 
+6.​ Deskripsi  Proyek Akhir​ :   
+●​ Latar belakang Proyek akhir 
+Transformasi digital pada pelayanan kesehatan mendorong penerapan rekam 
+medis elektronik sebagai bagian dari proses pelayanan dan dokumentasi pasien. Di 
+Indonesia, Peraturan Menteri Kesehatan Republik Indonesia Nomor 24 Tahun 2022 
+tentang Rekam Medis mengatur penyelenggaraan rekam medis dengan tujuan 
+meningkatkan mutu pelayanan kesehatan, memberikan kepastian hukum, serta 
+menjamin keamanan, kerahasiaan, keutuhan, dan ketersediaan data rekam medis. 
+Peraturan tersebut juga mendorong penyelenggaraan rekam medis yang berbasis 
+digital dan terintegrasi, sehingga proses pencatatan dan pengelolaan informasi pasien 
+menjadi bagian penting dalam mendukung pelayanan kesehatan. [1] 
+Dalam proses pelayanan pasien, informasi yang digunakan untuk mendukung 
+pencatatan klinis tidak hanya berasal dari data terstruktur, tetapi juga dari interaksi 
+antara tenaga kesehatan dan pasien. Percakapan tersebut dapat memuat keluhan 
+utama, durasi gejala, kondisi yang dirasakan pasien, hasil anamnesis, riwayat 
+kesehatan, serta informasi lain yang relevan dalam proses pelayanan. Informasi yang 
+diperoleh melalui percakapan tersebut selanjutnya perlu didokumentasikan ke dalam 
+sistem rekam medis agar dapat digunakan pada tahapan pelayanan berikutnya. 
+Kondisi tersebut menunjukkan bahwa proses dokumentasi percakapan merupakan 
+salah satu bagian yang berhubungan langsung dengan efisiensi dan kualitas 
+pencatatan informasi klinis. 
+
+
+PAGE 2
+ 
+ 
+Penggunaan teknologi speech recognition untuk membantu dokumentasi klinis 
+telah diteliti selama beberapa dekade. Blackley et al. melakukan systematic review 
+terhadap penelitian penggunaan speech recognition dalam dokumentasi klinis dan 
+menunjukkan bahwa teknologi tersebut telah digunakan untuk membantu proses 
+dokumentasi serta memiliki potensi dalam meningkatkan efisiensi, meskipun hasil 
+penelitian yang tersedia masih heterogen. Studi yang ditinjau juga menunjukkan 
+adanya variasi tingkat kesalahan hasil pengenalan suara, sehingga akurasi dan 
+karakteristik penggunaan sistem tetap menjadi faktor penting dalam penerapan speech 
+recognition untuk dokumentasi klinis. [2] 
+Perkembangan lebih lanjut menghasilkan pendekatan yang tidak hanya 
+melakukan transkripsi suara menjadi teks, tetapi juga memanfaatkan kecerdasan 
+buatan untuk mengolah hasil percakapan menjadi dokumentasi yang lebih terstruktur. 
+Salah satu pendekatan tersebut adalah AI scribe, yaitu sistem yang dapat menangkap 
+percakapan antara tenaga kesehatan dan pasien, melakukan transkripsi, serta 
+membantu menghasilkan dokumentasi klinis. Systematic review oleh Sasseville et al. 
+menunjukkan bahwa AI scribe memiliki potensi untuk mengurangi beban 
+dokumentasi dan waktu yang digunakan untuk pencatatan pada beberapa kondisi 
+penerapan. Namun, penelitian tersebut juga menunjukkan bahwa bukti yang tersedia 
+masih terbatas dan heterogen, sedangkan kualitas dan konsistensi keluaran dapat 
+dipengaruhi oleh teknologi, data pelatihan, dan pendekatan implementasi yang 
+digunakan. [3] 
+Selain proses transkripsi, Large Language Model (LLM) dapat digunakan untuk 
+melakukan pemrosesan lanjutan terhadap informasi berbasis teks. LLM memiliki 
+kemampuan untuk meringkas informasi, menyusun dokumentasi, serta membantu 
+mengelola informasi klinis yang terdapat dalam alur kerja pelayanan. Christof et al. 
+menunjukkan bahwa penggunaan LLM dalam konteks pelayanan primer memiliki 
+nilai yang paling konsisten pada dukungan workflow, khususnya dokumentasi dan 
+pengelolaan informasi, seperti pembuatan draf catatan dan ringkasan informasi untuk 
+ditinjau oleh tenaga kesehatan. Namun, penggunaan LLM dalam konteks klinis tetap 
+memiliki keterbatasan terkait reliabilitas, privasi, keamanan, transparansi, dan 
+kemungkinan menghasilkan informasi yang tidak tepat. Oleh karena itu, keluaran 
+LLM perlu ditempatkan sebagai hasil yang dapat ditinjau dan diverifikasi oleh tenaga 
+kesehatan, bukan sebagai pengganti tanggung jawab klinis. [4] 
+
+
+PAGE 3
+ 
+ 
+Dalam percakapan yang melibatkan lebih dari satu pihak, proses transkripsi 
+juga perlu mempertimbangkan identitas atau peran pembicara. Speaker diarization 
+dapat membantu memisahkan bagian percakapan berdasarkan pembicara, tetapi hasil 
+pemisahan tersebut belum secara otomatis menunjukkan peran masing-masing 
+pembicara. Penelitian Zolensky et al. mengenai speaker role identification pada 
+percakapan klinis menunjukkan bahwa informasi linguistik dapat digunakan untuk 
+mengidentifikasi peran pembicara, sementara informasi diarization yang akurat dapat 
+meningkatkan performa identifikasi tersebut. Temuan tersebut menunjukkan bahwa 
+pemisahan pembicara dan identifikasi peran pembicara merupakan dua proses yang 
+dapat saling mendukung dalam pengolahan percakapan klinis. [5] 
+Berdasarkan 
+perkembangan 
+tersebut, 
+proyek 
+akhir 
+ini 
+mengusulkan 
+pengembangan aplikasi mobile untuk membantu otomatisasi dokumentasi percakapan 
+antara perawat dan pasien. Percakapan yang berlangsung selama proses pelayanan 
+akan diproses menggunakan Speech-to-Text untuk menghasilkan transkripsi, 
+kemudian hasil transkripsi diolah menggunakan Large Language Model untuk 
+menghasilkan dokumentasi yang lebih ringkas dan terstruktur. Speaker diarization dan 
+identifikasi peran pembicara dapat digunakan sebagai komponen pendukung untuk 
+membedakan bagian percakapan yang berasal dari perawat dan pasien sehingga 
+informasi yang dihasilkan memiliki konteks pembicara yang lebih jelas. 
+Hasil pemrosesan sistem tidak dimaksudkan untuk menggantikan pengambilan 
+keputusan klinis. Sistem berfungsi sebagai alat bantu dokumentasi dan penyedia 
+informasi pendukung yang dapat digunakan oleh tenaga kesehatan untuk meninjau 
+kembali informasi hasil interaksi dengan pasien. Dokter tetap memiliki tanggung 
+jawab untuk melakukan peninjauan dan verifikasi terhadap hasil dokumentasi maupun 
+informasi yang digunakan dalam proses penentuan diagnosis. Pendekatan tersebut 
+sejalan dengan penggunaan LLM dalam workflow klinis yang menempatkan keluaran 
+AI sebagai draf atau informasi pendukung yang tetap memerlukan verifikasi dan 
+akuntabilitas tenaga kesehatan. [4] 
+Dengan demikian, proyek akhir ini diarahkan untuk menghasilkan aplikasi 
+mobile yang dapat membantu otomatisasi dokumentasi percakapan perawat-pasien 
+melalui integrasi Speech-to-Text, Large Language Model, dan komponen pendukung 
+speaker identification. Sistem diharapkan dapat membantu mengubah percakapan 
+menjadi dokumentasi yang lebih terstruktur serta menyediakan informasi pendukung 
+
+
+PAGE 4
+ 
+ 
+bagi dokter dalam melakukan verifikasi terhadap kondisi dan diagnosis pasien, tanpa 
+mengambil alih keputusan klinis. 
+●​ Permasalahan  Proyek akhir      
+1.​ Bagaimana membangun aplikasi mobile yang dapat menangkap percakapan 
+antara perawat dan pasien sebagai sumber dokumentasi secara terstruktur? 
+2.​ Bagaimana menerapkan Speech-to-Text untuk mengubah percakapan suara 
+perawat dan pasien menjadi transkripsi teks yang dapat diproses lebih 
+lanjut? 
+3.​ Bagaimana menerapkan Large Language Model untuk mengekstraksi dan 
+merangkum informasi yang relevan dari hasil percakapan sehingga menjadi 
+dokumentasi yang terstruktur? 
+4.​ Bagaimana menyediakan hasil dokumentasi dan informasi pendukung yang 
+dapat membantu dokter dalam melakukan verifikasi diagnosis pasien? 
+5.​ Bagaimana mengevaluasi kinerja sistem dalam menghasilkan transkripsi 
+dan dokumentasi yang akurat, lengkap, dan dapat digunakan sebagai bahan 
+pendukung verifikasi dokter? 
+●​ Tujuan Proyek akhir 
+1.​ Mengembangkan aplikasi mobile yang dapat menangkap dan mengelola 
+percakapan antara perawat dan pasien sebagai sumber dokumentasi. 
+2.​ Menerapkan Speech-to-Text untuk mengubah percakapan suara perawat 
+dan pasien menjadi transkripsi teks. 
+3.​ Menerapkan Large Language Model untuk melakukan ekstraksi informasi, 
+penyusunan dokumentasi, dan peringkasan informasi yang relevan dari 
+percakapan perawat-pasien. 
+4.​ Menyediakan hasil dokumentasi dan informasi pendukung bagi dokter 
+sehingga dapat digunakan dalam proses verifikasi diagnosis pasien. 
+5.​ Melakukan evaluasi terhadap akurasi transkripsi dan kualitas dokumentasi 
+yang dihasilkan sistem sebagai dasar untuk menilai kemampuan sistem 
+dalam mendukung proses verifikasi. 
+●​ Metode yang digunakan ( Tinjauan pustaka secara singkat ) 
+1. Speech-to-Text 
+Speech-to-Text (STT) merupakan teknologi yang mengubah sinyal suara 
+manusia menjadi representasi teks secara otomatis. Teknologi ini dapat digunakan 
+
+
+PAGE 5
+ 
+ 
+untuk mengurangi kebutuhan input teks secara manual pada proses dokumentasi. 
+Penelitian Joseph et al. melalui systematic review terhadap penggunaan speech 
+recognition technology pada dokumentasi keperawatan menunjukkan bahwa teknologi 
+pengenalan suara memiliki potensi untuk meningkatkan akurasi dan efisiensi 
+dokumentasi, walaupun hasil implementasinya tetap dipengaruhi oleh karakteristik 
+teknologi dan lingkungan penggunaannya [2]. 
+Salah satu pendekatan automatic speech recognition yang dapat digunakan 
+adalah Whisper. Radford et al. mengembangkan Whisper menggunakan sekitar 
+680.000 jam data audio multibahasa dan menunjukkan kemampuan yang kuat pada 
+berbagai tugas pengenalan suara tanpa memerlukan dataset-specific fine-tuning [3]. 
+Pada proyek akhir ini, Speech-to-Text digunakan untuk mengubah percakapan 
+antara perawat dan pasien yang direkam melalui aplikasi mobile menjadi transkripsi 
+teks. Hasil transkripsi tersebut menjadi masukan untuk proses berikutnya, yaitu 
+pemisahan pembicara dan pemrosesan menggunakan Large Language Model. 
+2. Speaker Diarization 
+Speaker diarization merupakan proses untuk menentukan bagian-bagian audio 
+yang diucapkan oleh pembicara yang berbeda sehingga percakapan dapat dipisahkan 
+berdasarkan identitas pembicara secara teknis. Pada percakapan klinis, satu rekaman 
+dapat terdiri atas ucapan pasien dan tenaga kesehatan sehingga pemisahan pembicara 
+diperlukan agar hasil transkripsi dapat ditampilkan secara lebih terstruktur. 
+Penelitian Zolensky et al. pada percakapan klinis menunjukkan bahwa 
+automatic speech recognition dengan diarization dapat menghasilkan transkripsi 
+dengan label pembicara yang berbeda. Penelitian tersebut juga membedakan antara 
+proses diarization dan speaker role identification, karena pemisahan pembicara saja 
+belum secara otomatis menentukan bahwa suatu pembicara merupakan pasien atau 
+tenaga kesehatan [5]. 
+Pada proyek akhir ini, speaker diarization digunakan untuk membantu 
+memisahkan percakapan menjadi bagian perawat dan pasien. Identitas peran 
+pembicara dapat ditentukan berdasarkan konteks sesi aplikasi, misalnya sesi dimulai 
+oleh akun perawat sehingga pembicara yang sesuai dapat dipetakan sebagai perawat, 
+sedangkan pembicara lainnya sebagai pasien. Dengan demikian, hasil transkripsi 
+dapat disusun dalam format percakapan yang lebih mudah diproses oleh LLM. 
+
+
+PAGE 6
+ 
+ 
+3. Large Language Model  
+Large Language Model (LLM) merupakan model bahasa yang mampu 
+melakukan pemrosesan dan generasi teks berdasarkan konteks yang diberikan. Dalam 
+dokumentasi klinis, LLM dapat digunakan untuk melakukan ekstraksi informasi, 
+penyusunan teks terstruktur, dan peringkasan hasil interaksi antara tenaga kesehatan 
+dengan pasien. 
+Scoping review oleh Woo et al. terhadap penggunaan LLM dalam dokumentasi 
+klinis menunjukkan bahwa LLM telah digunakan untuk berbagai kebutuhan seperti 
+pembuatan 
+catatan 
+klinis, 
+provider-patient 
+encounter 
+documentation, 
+dan 
+peringkasan. Studi tersebut juga melaporkan bahwa evaluasi LLM dalam dokumentasi 
+perlu memperhatikan akurasi isi, kualitas bahasa, dan kemampuan peringkasan. Di 
+sisi lain, masih ditemukan risiko seperti ketidakakuratan faktual, hallucination, 
+kehilangan informasi, serta permasalahan privasi dan keamanan [4]. 
+Berdasarkan pendekatan tersebut, pada proyek akhir ini LLM tidak digunakan 
+untuk menetapkan diagnosis secara otomatis. LLM digunakan untuk mengolah 
+transkripsi percakapan menjadi: 
+1.​ ekstraksi informasi yang relevan; 
+2.​ ringkasan percakapan; 
+3.​ dokumentasi terstruktur; dan 
+4.​ informasi pendukung yang dapat ditinjau oleh dokter. 
+4. Speaker Diarization 
+Speaker diarization merupakan proses untuk memisahkan segmen percakapan 
+berdasarkan pembicara. Dalam percakapan klinis, satu rekaman dapat berisi beberapa 
+pembicara sehingga pemisahan tersebut diperlukan agar informasi yang dihasilkan 
+dapat dikaitkan dengan pembicara yang tepat. 
+Zolensky et al. meneliti speaker role identification pada percakapan klinis dan 
+menjelaskan bahwa sistem automatic speech recognition dengan diarization dapat 
+menghasilkan transkrip dengan label pembicara yang berbeda. Penelitian tersebut juga 
+menunjukkan 
+bahwa 
+diarization 
+dapat 
+membantu 
+proses 
+lanjutan 
+untuk 
+mengidentifikasi peran pembicara dalam percakapan klinis [5]. 
+
+
+PAGE 7
+ 
+ 
+Pada proyek akhir ini, speaker diarization digunakan sebagai komponen 
+pendukung untuk memisahkan ucapan perawat dan pasien sebelum hasil transkripsi 
+diproses oleh Large Language Model. 
+Metode Penelitian 
+Penelitian dilakukan menggunakan pendekatan eksperimen komparatif dengan 
+membandingkan dua konfigurasi proses dokumentasi, yaitu: 
+Baseline​
+Dokumentasi percakapan menggunakan hasil transkripsi Speech-to-Text tanpa 
+pemrosesan Large Language Model. 
+Proposed Method​
+Dokumentasi percakapan menggunakan Speech-to-Text dan Large Language Model 
+untuk melakukan ekstraksi informasi, peringkasan, dan penyusunan dokumentasi 
+terstruktur. 
+Kedua konfigurasi diberikan kumpulan skenario percakapan perawat-pasien, 
+kondisi audio, dan informasi klinis yang sama. Hasil dari masing-masing konfigurasi 
+kemudian dibandingkan berdasarkan metrik yang telah ditentukan, yaitu Word Error 
+Rate (WER) untuk mengukur kualitas transkripsi, kelengkapan informasi, kesesuaian 
+isi dokumentasi terhadap percakapan, factual consistency, serta waktu yang 
+diperlukan untuk menghasilkan dokumentasi. Evaluasi berbasis perbandingan 
+digunakan untuk mengetahui pengaruh pemrosesan Large Language Model terhadap 
+kualitas dokumentasi dibandingkan hasil transkripsi langsung. Pendekatan evaluasi 
+tersebut sejalan dengan penelitian mengenai speech recognition dan AI-assisted 
+clinical documentation yang menilai akurasi transkripsi, kualitas dokumentasi, 
+efisiensi waktu, dan kesesuaian hasil dengan sumber percakapan [1]–[3]. 
+Pada sistem yang diusulkan, speaker diarization digunakan sebagai komponen 
+pendukung untuk memisahkan ucapan perawat dan pasien sebelum proses 
+dokumentasi dilakukan. Hasil dokumentasi kemudian ditampilkan kepada dokter 
+bersama transkrip percakapan sebagai bahan pendukung proses verifikasi. Dokter 
+tetap menjadi pihak yang melakukan verifikasi akhir terhadap informasi yang 
+dihasilkan sistem. Tahapan penelitian dapat dirangkum sebagai berikut: 
+
+
+PAGE 8
+ 
+ 
+ 
+●​ Rancangan Diagram sistem        
+ 
+7.​ Nama Dosen Pembimbing​
+:  
+Pembimbing 1 ​
+​
+: Amma Liesvarastranta Haz, S.Tr.T., M.T.  
+Pembimbing 2​​
+​
+: Sritrusta Sukaridhoto, ST., Ph.D.  
+ 
+ 
+ 
+      Surabaya, 17 September 2026  
+ 
+ 
+ 
+ 
+(Khoirul Yardan Mauluddin Zhorif) 
+    ​
+  NRP 3124521022  
+
+
+PAGE 9
+ 
+ 
+ 
+ 
+Daftar Pustaka  
+[1] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehatan 
+Republik Indonesia Nomor 24 Tahun 2022 tentang Rekam Medis, Jakarta, 
+Indonesia, 2022.   
+[2] S. V. Blackley, J. Huynh, L. Wang, Z. Korach, and L. Zhou, “Speech recognition 
+for clinical documentation from 1990 to 2018: A systematic review,” Journal of 
+the American Medical Informatics Association, vol. 26, no. 4, pp. 324–338, 
+2019, doi: 10.1093/jamia/ocy179.   
+[3] M. Sasseville et al., “The impact of AI scribes on streamlining clinical 
+documentation: A systematic review,” Healthcare, vol. 13, no. 12, Art. no. 
+1447, 2025, doi: 10.3390/healthcare13121447.  
+[4] M. Christof, K. Patel, J. Zhou, and A. A. Armoundas, “Evidence, use cases, and 
+implementation safeguards of large language models in primary care,” 
+Communications 
+Medicine, 
+vol. 
+6, 
+Art. 
+no. 
+458, 
+2026, 
+doi: 
+10.1038/s43856-026-01823-z.  
+[5] A. Zolensky et al., “Speaker role identification in clinical conversations,” 
+Proceedings of the Pacific Symposium on Biocomputing, vol. 31, pp. 144–157, 
+2026, doi: 10.1142/9789819824755_0011.  

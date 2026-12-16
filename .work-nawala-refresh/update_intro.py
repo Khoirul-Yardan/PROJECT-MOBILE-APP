@@ -1,0 +1,20 @@
+import re
+from content import INTRO,FIGURES
+old=next(x for x in (root/'original.txt').read_text(encoding='utf-8-sig').splitlines() if x.startswith('Gambar 3.5 sampai Gambar 3.11 mempertahankan'))
+def find_dialog():
+    doc.locator('#docs-edit-menu').click()
+    doc.get_by_role('menuitem',name=re.compile('Cari dan ganti')).click()
+    return doc.get_by_role('dialog',name='Cari dan ganti',exact=True)
+dlg=find_dialog()
+dlg.get_by_role('textbox',name='Cari',exact=True).fill(old)
+dlg.get_by_role('textbox',name='Ganti dengan',exact=True).fill(INTRO)
+dlg.get_by_role('button',name='Ganti semua',exact=True).click()
+dlg.get_by_role('textbox',name='Cari',exact=True).fill('Gambar 3.5 Halaman masuk')
+dlg.get_by_role('button',name='Berikutnya',exact=True).click()
+dlg.get_by_role('button',name='Tutup',exact=True).click()
+doc.keyboard.press('Shift+F10')
+print('CONTEXT',doc.locator('[role=menu]:visible').all_text_contents())
+app.goto(base+'#/home',wait_until='domcontentloaded')
+app.set_viewport_size({'width':430,'height':930})
+app.wait_for_timeout(1000)
+app.screenshot(path=str(root/'beranda.png'),mask=[app.locator('#home-recent'),app.locator('.home-greeting h2'),app.locator('.avatar')],mask_color='#d8dce1')

@@ -1,0 +1,275 @@
+←
+Contoh laporan
+
+CONTOH dengan data fiktif. Beginilah bentuk laporan perawat yang dihasilkan dari rekaman percakapan.
+
+ Bagian berwarna diisi otomatis dari percakapan dan wajib diperiksa. Garis kosong diisi perawat; AI tidak mengisi diagnosa, pemeriksaan fisik, atau perencanaan. Geser tabel ke samping bila terpotong.
+
+Lembar 1 dari 9
+
+FORMAT ASUHAN KEPERAWATAN
+No. RM
+:
+MRS
+:
+Ruang
+:
+Tgl. Pengkajian
+:
+Diagnosa Medis
+:
+1). Identitas
+a. Biodata Pasien
+Nama
+:
+Tn. Contoh (fiktif)
+Jenis Kelamin
+:
+Tanggal Lahir
+:
+Umur
+:
+Agama
+:
+Suku/Bangsa
+:
+Alamat
+:
+b. Penanggung Jawab
+Nama
+:
+Jenis Kelamin
+:
+Umur
+:
+Agama
+:
+Suku/Bangsa
+:
+Alamat
+:
+Hubungan dengan pasien
+:
+2). Riwayat Kesehatan
+a. Keluhan Utama
+:
+Batuk berdahak sejak tiga minggu.
+b. Riwayat Penyakit Sekarang
+:
+Batuk sejak tiga minggu, dahak putih kekuningan, banyak pada pagi hari dan sulit dikeluarkan. Demam kadang-kadang pada malam hari, suhu belum pernah diukur. Sesak disangkal.
+c. Riwayat Penyakit Dahulu
+:
+Tidak disebutkan dalam percakapan.
+d. Riwayat Penyakit Keluarga
+:
+Keluarga dengan batuk lama: setahu pasien tidak ada. Di tempat kerja banyak debu dan asap rokok.
+
+Lembar 2 dari 9
+
+3). Pola Kebiasaan Sehari-hari
+NO	POLA	DARI PERCAKAPAN	SEBELUM MRS	SAAT MRS
+1	Personal Hygiene	Tidak disebutkan dalam percakapan.		
+2	Aktivitas / Ketergantungan	Bekerja di pabrik.		
+3	Pola Nutrisi / Metabolisme	Merasa celana lebih longgar; berat badan belum ditimbang.		
+4	Eliminasi	Tidak disebutkan dalam percakapan.		
+5	Istirahat - Tidur	Tidak disebutkan dalam percakapan.		
+6	Merokok / Alkohol	Merokok sekitar 10 batang per hari.		
+4). Pemeriksaan Fisik
+a. Keadaan Umum
+:
+b. Tekanan Darah
+:
+c. Frekuensi Nadi
+:
+d. Frekuensi Napas
+:
+e. Suhu Tubuh
+:
+f. Kesadaran & GCS
+:
+5). Pemeriksaan Head to Toe
+a. Kepala: rambut
+:
+Wajah
+:
+Hidung
+:
+Telinga
+:
+Gigi & mulut
+:
+b. Leher
+:
+c. Dada: jantung
+:
+Paru-paru
+:
+d. Abdomen
+:
+e. Genetalia & Rektum
+:
+f. Ekstremitas
+:
+
+Lembar 3 dari 9
+
+6). Terapi Obat
+Sudah digunakan (menurut pasien)
+:
+Obat batuk berdahak dan parasetamol dari apotek, diminum tiga hari lalu dihentikan karena tidak ada perubahan.
+Terapi ruangan / dokter
+:
+:
+:
+7). Pemeriksaan Penunjang
+NO	PEMERIKSAAN	HASIL	NILAI RUJUKAN	SATUAN
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+
+Lembar 4 dari 9
+
+ANALISA DATA
+Nama
+:
+Tn. Contoh (fiktif)
+Umur
+:
+Ruangan
+:
+No. Registrasi
+:
+NO	DATA	ETIOLOGI	MASALAH
+1	DS:
+- Batuk berdahak tiga minggu
+- Dahak sulit dikeluarkan
+- Demam kadang-kadang pada malam hari
+- Mengatakan tidak sesak
+
+DO:		
+			
+			
+
+Lembar 5 dari 9
+
+DIAGNOSA KEPERAWATAN
+Nama
+:
+Tn. Contoh (fiktif)
+Umur
+:
+Ruangan
+:
+No. Registrasi
+:
+NO	TANGGAL	DIAGNOSA KEPERAWATAN
+		
+		
+		
+		
+		
+		
+		
+		
+
+Lembar 6 dari 9
+
+PERENCANAAN KEPERAWATAN
+Nama
+:
+Tn. Contoh (fiktif)
+Umur
+:
+Ruangan
+:
+No. Registrasi
+:
+NO	DIAGNOSIS KEPERAWATAN	TUJUAN DAN HASIL KRITERIA	INTERVENSI (TINDAKAN)	RASIONAL
+				
+				
+				
+				
+				
+				
+
+Lembar 7 dari 9
+
+TINDAKAN KEPERAWATAN
+Nama
+:
+Tn. Contoh (fiktif)
+Umur
+:
+Ruangan
+:
+No. Registrasi
+:
+NO	NO. DX	TGL/JAM	IMPLEMENTASI	RESPON	NAMA + PARAF
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+
+Lembar 8 dari 9
+
+EVALUASI KEPERAWATAN
+Nama
+:
+Tn. Contoh (fiktif)
+Umur
+:
+Ruangan
+:
+No. Registrasi
+:
+NO	NO. DX	TGL/JAM	EVALUASI (S, O, A, P)	NAMA + PARAF
+				
+				
+				
+				
+				
+				
+				
+				
+
+Lembar 9 dari 9
+
+LAMPIRAN (DI LUAR FORMULIR)
+Belum tergali dalam wawancara
+Topik
+:
+- Riwayat penyakit dahulu
+- Alergi
+- Eliminasi
+- Istirahat dan tidur
+Transkrip asli (hasil STT per pembicara)
+
+Perawat: Keluhannya apa, Pak?
+
+Pasien: Saya batuk terus, sudah tiga minggu.
+
+Perawat: Batuknya berdahak atau kering?
+
+Pasien: Berdahak, warnanya putih kekuningan.
+
+Beranda
+Bot
+Dokumentasi
+Chat
+Lainnya
+Berhasil masuk.

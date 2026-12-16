@@ -1,0 +1,10 @@
+AUDIT NAWALA 15 DESEMBER 2026
+
+Baca Catatan-Audit.pdf atau Catatan-Audit.md terlebih dahulu.
+NAWALA-D3-Revisi-Audit.docx/PDF adalah revisi untuk ditinjau, bukan naskah ilmiah yang sudah disahkan.
+Temuan utama: PDF menyebut 20 orang, arsip lokal berisi 8 rekaman manusia + 12 sintetis; 6 acuan masih DRAF.
+Dua versi tanggal 2 Desember berbeda. Jangan mencampur angka atau menganggap urutan tanggal cukup membuktikan versi final.
+WER lokal berhasil dihitung ulang; keabsahan acuan dan evaluasi dokumentasi belum selesai.
+Dokumen Google asli belum diubah.
+
+PDF menggunakan tata letak mandiri dan menjadi acuan pagination. Word dapat disunting; perbarui field daftar isi sebelum dipakai. Nomor halaman Word dapat berubah menurut aplikasi.

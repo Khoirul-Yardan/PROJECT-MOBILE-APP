@@ -5,6 +5,7 @@ import 'package:openvpn_flutter/openvpn_flutter.dart';
 import 'package:wireguard_flutter/wireguard_flutter.dart';
 
 import 'ovpn_remote.dart';
+import 'vpn_config_service.dart';
 
 /// Opens a real tunnel (Android's VpnService under the hood) — this is what
 /// actually reroutes the device's traffic through the user's server, as
@@ -43,6 +44,31 @@ class VpnTunnelService {
   // been touched this process", since once _openvpn is lazily created it
   // stays non-null even after switching back to WireGuard.
   static String? _activeProtocol;
+  static Map<String, dynamic>? _activeProfile;
+  static bool _connecting = false;
+
+  /// Metadata koneksi, bukan profil yang kebetulan sedang dipilih di formulir.
+  static Map<String, dynamic> connectionInfo(Map<String, dynamic> config) => {
+    'protocol': config['protocol'],
+    'name': config['name'] ?? config['ovpnFileName'] ?? config['protocol'],
+    'server': config['protocol'] == 'OpenVPN'
+        ? OvpnRemote.parse('${config['ovpnFileContent'] ?? ''}')
+              .firstOrNull
+              ?.host
+        : config['endpoint'],
+  };
+
+  static Future<Map<String, dynamic>> status() async {
+    final connected = await isConnected();
+    if (!connected) return {'connected': false, 'connecting': _connecting};
+    _activeProfile ??= await VpnConfigService.loadActiveInfo();
+    final info = _activeProfile;
+    return {
+      'connected': true,
+      'protocol': _activeProtocol == 'openvpn' ? 'OpenVPN' : 'WireGuard',
+      if ('${info?['protocol']}'.toLowerCase() == _activeProtocol) ...?info,
+    };
+  }
 
   static Future<OpenVPN> _ensureOvpnInitialized() async {
     final existing = _openvpn;
@@ -55,8 +81,11 @@ class VpnTunnelService {
       // server vs. something else) from `adb logcat | grep flutter`.
       onVpnStageChanged: (stage, raw) {
         _ovpnStage = stage;
-        final label = raw.isEmpty || raw == stage.name ? stage.name : '${stage.name}($raw)';
-        if (_stageTrail.isEmpty || _stageTrail.last != label) _stageTrail.add(label);
+        final label = raw.isEmpty || raw == stage.name
+            ? stage.name
+            : '${stage.name}($raw)';
+        if (_stageTrail.isEmpty || _stageTrail.last != label)
+          _stageTrail.add(label);
         debugPrint('[VpnTunnelService] OpenVPN stage: $stage ($raw)');
       },
     );
@@ -79,12 +108,45 @@ class VpnTunnelService {
   /// rejects the connection within [openvpnConnectTimeout].
   static Future<void> connect(Map<String, dynamic> config) async {
     final protocol = (config['protocol'] as String?)?.toLowerCase();
-    if (protocol == 'openvpn') {
-      await _connectOpenVpn(config);
-    } else {
-      await _connectWireGuard(config);
+    if (!supports(protocol ?? ''))
+      throw Exception(
+        'Pilih OpenVPN atau WireGuard. SSH dibuka melalui Terminal.',
+      );
+    if (_connecting)
+      throw Exception('VPN masih mencoba terhubung. Tunggu hasilnya.');
+    _connecting = true;
+    try {
+      if (await isConnected())
+        throw Exception(
+          'Putuskan VPN aktif sebelum menghubungkan profil lain.',
+        );
+      _activeProtocol = protocol;
+      try {
+        if (protocol == 'openvpn') {
+          await _connectOpenVpn(config);
+        } else {
+          await _connectWireGuard(config);
+          if (!await WireGuardFlutter.instance.isConnected()) {
+            throw Exception(
+              'Tunnel WireGuard belum aktif. Periksa izin VPN dan konfigurasi.',
+            );
+          }
+        }
+      } catch (_) {
+        // Jangan meninggalkan layanan mencoba ulang setelah UI melaporkan gagal.
+        if (protocol == 'openvpn') {
+          _openvpn?.disconnect();
+        } else {
+          await WireGuardFlutter.instance.stopVpn();
+        }
+        _activeProtocol = null;
+        rethrow;
+      }
+      _activeProfile = connectionInfo(config);
+      await VpnConfigService.saveActiveInfo(_activeProfile!);
+    } finally {
+      _connecting = false;
     }
-    _activeProtocol = protocol;
   }
 
   static Future<void> _connectWireGuard(Map<String, dynamic> config) async {
@@ -149,11 +211,12 @@ class VpnTunnelService {
   /// allow-list) otherwise looks like a stuck handshake or a bad login.
   /// UDP remotes can't be probed this way and are left to the engine.
   static Future<void> _preflightReachable(String ovpn) async {
-    final tcp = OvpnRemote.parse(ovpn).where((r) => r.proto == 'tcp').toList();
+    final remotes = OvpnRemote.parse(ovpn);
+    // Profil campuran masih bisa memakai remote UDP walau semua TCP gagal.
+    if (remotes.any((r) => r.proto != 'tcp')) return;
+    final tcp = remotes.where((r) => r.proto == 'tcp').toList();
     if (tcp.isEmpty) return;
-    for (final r in tcp) {
-      if (await r.probe()) return;
-    }
+    if ((await Future.wait(tcp.map((r) => r.probe()))).any((ok) => ok)) return;
     throw Exception(
       'Server VPN tidak terjangkau dari jaringan perangkat ini (${tcp.join(', ')}). '
       'Ini bukan masalah username/password: server mungkin hanya bisa diakses dari '
@@ -279,7 +342,7 @@ class VpnTunnelService {
           if (reachedAuthenticating) {
             openvpn.disconnect();
             throw Exception(
-              'Server menolak login (username/password) dan mencoba ulang otomatis — dihentikan agar tidak memicu pemblokiran. Cek lagi kredensial, atau tunggu sebentar sebelum coba lagi kalau sempat berkali-kali gagal. $_trail',
+              'Koneksi terputus saat autentikasi dan mencoba ulang otomatis. Percobaan dihentikan; periksa jaringan, sertifikat, dan kredensial. $_trail',
             );
           }
           await Future.delayed(const Duration(milliseconds: 400));
@@ -287,17 +350,31 @@ class VpnTunnelService {
           await Future.delayed(const Duration(milliseconds: 400));
       }
     }
-    throw Exception('OpenVPN tidak merespons (timeout 50 dtk) — cek server/jaringan. $_trail');
+    throw Exception(
+      'OpenVPN tidak merespons (timeout 50 dtk) — cek server/jaringan. $_trail',
+    );
   }
 
   static Future<void> disconnect() async {
+    if (_connecting)
+      throw Exception('Tunggu percobaan koneksi selesai sebelum memutuskan.');
+    await isConnected();
     if (_activeProtocol == 'openvpn') {
       _openvpn?.disconnect();
+      for (var i = 0; i < 20; i++) {
+        if (await _openvpn?.stage() != VPNStage.connected) break;
+        await Future.delayed(const Duration(milliseconds: 250));
+      }
     } else {
       await _ensureWgInitialized();
       await WireGuardFlutter.instance.stopVpn();
     }
+    if (await isConnected())
+      throw Exception(
+        'VPN belum terputus. Coba lagi atau putuskan melalui pengaturan Android.',
+      );
     _activeProtocol = null;
+    _activeProfile = null;
   }
 
   static Future<bool> isConnected() async {
@@ -312,8 +389,9 @@ class VpnTunnelService {
     } catch (_) {
       // fall through to the WireGuard check
     }
-    if (_activeProtocol == 'openvpn') return false;
     await _ensureWgInitialized();
-    return WireGuardFlutter.instance.isConnected();
+    final connected = await WireGuardFlutter.instance.isConnected();
+    if (connected) _activeProtocol = 'wireguard';
+    return connected;
   }
 }

@@ -1,0 +1,11 @@
+REVISI PROYEK AKHIR NAWALA, 12 DESEMBER 2026
+
+1. NAWALA-Revisi-Final.docx / PDF: naskah revisi.
+2. Catatan-Audit.docx / PDF: perubahan, celah penelitian, dan pemeriksaan 28 sumber.
+3. Daftar-pustaka-tetap.txt serta Manifest-referensi.json: acuan rujukan yang stabil.
+4. Data-peserta-2-Desember.csv: angka yang disalin dari lampiran sumber terbaru.
+5. Sumber-Laporan-2-Desember.pdf: sumber angka.
+6. Bukti-referensi: metadata DOI dan salinan dokumentasi resmi.
+
+Dokumen Google asli belum berubah. Salinan revisi dapat diunggah ke Google Docs; periksa kembali daftar isi dan pemenggalan halaman setelah konversi.
+Data uji tidak dijalankan ulang. Tidak ada kredensial akun dalam paket hasil.

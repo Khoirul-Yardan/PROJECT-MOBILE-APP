@@ -343,3 +343,9 @@ Format:
 - Pagar §2: prompt dan larangan diagnosis tidak berubah. Teks percakapan pada pilihan lokal tidak dikirim ke penyedia LLM luar; STT tetap AssemblyAI. Tanpa perubahan skema/RLS.
 - Dampak ke PA: LLM lokal adalah kondisi uji berbeda; catat nama model dan jangan campur dengan hasil LLM lain.
 - Batas: diuji dengan server tiruan; Ollama asli belum dicoba.
+
+## K-048 — Tutorial interaktif Beranda untuk akun baru dengan animasi maskot frame-per-frame (15 Desember 2026)
+- Apa: menambah fase tutorial spotlight interaktif di halaman Beranda (`web/public/home-tutorial.js`, `web/public/assets/nawala-mascot-guide-sheet.png`, `web/public/style.css`, integrasi di `login.js`, `welcome.js`, `home.js`, `settings.js`) untuk pengguna yang pertama kali membuat akun (dan dapat diputar ulang lewat tombol `?` di Beranda atau menu `Panduan Beranda` di Pengaturan). Maskot dipandu dengan animasi spritesheet 48 frame (4 siklus × 12 frame: menyapa, menunjuk/memandu, berpikir/menjelaskan, berhasil) dari `LOGO/Gemini_Generated_Image_ouvfpouvfpouvfpo.jpeg`.
+- Kenapa/dasar: permintaan pengguna agar pengguna baru yang masuk ke Beranda tidak bingung dan mendapat panduan aplikasi tahap demi tahap dengan maskot NAWALA.
+- Pagar §2: hanya panduan UI Beranda; tidak mengubah pipeline Bot BPJS/STT/relabel/metrik, tidak menambah diagnosis AI atau antarmuka dokter, dan tidak mengubah skema/RLS Supabase.
+- Dampak ke PA: tampilan/pengalaman pengguna baru saja.
