@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Ponsel Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Ponsel Apple"
+   },
+   "button_feedback": {
+      "message": "Tambahkan ulasan"
+   },
+   "button_message": {
+      "message": "Kirimkan pesan kepada kami"
+   },
+   "close": {
+      "message": "Tutup"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Komputer"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Nama perangkat"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, dll."
+   },
+   "contact_title": {
+      "message": "Perangkat yang Anda cari tidak ada dalam daftar? Beritahu kami!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Aktifkan tampilan mobile di tab ini"
+   },
+   "copied": {
+      "message": "Disalin"
+   },
+   "custom_device_add": {
+      "message": "Tambahkan perangkat kustom"
+   },
+   "custom_device_dpr": {
+      "message": "Rasio piksel perangkat"
+   },
+   "custom_device_error_name": {
+      "message": "Nama perangkat wajib diisi."
+   },
+   "custom_device_error_os": {
+      "message": "Sistem operasi wajib diisi."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent wajib diisi."
+   },
+   "custom_device_error_viewport": {
+      "message": "Lebar dan tinggi viewport harus antara 10 dan 4096."
+   },
+   "custom_device_height": {
+      "message": "Tinggi viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "Lebih sedikit pengaturan"
+   },
+   "custom_device_more": {
+      "message": "Lebih banyak pengaturan"
+   },
+   "custom_device_name": {
+      "message": "Nama perangkat"
+   },
+   "custom_device_network": {
+      "message": "Jaringan"
+   },
+   "custom_device_os_name": {
+      "message": "Sistem operasi"
+   },
+   "custom_device_os_version": {
+      "message": "Versi OS"
+   },
+   "custom_device_submit": {
+      "message": "Tambahkan"
+   },
+   "custom_device_title": {
+      "message": "Tambahkan perangkat kustom"
+   },
+   "custom_device_ua": {
+      "message": "String user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "User agent kustom"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Lebar viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Tampilan perangkat tidak dapat dimuat. Ini mungkin disebabkan oleh pemblokir iklan atau kebijakan keamanan perusahaan Anda. Simulator tetap sepenuhnya dapat digunakan, hanya mockup yang tidak ditampilkan."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Mockup perangkat tidak tersedia"
+   },
+   "device_variant_folded": {
+      "message": "Dilipat"
+   },
+   "device_variant_unfolded": {
+      "message": "Dibuka"
+   },
+   "dimensions": {
+      "message": "Dimensi"
+   },
+   "error": {
+      "message": "Kesalahan"
+   },
+   "error_contact": {
+      "message": "{Silakan hubungi kami} jika masalah berlanjut."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Ekstensi Chrome gratis untuk menguji dan melihat pratinjau situs Anda di lebih dari 100 perangkat"
+   },
+   "extName": {
+      "message": "Simulasi ponsel - uji situs responsif"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Jangan jawab"
+   },
+   "feedback_company_type": {
+      "message": "Apa jenis perusahaan Anda?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Usaha kecil (10-49 karyawan)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Freelance"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Usaha sangat besar / grup (5000+ karyawan)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Usaha mikro (1-9 karyawan)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Usaha besar (250-4999 karyawan)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Usaha menengah (50-249 karyawan)"
+   },
+   "feedback_error_required": {
+      "message": "Semua bidang kosong 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Seberapa sering Anda menggunakan ekstensi ini?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Sesekali"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Beberapa kali seminggu"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Harian"
+   },
+   "feedback_frequency_rare": {
+      "message": "Jarang"
+   },
+   "feedback_improvements": {
+      "message": "Perbaikan apa yang ingin Anda lihat?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Sebuah ide, gesekan, kekurangan..."
+   },
+   "feedback_profession": {
+      "message": "Apa departemen profesional Anda?"
+   },
+   "feedback_profession_designer": {
+      "message": "Desain"
+   },
+   "feedback_profession_developer": {
+      "message": "Pengembangan"
+   },
+   "feedback_profession_marketing": {
+      "message": "Pemasaran"
+   },
+   "feedback_profession_other": {
+      "message": "Lainnya"
+   },
+   "feedback_profession_product": {
+      "message": "Manajemen produk"
+   },
+   "feedback_profession_qa": {
+      "message": "Pengujian / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Penjualan"
+   },
+   "feedback_submit": {
+      "message": "Kirim"
+   },
+   "feedback_submitted": {
+      "message": "Terima kasih banyak atas umpan balik Anda 🤗"
+   },
+   "feedback_title": {
+      "message": "Bantu kami membuat Mobile FIRST lebih berguna untuk Anda 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Uji situs saya, buat demo untuk klien..."
+   },
+   "feedback_use_cases": {
+      "message": "Mengapa Anda menggunakan Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Dapatkan versi PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Pembaruan Terbaru"
+   },
+   "link": {
+      "message": "Tautan"
+   },
+   "logout_modale_button": {
+      "message": "Masuk"
+   },
+   "logout_modale_message": {
+      "message": "Perangkat ini tidak lagi menjadi bagian dari perangkat yang diizinkan. Jika Anda menghapus akses ini secara manual, Anda perlu masuk kembali."
+   },
+   "logout_modale_message2": {
+      "message": "Untuk alasan keamanan, Anda telah otomatis keluar dari akun Anda. Namun, Anda dapat masuk kembali dengan mengklik tombol di bawah ini."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Ingin berbagi langganan Anda? Untuk mengizinkan orang lain, tambahkan mereka dari bagian \"Pengguna\" di akun Anda."
+   },
+   "logout_modale_title": {
+      "message": "Anda telah keluar secara otomatis dari perangkat ini"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Perangkat yang terlihat di tab"
+   },
+   "menu_add_window": {
+      "message": "Tambah jendela"
+   },
+   "menu_change_device": {
+      "message": "Ganti perangkat atau bandingkan"
+   },
+   "menu_close_alone": {
+      "message": "Nonaktifkan simulator"
+   },
+   "menu_close_window": {
+      "message": "Tutup jendela ini"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Perangkat yang Anda cari tidak ada dalam daftar? Beritahu kami!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Perangkat kustom saya"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Tambahkan perangkat kustom Anda sendiri!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Nonaktifkan mode perbandingan"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Aktifkan mode perbandingan"
+   },
+   "menu_extensions": {
+      "message": "Temukan ekstensi Chrome kami yang lain"
+   },
+   "menu_faq_all": {
+      "message": "Lihat semua pertanyaan yang sering diajukan"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Bagaimana mendeteksi bahwa situs saya ditampilkan dalam simulator?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Bagaimana cara mengaktifkan simulator dalam mode penyamaran?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Bagaimana cara menyematkan gambar ke dalam bingkai perangkat?"
+   },
+   "menu_faq_scroll": {
+      "message": "Tidak bisa menggulir dalam simulator"
+   },
+   "menu_faq_shortcut": {
+      "message": "Bagaimana cara mengatur pintasan keyboard?"
+   },
+   "menu_faq_subscription": {
+      "message": "Mengapa langganan saya tidak berfungsi?"
+   },
+   "menu_faq_title": {
+      "message": "Pertanyaan yang sering diajukan"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Favorit"
+   },
+   "menu_filter_brand": {
+      "message": "Merek"
+   },
+   "menu_filter_clear": {
+      "message": "Hapus"
+   },
+   "menu_filter_no_result": {
+      "message": "Tidak ada perangkat yang cocok dengan filter ini."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Atur Ulang"
+   },
+   "menu_filter_screen": {
+      "message": "Layar"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Komputer"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Ponsel"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tablet"
+   },
+   "menu_filter_selected": {
+      "message": "$1 dipilih"
+   },
+   "menu_filter_year": {
+      "message": "Tahun"
+   },
+   "menu_info_device": {
+      "message": "Karakteristik dan mockup perangkat ini"
+   },
+   "menu_info_device_features": {
+      "message": "Spesifikasi (resolusi viewport, dll.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Mockup gratis dalam PNG transparan"
+   },
+   "menu_real_simulation_off": {
+      "message": "Kembali ke simulasi lokal"
+   },
+   "menu_real_simulation_on": {
+      "message": "Mulai pada perangkat nyata"
+   },
+   "menu_report": {
+      "message": "Laporkan bug"
+   },
+   "menu_rotate": {
+      "message": "Ubah orientasi"
+   },
+   "menu_screencast": {
+      "message": "Rekam video layar"
+   },
+   "menu_screenshot": {
+      "message": "Ambil tangkapan layar"
+   },
+   "menu_search_placeholder": {
+      "message": "Nama, resolusi, OS…"
+   },
+   "menu_search_title": {
+      "message": "Cari"
+   },
+   "menu_send_improvement": {
+      "message": "Usulkan perbaikan"
+   },
+   "menu_send_message": {
+      "message": "Pusat bantuan"
+   },
+   "menu_settings": {
+      "message": "Konfigurasi"
+   },
+   "menu_share": {
+      "message": "Bagikan kepada kolega, teman,..."
+   },
+   "menu_vote_feature": {
+      "message": "Beri suara untuk fitur yang Anda inginkan"
+   },
+   "menu_zoom": {
+      "message": "Perbesar dalam perangkat"
+   },
+   "modale_bug_contact": {
+      "message": "Apakah Anda memiliki bug atau ide perbaikan? {Hubungi kami}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Pengaturan lebih lanjut"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Temukan sekarang fitur perbandingan perangkat baru!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Bandingkan tampilan beberapa perangkat secara bersamaan dalam jendela yang sama. Gulir, klik, keyboard tersinkronisasi."
+   },
+   "new_video_feature_h1": {
+      "message": "Temukan sekarang fitur rekaman video baru!"
+   },
+   "new_video_feature_h2": {
+      "message": "Rekam dengan kualitas lebih baik, dengan opsi baru dan dengan latar belakang transparan"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Pembaruan v4.14.5\u003C/strong>Peningkatan signifikan dalam \u003Cstrong>resolusi dan kualitas\u003C/strong> tangkapan layar \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Pembaruan v4.15.0\u003C/strong>Aktivasi \u003Cstrong>touch scroll\u003C/strong> untuk smartphone dan tablet \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Pembaruan v4.15.0\u003C/strong>Aktivasi \u003Cstrong>gulir sentuh\u003C/strong> untuk smartphone dan tablet."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Pembaruan v4.15.5\u003C/strong>\u003Cul>\u003Cli>Perbaikan terkait tangkapan layar halaman penuh pada \u003Cstrong>file lokal\u003C/strong>.\u003C/li>\u003Cli>Perbaikan terkait unit vh, dhv, lvh, svh pada \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Pembaruan v4.16.0\u003C/strong>Penambahan kemampuan untuk membuat perangkat kustom \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Pembaruan v4.17.0\u003C/strong>Penambahan fitur perbandingan beberapa perangkat secara bersamaan! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Selamat datang di Mobile FIRST 👋\u003C/strong>Simulasikan dengan satu klik ponsel, tablet, dan komputer untuk menguji dan melihat situs Anda dengan mudah.\u003Cbr>\u003Cbr>\u003Cstrong>Menu ada di kanan ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Opsional"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Instal"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Ekstensi ini memungkinkan Anda menangkap warna apa pun di layar."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Pemilih warna"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identifikasi font yang digunakan pada teks apa pun di halaman web dengan satu klik."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Pencari font"
+   },
+   "other_extensions_h1": {
+      "message": "Temukan ekstensi gratis terbaru kami"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Khusus"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Aktifkan opsi"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Simulator ini tidak dapat diaktifkan secara default pada file lokal (file:///) tetapi Anda dapat mengaktifkan opsi secara manual di pengaturan Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Simulator ini tidak dapat diaktifkan secara default pada file lokal (file:///) tetapi Anda dapat mengizinkan akses ke file lokal di pengaturan ekstensi di Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulator tidak dapat diaktifkan di halaman asli browser Anda ini. Coba di tab lain atau jelajahi situs lalu coba lagi."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Semua pengaturan video"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Perbandingan multi-perangkat"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Ditagih setiap tahun"
+   },
+   "pro_modale_button": {
+      "message": "Saya berlangganan"
+   },
+   "pro_modale_from": {
+      "message": "Mulai dari"
+   },
+   "pro_modale_h1": {
+      "message": "Jadilah PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Hapus iklan"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Konversi tangkapan video Anda ke format GIF dan MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simulasikan semua perangkat"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Edit tangkapan Anda"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Bandingkan lebih dari dua perangkat secara bersamaan"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Uji situs Anda pada perangkat nyata, dari cloud"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Buka semua pengaturan rekaman video"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Buka semua pengaturan"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Rekam video tanpa batas"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Ambil tangkapan layar tanpa batas"
+   },
+   "pro_modale_h2": {
+      "message": "Jadilah PRO dan berkontribusi aktif pada pengembangan ekstensi ini dengan mendukung pengembangnya."
+   },
+   "pro_modale_link_1": {
+      "message": "Atau"
+   },
+   "pro_modale_link_2": {
+      "message": "saya masuk"
+   },
+   "pro_modale_link_3": {
+      "message": "ke akun berlangganan saya"
+   },
+   "pro_modale_recurring_month": {
+      "message": "bulan"
+   },
+   "pro_modale_savings": {
+      "message": "Hemat"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Tahunan"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Bulanan"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "setelah 7 hari uji coba gratis Anda"
+   },
+   "pro_modale_trial_button": {
+      "message": "Mulai uji coba gratis 7 hari saya"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Coba versi PRO gratis selama 7 hari"
+   },
+   "pro_modale_trial_note": {
+      "message": "Tidak ada pembayaran hari ini · Tanpa komitmen, dapat dibatalkan kapan saja"
+   },
+   "pro_modale_trial_then": {
+      "message": "kemudian"
+   },
+   "pro_modale_trial_today": {
+      "message": "hari ini"
+   },
+   "real_simulation_baseline": {
+      "message": "Rancang di simulator, selesaikan di Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Tambahkan kartu"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Validasi pembayaran gagal. Tidak ada jumlah yang didebit."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Batal"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Pembayaran dibatalkan. Tidak ada jumlah yang didebit."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Kartu kredit"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Ubah"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Tutup"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Pembelian menit tidak tersedia dalam mata uang akun Anda. Hubungi kami."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Pembayaran ditolak oleh bank Anda. Tidak ada jumlah yang didebit."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Pembayaran ditolak oleh PayPal. Tidak ada jumlah yang dibebankan."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Pembayaran tidak dapat dilakukan. Coba lagi sebentar lagi."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Pembayaran sedang dalam proses validasi. Selesaikan atau tunggu beberapa menit."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Lihat faktur"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Faktur diterbitkan untuk setiap pembelian."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Tidak ada kartu yang tersimpan di akun Anda."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Pembelian menit hanya tersedia untuk langganan aktif."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Bayar $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Bayar $1 dengan PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Metode pembayaran"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Pembayaran Anda sedang diproses: menit akan ditambahkan setelah konfirmasi."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Coba lagi"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Bank Anda mungkin meminta Anda untuk memvalidasi pembayaran di tab baru."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Subtotal (belum termasuk pajak)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 menit telah ditambahkan ke akun Anda."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "Pajak ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Menit di akun Anda dikelola oleh administratornya. Hubungi mereka untuk mengisi ulang:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Menit di akun Anda dikelola oleh administratornya. Hubungi mereka untuk mengisi ulang."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Beli $1 menit"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Total (termasuk pajak)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 per menit"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Ubah kartu pembayaran saya"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Tanpa langganan, berlaku $1 bulan"
+   },
+   "real_simulation_contact": {
+      "message": "Kontak"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Hubungi administrator tim Anda untuk mendapatkan lebih banyak menit."
+   },
+   "real_simulation_contact_us": {
+      "message": "Hubungi kami"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Lanjutkan pengujian Anda"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Kompatibel Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Perangkat ini tidak tersedia dalam simulasi nyata."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Lihat perangkat yang kompatibel"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 perangkat dari simulator dapat diluncurkan dalam simulasi nyata. Yang lainnya tetap tersedia dalam simulasi lokal."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Perangkat yang kompatibel"
+   },
+   "real_simulation_disabled": {
+      "message": "Simulasi pada perangkat nyata sementara dinonaktifkan. Kami bekerja untuk memulihkannya secepat mungkin, silakan coba lagi nanti."
+   },
+   "real_simulation_error": {
+      "message": "Perangkat nyata tidak dapat dijangkau. Periksa koneksi Anda dan coba lagi."
+   },
+   "real_simulation_geolocation": {
+      "message": "Lokasi"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Sesi pada perangkat nyata telah dihentikan setelah $1 tidak aktif."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Berhenti otomatis setelah tidak aktif"
+   },
+   "real_simulation_language": {
+      "message": "Bahasa"
+   },
+   "real_simulation_learn_more": {
+      "message": "Pelajari lebih lanjut"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Paket berbayar lama Anda tidak termasuk simulasi pada perangkat nyata. Untuk menikmati fitur ini, beralihlah ke salah satu paket baru kami."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Beralih ke paket baru"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Tingkatkan langganan saya"
+   },
+   "real_simulation_local_help": {
+      "message": "Bagaimana cara membuat terowongan?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Masukkan alamat publik, bukan alamat lokal."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://contoh.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Situs ini berjalan di server lokal: saat diluncurkan, Anda akan diminta untuk mengeksposnya di Internet melalui terowongan (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Mulai melalui terowongan ini"
+   },
+   "real_simulation_local_text": {
+      "message": "Ekspos dengan terowongan, misalnya dengan perintah di bawah ini, lalu tempel alamat publik yang diperoleh."
+   },
+   "real_simulation_local_title": {
+      "message": "Situs ini berjalan pada server lokal, yang tidak dapat dijangkau oleh perangkat nyata."
+   },
+   "real_simulation_local_url": {
+      "message": "Simulasi nyata memerlukan halaman web dalam http(s). Ini tidak berfungsi pada file lokal."
+   },
+   "real_simulation_location_apply": {
+      "message": "Terapkan posisi"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Batal"
+   },
+   "real_simulation_location_change": {
+      "message": "Ubah posisi GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Pergi ke koordinat"
+   },
+   "real_simulation_location_custom": {
+      "message": "Posisi kustom"
+   },
+   "real_simulation_location_default": {
+      "message": "Paris"
+   },
+   "real_simulation_location_hint": {
+      "message": "Klik atau geser pin"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Lat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Long."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Tidak ada lokasi yang ditemukan."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Pusatkan kembali ke titik"
+   },
+   "real_simulation_location_recents": {
+      "message": "Terbaru"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Mengidentifikasi lokasi…"
+   },
+   "real_simulation_location_results": {
+      "message": "Hasil"
+   },
+   "real_simulation_location_search": {
+      "message": "Alamat, kota, atau koordinat"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Pencarian tidak tersedia saat ini. Anda dapat menempatkan pin di peta."
+   },
+   "real_simulation_location_selected": {
+      "message": "Titik terpilih"
+   },
+   "real_simulation_location_title": {
+      "message": "Lokasi GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Perbesar"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Perkecil"
+   },
+   "real_simulation_login_required": {
+      "message": "Masuk ke akun Mobile FIRST Anda untuk meluncurkan situs Anda pada perangkat nyata."
+   },
+   "real_simulation_max_duration": {
+      "message": "Sesi pada perangkat nyata telah mencapai durasi maksimalnya. Mulai ulang untuk melanjutkan pengujian Anda."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 menit Live Device / bulan"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "termasuk dari Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ semua fitur PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(perangkat, pengaturan,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Lihat daftar"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Dari iPhone terbaru hingga Android yang paling umum."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 perangkat siap dalam beberapa detik."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Bidang formulir asli, keyboard sistem, dan posisi GPS yang disesuaikan."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Semua fitur dari OS mobile yang sebenarnya"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit dan Chrome Android asli, untuk mengidentifikasi setiap masalah tampilan."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Mesin rendering yang sebenarnya."
+   },
+   "real_simulation_modale_from": {
+      "message": "mulai dari"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Rancang di simulator, selesaikan dalam kondisi nyata"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simulator tetap menjadi alat yang ideal untuk merancang dan iterasi cepat pada semua format layar.\u003Cbr>Saat memvalidasi, Live device dapat mengambil alih dengan perangkat iOS atau Android yang dihosting di cloud dan dikendalikan langsung dari tab Anda."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Langsung"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Masuk"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Sudah berlangganan?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Lihat paket lainnya"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ bulan"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 menit\u003C/strong> / bulan termasuk dalam paket \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Lihat paket"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Butuh lebih banyak menit?"
+   },
+   "real_simulation_or": {
+      "message": "atau"
+   },
+   "real_simulation_os_version": {
+      "message": "Versi $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Perbarui Pembayaran"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Pembayaran terakhir langganan Anda gagal. Perbarui metode pembayaran Anda untuk mendapatkan kembali menit simulasi pada perangkat nyata."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Pembayaran terakhir langganan tim Anda gagal. Menit simulasi pada perangkat nyata Anda akan kembali setelah administrator memperbaruinya."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Pembayaran Tertunda"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simulasi pada perangkat nyata hanya tersedia untuk paket berbayar kami."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Anda telah menggunakan $1 menit yang tersedia"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Anda telah menggunakan semua menit perangkat nyata Anda untuk bulan ini. Simulasi lokal tetap tersedia."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Pengaturan ulang batas penggunaan pada \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 menit tersisa bulan ini"
+   },
+   "real_simulation_retry": {
+      "message": "Coba lagi"
+   },
+   "real_simulation_session_ended": {
+      "message": "Sesi pada perangkat nyata telah berakhir setelah periode tidak aktif."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Sesi pada perangkat nyata telah dihentikan karena dibuka di beberapa tempat sekaligus."
+   },
+   "real_simulation_start": {
+      "message": "Mulai simulator cloud"
+   },
+   "real_simulation_starting": {
+      "message": "Menghubungkan ke perangkat nyata…"
+   },
+   "real_simulation_title": {
+      "message": "Simulasi Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simulasi pada perangkat nyata tidak tersedia selama periode percobaan. Menit Anda akan tersedia segera setelah langganan Anda dimulai."
+   },
+   "real_simulation_trial_title": {
+      "message": "Tidak termasuk selama percobaan"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Salin"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Dokumentasi Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Saya mengerti"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "unduhan"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Quick Tunnels dari Cloudflare tidak memerlukan pendaftaran. Alamat berubah setiap kali diluncurkan dan hanya untuk pengujian, bukan produksi."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Gratis dan tanpa akun."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Perintah untuk Debian / Ubuntu (x86_64). Distribusi lain:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Perangkat nyata berjalan di cloud: tidak dapat melihat mesin Anda. Terowongan memberikan server lokal Anda alamat publik sementara, selama pengujian Anda."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Uji situs lokal pada perangkat nyata"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Jika halaman diblokir, izinkan alamat terowongan"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Server pengembangan menolak nama host yang tidak dikenal. Dengan Vite, tambahkan di vite.config; dengan webpack-dev-server, gunakan allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Instal cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Salin alamat terowongan ke terminal"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Setelah beberapa detik, bingkai \"\u003Cem>Your quick Tunnel has been created!\u003C/em>\" akan muncul. Salin alamat yang ada di dalamnya, dalam format \u003Cstrong>https://…trycloudflare.com\u003C/strong>, dan tempelkan ke kolom perangkat."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Jalankan terowongan ke server lokal Anda"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Alamat dapat memerlukan waktu hingga satu menit untuk merespons setelah dibuat: jika perangkat menampilkan kesalahan, tunggu dan coba lagi."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Banyak baris \u003Ccode>INF\u003C/code> di sekitarnya adalah normal: ini adalah informasi teknis, Anda dapat mengabaikannya."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Biarkan terminal terbuka selama pengujian Anda: terowongan berhenti ketika Anda menutupnya atau menekan \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Alamat baru dihasilkan setiap kali diluncurkan."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Tingkatkan ke paket yang lebih tinggi"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 per menit daripada $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /bulan"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 menit/bulan"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Menit diperbarui setiap bulan"
+   },
+   "real_simulation_usage": {
+      "message": "Penggunaan"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Anda telah menggunakan $1 menit dari $2 menit dalam paket $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Tidak dapat mengambil penggunaan Anda."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Bagaimana Anda menilai ekstensi ini?"
+   },
+   "review_note_feedback": {
+      "message": "Terima kasih atas umpan balik Anda, jangan ragu untuk mengirim pesan kepada kami agar kami dapat meningkatkan ekstensi ini."
+   },
+   "review_note_store": {
+      "message": "Terima kasih atas tanggapan Anda, jangan ragu untuk menambahkan ulasan di halaman ekstensi. Saya akan sangat menghargainya 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Izin akses kamera ditolak."
+   },
+   "screencast_camera_resize": {
+      "message": "Seret untuk mengubah ukuran"
+   },
+   "screencast_error": {
+      "message": "Terjadi kesalahan saat merekam. {Klik di sini} untuk solusi alternatif."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Versi Chrome Anda terlalu lama untuk fitur ini. Silakan perbarui Chrome ke versi di atas 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Silakan bagikan jendela saat ini (dan bukan seluruh layar) agar perekaman dibingkai dengan benar."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Anda telah mencapai batas {n} video per hari."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Izin akses mikrofon ditolak."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Rekaman video dibatasi hingga 5 menit dalam versi gratis."
+   },
+   "screencast_modale_converting": {
+      "message": "Mengonversi… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Kompatibel di mana saja, tetapi kualitas lebih rendah (dengan transparansi jika opsi diaktifkan)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Kompatibilitas terbaik dengan PowerPoint, tetapi tanpa transparansi"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Unduh dalam format default WEBM (dengan transparansi jika opsi diaktifkan)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Durasi maksimum GIF adalah 60 detik. Lebih dari itu file akan terlalu besar."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Tip: untuk mengonversi ke MP4 jauh lebih cepat, nonaktifkan opsi \"Latar belakang transparan\" sebelum merekam."
+   },
+   "screencast_modale_resolution": {
+      "message": "Resolusi"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Kustom (lebar dalam px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Asli"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Video ini terlalu besar untuk dibagikan (maksimum 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Buat tautan ke video ini untuk klien atau tim Anda"
+   },
+   "screencast_modale_share_login": {
+      "message": "Buat tautan ke video ini untuk klien atau tim Anda. Akun Mobile FIRST gratis sudah cukup."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Perpendek dengan tombol Edit untuk dapat membagikannya."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Mengunggah… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Terapkan"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Batalkan"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Potong awal atau akhir video sebelum mengekspornya"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Memotong… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Kualitas video mempengaruhi bitrate, fps & resolusi rekaman. Semakin tinggi kualitas, semakin besar ukuran file."
+   },
+   "screencast_start_recording": {
+      "message": "Mulai merekam"
+   },
+   "screencast_tooltip_device": {
+      "message": "Rekam video hanya perangkat"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Rekam video tab dengan perangkat"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Hasilkan tangkapan"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Gambar panah"
+   },
+   "screenshot_editor_blur": {
+      "message": "Kaburkan area"
+   },
+   "screenshot_editor_bold": {
+      "message": "Tebal"
+   },
+   "screenshot_editor_clear": {
+      "message": "Hapus semua"
+   },
+   "screenshot_editor_close": {
+      "message": "Tutup editor"
+   },
+   "screenshot_editor_color": {
+      "message": "Warna garis"
+   },
+   "screenshot_editor_crop": {
+      "message": "Memotong"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Terapkan"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Batalkan pemotongan"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Atur ulang bingkai"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Warna khusus"
+   },
+   "screenshot_editor_delete": {
+      "message": "Hapus"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Duplikat"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Gambar lingkaran"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Tanpa isian"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Isian lembut"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Isian penuh"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Ukuran teks"
+   },
+   "screenshot_editor_hide": {
+      "message": "Sembunyikan"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Penyorot"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Intensitas blur"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Panah"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Area kabur"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Elips"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Penyorotan"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Garis"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Gambar bebas"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Persegi panjang"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Label"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Teks"
+   },
+   "screenshot_editor_layers": {
+      "message": "Lapisan"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Belum ada lapisan. Gambar di atas gambar untuk menambahkannya."
+   },
+   "screenshot_editor_line": {
+      "message": "Gambar garis"
+   },
+   "screenshot_editor_lock": {
+      "message": "Kunci"
+   },
+   "screenshot_editor_pen": {
+      "message": "Gambar bebas"
+   },
+   "screenshot_editor_rect": {
+      "message": "Gambar persegi panjang"
+   },
+   "screenshot_editor_redo": {
+      "message": "Ulangi"
+   },
+   "screenshot_editor_select": {
+      "message": "Pilih dan pindahkan"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Bayangan"
+   },
+   "screenshot_editor_show": {
+      "message": "Tampilkan"
+   },
+   "screenshot_editor_size": {
+      "message": "Ukuran"
+   },
+   "screenshot_editor_step": {
+      "message": "Label bernomor"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Ketebalan garis"
+   },
+   "screenshot_editor_text": {
+      "message": "Tambahkan teks"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Teks dengan latar belakang"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Teks dengan garis luar"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Teks polos"
+   },
+   "screenshot_editor_undo": {
+      "message": "Batalkan tindakan terakhir"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Buka kunci"
+   },
+   "screenshot_menu_1": {
+      "message": "Tangkap dengan perangkat"
+   },
+   "screenshot_menu_2": {
+      "message": "Tangkapan situs saja"
+   },
+   "screenshot_menu_3": {
+      "message": "Tangkapan seluruh halaman"
+   },
+   "screenshot_menu_4": {
+      "message": "Tangkapan seluruh tab"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Anda telah mencapai batas {n} tangkapan per hari."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Berhenti sebelum akhir halaman"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Anotasi"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Tambahkan panah, teks, dan bentuk sebelum mengekspor"
+   },
+   "screenshot_modale_copy": {
+      "message": "Salin gambar ke papan klip"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Salin gambar"
+   },
+   "screenshot_modale_download": {
+      "message": "Unduh {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Unduh dalam format PNG (tanpa kompresi)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Unduh dalam format WEBP, kompatibel hampir di mana saja dan kompresi dioptimalkan (direkomendasikan)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Edit tangkapan"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Edit"
+   },
+   "screenshot_modale_export": {
+      "message": "Ekspor"
+   },
+   "screenshot_modale_format": {
+      "message": "Format"
+   },
+   "screenshot_modale_help": {
+      "message": "Untuk menyimpan gambar dalam format besar cukup klik kanan di atasnya lalu \"Salin gambar\" atau \"Simpan\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Buka editor"
+   },
+   "screenshot_modale_share": {
+      "message": "Bagikan"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Sudah punya akun?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Salin tautan"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Buat tautan berbagi"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 hari"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} hari"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Tangkapan ini terlalu besar untuk dibagikan (maksimum 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Masuk ke akun Mobile FIRST Anda untuk membagikan tangkapan Anda."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Opsi ini hanya tersedia untuk pelanggan PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Anda telah mencapai batas 50 tautan aktif untuk versi gratis. Tunggu hingga tautan kedaluwarsa atau tingkatkan ke versi PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Kedaluwarsa"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Tautan ini kedaluwarsa pada {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Buat tautan ke tangkapan ini untuk klien atau tim Anda"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Buat tautan ke tangkapan ini untuk klien atau tim Anda. Akun Mobile FIRST gratis sudah cukup."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Lihat tautan yang saya bagikan"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Tidak pernah"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Tautan ini tidak pernah kedaluwarsa."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Buat tautan lain"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Lindungi dengan kata sandi"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Kata sandi"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Hapus tautan ini"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Hanya terlihat oleh tim {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Hanya terlihat oleh tim Anda"
+   },
+   "screenshot_modale_title": {
+      "message": "Tangkapan layar"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Tangkapan diunduh"
+   },
+   "screenshot_toast_open": {
+      "message": "Buka"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Konteks"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Karena beberapa keterbatasan teknis, mungkin saat mengambil tangkapan layar, Anda menerima pesan kesalahan ini."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Solusi alternatif"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Dalam hal ini untuk memulai tangkapan, cukup klik kanan di mana saja di halaman, pilih entri \"Simulator mobile\", lalu \"📷 Ambil tangkapan layar\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Solusi alternatif untuk tangkapan layar"
+   },
+   "see_less": {
+      "message": "Lihat lebih sedikit"
+   },
+   "see_more": {
+      "message": "Lihat lebih banyak"
+   },
+   "select": {
+      "message": "Pilih..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Daftar untuk membuka versi PRO, atau masuk jika Anda sudah memiliki akun."
+   },
+   "settings_account_cta_title": {
+      "message": "Akses akun Anda"
+   },
+   "settings_account_greeting": {
+      "message": "Halo $1,"
+   },
+   "settings_background_image": {
+      "message": "Gambar latar"
+   },
+   "settings_background_image_choose": {
+      "message": "Pilih gambar"
+   },
+   "settings_background_image_empty": {
+      "message": "Tidak ada gambar"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Gambar ini tidak dapat dimuat"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Gambar ini terlalu besar"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "File ini bukan gambar"
+   },
+   "settings_background_image_layout": {
+      "message": "Tata letak"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Kiri bawah"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Kanan bawah"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Tengah"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Sesuaikan"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Isi"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Ubin"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Rentangkan"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Kiri atas"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Kanan atas"
+   },
+   "settings_background_image_remove": {
+      "message": "Hapus"
+   },
+   "settings_background_image_replace": {
+      "message": "Ganti"
+   },
+   "settings_background_image_size": {
+      "message": "Ukuran"
+   },
+   "settings_batterie_level": {
+      "message": "Tingkat baterai di header perangkat (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Nonaktifkan Service Worker di simulator"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker dapat menyajikan halaman dari cache-nya tanpa melalui simulator: situs mungkin akan ditampilkan dalam versi desktop, dalam bahasa yang salah, atau tidak ditampilkan sama sekali. Hapus centang hanya jika situs Anda membutuhkan Service Worker-nya agar dapat berfungsi."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Bantu pengembang meningkatkan ekstensi dengan berbagi data penggunaan yang 100% anonim dan non-pribadi."
+   },
+   "settings_change_background": {
+      "message": "Ubah warna latar belakang"
+   },
+   "settings_change_cursor": {
+      "message": "Gulir sentuh & tampilan kursor seluler"
+   },
+   "settings_countdown": {
+      "message": "Hitung mundur (detik)"
+   },
+   "settings_default_device": {
+      "message": "Perangkat default setiap kali diaktifkan"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Pilih perangkat"
+   },
+   "settings_device_default_url": {
+      "message": "Ubah URL yang ditampilkan di perangkat"
+   },
+   "settings_device_forced_time": {
+      "message": "Paksa waktu yang ditampilkan di perangkat"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Kembali ke waktu saat ini"
+   },
+   "settings_device_hide": {
+      "message": "Tampilkan bingkai perangkat"
+   },
+   "settings_device_language": {
+      "message": "Bahasa perangkat"
+   },
+   "settings_device_language_default": {
+      "message": "Yang dari browser"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Pengaturan penyesuaian tampilan tidak aktif selama sesi Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Situs layar penuh di perangkat"
+   },
+   "settings_h2_advanced": {
+      "message": "Pengaturan lanjutan"
+   },
+   "settings_h2_customization": {
+      "message": "Kustomisasi"
+   },
+   "settings_h2_device": {
+      "message": "Perangkat"
+   },
+   "settings_h2_display": {
+      "message": "Tampilan global"
+   },
+   "settings_h2_global": {
+      "message": "Umum"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Mode multi-jendela"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Sembunyikan antarmuka browser perangkat (bilah alamat, dll.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simulasikan kemunculan keyboard saat mengetik"
+   },
+   "settings_login_button": {
+      "message": "Masuk"
+   },
+   "settings_microphone": {
+      "message": "Mikrofon"
+   },
+   "settings_nav_account": {
+      "message": "Akun"
+   },
+   "settings_nav_advanced": {
+      "message": "Lanjutan"
+   },
+   "settings_nav_appearance": {
+      "message": "Penampilan"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Perangkat"
+   },
+   "settings_nav_screencasts": {
+      "message": "Rekaman video"
+   },
+   "settings_nav_screenshots": {
+      "message": "Tangkapan layar"
+   },
+   "settings_network_name": {
+      "message": "Nama jaringan seluler"
+   },
+   "settings_network_name_disabled": {
+      "message": "Pilih tampilan \"jaringan + nama jaringan + baterai\" terlebih dahulu di ikon bilah status."
+   },
+   "settings_os_display": {
+      "message": "Tampilan OS"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Menampilkan bilah status OS dan browser (bilah alamat)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Menyembunyikan browser tetapi mempertahankan bilah status OS."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Menyembunyikan bilah status OS dan browser."
+   },
+   "settings_presenter_mode": {
+      "message": "Mode presentasi (menu di kanan hanya terlihat saat dihover)"
+   },
+   "settings_pro_account": {
+      "message": "Kelola langganan saya"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Langganan Anda akan berakhir pada"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Pembaruan langganan Anda gagal. Harap perbarui informasi pembayaran Anda untuk mempertahankan versi PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Aktifkan kembali langganan saya"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Deteksi dan tampilkan PWA secara otomatis sebagai aplikasi seluler."
+   },
+   "settings_recording_click_animation": {
+      "message": "Tampilkan animasi setiap klik selama perekaman"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Sertakan suara situs dalam video"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Unduh otomatis tangkapan ke komputer"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Format default"
+   },
+   "settings_scrollbar_show": {
+      "message": "Tampilkan bilah gulir asli di perangkat"
+   },
+   "settings_shortcuts": {
+      "message": "Tetapkan pintasan keyboard"
+   },
+   "settings_signup_button": {
+      "message": "Daftar"
+   },
+   "settings_status_bar": {
+      "message": "Ikon bilah status"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Mode pesawat dan baterai"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Jaringan seluler, 5G dan baterai"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Jaringan seluler, Wi-Fi dan baterai"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi dan baterai"
+   },
+   "settings_subscribe": {
+      "message": "Buka versi PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "Berlangganan"
+   },
+   "settings_sync_events": {
+      "message": "Sinkronkan acara antara jendela (klik, gulir, dll.)"
+   },
+   "settings_theme": {
+      "message": "Tema"
+   },
+   "settings_theme_auto": {
+      "message": "Otomatis"
+   },
+   "settings_theme_dark": {
+      "message": "Gelap"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Saat latar aktif, tema otomatis menyesuaikan dengan warnanya."
+   },
+   "settings_theme_light": {
+      "message": "Terang"
+   },
+   "settings_title": {
+      "message": "Pengaturan"
+   },
+   "settings_transparent_background": {
+      "message": "Latar belakang transparan"
+   },
+   "settings_transparent_background_info": {
+      "message": "Opsi ini memerlukan lebih banyak perhitungan dan dapat memperlambat tampilan tergantung pada komputer Anda (hanya kompatibel dengan format WEBM dan GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Kualitas video"
+   },
+   "settings_video_quality_high": {
+      "message": "Sangat baik"
+   },
+   "settings_video_quality_low": {
+      "message": "Sedang"
+   },
+   "settings_video_quality_medium": {
+      "message": "Baik"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Apakah simulator ini berguna untuk Anda?"
+   },
+   "sharing_h2": {
+      "message": "Bagikan dengan kolega atau teman Anda"
+   },
+   "sharing_review_1": {
+      "message": "Dan jika Anda punya waktu sebentar untuk"
+   },
+   "sharing_review_2": {
+      "message": "menambahkan ulasan"
+   },
+   "sharing_review_3": {
+      "message": "itu akan menjadi bonus yang menyenangkan! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Saya tambahkan ulasan"
+   },
+   "sharing_txt": {
+      "message": "Simulator untuk menguji situs Anda di ponsel & tablet"
+   },
+   "shortcut_real_simulation": {
+      "message": "Mulai / hentikan simulasi pada perangkat nyata"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Ini hanyalah gambar. Gunakan keyboard Anda sendiri."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 tidak mengizinkan tampilan halamannya di dalam halaman lain: situs tidak dapat disimulasikan di Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Ini hanyalah gambar. Untuk mengubah URL gunakan kolom Chrome di atas."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tablet"
+   },
+   "try_it": {
+      "message": "Coba sekarang"
+   },
+   "update_4_14_5_description": {
+      "message": "Peningkatan signifikan dalam resolusi dan kualitas tangkapan layar."
+   },
+   "update_4_14_5_title": {
+      "message": "Tangkap lebih tajam"
+   },
+   "update_4_15_0_description": {
+      "message": "Aktivasi gulir sentuh pada smartphone dan tablet."
+   },
+   "update_4_15_0_title": {
+      "message": "Gulir sentuh"
+   },
+   "update_4_15_5_description": {
+      "message": "Tangkap halaman penuh pada file lokal dan perbaikan unit tampilan di iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Perbaikan"
+   },
+   "update_4_16_0_description": {
+      "message": "Anda sekarang dapat menambahkan perangkat Anda sendiri dengan dimensi spesifik."
+   },
+   "update_4_16_0_title": {
+      "message": "Perangkat kustom"
+   },
+   "update_4_17_0_description": {
+      "message": "Bandingkan beberapa perangkat secara bersamaan. Klik, gulir, dan keyboard disinkronkan."
+   },
+   "update_4_17_0_title": {
+      "message": "Perbandingan perangkat"
+   },
+   "update_4_19_0_description": {
+      "message": "3 model Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70, dan Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 perangkat Android baru"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max dan iPhone Duo lipat, dalam versi terlipat dan terbuka."
+   },
+   "update_4_21_0_title": {
+      "message": "4 iPhone baru"
+   },
+   "update_4_22_0_description": {
+      "message": "Jalankan situs Anda pada perangkat iOS atau Android yang dihosting di cloud dan dikendalikan langsung dari tab Anda."
+   },
+   "update_4_22_0_title": {
+      "message": "Temukan Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Sesuaikan latar simulator dengan gambar pilihan Anda, dari pengaturan."
+   },
+   "update_4_23_0_title": {
+      "message": "Gambar latar"
+   },
+   "update_4_24_0_description": {
+      "message": "Baru: Google Pixel 11 Pro dan Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (terlipat dan terbuka), HP OmniBook 5 14\", layar Dell E2222H 22\" dan TV Samsung The Frame 65\".\n\nSekarang gratis: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 dan S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 perangkat baru dan 8 gratis"
+   },
+   "update_4_25_0_description": {
+      "message": "Editor tangkapan layar sekarang gratis: anotasi tangkapan Anda dengan panah, teks, dan bentuk sebelum mengekspor. Anda juga sekarang dapat membagikan tangkapan Anda dengan satu klik."
+   },
+   "update_4_25_0_title": {
+      "message": "Editor tangkapan baru dan tautan berbagi"
+   },
+   "update_4_26_0_description": {
+      "message": "Potong tangkapan layar Anda langsung di editor. Komputer sekarang memiliki kategori mereka sendiri dan Mac menampilkan bilah Safari dari macOS 27.\n\nBaru: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" dan iPad A16 11\".\n\nSekarang gratis: Dell Latitude 3420 14\" dan Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Pemangkasan tangkapan layar dan 9 perangkat baru"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 hingga 18 menampilkan iOS 27 dan 17 perangkat Android menampilkan Android 17, dengan bilah status baru mereka. Semua iPad sekarang menampilkan bilah Safari dari iPadOS 27.\n\nPilih ikon bilah status dan nama jaringan seluler (5G, LTE, 4G…) di Pengaturan > Perangkat > Kustomisasi (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 dan kustomisasi bilah status"
+   },
+   "update_4_28_0_description": {
+      "message": "Bidang pencarian baru dan filter berdasarkan OS, merek, tahun, dan ukuran layar di menu perangkat.\n\nKeyboard iOS 27 menyesuaikan dengan jenis bidang (email, nomor, URL…). Rekaman video sekarang menyertakan suara situs.\n\nDan penambahan Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Filter perangkat, keyboard iOS 27, dan perangkat baru HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Pilih bahasa perangkat yang disimulasikan: situs yang diuji menerimanya, dan antarmuka beralih dari kanan ke kiri untuk bahasa Arab atau Ibrani.\n\nBeralih dari potret ke lanskap tanpa memuat ulang halaman.\n\nPerangkat baru: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a, dan ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Bahasa perangkat dan rotasi instan"
+   },
+   "update_4_30_0_description": {
+      "message": "Di iOS 26/27, tampilan kini disesuaikan dengan iPhone asli: viewport, unit vh, safe-area, dan bilah Safari bergaya Liquid Glass. PWA terbuka seperti di iPhone (black-translucent, fullscreen, minimal-ui).\n\nTema terang atau gelap dari situs yang diuji kini mengikuti tema ekstensi."
+   },
+   "update_4_30_0_title": {
+      "message": "Safari iOS 26/27 lebih akurat dan perbaikan lainnya"
+   },
+   "update_tag_feature": {
+      "message": "FITUR"
+   },
+   "update_tag_fix": {
+      "message": "PERBAIKAN"
+   },
+   "update_tag_improvement": {
+      "message": "PENINGKATAN"
+   },
+   "update_tag_new": {
+      "message": "BARU"
+   },
+   "windows_taskbar_search": {
+      "message": "Cari"
+   }
+}

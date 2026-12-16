@@ -12,15 +12,15 @@
 .guide[data-side="right"] .guide-bubble::after { left: auto; right: -10px; border-left: 0; border-right: 2px solid #bd9148; transform: skewY(35deg); }
 .guide[data-side="right"] .guide-character-row { grid-column: 2; }
 .guide-bubble-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-#guide-heading { font-size: 11px; font-weight: 800; line-height: 1.4; color: #694c1e; }
-#guide-close { width: 44px; min-height: 44px; margin: -10px -12px -5px 0; flex-shrink: 0; border: 0; background: transparent; color: #674c25; font-size: 24px; }
-#guide-caption { font-size: 14px; line-height: 1.65; margin: 4px 0 0; }
+:is(#guide-heading,.guide-heading) { font-size: 11px; font-weight: 800; line-height: 1.4; color: #694c1e; }
+:is(#guide-close,.guide-close) { width: 44px; min-height: 44px; margin: -10px -12px -5px 0; flex-shrink: 0; border: 0; background: transparent; color: #674c25; font-size: 24px; }
+:is(#guide-caption,.guide-caption) { font-size: 14px; line-height: 1.65; margin: 4px 0 0; }
 .guide-bubble-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; margin-top: 6px; }
-#guide-status { font-size: 10px; color: #685232; line-height: 1.5; }
-#guide-next { min-height: 44px; border: 0; background: transparent; font: 700 12px var(--sans); color: #624214; text-decoration: underline; text-underline-offset: 4px; padding: 4px 0; }
-#guide-script { font-size: 11px; }
-#guide-script summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: #695332; text-decoration: underline; text-underline-offset: 3px; }
-#guide-transcript { font-size: 13px; line-height: 1.7; max-height: 160px; overflow-y: auto; padding-block: 8px; }
+:is(#guide-status,.guide-status) { font-size: 10px; color: #685232; line-height: 1.5; }
+:is(#guide-next,.guide-next) { min-height: 44px; border: 0; background: transparent; font: 700 12px var(--sans); color: #624214; text-decoration: underline; text-underline-offset: 4px; padding: 4px 0; }
+:is(#guide-script,.guide-script) { font-size: 11px; }
+:is(#guide-script,.guide-script) summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: #695332; text-decoration: underline; text-underline-offset: 3px; }
+:is(#guide-transcript,.guide-transcript) { font-size: 13px; line-height: 1.7; max-height: 160px; overflow-y: auto; padding-block: 8px; }
 .guide-character { position: relative; display: block; width: 124px; height: 134px; padding: 0; border: 0; background: transparent; flex-shrink: 0; cursor: pointer; }
 .guide-walker { position: relative; display: block; z-index: 1; width: 124px; height: 124px; }
 .guide-sprite { display: block; width: 124px; height: 124px; background: url('guide/mascot-walk.png') 100% 0 / 200% 200%; image-rendering: pixelated; filter: drop-shadow(0 4px 2px #0005); }
@@ -30,9 +30,9 @@
 .guide[data-speaking="true"]:not([data-walking="true"]):not(.guide-still) .guide-walker { animation: guide-talk 1.8s ease-in-out infinite; }
 .guide-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: 100%; margin-top: 4px; }
 .guide-controls button, .guide-recall { min-height: 44px; border: 1px solid #8e7347; background: #19191cf5; color: #f1d69f; font: 12px var(--sans); cursor: pointer; border-radius: 6px; padding: 8px; }
-#guide-play { width: 100%; font-weight: 700; }
-#guide-play[aria-pressed="true"] { background: #edbb59; color: #241c0d; border-color: #edbb59; }
-#guide-replay, #guide-motion { width: 44px; padding: 6px; font-size: 19px; }
+:is(#guide-play,.guide-play) { width: 100%; font-weight: 700; }
+:is(#guide-play,.guide-play)[aria-pressed="true"] { background: #edbb59; color: #241c0d; border-color: #edbb59; }
+:is(#guide-replay,.guide-replay), :is(#guide-motion,.guide-motion) { width: 44px; padding: 6px; font-size: 19px; }
 .guide button:disabled { opacity: .55; cursor: default; }
 .guide-recall { position: fixed; z-index: 40; bottom: max(16px,env(safe-area-inset-bottom)); right: 20px; }
 .guide-still *, .motion-paused .guide * { animation: none !important; }
@@ -69,8 +69,8 @@
   .guide-bubble { padding: 12px 16px 8px; background: #211f1a; color: var(--ink); border-color: #685335; box-shadow: none; }
   .guide-bubble::after { background: #211f1a; border-color: #685335; }
   .guide-bubble::after { top: 48px; }
-  #guide-heading, #guide-close, #guide-next { color: var(--gold); }
-  #guide-status, #guide-script summary { color: #c5b28e; }
+  :is(#guide-heading,.guide-heading), :is(#guide-close,.guide-close), :is(#guide-next,.guide-next) { color: var(--gold); }
+  :is(#guide-status,.guide-status), :is(#guide-script,.guide-script) summary { color: #c5b28e; }
   .guide-controls { gap: 4px; }
   .hero-copy > .guide-dock { margin-top: 20px; }
   .feature-tour { gap: 20px; }
@@ -132,15 +132,62 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .guide[data-side="right"] .guide-character-row { grid-column: 1; }
   .guide[data-side="right"] .guide-bubble::after { left: -10px; right: auto; border-left: 2px solid #bd9148; border-right: 0; transform: skewY(-35deg); }
   .guide-bubble { padding: 8px 10px 4px; }
-  #guide-caption { font-size: 13px; line-height: 1.65; }
-  #guide-heading { font-size: 10px; }
+  :is(#guide-caption,.guide-caption) { font-size: 13px; line-height: 1.65; }
+  :is(#guide-heading,.guide-heading) { font-size: 10px; }
   .guide-character { width: 88px; height: 98px; }
   .guide-walker, .guide-sprite { width: 88px; height: 88px; }
   .guide-shadow { left: 20px; width: 48px; }
   .guide-controls button { font-size: 11px; padding: 6px; }
-  #guide-replay, #guide-motion { width: 42px; font-size: 18px; }
+  :is(#guide-replay,.guide-replay), :is(#guide-motion,.guide-motion) { width: 42px; font-size: 18px; }
   .guide-controls { gap: 4px; }
   .feature-copy h3 { font-size: 27px; }
   .feature-point { scroll-margin-top: 95px; }
 }
 @media(prefers-reduced-motion:reduce) { .guide,.guide * { animation:none!important;transition:none!important; } }
+
+/* Existing 12-frame source from LOGO, with whole frames and a consistent canvas. */
+.guide .guide-sprite {
+  background-image: url('guide/mascot-guide-sheet.png');
+  background-size: 1200% 400%;
+  background-position: 0 0;
+  height: auto;
+  aspect-ratio: 6 / 7;
+  animation: guide-frames 1.32s steps(1,end) infinite;
+}
+.guide[data-walking="true"]:not(.guide-still) .guide-sprite {
+  background-position-y: 33.3333%;
+  animation: guide-frames 1.32s steps(1,end) infinite;
+}
+.guide[data-speaking="true"] .guide-sprite { background-position-y: 33.3333%; }
+.guide .guide-walker { height:auto; aspect-ratio:6 / 7; }
+.guide .guide-character { height:auto; }
+@keyframes guide-frames {
+  0% { background-position-x:0%; }
+  8.333% { background-position-x:9.0909%; }
+  16.667% { background-position-x:18.1818%; }
+  25% { background-position-x:27.2727%; }
+  33.333% { background-position-x:36.3636%; }
+  41.667% { background-position-x:45.4545%; }
+  50% { background-position-x:54.5455%; }
+  58.333% { background-position-x:63.6364%; }
+  66.667% { background-position-x:72.7273%; }
+  75% { background-position-x:81.8182%; }
+  83.333% { background-position-x:90.9091%; }
+  91.667%,100% { background-position-x:100%; }
+}
+@media(max-width:850px) {
+  /* Static section cards occupy their actual content height; the active guide overlays the same card. */
+  .guide-dock, .guide-dock:not(.has-guide) {
+    height:auto; min-height:0 !important; margin-block:12px !important;
+    overflow-anchor:none;
+  }
+  .guide { max-height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; }
+  .guide.guide-preview { position:relative; top:auto; left:auto; max-height:none; overflow:visible; }
+  .guide-dock.has-guide > .guide-preview { visibility:hidden; pointer-events:none; }
+  .guide-dock::before { display:none; }
+  .guide-bubble { box-shadow:none; }
+  .guide-dock:not(.has-guide) > .guide-preview .guide-close { visibility:hidden; }
+
+}
+
+@media(min-width:851px) { .guide-preview { display:none; } }

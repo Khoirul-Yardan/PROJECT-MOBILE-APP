@@ -1,0 +1,180 @@
+Lewati navigasi
+NAWALA
+SUARA MENJADI CATATAN
+Fitur
+Cara kerja
+Pilihan mode
+Buka aplikasi
+↗
+ASISTEN AI & DOKUMENTASI PERCAKAPAN
+Dengarkan.
+Pahami.
+Dokumentasikan.
+
+Percakapan perawat–pasien menjadi transkrip dan draf terstruktur. Periksa sumbernya, perbaiki catatannya, lalu bagikan saat sudah siap.
+
+Unduh untuk Android
+↓
+Lihat cara kerjanya ↗
+▣ Android & Web
+✳ Anda tetap memegang kendali
+Kenalan dengan NAWALA
+×
+
+Aku bisa menemanimu mengenal NAWALA. Ketuk aku untuk mendengar, lalu gulir halaman.
+
+Ketuk aku untuk mendengar
+Lihat dokumentasi →
+Teks lengkap
+Dengarkan
+↻
+✦
+N / 01
+VOICE · CONTEXT · NOTES
+nawala / ruang dokumentasi
+↗
+SESI PERCAKAPAN
+Setiap cerita, tercatat.
+▥
+Mendengarkan percakapan
+DEMO
+PR
+Perawat
+
+Apa yang dirasakan hari ini?
+
+✓
+PS
+Pasien
+
+Saya mual sejak tadi pagi.
+
+✓
+✳
+Draf catatan
+Perlu ditinjau
+
+Keluhan yang dilaporkan
+Mual, mulai sejak pagi.
+
+↳ Transkrip asli tetap tersedia
+Ilustrasi · percakapan fiktif
+Jeda animasi Ⅱ
+NAWALA
+ANDROID + WEB
+DIBANGUN UNTUK PERCAKAPAN PERAWAT-PASIEN
+Jelajahi NAWALA ↓
+01 Tangkap percakapan
+✦
+02 Rapikan informasi
+✦
+03 Tinjau dengan tenang
+01 / YANG BISA ANDA KERJAKAN
+Dari mendengar
+sampai mendokumentasikan.
+
+Dari bertukar ide dengan AI hingga membantu dokumentasi percakapan perawat–pasien.
+
+▥
+DOKUMENTASI
+Rekam percakapan.
+Tinjau hasilnya.
+
+Ubah percakapan perawat–pasien menjadi transkrip dan draf terstruktur. Baca sumber aslinya, edit, lalu bagikan setelah Anda tinjau.
+
+▥ Suara
+→
+≡ Transkrip
+→
+▤ Catatan
+AI membantu menyusun, keputusan tetap pada manusia.
+Dengarkan penjelasan
+✳
+ASISTEN AI
+Bertanya, merangkum,
+mengembangkan ide.
+
+Diskusikan ide, ringkas teks, dan jelaskan hal rumit melalui asisten chat AI.
+
+/ringkas
+/jelaskan
+/terjemah
+Dengarkan penjelasan
+▦
+KOMUNIKASI
+Bantu pasien
+menyampaikan kebutuhan.
+
+Papan komunikasi sentuh membantu pasien menyampaikan kebutuhan. Anamnesis Terpandu menyediakan pertanyaan terstandar melalui TTS.
+
+Minum
+Istirahat
+Bantuan
+Dengarkan penjelasan
+02 / ALUR DOKUMENTASI
+Dari “apa yang dirasakan?”
+ke catatan yang bisa ditinjau.
+
+Ikuti simulasi di bawah. Setiap langkah membawa konteks percakapan tetap bersama Anda.
+
+01
+Mulai dari percakapan
+Rekam percakapan perawat dan pasien.
+↗
+02
+Biarkan catatan terbentuk
+Suara menjadi transkrip dan draf terstruktur.
+↗
+03
+Tinjau, lalu bagikan
+Periksa dan edit sebelum dibagikan.
+↗
+NAWALA / PREVIEW
+01 — 03
+▥
+DENGARKAN DENGAN UTUH
+Rekam percakapan perawat-pasien.
+
+Mulai sesi dokumentasi di Android. Percakapan perawat–pasien menjadi sumber catatan Anda.
+
+PERAWAT
+↔
+PASIEN
+Ilustrasi alur aplikasi
+■ ■ □
+
+Draf AI membantu dokumentasi, bukan menetapkan diagnosis. Verifikasi dokter dilakukan di luar aplikasi.
+
+03 / RUANG KERJA
+Satu NAWALA.
+Sesuai kebutuhan Anda.
+
+Ruang untuk produktivitas sehari-hari, atau untuk mendampingi dokumentasi layanan kesehatan.
+
+Penggunaan umum
+Perawat / layanan kesehatan
+RUANG 01 / UMUM
+Tanya dan olah informasi.
+
+Tempat untuk bertanya, mengeksplorasi ide, dan merapikan informasi bersama asisten AI.
+
+Diskusi dan eksplorasi ide
+Ringkasan dan terjemahan teks
+Koneksi tool melalui server MCP
+NAWALA UNTUK ANDROID & WEB
+Siap untuk
+percakapan berikutnya.
+
+Gunakan Android untuk fitur mikrofon native,
+atau buka aplikasi web langsung dari browser.
+
+Unduh APK Android
+↓
+Buka versi web
+↗
+Build 11 Desember 2026 · 42 MB. Unduh APK → izinkan instalasi jika diminta → masuk atau daftar.
+NAWALA
+
+Percakapan bermakna. Catatan tertata.
+
+Kembali ke atas ↑

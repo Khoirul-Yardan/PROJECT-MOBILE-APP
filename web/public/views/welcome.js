@@ -2,6 +2,7 @@ import { h, logoSvg, icon } from '../ui.js';
 import { sb } from '../db.js';
 import { navigate } from '../router.js';
 import { requestWorkspaceMode } from '../workspace-mode.js';
+import { markPendingHomeTutorial } from '../home-tutorial.js';
 
 export default async function render(root) {
   let step = 1;
@@ -10,16 +11,16 @@ export default async function render(root) {
   let disposed = false;
 
   const el = h(`
-    <div class="page nw-welcome">
+    <div class="page nw-account-setup">
       <style>
-        .nw-welcome {
-          min-height: calc(100dvh - 56px);
-          max-width: 480px;
+        .nw-account-setup {
+          min-height: 0;
+          max-width: 520px;
           margin: 0 auto;
+          padding-block: clamp(12px, 5vh, 48px);
           display: flex;
           flex-direction: column;
-          justify-content: center;
-          gap: 16px;
+          gap: 24px;
         }
         .nw-w-head {
           display: flex;
@@ -31,6 +32,7 @@ export default async function render(root) {
           display: flex;
           align-items: center;
           gap: 10px;
+          min-width: 0;
         }
         .nw-w-brand strong {
           display: block;
@@ -48,16 +50,17 @@ export default async function render(root) {
           display: flex;
           align-items: center;
           gap: 6px;
+          flex-shrink: 0;
         }
         .nw-w-bar {
-          width: 28px;
-          height: 6px;
+          width: 18px;
+          height: 4px;
           border-radius: 999px;
           background: var(--line);
           transition: background .2s ease, width .2s ease;
         }
         .nw-w-bar.is-active {
-          width: 38px;
+          width: 26px;
           background: var(--accent);
         }
         .nw-w-bar.is-done {
@@ -66,20 +69,21 @@ export default async function render(root) {
         }
         .nw-w-card {
           background: var(--surface);
-          border: 1.5px solid var(--line-strong);
+          border: 1px solid var(--line);
           border-radius: var(--radius-lg);
-          padding: 24px 20px;
-          box-shadow: var(--shadow);
+          padding: clamp(18px, 4vw, 30px);
+          box-shadow: 0 12px 40px rgba(40,35,25,.04);
           animation: nw-w-in .18s ease;
         }
         .nw-w-card h1 {
-          margin: 6px 0 6px;
-          font-size: 22px;
+          margin: 10px 0 10px;
+          font-size: clamp(23px, 5vw, 28px);
           line-height: 1.25;
           letter-spacing: -.02em;
+          text-wrap: balance;
         }
         .nw-w-sub {
-          margin: 0 0 18px;
+          margin: 0 0 24px;
           font-size: 13.5px;
           line-height: 1.55;
           color: var(--ink-muted);
@@ -91,29 +95,33 @@ export default async function render(root) {
         .nw-w-opt {
           display: flex;
           align-items: flex-start;
-          gap: 14px;
+          gap: 12px;
           width: 100%;
           padding: 15px 14px;
           text-align: left;
           background: var(--surface);
-          border: 1.5px solid var(--line-strong);
+          border: 1px solid var(--line);
           border-radius: var(--radius);
-          box-shadow: var(--shadow);
+          box-shadow: none;
           transition: border-color .16s ease, background .16s ease, transform .12s ease;
         }
         .nw-w-opt:active {
           transform: translateY(1px);
           background: var(--surface-sunken);
         }
+        .nw-w-opt:hover, .nw-w-opt:focus-visible {
+          border-color: var(--accent);
+          background: var(--accent-tint);
+        }
         .nw-w-opt.is-picked {
           border-color: var(--accent);
           background: var(--accent-tint);
         }
         .nw-w-ico {
-          width: 44px;
-          height: 44px;
+          width: 36px;
+          height: 36px;
           border-radius: 13px;
-          border: 1px solid var(--line-strong);
+          border: 0;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -136,6 +144,13 @@ export default async function render(root) {
           font-size: 12.5px;
           line-height: 1.48;
           color: var(--ink-muted);
+        }
+        .nw-w-copy .nw-w-description { display:block; margin-top:6px; font-size:13px; line-height:1.55; color:var(--ink-muted); }
+        .nw-w-help { margin:18px 0 0; padding-top:16px; border-top:1px solid var(--line); color:var(--ink-muted); font-size:12px; line-height:1.6; }
+        @media(max-width:359px) {
+          .nw-w-opt { padding:14px 10px; gap:9px; }
+          .nw-w-arrow { display:none; }
+          .nw-w-brand span { font-size:10px; }
         }
         .nw-w-tag {
           display: inline-block;
@@ -223,7 +238,7 @@ export default async function render(root) {
           ${logoSvg(38)}
           <div>
             <strong>NAWALA</strong>
-            <span>Penyiapan singkat akun baru</span>
+            <span>Mari siapkan ruang Anda</span>
           </div>
         </div>
         <div class="nw-w-progress" id="w-progress" aria-hidden="true"></div>
@@ -249,28 +264,27 @@ export default async function render(root) {
     host.innerHTML = `
       <div class="nw-w-card">
         <span class="eyebrow">LANGKAH 1 DARI 2</span>
-        <h1>Pilih fokus penggunaan Anda</h1>
-        <p class="nw-w-sub">Akun baru dimulai dengan ruang kerja Umum. Pilihan Medis diajukan kepada admin; perubahan berikutnya juga memerlukan persetujuan.</p>
+        <h1>Untuk apa Anda memakai NAWALA?</h1>
+        <p class="nw-w-sub">Pilih ruang yang sesuai dengan kebutuhan Anda.</p>
         <div class="nw-w-options">
           <button type="button" class="nw-w-opt" data-pick="umum">
             <span class="nw-w-ico nw-w-ico--butter">${icon('chat')}</span>
             <span class="nw-w-copy">
-              <strong>Penggunaan umum &amp; harian</strong>
-              <p>Tanya jawab AI, cari ide, ringkas bacaan, dan bantu tugas sehari-hari dengan tampilan simpel.</p>
-              <span class="nw-w-tag">Cocok untuk umum &amp; pelajar</span>
+              <strong>Kebutuhan sehari-hari</strong>
+              <span class="nw-w-description">Tanya AI, cari ide, dan ringkas bacaan dalam ruang Umum.</span>
             </span>
             <span class="nw-w-arrow" aria-hidden="true">→</span>
           </button>
           <button type="button" class="nw-w-opt" data-pick="medis">
             <span class="nw-w-ico nw-w-ico--mint">${icon('document')}</span>
             <span class="nw-w-copy">
-              <strong>Layanan kesehatan / medis</strong>
-              <p>Rekam percakapan perawat dan pasien menjadi draf dokumentasi rapi serta akses Papan Komunikasi.</p>
-              <span class="nw-w-tag">Cocok untuk perawat &amp; klinik</span>
+              <strong>Layanan kesehatan</strong>
+              <span class="nw-w-description">Dokumentasikan percakapan perawat-pasien dan gunakan Papan Komunikasi.</span>
             </span>
             <span class="nw-w-arrow" aria-hidden="true">→</span>
           </button>
         </div>
+        <p class="nw-w-help">Ruang Umum langsung tersedia. Akses Medis dan perubahan ruang kerja memerlukan persetujuan admin.</p>
       </div>`;
     host.querySelectorAll('[data-pick]').forEach((b) => {
       b.onclick = () => {
@@ -287,14 +301,14 @@ export default async function render(root) {
     host.innerHTML = `
       <div class="nw-w-card">
         <span class="eyebrow">LANGKAH 2 DARI 2</span>
-        <h1>Seberapa sering memakai asisten AI?</h1>
-        <p class="nw-w-sub">Membantu kami menyiapkan pengalaman awal yang paling nyaman untuk Anda.</p>
+        <h1>Sudah pernah memakai asisten AI?</h1>
+        <p class="nw-w-sub">Kenali NAWALA sesuai pengalaman Anda.</p>
         <div class="nw-w-options">
           <button type="button" class="nw-w-opt" data-exp="pemula">
             <span class="nw-w-ico nw-w-ico--sky">${icon('spark')}</span>
             <span class="nw-w-copy">
-              <strong>Baru mencoba atau sesekali</strong>
-              <p>Mengutamakan tampilan yang ringkas, jelas, dan mudah langsung diikuti.</p>
+              <strong>Baru mulai</strong>
+              <span class="nw-w-description">Belum pernah atau baru sesekali mencoba asisten AI.</span>
             </span>
             <span class="nw-w-arrow" aria-hidden="true">→</span>
           </button>
@@ -302,7 +316,7 @@ export default async function render(root) {
             <span class="nw-w-ico nw-w-ico--lilac">${icon('layers')}</span>
             <span class="nw-w-copy">
               <strong>Sudah terbiasa</strong>
-              <p>Sering memakai AI untuk merangkum, berdiskusi, dan menyusun catatan cepat.</p>
+              <span class="nw-w-description">Sering memakai AI untuk berdiskusi, merangkum, atau menyusun catatan.</span>
             </span>
             <span class="nw-w-arrow" aria-hidden="true">→</span>
           </button>
@@ -338,10 +352,11 @@ export default async function render(root) {
     const savePromise = (async () => {
       await requestWorkspaceMode(chosenMode);
       const { error } = await sb.auth.updateUser({
-        data: { experience_level: experienceLevel, onboarded: true },
+        data: { experience_level: experienceLevel, onboarded: true, home_tutorial_done: false },
       });
       if (error) throw error;
       try { localStorage.removeItem('nawala.pending_welcome'); } catch { /* ignore */ }
+      markPendingHomeTutorial();
       return null;
     })().catch((error) => error);
 

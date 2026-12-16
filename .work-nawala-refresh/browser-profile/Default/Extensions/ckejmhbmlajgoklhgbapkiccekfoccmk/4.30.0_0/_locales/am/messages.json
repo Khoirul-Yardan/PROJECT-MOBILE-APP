@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> የአንድሮይድ ስማርትፎኖች"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> የአፕል ስማርትፎኖች"
+   },
+   "button_feedback": {
+      "message": "አስተያየት አክል"
+   },
+   "button_message": {
+      "message": "መልእክት ይላኩልን"
+   },
+   "close": {
+      "message": "ዝጋ"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> ኮምፒውተሮች"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "የመሳሪያ ስም"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, ወዘተ።"
+   },
+   "contact_title": {
+      "message": "የምትፈልጉት መሳሪያ በዝርዝሩ ውስጥ የለም? ንገሩን!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "በዚህ ትር ላይ የሞባይል እይታን አንቃ"
+   },
+   "copied": {
+      "message": "ተቀድቷል"
+   },
+   "custom_device_add": {
+      "message": "የተለየ መሳሪያ አክል"
+   },
+   "custom_device_dpr": {
+      "message": "የመሳሪያ ፒክሰል መጠን"
+   },
+   "custom_device_error_name": {
+      "message": "የመሳሪያ ስም አስፈላጊ ነው።"
+   },
+   "custom_device_error_os": {
+      "message": "የኦ.ሲ. አስፈላጊ ነው።"
+   },
+   "custom_device_error_ua": {
+      "message": "የተጠቃሚ ወኪል አስፈላጊ ነው።"
+   },
+   "custom_device_error_viewport": {
+      "message": "የእይታ ማዕከል ስፋትና ቁመት በ10 እና 4096 መካከል መሆን አለባቸው።"
+   },
+   "custom_device_height": {
+      "message": "የእይታ ማዕከል ቁመት (px)"
+   },
+   "custom_device_less": {
+      "message": "አነስተኛ ቅንብሮች"
+   },
+   "custom_device_more": {
+      "message": "ተጨማሪ ቅንብሮች"
+   },
+   "custom_device_name": {
+      "message": "የመሳሪያ ስም"
+   },
+   "custom_device_network": {
+      "message": "ኔትወርክ"
+   },
+   "custom_device_os_name": {
+      "message": "የኦ.ሲ. ስም"
+   },
+   "custom_device_os_version": {
+      "message": "የኦ.ሲ. እትም"
+   },
+   "custom_device_submit": {
+      "message": "አክል"
+   },
+   "custom_device_title": {
+      "message": "የተለየ መሳሪያ አክል"
+   },
+   "custom_device_ua": {
+      "message": "የተጠቃሚ ወኪል ሐረግ"
+   },
+   "custom_device_ua_custom": {
+      "message": "የተለየ የተጠቃሚ ወኪል"
+   },
+   "custom_device_ua_preset": {
+      "message": "የተጠቃሚ ወኪል"
+   },
+   "custom_device_width": {
+      "message": "የእይታ ማዕከል ስፋት (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "የመሣሪያ ታሪክ ማሳያ ማስገባት አልተቻለም። ይህ በማስታወቂያ መከላከያ ወይም የኩባንያዎ የደህንነት ፖሊሲ ምክንያት ሊሆን ይችላል። ሲሙሌተሩ በሙሉ ተጠቃሚ ነው፣ ሞክአፕ ብቻ አላሳየም።"
+   },
+   "device_mockup_blocked_title": {
+      "message": "የመሣሪያ ሞክአፕ አይገኝም"
+   },
+   "device_variant_folded": {
+      "message": "ተኮሰ"
+   },
+   "device_variant_unfolded": {
+      "message": "ተነፈቀ"
+   },
+   "dimensions": {
+      "message": "ልክ"
+   },
+   "error": {
+      "message": "ስህተት"
+   },
+   "error_contact": {
+      "message": "{በእቅፍ ተገኝ} ችግሩ ቢቀጥል።"
+   },
+   "extDescription": {
+      "message": "ስልክ ማቀነባበሪ - ነጻ የChrome ቅጥያ ለመሞከር እና ለመቅየር ድህረገፆችዎን በ100 በላይ መሳሪያዎች ላይ"
+   },
+   "extName": {
+      "message": "የሞባይል ስሚሌተር - የማስተካከል ሣይት ሙከራ"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "አይመልስ"
+   },
+   "feedback_company_type": {
+      "message": "የእርስዎ የኩባንያ አይነት ምንድን ነው?"
+   },
+   "feedback_company_type_agency": {
+      "message": "ትንሽ ንግድ (10-49 ሰራተኞች)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "ነጻ ሥራ አርታኢ"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "በጣም ትልቅ ንግድ / ቡድን (5000+ ሰራተኞች)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "አነስተኛ ንግድ (1-9 ሰራተኞች)"
+   },
+   "feedback_company_type_pme": {
+      "message": "ትልቅ ንግድ (250-4999 ሰራተኞች)"
+   },
+   "feedback_company_type_startup": {
+      "message": "መካከለኛ ንግድ (50-249 ሰራተኞች)"
+   },
+   "feedback_error_required": {
+      "message": "ሁሉም መስኮቶች ባዶ ናቸው 🤔"
+   },
+   "feedback_frequency": {
+      "message": "ይህን እትም በመን ዝርዝር ትጠቀሙታላችሁ?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "አልፎ አልፎ"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "በሳምንት ብዙ ጊዜ"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "ዕለታዊ"
+   },
+   "feedback_frequency_rare": {
+      "message": "ልዩ"
+   },
+   "feedback_improvements": {
+      "message": "ምን ማሻሻያዎች ትፈልጋላችሁ?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "አንድ ሃሳብ፣ አንድ ችግር፣ አንድ ጉድፍ..."
+   },
+   "feedback_profession": {
+      "message": "የእርስዎ የሙያ ክፍል ምንድን ነው?"
+   },
+   "feedback_profession_designer": {
+      "message": "ንድፍ"
+   },
+   "feedback_profession_developer": {
+      "message": "እንቅስቃሴ"
+   },
+   "feedback_profession_marketing": {
+      "message": "ማርኬቲንግ"
+   },
+   "feedback_profession_other": {
+      "message": "ሌላ"
+   },
+   "feedback_profession_product": {
+      "message": "የምርት አስተዳዳሪ"
+   },
+   "feedback_profession_qa": {
+      "message": "ሙከራ / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "ሽያጭ"
+   },
+   "feedback_submit": {
+      "message": "ላክ"
+   },
+   "feedback_submitted": {
+      "message": "ለእርስዎ አስተያየት በጣም እናመሰግናለን 🤗"
+   },
+   "feedback_title": {
+      "message": "Mobile FIRST እንዲሆን እንዴት እንደሚረዳዎት ያስተዋውቁ 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "ሣይት ሙከራ ማድረግ፣ ደንበኞች ማሳየት..."
+   },
+   "feedback_use_cases": {
+      "message": "Mobile FIRST ለምን ትጠቀሙታላችሁ?"
+   },
+   "get_pro": {
+      "message": "PRO እትም አግኝ"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "የቅርብ ጊዜ አዘምንቶች"
+   },
+   "link": {
+      "message": "አገናኝ"
+   },
+   "logout_modale_button": {
+      "message": "ግባ"
+   },
+   "logout_modale_message": {
+      "message": "ይህ መሳሪያ ከተፈቀደ መሳሪያዎች ዝርዝር ውጭ ነው። ይህን መዳረሻ በእጅ አስወግደው ከሆነ፣ አዲስ ግንኙነት ያስፈልጋል።"
+   },
+   "logout_modale_message2": {
+      "message": "ለደህንነት ዓላማ፣ ከእርስዎ መለያ በራስ ሰር ወጥተዋል። ነገር ግን በታች ባለው አዝራር በመጠቀም መግባት ይችላሉ።"
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ የእርስዎን ምዝገባ ማካፈል ይፈልጋሉ? ሌሎችን ሰዎች ለማስቻል፣ በመለያዎ ውስጥ ከ\"ተጠቃሚዎች\" ክፍል በቀላሉ ያክሉ።"
+   },
+   "logout_modale_title": {
+      "message": "በዚህ መሳሪያ ላይ በራስ ሰር ወጥተዋል"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "በትር ውስጥ የሚታዩ መሳሪያዎች"
+   },
+   "menu_add_window": {
+      "message": "መስኮት አክል"
+   },
+   "menu_change_device": {
+      "message": "መሳሪያ ቀይር ወይም አነጻጽር"
+   },
+   "menu_close_alone": {
+      "message": "ስሚሌተሩን አጥፋ"
+   },
+   "menu_close_window": {
+      "message": "ይህን መስኮት ዝጋ"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> የምትፈልጉት መሳሪያ በዝርዝሩ ውስጥ የለም? ንገሩን!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;የእኔ የተለየ መሳሪያዎች"
+   },
+   "menu_custom_devices_banner": {
+      "message": "የእርስዎን የተለየ መሳሪያዎች ያክሉ!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "የነጻጽር ሁነታ አጥፋ"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "የነጻጽር ሁነታ አንቃ"
+   },
+   "menu_extensions": {
+      "message": "የእኛን ሌላ የChrome እትም ያግኙ"
+   },
+   "menu_faq_all": {
+      "message": "ሁሉንም ተደጋጋሚ ጥያቄዎች ይመልከቱ"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "እንዴት ድር ጣቢያዬ በስምሌት እንደተቀምጠ እንደሚታወቅ ማወቅ እችላለሁ?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "በዝምታ እንዴት ስሚሌተሩን አንቃለሁ?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "እንዴት ምስልን በመሣሪያ አውራጃ ውስጥ ማካተት እንደሚቻል?"
+   },
+   "menu_faq_scroll": {
+      "message": "በስሚሌተር ውስጥ መሸብለል አልቻልኩም"
+   },
+   "menu_faq_shortcut": {
+      "message": "የቁልፍ ጥቅል እንዴት እንደምርጠው?"
+   },
+   "menu_faq_subscription": {
+      "message": "ለምን የእኔ ምዝገባ አይሰራም?"
+   },
+   "menu_faq_title": {
+      "message": "ተደጋጋሚ ጥያቄዎች"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> ተወዳጆች"
+   },
+   "menu_filter_brand": {
+      "message": "እምርት"
+   },
+   "menu_filter_clear": {
+      "message": "አጥፋ"
+   },
+   "menu_filter_no_result": {
+      "message": "ምንም መሣሪያ ከእነዚህ ማጣሪያዎች ጋር የሚዛመድ የለም።"
+   },
+   "menu_filter_os": {
+      "message": "ኦኤስ"
+   },
+   "menu_filter_reset": {
+      "message": "እንደገና ጀምር"
+   },
+   "menu_filter_screen": {
+      "message": "ማያ"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "ዴስክቶፕ"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "ሞባይል"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "ታብሌት"
+   },
+   "menu_filter_selected": {
+      "message": "$1 ተመርጧል"
+   },
+   "menu_filter_year": {
+      "message": "አመት"
+   },
+   "menu_info_device": {
+      "message": "የዚህ መሳሪያ ባህሪያትና ሞክአፕ"
+   },
+   "menu_info_device_features": {
+      "message": "ባህሪያት (የእይታ ማዕከል መግለጫ, ወዘተ)"
+   },
+   "menu_info_device_mockup": {
+      "message": "ነጭ የPNG ሞክአፕ በነጻ"
+   },
+   "menu_real_simulation_off": {
+      "message": "ወደ አካባቢ ስምልክ ተመለስ"
+   },
+   "menu_real_simulation_on": {
+      "message": "በእውነተኛ መሣሪያ ላይ ጀምር"
+   },
+   "menu_report": {
+      "message": "ስህተት ሪፖርት አድርግ"
+   },
+   "menu_rotate": {
+      "message": "አቅጣጫ ቀይር"
+   },
+   "menu_screencast": {
+      "message": "የእስክሪን ቪዲዮ መቅረጽ"
+   },
+   "menu_screenshot": {
+      "message": "እስክሪን ማንሳት"
+   },
+   "menu_search_placeholder": {
+      "message": "ስም፣ መግለጫ፣ ኦኤስ…"
+   },
+   "menu_search_title": {
+      "message": "ፈልግ"
+   },
+   "menu_send_improvement": {
+      "message": "ማሻሻያ ያቅርቡ"
+   },
+   "menu_send_message": {
+      "message": "የእርዳታ ማዕከል"
+   },
+   "menu_settings": {
+      "message": "ቅንብር"
+   },
+   "menu_share": {
+      "message": "ለአባላት, ጓደኞች,... አካፍል"
+   },
+   "menu_vote_feature": {
+      "message": "የምትፈልጉትን ባህሪያት ይምረጡ"
+   },
+   "menu_zoom": {
+      "message": "በመሳሪያ ውስጥ አታትም"
+   },
+   "modale_bug_contact": {
+      "message": "ችግር ወይም የማሻሻያ ሃሳብ አለዎት? {ያግኙን}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "ተጨማሪ ቅንብሮች"
+   },
+   "new_comparison_feature_h1": {
+      "message": "አሁን የአዲስ ባህሪ የተለያዩ መሳሪያዎችን ነጻጽር ይገኛል!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "በተመሳሳይ ጊዜ በአንድ መስኮት ውስጥ የተለያዩ መሳሪያዎችን አሳይ። ሸብላይ፣ ጠቅ፣ ቁልፍ ተዛማጅ ናቸው።"
+   },
+   "new_video_feature_h1": {
+      "message": "አሁን የአዲስ የቪዲዮ እንግድ ባህሪ ይገኛል!"
+   },
+   "new_video_feature_h2": {
+      "message": "በተሻሻለ ጥራት ይመዝግቡ፣ ከአዲስ አማራጮች ጋር እና ነጭ ኋላ ጋር"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>አዘምንት v4.14.5\u003C/strong>የእንግድ እንግድ በጣም የተሻሻለ መግለጫና ጥራት \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>አዘምንት v4.15.0\u003C/strong>ለስማርትፎኖችና ታብሌቶች የ\u003Cstrong>ንክኪ ሸብላይ\u003C/strong>ን አንቃ \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>አዘምንት v4.15.0\u003C/strong>ለስማርትፎኖችና ታብሌቶች የንክኪ ሸብላይን አንቃ።"
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>አዘምንት v4.15.5\u003C/strong>\u003Cul>\u003Cli>በአካባቢ ፋይሎች ላይ ሙሉ ገጽ እንግድ እንግድ ላይ አስተካክል።\u003C/li>\u003Cli>በiOS&nbsp;26 ላይ የvh, dhv, lvh, svh አስተካክል።\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>አዘምንት v4.16.0\u003C/strong>የተለየ መሳሪያዎችን ማምልከት አስቻል \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>አዘምንት v4.17.0\u003C/strong>በተመሳሳይ ጊዜ የተለያዩ መሳሪያዎችን ነጻጽር ባህሪ አክል! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>እንኳን ወደ Mobile FIRST በደህና መጡ 👋\u003C/strong>በአንድ ጠቅ ስማርትፎኖች፣ ታብሌቶችና ኮምፒተሮችን ማምልከት እና ሣይቶችን በቀላሉ ማሳየት።\u003Cbr>\u003Cbr>\u003Cstrong>ምናሌው በቀኝ አለ ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "አማራጭ"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "አስቀምጥ"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "ይህ እትም በማያ ላይ ያለ ማንኛውም ቀለም ማግኘት ይፈቅድልዎታል።"
+   },
+   "other_extensions_color_picker_title": {
+      "message": "የቀለም መርጫ"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "በድምጽ ላይ የተጠቀሰውን ፎንት በአንድ ጠቅ ይለውጡ።"
+   },
+   "other_extensions_font_finder_title": {
+      "message": "የፎንት መፈለጊያ"
+   },
+   "other_extensions_h1": {
+      "message": "የእኛን አዳዲስ ነጻ እትሞች ያግኙ"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> ልዩ"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "አማራጭ አንቃ"
+   },
+   "popup_activate_local_files_info": {
+      "message": "ይህ ስሚሌተር በነባሪ በአካባቢ ፋይሎች (file:///) ላይ ማንቃት አይቻልም ነገር ግን በChrome ቅንብሮች ውስጥ አማራጭ በእጅ ማንቃት ይቻላል።"
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "ይህ ማሳመሚያ በነባሪነት በአካባቢ ፋይሎች (file:///) ላይ ሊነቃቃ አይችልም ነገር ግን በFirefox ላይ በኤክስቴንሽን ቅንብሮች ውስጥ ለአካባቢ ፋይሎች መዳረሻ ማስቻል ይችላሉ።"
+   },
+   "popup_site_incompatible": {
+      "message": "ስሚሌተሩ በነባሪ የአሳሽ ገጽ ላይ ማንቃት አይቻልም። በሌላ ትር ላይ ሞክር ወይም በሣይት ላይ ይጓዙ ከዚያ ይጀምሩ።"
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "ሁሉንም የቪዲዮ ቅንብሮች"
+   },
+   "pro_modale_avantage_2": {
+      "message": "በተለያዩ መሳሪያዎች ነጻጽር"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "በዓመት ይከፈላል"
+   },
+   "pro_modale_button": {
+      "message": "እኔ እምዝገባለሁ"
+   },
+   "pro_modale_from": {
+      "message": "ጀምሮ"
+   },
+   "pro_modale_h1": {
+      "message": "PRO ይሁኑ"
+   },
+   "pro_modale_h1_ads": {
+      "message": "ማስታወቂያዎችን አስወግድ"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "የእንግድ ቪዲዮዎችዎን ወደ GIF እና MP4 ቅርጾች ይቀይሩ"
+   },
+   "pro_modale_h1_devices": {
+      "message": "ሁሉንም መሳሪያዎች ይምልከቱ"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "እንግድ አርትዕ"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "ከሁለት በላይ መሳሪያዎችን በተመሳሳይ ጊዜ ይነጻጽሩ"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "ድህረ ገጽዎን በክላውድ ላይ በእውነተኛ መሣሪያ ላይ ይፈትሹ"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "ሁሉንም የቪዲዮ መዝግብ ቅንብሮች ክፈት"
+   },
+   "pro_modale_h1_settings": {
+      "message": "ሁሉንም ቅንብሮች ክፈት"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "በነጻ ያለ ገደብ ቪዲዮዎችን ይቅርጹ"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "ያለ ገደብ የእንግድ እንግድ አድርግ"
+   },
+   "pro_modale_h2": {
+      "message": "PRO ይሁኑ እና ይህን እትም በማስተዳደር ለማሻሻያ እንደ እርስዎ ደምቅ ይሁኑ።"
+   },
+   "pro_modale_link_1": {
+      "message": "ወይም"
+   },
+   "pro_modale_link_2": {
+      "message": "እኔ እገናኝ"
+   },
+   "pro_modale_link_3": {
+      "message": "ወደ እኔ አባል መለያ"
+   },
+   "pro_modale_recurring_month": {
+      "message": "ወር"
+   },
+   "pro_modale_savings": {
+      "message": "ተቀማጭ"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "ዓመታዊ"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "ወርሃዊ"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "ከ7 ቀናት ነጻ ሙከራዎ በኋላ"
+   },
+   "pro_modale_trial_button": {
+      "message": "የኔን 7 ቀናት ነጻ ሙከራ ጀምር"
+   },
+   "pro_modale_trial_h1": {
+      "message": "የPRO እትም ነጻ ሙከራ ለ7 ቀናት ይሞክሩ"
+   },
+   "pro_modale_trial_note": {
+      "message": "ዛሬ ምንም አይክፈሉም · ምንም አይግደውም፣ በማንኛውም ጊዜ መሰረዝ ይቻላል"
+   },
+   "pro_modale_trial_then": {
+      "message": "ከዚያ በኋላ"
+   },
+   "pro_modale_trial_today": {
+      "message": "ዛሬ"
+   },
+   "real_simulation_baseline": {
+      "message": "በሲሙሌተሩ ላይ ይንደፉ፣ በLive device ላይ ያጠናቅቁ"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "ካርድ አክል"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "የክፍያ ማረጋገጥ አልተሳካም። ምንም መጠን አልተቀነሰም።"
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "ሰርዝ"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "ክፍያ ተሰርዟል። ምንም መጠን አልተቀነሰም።"
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "የባንክ ካርድ"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "ለውጥ"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "ዝጋ"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "የደቂቃ ግዢ በመለያዎ ላይ ያለው በምንዛሬ አይገኝም። እኛን ያግኙ።"
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "ክፍያው ባንኩ ተቀባይነት አላገኘም። ምንም መጠን አልተቀነሰም።"
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "ክፍያው በPayPal ተቀባይነት አላገኘም። ምንም መጠን አልተነሳም።"
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "ክፍያው ማካሄድ አልቻለም። እንደገና ይሞክሩ።"
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "አንድ ክፍያ በማረጋገጥ ላይ ነው። እንደገና ይሞክሩ ወይም ጥቂት ይጠብቁ።"
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "የክፍያ መግለጫ እይ"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "ለእያንዳንዱ ግዢ የክፍያ መግለጫ ይሰጣል።"
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "በመለያዎ ላይ የተመዘገበ የካርድ አልተገኘም።"
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "የደቂቃ ግዢ ለአንድ እቅፍ ብቻ ይገኛል።"
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "ክፈል $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "በPayPal $1 ይክፈሉ"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "የክፍያ ዘዴ"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "ክፍያዎ በማረጋገጥ ላይ ነው፡ ደቂቃዎች እንደሚረጋገጥ ይጨመር።"
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "ዳግመ ሞክር"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "ባንኩ በአዲስ ትምህርት ትምህርት ላይ ክፍያውን ማረጋገጥ ሊጠይቅ ይችላል።"
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "ንዑስ ድምር (ከግብር በፊት)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 ደቂቃዎች ወደ መለያዎ ታክለዋል።"
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "ግብር ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "የመለያዎ ደቂቃዎች በአስተዳዳሪው ይንከባከባሉ። ለማስተካከል እነሱን ያግኙ፡"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "የመለያዎ ደቂቃዎች በአስተዳዳሪው ይንከባከባሉ። ለማስተካከል እነሱን ያግኙ።"
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "$1 ደቂቃ ግዛ"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "ጠቅላላ (ግብርን ጨምሮ)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "በደቂቃ $1"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "የክፍያ ካርድ ቀይር"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "ያልተመዘገበ እቅፍ ሳይኖር፣ ለ$1 ወር ይሰራል"
+   },
+   "real_simulation_contact": {
+      "message": "እውቂያ"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "ተጨማሪ ደቂቃዎች ለማግኘት የቡድንዎን አስተዳዳሪ ያግኙ።"
+   },
+   "real_simulation_contact_us": {
+      "message": "አግኙን"
+   },
+   "real_simulation_continue_tests": {
+      "message": "ሙከራዎችዎን ይቀጥሉ"
+   },
+   "real_simulation_device_compatible": {
+      "message": "ተስማሚ Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "ይህ መሣሪያ በእውነተኛ ማሳያ ላይ አይገኝም።"
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "የሚያገለግሉ መሣሪያዎችን ይመልከቱ"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "የማሳያ ላይ ያሉት $1 መሣሪያዎች በእውነተኛ ማሳያ ላይ ሊጀምሩ ይችላሉ። ሌሎች በአካባቢ ማሳያ ላይ ማሳያ ይቀጥላሉ።"
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "የሚያገለግሉ መሣሪያዎች"
+   },
+   "real_simulation_disabled": {
+      "message": "በእውነተኛ መሣሪያ ላይ ያለው ስምልክ ጊዜያዊ ተዘግቷል። ለመመለስ እንደምን እንሠራለን፣ እባኮትን በኋላ ደግመው ይሞክሩ።"
+   },
+   "real_simulation_error": {
+      "message": "እውነተኛ መሣሪያ ሊያገኘው አልቻለም። ግንኙነትዎን ያረጋግጡ እና ደግመው ይሞክሩ።"
+   },
+   "real_simulation_geolocation": {
+      "message": "አካባቢ"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "በተወሰነ ሰአት እረፍት በኋላ በእውነተኛ መሣሪያ ላይ ያለው ክፍል ተዘግቷል።"
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "በእረፍት በኋላ ራስ-ሰውጥ መቆም"
+   },
+   "real_simulation_language": {
+      "message": "ቋንቋ"
+   },
+   "real_simulation_learn_more": {
+      "message": "ተጨማሪ ያስሱ"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "የእርስዎ የቀድሞ የክፍያ እቅፍ በእውነተኛ መሣሪያ ላይ ማሳያ አይካተትም። ይህን ባህሪ ለማግኘት ወደ አዳዲስ እቅፎቻችን ይሂዱ።"
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "ወደ አዳዲስ እቅፎች ይሂዱ"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "ዝግጅቴን አሻሽል"
+   },
+   "real_simulation_local_help": {
+      "message": "እንዴት ተመሳሳይ መንገድ ማዘጋጀት እንደሚቻል?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "የህዝብ አድራሻ ያስገቡ፣ አካባቢ አድራሻ አይደለም።"
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "ይህ ድህረገፅ በአካባቢ አገልጋይ ላይ ይሰራል፡ በመነሻ ጊዜ በኢንተርኔት ላይ በኩል ማሳያ ማድረግ ይጠይቃል (cloudflared, ngrok…)።"
+   },
+   "real_simulation_local_start": {
+      "message": "በዚህ በተመሳሳይ መንገድ ጀምር"
+   },
+   "real_simulation_local_text": {
+      "message": "በተመሳሳይ በታች ያለውን ትእዛዝ በመጠቀም በተለምዶ አድርገው ከማህበረሰብ ጋር ያካትቱ፣ ከዚያም የሚገኝ የህዝብ አድራሻ ይገብሩ።"
+   },
+   "real_simulation_local_title": {
+      "message": "ይህ ድህረ ገጽ በአካባቢ አገልጋይ ላይ ይሄዳል፣ እውነተኛ መሣሪያ ሊያገኘው አይችልም።"
+   },
+   "real_simulation_local_url": {
+      "message": "እውነተኛ ማሳያ የሚፈልገው የድህረገፅ ገፅታ በ http(s) ነው። በአካባቢ ፋይሎች ላይ አይሰራም።"
+   },
+   "real_simulation_location_apply": {
+      "message": "አቀማመጥ ይተገብሩ"
+   },
+   "real_simulation_location_cancel": {
+      "message": "ሰርዝ"
+   },
+   "real_simulation_location_change": {
+      "message": "የGPS አቀማመጥ ይቀይሩ"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "ወደ ኮርዲኔቶች ሂድ"
+   },
+   "real_simulation_location_custom": {
+      "message": "በተለይ የተሰራ አቀማመጥ"
+   },
+   "real_simulation_location_default": {
+      "message": "ፓሪስ"
+   },
+   "real_simulation_location_hint": {
+      "message": "እቅፍ ይጫኑ ወይም ይጎትቱ"
+   },
+   "real_simulation_location_latitude": {
+      "message": "ላት."
+   },
+   "real_simulation_location_longitude": {
+      "message": "ሎንግ."
+   },
+   "real_simulation_location_no_result": {
+      "message": "ምንም ቦታ አልተገኘም።"
+   },
+   "real_simulation_location_recenter": {
+      "message": "በነጥብ ላይ ዳግመ ማደርግ"
+   },
+   "real_simulation_location_recents": {
+      "message": "የቅርብ ጊዜ"
+   },
+   "real_simulation_location_resolving": {
+      "message": "ቦታን ማስለወጥ…"
+   },
+   "real_simulation_location_results": {
+      "message": "ውጤቶች"
+   },
+   "real_simulation_location_search": {
+      "message": "አድራሻ፣ ከተማ ወይም ኮርዲኔቶች"
+   },
+   "real_simulation_location_search_error": {
+      "message": "ፍለጋው በአሁኑ ጊዜ አይገኝም። እቅፍ በካርታ ላይ ማስቀመጥ ይችላሉ።"
+   },
+   "real_simulation_location_selected": {
+      "message": "የተመረጠ ነጥብ"
+   },
+   "real_simulation_location_title": {
+      "message": "የGPS አቀማመጥ"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "አታልል"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "አሳንስ"
+   },
+   "real_simulation_login_required": {
+      "message": "ድህረ ገጽዎን በእውነተኛ መሣሪያ ላይ ለመክፈት ወደ Mobile FIRST መለያዎ ይግቡ።"
+   },
+   "real_simulation_max_duration": {
+      "message": "በእውነተኛ መሣሪያ ላይ ያለው ስተር ከፍተኛ ጊዜ ደርሷል። ሙከራዎን ለመቀጠል አዲስ ይጀምሩ።"
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 ደቂቃ Live Device / ወር"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "ከ Starter ጀምሮ ይካተታል"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ ሁሉም የ PRO ባህሪያት"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(መሣሪያዎች፣ ቅንብሮች,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "ዝርዝርን ይመልከቱ"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "ከአዳዲስ iPhone እስከ በስፋት የሚገኙ Android ድረስ።"
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "በጥቂት ሰከንዶች የተዘጋጀ $1 መሣሪያዎች።"
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "የተፈጥሮ ቅጥያ መስኮች፣ የስርዓት ቁልፍ እና የተለየ የ GPS አቀማመጥ።"
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "የእውነተኛ የተንቀሳቃሽ መሣሪያ ሁሉ"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "የ Safari WebKit እና የ Chrome Android ተፈጥሮ ማሳያዎች፣ ማንኛውም የማሳያ ችግር ለማወቅ።"
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "እውነተኛ የማሳያ ማህደር።"
+   },
+   "real_simulation_modale_from": {
+      "message": "ጀምሮ"
+   },
+   "real_simulation_modale_h1": {
+      "message": "በሲሙሌተሩ ላይ ይንደፉ፣ በእውነተኛ ሁኔታዎች ያጠናቅቁ"
+   },
+   "real_simulation_modale_h2": {
+      "message": "ምልክት መሳሪያው ለማንኛውም የማያ መጠን በፍጥነት ለማቀነባበር እና ለማሻሻል ተመራጭ ዕቃ ነው።\u003Cbr>ለማረጋገጥ ጊዜ ሲደርስ፣ Live device በክላውድ ውስጥ የተደረገ የiOS ወይም የአንድሮይድ መሣሪያ እና ከእርስዎ ትምህርት ቀለም በቀጥታ የሚመራ ሊወስድ ይችላል።"
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "በቀጥታ"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "ግባ"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "አስቀድሞ ዝግጅት አለዎት?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "ሌሎችን እቅፎች ይመልከቱ"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ ወር"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 ደቂቃዎች\u003C/strong> / ወር በእቅፍዎ \u003Cstrong>$2\u003C/strong> ውስጥ ይካተታሉ"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "እቅፎችን ይመልከቱ"
+   },
+   "real_simulation_more_minutes": {
+      "message": "ተጨማሪ ደቂቃዎች ይፈልጋሉ?"
+   },
+   "real_simulation_or": {
+      "message": "ወይም"
+   },
+   "real_simulation_os_version": {
+      "message": "ስሪት $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "ክፍያ አዘምን"
+   },
+   "real_simulation_past_due_note": {
+      "message": "የመጨረሻዎ የተመዘገበ ክፍያ አልተሳካም። የክፍያ መንገዶችዎን አዘምኑ ለማስቀጠል በእውነተኛ መሳሪያ ላይ የምርመራ ደቂቃዎችዎን ይመልሱ።"
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "የቡድንዎ የመጨረሻው የተመዘገበ ክፍያ አልተሳካም። የምርመራ ደቂቃዎችዎ በእውነተኛ መሳሪያ ላይ ይመለሳሉ እንደ አስተዳዳሪው ይረጋገጣል።"
+   },
+   "real_simulation_past_due_title": {
+      "message": "ክፍያ በመጠባበቅ ላይ"
+   },
+   "real_simulation_pro_only": {
+      "message": "በእውነተኛ መሣሪያ ላይ ማሳያ ለክፍያ ዝግጅቶች ብቻ ይገኛል።"
+   },
+   "real_simulation_quota_consumed": {
+      "message": "የሚገኙትን $1 ደቂቃዎች ተጠቅመዋል"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "በዚህ ወር ላይ ሁሉንም የእውነተኛ መሣሪያ ደቂቃዎች ጠቀምነዋል። አካባቢ ስምልክ አሁንም ይገኛል።"
+   },
+   "real_simulation_quota_reset": {
+      "message": "የአጠቃቀም ገደቦች እንደገና መጀመሪያ \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "በዚህ ወር $1 ደቂቃዎች ቀርተዋል"
+   },
+   "real_simulation_retry": {
+      "message": "ደግመው ይሞክሩ"
+   },
+   "real_simulation_session_ended": {
+      "message": "በእውነተኛ መሣሪያ ላይ ያለው ስተር ከማለቂያ በኋላ ተወው።"
+   },
+   "real_simulation_session_revoked": {
+      "message": "በእውነተኛ መሣሪያ ላይ ያለው ስተር በአንድ ጊዜ በብዙ ቦታዎች ክፍት ስለነበር ተቋርጧል።"
+   },
+   "real_simulation_start": {
+      "message": "የደመና ማሳያ መነሻ"
+   },
+   "real_simulation_starting": {
+      "message": "ከእውነተኛ መሣሪያ ጋር ማገናኘት…"
+   },
+   "real_simulation_title": {
+      "message": "Live device ምልክት"
+   },
+   "real_simulation_trial_note": {
+      "message": "በእውነተኛ መሣሪያ ላይ ማሳያ በሙከራ ጊዜ ወቅት አይገኝም። ደቂቃዎችዎ ከእቅፍዎ መጀመሪያ ይገኛሉ።"
+   },
+   "real_simulation_trial_title": {
+      "message": "በሙከራ ጊዜ አይካተትም"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "ቅዳ"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "የCloudflare ሰነዶች"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "አስተውሏል"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "አውርድ"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "የCloudflare ፈጣን መንገዶች ምዝገባ አያስፈልጋቸውም። አድራሻው በእያንዳንዱ መነሻ ይለዋወጣል እና ለሙከራ ብቻ ይዘጋጃሉ፣ ለአስመራች አይደሉም።"
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "ነጻ እና ያልተመዘገበ።"
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "ትእዛዝ ለDebian / Ubuntu (x86_64)። ሌሎች ማህበረሰቦች፡"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "እውነተኛ መሣሪያ በክላውድ ላይ ይሄዳል፡፡ ከእርስዎ ኮምፒውተር አይታይም። ተመሳሳይ መንገድ ለአካባቢ አገልጋይዎ ጊዜያዊ የህዝብ አድራሻ ይሰጣል፣ ለሙከራዎ ጊዜ ብቻ።"
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "አካባቢ ድህረ ገጽ በእውነተኛ መሣሪያ ላይ ማሞከር"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "ገጹ ከተከለከለ፣ የተመሳሳይ መንገድ አድራሻ ይፍቀዱ"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "የልምምድ አገልጋዮች ያልታወቁ የአስተናጋጅ ስሞችን ይከልክላሉ። በVite, በvite.config ውስጥ ያክሉ፤ በwebpack-dev-server, ከallowedHosts: 'all' ጋር ይጠቀሙ።"
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "cloudflared ያግኙ"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "የተመሳሳይ መንገድ አድራሻ በተርሚናል ውስጥ ይቀይሩ"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "ከጥቂት ሰከንዶች በኋላ፣ አንድ አውራጃ « \u003Cem>Your quick Tunnel has been created!\u003C/em> » ይታያል። ውስጡ ያለውን አድራሻ በ \u003Cstrong>https://…trycloudflare.com\u003C/strong> ይቀይሩ እና በመሣሪያ መስክ ውስጥ ይገብሩ።"
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "ተመሳሳይ መንገድን ወደ አካባቢ አገልጋይዎ ይሂዱ"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "አድራሻው ከመፍጠር በኋላ እስከ አንድ ደቂቃ ሊመልስ ይችላል፡፡ መሣሪያው ስህተት ካሳየ፣ ትዕግስት ይይዙ ከዚያም ደግመው ይሞክሩ።"
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "በዙሪያው ያሉ ብዙ መስመሮች \u003Ccode>INF\u003C/code> መደበኛ ናቸው፡፡ የቴክኒክ መረጃዎች ናቸው፣ መተው ይቻላል።"
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "በሙከራዎ ጊዜ ተርሚናል ክፍት ይቀሩ፡፡ ተመሳሳይ መንገድ እንደሚዘጋ ወይም በ \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code> እንደሚጠፋ ይቆም። አዲስ አድራሻ በእያንዳንዱ መነሻ ይፈጠራል።"
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "ወደ ከፍተኛ እቅፍ ዝለል"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "በደቂቃ $1 በ $2 ፋይል ይቀይራል"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /ወር"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 ደቂቃዎች/ወር"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "ደቂቃዎች በየወሩ ይታደሳሉ"
+   },
+   "real_simulation_usage": {
+      "message": "አጠቃቀም"
+   },
+   "real_simulation_usage_detail": {
+      "message": "በ $3 እቅፍ $2 ደቂቃዎች ላይ $1 ደቂቃዎችን ተጠቅመዋል"
+   },
+   "real_simulation_usage_error": {
+      "message": "አጠቃቀምዎን ማግኘት አልቻልንም።"
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "ይህን እትም እንዴት ትምረጡታላችሁ?"
+   },
+   "review_note_feedback": {
+      "message": "ለእርስዎ አስተያየት እናመሰግናለን፣ ይህን እትም ለማሻሻል መልእክት ላክ አይርሱ።"
+   },
+   "review_note_store": {
+      "message": "ለእርስዎ አስተያየት እናመሰግናለን፣ በእትም ገጽ ላይ አስተያየት ማክል አይርሱ። በጣም እናመሰግናለን 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "የካሜራ ፍቃድ ተከልክሏል።"
+   },
+   "screencast_camera_resize": {
+      "message": "ይለውጡ ለማስመጣት"
+   },
+   "screencast_error": {
+      "message": "በመዝግብ ላይ ስህተት ተፈጥሯል። {እንደ እንቅልፍ አንቃ} ለመፍትሄ ይጠቀሙ።"
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "የእርስዎ የChrome እትም ለዚህ ባህሪ በጣም የቆየ ነው። እትም ከ94.0 በላይ ለመሆን እትም ያድሱ።"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "እቅፍ በትክክል እንዲሆን ወደ አሁን ያለው መስኮት (እንጂ ሙሉ ማያ) እቅፍ ይጋሩ።"
+   },
+   "screencast_menu_daily_limit": {
+      "message": "እስከ {n} ቪዲዮዎች በቀን ድረስ ደርሷል።"
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "የማዘጋጃ ፍቃድ ተከልክሏል።"
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "በነጻ እትም ውስጥ የቪዲዮ መዝግቦች እስከ 5 ደቂቃ ይገደባሉ።"
+   },
+   "screencast_modale_converting": {
+      "message": "ትንተና… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "እየተሻሻለ ተስማሚነት፣ ነገር ግን ዝቅተኛ ጥራት (ከተመረጠ አማራጭ ጋር ተመሳሳይ)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "ከPowerPoint ጋር የተሻለ ተስማሚነት፣ ነገር ግን ነጭ የለም"
+   },
+   "screencast_modale_download_webm": {
+      "message": "በነባሪ ቅርጽ WEBM ይዘው ያውሩ (ከተመረጠ አማራጭ ጋር ተመሳሳይ)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "የGIF ከፍተኛ ጊዜ 60 ሰከንድ ነው። ከዚያ በላይ ፋይሉ በጣም ትልቅ ይሆናል።"
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "መልእክት፡ ወደ MP4 ለመቀየር በጣም ፈጣን ለማድረግ፣ ከመቅዳት በፊት « ቀለም ያልባ መጀመሪያ » አማራጭን አጥፋ።"
+   },
+   "screencast_modale_resolution": {
+      "message": "ሬዞሉሽን"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "በግምገማ (ክብ በ px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "ኦሪጂናል"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "ይህ ቪዲዮ ለመካፈል በጣም ከባድ ነው (ከ 200 ሜባ በላይ አይደለም)።"
+   },
+   "screencast_modale_share_help": {
+      "message": "ለደንበኛ ወይም ለቡድንዎ ይህን ቪዲዮ አገናኝ ያፍጡ"
+   },
+   "screencast_modale_share_login": {
+      "message": "ለደንበኛ ወይም ለቡድንዎ ይህን ቪዲዮ አገናኝ ያፍጡ። ነጻ Mobile FIRST መለያ በቂ ነው።"
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "እንዲካፈል በአስተካክል አዝራር እንዲረጋገጥ አድርገው።"
+   },
+   "screencast_modale_share_uploading": {
+      "message": "መስቀል… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "አፍልግ"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "አቋርጥ"
+   },
+   "screencast_modale_trim_help": {
+      "message": "ቪዲዮውን ማስወጣት በፊት መጀመሪያውን ወይም መጨረሻውን ቆርጥ"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "ቆርጦ ነው… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "የቪዲዮ ጥራት በቢትሬት፣ በfps እና በመዝግብ መግለጫ ይነካል። ጥራት ከፍ ብሎ ሲሆን ፋይሉ ትልቅ ይሆናል።"
+   },
+   "screencast_start_recording": {
+      "message": "መዝግብ ጀምር"
+   },
+   "screencast_tooltip_device": {
+      "message": "የመሳሪያ ቪዲዮ እንግድ አንድ እርምጃ አድርግ"
+   },
+   "screencast_tooltip_tab": {
+      "message": "በመሳሪያ ውስጥ የትር ቪዲዮ እንግድ አንድ እርምጃ አድርግ"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "እንግድ አንድ እርምጃ አድርግ"
+   },
+   "screenshot_editor_arrow": {
+      "message": "ቀስት ሳይን ስምር"
+   },
+   "screenshot_editor_blur": {
+      "message": "አካባቢ ያስታጽዩ"
+   },
+   "screenshot_editor_bold": {
+      "message": "ድልቅ"
+   },
+   "screenshot_editor_clear": {
+      "message": "ሁሉንም ያጥፉ"
+   },
+   "screenshot_editor_close": {
+      "message": "አርትዕን ዝጋ"
+   },
+   "screenshot_editor_color": {
+      "message": "የሳይን ቀለም"
+   },
+   "screenshot_editor_crop": {
+      "message": "ቆርጥ"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "አፍልግ"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "ቆርጦ ማቋረጥ ሰርዝ"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "እንደገና አስጀምር"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "ብሩህ ቀለም"
+   },
+   "screenshot_editor_delete": {
+      "message": "ያጥፉ"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "ይባዙ"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "ክብ ሳይን ስምር"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "ያልተሞላ"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "ቀላል ሙላ"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "ሙሉ ሙላ"
+   },
+   "screenshot_editor_font_size": {
+      "message": "የፊደል መጠን"
+   },
+   "screenshot_editor_hide": {
+      "message": "ይደብቁ"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "መታረዝ"
+   },
+   "screenshot_editor_intensity": {
+      "message": "የጭጋግ እምቅ"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "ቀስት"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "ደብዛ ቦታ"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "እሌፕስ"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "አራማጅ"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "መስመር"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "ነፃ ስዕል"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "አራት ማዕዘን"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "ነጥብ"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "ጽሑፍ"
+   },
+   "screenshot_editor_layers": {
+      "message": "ንብረቶች"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "እስካሁን ምንም ንብረት የለም። ምስሉ ላይ ለመጨመር ይህን ይህሉ።"
+   },
+   "screenshot_editor_line": {
+      "message": "መስመር ሳይን ስምር"
+   },
+   "screenshot_editor_lock": {
+      "message": "መዝጋት"
+   },
+   "screenshot_editor_pen": {
+      "message": "ነጻ ሳይን"
+   },
+   "screenshot_editor_rect": {
+      "message": "አራት ማዕዘን ሳይን ስምር"
+   },
+   "screenshot_editor_redo": {
+      "message": "ዳግመ አድስ"
+   },
+   "screenshot_editor_select": {
+      "message": "ይምረጡ እና ያንቀሳቅሱ"
+   },
+   "screenshot_editor_shadow": {
+      "message": "ጥላ"
+   },
+   "screenshot_editor_show": {
+      "message": "አሳይ"
+   },
+   "screenshot_editor_size": {
+      "message": "መጠን"
+   },
+   "screenshot_editor_step": {
+      "message": "ቁጥር ያለው ነጥብ"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "የሳይን ስፋት"
+   },
+   "screenshot_editor_text": {
+      "message": "ጽሑፍ ያክሉ"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "በጀርባ ላይ ጽሑፍ"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "ጽሑፍ ከአይነት ጋር"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "ቀላል ጽሑፍ"
+   },
+   "screenshot_editor_undo": {
+      "message": "የመጨረሻ እርምጃ ሰርዝ"
+   },
+   "screenshot_editor_unlock": {
+      "message": "መክፈት"
+   },
+   "screenshot_menu_1": {
+      "message": "ከመሳሪያ ጋር እንግድ አንድ እርምጃ አድርግ"
+   },
+   "screenshot_menu_2": {
+      "message": "የሣይት ብቻ እንግድ አንድ እርምጃ አድርግ"
+   },
+   "screenshot_menu_3": {
+      "message": "የሙሉ ገጽ እንግድ አንድ እርምጃ አድርግ"
+   },
+   "screenshot_menu_4": {
+      "message": "የሙሉ ትር እንግድ አንድ እርምጃ አድርግ"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "እስከ {n} እስከ ቀን አንድ ጊዜ ድረስ ደርሷል።"
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "ከገጽ መጨረሻ በፊት አቁም"
+   },
+   "screenshot_modale_annotate": {
+      "message": "ማስታወሻ ጻፍ"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "ከላክ በፊት ቀስት፣ ጽሑፍ እና ቅርጸት ያክሉ"
+   },
+   "screenshot_modale_copy": {
+      "message": "ምስሉን ወደ ክሊፕቦርድ ቅዳ"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "ምስሉን ቅዳ"
+   },
+   "screenshot_modale_download": {
+      "message": "አውርድ {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "በPNG ቅርጽ ይዘው ያውሩ (ማስተካከል የለም)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "በWEBP ቅርጽ ይዘው ያውሩ፣ በማህበረሰብ በሙሉ ተስማሚነት እና የተሻለ ማስተካከል (የተመረጠ)"
+   },
+   "screenshot_modale_edit": {
+      "message": "እንግድ አርትዕ"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "አርትዕ"
+   },
+   "screenshot_modale_export": {
+      "message": "ላክ"
+   },
+   "screenshot_modale_format": {
+      "message": "ቅርጸት"
+   },
+   "screenshot_modale_help": {
+      "message": "ምስሉን በትልቅ ቅርጽ ለማስቀመጥ በምስሉ ላይ ቀኝ ጠቅ በማድረግ \"ምስል ቅዳ\" ወይም \"አስቀምጥ\" ይምረጡ።"
+   },
+   "screenshot_modale_open_editor": {
+      "message": "አርታዒ ክፈት"
+   },
+   "screenshot_modale_share": {
+      "message": "አጋራ"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "አንድ መለያ አለዎት ?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "አገናኝ ይቅዱ"
+   },
+   "screenshot_modale_share_create": {
+      "message": "የመካከለኛ አገናኝ ይፍጠሩ"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 ቀን"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} ቀናት"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "ይህ እስክሪን ማሳያ ለመካፈል በጣም ከባድ ነው (ቢያንስ 15 ሜባ ነው)።"
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "እይታዎችን ለመካከል Mobile FIRST መለያዎት ይግቡ።"
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "ይህ አማራጭ ለPRO ተመዝጋቢዎች ብቻ ነው።"
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "ነጻ እትም የሚሰጡትን 50 አንድ ላይ አድርጎ ያለ አገናኝ አቋርጦልዎታል። አንድ አገናኝ እስኪያልቅ ይጠብቁ ወይም ወደ PRO እትም ይሂዱ።"
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "የሚያልቅበት ጊዜ"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "ይህ አገናኝ በ {date} ይጠናቀቃል።"
+   },
+   "screenshot_modale_share_help": {
+      "message": "ለደንበኛ ወይም ለቡድንዎ ይህን እርምጃ አገናኝ ይፍጠሩ"
+   },
+   "screenshot_modale_share_login": {
+      "message": "ለደንበኛ ወይም ለቡድንዎ ይህን እይታ አገናኝ ይፍጠሩ። ነጻ Mobile FIRST መለያ በቂ ነው።"
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "የተካፈሉ አገናኞቼን ይመልከቱ"
+   },
+   "screenshot_modale_share_never": {
+      "message": "መቼም"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "ይህ አገናኝ በቀን አይጠናቀቅም።"
+   },
+   "screenshot_modale_share_new": {
+      "message": "ሌላ አገናኝ ይፍጠሩ"
+   },
+   "screenshot_modale_share_password": {
+      "message": "በየይለፍ ቃል ይጠብቁ"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "የይለፍ ቃል"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "ይህን አገናኝ አጥፋ"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "በተመራጭ ቡድን {team} ብቻ ይታያል"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "በቡድንዎ ብቻ ይታያል"
+   },
+   "screenshot_modale_title": {
+      "message": "የእንግድ እንግድ"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "እርምጃ እይታ ተወርዷል"
+   },
+   "screenshot_toast_open": {
+      "message": "ክፈት"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "እንቅስቃሴ"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "በአንዳንድ ቴክኒካል ገደቦች ምክንያት፣ በእንግድ እንግድ ላይ ይህን የስህተት መልእክት ማግኘት ይችላሉ።"
+   },
+   "screenshot_workaround_solution": {
+      "message": "መፍትሄ"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "በዚህ ሁኔታ ለእንግድ እንግድ ማስጀመር፣ በገጽ ላይ በማንኛውም ቦታ ቀኝ ጠቅ በማድረግ፣ \"ሞባይል ስሚሌተር\" እንቅስቃሴን ይምረጡ፣ ከዚያም \"📷 የእንግድ እንግድ አድርግ\" ይምረጡ።"
+   },
+   "screenshot_workaround_title": {
+      "message": "የእንግድ እንግድ ለመፍትሄ መፍትሄ"
+   },
+   "see_less": {
+      "message": "ቀንስ"
+   },
+   "see_more": {
+      "message": "ተጨማሪ እይ"
+   },
+   "select": {
+      "message": "ይምረጡ..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "የፕሮ እትም ለመክፈት ይመዝገቡ፣ ወይም አንቀሳቃሽ ካለዎት መለያ ይግቡ።"
+   },
+   "settings_account_cta_title": {
+      "message": "ወደ መለያዎ ይግቡ"
+   },
+   "settings_account_greeting": {
+      "message": "ሰላም $1,"
+   },
+   "settings_background_image": {
+      "message": "የዳራ ምስል"
+   },
+   "settings_background_image_choose": {
+      "message": "ምስል ይምረጡ"
+   },
+   "settings_background_image_empty": {
+      "message": "ምስል የለም"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "ይህን ምስል መጫን አልተቻለም"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "ይህ ምስል በጣም ትልቅ ነው"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "ይህ ፋይል ምስል አይደለም"
+   },
+   "settings_background_image_layout": {
+      "message": "አቀማመጥ"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "ከታች ግራ"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "ከታች ቀኝ"
+   },
+   "settings_background_image_layout_center": {
+      "message": "መሃል"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "አስማማ"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "ሙላ"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "ደርድር"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "ዘርጋ"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "ከላይ ግራ"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "ከላይ ቀኝ"
+   },
+   "settings_background_image_remove": {
+      "message": "አስወግድ"
+   },
+   "settings_background_image_replace": {
+      "message": "ተካ"
+   },
+   "settings_background_image_size": {
+      "message": "መጠን"
+   },
+   "settings_batterie_level": {
+      "message": "በመሳሪያ እርምጃ ላይ የባትሪ ደረጃ (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "በሲሙሌተሩ ውስጥ Service Workers ን አሰናክል"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker በሲሙሌተሩ በኩል ሳያልፍ ገጾችን ከመሸጎጫው ሊያቀርብ ይችላል፤ በዚህ ጊዜ ጣቢያው በኮምፒውተር ስሪት ወይም በተሳሳተ ቋንቋ ሊታይ፣ አልፎ ተርፎም ጨርሶ ላይታይ ይችላል። ጣቢያዎ ለመስራት Service Worker የሚያስፈልገው ከሆነ ብቻ ምልክቱን ያንሱ።"
+   },
+   "settings_camera": {
+      "message": "ካሜራ"
+   },
+   "settings_change_analytics": {
+      "message": "የተጠቃሚ መረጃ ሳይነቅር እና የግል አልሆነ የተጠቃሚ መረጃ በመካፈል ለአንተ ማሻሻል ይረዳል።"
+   },
+   "settings_change_background": {
+      "message": "የኋላ ቀለም ቀይር"
+   },
+   "settings_change_cursor": {
+      "message": "እንኳን ደህና መጡ ማስታወቂያ እና የሞባይል አንኳኳ አሳይ"
+   },
+   "settings_countdown": {
+      "message": "ቆጣሪ (ሰከንዶች)"
+   },
+   "settings_default_device": {
+      "message": "በእያንዳንዱ አንቀሳቃሽ የነባሪ መሳሪያ"
+   },
+   "settings_default_device_placeholder": {
+      "message": "መሳሪያ ይምረጡ"
+   },
+   "settings_device_default_url": {
+      "message": "በመሳሪያ ውስጥ የታየ አገናኝ ቀይር"
+   },
+   "settings_device_forced_time": {
+      "message": "መቋረጥ ሰዓት እንደተመለከተ በመሣሪያ ላይ"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "ወደ አሁን ሰዓት ተመለስ"
+   },
+   "settings_device_hide": {
+      "message": "የመሳሪያውን አቀማመጥ አሳይ"
+   },
+   "settings_device_language": {
+      "message": "የመሳሪያ ቋንቋ"
+   },
+   "settings_device_language_default": {
+      "message": "የአሳሽ ነባሪ"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "የእይታ ማስተካከያ ቅንብሮች በLive device ክፍለ ጊዜ ወቅት አይሠራም።"
+   },
+   "settings_fullscreen": {
+      "message": "ሣይት በመሳሪያ ውስጥ በሙሉ ማያ"
+   },
+   "settings_h2_advanced": {
+      "message": "የላቁ ቅንብሮች"
+   },
+   "settings_h2_customization": {
+      "message": "ቅንብር"
+   },
+   "settings_h2_device": {
+      "message": "መሳሪያ"
+   },
+   "settings_h2_display": {
+      "message": "አጠቃላይ አሳይ"
+   },
+   "settings_h2_global": {
+      "message": "አጠቃላይ"
+   },
+   "settings_h2_multiwindow": {
+      "message": "የብዙ መስኮት ሁነታ"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "የመሳሪያ አሳሽ በላይ እና በታች ክፍልን ደብቅ (የአድራሻ አሞሌ ወዘተ)"
+   },
+   "settings_hide_keyboard": {
+      "message": "በመጻፍ ጊዜ የቁልፍ ሰሌዳ መታየትን ይዘምቱ"
+   },
+   "settings_login_button": {
+      "message": "ይግቡ"
+   },
+   "settings_microphone": {
+      "message": "ማዘጋጃ"
+   },
+   "settings_nav_account": {
+      "message": "መለያ"
+   },
+   "settings_nav_advanced": {
+      "message": "የላቀ"
+   },
+   "settings_nav_appearance": {
+      "message": "መልክ"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "መሳሪያ"
+   },
+   "settings_nav_screencasts": {
+      "message": "የቪዲዮ መዝግቦች"
+   },
+   "settings_nav_screenshots": {
+      "message": "የእርምጃ እይታዎች"
+   },
+   "settings_network_name": {
+      "message": "የሞባይል ኔትወርክ ስም"
+   },
+   "settings_network_name_disabled": {
+      "message": "አስቀድሞ በሁኔታ አሞሌ አዶች ውስጥ «ኔትወርክ + የኔትወርክ ስም + ባትሪ» አሳይ ይምረጡ።"
+   },
+   "settings_os_display": {
+      "message": "የኦ.ኤስ አሳይ"
+   },
+   "settings_os_display_full_desc": {
+      "message": "የኦ.ኤስ ሁኔታ አሞሌን እና አሳሽ (አድራሻ አሞሌ) ያሳያል።"
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "አሳሽን ይሰውራል ነገር ግን የኦ.ኤስ ሁኔታ አሞሌን ያቀርባል።"
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "የኦ.ኤስ ሁኔታ አሞሌን እና አሳሽን ይሰውራል።"
+   },
+   "settings_presenter_mode": {
+      "message": "የማቅረቢያ ሁነታ (የቀኝ ምናሌ በማለፍ ብቻ ይታያል)"
+   },
+   "settings_pro_account": {
+      "message": "የእኔን ምዝገባ አስተዳድር"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "የእርስዎ ሰብስክሪፕሽን በመጨረሻው ይያዛል"
+   },
+   "settings_pro_account_past_due": {
+      "message": "የእርስዎ ምዝገባ ዝግጅት አልተሳካም። የPRO እትም ለመጠበቅ የክፍያ መረጃዎችን አዘምኑ።"
+   },
+   "settings_pro_account_reactivate": {
+      "message": "ሰብስክሪፕሽን እንደገና አግኝ"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "PWAን እንደ ሞባይል መተግበሪያ በራስ ሰር አንድ ላይ ተገኝነት እና አሳይ።"
+   },
+   "settings_recording_click_animation": {
+      "message": "እየተመዘገበ በሚሆንበት ጊዜ በየጠቅ ማስዋቢ አስታውቂ አሳይ"
+   },
+   "settings_recording_tab_audio": {
+      "message": "የጣቢያ ድምፅን በቪዲዮ ውስጥ አካትት"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "እርምጃ እይታዎችን ወደ ኮምፒውተር ማውረድ በራስ ሰር"
+   },
+   "settings_screenshot_default_format": {
+      "message": "ነባሪ ቅርጸት"
+   },
+   "settings_scrollbar_show": {
+      "message": "በመሳሪያ ውስጥ የተለመደ የሸብላይ መስመር አሳይ"
+   },
+   "settings_shortcuts": {
+      "message": "የቁልፍ ጥቅሎችን ይቀንብሩ"
+   },
+   "settings_signup_button": {
+      "message": "ይመዝገቡ"
+   },
+   "settings_status_bar": {
+      "message": "የሁኔታ አሞሌ አዶች"
+   },
+   "settings_status_bar_airplane": {
+      "message": "የአውሮፕላን ሁኔታ እና ባትሪ"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "የሞባይል ኔትወርክ, 5G እና ባትሪ"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "የሞባይል ኔትወርክ, Wi-Fi እና ባትሪ"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi እና ባትሪ"
+   },
+   "settings_subscribe": {
+      "message": "የፕሮ እትም ይክፈቱ"
+   },
+   "settings_subscribe_button": {
+      "message": "ይመዝገቡ"
+   },
+   "settings_sync_events": {
+      "message": "ተዛማጅ ክስተቶችን በመስኮቶች መካከል ያስተካክሉ (ጠቅ, ሸብላይ, ወዘተ)"
+   },
+   "settings_theme": {
+      "message": "ገጽታ"
+   },
+   "settings_theme_auto": {
+      "message": "ራስ-ሰር"
+   },
+   "settings_theme_dark": {
+      "message": "ጨለማ"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "ዳራ ሲነቃ ገጽታው በቀለሙ መሠረት በራስ-ሰር ይስተካከላል።"
+   },
+   "settings_theme_light": {
+      "message": "ብርሃን"
+   },
+   "settings_title": {
+      "message": "ቅንብሮች"
+   },
+   "settings_transparent_background": {
+      "message": "ነጭ ኋላ"
+   },
+   "settings_transparent_background_info": {
+      "message": "ይህ አማራጭ ተጨማሪ ሂሳብ ያስፈልጋል እና በኮምፒተርዎ ላይ የአሳይ ዝግጅትን ማሻሻል ይችላል (በWEBM እና GIF ቅርጾች ብቻ ይሰማራል)"
+   },
+   "settings_video_quality": {
+      "message": "የቪዲዮ ጥራት"
+   },
+   "settings_video_quality_high": {
+      "message": "አሪፍ"
+   },
+   "settings_video_quality_low": {
+      "message": "መካከለኛ"
+   },
+   "settings_video_quality_medium": {
+      "message": "ጥሩ"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "ይህ የሞባይል ስሚሌተር አስተዋጽኦ ነው?"
+   },
+   "sharing_h2": {
+      "message": "ከዚያ ለአባላት ወይም ጓደኞች አካፍል"
+   },
+   "sharing_review_1": {
+      "message": "እና አንድ ደቂቃ ካለዎት"
+   },
+   "sharing_review_2": {
+      "message": "አስተያየት ያክሉ"
+   },
+   "sharing_review_3": {
+      "message": "ከዚያ የኬክ ላይ እንቁላል ነው! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "አስተያየት አክል"
+   },
+   "sharing_txt": {
+      "message": "ስሚሌተር ለሞባይልና ታብሌት ላይ ሣይት ሙከራ ለማድረግ"
+   },
+   "shortcut_real_simulation": {
+      "message": "መሳሪያ ላይ ምልከታ ጀምር / አቁም"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "ይህ ብቻ ምስል ነው። የእርስዎን የግርማ ቁልፍ ይጠቀሙ።"
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 አንድ ገፅ በሌላ ገፅ ውስጥ እንዲታይ አይፈቅድም፡፡ ስለዚህ ድህረ ገጹ በFirefox ላይ ማስመሰል አይቻልም።"
+   },
+   "simulator_header_info": {
+      "message": "ይህ ብቻ ምስል ነው። አገናኝ ለማለው የChrome መስመር ይጠቀሙ።"
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> ታብሌቶች"
+   },
+   "try_it": {
+      "message": "አሁን ሞክር"
+   },
+   "update_4_14_5_description": {
+      "message": "የእንግድ እንግድ መግለጫና ጥራት በጣም ተሻሽሏል።"
+   },
+   "update_4_14_5_title": {
+      "message": "የተሻሻለ እንግድ"
+   },
+   "update_4_15_0_description": {
+      "message": "በስማርትፎኖችና ታብሌቶች ላይ የንክኪ ሸብላይን አንቃ።"
+   },
+   "update_4_15_0_title": {
+      "message": "የንክኪ ሸብላይ"
+   },
+   "update_4_15_5_description": {
+      "message": "በአካባቢ ፋይሎች ላይ ሙሉ ገጽ እንግድ እንግድ እና በiOS 26 ላይ የእይታ ማዕከል አስተካክሎች (vh, dhv, lvh, svh)።"
+   },
+   "update_4_15_5_title": {
+      "message": "አስተካክሎች"
+   },
+   "update_4_16_0_description": {
+      "message": "አሁን የራስዎን የተለየ መሳሪያዎች በተወሰነ ልክ ማክል ይችላሉ።"
+   },
+   "update_4_16_0_title": {
+      "message": "የተለየ መሳሪያዎች"
+   },
+   "update_4_17_0_description": {
+      "message": "በተመሳሳይ ጊዜ በአንድ አንኳኳ ውስጥ የተለያዩ መሳሪያዎችን ነጻጽር። ጠቅ፣ ሸብላይ እና ቁልፍ ተዛማጅ ናቸው።"
+   },
+   "update_4_17_0_title": {
+      "message": "የመሳሪያ ነጻጽር"
+   },
+   "update_4_19_0_description": {
+      "message": "3 የGoogle Pixel 10 ሞዴሎች፣ Motorola Razr 70 Ultra፣ ኢንፊኒክስ Hot 70 እና Samsung Galaxy A17።"
+   },
+   "update_4_19_0_title": {
+      "message": "6 አዲስ የአንድሮይድ መሳሪያዎች"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max እና እንቅስቃሴ ያለው iPhone Duo, በተንቀሳቃሽ እና በተዘረጋ ስርዓት ይገኛሉ።"
+   },
+   "update_4_21_0_title": {
+      "message": "አዲስ 4 iPhones"
+   },
+   "update_4_22_0_description": {
+      "message": "ድህረ ገጽዎን በክላውድ ላይ የተሰራ የiOS ወይም የAndroid መሣሪያ ላይ ይከፍቱ እና በቀጥታ ከትምቢትዎ ይቆጣጠሩ።"
+   },
+   "update_4_22_0_title": {
+      "message": "Live device ን ያግኙ"
+   },
+   "update_4_23_0_description": {
+      "message": "በቅንብሮች ውስጥ የሲሙሌተሩን ዳራ በመረጡት ምስል ያብጁ።"
+   },
+   "update_4_23_0_title": {
+      "message": "የዳራ ምስል"
+   },
+   "update_4_24_0_description": {
+      "message": "አዲስ: Google Pixel 11 Pro እና Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (ተጠቅልላ እና የተከፈተ), HP OmniBook 5 14\", ዴል ማያ ኤ2222H 22\" እና ሳምሰንግ ተ ፍሬም 65\" ቲቪ።\n\nአሁን ነፃ: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 እና S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "አዲስ 8 መሳሪያዎች እና 8 ነፃ"
+   },
+   "update_4_25_0_description": {
+      "message": "የእርምጃ እይታ አስተካካይ አሁን ነፃ ነው፡ እርምጃ እይታዎችዎን በቀስት፣ ጽሑፍ እና ቅርጾች ማስተካከል እና ማስወጣት ይችላሉ። እርምጃ እይታዎችዎን በአንድ ጠቅ ማካፈል ይችላሉ።"
+   },
+   "update_4_25_0_title": {
+      "message": "አዲስ እርምጃ እይታ አስተካካይ እና አጋራ አገናኞች"
+   },
+   "update_4_26_0_description": {
+      "message": "እርስዎ እንደሚፈልጉት በአስተካካይ ውስጥ እንዲያቀርቡ ይችላሉ። ኮምፒዩተሮች አሁን የራሳቸውን ምድብ አላቸው እና ማክስ የmacOS 27 Safari አሞሌን ያሳያሉ።\n\nአዲስ: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" እና iPad A16 11\"።\n\nአሁን በነፃ: Dell Latitude 3420 14\" እና Samsung Galaxy A17።"
+   },
+   "update_4_26_0_title": {
+      "message": "እንቅስቃሴ የምስል እና 9 አዲስ መሳሪያዎች"
+   },
+   "update_4_27_0_description": {
+      "message": "ኢፎን 15 እስከ 18 የሚሆኑ አይፖኖች iOS 27 እና 17 የሚሆኑ አንድሮይድ መሣሪያዎች Android 17 እንደሚያሳዩ አዲሱን የሁኔታ አሞሌ ጋር ይመለከታሉ። ሁሉም አይፓድ አሁን የiPadOS 27 የሳፋሪ አሞሌን ያሳያሉ።\n\nበሁኔታ አሞሌ ውስጥ አዶችን እና የሞባይል ኔትወርክ ስም (5G, LTE, 4G…) ይምረጡ በማስተካከያ > መሣሪያ > ማስተካከያ (PRO) ውስጥ።"
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 እና የሁኔታ አሞሌ ማስተካከያ"
+   },
+   "update_4_28_0_description": {
+      "message": "በመሳሪያ ምናሌ ውስጥ በኦኤስ፣ በምልክት፣ በአመት እና በማያ መጠን የሚሰጡ አዲስ የፍለጋ መስክ እና ማጣሪያዎች።\n\nየ iOS 27 ኪቦርዶች ወደ መስክ አይነት (ኢሜል፣ ቁጥር፣ URL…) ይላላሉ። የቪዲዮ መዝገቦች አሁን የጣቢያ ድምጽን ይጨምራሉ።\n\nእና የ Apple HomeView ታክሏል።"
+   },
+   "update_4_28_0_title": {
+      "message": "የመሳሪያ ማጣሪያዎች፣ የ iOS 27 ኪቦርዶች እና አዲስ የ HomeView መሳሪያ"
+   },
+   "update_4_29_0_description": {
+      "message": "የተሰላለለ መሣሪያ ቋንቋን ይምረጡ፡፡ የተፈተለው ጣቢያ ይቀበላል፣ እና በአረብኛ ወይም በእብራይስጥ ለሚሆኑ በቀኝ ወደ ግራ ይለዋዋጣል።\n\nከፖርትሬት ወደ ሳይላንድ ያልተመለሰ ገፅ ይሻገሩ።\n\nአዲስ መሣሪያዎች፡ iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a እና ThinkPad P14s Gen 6።"
+   },
+   "update_4_29_0_title": {
+      "message": "የመሣሪያ ቋንቋ እና አፈጣጣሪ ዝዛት"
+   },
+   "update_4_30_0_description": {
+      "message": "በiOS 26/27 ላይ ማሳያው አሁን ከእውነተኛ iPhone ጋር እንዲመሳሰል ተስተካክሏል፦ viewport፣ vh አሃዶች፣ safe-area እና የSafari አሞሌ በLiquid Glass። PWAዎች በiPhone ላይ እንደሚከፈቱት ይከፈታሉ (black-translucent፣ fullscreen፣ minimal-ui)።\n\nየተሞከሩት ድረ-ገጾች ብሩህ ወይም ጨለማ ገጽታ አሁን የቅጥያውን ገጽታ ይከተላል።"
+   },
+   "update_4_30_0_title": {
+      "message": "ይበልጥ ትክክለኛ Safari iOS 26/27 እና ሌሎች ጥገናዎች"
+   },
+   "update_tag_feature": {
+      "message": "ባህሪ"
+   },
+   "update_tag_fix": {
+      "message": "አስተካክል"
+   },
+   "update_tag_improvement": {
+      "message": "ማሻሻያ"
+   },
+   "update_tag_new": {
+      "message": "አዲስ"
+   },
+   "windows_taskbar_search": {
+      "message": "ፍለጋ"
+   }
+}

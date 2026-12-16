@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> טלפונים אנדרואיד"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> טלפונים אפל"
+   },
+   "button_feedback": {
+      "message": "הוסף דירוג"
+   },
+   "button_message": {
+      "message": "שלח לנו הודעה"
+   },
+   "close": {
+      "message": "סגור"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> מחשבים"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "שם המכשיר"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, וכו'."
+   },
+   "contact_title": {
+      "message": "המכשיר שאתה מחפש אינו ברשימה? ספר לנו!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "הפעל תצוגה ניידת בכרטיסייה זו"
+   },
+   "copied": {
+      "message": "הועתק"
+   },
+   "custom_device_add": {
+      "message": "הוסף מכשיר מותאם אישית"
+   },
+   "custom_device_dpr": {
+      "message": "יחס פיקסלים של המכשיר"
+   },
+   "custom_device_error_name": {
+      "message": "שם המכשיר הוא חובה."
+   },
+   "custom_device_error_os": {
+      "message": "מערכת ההפעלה היא חובה."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent הוא חובה."
+   },
+   "custom_device_error_viewport": {
+      "message": "רוחב וגובה התצוגה חייבים להיות בין 10 ל-4096."
+   },
+   "custom_device_height": {
+      "message": "גובה תצוגה (px)"
+   },
+   "custom_device_less": {
+      "message": "פחות הגדרות"
+   },
+   "custom_device_more": {
+      "message": "עוד הגדרות"
+   },
+   "custom_device_name": {
+      "message": "שם המכשיר"
+   },
+   "custom_device_network": {
+      "message": "רשת"
+   },
+   "custom_device_os_name": {
+      "message": "מערכת הפעלה"
+   },
+   "custom_device_os_version": {
+      "message": "גרסת מערכת הפעלה"
+   },
+   "custom_device_submit": {
+      "message": "הוסף"
+   },
+   "custom_device_title": {
+      "message": "הוסף מכשיר מותאם אישית"
+   },
+   "custom_device_ua": {
+      "message": "מחרוזת user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "User agent מותאם אישית"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "רוחב תצוגה (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "לא ניתן היה לטעון את התצוגה של המכשיר. ייתכן שזה נובע מחוסם פרסומות או ממדיניות האבטחה של החברה שלך. הסימולטור נשאר שמיש לחלוטין, רק ההדמיה אינה מוצגת."
+   },
+   "device_mockup_blocked_title": {
+      "message": "הדמיית המכשיר אינה זמינה"
+   },
+   "device_variant_folded": {
+      "message": "מקופל"
+   },
+   "device_variant_unfolded": {
+      "message": "פתוח"
+   },
+   "dimensions": {
+      "message": "ממדים"
+   },
+   "error": {
+      "message": "שגיאה"
+   },
+   "error_contact": {
+      "message": "{אנא צור קשר} אם הבעיה נמשכת."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Extension Chrome gratuite pour tester et prévisualiser vos sites sur plus de 100 appareils"
+   },
+   "extName": {
+      "message": "סימולטור טלפון נייד - בדיקת אתר רספונסיבי"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "אל תענה"
+   },
+   "feedback_company_type": {
+      "message": "מהו סוג החברה שלך?"
+   },
+   "feedback_company_type_agency": {
+      "message": "עסק קטן (10-49 עובדים)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "עצמאי"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "עסק גדול מאוד / קבוצה (5000+ עובדים)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "עסק קטן (1-9 עובדים)"
+   },
+   "feedback_company_type_pme": {
+      "message": "עסק גדול (250-4999 עובדים)"
+   },
+   "feedback_company_type_startup": {
+      "message": "עסק בינוני (50-249 עובדים)"
+   },
+   "feedback_error_required": {
+      "message": "כל השדות ריקים 🤔"
+   },
+   "feedback_frequency": {
+      "message": "באיזו תדירות אתה משתמש בתוסף זה?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "מדי פעם"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "מספר פעמים בשבוע"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "יומי"
+   },
+   "feedback_frequency_rare": {
+      "message": "נדיר"
+   },
+   "feedback_improvements": {
+      "message": "אילו שיפורים היית רוצה לראות?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "רעיון, חיכוך, חוסר..."
+   },
+   "feedback_profession": {
+      "message": "מהו המחלקה המקצועית שלך?"
+   },
+   "feedback_profession_designer": {
+      "message": "עיצוב"
+   },
+   "feedback_profession_developer": {
+      "message": "פיתוח"
+   },
+   "feedback_profession_marketing": {
+      "message": "שיווק"
+   },
+   "feedback_profession_other": {
+      "message": "אחר"
+   },
+   "feedback_profession_product": {
+      "message": "ניהול מוצר"
+   },
+   "feedback_profession_qa": {
+      "message": "בדיקות / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "מכירות"
+   },
+   "feedback_submit": {
+      "message": "שלח"
+   },
+   "feedback_submitted": {
+      "message": "תודה רבה על המשוב שלך 🤗"
+   },
+   "feedback_title": {
+      "message": "עזור לנו להפוך את Mobile FIRST לעוד יותר שימושי עבורך 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "בדיקת האתר שלי, ביצוע הדגמות ללקוחות..."
+   },
+   "feedback_use_cases": {
+      "message": "למה אתה משתמש ב-Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "קבל את גרסת PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "עדכונים אחרונים"
+   },
+   "link": {
+      "message": "קישור"
+   },
+   "logout_modale_button": {
+      "message": "התחבר"
+   },
+   "logout_modale_message": {
+      "message": "מכשיר זה אינו חלק מהמכשירים המורשים שלך יותר. אם הסרת גישה זו באופן ידני, יש להתחבר מחדש."
+   },
+   "logout_modale_message2": {
+      "message": "מטעמי אבטחה, נותקת אוטומטית מחשבונך. אך תוכל להתחבר מחדש על ידי לחיצה על הכפתור למטה."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ רוצה לשתף את המנוי שלך? כדי לאשר אנשים נוספים, פשוט הוסף אותם מהקטע \"משתמשים\" בחשבונך."
+   },
+   "logout_modale_title": {
+      "message": "נותקת אוטומטית ממכשיר זה"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "מכשירים גלויים בכרטיסייה"
+   },
+   "menu_add_window": {
+      "message": "הוסף חלון"
+   },
+   "menu_change_device": {
+      "message": "שנה מכשיר או השווה"
+   },
+   "menu_close_alone": {
+      "message": "השבת את הסימולטור"
+   },
+   "menu_close_window": {
+      "message": "סגור חלון זה"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> המכשיר שאתה מחפש אינו ברשימה? ספר לנו!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;המכשירים המותאמים אישית שלי"
+   },
+   "menu_custom_devices_banner": {
+      "message": "הוסף את המכשירים המותאמים אישית שלך!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "השבת מצב השוואה"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "הפעל מצב השוואה"
+   },
+   "menu_extensions": {
+      "message": "גלה את התוספים האחרים שלנו ל-Chrome"
+   },
+   "menu_faq_all": {
+      "message": "ראה את כל השאלות הנפוצות"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "איך לזהות שהאתר שלי מוצג בסימולטור?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "כיצד להפעיל את הסימולטור בגלישה פרטית?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "איך לשלב תמונה במסגרת של מכשיר?"
+   },
+   "menu_faq_scroll": {
+      "message": "לא ניתן לגלול בסימולטור"
+   },
+   "menu_faq_shortcut": {
+      "message": "כיצד להגדיר קיצורי מקלדת?"
+   },
+   "menu_faq_subscription": {
+      "message": "מדוע המנוי שלי לא עובד?"
+   },
+   "menu_faq_title": {
+      "message": "שאלות נפוצות"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> מועדפים"
+   },
+   "menu_filter_brand": {
+      "message": "מותג"
+   },
+   "menu_filter_clear": {
+      "message": "נקה"
+   },
+   "menu_filter_no_result": {
+      "message": "אין מכשירים התואמים למסננים אלה."
+   },
+   "menu_filter_os": {
+      "message": "מערכת הפעלה"
+   },
+   "menu_filter_reset": {
+      "message": "איפוס"
+   },
+   "menu_filter_screen": {
+      "message": "מסך"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "מחשב שולחני"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "נייד"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "טאבלט"
+   },
+   "menu_filter_selected": {
+      "message": "$1 נבחר(ו)"
+   },
+   "menu_filter_year": {
+      "message": "שנה"
+   },
+   "menu_info_device": {
+      "message": "מאפיינים ומוקאפ של מכשיר זה"
+   },
+   "menu_info_device_features": {
+      "message": "מאפיינים (רזולוציית תצוגה, וכו')"
+   },
+   "menu_info_device_mockup": {
+      "message": "מוקאפ חינמי ב-PNG שקוף"
+   },
+   "menu_real_simulation_off": {
+      "message": "חזור לסימולציה מקומית"
+   },
+   "menu_real_simulation_on": {
+      "message": "הפעל על מכשיר אמיתי"
+   },
+   "menu_report": {
+      "message": "דווח על באג"
+   },
+   "menu_rotate": {
+      "message": "שנה כיוון"
+   },
+   "menu_screencast": {
+      "message": "להקליט וידאו של המסך"
+   },
+   "menu_screenshot": {
+      "message": "לצלם צילום מסך"
+   },
+   "menu_search_placeholder": {
+      "message": "שם, רזולוציה, מערכת הפעלה…"
+   },
+   "menu_search_title": {
+      "message": "חיפוש"
+   },
+   "menu_send_improvement": {
+      "message": "הצע שיפור"
+   },
+   "menu_send_message": {
+      "message": "מרכז עזרה"
+   },
+   "menu_settings": {
+      "message": "הגדרות"
+   },
+   "menu_share": {
+      "message": "שתף עם עמית, חבר,..."
+   },
+   "menu_vote_feature": {
+      "message": "הצביעו עבור הפונקציות שאתם רוצים"
+   },
+   "menu_zoom": {
+      "message": "זום במכשיר"
+   },
+   "modale_bug_contact": {
+      "message": "יש לך באג או רעיון לשיפור? {צרו איתנו קשר}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "עוד הגדרות"
+   },
+   "new_comparison_feature_h1": {
+      "message": "גלה עכשיו את תכונת ההשוואה החדשה של מספר מכשירים!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "השווה את התצוגה בו זמנית של מספר מכשירים באותו חלון. גלילה, לחיצות, מקלדת מסונכרנים."
+   },
+   "new_video_feature_h1": {
+      "message": "גלה עכשיו את הפונקציה החדשה של לכידת וידאו!"
+   },
+   "new_video_feature_h2": {
+      "message": "הקלט עם איכות טובה יותר, עם אפשרויות חדשות ועם רקע שקוף"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>עדכון v4.14.5\u003C/strong>שיפור משמעותי של \u003Cstrong>הרזולוציה והאיכות\u003C/strong> של צילומי המסך \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>עדכון v4.15.0\u003C/strong>הפעלת \u003Cstrong>גלילת מגע\u003C/strong> עבור סמארטפונים וטאבלטים \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>עדכון גרסה v4.15.0\u003C/strong>הפעלת \u003Cstrong>גלילה במגע\u003C/strong> עבור סמארטפונים וטאבלטים."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>עדכון גרסה v4.15.5\u003C/strong>\u003Cul>\u003Cli>תיקון עבור צילומי מסך של עמוד שלם על \u003Cstrong>קבצים מקומיים\u003C/strong>.\u003C/li>\u003Cli>תיקון עבור יחידות vh, dhv, lvh, svh על \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>עדכון v4.16.0\u003C/strong>הוספת אפשרות ליצור מכשירים מותאמים אישית \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>עדכון גרסה v4.17.0\u003C/strong>הוספת תכונת השוואת מספר מכשירים בו זמנית! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>ברוך הבא ל-Mobile FIRST 👋\u003C/strong>סמל בלחיצה אחת טלפונים, טאבלטים ומחשבים כדי לבדוק ולראות בקלות את האתרים שלך.\u003Cbr>\u003Cbr>\u003Cstrong>התפריט נמצא מימין ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "אופציונלי"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "התקן"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "תוסף זה מאפשר לך ללכוד כל צבע על המסך."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "בוחר צבעים"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "זהה בלחיצה אחת את הגופן המשמש בכל טקסט בדף אינטרנט."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "מאתר גופנים"
+   },
+   "other_extensions_h1": {
+      "message": "גלה את התוספים החדשים והחינמיים שלנו"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> מיוחדים"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "הפעל את האפשרות"
+   },
+   "popup_activate_local_files_info": {
+      "message": "סימולטור זה אינו ניתן להפעלה כברירת מחדל על קבצים מקומיים (file:///) אך ניתן להפעיל את האפשרות ידנית בהגדרות של Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "סימולטור זה לא יכול להיות מופעל כברירת מחדל על קבצים מקומיים (file:///) אך ניתן לאפשר גישה לקבצים מקומיים בהגדרות התוסף ב-Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "הסימולטור אינו ניתן להפעלה בדף המקורי של הדפדפן שלך. נסה בכרטיסייה אחרת או גלוש לאתר ואז הפעל מחדש."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "כל הגדרות הווידאו"
+   },
+   "pro_modale_avantage_2": {
+      "message": "השוואת מכשירים מרובים"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "מחויב שנתי"
+   },
+   "pro_modale_button": {
+      "message": "אני נרשם"
+   },
+   "pro_modale_from": {
+      "message": "החל מ"
+   },
+   "pro_modale_h1": {
+      "message": "הפוך ל-PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "הסר את הפרסומות"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "המר את צילומי הווידאו שלך לפורמטים GIF ו-MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "סמל את כל המכשירים"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "ערוך את הצילומים שלך"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "השווה יותר משני מכשירים בו זמנית"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "בדוק את האתר שלך על מכשיר אמיתי, מהענן"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "בטל את נעילת כל הגדרות ההקלטה של הווידאו"
+   },
+   "pro_modale_h1_settings": {
+      "message": "בטל את נעילת כל ההגדרות"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "הקלט סרטונים ללא הגבלה"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "צלם צילומי מסך ללא הגבלה"
+   },
+   "pro_modale_h2": {
+      "message": "הפוך ל-PRO ותרום באופן פעיל לפיתוח של תוסף זה על ידי תמיכה במפתח שלו."
+   },
+   "pro_modale_link_1": {
+      "message": "או"
+   },
+   "pro_modale_link_2": {
+      "message": "אני מתחבר"
+   },
+   "pro_modale_link_3": {
+      "message": "לחשבון המנוי שלי"
+   },
+   "pro_modale_recurring_month": {
+      "message": "חודש"
+   },
+   "pro_modale_savings": {
+      "message": "חסוך"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "שנתי"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "חודשי"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "לאחר 7 ימי הניסיון החינמיים שלך"
+   },
+   "pro_modale_trial_button": {
+      "message": "התחל את הניסיון החינמי שלי ל-7 ימים"
+   },
+   "pro_modale_trial_h1": {
+      "message": "נסה את גרסת PRO בחינם למשך 7 ימים"
+   },
+   "pro_modale_trial_note": {
+      "message": "אין צורך לשלם היום · ללא התחייבות, ניתן לבטל בכל עת"
+   },
+   "pro_modale_trial_then": {
+      "message": "לאחר מכן"
+   },
+   "pro_modale_trial_today": {
+      "message": "היום"
+   },
+   "real_simulation_baseline": {
+      "message": "עצב על הסימולטור, סיים על Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "הוסף כרטיס"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "אישור התשלום לא הצליח. לא נגבה סכום כלשהו."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "בטל"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "התשלום בוטל. לא נגבה סכום כלשהו."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "כרטיס אשראי"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "שנה"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "סגור"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "רכישת דקות אינה זמינה במטבע החשבון שלך. צור קשר איתנו."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "התשלום נדחה על ידי הבנק שלך. לא נגבה סכום כלשהו."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "התשלום נדחה על ידי PayPal. לא נגבה שום סכום."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "לא ניתן היה לבצע את התשלום. נסה שוב בעוד רגע."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "תשלום כבר נמצא בתהליך אישור. סיים אותו או המתן מספר דקות."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "צפה בחשבונית"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "חשבונית מונפקת עבור כל רכישה."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "אין כרטיס אשראי שמור בחשבונך."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "רכישת דקות זמינה רק למנויים פעילים."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "שלם $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "שלם $1 עם PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "אמצעי תשלום"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "התשלום שלך נמצא בתהליך: הדקות יתווספו לאחר אישורו."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "נסה שוב"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "הבנק שלך עשוי לבקש לאשר את התשלום בלשונית חדשה."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "סכום ביניים (לפני מע״מ)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 דקות נוספו לחשבונך."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "מע״מ ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "הדקות בחשבונך מנוהלות על ידי המנהל שלה. צור קשר כדי לטעון אותן מחדש:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "הדקות בחשבונך מנוהלות על ידי המנהל שלה. צור קשר כדי לטעון אותן מחדש."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "קנה $1 דקות"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "סה״כ (כולל מע״מ)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 לדקה"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "שנה את כרטיס התשלום שלי"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "ללא מנוי, תקף ל-$1 חודשים"
+   },
+   "real_simulation_contact": {
+      "message": "צור קשר"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "צור קשר עם מנהל הצוות שלך לקבלת דקות נוספות."
+   },
+   "real_simulation_contact_us": {
+      "message": "צור קשר"
+   },
+   "real_simulation_continue_tests": {
+      "message": "המשך את הבדיקות שלך"
+   },
+   "real_simulation_device_compatible": {
+      "message": "תואם ל-Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "מכשיר זה אינו זמין בסימולציה אמיתית."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "ראה מכשירים תואמים"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 מכשירים מהסימולטור יכולים להיות מופעלים בסימולציה אמיתית. האחרים נשארים זמינים בסימולציה מקומית."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "מכשירים תואמים"
+   },
+   "real_simulation_disabled": {
+      "message": "הסימולציה על מכשיר אמיתי מושבתת זמנית. אנו עובדים על להחזיר אותה בהקדם האפשרי, תודה על הסבלנות."
+   },
+   "real_simulation_error": {
+      "message": "המכשיר האמיתי אינו נגיש. בדוק את החיבור שלך ונסה שוב."
+   },
+   "real_simulation_geolocation": {
+      "message": "מיקום"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "הסשן במכשיר אמיתי הופסק לאחר $1 של חוסר פעילות."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "כיבוי אוטומטי לאחר חוסר פעילות"
+   },
+   "real_simulation_language": {
+      "message": "שפה"
+   },
+   "real_simulation_learn_more": {
+      "message": "למד עוד"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "התוכנית הישנה שלך בתשלום אינה כוללת סימולציה על מכשיר אמיתי. כדי ליהנות מתכונה זו, עבור לאחת מהתוכניות החדשות שלנו."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "עבור לתוכניות החדשות"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "שדרג את המנוי שלי"
+   },
+   "real_simulation_local_help": {
+      "message": "איך ליצור מנהרה?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "הזן כתובת ציבורית, לא כתובת מקומית."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "אתר זה פועל על שרת מקומי: בעת ההפעלה, תתבקש לחשוף אותו לאינטרנט דרך מנהרה (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "הפעל דרך מנהרה זו"
+   },
+   "real_simulation_local_text": {
+      "message": "חשוף אותו עם מנהרה, למשל עם הפקודה למטה, ואז הדבק את הכתובת הציבורית שהתקבלה."
+   },
+   "real_simulation_local_title": {
+      "message": "אתר זה פועל על שרת מקומי, שהמכשיר האמיתי לא יכול להתחבר אליו."
+   },
+   "real_simulation_local_url": {
+      "message": "הסימולציה האמיתית דורשת דף אינטרנט ב-http(s). היא לא פועלת על קבצים מקומיים."
+   },
+   "real_simulation_location_apply": {
+      "message": "החל מיקום"
+   },
+   "real_simulation_location_cancel": {
+      "message": "בטל"
+   },
+   "real_simulation_location_change": {
+      "message": "שנה מיקום GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "עבור לקואורדינטות"
+   },
+   "real_simulation_location_custom": {
+      "message": "מיקום מותאם אישית"
+   },
+   "real_simulation_location_default": {
+      "message": "פריז"
+   },
+   "real_simulation_location_hint": {
+      "message": "לחץ או גרור את הסיכה"
+   },
+   "real_simulation_location_latitude": {
+      "message": "קו רוחב"
+   },
+   "real_simulation_location_longitude": {
+      "message": "קו אורך"
+   },
+   "real_simulation_location_no_result": {
+      "message": "לא נמצא מקום."
+   },
+   "real_simulation_location_recenter": {
+      "message": "מרכז מחדש על הנקודה"
+   },
+   "real_simulation_location_recents": {
+      "message": "אחרונים"
+   },
+   "real_simulation_location_resolving": {
+      "message": "זיהוי מיקום…"
+   },
+   "real_simulation_location_results": {
+      "message": "תוצאות"
+   },
+   "real_simulation_location_search": {
+      "message": "כתובת, עיר או קואורדינטות"
+   },
+   "real_simulation_location_search_error": {
+      "message": "החיפוש אינו זמין כרגע. ניתן למקם את הסיכה על המפה."
+   },
+   "real_simulation_location_selected": {
+      "message": "נקודה נבחרה"
+   },
+   "real_simulation_location_title": {
+      "message": "מיקום GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "התקרב"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "התרחק"
+   },
+   "real_simulation_login_required": {
+      "message": "התחבר לחשבון Mobile FIRST שלך כדי להפעיל את האתר שלך על מכשיר אמיתי."
+   },
+   "real_simulation_max_duration": {
+      "message": "הסשן על מכשיר אמיתי הגיע למשך הזמן המקסימלי. הפעל מחדש אחד כדי להמשיך בבדיקות שלך."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 דקות Live Device / חודש"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "כלולות כבר מ-Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ כל התכונות PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(מכשירים, הגדרות,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "ראה את הרשימה"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "מה-iPhone האחרונים ועד ל-Android הנפוצים ביותר."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 מכשירים מוכנים תוך שניות."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "שדות טופס מקוריים, מקלדת מערכת ומיקום GPS מותאם אישית."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "כל התכונות של מערכת הפעלה ניידת אמיתית"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit ו-Chrome Android מקוריים, לזיהוי כל בעיית תצוגה."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "מנוע הרינדור האמיתי."
+   },
+   "real_simulation_modale_from": {
+      "message": "החל מ"
+   },
+   "real_simulation_modale_h1": {
+      "message": "עצב על הסימולטור, סיים בתנאים אמיתיים"
+   },
+   "real_simulation_modale_h2": {
+      "message": "הסימולטור נשאר הכלי האידיאלי לעיצוב ואיטרציה מהירה על כל פורמטי המסך.\u003Cbr>בזמן האימות, Live device יכול לקחת את המושכות עם מכשיר iOS או Android המתארח בענן ומופעל ישירות מהכרטיסייה שלך."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "בשידור חי"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "התחבר"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "כבר מנוי?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "ראה תוכניות אחרות"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ חודש"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 דקות\u003C/strong> / חודש כלולות בתוכנית שלך \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "ראה את התוכניות"
+   },
+   "real_simulation_more_minutes": {
+      "message": "צריך יותר דקות?"
+   },
+   "real_simulation_or": {
+      "message": "או"
+   },
+   "real_simulation_os_version": {
+      "message": "גרסה $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "עדכן את התשלום"
+   },
+   "real_simulation_past_due_note": {
+      "message": "התשלום האחרון של המנוי שלך נכשל. עדכן את אמצעי התשלום שלך כדי להחזיר את דקות הסימולציה שלך על מכשיר אמיתי."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "התשלום האחרון של המנוי של הצוות שלך נכשל. דקות הסימולציה שלך על מכשיר אמיתי יחזרו ברגע שהמנהל שלו יסדיר זאת."
+   },
+   "real_simulation_past_due_title": {
+      "message": "תשלום בהמתנה"
+   },
+   "real_simulation_pro_only": {
+      "message": "הסימולציה על מכשיר אמיתי שמורה לתוכניות בתשלום שלנו."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "ניצלת את $1 הדקות הזמינות"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "ניצלת את כל הדקות שלך על מכשיר אמיתי לחודש זה. הסימולציה המקומית נשארת זמינה."
+   },
+   "real_simulation_quota_reset": {
+      "message": "איפוס מגבלות השימוש ב-\u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 דקות נותרו החודש"
+   },
+   "real_simulation_retry": {
+      "message": "נסה שוב"
+   },
+   "real_simulation_session_ended": {
+      "message": "הסשן על מכשיר אמיתי הסתיים לאחר תקופת חוסר פעילות."
+   },
+   "real_simulation_session_revoked": {
+      "message": "הסשן על מכשיר אמיתי הופסק כי הוא היה פתוח בכמה מקומות בו זמנית."
+   },
+   "real_simulation_start": {
+      "message": "הפעל את הסימולטור בענן"
+   },
+   "real_simulation_starting": {
+      "message": "מתחבר למכשיר אמיתי…"
+   },
+   "real_simulation_title": {
+      "message": "סימולציית Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "הסימולציה על מכשיר אמיתי אינה זמינה במהלך תקופת הניסיון. הדקות שלך יהיו זמינות מתחילת המנוי שלך."
+   },
+   "real_simulation_trial_title": {
+      "message": "לא כלול במהלך הניסיון"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "העתק"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "תיעוד Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "הבנתי"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "הורדות"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "המנהרות המהירות של Cloudflare אינן דורשות הרשמה. הכתובת משתנה בכל הפעלה והן מיועדות לבדיקה בלבד, לא לייצור."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "חינם וללא חשבון."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "פקודה עבור Debian / Ubuntu (x86_64). הפצות אחרות:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "המכשיר האמיתי פועל בענן: הוא לא רואה את המחשב שלך. מנהרה נותנת לשרת המקומי שלך כתובת ציבורית זמנית, לזמן הבדיקות שלך."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "בדוק אתר מקומי על מכשיר אמיתי"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "אם הדף חסום, אפשר את כתובת המנהרה"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "שרתי פיתוח מסרבים לשמות מארחים לא מוכרים. עם Vite, הוסף ב-vite.config; עם webpack-dev-server, השתמש ב-allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "התקן cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "העתק את כתובת המנהרה למסוף"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "לאחר מספר שניות, יופיע מסגרת \"\u003Cem>Your quick Tunnel has been created!\u003C/em>\". העתק את הכתובת שהיא מכילה, ב-\u003Cstrong>https://…trycloudflare.com\u003C/strong>, והדבק אותה בשדה של המכשיר."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "הפעל את המנהרה לשרת המקומי שלך"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "הכתובת עשויה לקחת עד דקה להגיב לאחר יצירתה: אם המכשיר מציג שגיאה, המתן ונסה שוב."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "השורות הרבות \u003Ccode>INF\u003C/code> מסביב הן נורמליות: אלו הן מידע טכני, אתה יכול להתעלם מהן."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "השאר את המסוף פתוח במהלך הבדיקות שלך: המנהרה נעצרת כשאתה סוגר אותו או לוחץ על \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. כתובת חדשה נוצרת בכל הפעלה."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "שדרג לתוכנית עליונה"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 לדקה במקום $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /חודש"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 דקות/חודש"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "דקות מתחדשות כל חודש"
+   },
+   "real_simulation_usage": {
+      "message": "שימוש"
+   },
+   "real_simulation_usage_detail": {
+      "message": "ניצלת $1 דקות מתוך $2 דקות בתוכנית $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "לא ניתן לאחזר את השימוש שלך."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "איך היית מדרג את התוסף הזה?"
+   },
+   "review_note_feedback": {
+      "message": "תודה על המשוב שלך, אל תהסס לשלוח לנו הודעה כדי שנוכל לשפר את התוסף הזה."
+   },
+   "review_note_store": {
+      "message": "תודה על המשוב שלך, אל תהסס להוסיף דירוג בעמוד התוסף. אני אהיה אסיר תודה מאוד 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "הרשאת גישה למצלמה נדחתה."
+   },
+   "screencast_camera_resize": {
+      "message": "גרור כדי לשנות גודל"
+   },
+   "screencast_error": {
+      "message": "אירעה שגיאה במהלך ההקלטה. {לחץ כאן} לפתרון עוקף."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "הגרסה של Chrome שלך ישנה מדי עבור פונקציה זו. אנא עדכן את Chrome לגרסה מעל 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "אנא שתף את החלון הנוכחי (ולא את כל המסך) כדי שההקלטה תהיה ממוקדת כראוי."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "הגעת למגבלה של {n} סרטונים ליום."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "הרשאת גישה למיקרופון נדחתה."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "הקלטות וידאו מוגבלות ל-5 דקות בגרסה החינמית."
+   },
+   "screencast_modale_converting": {
+      "message": "ממיר… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "תואם בכל מקום, אך איכות נמוכה יותר (עם שקיפות אם האפשרות מופעלת)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "תאימות טובה יותר עם PowerPoint, אך ללא שקיפות"
+   },
+   "screencast_modale_download_webm": {
+      "message": "הורד בפורמט ברירת המחדל WEBM (עם שקיפות אם האפשרות מופעלת)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "הזמן המרבי של GIF הוא 60 שניות. מעבר לכך הקובץ יהיה גדול מדי."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "טיפ: כדי להמיר ל-MP4 מהר יותר, בטל את האפשרות 'רקע שקוף' לפני ההקלטה."
+   },
+   "screencast_modale_resolution": {
+      "message": "רזולוציה"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "מותאם אישית (רוחב בפיקסלים)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "מקורי"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "סרטון זה כבד מדי לשיתוף (מקסימום 200 מגה-בייט)."
+   },
+   "screencast_modale_share_help": {
+      "message": "צור קישור לסרטון זה עבור לקוח או הצוות שלך"
+   },
+   "screencast_modale_share_login": {
+      "message": "צור קישור לסרטון זה עבור לקוח או הצוות שלך. חשבון Mobile FIRST חינמי מספיק."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Raccourcissez-la avec le bouton Editer pour pouvoir la partager."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "מעלה… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "החל"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "ביטול"
+   },
+   "screencast_modale_trim_help": {
+      "message": "חתוך את תחילת או סוף הסרטון לפני הייצוא"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "חותך… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "איכות הווידאו משפיעה על קצב הסיביות, ה-fps והרזולוציה של ההקלטה. ככל שהאיכות גבוהה יותר, כך הקובץ יהיה גדול יותר."
+   },
+   "screencast_start_recording": {
+      "message": "התחל הקלטה"
+   },
+   "screencast_tooltip_device": {
+      "message": "לכידת וידאו של המכשיר בלבד"
+   },
+   "screencast_tooltip_tab": {
+      "message": "לכידת וידאו של הכרטיסייה עם המכשיר"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "צור צילום מסך"
+   },
+   "screenshot_editor_arrow": {
+      "message": "צייר חץ"
+   },
+   "screenshot_editor_blur": {
+      "message": "טשטש אזור"
+   },
+   "screenshot_editor_bold": {
+      "message": "מודגש"
+   },
+   "screenshot_editor_clear": {
+      "message": "נקה הכל"
+   },
+   "screenshot_editor_close": {
+      "message": "סגור את העורך"
+   },
+   "screenshot_editor_color": {
+      "message": "צבע הקו"
+   },
+   "screenshot_editor_crop": {
+      "message": "לחתוך"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "להחיל"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "בטל חיתוך"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "אפס חיתוך"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "צבע מותאם אישית"
+   },
+   "screenshot_editor_delete": {
+      "message": "מחק"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "שכפל"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "צייר עיגול"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "ללא מילוי"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "מילוי קל"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "מילוי מלא"
+   },
+   "screenshot_editor_font_size": {
+      "message": "גודל טקסט"
+   },
+   "screenshot_editor_hide": {
+      "message": "הסתר"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "מדגיש"
+   },
+   "screenshot_editor_intensity": {
+      "message": "עוצמת הטשטוש"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "חץ"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "אזור מטושטש"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "אליפסה"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "הדגשה"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "קו"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "ציור חופשי"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "מלבן"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "כפתור"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "טקסט"
+   },
+   "screenshot_editor_layers": {
+      "message": "שכבות"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "אין שכבות כרגע. צייר על התמונה כדי להוסיף."
+   },
+   "screenshot_editor_line": {
+      "message": "צייר קו"
+   },
+   "screenshot_editor_lock": {
+      "message": "נעל"
+   },
+   "screenshot_editor_pen": {
+      "message": "ציור חופשי"
+   },
+   "screenshot_editor_rect": {
+      "message": "צייר מלבן"
+   },
+   "screenshot_editor_redo": {
+      "message": "בצע שוב"
+   },
+   "screenshot_editor_select": {
+      "message": "בחר והזז"
+   },
+   "screenshot_editor_shadow": {
+      "message": "צל"
+   },
+   "screenshot_editor_show": {
+      "message": "הצג"
+   },
+   "screenshot_editor_size": {
+      "message": "גודל"
+   },
+   "screenshot_editor_step": {
+      "message": "כפתור ממוספר"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "עובי הקו"
+   },
+   "screenshot_editor_text": {
+      "message": "הוסף טקסט"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "טקסט על רקע"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "טקסט עם קו מתאר"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "טקסט פשוט"
+   },
+   "screenshot_editor_undo": {
+      "message": "בטל את הפעולה האחרונה"
+   },
+   "screenshot_editor_unlock": {
+      "message": "פתח"
+   },
+   "screenshot_menu_1": {
+      "message": "לכידה עם המכשיר"
+   },
+   "screenshot_menu_2": {
+      "message": "צילום של האתר בלבד"
+   },
+   "screenshot_menu_3": {
+      "message": "צילום של כל העמוד"
+   },
+   "screenshot_menu_4": {
+      "message": "צילום של כל הכרטיסייה"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "הגעת למגבלת {n} צילומי מסך ליום."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "עצור לפני סוף העמוד"
+   },
+   "screenshot_modale_annotate": {
+      "message": "הוסף הערות"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "הוסף חצים, טקסט וצורות לפני הייצוא"
+   },
+   "screenshot_modale_copy": {
+      "message": "העתק את התמונה ללוח"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "העתק תמונה"
+   },
+   "screenshot_modale_download": {
+      "message": "הורד {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "הורד בפורמט PNG (ללא דחיסה)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "הורד בפורמט WEBP, תואם כמעט בכל מקום ודחיסה אופטימלית (מומלץ)"
+   },
+   "screenshot_modale_edit": {
+      "message": "ערוך את הצילום"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "ערוך"
+   },
+   "screenshot_modale_export": {
+      "message": "ייצוא"
+   },
+   "screenshot_modale_format": {
+      "message": "פורמט"
+   },
+   "screenshot_modale_help": {
+      "message": "כדי לשמור את התמונה בפורמט גדול, פשוט לחץ עליה לחיצה ימנית ואז \"העתק תמונה\" או \"שמור\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "פתח עורך"
+   },
+   "screenshot_modale_share": {
+      "message": "שתף"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "כבר יש לך חשבון?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "העתק קישור"
+   },
+   "screenshot_modale_share_create": {
+      "message": "צור קישור שיתוף"
+   },
+   "screenshot_modale_share_day": {
+      "message": "יום אחד"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} ימים"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "צילום מסך זה כבד מדי לשיתוף (מקסימום 15 מגה-בייט)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "התחבר לחשבון Mobile FIRST שלך כדי לשתף את צילומי המסך שלך."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "אפשרות זו זמינה למנויי PRO בלבד."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "הגעת למגבלת 50 קישורים פעילים בגרסה החינמית. המתן עד שקישור יפוג או שדרג לגרסת PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "תפוגה"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "קישור זה יפוג ב-{date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "צור קישור לצילום מסך זה עבור לקוח או הצוות שלך"
+   },
+   "screenshot_modale_share_login": {
+      "message": "צור קישור לצילום מסך זה עבור לקוח או הצוות שלך. חשבון Mobile FIRST חינמי מספיק."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "הצג את הקישורים המשותפים שלי"
+   },
+   "screenshot_modale_share_never": {
+      "message": "לעולם לא"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "קישור זה לעולם לא יפוג."
+   },
+   "screenshot_modale_share_new": {
+      "message": "צור קישור נוסף"
+   },
+   "screenshot_modale_share_password": {
+      "message": "הגנה באמצעות סיסמה"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "סיסמה"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "מחק קישור זה"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "נראה רק לצוות {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "נראה רק לצוות שלך"
+   },
+   "screenshot_modale_title": {
+      "message": "צילום מסך"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "צילום מסך הורד"
+   },
+   "screenshot_toast_open": {
+      "message": "פתח"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "הקשר"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "בשל מגבלות טכניות מסוימות, ייתכן שתקבל הודעת שגיאה זו בעת צילום המסך."
+   },
+   "screenshot_workaround_solution": {
+      "message": "פתרון עוקף"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "במקרה זה, כדי להפעיל את הצילום, פשוט לחץ לחיצה ימנית בכל מקום בעמוד, בחר את הכניסה \"סימולטור נייד\", ואז \"📷 צלם צילום מסך\""
+   },
+   "screenshot_workaround_title": {
+      "message": "פתרון עוקף לצילום מסך"
+   },
+   "see_less": {
+      "message": "ראה פחות"
+   },
+   "see_more": {
+      "message": "ראה עוד"
+   },
+   "select": {
+      "message": "בחר..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "הירשם כדי לפתוח את גרסת PRO, או התחבר אם כבר יש לך חשבון."
+   },
+   "settings_account_cta_title": {
+      "message": "גש לחשבונך"
+   },
+   "settings_account_greeting": {
+      "message": "שלום $1,"
+   },
+   "settings_background_image": {
+      "message": "תמונת רקע"
+   },
+   "settings_background_image_choose": {
+      "message": "בחירת תמונה"
+   },
+   "settings_background_image_empty": {
+      "message": "אין תמונה"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "לא ניתן לטעון את התמונה"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "התמונה גדולה מדי"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "קובץ זה אינו תמונה"
+   },
+   "settings_background_image_layout": {
+      "message": "פריסה"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "למטה משמאל"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "למטה מימין"
+   },
+   "settings_background_image_layout_center": {
+      "message": "מרכוז"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "התאמה"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "מילוי"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "פריסה חוזרת"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "מתיחה"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "למעלה משמאל"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "למעלה מימין"
+   },
+   "settings_background_image_remove": {
+      "message": "הסרה"
+   },
+   "settings_background_image_replace": {
+      "message": "החלפה"
+   },
+   "settings_background_image_size": {
+      "message": "גודל"
+   },
+   "settings_batterie_level": {
+      "message": "רמת סוללה בכותרת המכשיר (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "השבתת Service Workers בסימולטור"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker עלול להגיש דפים מהמטמון שלו מבלי לעבור דרך הסימולטור. במקרה כזה האתר עלול להופיע בגרסת מחשב, בשפה הלא נכונה, או לא להופיע כלל. בטלו את הסימון רק אם האתר שלכם זקוק ל-Service Worker שלו כדי לפעול."
+   },
+   "settings_camera": {
+      "message": "מצלמה"
+   },
+   "settings_change_analytics": {
+      "message": "עזור למפתח לשפר את התוסף על ידי שיתוף נתוני שימוש אנונימיים ב-100% ולא אישיים."
+   },
+   "settings_change_background": {
+      "message": "שנה את צבע הרקע"
+   },
+   "settings_change_cursor": {
+      "message": "גלילת מגע ותצוגת סמן נייד"
+   },
+   "settings_countdown": {
+      "message": "ספירה לאחור (שניות)"
+   },
+   "settings_default_device": {
+      "message": "מסוף ברירת מחדל בכל הפעלה"
+   },
+   "settings_default_device_placeholder": {
+      "message": "בחר מכשיר"
+   },
+   "settings_device_default_url": {
+      "message": "שינוי ה-URL המוצג במכשיר"
+   },
+   "settings_device_forced_time": {
+      "message": "כפה את השעה המוצגת במכשיר"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "חזור לשעה הנוכחית"
+   },
+   "settings_device_hide": {
+      "message": "הצג את מסגרת המכשיר"
+   },
+   "settings_device_language": {
+      "message": "שפת המכשיר"
+   },
+   "settings_device_language_default": {
+      "message": "שפת הדפדפן"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "הגדרות התאמה אישית של תצוגה אינן פעילות במהלך סשן Live device."
+   },
+   "settings_fullscreen": {
+      "message": "אתר במסך מלא במכשיר"
+   },
+   "settings_h2_advanced": {
+      "message": "הגדרות מתקדמות"
+   },
+   "settings_h2_customization": {
+      "message": "התאמה אישית"
+   },
+   "settings_h2_device": {
+      "message": "מכשיר"
+   },
+   "settings_h2_display": {
+      "message": "תצוגה כללית"
+   },
+   "settings_h2_global": {
+      "message": "כללי"
+   },
+   "settings_h2_multiwindow": {
+      "message": "מצב חלונות מרובים"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "הסתר את ממשק הדפדפן של המכשיר (שורת כתובת וכו')"
+   },
+   "settings_hide_keyboard": {
+      "message": "הדמיית הופעת המקלדת בעת ההקלדה"
+   },
+   "settings_login_button": {
+      "message": "התחבר"
+   },
+   "settings_microphone": {
+      "message": "מיקרופון"
+   },
+   "settings_nav_account": {
+      "message": "חשבון"
+   },
+   "settings_nav_advanced": {
+      "message": "מתקדם"
+   },
+   "settings_nav_appearance": {
+      "message": "מראה"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "מכשיר"
+   },
+   "settings_nav_screencasts": {
+      "message": "הקלטות וידאו"
+   },
+   "settings_nav_screenshots": {
+      "message": "צילומי מסך"
+   },
+   "settings_network_name": {
+      "message": "שם הרשת הסלולרית"
+   },
+   "settings_network_name_disabled": {
+      "message": "בחרו קודם כל את התצוגה « רשת + שם הרשת + סוללה » באייקונים של שורת המצב."
+   },
+   "settings_os_display": {
+      "message": "תצוגת מערכת הפעלה"
+   },
+   "settings_os_display_full_desc": {
+      "message": "מציג את שורת המצב של מערכת ההפעלה והדפדפן (שורת הכתובת)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "מסתיר את הדפדפן אך משאיר את שורת המצב של מערכת ההפעלה."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "מסתיר את שורת המצב של מערכת ההפעלה והדפדפן."
+   },
+   "settings_presenter_mode": {
+      "message": "מצב מצגת (תפריט מימין נראה רק בעת ריחוף)"
+   },
+   "settings_pro_account": {
+      "message": "נהל את המנוי שלי"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "המנוי שלך יסתיים ב"
+   },
+   "settings_pro_account_past_due": {
+      "message": "החידוש של המנוי שלך נכשל. אנא עדכן את פרטי התשלום שלך כדי לשמור על גרסת ה-PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "הפעל מחדש את המנוי שלי"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "זיהוי והצגה אוטומטית של PWA כאפליקציה לנייד."
+   },
+   "settings_recording_click_animation": {
+      "message": "הצג אנימציה בכל לחיצה במהלך ההקלטה"
+   },
+   "settings_recording_tab_audio": {
+      "message": "כלול את הצליל של האתר בווידאו"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "הורד אוטומטית את הצילומים למחשב"
+   },
+   "settings_screenshot_default_format": {
+      "message": "פורמט ברירת מחדל"
+   },
+   "settings_scrollbar_show": {
+      "message": "הצגת סרגל גלילה מקורי במכשיר"
+   },
+   "settings_shortcuts": {
+      "message": "הגדר קיצורי מקלדת"
+   },
+   "settings_signup_button": {
+      "message": "הירשם"
+   },
+   "settings_status_bar": {
+      "message": "אייקונים של שורת המצב"
+   },
+   "settings_status_bar_airplane": {
+      "message": "מצב טיסה וסוללה"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "רשת סלולרית, 5G וסוללה"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "רשת סלולרית, Wi-Fi וסוללה"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi וסוללה"
+   },
+   "settings_subscribe": {
+      "message": "פתח את גרסת PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "הירשם כמנוי"
+   },
+   "settings_sync_events": {
+      "message": "סנכרן אירועים בין חלונות (לחיצה, גלילה וכו')"
+   },
+   "settings_theme": {
+      "message": "ערכת נושא"
+   },
+   "settings_theme_auto": {
+      "message": "אוטומטי"
+   },
+   "settings_theme_dark": {
+      "message": "כהה"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "כשרקע פעיל, ערכת הנושא מותאמת אוטומטית לצבעיו."
+   },
+   "settings_theme_light": {
+      "message": "בהיר"
+   },
+   "settings_title": {
+      "message": "הגדרות"
+   },
+   "settings_transparent_background": {
+      "message": "רקע שקוף"
+   },
+   "settings_transparent_background_info": {
+      "message": "אפשרות זו כוללת יותר חישובים ולכן פוטנציאל להאטת התצוגה בהתאם למחשב שלך (תואם רק עם פורמטים WEBM ו-GIF)"
+   },
+   "settings_video_quality": {
+      "message": "איכות וידאו"
+   },
+   "settings_video_quality_high": {
+      "message": "מצוינת"
+   },
+   "settings_video_quality_low": {
+      "message": "בינונית"
+   },
+   "settings_video_quality_medium": {
+      "message": "טובה"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "האם סימולטור זה שימושי עבורך?"
+   },
+   "sharing_h2": {
+      "message": "אז שתף אותו עם עמיתיך או חבריך"
+   },
+   "sharing_review_1": {
+      "message": "ואם יש לך דקה ל"
+   },
+   "sharing_review_2": {
+      "message": "להוסיף ביקורת"
+   },
+   "sharing_review_3": {
+      "message": "אז זה הדובדבן שבקצפת! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "אני מוסיף ביקורת"
+   },
+   "sharing_txt": {
+      "message": "סימולטור לבדיקת האתר שלך על נייד וטאבלט"
+   },
+   "shortcut_real_simulation": {
+      "message": "הפעל / עצור סימולציה על מכשיר אמיתי"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "זהו רק תמונה. השתמש במקלדת שלך."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 אינו מאפשר הצגת הדפים שלו בתוך דף אחר: לא ניתן לדמות את האתר ב-Firefox."
+   },
+   "simulator_header_info": {
+      "message": "זהו רק תמונה. כדי לשנות את ה-URL השתמש בשדה של Chrome למעלה."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> טאבלטים"
+   },
+   "try_it": {
+      "message": "נסה עכשיו"
+   },
+   "update_4_14_5_description": {
+      "message": "שיפור משמעותי ברזולוציה ובאיכות של צילומי המסך."
+   },
+   "update_4_14_5_title": {
+      "message": "צילומים חדים יותר"
+   },
+   "update_4_15_0_description": {
+      "message": "הפעלת גלילה במגע על סמארטפונים וטאבלטים."
+   },
+   "update_4_15_0_title": {
+      "message": "גלילה במגע"
+   },
+   "update_4_15_5_description": {
+      "message": "צילומי מסך של עמוד שלם על קבצים מקומיים ותיקוני יחידות תצוגה ב-iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "תיקונים"
+   },
+   "update_4_16_0_description": {
+      "message": "כעת תוכל להוסיף מכשירים משלך עם מידות ספציפיות."
+   },
+   "update_4_16_0_title": {
+      "message": "מכשירים מותאמים אישית"
+   },
+   "update_4_17_0_description": {
+      "message": "השווה מספר מכשירים זה לצד זה בו זמנית. לחיצות, גלילות ומקלדת מסונכרנים."
+   },
+   "update_4_17_0_title": {
+      "message": "השוואת מכשירים"
+   },
+   "update_4_19_0_description": {
+      "message": "3 דגמים של Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 ו-Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 מכשירי אנדרואיד חדשים"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max והאייפון המתקפל Duo, בגרסאות מקופלת ופתוחה."
+   },
+   "update_4_21_0_title": {
+      "message": "4 אייפונים חדשים"
+   },
+   "update_4_22_0_description": {
+      "message": "הרץ את האתר שלך על מכשיר iOS או Android שמתארח בענן ומופעל ישירות מהכרטיסייה שלך."
+   },
+   "update_4_22_0_title": {
+      "message": "גלה את Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "התאם אישית את רקע הסימולטור עם תמונה לבחירתך, דרך ההגדרות."
+   },
+   "update_4_23_0_title": {
+      "message": "תמונת רקע"
+   },
+   "update_4_24_0_description": {
+      "message": "חדשים: Google Pixel 11 Pro ו-Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (מקופל ופתוח), HP OmniBook 5 14\", מסך Dell E2222H 22\" וטלוויזיה Samsung The Frame 65\".\n\nכעת בחינם: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 ו-S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 מכשירים חדשים ו-8 בחינם"
+   },
+   "update_4_25_0_description": {
+      "message": "עורך צילומי המסך הוא כעת חינמי: הוסף הערות לצילומים שלך עם חצים, טקסט וצורות לפני הייצוא. כעת תוכל גם לשתף את הצילומים שלך בלחיצה אחת."
+   },
+   "update_4_25_0_title": {
+      "message": "עורך צילומים חדש וקישורי שיתוף"
+   },
+   "update_4_26_0_description": {
+      "message": "חתכו את הצילומים ישירות בעורך. למחשבים יש כעת קטגוריה משלהם וה-Mac מציגים את סרגל Safari של macOS 27.\n\nחדש: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" ו-iPad A16 11\".\n\nכעת בחינם: Dell Latitude 3420 14\" ו-Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "חיתוך צילומים ו-9 מכשירים חדשים"
+   },
+   "update_4_27_0_description": {
+      "message": "האייפונים 15 עד 18 מציגים את iOS 27 ו-17 מכשירי אנדרואיד מציגים את Android 17, עם שורת המצב החדשה שלהם. כל האייפדים מציגים כעת את שורת Safari של iPadOS 27.\n\nבחרו את האייקונים של שורת המצב ואת שם רשת הסלולר (5G, LTE, 4G…) ב-Settings > Device > Customization (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 והתאמה אישית של שורת המצב"
+   },
+   "update_4_28_0_description": {
+      "message": "שדה חיפוש חדש ומסננים לפי מערכת הפעלה, מותג, שנה וגודל מסך בתפריט המכשירים.\n\nמקלדות iOS 27 מתאימות לסוג השדה (אימייל, מספר, URL…). ההקלטות הווידאו כוללות כעת את הצליל של האתר.\n\nוהוספת Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "מסנני מכשירים, מקלדות iOS 27 ומכשיר HomeView חדש"
+   },
+   "update_4_29_0_description": {
+      "message": "בחרו את שפת המכשיר המדומה: האתר הנבדק מקבל אותה, והממשק עובר מימין לשמאל עבור ערבית או עברית.\n\nעברו ממצב פורטרט לנוף ללא טעינת הדף מחדש.\n\nמכשירים חדשים: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a ו-ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "שפת המכשיר וסיבוב מיידי"
+   },
+   "update_4_30_0_description": {
+      "message": "ב-iOS 26/27, התצוגה מכוילת כעת לפי iPhone אמיתי: viewport, יחידות vh, safe-area וסרגל Safari בעיצוב Liquid Glass. אפליקציות PWA נפתחות כמו ב-iPhone (black-translucent, fullscreen, minimal-ui).\n\nערכת הנושא הבהירה או הכהה של האתרים הנבדקים תואמת כעת את ערכת הנושא של התוסף."
+   },
+   "update_4_30_0_title": {
+      "message": "Safari iOS 26/27 נאמן יותר למקור ותיקונים נוספים"
+   },
+   "update_tag_feature": {
+      "message": "תכונה"
+   },
+   "update_tag_fix": {
+      "message": "תיקון"
+   },
+   "update_tag_improvement": {
+      "message": "שיפור"
+   },
+   "update_tag_new": {
+      "message": "חדש"
+   },
+   "windows_taskbar_search": {
+      "message": "חיפוש"
+   }
+}

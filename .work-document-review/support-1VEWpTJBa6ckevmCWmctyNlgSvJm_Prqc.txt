@@ -1,0 +1,494 @@
+Perbandingan Fuzzy dan LLM pada Word Error STT · Hal. 1/6
+Perbandingan Fuzzy Matching dan LLM untuk Menangani Word
+Error pada STT
+Proyek Akhir: Pengembangan Aplikasi Mobile untuk Otomatisasi Dokumentasi Percakapan Perawat-Pasien ... Menggunakan Speech-to-Text dan LLM ·
+Khoirul Yardan Mauluddin Zhorif · PENS PSDKU Lamongan · 3 November 2026 · Rancangan, belum ada hasil ukur · Revisi v4
+1. Pertanyaan dan Jawaban Singkat
+Pertanyaan: bila hasil Speech-to-Text (STT) yang sama diperbaiki dengan fuzzy matching atau dengan LLM, apakah jumlah word
+error menjadi lebih sedikit atau lebih banyak daripada tanpa koreksi?
+Metode
+Bagus atau tidak?
+Alasan singkat (berdasarkan pustaka, belum diuji pada data PA)
+Fuzzy matching
+Bagus bila terkendali
+Cepat, hasilnya sama setiap kali, dan mudah ditelusuri. Memperbaiki salah ketik istilah
+medis (mutah → muntah). Tetapi dapat mengubah kata yang sudah benar (sejak →
+sesak) sehingga gejala palsu muncul. Mutu bergantung pada daftar istilah dan ambang
+kemiripan.
+LLM
+Bagus bila STT lemah
+Menurunkan error pada STT yang lemah dan sedang; pada STT yang sudah kuat dapat
+memperburuk (error naik 3,11 → 3,34) [1]. "Lemah/sedang/kuat" = ukuran model
+Whisper yang diuji, bukan tingkat kebisingan (lihat keterangan di bawah grafik). Berisiko
+menghapus atau menambah isi, dan hasilnya dapat berbeda pada tiap pemanggilan.
+Mengapa hanya dua metode? Fuzzy dan LLM sama-sama bekerja pada teks keluaran STT, tanpa mengubah layanan STT (AssemblyAI), sehingga
+keduanya dapat dibandingkan pada transkrip yang identik dan dapat dijalankan pada sistem yang ada (Bagian 3). Metode yang mengubah STT
+itu sendiri atau memerlukan lebih dari satu layanan tidak dibandingkan, karena akan mengubah baseline. Gabungan fuzzy + LLM juga tidak diuji
+pada tahap ini; penelitian membandingkan dua metode secara terpisah dahulu.
+Seluruh angka berasal dari studi berbahasa Inggris, Spanyol, atau Belanda dan bukan dari percakapan perawat-pasien berbahasa Indonesia.
+Karena itu "bagus atau tidak" untuk PA ini dibuktikan lewat pengujian pada Bagian 2 dan 4.
+Koreksi LLM bisa membantu atau merugikan (persentase error kata)
+STT lemah
+8,51 sebelum
+6,65 sesudah LLM (lebih baik)
+STT sedang
+4,12 sebelum
+3,50 sesudah LLM (lebih baik)
+STT kuat
+3,11 sebelum
+3,34 sesudah LLM (lebih buruk)
+Sumber: Naderi dkk., "Towards interfacing large language models with ASR systems using confidence measures and prompting", Interspeech
+2024 (arXiv 2407.21414), Tabel 3 [1]. Data: subset dev-clean LibriSpeech (rekaman buku audio berbahasa Inggris). Koreksi memakai gpt-3.5-
+turbo-1106 dengan satu perintah yang sama untuk semua model; angka adalah persentase word error.
+Apa itu Whisper? Whisper adalah model Speech-to-Text (suara jadi teks) buatan OpenAI yang terbuka untuk umum. Whisper tersedia
+dalam beberapa ukuran dengan cara kerja yang sama: makin besar ukurannya (makin banyak parameter), makin akurat tetapi makin
+berat dijalankan. Makalah [1] memakai tiga ukuran sebagai wakil STT yang berbeda kekuatannya, lalu menguji apakah LLM
+memperbaiki atau memperburuk transkrip masing-masing. Whisper di sini hanya contoh dari makalah; PA ini memakai AssemblyAI,
+bukan Whisper.
+Sebutan di grafik
+Model Whisper
+Error sebelum
+Maksud
+STT lemah
+Tiny (±39 juta parameter,
+terkecil)
+8,51%
+Model STT kecil dan paling sering salah dengar, sehingga banyak
+yang bisa diperbaiki LLM.
+STT sedang
+Medium (±769 juta
+parameter)
+4,12%
+Model menengah; salah dengarnya lebih sedikit.
+STT kuat
+Large V3 (±1,55 miliar
+parameter, terbesar)
+3,11%
+Model terbesar; sisa salahnya sedikit sehingga koreksi LLM
+justru lebih sering merusak kata yang sudah benar.
+Cara membaca: "lemah/sedang/kuat" adalah istilah penyusun dokumen ini (bukan istilah makalah) untuk kekuatan model STT, ditentukan dari
+word error-nya sebelum dikoreksi: makin besar error awal, makin lemah. Ini bukan soal kondisi suara atau kebisingan. Pada subset dev-other
+
+Perbandingan Fuzzy dan LLM pada Word Error STT · Hal. 2/6
+(rekaman lebih sulit) di tabel yang sama polanya mirip tetapi tipis: Large V3 4,62 → 4,59.
+Artinya bagi PA ini: angka di atas berasal dari bahasa Inggris dan model Whisper. Seberapa kuat AssemblyAI untuk bahasa Indonesia medis
+(apakah termasuk lemah, sedang, atau kuat) belum diketahui; itu dijawab oleh pengujian pada Bagian 2 dan 4. Bila ternyata kuat, koreksi LLM
+berisiko merugikan; bila lemah, berpeluang membantu.
+Koreksi fuzzy bisa membantu atau merugikan (ilustrasi satu kalimat)
+Acuan: "pasien mengeluh mual dan muntah sejak tiga hari" (8 kata). Satu kata salah = 12,5%. Ini kalimat buatan untuk menunjukkan cara kerja,
+bukan hasil pengujian; belum ditemukan studi yang melaporkan angka word error untuk fuzzy saja pada percakapan klinis, sehingga angkanya
+harus diukur pada data PA.
+Istilah salah dengar (STT menulis "mutah"; fuzzy memperbaiki jadi "muntah")
+12,5 sebelum
+0 sesudah fuzzy (lebih baik)
+Kata sudah benar (STT menulis "sejak"; fuzzy salah mengira "sesak")
+0 sebelum
+12,5 sesudah fuzzy (lebih buruk)
+Dua-duanya terjadi (satu diperbaiki, satu dirusak)
+12,5 sebelum
+12,5 sesudah fuzzy (tidak berubah)
+Pelajarannya: fuzzy hanya menguntungkan bila perbaikan lebih banyak daripada kerusakan. Karena itu pengujian menghitung "kata benar yang
+jadi salah" terpisah dari WER total.
+2. Yang Diuji dan Cara Mengukurnya
+30 rekaman suara
+perawat-pasien
+▶
+STT AssemblyAI,
+bahasa Indonesia
+▶
+Transkrip mentah
+(tanpa koreksi,
+pembanding)
+▶
+Koreksi fuzzy: 1 kali
+Koreksi LLM: 3 kali
+▶
+Dibandingkan
+dengan transkrip
+manual (acuan)
+Fuzzy dan LLM menerima transkrip STT yang identik dari rekaman yang sama, sehingga selisihnya murni berasal dari metode koreksi.
+Transkrip asli tidak ditimpa: hasil tiap metode disimpan sebagai versi terpisah di samping transkrip mentah.
+Ukuran
+Arti
+Word Error Rate (utama)
+Persentase kata yang salah, hilang, atau tertambah dibanding transkrip manual. Makin kecil makin
+baik. Dihitung dengan aturan penulisan yang sama untuk ketiga kondisi (huruf kecil, tanda baca
+diabaikan, tanpa menyamakan sinonim).
+Kata benar yang jadi salah
+Mengukur koreksi berlebihan, yaitu kata yang semula benar lalu berubah salah.
+Kata salah yang jadi benar
+Mengukur keberhasilan koreksi.
+Negasi dan angka
+Apakah "tidak/belum" dan angka tetap benar. Kesalahan di sini mengubah makna klinis.
+Waktu tambahan
+Detik yang dibutuhkan koreksi di luar waktu STT.
+Ringkasan: apa yang diubah, dijaga tetap, dan dicatat
+Tiga jenis: variabel uji (sengaja dibedakan agar bisa dibandingkan), dijaga tetap (sama di semua rekaman supaya tidak mengacaukan hasil), dan
+hanya dicatat (tidak dibandingkan, tetapi disimpan sebagai keterangan data).
+Hal
+Jenis
+Nilai pada PA ini
+Keterangan
+Metode koreksi
+Variabel uji
+Tanpa koreksi, fuzzy, LLM
+Inti perbandingan. Ketiganya memakai transkrip STT
+yang identik.
+Kondisi rekaman
+Variabel uji
+Tenang, kipas/AC, jauh dan pelan
+Melihat apakah keuntungan koreksi berbeda saat
+STT makin sulit (Bagian 4.4).
+Kelompok pasien
+Variabel uji
+Dewasa (25-49 th), remaja (18-24
+th)
+Usia memengaruhi mutu STT [2].
+Topik percakapan
+Variabel uji
+5 topik dari 5 kategori SDKI
+Mewakili jenis pertanyaan perawat yang berbeda
+(Bagian 4.1).
+Bahasa
+Dijaga tetap
+Indonesia (perawat baku, pasien
+percakapan)
+Tanpa bahasa daerah atau asing.
+
+Perbandingan Fuzzy dan LLM pada Word Error STT · Hal. 3/6
+Layanan STT
+Dijaga tetap
+AssemblyAI, bahasa Indonesia, 2
+pembicara
+Satu layanan, tidak diganti selama data uji.
+Model LLM
+Dijaga tetap
+Satu model, versi dicatat
+3 kali pemanggilan per rekaman karena hasil LLM
+dapat berbeda tiap kali.
+Perangkat dan perawat
+Dijaga tetap
+Satu HP, satu orang perawat
+Jarak mikrofon ±50 cm (±100 cm pada kondisi jauh
+dan pelan).
+Durasi
+Dicatat
+Target ±2 menit per rekaman
+Bukan variabel uji; durasi aktual tiap rekaman
+dicatat.
+Intonasi
+Dicatat
+Alami, tidak diatur
+Bukan variabel uji; hanya dicatat sebagai keterangan.
+Jenis kelamin, logat
+Dicatat
+Apa adanya pemeran
+Tidak dibandingkan (di luar cakupan).
+Yang diukur
+Peran
+Cara menghitung
+Dibandingkan antar
+Word Error Rate
+Utama
+(salah ganti + hilang + tambah) ÷
+jumlah kata acuan, terhadap transkrip
+manual
+Tanpa koreksi, fuzzy, LLM; juga per kondisi dan
+per kelompok
+Kata benar jadi salah /
+salah jadi benar
+Pendukung
+Hitung kata yang berubah status
+setelah koreksi
+Fuzzy dan LLM
+Negasi dan angka
+Pendukung
+Apakah "tidak/belum" dan angka
+masih benar
+Tanpa koreksi, fuzzy, LLM
+Ketepatan peran
+pembicara (diarization)
+Pendukung
+Persentase ucapan yang berlabel
+perawat/pasien dengan benar
+dibanding label manual. Peran
+ditentukan dari konteks sesi, bukan
+suara.
+Antar kondisi dan kelompok; diukur juga
+setelah koreksi untuk memastikan koreksi tidak
+merusak label
+Konsistensi LLM
+Pendukung
+Selisih hasil dari 3 pemanggilan pada
+rekaman yang sama
+Hanya LLM
+Waktu tambahan
+Pendukung
+Detik koreksi di luar waktu STT
+Fuzzy dan LLM
+Ketepatan peran belum menjadi ukuran dalam rancangan sebelumnya; ditambahkan sebagai ukuran pendukung karena diarization adalah
+bagian dari alur dokumentasi sistem. Ukuran utama perbandingan tetap word error.
+Aturan agar perbandingan adil
+Pengaturan fuzzy (daftar istilah, ambang kemiripan) dan perintah LLM ditentukan pada 6 rekaman latihan, lalu dibekukan sebelum
+data uji diproses. Model LLM dan versinya dicatat.
+Daftar istilah fuzzy disusun dari sumber umum (istilah kesehatan dan nama obat), bukan dari naskah uji; bila tidak, fuzzy
+diuntungkan.
+Perintah LLM hanya boleh memperbaiki kata yang salah dengar. Dilarang menambah, menghapus, atau menyimpulkan isi, serta
+tidak menetapkan diagnosis.
+Transkrip manual dibuat dua orang dari audio, sebelum melihat hasil metode apa pun.
+Selisih dihitung per rekaman (30 pasangan), dilaporkan median dan rentang, serta diuji dengan uji pasangan (Wilcoxon). Jumlah
+sampel kecil, jadi hasil bersifat indikatif.
+3. Kesesuaian dengan Sistem
+Diperiksa terhadap kode aplikasi (modul STT AssemblyAI, Bot BPJS, dan mode penelitian) per 3 November 2026. Kesimpulan: dapat
+dilakukan. Baseline dan pengukuran sudah ada; yang belum ada adalah langkah koreksi fuzzy dan perintah LLM untuk koreksi kata,
+keduanya pekerjaan kecil dan tidak mengubah alur yang dipakai pasien.
+Komponen
+Kondisi sistem saat ini
+Status
+Transkrip mentah
+(pembanding)
+AssemblyAI dengan bahasa Indonesia dan dua pembicara. Teks, kata, skor keyakinan,
+dan durasi tersimpan pada arsip penelitian tiap rekaman, jadi koreksi dapat dijalankan
+pada teks yang sama berulang kali tanpa merekam ulang.
+Sudah ada
+Hitung WER
+Tersedia di aplikasi: leksikal, huruf kecil, tanpa tanda baca, menghasilkan jumlah salah
+ganti, hilang, dan tambah. Fungsi yang sama dipakai untuk ketiga kondisi.
+Sudah ada
+
+Perbandingan Fuzzy dan LLM pada Word Error STT · Hal. 4/6
+Koreksi LLM
+Aplikasi sudah memanggil LLM milik pengguna (empat format koneksi) dan mode
+penelitian mengunci satu pilihan model yang dicatat. Namun perintah yang ada hanya
+dua: menentukan pembicara dan menyusun draf dokumentasi. Perintah koreksi kata
+belum ada.
+Perlu perintah
+baru
+Koreksi fuzzy
+Belum ada di aplikasi. Kemiripan kata hanya muncul di perhitungan WER. Perlu fungsi
+pencocokan terhadap daftar istilah beserta ambangnya. Dapat berupa fungsi murni
+yang diuji unit, atau skrip terpisah yang membaca arsip rekaman.
+Perlu dibangun
+Transkrip asli tetap terlihat
+Pagar akademik mewajibkan transkrip asli tersimpan di samping hasil olahan. Hasil
+fuzzy dan LLM disimpan sebagai versi terpisah, tidak menimpa transkrip mentah.
+Selaras
+Kondisi rekaman
+Sistem sudah mendefinisikan tiga kondisi: tenang, kipas/AC, dan jauh dan pelan.
+"Keramaian" dari suara orang banyak tidak ada di sistem, jadi diganti kipas/AC.
+Disesuaikan
+Peran pembicara
+Ditentukan dari konteks sesi, bukan dari suara. Kelompok usia pemeran hanya
+karakteristik data, tidak dipakai sistem.
+Selaras
+Posisi dalam alur
+Kedua koreksi hanya dijalankan pada eksperimen. Alur dokumentasi lima kolom tetap
+memakai transkrip seperti sekarang; koreksi baru boleh masuk alur produksi bila
+hasilnya terbukti membantu.
+Tidak
+mengganggu
+Catatan pelaksanaan: menambah perintah koreksi LLM mengubah pipeline Bot BPJS, sehingga harus dicatat sebagai keputusan baru dan pada
+dokumen pengujian speech agar metrik PA tetap dapat dibandingkan. Perintah ini bersifat koreksi ejaan, bukan penetapan diagnosis, sehingga
+tidak melanggar pagar akademik.
+4. Skenario Uji Berdasarkan SDKI
+SDKI di sini adalah Standar Diagnosis Keperawatan Indonesia (PPNI), bukan survei demografi. Skenario dibatasi pada lima kategori
+SDKI (fisiologis, psikologis, perilaku, relasional, lingkungan), dua kelompok pembicara (dewasa dan remaja), dan tiga kondisi rekaman
+(tenang, kipas/AC, jauh dan pelan).
+Dalam pengkajian, perawat menanyakan keluhan pasien yang kemudian mengarah ke kategori diagnosis keperawatan. Karena itu satu
+topik percakapan dipilih dari tiap kategori SDKI, sehingga seluruh jenis pertanyaan perawat terwakili. Penelitian ini tidak menetapkan
+diagnosis; kategori hanya dipakai untuk memilih isi percakapan.
+4.1 Lima kategori SDKI dan topik percakapannya
+Kategori
+SDKI
+Subkategori
+Contoh diagnosis
+Topik percakapan yang diuji
+Fisiologis
+Respirasi
+Bersihan jalan napas tidak
+efektif
+Batuk: lama batuk, dahak, sesak, demam, obat yang sudah
+diminum.
+Psikologis
+Nyeri dan kenyamanan
+Nyeri akut
+Nyeri perut: lokasi, skala nyeri, sejak kapan, mual atau muntah.
+Perilaku
+Penyuluhan dan
+pembelajaran
+Defisit pengetahuan
+Obat dan kebiasaan merokok: cara minum obat, pemahaman
+pasien, jumlah rokok per hari.
+Relasional
+Interaksi sosial
+Gangguan interaksi sosial
+Menarik diri: lebih sering menyendiri, sulit mengobrol di kos
+atau tempat kerja, sejak kapan.
+Lingkungan
+Keamanan dan proteksi
+Risiko cedera, risiko jatuh
+Jatuh atau cedera: bagaimana terjadinya, luka, tempat kejadian,
+apakah ada pusing.
+Subkategori dan contoh diagnosis diambil dari ringkasan SDKI di situs sekunder [3][4]; cocokkan dengan buku SDKI resmi PPNI sebelum
+dimasukkan ke naskah. Subkategori lain dalam kategori fisiologis tidak diuji agar jumlah rekaman terkendali.
+Rancangan uji: pembagian 30 rekaman
+5 topik × 2 kelompok pasien × 3 kondisi = 30 rekaman (nomor 1-30). Tiap sel adalah satu rekaman ±2 menit. Perawat sama untuk
+semua rekaman.
+Kelompok
+Topik
+Pemeran pasien
+Tenang
+Kipas/AC
+Jauh dan pelan
+
+Perbandingan Fuzzy dan LLM pada Word Error STT · Hal. 5/6
+Dewasa
+Batuk
+Dewasa 1
+1
+2
+3
+Nyeri perut
+Dewasa 2
+4
+5
+6
+Obat dan rokok
+Dewasa 1
+7
+8
+9
+Menarik diri
+Dewasa 2
+10
+11
+12
+Jatuh
+Dewasa 1
+13
+14
+15
+Remaja
+Batuk
+Remaja 1
+16
+17
+18
+Nyeri perut
+Remaja 2
+19
+20
+21
+Obat dan rokok
+Remaja 1
+22
+23
+24
+Menarik diri
+Remaja 2
+25
+26
+27
+Jatuh
+Remaja 1
+28
+29
+30
+Pembagian
+Jumlah rekaman
+Per kondisi
+10 tenang, 10 kipas/AC, 10 jauh dan pelan
+Per kelompok
+15 dewasa, 15 remaja
+Per topik
+6 rekaman tiap topik (2 kelompok × 3 kondisi)
+Per pemeran pasien
+Dewasa 1 dan Remaja 1 masing-masing 9; Dewasa 2 dan Remaja 2 masing-masing 6
+Rekaman latihan (di luar 30)
+6, hanya untuk menetapkan pengaturan fuzzy dan perintah LLM; tidak dianalisis
+Satu topik pada satu kelompok selalu dimainkan satu pemeran yang sama di ketiga kondisi, sehingga perbedaan antarkondisi tidak tercampur
+dengan perbedaan orang. Tiap rekaman dicatat: nomor, topik, kelompok, pemeran, kondisi, durasi, dan berkas transkrip manual.
+4.2 Dua kelompok pembicara
+Kelompok
+Pasien
+Keterangan
+Dewasa
+25-49 tahun, 2 orang (Dewasa 1
+dan 2)
+Pemeran asli, bukan tiruan. Definisi remaja berbeda antar lembaga; penelitian ini
+memakai 18-24 tahun agar pemeran dapat memberi persetujuan sendiri dan
+suaranya asli.
+Remaja
+18-24 tahun, 2 orang (Remaja 1
+dan 2)
+Perawat diperankan satu orang yang sama pada semua rekaman. Kedua kelompok memakai topik yang sama sehingga perbedaan
+antarkelompok dapat dibandingkan. Usia memengaruhi STT (studi Belanda: error awal anak 26,12%, lansia 28,73% [2]), sehingga
+membandingkan kelompok usia bermakna.
+4.3 Isi wajib tiap percakapan
+Setiap naskah (±2 menit) memuat angka (mis. skala nyeri, jumlah hari), penyangkalan ("tidak", "belum"), ketidakpastian ("kurang
+tahu"), dan satu koreksi diri ("lima hari, eh, enam hari"), karena bagian inilah yang paling rawan berubah saat dikoreksi. Tiap topik
+dimainkan satu pemeran per kelompok (lihat pembagian di Bagian 4).
+4.4 Tiga kondisi rekaman
+Kondisi
+Cara membuatnya
+Tenang
+Ruangan tenang, tanpa suara lain. Suara bicara normal. Mikrofon ±50 cm dari pembicara.
+Kipas/AC
+Satu sumber kipas atau AC menyala di ruangan, posisi pembicara dan mikrofon sama dengan kondisi tenang.
+Tingkat kebisingan dicatat; bila tanpa alat ukur, dicatat sebagai tidak diukur.
+Jauh dan pelan
+Ruangan tenang. Pasien berbicara pelan dan kurang tegas, mikrofon ±100 cm. Perawat tetap normal. Ini kondisi
+gabungan jarak dan volume, jadi tidak membuktikan efek jarak saja.
+4.5 Jumlah percobaan
+Hal
+Hitungan
+Skenario
+5 kategori × 2 kelompok = 10 skenario
+Rekaman uji
+10 skenario × 3 kondisi = 30 rekaman, masing-masing ±2 menit
+
+Perbandingan Fuzzy dan LLM pada Word Error STT · Hal. 6/6
+Rekaman per kondisi / kelompok
+10 per kondisi; 15 dewasa dan 15 remaja
+Total audio uji
+30 × 2 menit = 60 menit
+Perkiraan kata acuan
+sekitar 8.400 kata (asumsi 140 kata per menit; ganti dengan hitungan aktual)
+Rekaman latihan (tidak dianalisis)
+6, untuk menetapkan pengaturan fuzzy dan perintah LLM
+Pemrosesan
+STT 30 kali; fuzzy 30 kali; LLM 3 kali per rekaman = 90; total 150 proses
+Durasi dan intonasi tidak menjadi variabel uji: durasi ditargetkan ±2 menit dan intonasi dibiarkan alami; keduanya dicatat.
+5. Batasan Penelitian
+Metode: hanya fuzzy matching dan LLM, masing-masing dibandingkan dengan transkrip tanpa koreksi. Metode yang mengubah
+STT itu sendiri atau memakai lebih dari satu layanan STT, serta gabungan fuzzy + LLM, di luar cakupan.
+Bahasa: Indonesia saja (perawat ragam baku, pasien ragam percakapan). Tanpa bahasa daerah atau asing.
+Pembicara: perawat dan pasien dewasa (25-49 tahun) atau remaja (18-24 tahun). Anak dan lansia tidak diuji.
+Topik: lima kategori SDKI, satu topik per kategori (Bagian 4.1).
+Kondisi: tenang, kipas/AC, dan jauh dan pelan (Bagian 4.4).
+Data: simulasi dengan persetujuan pemeran; tidak memakai pasien nyata.
+Perangkat dan model: satu HP, satu layanan STT, satu model LLM; versi dicatat dan tidak diganti selama data uji.
+Di luar cakupan: penetapan diagnosis keperawatan dan manfaat klinis; subkategori SDKI selain lima topik di atas; perbandingan
+jenis kelamin atau logat (hanya dicatat).
+6. Yang Perlu Diputuskan
+Rekaman: memakai 30 rekaman khusus dokumen ini, atau memakai ulang 36 rekaman paket utama (12 skenario × 3 kondisi) yang
+transkrip mentahnya sudah akan ada di arsip? Memakai ulang menghemat perekaman, tetapi topik dan kelompok usia mengikuti
+paket utama.
+Satu topik per kategori: sudah sesuai, atau ada topik yang lebih tepat untuk tiap kategori (terutama relasional dan lingkungan)?
+Pembagian pemeran: dengan 2 pemeran per kelompok dan 5 topik, pembagiannya 3 topik dan 2 topik (9 dan 6 rekaman). Bila
+ingin seimbang, tiap pemeran memerankan semua topik (60 rekaman). Mana yang dipilih?
+Rentang usia dewasa 25-49 dan remaja 18-24: sesuai dengan pemeran yang tersedia?
+Persetujuan menambah perintah koreksi LLM dan fungsi fuzzy pada aplikasi (pekerjaan kecil, dicatat sebagai keputusan baru), atau
+cukup dijalankan di luar aplikasi pada arsip rekaman?
+Pengujian dokumentasi lima kolom (agent Mastra) di naskah saat ini: saya sarankan menjadi pengujian pendukung, dan pengujian
+word error ini menjadi pengujian utama.
+Sepuluh naskah dialog belum ditulis; perlu ditinjau perawat atau dosen keperawatan sebelum perekaman.
+Sumber
+[1] Naderi dkk. (2024), Towards interfacing large language models with ASR systems using confidence measures and prompting, Interspeech
+2024, arXiv:2407.21414, Tabel 3 (Whisper Tiny/Medium/Large V3 + gpt-3.5-turbo-1106, LibriSpeech dev-clean) · [2] Fine-tuning Whisper pada
+JASMIN-CGN (Belanda; dipakai hanya untuk gambaran pengaruh usia) · [3] Daftar kategori dan subkategori SDKI (PPNI) · [4] Cara menulis
+diagnosis keperawatan (kategori dan subkategori SDKI)
+Bacaan tambahan untuk LLM: The Sound of Healthcare (LLM pada percakapan klinis).
+Sumber [3][4] adalah situs sekunder; rujuk buku SDKI resmi PPNI. Nama penulis tiap sumber belum terkonfirmasi; lengkapi sebelum masuk
+Daftar Pustaka. Contoh fuzzy ("sejak" menjadi "sesak") berasal dari demonstrasi pada kalimat buatan, bukan data PA. Status sistem pada Bagian
+3 berdasarkan pembacaan kode per 3 November 2026.

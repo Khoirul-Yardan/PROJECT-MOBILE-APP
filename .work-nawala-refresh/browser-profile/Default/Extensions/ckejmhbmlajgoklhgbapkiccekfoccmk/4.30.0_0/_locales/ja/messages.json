@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android電話"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple電話"
+   },
+   "button_feedback": {
+      "message": "評価を追加"
+   },
+   "button_message": {
+      "message": "メッセージを送る"
+   },
+   "close": {
+      "message": "閉じる"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> パソコン"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "デバイス名"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, etc."
+   },
+   "contact_title": {
+      "message": "探しているデバイスがリストにありませんか？お知らせください！"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "このタブでモバイルビューを有効にする"
+   },
+   "copied": {
+      "message": "コピー済み"
+   },
+   "custom_device_add": {
+      "message": "カスタムデバイスを追加"
+   },
+   "custom_device_dpr": {
+      "message": "デバイスピクセル比"
+   },
+   "custom_device_error_name": {
+      "message": "デバイス名は必須です。"
+   },
+   "custom_device_error_os": {
+      "message": "オペレーティングシステムは必須です。"
+   },
+   "custom_device_error_ua": {
+      "message": "ユーザーエージェントは必須です。"
+   },
+   "custom_device_error_viewport": {
+      "message": "ビューポートの幅と高さは10から4096の間でなければなりません。"
+   },
+   "custom_device_height": {
+      "message": "ビューポート高さ (px)"
+   },
+   "custom_device_less": {
+      "message": "簡易設定"
+   },
+   "custom_device_more": {
+      "message": "詳細設定"
+   },
+   "custom_device_name": {
+      "message": "デバイス名"
+   },
+   "custom_device_network": {
+      "message": "ネットワーク"
+   },
+   "custom_device_os_name": {
+      "message": "オペレーティングシステム"
+   },
+   "custom_device_os_version": {
+      "message": "OSバージョン"
+   },
+   "custom_device_submit": {
+      "message": "追加"
+   },
+   "custom_device_title": {
+      "message": "カスタムデバイスを追加"
+   },
+   "custom_device_ua": {
+      "message": "ユーザーエージェント文字列"
+   },
+   "custom_device_ua_custom": {
+      "message": "カスタムユーザーエージェント"
+   },
+   "custom_device_ua_preset": {
+      "message": "ユーザーエージェント"
+   },
+   "custom_device_width": {
+      "message": "ビューポート幅 (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "デバイスのビジュアルを読み込めませんでした。これは広告ブロッカーや企業のセキュリティポリシーが原因である可能性があります。シミュレーターは完全に使用可能で、モックアップのみが表示されません。"
+   },
+   "device_mockup_blocked_title": {
+      "message": "デバイスのモックアップは利用できません"
+   },
+   "device_variant_folded": {
+      "message": "折りたたみ"
+   },
+   "device_variant_unfolded": {
+      "message": "展開"
+   },
+   "dimensions": {
+      "message": "寸法"
+   },
+   "error": {
+      "message": "エラー"
+   },
+   "error_contact": {
+      "message": "問題が続く場合は{お問い合わせください}。"
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Chromeの無料拡張機能で、100以上のデバイスでサイトをテストおよびプレビュー"
+   },
+   "extName": {
+      "message": "モバイル電話シミュレーター - レスポンシブサイトのテスト"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "回答しない"
+   },
+   "feedback_company_type": {
+      "message": "あなたの会社の種類は何ですか？"
+   },
+   "feedback_company_type_agency": {
+      "message": "小企業（10-49人の従業員）"
+   },
+   "feedback_company_type_freelance": {
+      "message": "フリーランス"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "非常に大きな企業/グループ（5000人以上の従業員）"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "マイクロビジネス（1-9人の従業員）"
+   },
+   "feedback_company_type_pme": {
+      "message": "大企業（250-4999人の従業員）"
+   },
+   "feedback_company_type_startup": {
+      "message": "中企業（50-249人の従業員）"
+   },
+   "feedback_error_required": {
+      "message": "すべてのフィールドが空です🤔"
+   },
+   "feedback_frequency": {
+      "message": "この拡張機能をどのくらいの頻度で使用しますか？"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "時々"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "週に数回"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "毎日"
+   },
+   "feedback_frequency_rare": {
+      "message": "まれ"
+   },
+   "feedback_improvements": {
+      "message": "どのような改善を望みますか？"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "アイデア、摩擦、欠如..."
+   },
+   "feedback_profession": {
+      "message": "あなたの職種は何ですか？"
+   },
+   "feedback_profession_designer": {
+      "message": "デザイン"
+   },
+   "feedback_profession_developer": {
+      "message": "開発"
+   },
+   "feedback_profession_marketing": {
+      "message": "マーケティング"
+   },
+   "feedback_profession_other": {
+      "message": "その他"
+   },
+   "feedback_profession_product": {
+      "message": "プロダクトマネジメント"
+   },
+   "feedback_profession_qa": {
+      "message": "テスト/QA"
+   },
+   "feedback_profession_sales": {
+      "message": "営業"
+   },
+   "feedback_submit": {
+      "message": "送信"
+   },
+   "feedback_submitted": {
+      "message": "フィードバックをありがとうございます🤗"
+   },
+   "feedback_title": {
+      "message": "Mobile FIRSTをさらに役立てるためにご協力ください🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "サイトのテスト、クライアントデモの実施..."
+   },
+   "feedback_use_cases": {
+      "message": "なぜMobile FIRSTを使用していますか？"
+   },
+   "get_pro": {
+      "message": "PROバージョンを取得"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "最新の更新"
+   },
+   "link": {
+      "message": "リンク"
+   },
+   "logout_modale_button": {
+      "message": "ログイン"
+   },
+   "logout_modale_message": {
+      "message": "このデバイスは、許可された端末のリストに含まれていません。アクセスを手動で削除した場合は、再度ログインが必要です。"
+   },
+   "logout_modale_message2": {
+      "message": "セキュリティ上の理由から、アカウントから自動的にログアウトされました。しかし、以下のボタンをクリックして再度ログインすることができます。"
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ サブスクリプションを共有したいですか？ 他の人を許可するには、アカウントの「ユーザー」セクションから追加してください。"
+   },
+   "logout_modale_title": {
+      "message": "このデバイスで自動的にログアウトされました"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "タブに表示されるデバイス"
+   },
+   "menu_add_window": {
+      "message": "ウィンドウを追加"
+   },
+   "menu_change_device": {
+      "message": "デバイスを変更または比較"
+   },
+   "menu_close_alone": {
+      "message": "シミュレーターを無効にする"
+   },
+   "menu_close_window": {
+      "message": "このウィンドウを閉じる"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> 探しているデバイスがリストにありませんか？お知らせください！"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;私のカスタムデバイス"
+   },
+   "menu_custom_devices_banner": {
+      "message": "独自のカスタムデバイスを追加！"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "比較モードを無効にする"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "比較モードを有効にする"
+   },
+   "menu_extensions": {
+      "message": "他のChrome拡張機能を発見する"
+   },
+   "menu_faq_all": {
+      "message": "すべてのよくある質問を見る"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "私のサイトがシミュレーターで表示されていることを検出するにはどうすればよいですか？"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "プライベートブラウジングでシミュレーターを有効にする方法は？"
+   },
+   "menu_faq_integrate_image": {
+      "message": "デバイス枠に画像を統合するには？"
+   },
+   "menu_faq_scroll": {
+      "message": "シミュレーターでスクロールできない"
+   },
+   "menu_faq_shortcut": {
+      "message": "キーボードショートカットを設定する方法は？"
+   },
+   "menu_faq_subscription": {
+      "message": "なぜ私のサブスクリプションが機能しないのですか？"
+   },
+   "menu_faq_title": {
+      "message": "よくある質問"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> お気に入り"
+   },
+   "menu_filter_brand": {
+      "message": "ブランド"
+   },
+   "menu_filter_clear": {
+      "message": "クリア"
+   },
+   "menu_filter_no_result": {
+      "message": "これらのフィルターに一致するデバイスはありません。"
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "リセット"
+   },
+   "menu_filter_screen": {
+      "message": "画面"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "デスクトップ"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "モバイル"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "タブレット"
+   },
+   "menu_filter_selected": {
+      "message": "$1 選択済み"
+   },
+   "menu_filter_year": {
+      "message": "年"
+   },
+   "menu_info_device": {
+      "message": "このデバイスの特徴とモックアップ"
+   },
+   "menu_info_device_features": {
+      "message": "特徴（ビューポート解像度など）"
+   },
+   "menu_info_device_mockup": {
+      "message": "透明なPNGの無料モックアップ"
+   },
+   "menu_real_simulation_off": {
+      "message": "ローカルシミュレーションに戻る"
+   },
+   "menu_real_simulation_on": {
+      "message": "実際のデバイスで開始"
+   },
+   "menu_report": {
+      "message": "バグを報告"
+   },
+   "menu_rotate": {
+      "message": "向きを変更"
+   },
+   "menu_screencast": {
+      "message": "画面のビデオを録画する"
+   },
+   "menu_screenshot": {
+      "message": "スクリーンショットを撮る"
+   },
+   "menu_search_placeholder": {
+      "message": "名前、解像度、OS…"
+   },
+   "menu_search_title": {
+      "message": "検索"
+   },
+   "menu_send_improvement": {
+      "message": "改善を提案する"
+   },
+   "menu_send_message": {
+      "message": "ヘルプセンター"
+   },
+   "menu_settings": {
+      "message": "設定"
+   },
+   "menu_share": {
+      "message": "同僚や友人に共有する"
+   },
+   "menu_vote_feature": {
+      "message": "希望する機能に投票する"
+   },
+   "menu_zoom": {
+      "message": "デバイスをズーム"
+   },
+   "modale_bug_contact": {
+      "message": "バグや改善のアイデアがありますか？ {お問い合わせ}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "さらに設定"
+   },
+   "new_comparison_feature_h1": {
+      "message": "複数デバイスの新しい比較機能を今すぐ発見！"
+   },
+   "new_comparison_feature_h2": {
+      "message": "同じウィンドウで複数デバイスの表示を同時に比較。スクロール、クリック、キーボードが同期します。"
+   },
+   "new_video_feature_h1": {
+      "message": "新しいビデオキャプチャ機能を今すぐ発見！"
+   },
+   "new_video_feature_h2": {
+      "message": "より高品質で録画し、新しいオプションと透明な背景を使用"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>アップデート v4.14.5\u003C/strong>スクリーンショットの\u003Cstrong>解像度と品質\u003C/strong>の大幅な向上 \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>アップデート v4.15.0\u003C/strong>スマートフォンとタブレットの\u003Cstrong>タッチスクロール\u003C/strong>を有効化\u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>アップデート v4.15.0\u003C/strong>スマートフォンとタブレットの\u003Cstrong>タッチスクロール\u003C/strong>を有効化しました。"
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>アップデート v4.15.5\u003C/strong>\u003Cul>\u003Cli>\u003Cstrong>ローカルファイル\u003C/strong>での全ページスクリーンショットに関する修正。\u003C/li>\u003Cli>\u003Cstrong>iOS&nbsp;26\u003C/strong>でのvh、dhv、lvh、svh単位に関する修正。\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>アップデート v4.16.0\u003C/strong>カスタムデバイスを作成する機能を追加 \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>アップデート v4.17.0\u003C/strong>複数のデバイスを同時に比較する機能を追加しました！ \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Mobile FIRSTへようこそ 👋\u003C/strong>ワンクリックで電話、タブレット、コンピュータをシミュレートし、サイトを簡単にテストおよび表示します。\u003Cbr>\u003Cbr>\u003Cstrong>メニューは右にあります ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "オプション"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "インストール"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "この拡張機能は、画面上の任意の色をキャプチャすることができます。"
+   },
+   "other_extensions_color_picker_title": {
+      "message": "カラーピッカー"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "ウェブページ上の任意のテキストで使用されているフォントをクリックで識別します。"
+   },
+   "other_extensions_font_finder_title": {
+      "message": "フォントファインダー"
+   },
+   "other_extensions_h1": {
+      "message": "私たちの最新の無料拡張機能を発見する"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> 特殊"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "オプションを有効にする"
+   },
+   "popup_activate_local_files_info": {
+      "message": "このシミュレーターはデフォルトでローカルファイル（file:///）では有効にできませんが、Chromeの設定で手動でオプションを有効にできます。"
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "このシミュレーターはデフォルトでローカルファイル (file:///) では有効になりませんが、Firefoxの拡張機能設定でローカルファイルへのアクセスを許可することができます。"
+   },
+   "popup_site_incompatible": {
+      "message": "このブラウザのネイティブページではシミュレーターを有効にできません。他のタブで試すか、サイトを閲覧してから再試行してください。"
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "すべてのビデオ設定"
+   },
+   "pro_modale_avantage_2": {
+      "message": "マルチデバイス比較"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "年額請求"
+   },
+   "pro_modale_button": {
+      "message": "購読する"
+   },
+   "pro_modale_from": {
+      "message": "から"
+   },
+   "pro_modale_h1": {
+      "message": "PROになる"
+   },
+   "pro_modale_h1_ads": {
+      "message": "広告を削除"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "ビデオキャプチャをGIFとMP4形式に変換"
+   },
+   "pro_modale_h1_devices": {
+      "message": "すべてのデバイスをシミュレート"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "キャプチャを編集"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "複数のデバイスを同時に比較する"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "クラウドから実際のデバイスであなたのサイトをテスト"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "ビデオ録画のすべての設定を解除"
+   },
+   "pro_modale_h1_settings": {
+      "message": "すべての設定を解除"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "無制限に動画を録画"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "無制限にスクリーンショットを撮る"
+   },
+   "pro_modale_h2": {
+      "message": "PROになり、この拡張機能の開発をサポートして積極的に貢献してください。"
+   },
+   "pro_modale_link_1": {
+      "message": "または"
+   },
+   "pro_modale_link_2": {
+      "message": "ログイン"
+   },
+   "pro_modale_link_3": {
+      "message": "サブスクリプションアカウントに"
+   },
+   "pro_modale_recurring_month": {
+      "message": "月"
+   },
+   "pro_modale_savings": {
+      "message": "節約"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "年間"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "月間"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "7日間の無料試用後"
+   },
+   "pro_modale_trial_button": {
+      "message": "7日間の無料試用を開始"
+   },
+   "pro_modale_trial_h1": {
+      "message": "7日間無料でPRO版をお試しください"
+   },
+   "pro_modale_trial_note": {
+      "message": "今日のお支払いはありません · 契約なし、いつでもキャンセル可能"
+   },
+   "pro_modale_trial_then": {
+      "message": "その後"
+   },
+   "pro_modale_trial_today": {
+      "message": "今日"
+   },
+   "real_simulation_baseline": {
+      "message": "シミュレーターで設計し、Live device で仕上げ"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "カードを追加"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "支払いの確認が失敗しました。金額は引き落とされていません。"
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "キャンセル"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "支払いがキャンセルされました。金額は引き落とされていません。"
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "クレジットカード"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "変更"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "閉じる"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "アカウントの通貨では分の購入は利用できません。お問い合わせください。"
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "銀行によって支払いが拒否されました。金額は引き落とされていません。"
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "PayPalによって支払いが拒否されました。金額は請求されていません。"
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "支払いを完了できませんでした。しばらくしてから再試行してください。"
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "支払いがすでに確認中です。完了するか、数分お待ちください。"
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "請求書を見る"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "購入ごとに請求書が発行されます。"
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "アカウントに登録されたクレジットカードがありません。"
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "分の購入はアクティブなサブスクリプションに限定されています。"
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "$1 を支払う"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "PayPalで$1を支払う"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "支払い方法"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "支払いが処理中です：確認され次第、分が追加されます。"
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "再試行"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "銀行が新しいタブで支払いを確認するよう求める場合があります。"
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "小計（税抜）"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 分がアカウントに追加されました。"
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "税（$1）"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "アカウントの分は管理者によって管理されています。再充電するには、彼に連絡してください："
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "アカウントの分は管理者によって管理されています。再充電するには、彼に連絡してください。"
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "$1 分を購入"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "合計（税込）"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "1分あたり $1"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "支払いカードを変更"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "サブスクリプションなしで、$1 ヶ月有効"
+   },
+   "real_simulation_contact": {
+      "message": "連絡先"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "より多くの分を取得するには、チームの管理者に連絡してください。"
+   },
+   "real_simulation_contact_us": {
+      "message": "お問い合わせ"
+   },
+   "real_simulation_continue_tests": {
+      "message": "テストを続ける"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Live Device対応"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "このデバイスは実際のシミュレーションで利用できません。"
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "対応デバイスを見る"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "シミュレーターの$1デバイスは実際のシミュレーションで起動できます。他のデバイスはローカルシミュレーションで利用可能です。"
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "対応デバイス"
+   },
+   "real_simulation_disabled": {
+      "message": "実際のデバイスでのシミュレーションは一時的に無効です。できるだけ早く復旧するよう努めていますので、後でもう一度お試しください。"
+   },
+   "real_simulation_error": {
+      "message": "実際のデバイスに接続できません。接続を確認して再試行してください。"
+   },
+   "real_simulation_geolocation": {
+      "message": "位置情報"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "$1の非アクティブ後、実際のデバイスでのセッションが停止されました。"
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "非アクティブ時の自動停止"
+   },
+   "real_simulation_language": {
+      "message": "言語"
+   },
+   "real_simulation_learn_more": {
+      "message": "詳細を知る"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "古い有料プランには実際のデバイスでのシミュレーションは含まれていません。この機能を利用するには、新しいプランのいずれかに移行してください。"
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "新しいプランに移行"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "サブスクリプションをアップグレード"
+   },
+   "real_simulation_local_help": {
+      "message": "トンネルの作成方法？"
+   },
+   "real_simulation_local_invalid": {
+      "message": "ローカルアドレスではなく、公開アドレスを入力してください。"
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "このサイトはローカルサーバーで動作しています：起動時に、トンネル（cloudflared、ngrokなど）を介してインターネットに公開するよう求められます。"
+   },
+   "real_simulation_local_start": {
+      "message": "このトンネルを介して開始"
+   },
+   "real_simulation_local_text": {
+      "message": "以下のコマンドでトンネルを使用して公開し、取得した公開アドレスを貼り付けてください。"
+   },
+   "real_simulation_local_title": {
+      "message": "このサイトはローカルサーバーで動作しており、実際のデバイスは接続できません。"
+   },
+   "real_simulation_local_url": {
+      "message": "実際のシミュレーションにはhttp(s)のウェブページが必要です。ローカルファイルでは動作しません。"
+   },
+   "real_simulation_location_apply": {
+      "message": "位置を適用"
+   },
+   "real_simulation_location_cancel": {
+      "message": "キャンセル"
+   },
+   "real_simulation_location_change": {
+      "message": "GPS位置を変更"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "座標に移動"
+   },
+   "real_simulation_location_custom": {
+      "message": "カスタム位置"
+   },
+   "real_simulation_location_default": {
+      "message": "パリ"
+   },
+   "real_simulation_location_hint": {
+      "message": "ピンをクリックまたはドラッグ"
+   },
+   "real_simulation_location_latitude": {
+      "message": "緯度"
+   },
+   "real_simulation_location_longitude": {
+      "message": "経度"
+   },
+   "real_simulation_location_no_result": {
+      "message": "場所が見つかりませんでした。"
+   },
+   "real_simulation_location_recenter": {
+      "message": "ポイントに再中心化"
+   },
+   "real_simulation_location_recents": {
+      "message": "最近"
+   },
+   "real_simulation_location_resolving": {
+      "message": "場所を特定しています…"
+   },
+   "real_simulation_location_results": {
+      "message": "結果"
+   },
+   "real_simulation_location_search": {
+      "message": "住所、市、または座標"
+   },
+   "real_simulation_location_search_error": {
+      "message": "検索は現在利用できません。地図上にピンを配置できます。"
+   },
+   "real_simulation_location_selected": {
+      "message": "選択されたポイント"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS位置"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "ズームイン"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "ズームアウト"
+   },
+   "real_simulation_login_required": {
+      "message": "実際のデバイスでサイトを開始するには、Mobile FIRSTアカウントにログインしてください。"
+   },
+   "real_simulation_max_duration": {
+      "message": "実際のデバイスセッションが最大時間に達しました。テストを続けるには新しいセッションを開始してください。"
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "月に10分のLive Device"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "スターターから含まれています"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ すべてのPRO機能"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "（デバイス、設定など）"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "リストを見る"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "最新のiPhoneから最も普及しているAndroidまで。"
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1デバイスが数秒で準備完了。"
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "ネイティブフォームフィールド、システムキーボード、カスタマイズされたGPS位置。"
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "本物のモバイルOSのすべての機能"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKitとChrome Androidネイティブで、表示の問題を特定します。"
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "本物のレンダリングエンジン。"
+   },
+   "real_simulation_modale_from": {
+      "message": "から"
+   },
+   "real_simulation_modale_h1": {
+      "message": "シミュレーターで設計し、実環境で仕上げる"
+   },
+   "real_simulation_modale_h2": {
+      "message": "シミュレーターは、すべての画面フォーマットで迅速に設計および反復するための理想的なツールです。\u003Cbr>検証時には、Live deviceがクラウドにホストされたiOSまたはAndroidデバイスを使用して、タブから直接制御できます。"
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "ライブ"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "ログイン"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "既に登録済みですか？"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "他のプランを見る"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ 月"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1分\u003C/strong> / 月がプラン\u003Cstrong>$2\u003C/strong>に含まれています"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "プランを見る"
+   },
+   "real_simulation_more_minutes": {
+      "message": "もっと時間が必要ですか？"
+   },
+   "real_simulation_or": {
+      "message": "または"
+   },
+   "real_simulation_os_version": {
+      "message": "バージョン$1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "支払いを更新"
+   },
+   "real_simulation_past_due_note": {
+      "message": "ご利用中のサブスクリプションの最新の支払いが失敗しました。お支払い方法を更新して、実機でのシミュレーション時間を再開してください。"
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "チームのサブスクリプションの最新の支払いが失敗しました。管理者が支払いを完了すると、実機でのシミュレーション時間が再開されます。"
+   },
+   "real_simulation_past_due_title": {
+      "message": "支払い保留中"
+   },
+   "real_simulation_pro_only": {
+      "message": "実際のデバイスでのシミュレーションは、有料プラン専用です。"
+   },
+   "real_simulation_quota_consumed": {
+      "message": "利用可能な$1分を消費しました"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "今月の実際のデバイスでの分数をすべて使用しました。ローカルシミュレーションは引き続き利用可能です。"
+   },
+   "real_simulation_quota_reset": {
+      "message": "使用制限のリセットは\u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "今月残り$1分"
+   },
+   "real_simulation_retry": {
+      "message": "再試行"
+   },
+   "real_simulation_session_ended": {
+      "message": "非アクティブ期間後に実際のデバイスセッションが終了しました。"
+   },
+   "real_simulation_session_revoked": {
+      "message": "実際のデバイスセッションは、同時に複数の場所で開かれていたため中断されました。"
+   },
+   "real_simulation_start": {
+      "message": "クラウドシミュレーターを開始"
+   },
+   "real_simulation_starting": {
+      "message": "実際のデバイスに接続中…"
+   },
+   "real_simulation_title": {
+      "message": "Live deviceシミュレーション"
+   },
+   "real_simulation_trial_note": {
+      "message": "試用期間中は実際のデバイスでのシミュレーションは利用できません。サブスクリプション開始時に分が利用可能になります。"
+   },
+   "real_simulation_trial_title": {
+      "message": "試用期間中は含まれません"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "コピー"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflareドキュメント"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "理解しました"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "ダウンロード"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "CloudflareのQuick Tunnelsは登録不要です。アドレスは毎回変わり、テスト専用であり、プロダクションには使用しないでください。"
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "無料でアカウント不要。"
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Debian / Ubuntu (x86_64)用のコマンド。他のディストリビューション："
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "実際のデバイスはクラウドで動作しています：あなたのマシンを見ることはできません。トンネルはテスト中にローカルサーバーに一時的な公開アドレスを提供します。"
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "ローカルサイトを実際のデバイスでテスト"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "ページがブロックされている場合は、トンネルのアドレスを許可"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "開発サーバーは未知のホスト名を拒否します。Viteではvite.configに追加し、webpack-dev-serverではallowedHosts: 'all'を使用します。"
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "cloudflaredをインストール"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "ターミナルにトンネルのアドレスをコピー"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "数秒後に「\u003Cem>Your quick Tunnel has been created!\u003C/em>」という枠が表示されます。その中のアドレスを\u003Cstrong>https://…trycloudflare.com\u003C/strong>としてコピーし、デバイスのフィールドに貼り付けてください。"
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "ローカルサーバーへのトンネルを開始"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "アドレスは作成後最大1分で応答することがあります：デバイスがエラーを表示した場合は、待ってから再試行してください。"
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "周囲の多くの\u003Ccode>INF\u003C/code>行は通常です：技術情報であり、無視しても構いません。"
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "テスト中はターミナルを開いたままにしてください：トンネルは閉じるか\u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>を押すと停止します。新しいアドレスは毎回生成されます。"
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "プランをアップグレード"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$2の代わりに$1/分"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /月"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2分/月"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "毎月分が更新されます"
+   },
+   "real_simulation_usage": {
+      "message": "使用"
+   },
+   "real_simulation_usage_detail": {
+      "message": "$3プランの$2分のうち$1分を使用しました"
+   },
+   "real_simulation_usage_error": {
+      "message": "使用状況を取得できませんでした。"
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "この拡張機能をどのように評価しますか？"
+   },
+   "review_note_feedback": {
+      "message": "フィードバックをありがとうございます。改善のためにメッセージを送ってください。"
+   },
+   "review_note_store": {
+      "message": "ご意見ありがとうございます。拡張機能のページに評価を追加してください。とても感謝いたします 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "カメラへのアクセス許可が拒否されました。"
+   },
+   "screencast_camera_resize": {
+      "message": "ドラッグしてサイズを変更"
+   },
+   "screencast_error": {
+      "message": "録画中にエラーが発生しました。{こちらをクリック}して回避策を確認してください。"
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "この機能にはChromeのバージョンが古すぎます。Chromeを94.0以上に更新してください。"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "録画が正しくフレーム化されるように、現在のウィンドウ（画面全体ではなく）を共有してください。"
+   },
+   "screencast_menu_daily_limit": {
+      "message": "1日に{n}本の動画の制限に達しました。"
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "マイクへのアクセス許可が拒否されました。"
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "無料版ではビデオ録画は5分に制限されています。"
+   },
+   "screencast_modale_converting": {
+      "message": "変換中… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "どこでも互換性があるが、品質が低い（オプションが有効な場合は透明）"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "PowerPointとの互換性が高いが透明ではない"
+   },
+   "screencast_modale_download_webm": {
+      "message": "デフォルトのWEBM形式でダウンロード（オプションが有効な場合は透明）"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "GIFの最大長は60秒です。それ以上になるとファイルが非常に大きくなります。"
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "ヒント: MP4への変換をより速くするには、録画前に「透明な背景」オプションを無効にしてください。"
+   },
+   "screencast_modale_resolution": {
+      "message": "解像度"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "カスタム（幅px）"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "オリジナル"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "この動画は大きすぎて共有できません（最大200MB）。"
+   },
+   "screencast_modale_share_help": {
+      "message": "クライアントやチームにこの動画のリンクを生成"
+   },
+   "screencast_modale_share_login": {
+      "message": "クライアントやチームにこの動画のリンクを生成。無料のMobile FIRSTアカウントで十分です。"
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "共有するには、編集ボタンで短くしてください。"
+   },
+   "screencast_modale_share_uploading": {
+      "message": "アップロード中… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "適用"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "キャンセル"
+   },
+   "screencast_modale_trim_help": {
+      "message": "エクスポートする前に動画の開始または終了をカット"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "カット中… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "ビデオ品質はビットレート、fps、録画解像度に影響します。品質が高いほどファイルサイズが大きくなります。"
+   },
+   "screencast_start_recording": {
+      "message": "録画を開始"
+   },
+   "screencast_tooltip_device": {
+      "message": "デバイスのみのビデオキャプチャ"
+   },
+   "screencast_tooltip_tab": {
+      "message": "デバイスでタブのビデオキャプチャ"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "キャプチャを生成"
+   },
+   "screenshot_editor_arrow": {
+      "message": "矢印を描く"
+   },
+   "screenshot_editor_blur": {
+      "message": "領域をぼかす"
+   },
+   "screenshot_editor_bold": {
+      "message": "太字"
+   },
+   "screenshot_editor_clear": {
+      "message": "すべて消去"
+   },
+   "screenshot_editor_close": {
+      "message": "エディタを閉じる"
+   },
+   "screenshot_editor_color": {
+      "message": "線の色"
+   },
+   "screenshot_editor_crop": {
+      "message": "切り抜き"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "適用"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "切り抜きをキャンセル"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "枠をリセット"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "カスタムカラー"
+   },
+   "screenshot_editor_delete": {
+      "message": "削除"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "複製"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "円を描く"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "塗りつぶしなし"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "ソフト塗りつぶし"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "ソリッド塗りつぶし"
+   },
+   "screenshot_editor_font_size": {
+      "message": "テキストサイズ"
+   },
+   "screenshot_editor_hide": {
+      "message": "非表示"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "ハイライター"
+   },
+   "screenshot_editor_intensity": {
+      "message": "ぼかしの強さ"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "矢印"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "ぼかし領域"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "楕円"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "ハイライト"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "ライン"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "フリーハンド"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "長方形"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "バッジ"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "テキスト"
+   },
+   "screenshot_editor_layers": {
+      "message": "レイヤー"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "現在レイヤーはありません。画像に描画して追加してください。"
+   },
+   "screenshot_editor_line": {
+      "message": "線を描く"
+   },
+   "screenshot_editor_lock": {
+      "message": "ロック"
+   },
+   "screenshot_editor_pen": {
+      "message": "自由描画"
+   },
+   "screenshot_editor_rect": {
+      "message": "四角形を描く"
+   },
+   "screenshot_editor_redo": {
+      "message": "やり直し"
+   },
+   "screenshot_editor_select": {
+      "message": "選択して移動"
+   },
+   "screenshot_editor_shadow": {
+      "message": "シャドウ"
+   },
+   "screenshot_editor_show": {
+      "message": "表示"
+   },
+   "screenshot_editor_size": {
+      "message": "サイズ"
+   },
+   "screenshot_editor_step": {
+      "message": "番号付きバッジ"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "線の太さ"
+   },
+   "screenshot_editor_text": {
+      "message": "テキストを追加"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "背景付きテキスト"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "アウトライン付きテキスト"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "シンプルテキスト"
+   },
+   "screenshot_editor_undo": {
+      "message": "最後の操作を取り消す"
+   },
+   "screenshot_editor_unlock": {
+      "message": "ロック解除"
+   },
+   "screenshot_menu_1": {
+      "message": "デバイスでキャプチャ"
+   },
+   "screenshot_menu_2": {
+      "message": "サイトのみをキャプチャ"
+   },
+   "screenshot_menu_3": {
+      "message": "ページ全体をキャプチャ"
+   },
+   "screenshot_menu_4": {
+      "message": "タブ全体をキャプチャ"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "1日に{n}枚のスクリーンショットの制限に達しました。"
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "ページの終わりまでに停止"
+   },
+   "screenshot_modale_annotate": {
+      "message": "注釈を付ける"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "エクスポートする前に矢印、テキスト、形を追加"
+   },
+   "screenshot_modale_copy": {
+      "message": "クリップボードに画像をコピー"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "画像をコピー"
+   },
+   "screenshot_modale_download": {
+      "message": "{format}をダウンロード"
+   },
+   "screenshot_modale_download_png": {
+      "message": "PNG形式でダウンロード（圧縮なし）"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "WEBP形式でダウンロード、ほぼどこでも互換性があり、圧縮が最適化されています（推奨）"
+   },
+   "screenshot_modale_edit": {
+      "message": "キャプチャを編集"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "編集"
+   },
+   "screenshot_modale_export": {
+      "message": "エクスポート"
+   },
+   "screenshot_modale_format": {
+      "message": "フォーマット"
+   },
+   "screenshot_modale_help": {
+      "message": "大きな形式で画像を保存するには、画像を右クリックして「画像をコピー」または「保存」を選択するだけです。"
+   },
+   "screenshot_modale_open_editor": {
+      "message": "エディターを開く"
+   },
+   "screenshot_modale_share": {
+      "message": "共有"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "すでにアカウントをお持ちですか？"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "リンクをコピー"
+   },
+   "screenshot_modale_share_create": {
+      "message": "共有リンクを作成"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1日"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n}日"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "このキャプチャは大きすぎて共有できません（最大15MB）。"
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "キャプチャを共有するには、Mobile FIRSTアカウントにログインしてください。"
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "このオプションはPROサブスクライバー専用です。"
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "無料版の50個のアクティブリンクの制限に達しました。リンクが期限切れになるのを待つか、PRO版にアップグレードしてください。"
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "有効期限"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "このリンクは{date}に期限切れになります。"
+   },
+   "screenshot_modale_share_help": {
+      "message": "このキャプチャのリンクをクライアントやチームに生成"
+   },
+   "screenshot_modale_share_login": {
+      "message": "このキャプチャのリンクをクライアントやチームに生成。無料のMobile FIRSTアカウントで十分です。"
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "共有リンクを表示"
+   },
+   "screenshot_modale_share_never": {
+      "message": "なし"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "このリンクは期限切れになりません。"
+   },
+   "screenshot_modale_share_new": {
+      "message": "別のリンクを作成"
+   },
+   "screenshot_modale_share_password": {
+      "message": "パスワードで保護"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "パスワード"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "このリンクを削除"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "チーム{team}のみが閲覧可能"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "チームのみが閲覧可能"
+   },
+   "screenshot_modale_title": {
+      "message": "スクリーンショット"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "スクリーンショットをダウンロードしました"
+   },
+   "screenshot_toast_open": {
+      "message": "開く"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "コンテキスト"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "技術的な制限のため、スクリーンショットを撮る際にエラーメッセージが表示されることがあります。"
+   },
+   "screenshot_workaround_solution": {
+      "message": "回避策"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "この場合、ページ上で右クリックし、「モバイルシミュレーター」を選択し、「📷 スクリーンショットを撮る」を選択するだけでキャプチャを開始できます。"
+   },
+   "screenshot_workaround_title": {
+      "message": "スクリーンショットの回避策"
+   },
+   "see_less": {
+      "message": "表示を減らす"
+   },
+   "see_more": {
+      "message": "もっと見る"
+   },
+   "select": {
+      "message": "選択..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "PROバージョンをアンロックするにはサインアップしてください。すでにアカウントをお持ちの場合はログインしてください。"
+   },
+   "settings_account_cta_title": {
+      "message": "アカウントにアクセス"
+   },
+   "settings_account_greeting": {
+      "message": "こんにちは $1,"
+   },
+   "settings_background_image": {
+      "message": "背景画像"
+   },
+   "settings_background_image_choose": {
+      "message": "画像を選択"
+   },
+   "settings_background_image_empty": {
+      "message": "画像なし"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "この画像を読み込めませんでした"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "この画像は大きすぎます"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "このファイルは画像ではありません"
+   },
+   "settings_background_image_layout": {
+      "message": "レイアウト"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "左下"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "右下"
+   },
+   "settings_background_image_layout_center": {
+      "message": "中央"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "画面に合わせる"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "全体に表示"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "タイル"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "引き伸ばし"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "左上"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "右上"
+   },
+   "settings_background_image_remove": {
+      "message": "削除"
+   },
+   "settings_background_image_replace": {
+      "message": "置き換え"
+   },
+   "settings_background_image_size": {
+      "message": "サイズ"
+   },
+   "settings_batterie_level": {
+      "message": "デバイスのヘッダー内のバッテリーレベル（％）"
+   },
+   "settings_block_service_workers": {
+      "message": "シミュレーターで Service Worker を無効にする"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker はシミュレーターを経由せずにキャッシュからページを配信することがあります。その場合、サイトがデスクトップ版で表示されたり、誤った言語で表示されたり、まったく表示されなかったりする可能性があります。サイトの動作に Service Worker が必要な場合にのみ、チェックを外してください。"
+   },
+   "settings_camera": {
+      "message": "カメラ"
+   },
+   "settings_change_analytics": {
+      "message": "100％匿名かつ個人情報を含まない使用データを共有して、開発者が拡張機能を改善するのを助けます。"
+   },
+   "settings_change_background": {
+      "message": "背景色を変更"
+   },
+   "settings_change_cursor": {
+      "message": "タッチスクロール & モバイルカーソル表示"
+   },
+   "settings_countdown": {
+      "message": "カウントダウン（秒）"
+   },
+   "settings_default_device": {
+      "message": "毎回の起動時にデフォルトの端末"
+   },
+   "settings_default_device_placeholder": {
+      "message": "デバイスを選択"
+   },
+   "settings_device_default_url": {
+      "message": "デバイスに表示されるURLを変更"
+   },
+   "settings_device_forced_time": {
+      "message": "デバイスに表示される時間を強制する"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "現在の時刻に戻す"
+   },
+   "settings_device_hide": {
+      "message": "デバイスフレームを表示"
+   },
+   "settings_device_language": {
+      "message": "デバイスの言語"
+   },
+   "settings_device_language_default": {
+      "message": "ブラウザの言語"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Live deviceセッション中は表示カスタマイズ設定はアクティブではありません。"
+   },
+   "settings_fullscreen": {
+      "message": "デバイス内でフルスクリーンサイト"
+   },
+   "settings_h2_advanced": {
+      "message": "詳細設定"
+   },
+   "settings_h2_customization": {
+      "message": "カスタマイズ"
+   },
+   "settings_h2_device": {
+      "message": "デバイス"
+   },
+   "settings_h2_display": {
+      "message": "全体表示"
+   },
+   "settings_h2_global": {
+      "message": "一般"
+   },
+   "settings_h2_multiwindow": {
+      "message": "マルチウィンドウモード"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "デバイスのブラウザインターフェース（アドレスバーなど）を非表示にする"
+   },
+   "settings_hide_keyboard": {
+      "message": "入力時にキーボードの表示をシミュレート"
+   },
+   "settings_login_button": {
+      "message": "ログイン"
+   },
+   "settings_microphone": {
+      "message": "マイク"
+   },
+   "settings_nav_account": {
+      "message": "アカウント"
+   },
+   "settings_nav_advanced": {
+      "message": "詳細"
+   },
+   "settings_nav_appearance": {
+      "message": "外観"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "デバイス"
+   },
+   "settings_nav_screencasts": {
+      "message": "ビデオ録画"
+   },
+   "settings_nav_screenshots": {
+      "message": "スクリーンショット"
+   },
+   "settings_network_name": {
+      "message": "モバイルネットワーク名"
+   },
+   "settings_network_name_disabled": {
+      "message": "ステータスバーのアイコンで「ネットワーク + ネットワーク名 + バッテリー」をまず選択してください。"
+   },
+   "settings_os_display": {
+      "message": "OS表示"
+   },
+   "settings_os_display_full_desc": {
+      "message": "OSのステータスバーとブラウザ（アドレスバー）を表示します。"
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "ブラウザを非表示にしますが、OSのステータスバーは保持します。"
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "OSのステータスバーとブラウザを非表示にします。"
+   },
+   "settings_presenter_mode": {
+      "message": "プレゼンテーションモード（右メニューはホバー時のみ表示）"
+   },
+   "settings_pro_account": {
+      "message": "サブスクリプションを管理"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "あなたのサブスクリプションは終了します"
+   },
+   "settings_pro_account_past_due": {
+      "message": "サブスクリプションの更新に失敗しました。PROバージョンを維持するには、支払い情報を更新してください。"
+   },
+   "settings_pro_account_reactivate": {
+      "message": "サブスクリプションを再開する"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "PWAを自動的に検出してモバイルアプリとして表示します。"
+   },
+   "settings_recording_click_animation": {
+      "message": "記録中にクリックごとにアニメーションを表示"
+   },
+   "settings_recording_tab_audio": {
+      "message": "ビデオにサイトの音声を含める"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "スクリーンショットを自動的にコンピュータにダウンロード"
+   },
+   "settings_screenshot_default_format": {
+      "message": "デフォルトフォーマット"
+   },
+   "settings_scrollbar_show": {
+      "message": "デバイス内のネイティブスクロールバーを表示"
+   },
+   "settings_shortcuts": {
+      "message": "キーボードショートカットを設定"
+   },
+   "settings_signup_button": {
+      "message": "サインアップ"
+   },
+   "settings_status_bar": {
+      "message": "ステータスバーのアイコン"
+   },
+   "settings_status_bar_airplane": {
+      "message": "機内モードとバッテリー"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "モバイルネットワーク、5Gとバッテリー"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "モバイルネットワーク、Wi-Fiとバッテリー"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fiとバッテリー"
+   },
+   "settings_subscribe": {
+      "message": "PROバージョンをアンロック"
+   },
+   "settings_subscribe_button": {
+      "message": "購読する"
+   },
+   "settings_sync_events": {
+      "message": "ウィンドウ間でイベントを同期する（クリック、スクロールなど）"
+   },
+   "settings_theme": {
+      "message": "テーマ"
+   },
+   "settings_theme_auto": {
+      "message": "自動"
+   },
+   "settings_theme_dark": {
+      "message": "ダーク"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "背景が有効な場合、テーマはその色に合わせて自動的に調整されます。"
+   },
+   "settings_theme_light": {
+      "message": "ライト"
+   },
+   "settings_title": {
+      "message": "設定"
+   },
+   "settings_transparent_background": {
+      "message": "透明な背景"
+   },
+   "settings_transparent_background_info": {
+      "message": "このオプションはより多くの計算を必要とし、コンピュータに応じて表示が遅くなる可能性があります（WEBMおよびGIF形式のみ対応）"
+   },
+   "settings_video_quality": {
+      "message": "ビデオ品質"
+   },
+   "settings_video_quality_high": {
+      "message": "優れた"
+   },
+   "settings_video_quality_low": {
+      "message": "中"
+   },
+   "settings_video_quality_medium": {
+      "message": "良い"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "このモバイルシミュレーターは役に立ちますか？"
+   },
+   "sharing_h2": {
+      "message": "それなら、同僚や友人と共有してください"
+   },
+   "sharing_review_1": {
+      "message": "そして、もし1分あれば"
+   },
+   "sharing_review_2": {
+      "message": "レビューを追加"
+   },
+   "sharing_review_3": {
+      "message": "してくれると嬉しいです！🙂"
+   },
+   "sharing_review_button": {
+      "message": "レビューを追加"
+   },
+   "sharing_txt": {
+      "message": "モバイル＆タブレットでサイトをテストするためのシミュレーター"
+   },
+   "shortcut_real_simulation": {
+      "message": "実際のデバイスでシミュレーションを開始/停止"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "これは単なる画像です。ご自身のキーボードを使用してください。"
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 は、別のページ内でのページ表示を許可していません: サイトは Firefox でシミュレートできません。"
+   },
+   "simulator_header_info": {
+      "message": "これは単なる画像です。URLを変更するには、上記のChromeフィールドを使用してください。"
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> タブレット"
+   },
+   "try_it": {
+      "message": "今すぐ試す"
+   },
+   "update_4_14_5_description": {
+      "message": "スクリーンショットの解像度と品質が大幅に向上しました。"
+   },
+   "update_4_14_5_title": {
+      "message": "より鮮明なキャプチャ"
+   },
+   "update_4_15_0_description": {
+      "message": "スマートフォンとタブレットでのタッチスクロールを有効にします。"
+   },
+   "update_4_15_0_title": {
+      "message": "タッチスクロール"
+   },
+   "update_4_15_5_description": {
+      "message": "ローカルファイルでの全ページキャプチャとiOS 26での表示単位の修正（vh、dhv、lvh、svh）。"
+   },
+   "update_4_15_5_title": {
+      "message": "修正"
+   },
+   "update_4_16_0_description": {
+      "message": "特定の寸法で独自のデバイスを追加できるようになりました。"
+   },
+   "update_4_16_0_title": {
+      "message": "カスタムデバイス"
+   },
+   "update_4_17_0_description": {
+      "message": "複数のデバイスを同時に並べて比較できます。クリック、スクロール、キーボードが同期されます。"
+   },
+   "update_4_17_0_title": {
+      "message": "デバイスの比較"
+   },
+   "update_4_19_0_description": {
+      "message": "Google Pixel 10の3モデル、Motorola Razr 70 Ultra、Infinix Hot 70、Samsung Galaxy A17。"
+   },
+   "update_4_19_0_title": {
+      "message": "6つの新しいAndroidデバイス"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro、iPhone 18 Pro Max、折りたたみ式のiPhone Duo、折りたたみ版と展開版。"
+   },
+   "update_4_21_0_title": {
+      "message": "4つの新しいiPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "クラウドにホストされたiOSまたはAndroidデバイスでサイトを実行し、タブから直接操作します。"
+   },
+   "update_4_22_0_title": {
+      "message": "Live deviceを発見"
+   },
+   "update_4_23_0_description": {
+      "message": "設定から、お好きな画像でシミュレーターの背景をカスタマイズできます。"
+   },
+   "update_4_23_0_title": {
+      "message": "背景画像"
+   },
+   "update_4_24_0_description": {
+      "message": "新しいデバイス: Google Pixel 11 Pro と Pro XL、Motorola Moto G87、Samsung Galaxy Z Fold8（折りたたみ時と展開時）、HP OmniBook 5 14インチ、Dell E2222H 22インチモニター、Samsung The Frame 65インチテレビ。\n\n無料になったデバイス: iPhone 15、15 Plus、15 Pro、15 Pro Max、Pixel 8、Galaxy S22 Ultra、S24、S24 Ultra。"
+   },
+   "update_4_24_0_title": {
+      "message": "8台の新しいデバイスと8台の無料デバイス"
+   },
+   "update_4_25_0_description": {
+      "message": "スクリーンショットエディターが無料になりました：エクスポートする前に矢印、テキスト、形で注釈を付けましょう。また、ワンクリックでキャプチャを共有できるようになりました。"
+   },
+   "update_4_25_0_title": {
+      "message": "新しいスクリーンショットエディターと共有リンク"
+   },
+   "update_4_26_0_description": {
+      "message": "エディターで直接キャプチャをトリミングします。コンピューターには独自のカテゴリがあり、Mac は macOS 27 の Safari バーを表示します。\n\n新しいデバイス：Xiaomi 17、17 Ultra、17T、17T Pro、Redmi Note 17、MacBook Air M5 13\"、MacBook Pro M5 16\"、Studio Display 27\"、iPad A16 11\"。\n\n無料になりました：Dell Latitude 3420 14\" と Samsung Galaxy A17。"
+   },
+   "update_4_26_0_title": {
+      "message": "キャプチャのトリミングと9つの新しいデバイス"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15から18はiOS 27を表示し、17台のAndroidデバイスはAndroid 17を表示し、新しいステータスバーを備えています。すべてのiPadはiPadOS 27のSafariバーを表示します。\n\n設定 > デバイス > カスタマイズ (PRO) でステータスバーのアイコンとモバイルネットワーク名（5G、LTE、4Gなど）を選択してください。"
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27、Android 17とステータスバーのカスタマイズ"
+   },
+   "update_4_28_0_description": {
+      "message": "デバイスメニューにOS、ブランド、年、画面サイズでフィルターをかける新しい検索フィールドとフィルター。\n\niOS 27キーボードはフィールドの種類（メール、番号、URLなど）に適応します。ビデオ録画にはサイトの音声も含まれます。\n\nそしてApple HomeViewが追加されました。"
+   },
+   "update_4_28_0_title": {
+      "message": "デバイスフィルター、iOS 27キーボード、新しいHomeViewデバイス"
+   },
+   "update_4_29_0_description": {
+      "message": "シミュレートされたデバイスの言語を選択します：テストされたサイトがそれを受け取り、アラビア語またはヘブライ語の場合はインターフェースが右から左に切り替わります。\n\nページをリロードせずに縦向きから横向きに切り替えます。\n\n新しいデバイス：iPad Pro 13\" (2026)、Honor 600 Pro、Galaxy Tab Active5 Pro 5G、HP Chromebook 14a、およびThinkPad P14s Gen 6。"
+   },
+   "update_4_29_0_title": {
+      "message": "デバイスの言語と瞬時の回転"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27では、表示が実際のiPhoneに合わせて調整されました：viewport、vh単位、safe-area、Liquid GlassのSafariバー。PWAはiPhoneと同じように開きます（black-translucent、fullscreen、minimal-ui）。\n\nテスト中のサイトのライトテーマまたはダークテーマが、拡張機能のテーマに連動するようになりました。"
+   },
+   "update_4_30_0_title": {
+      "message": "iOS 26/27のSafariをより忠実に再現、その他の修正"
+   },
+   "update_tag_feature": {
+      "message": "機能"
+   },
+   "update_tag_fix": {
+      "message": "修正"
+   },
+   "update_tag_improvement": {
+      "message": "改善"
+   },
+   "update_tag_new": {
+      "message": "NEW"
+   },
+   "windows_taskbar_search": {
+      "message": "検索"
+   }
+}

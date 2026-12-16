@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Set up Responsive Viewer</title>
+    <link rel="icon" href="logo.png" />
+    <style>
+      /* The viewer's dark theme (src/app.css), as plain CSS. */
+      :root {
+        --background: hsl(240 10% 3.9%);
+        --foreground: hsl(0 0% 98%);
+        --muted: hsl(240 3.7% 15.9%);
+        --muted-foreground: hsl(240 5% 64.9%);
+        --border: hsl(240 3.7% 15.9%);
+        --primary: hsl(44 90% 61%);
+        --primary-hover: hsl(44 90% 61% / 0.9);
+        --primary-foreground: hsl(240 5.9% 10%);
+        --error: hsl(0 84.2% 60.2%);
+        /* The theme's dark input border is 1.3:1 on the background; controls
+           here need 3:1, so they use zinc-500. */
+        --control: #71717a;
+        --radius: 8px;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.5 ui-sans-serif,
+          system-ui,
+          sans-serif;
+        color: var(--foreground);
+        background: var(--background);
+      }
+      a {
+        color: var(--foreground);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: var(--primary);
+      }
+      :focus-visible {
+        outline: 2px solid var(--foreground);
+        outline-offset: 2px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .icon {
+        flex: none;
+        width: 16px;
+        height: 16px;
+      }
+
+      /* Header: the name on the left, in line with the content; on the
+         right, a pointer to the place in Chrome's toolbar where step 1
+         happens, until the icon is pinned. The header spans the whole window,
+         so the pointer sits under Chrome's puzzle piece at any width (the
+         piece is about 90 px from the window's right edge). */
+      header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 96px 16px max(40px, calc((100% - 1280px) / 2 + 40px));
+        font-weight: 600;
+      }
+      .brand {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .brand img {
+        width: 24px;
+        height: 24px;
+      }
+      .hint {
+        display: flex;
+        white-space: nowrap;
+        gap: 8px;
+        align-items: center;
+        color: var(--muted-foreground);
+        font-weight: 400;
+        transition: opacity 200ms ease;
+      }
+      .pinned .hint {
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 200ms ease,
+          visibility 0s 200ms;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 64px;
+        align-items: start;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 48px 40px 64px;
+      }
+      h1 {
+        margin: 0 0 32px;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+
+      /* The two steps. Each has a number that turns into a check when done. */
+      .steps {
+        display: grid;
+        gap: 32px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 16px;
+      }
+      .mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid var(--control);
+        border-radius: 50%;
+        font-weight: 600;
+        transition:
+          background-color 200ms ease,
+          border-color 200ms ease;
+      }
+      .mark .icon {
+        position: absolute;
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+      .mark span {
+        transition: opacity 200ms ease;
+      }
+      .done .mark {
+        border-color: var(--foreground);
+        background: var(--foreground);
+        color: var(--background);
+      }
+      .done .mark .icon {
+        opacity: 1;
+      }
+      .done .mark span {
+        opacity: 0;
+      }
+      h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+      }
+      .step p {
+        margin: 4px 0 0;
+        color: var(--muted-foreground);
+      }
+      .step p .icon {
+        margin: 0 4px;
+        vertical-align: -3px;
+        color: var(--foreground);
+      }
+      .step p img {
+        width: 16px;
+        height: 16px;
+        margin: 0 4px;
+        vertical-align: -3px;
+      }
+
+      .open {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .open input {
+        flex: 1;
+        min-width: 0;
+        height: 36px;
+        padding: 0 12px;
+        border: 1px solid var(--control);
+        border-radius: calc(var(--radius) - 2px);
+        background: var(--background);
+        color: var(--foreground);
+        font: inherit;
+      }
+      .open input::placeholder {
+        color: var(--muted-foreground);
+      }
+      .open input:focus-visible {
+        border-color: var(--foreground);
+        outline: none;
+      }
+      .open input[aria-invalid='true'] {
+        border-color: var(--error);
+      }
+      .primary {
+        flex: none;
+        height: 36px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: calc(var(--radius) - 2px);
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 150ms ease;
+      }
+      .primary:hover {
+        background: var(--primary-hover);
+      }
+      /* When step 1 turns done, its text folds to the one "Done" line: the
+         old text fades out as its height closes, the new one fades in as it
+         opens, so step 2 slides up by the difference and leaves no hole. */
+      .fold {
+        display: grid;
+        grid-template-rows: 1fr;
+        transition:
+          grid-template-rows 200ms ease,
+          opacity 200ms ease,
+          visibility 0s;
+      }
+      .swap {
+        margin-top: 4px;
+      }
+      .fold > p {
+        min-height: 0;
+        margin: 0;
+        overflow: hidden;
+      }
+      .fold.did,
+      .done .fold.todo {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          grid-template-rows 200ms ease,
+          opacity 200ms ease,
+          visibility 0s 200ms;
+      }
+      .done .fold.did {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        visibility: visible;
+        transition:
+          grid-template-rows 200ms ease,
+          opacity 200ms ease,
+          visibility 0s;
+      }
+      /* Under the form, one line: what to do in the new tab, or why an
+         address did not open. They share the line and cross-fade, so
+         nothing below moves when the error comes or goes. */
+      .note {
+        display: grid;
+        margin-top: 8px;
+      }
+      .note p {
+        grid-area: 1 / 1;
+        margin: 0;
+        text-wrap: balance;
+        transition:
+          opacity 150ms ease,
+          visibility 0s;
+      }
+      .note p.error {
+        color: var(--error);
+        opacity: 0;
+      }
+      .note.failed p.error {
+        opacity: 1;
+      }
+      .note.failed p.then {
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 150ms ease,
+          visibility 0s 150ms;
+      }
+      .step p.alt {
+        margin-top: 8px;
+      }
+
+      /* The demo: a real recording of the viewer. */
+      figure {
+        margin: 0;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1440 / 690;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--muted);
+        cursor: pointer;
+      }
+      video[controls] {
+        cursor: auto;
+      }
+      figcaption {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 12px;
+        color: var(--muted-foreground);
+      }
+      .toggle {
+        display: inline-flex;
+        flex: none;
+        gap: 8px;
+        align-items: center;
+        height: 28px;
+        padding: 0 8px;
+        border: 1px solid var(--control);
+        border-radius: calc(var(--radius) - 2px);
+        background: transparent;
+        color: var(--foreground);
+        font: inherit;
+        cursor: pointer;
+        transition: background-color 150ms ease;
+      }
+      .toggle:hover {
+        background: var(--muted);
+      }
+      .toggle .icon {
+        width: 12px;
+        height: 12px;
+      }
+      .toggle .play,
+      .toggle.paused .pause {
+        display: none;
+      }
+      .toggle.paused .play {
+        display: block;
+      }
+
+      /* One column: the steps first, then the demo. */
+      @media (max-width: 1023px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 48px;
+          max-width: 720px;
+          padding: 32px 24px 48px;
+        }
+        header {
+          padding-left: max(24px, calc((100% - 720px) / 2 + 24px));
+        }
+      }
+      @media (max-width: 480px) {
+        header {
+          padding: 12px 64px 12px 16px;
+        }
+        .brand span {
+          display: none;
+        }
+        main {
+          padding: 24px 16px 40px;
+        }
+        figcaption {
+          align-items: flex-start;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="logo.png" alt="" />
+        <span>Responsive Viewer</span>
+      </div>
+      <div class="hint" id="hint">
+        <span>The puzzle piece is up here</span>
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 7h10v10" />
+          <path d="M7 17 17 7" />
+        </svg>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h1>Set up in two steps</h1>
+        <ol class="steps">
+          <li class="step" id="step-pin">
+            <div class="mark" aria-hidden="true">
+              <span>1</span>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </div>
+            <div>
+              <h2>Pin the icon</h2>
+              <div class="swap" aria-live="polite">
+                <div class="fold todo">
+                  <p>
+                    Click the puzzle piece<svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"
+                      /></svg
+                    >at the top right of Chrome, then the pin<svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 17v5" />
+                      <path
+                        d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+                      /></svg
+                    >next to Responsive Viewer.
+                  </p>
+                </div>
+                <div class="fold did">
+                  <p>
+                    Done. The icon<img src="logo.png" alt="" />is in your
+                    toolbar.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="mark" aria-hidden="true"><span>2</span></div>
+            <div>
+              <h2>Open your site</h2>
+              <form class="open" id="open" novalidate>
+                <label class="sr-only" for="site">Your website's address</label>
+                <input
+                  id="site"
+                  name="site"
+                  type="text"
+                  inputmode="url"
+                  autocomplete="url"
+                  spellcheck="false"
+                  placeholder="localhost:3000"
+                  aria-describedby="site-error"
+                />
+                <button class="primary" type="submit">Open</button>
+              </form>
+              <div class="note" id="note">
+                <p class="error" id="site-error" role="alert"></p>
+                <p class="then">
+                  In the new tab, click the icon<img src="logo.png" alt="" />in
+                  the toolbar.
+                </p>
+              </div>
+              <p class="alt">
+                No site at hand?
+                <a
+                  id="try"
+                  href="https://developer.mozilla.org/en-US/"
+                  target="_blank"
+                  rel="noopener"
+                  >Try a sample page</a
+                >
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <figure>
+        <video
+          id="demo"
+          src="welcome/demo.webm"
+          poster="welcome/demo-poster.webp"
+          width="1440"
+          height="690"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-label="Responsive Viewer showing one website on a phone, a tablet and a laptop screen. The mouse scrolls the phone screen, and the other screens scroll with it."
+        ></video>
+        <figcaption>
+          <button class="toggle paused" id="toggle" type="button" hidden>
+            <svg
+              class="icon pause"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="5" y="4" width="5" height="16" rx="1" />
+              <rect x="14" y="4" width="5" height="16" rx="1" />
+            </svg>
+            <svg
+              class="icon play"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"
+              />
+            </svg>
+            <span>Play</span>
+          </button>
+          Scroll or click in one screen, and the others follow.
+        </figcaption>
+      </figure>
+    </main>
+    <script src="welcome.js"></script>
+  </body>
+</html>

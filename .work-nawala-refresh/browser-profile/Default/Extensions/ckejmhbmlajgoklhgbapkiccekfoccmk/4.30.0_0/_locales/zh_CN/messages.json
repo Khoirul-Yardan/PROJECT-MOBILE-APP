@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> 安卓手机"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> 苹果手机"
+   },
+   "button_feedback": {
+      "message": "添加评分"
+   },
+   "button_message": {
+      "message": "给我们发送消息"
+   },
+   "close": {
+      "message": "关闭"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> 电脑"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "设备名称"
+   },
+   "contact_message_field_placeholder": {
+      "message": "三星Galaxy S24 Ultra，iPhone 17 Pro Max等。"
+   },
+   "contact_title": {
+      "message": "您寻找的设备不在列表中？告诉我们！"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "在此标签页上激活移动视图"
+   },
+   "copied": {
+      "message": "已复制"
+   },
+   "custom_device_add": {
+      "message": "添加自定义设备"
+   },
+   "custom_device_dpr": {
+      "message": "设备像素比"
+   },
+   "custom_device_error_name": {
+      "message": "设备名称是必需的。"
+   },
+   "custom_device_error_os": {
+      "message": "操作系统是必需的。"
+   },
+   "custom_device_error_ua": {
+      "message": "用户代理是必需的。"
+   },
+   "custom_device_error_viewport": {
+      "message": "视口宽度和高度必须在 10 到 4096 之间。"
+   },
+   "custom_device_height": {
+      "message": "视口高度 (px)"
+   },
+   "custom_device_less": {
+      "message": "更少设置"
+   },
+   "custom_device_more": {
+      "message": "更多设置"
+   },
+   "custom_device_name": {
+      "message": "设备名称"
+   },
+   "custom_device_network": {
+      "message": "网络"
+   },
+   "custom_device_os_name": {
+      "message": "操作系统"
+   },
+   "custom_device_os_version": {
+      "message": "操作系统版本"
+   },
+   "custom_device_submit": {
+      "message": "添加"
+   },
+   "custom_device_title": {
+      "message": "添加自定义设备"
+   },
+   "custom_device_ua": {
+      "message": "用户代理字符串"
+   },
+   "custom_device_ua_custom": {
+      "message": "自定义用户代理"
+   },
+   "custom_device_ua_preset": {
+      "message": "用户代理"
+   },
+   "custom_device_width": {
+      "message": "视口宽度 (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "无法加载设备视觉效果。这可能是由于广告拦截器或您公司的安全策略所致。模拟器仍然可以完全使用，只是未显示模型。"
+   },
+   "device_mockup_blocked_title": {
+      "message": "设备模型不可用"
+   },
+   "device_variant_folded": {
+      "message": "折叠"
+   },
+   "device_variant_unfolded": {
+      "message": "展开"
+   },
+   "dimensions": {
+      "message": "尺寸"
+   },
+   "error": {
+      "message": "错误"
+   },
+   "error_contact": {
+      "message": "{如果问题仍然存在，请联系我们}。"
+   },
+   "extDescription": {
+      "message": "Phone Simulator - 免费的 Chrome 扩展程序，用于在 100 多种设备上测试和预览您的网站"
+   },
+   "extName": {
+      "message": "移动电话模拟器 - 响应式网站测试"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "不回答"
+   },
+   "feedback_company_type": {
+      "message": "您的公司类型是什么？"
+   },
+   "feedback_company_type_agency": {
+      "message": "小型企业（10-49名员工）"
+   },
+   "feedback_company_type_freelance": {
+      "message": "自由职业者"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "超大型企业/集团（5000+名员工）"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "微型企业（1-9名员工）"
+   },
+   "feedback_company_type_pme": {
+      "message": "大型企业（250-4999名员工）"
+   },
+   "feedback_company_type_startup": {
+      "message": "中型企业（50-249名员工）"
+   },
+   "feedback_error_required": {
+      "message": "所有字段都是空的🤔"
+   },
+   "feedback_frequency": {
+      "message": "您使用此扩展的频率如何？"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "偶尔"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "每周多次"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "每天"
+   },
+   "feedback_frequency_rare": {
+      "message": "很少"
+   },
+   "feedback_improvements": {
+      "message": "您希望看到哪些改进？"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "一个想法，一个摩擦，一个缺失..."
+   },
+   "feedback_profession": {
+      "message": "您的职业部门是什么？"
+   },
+   "feedback_profession_designer": {
+      "message": "设计"
+   },
+   "feedback_profession_developer": {
+      "message": "开发"
+   },
+   "feedback_profession_marketing": {
+      "message": "市场营销"
+   },
+   "feedback_profession_other": {
+      "message": "其他"
+   },
+   "feedback_profession_product": {
+      "message": "产品管理"
+   },
+   "feedback_profession_qa": {
+      "message": "测试/QA"
+   },
+   "feedback_profession_sales": {
+      "message": "销售"
+   },
+   "feedback_submit": {
+      "message": "发送"
+   },
+   "feedback_submitted": {
+      "message": "非常感谢您的反馈🤗"
+   },
+   "feedback_title": {
+      "message": "帮助我们使Mobile FIRST对您更有用 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "测试我的网站，进行客户演示..."
+   },
+   "feedback_use_cases": {
+      "message": "您为什么使用Mobile FIRST？"
+   },
+   "get_pro": {
+      "message": "获取专业版"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "最新更新"
+   },
+   "link": {
+      "message": "链接"
+   },
+   "logout_modale_button": {
+      "message": "登录"
+   },
+   "logout_modale_message": {
+      "message": "此设备不再是您授权的终端之一。如果您手动删除了此访问，则需要重新登录。"
+   },
+   "logout_modale_message2": {
+      "message": "出于安全原因，您已自动退出您的帐户。但您可以通过点击下面的按钮重新登录。"
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ 您想分享您的订阅吗？要授权其他人，只需从您的帐户的“用户”部分添加他们。"
+   },
+   "logout_modale_title": {
+      "message": "您已在此设备上自动注销"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "选项卡中可见的设备"
+   },
+   "menu_add_window": {
+      "message": "添加窗口"
+   },
+   "menu_change_device": {
+      "message": "更换设备或比较"
+   },
+   "menu_close_alone": {
+      "message": "禁用模拟器"
+   },
+   "menu_close_window": {
+      "message": "关闭此窗口"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> 您寻找的设备不在列表中？告诉我们！"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;我的自定义设备"
+   },
+   "menu_custom_devices_banner": {
+      "message": "添加您自己的自定义设备！"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "禁用比较模式"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "启用比较模式"
+   },
+   "menu_extensions": {
+      "message": "发现我们的其他Chrome扩展"
+   },
+   "menu_faq_all": {
+      "message": "查看所有常见问题"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "如何检测我的网站是否在模拟器中显示？"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "如何在隐身模式下激活模拟器？"
+   },
+   "menu_faq_integrate_image": {
+      "message": "如何将图像集成到设备框架中？"
+   },
+   "menu_faq_scroll": {
+      "message": "无法在模拟器中滚动"
+   },
+   "menu_faq_shortcut": {
+      "message": "如何设置键盘快捷键？"
+   },
+   "menu_faq_subscription": {
+      "message": "为什么我的订阅不起作用？"
+   },
+   "menu_faq_title": {
+      "message": "常见问题"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> 收藏夹"
+   },
+   "menu_filter_brand": {
+      "message": "品牌"
+   },
+   "menu_filter_clear": {
+      "message": "清除"
+   },
+   "menu_filter_no_result": {
+      "message": "没有符合这些筛选条件的设备。"
+   },
+   "menu_filter_os": {
+      "message": "操作系统"
+   },
+   "menu_filter_reset": {
+      "message": "重置"
+   },
+   "menu_filter_screen": {
+      "message": "屏幕"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "电脑"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "手机"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "平板"
+   },
+   "menu_filter_selected": {
+      "message": "已选择 $1 个"
+   },
+   "menu_filter_year": {
+      "message": "年份"
+   },
+   "menu_info_device": {
+      "message": "此设备的特性和模型"
+   },
+   "menu_info_device_features": {
+      "message": "特性（视口分辨率等）"
+   },
+   "menu_info_device_mockup": {
+      "message": "透明PNG格式的免费模型"
+   },
+   "menu_real_simulation_off": {
+      "message": "返回本地模拟"
+   },
+   "menu_real_simulation_on": {
+      "message": "在真实设备上启动"
+   },
+   "menu_report": {
+      "message": "报告错误"
+   },
+   "menu_rotate": {
+      "message": "更改方向"
+   },
+   "menu_screencast": {
+      "message": "录制屏幕视频"
+   },
+   "menu_screenshot": {
+      "message": "截屏"
+   },
+   "menu_search_placeholder": {
+      "message": "名称、分辨率、操作系统…"
+   },
+   "menu_search_title": {
+      "message": "搜索"
+   },
+   "menu_send_improvement": {
+      "message": "提出改进建议"
+   },
+   "menu_send_message": {
+      "message": "帮助中心"
+   },
+   "menu_settings": {
+      "message": "配置"
+   },
+   "menu_share": {
+      "message": "分享给同事、朋友..."
+   },
+   "menu_vote_feature": {
+      "message": "为您想要的功能投票"
+   },
+   "menu_zoom": {
+      "message": "在设备中缩放"
+   },
+   "modale_bug_contact": {
+      "message": "您发现了一个错误或有改进建议吗？{联系我们}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "更多设置"
+   },
+   "new_comparison_feature_h1": {
+      "message": "立即发现新的多设备比较功能！"
+   },
+   "new_comparison_feature_h2": {
+      "message": "在同一窗口中同时比较多个设备的显示。滚动、点击、键盘同步。"
+   },
+   "new_video_feature_h1": {
+      "message": "立即体验全新的视频捕获功能！"
+   },
+   "new_video_feature_h2": {
+      "message": "以更高质量录制，提供新选项和透明背景"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.14.5\u003C/strong>显著提高了截图的\u003Cstrong>分辨率和质量\u003C/strong>\u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.15.0\u003C/strong>为智能手机和平板电脑启用\u003Cstrong>触摸滚动\u003C/strong>\u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.15.0\u003C/strong>为智能手机和平板电脑启用\u003Cstrong>触摸滚动\u003C/strong>。"
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.15.5\u003C/strong>\u003Cul>\u003Cli>修正\u003Cstrong>本地文件\u003C/strong>的全页面截图问题。\u003C/li>\u003Cli>修正\u003Cstrong>iOS&nbsp;26\u003C/strong>上的 vh、dhv、lvh、svh 单位问题。\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.16.0\u003C/strong>添加了创建自定义设备的功能 \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.17.0\u003C/strong>添加了同时比较多个设备的功能！\u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>欢迎使用Mobile FIRST 👋\u003C/strong>一键模拟手机、平板和电脑，轻松测试和查看您的网站。\u003Cbr>\u003Cbr>\u003Cstrong>菜单在右侧 ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "可选"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "安装"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "此扩展允许您捕获屏幕上的任何颜色。"
+   },
+   "other_extensions_color_picker_title": {
+      "message": "颜色选择器"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "只需点击一下即可识别网页上任何文本使用的字体。"
+   },
+   "other_extensions_font_finder_title": {
+      "message": "字体查找器"
+   },
+   "other_extensions_h1": {
+      "message": "发现我们全新的免费扩展"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> 特殊"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "启用选项"
+   },
+   "popup_activate_local_files_info": {
+      "message": "此模拟器默认无法在本地文件（file:///）上激活，但您可以在Chrome设置中手动启用该选项。"
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "此模拟器无法默认在本地文件 (file:///) 上激活，但您可以在 Firefox 的扩展设置中授权访问本地文件。"
+   },
+   "popup_site_incompatible": {
+      "message": "模拟器无法在您浏览器的此本地页面上激活。请尝试在其他标签页上或浏览网站后重新启动。"
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "所有视频设置"
+   },
+   "pro_modale_avantage_2": {
+      "message": "多设备比较"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "按年计费"
+   },
+   "pro_modale_button": {
+      "message": "我订阅"
+   },
+   "pro_modale_from": {
+      "message": "起价"
+   },
+   "pro_modale_h1": {
+      "message": "成为PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "移除广告"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "将您的视频捕获转换为GIF和MP4格式"
+   },
+   "pro_modale_h1_devices": {
+      "message": "模拟所有设备"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "编辑您的截图"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "同时比较两个以上的设备"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "在云端的真实设备上测试您的网站"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "解锁所有视频录制设置"
+   },
+   "pro_modale_h1_settings": {
+      "message": "解锁所有设置"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "无限制录制视频"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "无限制截图"
+   },
+   "pro_modale_h2": {
+      "message": "成为PRO，积极支持开发者以推动此扩展的开发。"
+   },
+   "pro_modale_link_1": {
+      "message": "或"
+   },
+   "pro_modale_link_2": {
+      "message": "我登录"
+   },
+   "pro_modale_link_3": {
+      "message": "到我的订阅账户"
+   },
+   "pro_modale_recurring_month": {
+      "message": "月"
+   },
+   "pro_modale_savings": {
+      "message": "节省"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "年度"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "每月"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "在您的7天免费试用后"
+   },
+   "pro_modale_trial_button": {
+      "message": "开始我的7天免费试用"
+   },
+   "pro_modale_trial_h1": {
+      "message": "免费试用PRO版7天"
+   },
+   "pro_modale_trial_note": {
+      "message": "今天无需支付 · 无需承诺，随时可取消"
+   },
+   "pro_modale_trial_then": {
+      "message": "然后"
+   },
+   "pro_modale_trial_today": {
+      "message": "今天"
+   },
+   "real_simulation_baseline": {
+      "message": "在模拟器上设计，在 Live device 上完成"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "添加卡片"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "付款验证未成功。未扣除任何金额。"
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "取消"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "付款已取消。未扣除任何金额。"
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "银行卡"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "修改"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "关闭"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "您的账户货币不支持购买分钟。请联系我们。"
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "您的银行拒绝了付款。未扣除任何金额。"
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "PayPal拒绝了付款。没有扣款。"
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "无法完成付款。请稍后重试。"
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "付款正在验证中。请完成或稍等几分钟。"
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "查看发票"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "每次购买都会开具发票。"
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "您的账户中没有保存的银行卡。"
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "购买分钟仅限于活跃订阅。"
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "支付 $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "用 PayPal 支付 $1"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "支付方式"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "您的付款正在处理中：确认后分钟数将被添加。"
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "重试"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "您的银行可能会要求您在新标签页中验证付款。"
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "小计（不含税）"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 分钟已添加到您的账户。"
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "税费（$1）"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "您的账户分钟数由管理员管理。请联系他进行充值："
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "您的账户分钟数由管理员管理。请联系他进行充值。"
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "购买 $1 分钟"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "总计（含税）"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "每分钟 $1"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "修改我的支付卡"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "无订阅，有效期 $1 个月"
+   },
+   "real_simulation_contact": {
+      "message": "联系"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "请联系您的团队管理员以获取更多分钟数。"
+   },
+   "real_simulation_contact_us": {
+      "message": "联系我们"
+   },
+   "real_simulation_continue_tests": {
+      "message": "继续测试"
+   },
+   "real_simulation_device_compatible": {
+      "message": "兼容 Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "此设备在真实模拟中不可用。"
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "查看兼容设备"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "模拟器的 $1 台设备可以在真实模拟中启动。其他设备仍可在本地模拟中使用。"
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "兼容设备"
+   },
+   "real_simulation_disabled": {
+      "message": "真实设备模拟暂时禁用。我们正在努力尽快恢复，请稍后重试。"
+   },
+   "real_simulation_error": {
+      "message": "真实设备无法访问。请检查您的连接并重试。"
+   },
+   "real_simulation_geolocation": {
+      "message": "地理位置"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "由于 $1 的非活动，真实设备会话已停止。"
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "非活动后自动停止"
+   },
+   "real_simulation_language": {
+      "message": "语言"
+   },
+   "real_simulation_learn_more": {
+      "message": "了解更多"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "您的旧付费计划不包括真实设备模拟。要享受此功能，请升级到我们的新计划之一。"
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "升级到新计划"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "升级我的订阅"
+   },
+   "real_simulation_local_help": {
+      "message": "如何创建隧道？"
+   },
+   "real_simulation_local_invalid": {
+      "message": "请输入公共地址，而不是本地地址。"
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "此站点在本地服务器上运行：启动时，您将被邀请通过隧道（cloudflared, ngrok…）将其暴露在互联网上。"
+   },
+   "real_simulation_local_start": {
+      "message": "通过此隧道启动"
+   },
+   "real_simulation_local_text": {
+      "message": "通过隧道将其暴露，例如使用以下命令，然后粘贴获得的公共地址。"
+   },
+   "real_simulation_local_title": {
+      "message": "此网站运行在本地服务器上，真实设备无法访问。"
+   },
+   "real_simulation_local_url": {
+      "message": "真实模拟需要一个 http(s) 的网页。它不适用于本地文件。"
+   },
+   "real_simulation_location_apply": {
+      "message": "应用位置"
+   },
+   "real_simulation_location_cancel": {
+      "message": "取消"
+   },
+   "real_simulation_location_change": {
+      "message": "修改GPS位置"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "前往坐标"
+   },
+   "real_simulation_location_custom": {
+      "message": "自定义位置"
+   },
+   "real_simulation_location_default": {
+      "message": "巴黎"
+   },
+   "real_simulation_location_hint": {
+      "message": "点击或拖动图钉"
+   },
+   "real_simulation_location_latitude": {
+      "message": "纬度"
+   },
+   "real_simulation_location_longitude": {
+      "message": "经度"
+   },
+   "real_simulation_location_no_result": {
+      "message": "未找到地点。"
+   },
+   "real_simulation_location_recenter": {
+      "message": "重新定位到点"
+   },
+   "real_simulation_location_recents": {
+      "message": "最近"
+   },
+   "real_simulation_location_resolving": {
+      "message": "识别位置…"
+   },
+   "real_simulation_location_results": {
+      "message": "结果"
+   },
+   "real_simulation_location_search": {
+      "message": "地址、城市或坐标"
+   },
+   "real_simulation_location_search_error": {
+      "message": "搜索暂时不可用。您可以在地图上放置图钉。"
+   },
+   "real_simulation_location_selected": {
+      "message": "已选择的点"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS位置"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "放大"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "缩小"
+   },
+   "real_simulation_login_required": {
+      "message": "登录您的Mobile FIRST账户以在真实设备上启动您的网站。"
+   },
+   "real_simulation_max_duration": {
+      "message": "真实设备会话已达到最大持续时间。重新启动以继续测试。"
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "每月 10 分钟 Live Device"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "从 Starter 开始包含"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ 所有 PRO 功能"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "（设备、设置，..）"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "查看列表"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "从最新的 iPhone 到最常见的 Android。"
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 台设备在几秒钟内准备就绪。"
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "原生表单字段、系统键盘和自定义 GPS 位置。"
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "所有真实移动操作系统的功能"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "原生 Safari WebKit 和 Chrome Android，用于识别任何显示问题。"
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "真正的渲染引擎。"
+   },
+   "real_simulation_modale_from": {
+      "message": "起价"
+   },
+   "real_simulation_modale_h1": {
+      "message": "在模拟器上设计，在真实环境中完成"
+   },
+   "real_simulation_modale_h2": {
+      "message": "模拟器仍然是为所有屏幕格式快速设计和迭代的理想工具。\u003Cbr>在验证时，Live device 可以通过云中托管的 iOS 或 Android 设备接管，并直接从您的标签页进行控制。"
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "实时"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "登录"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "已经订阅？"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "查看其他计划"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ 月"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 分钟\u003C/strong> / 月包含在您的 \u003Cstrong>$2\u003C/strong> 计划中"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "查看计划"
+   },
+   "real_simulation_more_minutes": {
+      "message": "需要更多分钟？"
+   },
+   "real_simulation_or": {
+      "message": "或"
+   },
+   "real_simulation_os_version": {
+      "message": "版本 $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "更新付款"
+   },
+   "real_simulation_past_due_note": {
+      "message": "您的订阅的最后一次付款失败。更新您的付款方式以恢复您的真实设备模拟分钟数。"
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "您团队的订阅的最后一次付款失败。管理员完成付款后，您的真实设备模拟分钟数将恢复。"
+   },
+   "real_simulation_past_due_title": {
+      "message": "付款待处理"
+   },
+   "real_simulation_pro_only": {
+      "message": "真实设备模拟仅限于我们的付费计划。"
+   },
+   "real_simulation_quota_consumed": {
+      "message": "您已使用 $1 分钟的可用时间"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "您本月的真实设备分钟数已用完。本地模拟仍然可用。"
+   },
+   "real_simulation_quota_reset": {
+      "message": "使用限制将于 \u003Cstrong>$1\u003C/strong> 重置"
+   },
+   "real_simulation_remaining": {
+      "message": "本月剩余 $1 分钟"
+   },
+   "real_simulation_retry": {
+      "message": "重试"
+   },
+   "real_simulation_session_ended": {
+      "message": "由于不活动，真实设备会话已结束。"
+   },
+   "real_simulation_session_revoked": {
+      "message": "由于同时在多个地方打开，真实设备会话已被中断。"
+   },
+   "real_simulation_start": {
+      "message": "启动云模拟器"
+   },
+   "real_simulation_starting": {
+      "message": "正在连接真实设备…"
+   },
+   "real_simulation_title": {
+      "message": "Live device 模拟"
+   },
+   "real_simulation_trial_note": {
+      "message": "试用期间不提供真实设备模拟。您的分钟数将在订阅开始时可用。"
+   },
+   "real_simulation_trial_title": {
+      "message": "试用期间不包括"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "复制"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare文档"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "我明白了"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "下载"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare的快速隧道无需注册。地址每次启动时都会更改，仅用于测试，不用于生产。"
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "免费且无需账户。"
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Debian / Ubuntu (x86_64) 的命令。其他发行版："
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "真实设备在云中运行：它看不到您的机器。隧道为您的本地服务器提供临时公共地址，以便进行测试。"
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "在真实设备上测试本地网站"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "如果页面被阻止，请允许隧道地址"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "开发服务器拒绝未知主机名。使用Vite时，在vite.config中添加；使用webpack-dev-server时，使用allowedHosts: 'all'。"
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "安装cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "将隧道地址复制到终端"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "几秒钟后，会出现一个“\u003Cem>Your quick Tunnel has been created!\u003C/em>”框。复制其中的地址，以 \u003Cstrong>https://…trycloudflare.com\u003C/strong> 开头，并将其粘贴到设备的字段中。"
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "启动隧道到您的本地服务器"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "地址创建后可能需要一分钟才能响应：如果设备显示错误，请耐心等待然后重试。"
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "周围的许多 \u003Ccode>INF\u003C/code> 行是正常的：这些是技术信息，您可以忽略它们。"
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "在测试期间保持终端打开：关闭或按 \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code> 时隧道会停止。每次启动时都会生成新地址。"
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "升级计划"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "每分钟 $1 而不是 $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /月"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 分钟/月"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "分钟数每月更新"
+   },
+   "real_simulation_usage": {
+      "message": "使用"
+   },
+   "real_simulation_usage_detail": {
+      "message": "您已使用 $1 分钟，共 $2 分钟的 $3 计划"
+   },
+   "real_simulation_usage_error": {
+      "message": "无法获取您的使用情况。"
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "您如何评价此扩展？"
+   },
+   "review_note_feedback": {
+      "message": "感谢您的反馈，欢迎给我们发送消息以便我们改进此扩展。"
+   },
+   "review_note_store": {
+      "message": "感谢您的反馈，欢迎在扩展页面上留下评分。我将非常感激 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "摄像头访问权限被拒绝。"
+   },
+   "screencast_camera_resize": {
+      "message": "拖动以调整大小"
+   },
+   "screencast_error": {
+      "message": "录制时发生错误。{点击此处}获取解决方案。"
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "您的Chrome版本过旧，无法使用此功能。请更新Chrome至94.0以上版本。"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "请分享当前窗口（而不是整个屏幕），以便正确地录制。"
+   },
+   "screencast_menu_daily_limit": {
+      "message": "您已达到每天 {n} 个视频的限制。"
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "麦克风访问权限被拒绝。"
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "免费版的视频录制限制为5分钟。"
+   },
+   "screencast_modale_converting": {
+      "message": "转换中… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "几乎兼容所有地方，但质量较低（如果启用选项则带透明）"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "与PowerPoint更兼容，但不支持透明"
+   },
+   "screencast_modale_download_webm": {
+      "message": "下载默认WEBM格式（如果启用选项则带透明）"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "GIF的最大时长为60秒。超过此时长文件将过大。"
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "提示：要更快地转换为MP4，请在录制前禁用“透明背景”选项。"
+   },
+   "screencast_modale_resolution": {
+      "message": "分辨率"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "自定义（宽度以 px 为单位）"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "原始"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "此视频太大，无法分享（最大 200 MB）。"
+   },
+   "screencast_modale_share_help": {
+      "message": "为客户或您的团队生成此视频的链接"
+   },
+   "screencast_modale_share_login": {
+      "message": "为客户或您的团队生成此视频的链接。只需一个免费的 Mobile FIRST 账户。"
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "请使用编辑按钮缩短它以便分享。"
+   },
+   "screencast_modale_share_uploading": {
+      "message": "上传中… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "应用"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "取消"
+   },
+   "screencast_modale_trim_help": {
+      "message": "在导出之前剪掉视频的开头或结尾"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "剪辑中… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "视频质量影响比特率、帧率和录制分辨率。质量越高，文件越大。"
+   },
+   "screencast_start_recording": {
+      "message": "开始录制"
+   },
+   "screencast_tooltip_device": {
+      "message": "仅捕获设备的视频"
+   },
+   "screencast_tooltip_tab": {
+      "message": "捕获带设备的标签页视频"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "生成截图"
+   },
+   "screenshot_editor_arrow": {
+      "message": "绘制箭头"
+   },
+   "screenshot_editor_blur": {
+      "message": "模糊区域"
+   },
+   "screenshot_editor_bold": {
+      "message": "加粗"
+   },
+   "screenshot_editor_clear": {
+      "message": "全部清除"
+   },
+   "screenshot_editor_close": {
+      "message": "关闭编辑器"
+   },
+   "screenshot_editor_color": {
+      "message": "线条颜色"
+   },
+   "screenshot_editor_crop": {
+      "message": "裁剪"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "应用"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "取消裁剪"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "重置框"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "自定义颜色"
+   },
+   "screenshot_editor_delete": {
+      "message": "删除"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "复制"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "绘制圆形"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "无填充"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "轻填充"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "实心填充"
+   },
+   "screenshot_editor_font_size": {
+      "message": "文本大小"
+   },
+   "screenshot_editor_hide": {
+      "message": "隐藏"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "荧光笔"
+   },
+   "screenshot_editor_intensity": {
+      "message": "模糊强度"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "箭头"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "模糊区域"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "椭圆"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "高亮"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "线条"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "自由绘制"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "矩形"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "标记"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "文本"
+   },
+   "screenshot_editor_layers": {
+      "message": "图层"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "目前没有图层。在图像上绘制以添加。"
+   },
+   "screenshot_editor_line": {
+      "message": "绘制直线"
+   },
+   "screenshot_editor_lock": {
+      "message": "锁定"
+   },
+   "screenshot_editor_pen": {
+      "message": "自由绘制"
+   },
+   "screenshot_editor_rect": {
+      "message": "绘制矩形"
+   },
+   "screenshot_editor_redo": {
+      "message": "重做"
+   },
+   "screenshot_editor_select": {
+      "message": "选择并移动"
+   },
+   "screenshot_editor_shadow": {
+      "message": "投影"
+   },
+   "screenshot_editor_show": {
+      "message": "显示"
+   },
+   "screenshot_editor_size": {
+      "message": "大小"
+   },
+   "screenshot_editor_step": {
+      "message": "编号标记"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "线条粗细"
+   },
+   "screenshot_editor_text": {
+      "message": "添加文本"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "背景文本"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "轮廓文本"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "普通文本"
+   },
+   "screenshot_editor_undo": {
+      "message": "撤销上一步操作"
+   },
+   "screenshot_editor_unlock": {
+      "message": "解锁"
+   },
+   "screenshot_menu_1": {
+      "message": "带设备截图"
+   },
+   "screenshot_menu_2": {
+      "message": "仅捕获网站"
+   },
+   "screenshot_menu_3": {
+      "message": "捕获整个页面"
+   },
+   "screenshot_menu_4": {
+      "message": "捕获整个标签页"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "您已达到每天 {n} 次截图的限制。"
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "在页面结束前停止"
+   },
+   "screenshot_modale_annotate": {
+      "message": "注释"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "在导出前添加箭头、文本和形状"
+   },
+   "screenshot_modale_copy": {
+      "message": "复制图像到剪贴板"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "复制图像"
+   },
+   "screenshot_modale_download": {
+      "message": "下载 {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "下载PNG格式（无压缩）"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "下载WEBP格式，几乎兼容所有地方且压缩优化（推荐）"
+   },
+   "screenshot_modale_edit": {
+      "message": "编辑截图"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "编辑"
+   },
+   "screenshot_modale_export": {
+      "message": "导出"
+   },
+   "screenshot_modale_format": {
+      "message": "格式"
+   },
+   "screenshot_modale_help": {
+      "message": "要保存大格式图像，只需右键点击图像，然后选择“复制图像”或“保存”。"
+   },
+   "screenshot_modale_open_editor": {
+      "message": "打开编辑器"
+   },
+   "screenshot_modale_share": {
+      "message": "分享"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "已经有账户？"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "复制链接"
+   },
+   "screenshot_modale_share_create": {
+      "message": "创建共享链接"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 天"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} 天"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "此截图太大，无法分享（最大 15 MB）。"
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "登录您的 Mobile FIRST 账户以分享您的截图。"
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "此选项仅限 PRO 订阅者。"
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "您已达到免费版的 50 个活动链接限制。请等待链接过期或升级到 PRO 版。"
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "到期"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "此链接将在 {date} 过期。"
+   },
+   "screenshot_modale_share_help": {
+      "message": "为客户或团队生成此截图的链接"
+   },
+   "screenshot_modale_share_login": {
+      "message": "为客户或团队生成此截图的链接。只需一个免费的 Mobile FIRST 账户。"
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "查看我的共享链接"
+   },
+   "screenshot_modale_share_never": {
+      "message": "从不"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "此链接永不过期。"
+   },
+   "screenshot_modale_share_new": {
+      "message": "创建另一个链接"
+   },
+   "screenshot_modale_share_password": {
+      "message": "密码保护"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "密码"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "删除此链接"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "仅团队 {team} 可见"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "仅您的团队可见"
+   },
+   "screenshot_modale_title": {
+      "message": "截图"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "截图已下载"
+   },
+   "screenshot_toast_open": {
+      "message": "打开"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "背景"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "由于某些技术限制，截屏时可能会收到此错误消息。"
+   },
+   "screenshot_workaround_solution": {
+      "message": "解决方案"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "在这种情况下，要启动截屏，只需在页面上任意位置右键单击，选择“移动模拟器”条目，然后选择“📷 截屏”"
+   },
+   "screenshot_workaround_title": {
+      "message": "截屏解决方案"
+   },
+   "see_less": {
+      "message": "查看更少"
+   },
+   "see_more": {
+      "message": "查看更多"
+   },
+   "select": {
+      "message": "选择..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "注册以解锁专业版，或如果您已有账户，请登录。"
+   },
+   "settings_account_cta_title": {
+      "message": "访问您的账户"
+   },
+   "settings_account_greeting": {
+      "message": "你好 $1,"
+   },
+   "settings_background_image": {
+      "message": "背景图片"
+   },
+   "settings_background_image_choose": {
+      "message": "选择图片"
+   },
+   "settings_background_image_empty": {
+      "message": "无图片"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "无法加载此图片"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "此图片过大"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "此文件不是图片"
+   },
+   "settings_background_image_layout": {
+      "message": "布局"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "左下角"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "右下角"
+   },
+   "settings_background_image_layout_center": {
+      "message": "居中"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "适应"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "填充"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "平铺"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "拉伸"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "左上角"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "右上角"
+   },
+   "settings_background_image_remove": {
+      "message": "删除"
+   },
+   "settings_background_image_replace": {
+      "message": "替换"
+   },
+   "settings_background_image_size": {
+      "message": "大小"
+   },
+   "settings_batterie_level": {
+      "message": "设备头部的电池电量 (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "在模拟器中禁用 Service Worker"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker 可能会直接从其缓存中提供页面，而不经过模拟器：这样网站可能会以桌面版显示、显示错误的语言，或者根本无法显示。仅当您的网站需要其 Service Worker 才能正常运行时，才取消勾选此项。"
+   },
+   "settings_camera": {
+      "message": "摄像头"
+   },
+   "settings_change_analytics": {
+      "message": "通过分享100%匿名和非个人的使用数据来帮助开发者改进扩展。"
+   },
+   "settings_change_background": {
+      "message": "更改背景颜色"
+   },
+   "settings_change_cursor": {
+      "message": "触摸滚动和显示移动光标"
+   },
+   "settings_countdown": {
+      "message": "倒计时（秒）"
+   },
+   "settings_default_device": {
+      "message": "每次激活时的默认终端"
+   },
+   "settings_default_device_placeholder": {
+      "message": "选择一个设备"
+   },
+   "settings_device_default_url": {
+      "message": "修改设备中显示的URL"
+   },
+   "settings_device_forced_time": {
+      "message": "强制设备显示的时间"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "返回当前时间"
+   },
+   "settings_device_hide": {
+      "message": "显示设备框架"
+   },
+   "settings_device_language": {
+      "message": "设备语言"
+   },
+   "settings_device_language_default": {
+      "message": "浏览器的语言"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "在 Live device 会话期间，显示自定义设置未激活。"
+   },
+   "settings_fullscreen": {
+      "message": "设备中的全屏网站"
+   },
+   "settings_h2_advanced": {
+      "message": "高级设置"
+   },
+   "settings_h2_customization": {
+      "message": "定制"
+   },
+   "settings_h2_device": {
+      "message": "设备"
+   },
+   "settings_h2_display": {
+      "message": "全局显示"
+   },
+   "settings_h2_global": {
+      "message": "常规"
+   },
+   "settings_h2_multiwindow": {
+      "message": "多窗口模式"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "隐藏设备的浏览器界面（地址栏等）"
+   },
+   "settings_hide_keyboard": {
+      "message": "在输入时模拟键盘出现"
+   },
+   "settings_login_button": {
+      "message": "登录"
+   },
+   "settings_microphone": {
+      "message": "麦克风"
+   },
+   "settings_nav_account": {
+      "message": "账户"
+   },
+   "settings_nav_advanced": {
+      "message": "高级"
+   },
+   "settings_nav_appearance": {
+      "message": "外观"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "设备"
+   },
+   "settings_nav_screencasts": {
+      "message": "视频录制"
+   },
+   "settings_nav_screenshots": {
+      "message": "截图"
+   },
+   "settings_network_name": {
+      "message": "移动网络名称"
+   },
+   "settings_network_name_disabled": {
+      "message": "请先在状态栏图标中选择“网络+网络名称+电池”显示。"
+   },
+   "settings_os_display": {
+      "message": "操作系统显示"
+   },
+   "settings_os_display_full_desc": {
+      "message": "显示操作系统状态栏和浏览器（地址栏）。"
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "隐藏浏览器但保留操作系统状态栏。"
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "隐藏操作系统状态栏和浏览器。"
+   },
+   "settings_presenter_mode": {
+      "message": "演示模式（仅在悬停时可见右侧菜单）"
+   },
+   "settings_pro_account": {
+      "message": "管理我的订阅"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "您的订阅将在"
+   },
+   "settings_pro_account_past_due": {
+      "message": "您的订阅续费失败。请更新您的付款信息以保留PRO版本。"
+   },
+   "settings_pro_account_reactivate": {
+      "message": "重新激活我的订阅"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "自动检测并显示 PWA 作为移动应用程序。"
+   },
+   "settings_recording_click_animation": {
+      "message": "在录制期间每次点击时显示动画"
+   },
+   "settings_recording_tab_audio": {
+      "message": "在视频中包含网站声音"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "自动下载截图到电脑"
+   },
+   "settings_screenshot_default_format": {
+      "message": "默认格式"
+   },
+   "settings_scrollbar_show": {
+      "message": "在设备中显示本机滚动条"
+   },
+   "settings_shortcuts": {
+      "message": "定义键盘快捷键"
+   },
+   "settings_signup_button": {
+      "message": "注册"
+   },
+   "settings_status_bar": {
+      "message": "状态栏图标"
+   },
+   "settings_status_bar_airplane": {
+      "message": "飞行模式和电池"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "移动网络、5G和电池"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "移动网络、Wi-Fi和电池"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi和电池"
+   },
+   "settings_subscribe": {
+      "message": "解锁专业版"
+   },
+   "settings_subscribe_button": {
+      "message": "订阅"
+   },
+   "settings_sync_events": {
+      "message": "在窗口之间同步事件（点击、滚动等）"
+   },
+   "settings_theme": {
+      "message": "主题"
+   },
+   "settings_theme_auto": {
+      "message": "自动"
+   },
+   "settings_theme_dark": {
+      "message": "深色"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "启用背景后，主题会根据其颜色自动调整。"
+   },
+   "settings_theme_light": {
+      "message": "浅色"
+   },
+   "settings_title": {
+      "message": "设置"
+   },
+   "settings_transparent_background": {
+      "message": "透明背景"
+   },
+   "settings_transparent_background_info": {
+      "message": "此选项涉及更多计算，因此可能会根据您的计算机导致显示缓慢（仅与WEBM和GIF格式兼容）"
+   },
+   "settings_video_quality": {
+      "message": "视频质量"
+   },
+   "settings_video_quality_high": {
+      "message": "优秀"
+   },
+   "settings_video_quality_low": {
+      "message": "中等"
+   },
+   "settings_video_quality_medium": {
+      "message": "良好"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "这个移动模拟器对你有用吗？"
+   },
+   "sharing_h2": {
+      "message": "那么就分享给你的同事或朋友"
+   },
+   "sharing_review_1": {
+      "message": "如果你有一分钟时间"
+   },
+   "sharing_review_2": {
+      "message": "添加评论"
+   },
+   "sharing_review_3": {
+      "message": "那就是锦上添花！🙂"
+   },
+   "sharing_review_button": {
+      "message": "我添加评论"
+   },
+   "sharing_txt": {
+      "message": "用于测试移动和平板网站的模拟器"
+   },
+   "shortcut_real_simulation": {
+      "message": "启动/停止在真实设备上的模拟"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "这只是一个图像。请使用您自己的键盘。"
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 不允许在其他页面中显示其页面：无法在 Firefox 上模拟该网站。"
+   },
+   "simulator_header_info": {
+      "message": "这只是一个图像。要更改URL，请使用上面的Chrome字段。"
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> 平板电脑"
+   },
+   "try_it": {
+      "message": "立即尝试"
+   },
+   "update_4_14_5_description": {
+      "message": "显著提高截图的分辨率和质量。"
+   },
+   "update_4_14_5_title": {
+      "message": "更清晰的截图"
+   },
+   "update_4_15_0_description": {
+      "message": "在智能手机和平板电脑上启用触摸滚动。"
+   },
+   "update_4_15_0_title": {
+      "message": "触摸滚动"
+   },
+   "update_4_15_5_description": {
+      "message": "本地文件的全页面截图和 iOS 26 上显示单位的修复（vh, dhv, lvh, svh）。"
+   },
+   "update_4_15_5_title": {
+      "message": "修复"
+   },
+   "update_4_16_0_description": {
+      "message": "您现在可以添加具有特定尺寸的自定义设备。"
+   },
+   "update_4_16_0_title": {
+      "message": "自定义设备"
+   },
+   "update_4_17_0_description": {
+      "message": "同时并排比较多个设备。点击、滚动和键盘操作是同步的。"
+   },
+   "update_4_17_0_title": {
+      "message": "设备比较"
+   },
+   "update_4_19_0_description": {
+      "message": "3 款 Google Pixel 10 型号，Motorola Razr 70 Ultra，Infinix Hot 70 和 Samsung Galaxy A17。"
+   },
+   "update_4_19_0_title": {
+      "message": "6 款新 Android 设备"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro、iPhone 18 Pro Max 和可折叠的 iPhone Duo，提供折叠和展开版本。"
+   },
+   "update_4_21_0_title": {
+      "message": "4 款新 iPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "在云端托管的iOS或Android设备上运行您的网站，并直接从您的标签页进行控制。"
+   },
+   "update_4_22_0_title": {
+      "message": "发现 Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "在设置中使用您喜欢的图片自定义模拟器背景。"
+   },
+   "update_4_23_0_title": {
+      "message": "背景图片"
+   },
+   "update_4_24_0_description": {
+      "message": "新设备：Google Pixel 11 Pro 和 Pro XL，Motorola Moto G87，Samsung Galaxy Z Fold8（折叠和展开），HP OmniBook 5 14\"，Dell E2222H 22\" 显示器和 Samsung The Frame 65\" 电视。\n\n现在免费：iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 和 S24 Ultra。"
+   },
+   "update_4_24_0_title": {
+      "message": "8个新设备和8个免费设备"
+   },
+   "update_4_25_0_description": {
+      "message": "截图编辑器现在免费：在导出前用箭头、文本和形状注释您的截图。您现在还可以一键分享您的截图。"
+   },
+   "update_4_25_0_title": {
+      "message": "新截图编辑器和共享链接"
+   },
+   "update_4_26_0_description": {
+      "message": "直接在编辑器中裁剪您的截图。计算机现在有自己的类别，Mac 显示 macOS 27 的 Safari 栏。\n\n新增：小米 17、17 Ultra、17T、17T Pro、Redmi Note 17、MacBook Air M5 13\"、MacBook Pro M5 16\"、Studio Display 27\" 和 iPad A16 11\"。\n\n现已免费：Dell Latitude 3420 14\" 和 Samsung Galaxy A17。"
+   },
+   "update_4_26_0_title": {
+      "message": "截图裁剪和9款新设备"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 到 18 显示 iOS 27，17 台 Android 设备显示 Android 17，具有它们的新状态栏。所有 iPad 现在都显示 iPadOS 27 的 Safari 栏。\n\n在设置 > 设备 > 自定义 (PRO) 中选择状态栏图标和移动网络名称（5G、LTE、4G…）。"
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27，Android 17 和状态栏自定义"
+   },
+   "update_4_28_0_description": {
+      "message": "设备菜单中新增搜索字段和按操作系统、品牌、年份和屏幕尺寸的过滤器。\n\niOS 27 键盘适应字段类型（电子邮件、号码、URL 等）。视频录制现在包括网站声音。\n\n并添加了 Apple HomeView。"
+   },
+   "update_4_28_0_title": {
+      "message": "设备过滤器、iOS 27 键盘和新设备 HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "选择模拟设备的语言：测试的网站会接收到该语言，并且界面会为阿拉伯语或希伯来语从右到左显示。\n\n在不重新加载页面的情况下从纵向切换到横向。\n\n新设备：iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a 和 ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "设备语言和即时旋转"
+   },
+   "update_4_30_0_description": {
+      "message": "在 iOS 26/27 上，显示效果现已根据真实 iPhone 进行校准：viewport、vh 单位、safe-area 以及 Liquid Glass 风格的 Safari 栏。PWA 的打开方式与 iPhone 上一致（black-translucent、fullscreen、minimal-ui）。\n\n被测试网站的浅色或深色主题现在会跟随扩展的主题。"
+   },
+   "update_4_30_0_title": {
+      "message": "更逼真的 Safari iOS 26/27 及其他修复"
+   },
+   "update_tag_feature": {
+      "message": "功能"
+   },
+   "update_tag_fix": {
+      "message": "修复"
+   },
+   "update_tag_improvement": {
+      "message": "改进"
+   },
+   "update_tag_new": {
+      "message": "新"
+   },
+   "windows_taskbar_search": {
+      "message": "搜索"
+   }
+}

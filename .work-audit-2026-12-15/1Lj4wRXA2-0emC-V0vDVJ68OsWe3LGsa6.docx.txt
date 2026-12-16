@@ -1,0 +1,385 @@
+P0: PROYEK AKHIR
+P1: 
+P2: 
+P3: 
+P4: 
+P5: 
+P6: 
+P7: JUDUL PROYEK AKHIR
+P8: 
+P9: 
+P10: 
+P11: 
+P12: Nama Mahasiswa
+P13: NRP. ……………….
+P14: 
+P15: DOSEN PEMBIMBING
+P16: Nama Pembimbing 1
+P17: NIP …………………
+P18: 
+P19: Nama Pembimbing 2
+P20: NIP …………………
+P21: 
+P22: 
+P23: 
+P24: 
+P25: 
+P26: PROGRAM STUDI SARJANA TERAPAN
+P27: [NAMA PRODI]
+P28: [NAMA DEPARTEMEN]
+P29: 
+P30: POLITEKNIK ELEKTRONIKA NEGERI SURABAYA
+P31: 2025
+P32: 
+P33: 
+P34: 
+P35: PROYEK AKHIR
+P36: 
+P37: 
+P38: 
+P39: 
+P40: JUDUL PROYEK AKHIR
+P41: 
+P42: 
+P43: 
+P44: Nama Mahasiswa
+P45: NRP…………….
+P46: 
+P47: DOSEN PEMBIMBING
+P48: Nama Pembimbing 1
+P49: NIP…………………
+P50: 
+P51: Nama Pembimbing 2
+P52: NIP…………………
+P53: 
+P54: 
+P55: 
+P56: 
+P57: 
+P58: 
+P59: PROGRAM STUDI SARJANA TERAPAN
+P60: [NAMA PRODI]
+P61: [NAMA DEPARTEMEN]
+P62: 
+P63: POLITEKNIK ELEKTRONIKA NEGERI SURABAYA
+P64: 2025
+
+P65: HALAMAN PENGESAHAN
+P66: 
+P67: 
+P68: JUDUL PROYEK AKHIR
+P69: 
+P70: 
+P71: Oleh:
+P72: Nama Mahasiswa
+P73: NRP. …………….
+P74: 
+P75: Proyek Akhir ini digunakan sebagai salah satu syarat untuk 
+P76: memperolah Gelar Sarjana Terapan Komputer (S.T.r.Kom.) 
+P77: di Politeknik Elektronika Negeri Surabaya
+P78: 2025
+P79: 
+P80: Disetujui oleh:
+P81: 
+P82: Pembimbing 1	: Nama Lengkap dan Gelar	(		)
+P83: 			  NIP.
+P84: Pembimbing 2	: Nama Lengkap dan Gelar	(		)
+P85: 			  NIP.
+P86: 
+P87: Penguji 1		: Nama Lengkap dan Gelar	(		)
+P88: 			  NIP.
+P89: Penguji 2		: Nama Lengkap dan Gelar	(		)
+P90: 			  NIP.
+P91: 
+P92: Mengetahui,
+P93: Ketua Program Studi Sarjana Terapan [Nama Prodi]
+P94: Politeknik Elektronika Negeri Surabaya
+P95: 
+P96: 
+P97: 
+P98: 
+P99: Nama 	
+P100: NIP. ………………………
+P101: PERNYATAAN ORISINALITAS
+P102: 
+P103: Dengan ini saya menyatakan bahwa bagian atau keseluruhan proyek akhir ini:
+P104: Adalah hasil karya sendiri dan tidak mengandung unsur plagiat dari pihak lain,
+P105: Tidak pernah diajukan untuk mendapatkan gelar akademis pada suatu Perguruan Tinggi,
+P106: Tidak pernah dipublikasikan atau ditulis oleh pihak lain
+P107: Mencantumkan rujukan dan kutipan dengan jujur dan benar terhadap sumber referensi lain yang menunjang pembahasan pada proyek akhir ini.
+P108: Apabila ditemukan bukti bahwa pernyataan saya di atas tidak benar, maka saya bersedia menerima sanksi sesuai dengan ketentuan yang berlaku di Politeknik Elektronika Negeri Surabaya.
+P109: 
+P110: 
+P111: Surabaya, 11 Juli 2024
+P112: 
+P113: 
+P114: 
+P115: Nama Mahasiswa
+NRP. …….
+P116: PERNYATAAN PENGALIHAN HAK CIPTA
+P117: 
+P118: Dengan ini, saya yang bertanda tangan di bawah ini:
+P119: Nama			: Nama Lengkap Penulis
+P120: NRP			: ........
+P121: Judul Proyek Akhir	: “Judul Lengkap”
+P122: Tanggal		: Tanggal Pengalihan Hak Cipta 🡪 Surabaya, tgl bln 20xx
+P123: 
+P124: menyatakan bahwa saya selaku penulis (dan/atau mewakili seluruh penulis) secara sadar dan sukarela mengalihkan hak cipta (copyright) atas proyek akhir tersebut kepada Politeknik Elektronika Negeri Surabaya.
+P125: Demikian pernyataan ini saya buat dengan sebenar-benarnya dan tanpa paksaan dari pihak mana pun.
+P126: 
+P127: Hormat saya,
+P128: 
+P129: [Materai]
+P130: 
+P131: [Nama dan tanda tangan]
+P132: 
+P133: 
+P134: ABSTRAK
+P135: 
+P136: Abstrak adalah versi ringkas dari proyek akhir yang dituliskan dengan sistematis. Abstrak seharusnya memberikan gambaran ringkas dari konten- konten yang penting dari proyek akhir. Kata-kata yang ada pada abstrak seharusnya dipilih dengan cermat dan disusun dengan jelas untuk mendeskripsikan isi proyek akhir. Abstrak memuat pembahasan berikut: Latar belakang permasalahan (sekitar 1 kalimat), Permasalahan (1-2 kalimat), Solusi yang ditawarkan (sekitar 5 kalimat), dan Kinerja (sekitar 2 kalimat). Latar belakang permasalahan diambil dari problem domain pada penelitian proyek akhir. Permasalahan menjelaskan tingkat urgensi dari problem pada penelitian proyek akhir. Solusi mendiskusikan tujuan utama pada proyek akhir, klaim orisinalitas penelitian, skala penelitian, dan mendiskusikan metodologi penyelesaian masalah. Kinerja membahas ringkasan eksperimen, hasil ujicoba dan analisis kinerja. Abstrak ditulis dalam 300-500 kata.
+P137: Kata Kunci
+P138: Maksimum 5 frasa kata, dipisahkan oleh tanda koma
+P139: 
+P140: 
+P141: 
+P142: 
+P143: 
+P144: 
+P145: ABSTRACT
+P146: 
+P147: Abstrak ditulis dalam bahasa Inggris, sebagai terjemahan dari bagian abstrak sebelumnya, dan ditulis menggunakan  format huruf italic (miring).
+P148: 
+P149: 
+P150: KATA PENGANTAR
+P151: 
+P152: Penulis dapat dapat memberikan kata pengantar sebagai prakata penulis dalam mengawali dalam penulisan buku proyek akhir. Penulis dapat menyampaikan cerita-cerita dan kesan saat melakukan penelitian sampai penulisan buku proyek akhir, memberikan apresiasi dan ucapan terima kasih kepada pihak-pihak yang telah membantu penulis dalam penelitian dan penulisan buku proyek akhir, ataupun memberikan motivasi dan pesan kepada pembaca. Kata pengantar seharusnya menggunakan kata-kata yang baik dan gaya bahasa formal. Pada  bagian kata pengantar dapat ditambahkan ucapan terima kasih kepada pihak-pihak yang berkontribusi dalam pelaksanaan proyek akhir.
+P153: 
+P154: 
+P155: 
+P156: 	
+P157: 
+P158: 
+P159: 
+P160: 
+P161: 
+P162: 
+P163: 
+P164: 
+P165: 	
+P166: DAFTAR ISI
+P167: 
+P168: HALAMAN JUDUL
+P169: HALAMAN PENGESAHAN
+P170: 
+P171: 
+P172: 
+P173: DAFTAR GAMBAR
+
+P174: DAFTAR TABEL
+
+P175: 
+P176: 
+P177: 
+P178: 
+P179: 
+P180: 
+PENDAHULUAN
+P181: 
+P182: LATAR BELAKANG
+P183: Deskripsikan latar belakang dari permasalahan yang akan diangkat pada penelitian proyek akhir. Latar belakang berisi penjelasan dari Problem Domain yang termuat pada judul penelitian. Misalkan penulis mengambil suatu judul berikut "Deteksi Penyakit Kanker Dengan Sistem Pakar Berbasis Fuzzy". Judul tersebut mempunyai Problem adalah Deteksi Penyakit Kanker, Problem Domain adalah Penyakit Kanker, dan Uniqueness adalah Sistem Pakar Berbasis Fuzzy.
+P184: Berkaitan dengan Latar Belakang, Problem Domain-nya adalah tentang penyakit kanker, sehingga disini penulis dapat menceritakan tentang penyakit kanker dan tingkat urgensi (seperti tingkat kenaikan jumlah penderitanya dari tahun ke tahun, gawatnya penyakit kanker tersebut, dan semisalnya). Latar belakang yang baik berisikan problem domain yang mempunyai tingkat urgensi tinggi.
+P185: Pengetikan buku proyek akhir mengikuti ketentuan sebagai berikut: Penulisan menggunakan jenis huruf Times New Roman. Halaman judul sama dengan halaman kulit luar, berisi : tulisan "PROYEK AKHIR" (ukuran huruf 20, huruf Kapital semua), judul Proyek Akhir (ukuran huruf 18, huruf Kapital semua); lambang PENS, nama langkap penulis dengan nomor pokok (NRP) dan nama lengkap dosen pembimbing berserta gelar (ukuran huruf 16); nama program studi, departemen, politeknik (ditulis lengkap), serta tahun pembuatan (ukuran huruf 16, huruf Kapital semua). Judul Proyek Akhir harus diketik seluruhnya dengan huruf-huruf kapital dan tidak boleh disingkat, kecuali singkatan yang sudah baku. Nama penulis dan dosen pembimbing harus ditulis dengan huruf kapital di awal kata dan tidak disingkat. 
+P186: Halaman sampul buku proyek akhir berwarna biru dengan kode hexa “#002FA7” dengan nilai RGB 0,47,dan 167. Konten buku proyek akhir diketik pada kertas A4-80 gram, huruf yang digunakan adalah Times New Roman ukuran 12. Judul bab itulis dengan huruf  kapital, tebal dengan ukuran 14. Judul sub-bab itulis dengan huruf  kapital, tebal dengan ukuran 12. Tulisan menggunakan jarak antar baris  1,5 spasi. Setiap bagian inti (latar belakang, dst) ditulis dengan huruf kapital diawal kata dan dicetak tebal. Istilah asing ditulis dalam cetak miring (italic). Tulisan di ketik dengan ketentuan margin sebagai berikut: jarak dari tepi kiri kertas = 4 cm (1,57 inch), jarak dari tepi atas, tepi bawah dan tepi kanan kertas = 3 cm (1,18 inch). Buku dicetak bolak-balik dengan pengaturan mirror-margin dimulai dengan halaman ganjil pada setiap halaman pertama Bab. 
+P187: Tabel dan gambar diberi nomor urut pada setiap bab dengan angka judul tabel dan gambar menggunakan huruf dengan ukuran 11. Penulisan nama tabel dan gambar ada contohnya di template buku proyek akhir. Pemberian nomor halaman dimulai dari “BAB 1” diberi nomor urut dengan angka Arab, dimulai dengan angka 1 dan dimulai dari Bab Pendahuluan sampai dengan lampiran. Nomor halaman ditulis di bawah (footer) tengah. Bila suatu bab berakhir pada halaman bernomor gasal, maka ditambahkan satu halaman kosong dengan nomor halaman genap (diberi tulisan "Halaman ini sengaja dikosongkan"). Daftar simbol/notasi atau istilah dapat ditambahkan sesuai kebutuhan, ditempatkan setelah Daftar Tabel.
+P188: 
+P189: PERMASALAHAN
+P190: Deskripsikan dengan jelas permasalahan yang ingin diteliti pada proyek akhir. Permasalahan berisi penjelasan dari Problem yang termuat pada judul penelitian. Deskripsi masalah sebaiknya dituliskan dengan gaya bahasa deskriptif. Pada contoh judul diatas, Problem-nya adalah tentang deteksi penyakit kanker, sehingga penulis disini dapat menceritakan tentang sulitnya pendeteksian penyakit kanker dengan mendeskripsikan faktor- faktor yang membuat sulit dalam pendeteksiannya. Uraian permasalahan yang baik manakala penulis berhasil menyakinkan kepada pembaca tentang seberapa tingkat urgensi dari permasalahan tersebut sehingga membuat pembaca yakin bahwa permasalahan tersebut membutuhkan solusi dari penelitian pada proyek akhir penulis.
+P191: 
+P192: BATASAN MASALAH
+P193: Deskripsikan dengan jelas hal-hal yang perlu dibatasi dari permasalahan yang diselesaikan dalam proyek akhir. Deskripsi batasan masalah sebaiknya dituliskan dengan bentuk itemik.
+P194: 
+P195: TUJUAN
+P196: Deskripsikan dengan jelas tujuan penelitian proyek akhir yang diangkat. Tujuan proyek akhir harus jelas, singkat, dan mengandung klaim orisinalitas. Tuliskan secara argumentatif apa saja fitur-fitur yang ditawarkan pada penelitian sebagai sesuatu solusi yang baru untuk mengklaim orisinalitas pada penelitian proyek akhir. Untuk memberikan gambaran yang jelas apa yang dilakukan dan solusi unik apa yang akan ditawarkan pada penelitian, tujuan sebaiknya diawali dengan kalimat pembuka seperti ini: “Penelitian proyek akhir ini mengajukan suatu pendekatan / algoritma / pemodelan / teknik / metode yang baru untuk mengatasi ........................ (hubungan dengan Problem) dengan memakai / menggunakan / mempresentasikan / melibatkan (sebutkan solusi memakai apa)”. Kalimat-kalimat selanjutnya kemudian memperjelas solusi dengan fitur-fitur unik seperti apa yang ditawarkan pada penelitian sebagai suatu solusi untuk menjawab permasalahan. 
+P197: Pada contoh judul diatas, orisinalitasnya adalah Sistem Pakar Berbasis Fuzzy, sehingga penulis disini dapat menjelaskan tentang pemodelan sistem pakar dan fitur-fitur fuzzy yang seperti apa untuk deteksi penyakit kanker. Kalimat pertama pada tujuan dapat diawali dengan contoh berikut, “Penelitian proyek akhir ini mengajukan suatu pendekatan baru untuk pendeteksian penyakit kanker dengan mempresentasikan model klasifikasi menggunakan Sistem Pakar yang berbasis Fuzzy”. Kemudian pada kalimat- kalimat berikutnya terangkan secara argumentatif tentang fitur-fitur unik pemodelan Sistem Pakar dengan Fuzzy sehingga dapat digunakan untuk mendeteksi penyakit kanker.
+P198: 
+P199: 
+P200: MANFAAT
+P201: Uraikan kontribusi proyek akhir pada pengembangan ilmu pengetahuan teknologi dan seni, pemecahan masalah pembangunan, atau pengembangan kelembagaan. Kontribusi menggambarkan manfaat dari penelitian terhadap pihak tertentu saat penelitian sudah selesai. Kontribusi sebaiknya bersifat spesifik, tidak terlalu luas dan tidak terkesan mengada- ada. Jelaskan siapa yang mendapatkan manfaat dari penelitian penulis dan dalam bentuk apa manfaatnya.
+P202: 
+P203: SISTEMATIKA PENULISAN
+P204: Jelaskan tentang sistematika pembahasan dalam buku proyek akhir yang meliputi :
+P205: 
+P206: 
+P207: 
+KAJIAN PUSTAKA
+P208: 
+P209:  Awali pembahasan pada bab ini dengan mengutarakan Problem pada Problem Domain dari proyek akhir. Setelah itu, penjelasan tersebut diiringi dengan teori-teori penunjang pada bidang pengetahuan yang terkait dengan Problem Domain dan Problem. Untuk lebih menguatkan klaim orisinalitas proyek akhir penulis, perlu diberikan ulasan tentang penelitian-penelitian terkait yang juga bertujuan untuk mencoba menyelesaikan Problem tersebut.
+P210: 
+P211: DESKRIPSI PERMASALAHAN
+P212: Deskripsikan dengan jelas dan detil dari permasalahan yang ingin diselesaikan pada proyek akhir. Permasalahan berisi penjelasan dari Problem yang termuat pada judul kegiatan. Deskripsi masalah sebaiknya dituliskan dengan gaya bahasa deskriptif. Deskripsi masalah boleh memuat gambar, tabel dan skema tertentu untuk mengilustrasikan permasalahan.
+P213: 
+P214: TEORI PENUNJANG
+P215: Uraikan dengan jelas dasar teori yang menunjang penelitian proyek akhir yang akan dilakukan. Teori penunjang menguraikan dasar-dasar teori, temuan, dan bahan dari pustaka ilmiah lain, yang dijadikan landasan untuk melakukan proyek akhir yang diusulkan. Uraian dalam Teori Penunjang menjadi landasan untuk menyusun kerangka atau konsep yang akan digunakan dalam proyek akhir. Pada pembahasan teori penunjang, jangan lupa untuk menyebutkan semua kutipan dengan rujukan yang jelas seperti ini [2].
+P216: 
+P217: PENELITIAN TERKAIT
+P218: Penelitian terkait memuat hasil penelitian pihak lain yang mempunyai Problem yang sama dengan penelitian kita, tetapi dengan menggunakan Uniqueness yang berbeda. Disini ceritakan bagaimana penelitian-penelitian terkait telah mencoba untuk menyelesaikan permasalahan yang sama dengan kita, dengan cara mereka masing-masing yang ditunjukkan dengan kutipan terhadap pustaka. Penelitian terkait yang baik melibatkan kajian pustaka yang relevan dan terpercaya dari jurnal ilmiah internasional ataupun nasional, presentasi ilmiah internasional ataupun nasional, dan buku atau catatan rujukan ilmiah. Penulis harus mencantumkan sumber referensi pada daftar pustaka manakala penulis melakukan rujukan dan kutipan dari pihak lain secara jujur dan benar seperti ini [3]. Pencantuman sumber referensi perlu dilakukan baik terhadap kutipan langsung ataupun kutipan tidak langsung (parafrase).
+P219: Untuk kutipan langsung dan pendek (1-2 baris), cara penulisan rujukan untuk kutipan dilakukan dengan memberikan tanda petik ganda di awal dan akhir kutipan dan ditulis miring dan kemudian diiringi dengan sumber referensi pada daftar pustaka, seperti ini "Ini contoh penulisan rujukan untuk kutipan langsung dan pendek" [3, 4]. Sedangkan untuk kutipan langsung dan panjang (lebih dari 2 baris), Penulis dapat menuliskannya seperti dibawah ini.
+P220: "Ini contoh penulisan rujukan untuk kutipan langsung dan panjang, ditulis pada paragraf terpisah dengan dengan memberikan tanda petik ganda di awal dan akhir kutipan, ukuran font 10 point dan margin kanan kiri yang masuk 10 mm dari batas penulisan, kemudian diiringi dengan sumber referensi pada daftar pustaka." [5]
+P221: Untuk kutipan tidak langsung (parafrase), penulis dapat menuliskan sumber referensi setelah kalimat parafrase selesai, seperti ini [6].
+P222: 
+DESAIN SISTEM
+P223: 
+P224: Uraian pada bab ini meliputi model yang digunakan, rancangan proyek akhir, variabel dalam proyek akhir, teknik pengumpulan data dan analisis data. Awali pembahasan pada bab ini dengan penjelasan umum tentang solusi yang ditawarkan untuk menjawab Problem.
+P225: 
+P226: DESKRIPSI SOLUSI
+P227: Deskripsikan solusi yang ditawarkan pada buku proyek akhir dengan jelas dan detil. Tuliskan secara argumentatif apa saja fitur-fitur yang ditawarkan pada kegiatan sebagai sesuatu solusi pada kegiatan laporan akhir. Pada contoh judul “Deteksi Kanker dengan Sistem Pakar Berbasis Fuzzy”, solusinya adalah Sistem Pakar Berbasis Fuzzy, sehingga penulis disini dapat menjelaskan tentang pemodelan sistem pakar dan fitur-fitur fuzzy yang seperti apa untuk deteksi penyakit kanker. Terangkan secara argumentatif tentang fitur-fitur pemodelan Sistem Pakar dengan Fuzzy sehingga dapat digunakan untuk mendeteksi penyakit kanker.
+P228: 
+P229: PERANCANGAN SISTEM
+P230: Desain sistem adalah penjelasan teknikal dari solusi yang berisi urutan-urutan proses yang akan dilakukan untuk menyelesaikan masalah. Akan lebih mudah dicerna, apabila penjelasan ini disertai dengan diagram sistem secara high-level view sehingga pembaca mendapatkan gambaran menyeluruh tentang desain sistem untuk menyelesaikan Problem. Setelah itu, penulis dapat menguraikan desain sistem yang digunakan dalam buku proyek akhir secara rinci. Gambar 3.1 adalah contoh diagram desain sistem secara high-level view dan contoh sistematika pembahasan dari diagram desain.
+P231: Gambar diletakkan rata tengah, dengan menyisakan 1 (satu) baris kosong diatas dan dibawah gambar. Setiap gambar harus mempunyai nomer identitas gambar dan diiringi dengan keterangan gambar, yang dituliskan rata tengah dan tebal. Nomer identitas dan keterangan gambar dituliskan pada 1 (satu) baris dibawah gambar. Nomer identitas terdiri dari nomer bab dan nomer urutan gambar pada bab tersebut. Setiap gambar harus dirujuk dan dibahas pada pembahasan dalam paragraf, seperti kalimat berikut. Gambar 3.1 menunjukkan bagan desain sistem yang mempunyai tiga bagian. Jika isi gambar adalah kutipan, maka penulis dapat menyebutkan sumber referensi dari gambar dibawah gambar dan diatas identitas gambar, dengan rata tengah dan ditulis dengan ukuran 11 point, seperti yang terlihat pada Gambar 3.2.
+P232: Gambar 3.1 Desain system dari Solusi yang ditawarkan
+P233: 
+P234: Sumber: http://cdn3.techworld.com/cmsdata/features/3210134/cisco-search-patent.jpg
+P235: Gambar 3.2 Contoh gambar kutipan
+P236: Bagian 1
+P237: Disini penulis dapat menjelaskan lebih terperinci apa saja yang ada pada bagian ini. Jika bagian ini mempunyai sub bagian yang perlu diperjelas dalam pembahasan, penulis dapat menuliskannya dalam sub pembahasan pada bagian ini.
+P238: Aaaa
+P239: Disini penulis dapat membahas sub bagian Aaaa lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan. Apabila pembahasan penulis memerlukan penulisan persamaan matematis, penulis dapat menuliskannya seperti pada Persamaan 3.1.
+P240: 
+P241: 
+P242: Penulisan persamaan diletakkan pada baris sendiri rata kiri yang masuk 10 mm dari batas kiri, dengan menyisakan 1 (satu) baris kosong diatas dan dibawah gambar. Setiap persamaan harus mempunyai nomer identitas persamaan yang dituliskan rata kanan dan tebal. Setiap persamaan harus dirujuk dan dibahas pada pembahasan dalam paragraf, seperti kalimat berikut. Persamaan 3.1 menunjukkan keterhubungan antara fungsi pada waktu sekarang dan sebelumnya.
+P243: Untuk cara penulisan tabel, tabel diletakkan rata tengah, dengan menyisakan 1 (satu) baris kosong diatas dan dibawah tabel. Setiap tabel harus mempunyai nomer identitas tabel dan diiringi dengan keterangan tabel, yang dituliskan rata tengah dan tebal. Nomer identitas dan keterangan tabel dituliskan pada 1 (satu) baris dibawah tabel. Nomer identitas terdiri dari nomer bab dan nomer urutan tabel pada bab tersebut. Setiap tabel harus dirujuk dan dibahas pada pembahasan dalam paragraf, seperti kalimat berikut. Tabel 3.1 menunjukkan contoh penulisan tabel, yang terdiri dari nomer identitas dan keterangan tabel, dan kemudian isi tabel.
+P244: 
+P245: Tabel 3.1 Contoh penulisan tabel
+P246: Sumber : Badan Pusat Pengolahan Data, 2012 [7]
+P247: Judul pada tabel dapat dituliskan rata tengah, tebal dan berlatar- belakang agak gelap. Jika isi tabel adalah kutipan, maka penulis dapat menyebutkan sumber referensi dari tabel dibawah tabel dengan rata tengah dan ditulis dengan ukuran 11 point, seperti yang terlihat pada Tabel 3.1. Satu tabel tidak boleh melebihi dari 1 (satu) halaman. Jika isi tabel terlalu banyak lebih dari 1 (satu) halaman, penulis dapat memecah tabel dan memberikan identitas tabel yang berbeda.
+P248: 
+P249: 
+P250: Bbbb
+P251: Disini penulis dapat membahas sub bagian Bbbb lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan.
+P252: 
+P253: 
+P254: Bagian 2
+P255:  	Disini penulis dapat menjelaskan lebih terperinci apa saja yang ada pada Bagian 2 ini. Jika bagian ini mempunyai sub bagian yang perlu diperjelas dalam pembahasan, penulis dapat menuliskannya dalam sub pembahasan pada bagian ini.
+P256: Tabel 3.2 Contoh penulisan tabel 2
+P257: Sumber : Badan Pusat Pengolahan Data, 2012 [7]
+P258: 
+P259: 
+P260: Cccc
+P261: Disini penulis dapat membahas sub bagian Cccc lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan.
+P262: Dddd
+P263: Disini penulis dapat membahas sub bagian Dddd lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan.
+P264: Bagian 3
+P265: Disini penulis dapat menjelaskan lebih terperinci apa saja yang ada pada Bagian 3 ini. Jika bagian ini mempunyai sub bagian yang perlu diperjelas dalam pembahasan, penulis dapat menuliskannya dalam sub pembahasan pada bagian ini.
+P266: Eeee
+P267: Disini penulis dapat membahas sub bagian Eeee lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan.
+P268: Ffff
+P269: Disini penulis dapat membahas sub bagian Ffff lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisa
+P270: 
+P271: 
+EKSPERIMEN DAN ANALISIS
+
+P272:  Uraian pada bab ini meliputi parameter eksperimen, karakteristik data, skenario ujicoba, tempat dan waktu eksperimen, spesifikasi peralatan ujicoba, cara penafsiran dan penyimpulan hasil proyek akhir. Untuk proyek akhir yang menggunakan metode kualitatif, dapat dijelaskan pendekatan yang digunakan, proses pengumpulan dan analisis informasi, proses penafsiran, dan penyimpulan hasil proyek akhir. Analisis hasil eksperimen seharusnya dihubungkan kembali dengan permasalahan. Berikut contoh sistematika penulisan Bab 4.
+P273: 
+P274: PARAMETER EKSPERIMEN
+P275: Disini penulis dapat membahas parameter eksperimen lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud Penulis yang tertuang dalam tulisan.
+P276: Dalam eksperimen ini menggunakan persamaan sebagai berikut:
+P277: 
+P278: 
+P279: 
+P280: Selain itu dalam eksperimen untuk juga menggunakan persamaan sebagai berikut untuk formulasi perbandingan hasil pengukuran dengan perhitungan
+P281: 
+P282: 
+P283: 
+P284: KARATERISTIK DATA
+P285: Disini penulis dapat membahas karakteristik data lebih terperinci. Akan lebih baik jika Penulis dapat memberikan alasan terhadap penggunaan data yang mempunyai karakteristik seperti itu. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud Penulis yang tertuang dalam tulisan.
+P286: 
+P287: TEMPAT UJICOBA
+P288: Disini penulis dapat membahas tempat pelaksanaan ujicoba lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan.
+P289: 
+P290: WAKTU UJICOBA
+P291: Disini penulis dapat membahas waktu pelaksanaan ujicoba pada penelitian lebih detil. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan terkait dengan waktu yang digunakan untuk ujicoba pada penelitian.
+P292: 
+P293: SPESIFIKASI PERALATAN UJICOBA
+P294: Disini penulis dapat membahas spesifikasi peralatan lebih terperinci. Peralatan dapat berupa perangkat keras, perangkat lunak, piranti elektronik, gadget, dan lain-lain, yang berfungsi sebagai alat yang dipakai untuk percobaan. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan.
+P295: 
+P296: HASIL EKSPERMEN
+P297: Disini penulis dapat membahas hasil eksperimen lebih terperinci. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan.
+P298: 
+P299: 
+P300: 
+P301: Tabel 4.1 Contoh tabel hasil eksperimen 1
+P302: 
+P303: Tabel 4.2 Contoh tabel hasil eksperimen 2
+P304: 
+P305: Tabel 4.3 Contoh tabel hasil eksperimen 3 dengan parameter eksperimen yang cukup banyak sehingga nama tabel panjang
+P306: 
+P307: ANALISIS HASIL EKSPERIMEN
+P308: Disini penulis dapat membahas analisis hasil eksperimen lebih terperinci. Analisis hasil eksperimen seharusnya menjawab hipotesa bahwa solusi yang diajukan pada Tujuan dapat menyelesaikan permasalahan. Deskripsi pembahasan seharusnya singkat, padat dan jelas, sehingga membuat pembaca memahami maksud penulis yang tertuang dalam tulisan.
+P309: 
+P310: Gambar 4.1 Contoh Gambar hasil eksperimen 1
+P311: Gambar atau grafik yang menunjukkan hasil eksperimen harus dijelaskan dalam paragraf penjelasan yang padat dan informatif, sebagai contoh dalam kalimat berikut. Grafik pada Gambar 4.1 menunjukkan hubungan antara pengukuran dan perhitungan dari Persamaan 4.1.
+P312: 
+P313: Gambar 4.2 Contoh Gambar hasil eksperimen 2 dengan nama gambar yang cukup panjang sehingga diperlukan penataan yang baik dalam daftar gambar.
+P314: Penjelasan: Grafik pada Gambar 4.2 menunjukkan hubungan antara sensor suhu 1 dan sensor suhu 2 yang dibentuk dari Persamaan 4.2. 
+P315: 
+P316: 
+PENUTUP
+P317: 
+P318: Bab 5 memuat penjelasan ringkas dari apa yang telah ditulis dari Bab 1 sampai Bab 4. Bab Penutup ini memuat 2 bagian penting, yaitu (1) Kesimpulan, dan (2) Saran.
+P319: 
+P320: KESIMPULAN
+P321: Disini berikan kesimpulan terhadap Problem dan tingkat urgensi, solusi yang penulis tawarkan, orisinalitas pada proyek akhir ini, desain sistem, eksperimen dan kinerja sistem terhadap permasalahan.
+P322: 
+P323: SARAN
+P324: Solusi yang penulis tawarkan pasti mempunyai sisi-sisi keterbatasan. Berikanlah suatu saran terhadap keterbatasan tersebut untuk pengembangan dan peningkatan solusi dalam menjawab permasalahan.
+P325: 
+P326: 
+P327: DAFTAR PUSTAKA
+
+P328: Daftar Pustaka memuat semua referensi yang dipakai pada Penelitian Terkait, Teori Penunjang, dan Desain Sistem. Nama pustaka secara berurutan dituliskan sebagai berikut: Nama peneliti/pengarang, Judul, Nama publikasi (disertai volume/nomer/halaman), penerbit (jika buku) dan tahun. Daftar Pustaka ditulis berdasarkan urutan nama peneliti/pengarang, dan diikuti tahun dan judul jika didapatkan nama peneliti/pengarang yang sama. Format penulisan daftar pustakan mengikuti format IEEE. Berikut contoh sistematika penulisan Daftar Pustaka:
+P329: Nama_Pengarang1, Nama_Pengarang2, Judul Makalah Jurnal Internasional atau Nasional, Nama Jurnal, Vol. xx, No. yy, Hal. aa- bb, Penerbit, Tahun.
+P330: Nama_Pengarang1, Nama_Pengarang2, Judul Makalah Seminar Internasional atau Nasional, Nama Seminar, Tempat, Hal. aa-bb, Tahun.
+P331: Nama_Pengarang1, Nama Pengarang2, Judul Buku Acuan, Penerbit, Edisi xx, Tahun.
+P332: Nama_Mahasiswa_Penulis, Judul Buku Proyek Akhir, Proyek akhir atau Disertasi, Proyek Akhir/Skripsi/Proyek akhir/Disertasi, Perguruan Tinggi, Tahun.
+P333: Nama_Penulis, Judul Tulisan pada Media Publik, Nama Media Publik, Tanggal/Bulan...., Edisi  , Tahun.
+P334: Nama_Penulis, Judul Tulisan pada Media Online, Wikipedia/Nama Ensiklopedia online atau Nama Blog, Alamat internet, Diakses tanggal.  , Tahun
+P335: LAMPIRAN
+
+P336: Lampiran berisi informasi yang menunjang bahasan dalam Buku Proyek Akhir, seperti data yang cukup banyak, datasheet, pembuktian matematis, dan lain-lain. Lampiran dapat berupa tabel, gambar, worksheet, foto, dan lain-lain. Jika lembaran lampiran lebih besar dari batas ukuran buku proyek akhir, lembar lampiran dapat dilipat sehingga tidak melebihi batas ukuran buku.
+P337: 
+P338: 
+P339: 
+P340: 
+P341: 
+P342: 
+P343: 
+P344: 
+P345: 
+P346: 
+P347: 
+P348: 
+P349: 
+P350: 
+P351: 
+P352: 
+T0: Bab 1 | Pendahuluan
+Jelaskan tentang apa saja yang dibahas pada Bab 1. Penjelasan memuat bagian-bagian penting pada Pendahuluan | Bab 2 | Kajian Pustaka
+Jelaskan tentang apa saja yang dibahas pada Bab 2. Penjelasan memuat bagian-bagian penting pada Kajian Pustaka. | Bab 3 | Desain Sistem
+Jelaskan tentang apa saja yang dibahas pada Bab 3. Penjelasan memuat bagian-bagian penting pada Desain Sistem. | Bab 4 | Eksperimen dan Analisis
+Jelaskan tentang apa saja yang dibahas pada Bab 4. Penjelasan memuat bagian-bagian penting pada Eksperimen dan Analisis. | Bab 5 | Penutup
+Jelaskan tentang apa saja yang dibahas pada Bab 5. Penjelasan memuat bagian-bagian penting pada Penutup.
+
+T1:  | (3.1)
+T2: Kolom 1 | Kolom 2 | Kolom 3 |  |  |  |  |  | 
+T3:  | (3.2)
+T4:  | (3.3)
+T5: Kolom 1 | Kolom 2 | Kolom 3 | Kolom 4 |  |  |  |  |  |  |  | 
+T6:  | (4.1)
+T7:  | (4.2)
+T8:  | (4.3)
+T9:  | (4.4)
+T10:  | (4.5)
+T11: Kolom 1 | Kolom 2 | Kolom 3 | Kolom 4 |  |  |  |  |  |  |  | 
+T12: Kolom 1 | Kolom 2 | Kolom 3 | Kolom 4 |  |  |  |  |  |  |  | 
+T13: Kolom 1 | Kolom 2 | Kolom 3 | Kolom 4 |  |  |  |  |  |  |  | 

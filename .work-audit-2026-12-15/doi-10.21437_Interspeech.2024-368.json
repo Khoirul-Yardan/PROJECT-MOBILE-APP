@@ -1,0 +1,175 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        5
+      ]
+    ],
+    "date-time": "2026-10-05T17:28:46Z",
+    "timestamp": 1791221326753,
+    "version": "4.1.0"
+  },
+  "publisher-location": "ISCA",
+  "reference-count": 0,
+  "publisher": "ISCA",
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [],
+  "DOI": "10.21437/interspeech.2024-368",
+  "type": "proceedings-article",
+  "created": {
+    "date-parts": [
+      [
+        2024,
+        9,
+        1
+      ]
+    ],
+    "date-time": "2024-09-01T07:10:12Z",
+    "timestamp": 1725174612000
+  },
+  "page": "1315-1319",
+  "source": "Crossref",
+  "is-referenced-by-count": 16,
+  "title": [
+    "Investigating ASR Error Correction with Large Language Model and Multilingual 1-best Hypotheses"
+  ],
+  "prefix": "10.21437",
+  "author": [
+    {
+      "given": "Sheng",
+      "family": "Li",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Chen",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Chin Yuen",
+      "family": "Kwok",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Chenhui",
+      "family": "Chu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Eng Siong",
+      "family": "Chng",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Hisashi",
+      "family": "Kawai",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "8866",
+  "published-online": {
+    "date-parts": [
+      [
+        2024,
+        9,
+        1
+      ]
+    ]
+  },
+  "event": {
+    "name": "Interspeech 2024",
+    "acronym": "interspeech_2024"
+  },
+  "container-title": [
+    "Interspeech 2024"
+  ],
+  "original-title": [],
+  "deposited": {
+    "date-parts": [
+      [
+        2024,
+        11,
+        8
+      ]
+    ],
+    "date-time": "2024-11-08T20:23:42Z",
+    "timestamp": 1731097422000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://www.isca-archive.org/interspeech_2024/li24h_interspeech.html"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        9,
+        1
+      ]
+    ]
+  },
+  "references-count": 0,
+  "URL": "https://doi.org/10.21437/interspeech.2024-368",
+  "relation": {},
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2024,
+        9,
+        1
+      ]
+    ]
+  }
+}

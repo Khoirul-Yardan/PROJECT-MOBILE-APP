@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android Telefonlar"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple Telefonlar"
+   },
+   "button_feedback": {
+      "message": "Bir not ekle"
+   },
+   "button_message": {
+      "message": "Bize bir mesaj gönderin"
+   },
+   "close": {
+      "message": "Kapat"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Bilgisayarlar"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Cihaz adı"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, vb."
+   },
+   "contact_title": {
+      "message": "Aradığınız cihaz listede yok mu? Bize bildirin!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Bu sekmede mobil görünümü etkinleştir"
+   },
+   "copied": {
+      "message": "Kopyalandı"
+   },
+   "custom_device_add": {
+      "message": "Özel cihaz ekle"
+   },
+   "custom_device_dpr": {
+      "message": "Cihaz piksel oranı"
+   },
+   "custom_device_error_name": {
+      "message": "Cihaz adı zorunludur."
+   },
+   "custom_device_error_os": {
+      "message": "İşletim sistemi zorunludur."
+   },
+   "custom_device_error_ua": {
+      "message": "Kullanıcı ajanı zorunludur."
+   },
+   "custom_device_error_viewport": {
+      "message": "Viewport genişliği ve yüksekliği 10 ile 4096 arasında olmalıdır."
+   },
+   "custom_device_height": {
+      "message": "Viewport yüksekliği (px)"
+   },
+   "custom_device_less": {
+      "message": "Daha az ayar"
+   },
+   "custom_device_more": {
+      "message": "Daha fazla ayar"
+   },
+   "custom_device_name": {
+      "message": "Cihaz adı"
+   },
+   "custom_device_network": {
+      "message": "Ağ"
+   },
+   "custom_device_os_name": {
+      "message": "İşletim sistemi"
+   },
+   "custom_device_os_version": {
+      "message": "OS sürümü"
+   },
+   "custom_device_submit": {
+      "message": "Ekle"
+   },
+   "custom_device_title": {
+      "message": "Özel cihaz ekle"
+   },
+   "custom_device_ua": {
+      "message": "Kullanıcı ajanı dizesi"
+   },
+   "custom_device_ua_custom": {
+      "message": "Özel kullanıcı ajanı"
+   },
+   "custom_device_ua_preset": {
+      "message": "Kullanıcı ajanı"
+   },
+   "custom_device_width": {
+      "message": "Viewport genişliği (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Cihaz görseli yüklenemedi. Bu, bir reklam engelleyici veya şirketinizin güvenlik politikası nedeniyle olabilir. Simülatör tamamen kullanılabilir durumda, yalnızca maket görüntülenmiyor."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Cihaz maketi kullanılamıyor"
+   },
+   "device_variant_folded": {
+      "message": "Katlanmış"
+   },
+   "device_variant_unfolded": {
+      "message": "Açılmış"
+   },
+   "dimensions": {
+      "message": "Boyutlar"
+   },
+   "error": {
+      "message": "Hata"
+   },
+   "error_contact": {
+      "message": "Sorun devam ederse {bize ulaşın}."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - 100'den fazla cihazda sitelerinizi test etmek ve önizlemek için ücretsiz Chrome uzantısı"
+   },
+   "extName": {
+      "message": "Mobil Telefon Simülatörü - Duyarlı site testi"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Yanıt verme"
+   },
+   "feedback_company_type": {
+      "message": "Şirket türünüz nedir?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Küçük işletme (10-49 çalışan)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Serbest çalışan"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Çok büyük işletme / grup (5000+ çalışan)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikro işletme (1-9 çalışan)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Büyük işletme (250-4999 çalışan)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Orta ölçekli işletme (50-249 çalışan)"
+   },
+   "feedback_error_required": {
+      "message": "Tüm alanlar boş 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Bu uzantıyı ne sıklıkla kullanıyorsunuz?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Ara sıra"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Haftada birkaç kez"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Günlük"
+   },
+   "feedback_frequency_rare": {
+      "message": "Nadir"
+   },
+   "feedback_improvements": {
+      "message": "Hangi geliştirmeleri görmek istersiniz?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Bir fikir, bir sürtüşme, bir eksiklik..."
+   },
+   "feedback_profession": {
+      "message": "Mesleki departmanınız nedir?"
+   },
+   "feedback_profession_designer": {
+      "message": "Tasarım"
+   },
+   "feedback_profession_developer": {
+      "message": "Geliştirme"
+   },
+   "feedback_profession_marketing": {
+      "message": "Pazarlama"
+   },
+   "feedback_profession_other": {
+      "message": "Diğer"
+   },
+   "feedback_profession_product": {
+      "message": "Ürün yönetimi"
+   },
+   "feedback_profession_qa": {
+      "message": "Test / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Satış"
+   },
+   "feedback_submit": {
+      "message": "Gönder"
+   },
+   "feedback_submitted": {
+      "message": "Geri bildiriminiz için çok teşekkürler 🤗"
+   },
+   "feedback_title": {
+      "message": "Mobile FIRST'ü sizin için daha kullanışlı hale getirmemize yardımcı olun 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Sitemi test etmek, müşteri demoları yapmak..."
+   },
+   "feedback_use_cases": {
+      "message": "Mobile FIRST'ü neden kullanıyorsunuz?"
+   },
+   "get_pro": {
+      "message": "PRO sürümünü edinin"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Son Güncellemeler"
+   },
+   "link": {
+      "message": "Bağlantı"
+   },
+   "logout_modale_button": {
+      "message": "Giriş yap"
+   },
+   "logout_modale_message": {
+      "message": "Bu cihaz artık yetkili cihazlarınız arasında değil. Bu erişimi manuel olarak kaldırdıysanız, yeniden giriş yapmanız gerekmektedir."
+   },
+   "logout_modale_message2": {
+      "message": "Güvenlik nedeniyle hesabınızdan otomatik olarak çıkış yapıldı. Ancak aşağıdaki düğmeye tıklayarak tekrar giriş yapabilirsiniz."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Aboneliğinizi paylaşmak mı istiyorsunuz? Başkalarını yetkilendirmek için, onları hesabınızın \"Kullanıcılar\" bölümünden ekleyin."
+   },
+   "logout_modale_title": {
+      "message": "Bu cihazda otomatik olarak çıkış yaptınız"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Sekmede görünen cihazlar"
+   },
+   "menu_add_window": {
+      "message": "Pencere ekle"
+   },
+   "menu_change_device": {
+      "message": "Cihazı değiştir veya karşılaştır"
+   },
+   "menu_close_alone": {
+      "message": "Simülatörü devre dışı bırak"
+   },
+   "menu_close_window": {
+      "message": "Bu pencereyi kapat"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Aradığınız cihaz listede yok mu? Bize bildirin!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Özel cihazlarım"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Kendi özel cihazlarınızı ekleyin!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Karşılaştırma modunu devre dışı bırak"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Karşılaştırma modunu etkinleştir"
+   },
+   "menu_extensions": {
+      "message": "Diğer Chrome uzantılarımızı keşfedin"
+   },
+   "menu_faq_all": {
+      "message": "Tüm sıkça sorulan soruları gör"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Sitemin simülatörde görüntülendiğini nasıl anlarım?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Simülatörü gizli modda nasıl etkinleştiririm?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Bir cihaza nasıl resim entegre edilir?"
+   },
+   "menu_faq_scroll": {
+      "message": "Simülatörde kaydırma yapılamıyor"
+   },
+   "menu_faq_shortcut": {
+      "message": "Klavye kısayollarını nasıl ayarlayabilirim?"
+   },
+   "menu_faq_subscription": {
+      "message": "Aboneliğim neden çalışmıyor?"
+   },
+   "menu_faq_title": {
+      "message": "Sıkça Sorulan Sorular"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Favoriler"
+   },
+   "menu_filter_brand": {
+      "message": "Marka"
+   },
+   "menu_filter_clear": {
+      "message": "Temizle"
+   },
+   "menu_filter_no_result": {
+      "message": "Bu filtrelere uygun cihaz yok."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Sıfırla"
+   },
+   "menu_filter_screen": {
+      "message": "Ekran"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Bilgisayar"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobil"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tablet"
+   },
+   "menu_filter_selected": {
+      "message": "$1 seçildi"
+   },
+   "menu_filter_year": {
+      "message": "Yıl"
+   },
+   "menu_info_device": {
+      "message": "Bu cihazın özellikleri ve mockup'u"
+   },
+   "menu_info_device_features": {
+      "message": "Özellikler (görünüm çözünürlüğü, vb.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Ücretsiz şeffaf PNG mockup"
+   },
+   "menu_real_simulation_off": {
+      "message": "Yerel simülasyona geri dön"
+   },
+   "menu_real_simulation_on": {
+      "message": "Gerçek bir cihazda başlat"
+   },
+   "menu_report": {
+      "message": "Bir hata bildir"
+   },
+   "menu_rotate": {
+      "message": "Yönü değiştir"
+   },
+   "menu_screencast": {
+      "message": "Ekran videosu kaydet"
+   },
+   "menu_screenshot": {
+      "message": "Ekran görüntüsü al"
+   },
+   "menu_search_placeholder": {
+      "message": "Ad, çözünürlük, OS…"
+   },
+   "menu_search_title": {
+      "message": "Ara"
+   },
+   "menu_send_improvement": {
+      "message": "Geliştirme öner"
+   },
+   "menu_send_message": {
+      "message": "Yardım merkezi"
+   },
+   "menu_settings": {
+      "message": "Yapılandırma"
+   },
+   "menu_share": {
+      "message": "Bir meslektaşla, bir arkadaşla paylaş..."
+   },
+   "menu_vote_feature": {
+      "message": "İstediğiniz özellikler için oy verin"
+   },
+   "menu_zoom": {
+      "message": "Cihazda yakınlaştır"
+   },
+   "modale_bug_contact": {
+      "message": "Bir hatanız veya geliştirme fikriniz mi var? {Bize ulaşın}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Daha fazla ayar"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Birden fazla cihazı karşılaştırma yeni özelliğini hemen keşfedin!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Aynı pencerede birden fazla cihazın eşzamanlı görüntüsünü karşılaştırın. Kaydırma, tıklamalar, klavye senkronize."
+   },
+   "new_video_feature_h1": {
+      "message": "Yeni video çekim özelliğini hemen keşfedin!"
+   },
+   "new_video_feature_h2": {
+      "message": "Daha iyi kalite, yeni seçenekler ve şeffaf arka plan ile kaydedin"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Güncelleme v4.14.5\u003C/strong>Ekran görüntülerinin \u003Cstrong>çözünürlüğü ve kalitesinde\u003C/strong> önemli bir artış \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Güncelleme v4.15.0\u003C/strong>Akıllı telefonlar ve tabletler için \u003Cstrong>dokunmatik kaydırma\u003C/strong> etkinleştirildi \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Güncelleme v4.15.0\u003C/strong>Akıllı telefonlar ve tabletler için \u003Cstrong>dokunmatik kaydırma\u003C/strong> etkinleştirildi."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Güncelleme v4.15.5\u003C/strong>\u003Cul>\u003Cli>\u003Cstrong>Yerel dosyalar\u003C/strong> üzerinde tam sayfa ekran görüntüsü düzeltmesi.\u003C/li>\u003Cli>\u003Cstrong>iOS&nbsp;26\u003C/strong> üzerinde vh, dhv, lvh, svh birimleriyle ilgili düzeltme.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Update v4.16.0\u003C/strong>Özel cihazlar oluşturma imkanı eklendi \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Güncelleme v4.17.0\u003C/strong>Aynı anda birden fazla cihazı karşılaştırma özelliği eklendi! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Mobile FIRST'e hoş geldiniz 👋\u003C/strong>Telefonları, tabletleri ve bilgisayarları tek tıkla simüle edin ve sitelerinizi kolayca test edin ve görüntüleyin.\u003Cbr>\u003Cbr>\u003Cstrong>Menü sağda ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "İsteğe bağlı"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Yükle"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Bu uzantı, ekrandaki herhangi bir rengi yakalamanıza olanak tanır."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Renk seçici"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Bir web sayfasındaki herhangi bir metinde kullanılan yazı tipini bir tıklamayla tanımlayın."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Yazı tipi bulucu"
+   },
+   "other_extensions_h1": {
+      "message": "En yeni ücretsiz uzantılarımızı keşfedin"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Özel"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Seçeneği etkinleştir"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Bu simülatör, yerel dosyalarda (file:///) varsayılan olarak etkinleştirilemez ancak Chrome ayarlarından manuel olarak etkinleştirebilirsiniz."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Bu simülatör, yerel dosyalar (file:///) üzerinde varsayılan olarak etkinleştirilemez, ancak Firefox'ta uzantı ayarlarından yerel dosyalara erişime izin verebilirsiniz."
+   },
+   "popup_site_incompatible": {
+      "message": "Simülatör, tarayıcınızın bu yerel sayfasında etkinleştirilemez. Başka bir sekmede deneyin veya bir siteye gidin ve yeniden başlatın."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Tüm video ayarları"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Çoklu cihaz karşılaştırması"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Yıllık faturalandırılır"
+   },
+   "pro_modale_button": {
+      "message": "Abone oluyorum"
+   },
+   "pro_modale_from": {
+      "message": "Başlangıç"
+   },
+   "pro_modale_h1": {
+      "message": "PRO olun"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Reklamları kaldırın"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Video çekimlerinizi GIF ve MP4 formatlarına dönüştürün"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Tüm cihazları simüle edin"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Çekimlerinizi düzenleyin"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Aynı anda ikiden fazla cihazı karşılaştırın"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Sitenizi buluttan gerçek bir cihazda test edin"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Tüm video kayıt ayarlarının kilidini açın"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Tüm ayarların kilidini açın"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Sınırsız video kaydedin"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Sınırsız ekran görüntüsü alın"
+   },
+   "pro_modale_h2": {
+      "message": "PRO olun ve bu uzantının geliştirilmesine katkıda bulunarak geliştiricisini destekleyin."
+   },
+   "pro_modale_link_1": {
+      "message": "Veya"
+   },
+   "pro_modale_link_2": {
+      "message": "giriş yapıyorum"
+   },
+   "pro_modale_link_3": {
+      "message": "abonelik hesabıma"
+   },
+   "pro_modale_recurring_month": {
+      "message": "ay"
+   },
+   "pro_modale_savings": {
+      "message": "Tasarruf edin"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Yıllık"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Aylık"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "7 günlük ücretsiz denemenizden sonra"
+   },
+   "pro_modale_trial_button": {
+      "message": "7 günlük ücretsiz denememi başlat"
+   },
+   "pro_modale_trial_h1": {
+      "message": "PRO sürümünü 7 gün boyunca ücretsiz deneyin"
+   },
+   "pro_modale_trial_note": {
+      "message": "Bugün ödeme yok · Taahhütsüz, istediğiniz zaman iptal edilebilir"
+   },
+   "pro_modale_trial_then": {
+      "message": "sonra"
+   },
+   "pro_modale_trial_today": {
+      "message": "bugün"
+   },
+   "real_simulation_baseline": {
+      "message": "Simülatörde tasarlayın, Live device üzerinde tamamlayın"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Kart ekle"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Ödeme doğrulaması başarısız oldu. Hiçbir tutar çekilmedi."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "İptal"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Ödeme iptal edildi. Hiçbir tutar çekilmedi."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Kredi kartı"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Değiştir"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Kapat"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Dakika satın alma, hesabınızın para biriminde mevcut değil. Bize ulaşın."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Ödeme bankanız tarafından reddedildi. Hiçbir tutar çekilmedi."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Ödeme PayPal tarafından reddedildi. Hiçbir tutar çekilmedi."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Ödeme gerçekleştirilemedi. Biraz sonra tekrar deneyin."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Bir ödeme zaten doğrulanıyor. Tamamlayın veya birkaç dakika bekleyin."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Faturayı görüntüle"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Her satın alma için bir fatura düzenlenir."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Hesabınızda kayıtlı bir kart yok."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Dakika satın alma, aktif aboneliklerle sınırlıdır."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "$1 öde"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "PayPal ile $1 öde"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Ödeme yöntemi"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Ödemeniz işleniyor: onaylandığında dakikalar eklenecektir."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Tekrar dene"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Bankanız, ödemeyi yeni bir sekmede doğrulamanızı isteyebilir."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Ara toplam (KDV hariç)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 dakika hesabınıza eklendi."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "KDV ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Hesabınızdaki dakikalar yöneticiniz tarafından yönetilmektedir. Yeniden yüklemek için onunla iletişime geçin:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Hesabınızdaki dakikalar yöneticiniz tarafından yönetilmektedir. Yeniden yüklemek için onunla iletişime geçin."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "$1 dk satın al"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Toplam (KDV dahil)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "Dakika başına $1"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Ödeme kartımı değiştir"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Abonelik olmadan, $1 ay geçerli"
+   },
+   "real_simulation_contact": {
+      "message": "İletişim"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Daha fazla dakika almak için takım yöneticinizle iletişime geçin."
+   },
+   "real_simulation_contact_us": {
+      "message": "Bize ulaşın"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Testlerinize devam edin"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Uyumlu Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Bu cihaz gerçek simülasyonda kullanılamıyor."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Uyumlu cihazları görüntüle"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "Simülatördeki $1 cihaz gerçek simülasyonda başlatılabilir. Diğerleri yerel simülasyonda kullanılabilir durumda kalır."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Uyumlu cihazlar"
+   },
+   "real_simulation_disabled": {
+      "message": "Gerçek cihaz simülasyonu geçici olarak devre dışı bırakıldı. En kısa sürede geri getirmek için çalışıyoruz, lütfen daha sonra tekrar deneyin."
+   },
+   "real_simulation_error": {
+      "message": "Gerçek cihaza ulaşılamıyor. Bağlantınızı kontrol edin ve tekrar deneyin."
+   },
+   "real_simulation_geolocation": {
+      "message": "Konum"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Gerçek cihaz oturumu $1 hareketsizlikten sonra durduruldu."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Hareketsizlikten sonra otomatik kapanma"
+   },
+   "real_simulation_language": {
+      "message": "Dil"
+   },
+   "real_simulation_learn_more": {
+      "message": "Daha fazla bilgi edinin"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Eski ücretli planınız gerçek cihaz simülasyonunu içermiyor. Bu özelliği kullanmak için yeni planlarımızdan birine geçin."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Yeni planlara geçin"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Aboneliğimi yükselt"
+   },
+   "real_simulation_local_help": {
+      "message": "Tünel nasıl oluşturulur?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Yerel bir adres değil, genel bir adres girin."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://ornek.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Bu site yerel bir sunucuda çalışıyor: başlatıldığında, bir tünel (cloudflared, ngrok…) aracılığıyla İnternet'e açmanız istenecektir."
+   },
+   "real_simulation_local_start": {
+      "message": "Bu tünel üzerinden başlat"
+   },
+   "real_simulation_local_text": {
+      "message": "Aşağıdaki komutla bir tünel açarak, ardından elde edilen genel adresi yapıştırarak erişim sağlayın."
+   },
+   "real_simulation_local_title": {
+      "message": "Bu site yerel bir sunucuda çalışıyor, gerçek cihaz erişemez."
+   },
+   "real_simulation_local_url": {
+      "message": "Gerçek simülasyon, http(s) üzerinde bir web sayfası gerektirir. Yerel dosyalar üzerinde çalışmaz."
+   },
+   "real_simulation_location_apply": {
+      "message": "Konumu uygula"
+   },
+   "real_simulation_location_cancel": {
+      "message": "İptal"
+   },
+   "real_simulation_location_change": {
+      "message": "GPS konumunu değiştir"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Koordinatlara git"
+   },
+   "real_simulation_location_custom": {
+      "message": "Özel konum"
+   },
+   "real_simulation_location_default": {
+      "message": "Paris"
+   },
+   "real_simulation_location_hint": {
+      "message": "Pini tıklayın veya sürükleyin"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Enl."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Boy."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Hiçbir yer bulunamadı."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Noktaya yeniden odaklan"
+   },
+   "real_simulation_location_recents": {
+      "message": "Son"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Konum belirleniyor…"
+   },
+   "real_simulation_location_results": {
+      "message": "Sonuçlar"
+   },
+   "real_simulation_location_search": {
+      "message": "Adres, şehir veya koordinatlar"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Arama şu anda kullanılamıyor. Harita üzerinde pini yerleştirebilirsiniz."
+   },
+   "real_simulation_location_selected": {
+      "message": "Seçilen nokta"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS Konumu"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Yakınlaştır"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Uzaklaştır"
+   },
+   "real_simulation_login_required": {
+      "message": "Sitenizi gerçek bir cihazda başlatmak için Mobile FIRST hesabınıza giriş yapın."
+   },
+   "real_simulation_max_duration": {
+      "message": "Gerçek cihaz oturumu maksimum süresine ulaştı. Testlerinize devam etmek için yeni bir oturum başlatın."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "Aylık 10 dakika Live Device"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "Başlangıçtan itibaren dahil"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ tüm PRO özellikleri"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(cihazlar, ayarlar,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Listeyi görüntüle"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Son iPhone'lardan en yaygın Android'lere kadar."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 cihaz birkaç saniye içinde hazır."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Yerel form alanları, sistem klavyesi ve özelleştirilmiş GPS konumu."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Gerçek bir mobil işletim sisteminin tüm özellikleri"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "En küçük görüntüleme sorununu belirlemek için Safari WebKit ve Chrome Android yerel."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Gerçek render motoru."
+   },
+   "real_simulation_modale_from": {
+      "message": "başlangıç"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Simülatörde tasarlayın, gerçek koşullarda tamamlayın"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simülatör, tüm ekran formatlarında hızlı bir şekilde tasarlamak ve yinelemek için ideal araç olmaya devam ediyor.\u003Cbr>Onaylama zamanı geldiğinde, Live device bulutta barındırılan ve sekmenizden doğrudan kontrol edilen bir iOS veya Android cihazıyla devreye girebilir."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Canlı"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Giriş yap"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Zaten abone misiniz?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Diğer planları görüntüle"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ ay"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 dakika\u003C/strong> / ay planınıza \u003Cstrong>$2\u003C/strong> dahil"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Planları görüntüle"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Daha fazla dakikaya mı ihtiyacınız var?"
+   },
+   "real_simulation_or": {
+      "message": "veya"
+   },
+   "real_simulation_os_version": {
+      "message": "Sürüm $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Ödemeyi Güncelle"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Aboneliğinizin son ödemesi başarısız oldu. Gerçek cihaz simülasyon dakikalarınızı geri kazanmak için ödeme yöntemini güncelleyin."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Ekibinizin aboneliğinin son ödemesi başarısız oldu. Yöneticiniz durumu düzelttiğinde gerçek cihaz simülasyon dakikalarınız geri gelecektir."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Bekleyen Ödeme"
+   },
+   "real_simulation_pro_only": {
+      "message": "Gerçek cihaz simülasyonu yalnızca ücretli planlarımız için mevcuttur."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Kullanılabilir $1 dakikayı tükettiniz"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Bu ay için tüm gerçek cihaz dakikalarınızı kullandınız. Yerel simülasyon hala kullanılabilir."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Kullanım limitlerinin sıfırlanması \u003Cstrong>$1\u003C/strong> tarihinde"
+   },
+   "real_simulation_remaining": {
+      "message": "Bu ay $1 dakika kaldı"
+   },
+   "real_simulation_retry": {
+      "message": "Tekrar dene"
+   },
+   "real_simulation_session_ended": {
+      "message": "Gerçek cihaz oturumu bir süre hareketsiz kaldıktan sonra sona erdi."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Gerçek cihaz oturumu aynı anda birden fazla yerde açık olduğu için kesildi."
+   },
+   "real_simulation_start": {
+      "message": "Bulut simülatörünü başlat"
+   },
+   "real_simulation_starting": {
+      "message": "Gerçek bir cihaza bağlanılıyor…"
+   },
+   "real_simulation_title": {
+      "message": "Live device simülasyonu"
+   },
+   "real_simulation_trial_note": {
+      "message": "Gerçek cihaz simülasyonu deneme süresi boyunca mevcut değildir. Dakikalarınız aboneliğinizin başlangıcında erişilebilir olacaktır."
+   },
+   "real_simulation_trial_title": {
+      "message": "Deneme sırasında dahil değil"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Kopyala"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare Belgeleri"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Anladım"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "indirmeler"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare'ın Hızlı Tünelleri herhangi bir kayıt gerektirmez. Adres her başlatmada değişir ve testler için ayrılmıştır, üretim için değil."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Ücretsiz ve hesapsız."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Debian / Ubuntu (x86_64) için komut. Diğer dağıtımlar:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Gerçek cihaz bulutta çalışıyor: makinenizi göremez. Bir tünel, yerel sunucunuza testleriniz süresince geçici bir genel adres verir."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Yerel bir siteyi gerçek bir cihazda test et"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Sayfa engellenirse, tünel adresine izin verin"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Geliştirme sunucuları bilinmeyen ana bilgisayar adlarını reddeder. Vite ile vite.config'e ekleyin; webpack-dev-server ile allowedHosts: 'all' kullanın."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "cloudflared'i yükleyin"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Tünel adresini terminale kopyalayın"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Birkaç saniye sonra, \"\u003Cem>Your quick Tunnel has been created!\u003C/em>\" çerçevesi belirir. İçindeki adresi, \u003Cstrong>https://…trycloudflare.com\u003C/strong> olarak kopyalayın ve cihaz alanına yapıştırın."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Yerel sunucunuza tünel açın"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Adres oluşturulduktan sonra yanıt vermesi bir dakikaya kadar sürebilir: cihaz bir hata gösterirse, bekleyin ve tekrar deneyin."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Çevresindeki birçok \u003Ccode>INF\u003C/code> satırı normaldir: bunlar teknik bilgilerdir, görmezden gelebilirsiniz."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Testleriniz sırasında terminali açık bırakın: tünel kapattığınızda veya \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code> tuşlarına bastığınızda durur. Her başlatmada yeni bir adres oluşturulur."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Üst plana geç"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "Dakika başına $1 yerine $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /ay"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 dk/ay"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Dakikalar her ay yenilenir"
+   },
+   "real_simulation_usage": {
+      "message": "Kullanım"
+   },
+   "real_simulation_usage_detail": {
+      "message": "$3 planındaki $2 dakikadan $1 dakikayı kullandınız"
+   },
+   "real_simulation_usage_error": {
+      "message": "Kullanımınızı almak mümkün değil."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Bu uzantıyı nasıl değerlendirirsiniz?"
+   },
+   "review_note_feedback": {
+      "message": "Geri bildiriminiz için teşekkürler, bu uzantıyı geliştirmemiz için bize bir mesaj göndermekten çekinmeyin."
+   },
+   "review_note_store": {
+      "message": "Geri bildiriminiz için teşekkür ederiz, lütfen uzantı sayfasına bir not eklemekten çekinmeyin. Çok minnettar olurum 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Kamera erişim izni reddedildi."
+   },
+   "screencast_camera_resize": {
+      "message": "Yeniden boyutlandırmak için sürükleyin"
+   },
+   "screencast_error": {
+      "message": "Kayıt sırasında bir hata oluştu. Bir geçici çözüm için {buraya tıklayın}."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Chrome sürümünüz bu özellik için çok eski. Lütfen Chrome'u 94.0 üzeri bir sürüme güncelleyin."
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Kaydın doğru şekilde çerçevelenmesi için lütfen yalnızca geçerli pencereyi (tüm ekranı değil) paylaşın."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Günlük {n} video sınırına ulaştınız."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Mikrofon erişim izni reddedildi."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Ücretsiz sürümde video kayıtları 5 dakika ile sınırlıdır."
+   },
+   "screencast_modale_converting": {
+      "message": "Dönüştürülüyor… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Her yerde uyumlu, ancak daha düşük kalite (şeffaflık seçeneği etkinse)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "PowerPoint ile daha iyi uyumluluk, ancak şeffaflık yok"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Varsayılan WEBM formatında indir (şeffaflık seçeneği etkinse)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Bir GIF'in maksimum süresi 60 saniyedir. Daha uzun olursa dosya çok büyük olur."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "İpucu: MP4'e çok daha hızlı dönüştürmek için kaydetmeden önce \"Şeffaf arka plan\" seçeneğini devre dışı bırakın."
+   },
+   "screencast_modale_resolution": {
+      "message": "Çözünürlük"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Özel (genişlik px cinsinden)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Orijinal"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Bu video paylaşmak için çok büyük (maksimum 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Bu video için bir müşteri veya ekibinizle paylaşmak üzere bir bağlantı oluşturun"
+   },
+   "screencast_modale_share_login": {
+      "message": "Bu video için bir müşteri veya ekibinizle paylaşmak üzere bir bağlantı oluşturun. Ücretsiz bir Mobile FIRST hesabı yeterlidir."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Paylaşabilmek için Düzenle düğmesiyle kısaltın."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Yükleniyor… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Uygula"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "İptal"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Videoyu dışa aktarmadan önce başlangıç veya bitişini kesin"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Kesiliyor… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Video kalitesi, bitrate, fps ve kayıt çözünürlüğünü etkiler. Kalite ne kadar yüksekse dosya o kadar büyük olur."
+   },
+   "screencast_start_recording": {
+      "message": "Kaydı başlat"
+   },
+   "screencast_tooltip_device": {
+      "message": "Yalnızca cihazın video kaydı"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Sekme ile cihazın video kaydı"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Çekim oluştur"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Ok çiz"
+   },
+   "screenshot_editor_blur": {
+      "message": "Bir alanı bulanıklaştır"
+   },
+   "screenshot_editor_bold": {
+      "message": "Kalın"
+   },
+   "screenshot_editor_clear": {
+      "message": "Hepsini sil"
+   },
+   "screenshot_editor_close": {
+      "message": "Editörü kapat"
+   },
+   "screenshot_editor_color": {
+      "message": "Çizgi rengi"
+   },
+   "screenshot_editor_crop": {
+      "message": "Kırp"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Uygula"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Kırpmayı iptal et"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Çerçeveyi sıfırla"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Özel renk"
+   },
+   "screenshot_editor_delete": {
+      "message": "Sil"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Çoğalt"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Daire çiz"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Dolgu yok"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Yumuşak dolgu"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Tam dolgu"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Metin boyutu"
+   },
+   "screenshot_editor_hide": {
+      "message": "Gizle"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Vurgulayıcı"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Bulanıklık yoğunluğu"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Ok"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Bulanık alan"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Elips"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Vurgu"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Çizgi"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Serbest çizim"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Dikdörtgen"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Etiket"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Metin"
+   },
+   "screenshot_editor_layers": {
+      "message": "Katmanlar"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Henüz katman yok. Eklemek için görüntü üzerinde çizin."
+   },
+   "screenshot_editor_line": {
+      "message": "Çizgi çiz"
+   },
+   "screenshot_editor_lock": {
+      "message": "Kilitle"
+   },
+   "screenshot_editor_pen": {
+      "message": "Serbest çizim"
+   },
+   "screenshot_editor_rect": {
+      "message": "Dikdörtgen çiz"
+   },
+   "screenshot_editor_redo": {
+      "message": "Yinele"
+   },
+   "screenshot_editor_select": {
+      "message": "Seç ve taşı"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Gölge"
+   },
+   "screenshot_editor_show": {
+      "message": "Göster"
+   },
+   "screenshot_editor_size": {
+      "message": "Boyut"
+   },
+   "screenshot_editor_step": {
+      "message": "Numaralı etiket"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Çizgi kalınlığı"
+   },
+   "screenshot_editor_text": {
+      "message": "Metin ekle"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Arka planlı metin"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Çizgili metin"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Düz metin"
+   },
+   "screenshot_editor_undo": {
+      "message": "Son işlemi geri al"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Kilidi aç"
+   },
+   "screenshot_menu_1": {
+      "message": "Cihaz ile ekran görüntüsü al"
+   },
+   "screenshot_menu_2": {
+      "message": "Sadece sitenin çekimi"
+   },
+   "screenshot_menu_3": {
+      "message": "Tüm sayfanın çekimi"
+   },
+   "screenshot_menu_4": {
+      "message": "Tüm sekmenin çekimi"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Günlük {n} ekran görüntüsü sınırına ulaştınız."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Sayfa sonundan önce durdur"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Açıklama ekle"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Dışa aktarmadan önce oklar, metin ve şekiller ekleyin"
+   },
+   "screenshot_modale_copy": {
+      "message": "Görüntüyü panoya kopyala"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Görüntüyü kopyala"
+   },
+   "screenshot_modale_download": {
+      "message": "{format} indir"
+   },
+   "screenshot_modale_download_png": {
+      "message": "PNG formatında indir (sıkıştırma yok)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "WEBP formatında indir, neredeyse her yerde uyumlu ve optimize edilmiş sıkıştırma (önerilir)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Çekimi düzenle"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Düzenle"
+   },
+   "screenshot_modale_export": {
+      "message": "Dışa aktar"
+   },
+   "screenshot_modale_format": {
+      "message": "Biçim"
+   },
+   "screenshot_modale_help": {
+      "message": "Görüntüyü büyük formatta kaydetmek için üzerine sağ tıklayıp \"Görüntüyü Kopyala\" veya \"Kaydet\" seçeneğini seçin."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Editörü aç"
+   },
+   "screenshot_modale_share": {
+      "message": "Paylaş"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Zaten bir hesabınız var mı?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Bağlantıyı kopyala"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Paylaşım bağlantısı oluştur"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 gün"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} gün"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Bu ekran görüntüsü paylaşım için çok büyük (maksimum 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Ekran görüntülerinizi paylaşmak için Mobile FIRST hesabınıza giriş yapın."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Bu seçenek yalnızca PRO aboneleri içindir."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Ücretsiz sürümde 50 aktif bağlantı sınırına ulaştınız. Bir bağlantının sona ermesini bekleyin veya PRO sürümüne geçin."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Son kullanma"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Bu bağlantı {date} tarihinde sona erecek."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Bu ekran görüntüsüne bir bağlantı oluşturun ve müşterinizle veya ekibinizle paylaşın"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Bu ekran görüntüsüne bir bağlantı oluşturun ve müşterinizle veya ekibinizle paylaşın. Ücretsiz bir Mobile FIRST hesabı yeterlidir."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Paylaşılan bağlantılarımı gör"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Asla"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Bu bağlantı asla sona ermez."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Başka bir bağlantı oluştur"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Şifre ile koru"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Şifre"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Bu bağlantıyı kaldır"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Sadece {team} ekibi tarafından görülebilir"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Sadece ekibiniz tarafından görülebilir"
+   },
+   "screenshot_modale_title": {
+      "message": "Ekran görüntüsü"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Ekran görüntüsü indirildi"
+   },
+   "screenshot_toast_open": {
+      "message": "Aç"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Bağlam"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Bazı teknik sınırlamalar nedeniyle, ekran görüntüsü alırken bu hata mesajını alabilirsiniz."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Geçici çözüm"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Bu durumda çekimi başlatmak için sayfanın herhangi bir yerine sağ tıklayın, \"Mobil Simülatör\" seçeneğini seçin, ardından \"📷 Ekran görüntüsü al\" seçeneğini seçin"
+   },
+   "screenshot_workaround_title": {
+      "message": "Ekran görüntüsü için geçici çözüm"
+   },
+   "see_less": {
+      "message": "Daha Az Gör"
+   },
+   "see_more": {
+      "message": "Daha Fazla Gör"
+   },
+   "select": {
+      "message": "Seç..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "PRO sürümün kilidini açmak için kaydolun veya zaten bir hesabınız varsa giriş yapın."
+   },
+   "settings_account_cta_title": {
+      "message": "Hesabınıza erişin"
+   },
+   "settings_account_greeting": {
+      "message": "Merhaba $1,"
+   },
+   "settings_background_image": {
+      "message": "Arka plan görseli"
+   },
+   "settings_background_image_choose": {
+      "message": "Görsel seç"
+   },
+   "settings_background_image_empty": {
+      "message": "Görsel yok"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Bu görsel yüklenemedi"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Bu görsel çok büyük"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Bu dosya bir görsel değil"
+   },
+   "settings_background_image_layout": {
+      "message": "Yerleşim"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Sol alt"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Sağ alt"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Ortala"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Sığdır"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Doldur"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Döşe"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Uzat"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Sol üst"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Sağ üst"
+   },
+   "settings_background_image_remove": {
+      "message": "Kaldır"
+   },
+   "settings_background_image_replace": {
+      "message": "Değiştir"
+   },
+   "settings_background_image_size": {
+      "message": "Boyut"
+   },
+   "settings_batterie_level": {
+      "message": "Cihaz başlığındaki pil seviyesi (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Simülatörde Service Worker'ları devre dışı bırak"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Bir Service Worker, sayfaları simülatörden geçmeden kendi önbelleğinden sunabilir: bu durumda site masaüstü sürümünde ya da yanlış dilde görüntülenebilir veya hiç görüntülenmeyebilir. İşareti yalnızca sitenizin çalışmak için Service Worker'ına ihtiyacı varsa kaldırın."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Geliştiriciye %100 anonim ve kişisel olmayan kullanım verilerini paylaşarak uzantıyı geliştirmesine yardımcı olun."
+   },
+   "settings_change_background": {
+      "message": "Arka plan rengini değiştir"
+   },
+   "settings_change_cursor": {
+      "message": "Dokunmatik kaydırma ve mobil imleç gösterimi"
+   },
+   "settings_countdown": {
+      "message": "Geri sayım (saniye)"
+   },
+   "settings_default_device": {
+      "message": "Her etkinleştirmede varsayılan terminal"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Bir cihaz seç"
+   },
+   "settings_device_default_url": {
+      "message": "Cihazda görüntülenen URL'yi değiştir"
+   },
+   "settings_device_forced_time": {
+      "message": "Cihazda gösterilen saati zorla"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Geçerli saate geri dön"
+   },
+   "settings_device_hide": {
+      "message": "Cihaz çerçevesini göster"
+   },
+   "settings_device_language": {
+      "message": "Cihaz dili"
+   },
+   "settings_device_language_default": {
+      "message": "Tarayıcı dili"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Live device oturumu sırasında görüntü özelleştirme ayarları etkin değildir."
+   },
+   "settings_fullscreen": {
+      "message": "Cihazda tam ekran site"
+   },
+   "settings_h2_advanced": {
+      "message": "Gelişmiş ayarlar"
+   },
+   "settings_h2_customization": {
+      "message": "Özelleştirme"
+   },
+   "settings_h2_device": {
+      "message": "Cihaz"
+   },
+   "settings_h2_display": {
+      "message": "Genel Görüntüleme"
+   },
+   "settings_h2_global": {
+      "message": "Genel"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Çoklu pencere modu"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Cihazın tarayıcı arayüzünü gizle (adres çubuğu, vb.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Yazarken klavyenin görünmesini simüle et"
+   },
+   "settings_login_button": {
+      "message": "Giriş yap"
+   },
+   "settings_microphone": {
+      "message": "Mikrofon"
+   },
+   "settings_nav_account": {
+      "message": "Hesap"
+   },
+   "settings_nav_advanced": {
+      "message": "Gelişmiş"
+   },
+   "settings_nav_appearance": {
+      "message": "Görünüm"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Cihaz"
+   },
+   "settings_nav_screencasts": {
+      "message": "Video Kayıtları"
+   },
+   "settings_nav_screenshots": {
+      "message": "Ekran görüntüleri"
+   },
+   "settings_network_name": {
+      "message": "Mobil ağ adı"
+   },
+   "settings_network_name_disabled": {
+      "message": "Önce durum çubuğu simgelerinde « ağ + ağ adı + pil » görüntüsünü seçin."
+   },
+   "settings_os_display": {
+      "message": "OS Görüntüleme"
+   },
+   "settings_os_display_full_desc": {
+      "message": "OS durum çubuğunu ve tarayıcıyı (adres çubuğu) gösterir."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Tarayıcıyı gizler ancak OS durum çubuğunu korur."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "OS durum çubuğunu ve tarayıcıyı gizler."
+   },
+   "settings_presenter_mode": {
+      "message": "Sunum modu (sağdaki menü sadece üzerine gelindiğinde görünür)"
+   },
+   "settings_pro_account": {
+      "message": "Aboneliğimi yönet"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Aboneliğiniz şu tarihte sona erecek"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Aboneliğinizin yenilenmesi başarısız oldu. PRO sürümünü korumak için lütfen ödeme bilgilerinizi güncelleyin."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Aboneliğimi yeniden etkinleştir"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "PWA'ları otomatik olarak algıla ve mobil uygulama olarak göster."
+   },
+   "settings_recording_click_animation": {
+      "message": "Kaydı yaparken her tıklamada bir animasyon göster"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Videoya sitenin sesini dahil et"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Ekran görüntülerini otomatik olarak bilgisayara indir"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Varsayılan biçim"
+   },
+   "settings_scrollbar_show": {
+      "message": "Cihazda yerel kaydırma çubuğunu göster"
+   },
+   "settings_shortcuts": {
+      "message": "Klavye kısayollarını tanımla"
+   },
+   "settings_signup_button": {
+      "message": "Kaydol"
+   },
+   "settings_status_bar": {
+      "message": "Durum çubuğu simgeleri"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Uçak modu ve pil"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobil ağ, 5G ve pil"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobil ağ, Wi-Fi ve pil"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi ve pil"
+   },
+   "settings_subscribe": {
+      "message": "PRO sürümün kilidini aç"
+   },
+   "settings_subscribe_button": {
+      "message": "Abone ol"
+   },
+   "settings_sync_events": {
+      "message": "Pencereler arasında olayları senkronize et (tıklama, kaydırma, vb.)"
+   },
+   "settings_theme": {
+      "message": "Tema"
+   },
+   "settings_theme_auto": {
+      "message": "Otomatik"
+   },
+   "settings_theme_dark": {
+      "message": "Koyu"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Arka plan etkinken tema, renklerine göre otomatik olarak uyum sağlar."
+   },
+   "settings_theme_light": {
+      "message": "Açık"
+   },
+   "settings_title": {
+      "message": "Ayarlar"
+   },
+   "settings_transparent_background": {
+      "message": "Şeffaf arka plan"
+   },
+   "settings_transparent_background_info": {
+      "message": "Bu seçenek daha fazla hesaplama gerektirir ve bilgisayarınıza bağlı olarak görüntülemede potansiyel bir yavaşlamaya neden olabilir (sadece WEBM ve GIF formatlarıyla uyumlu)"
+   },
+   "settings_video_quality": {
+      "message": "Video kalitesi"
+   },
+   "settings_video_quality_high": {
+      "message": "Mükemmel"
+   },
+   "settings_video_quality_low": {
+      "message": "Orta"
+   },
+   "settings_video_quality_medium": {
+      "message": "İyi"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Bu mobil simülatör sana faydalı mı?"
+   },
+   "sharing_h2": {
+      "message": "O zaman meslektaşların veya arkadaşlarınla paylaş"
+   },
+   "sharing_review_1": {
+      "message": "Ve bir dakikan varsa"
+   },
+   "sharing_review_2": {
+      "message": "bir inceleme ekle"
+   },
+   "sharing_review_3": {
+      "message": "o zaman bu pastanın üzerindeki kiraz olur! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Bir inceleme ekliyorum"
+   },
+   "sharing_txt": {
+      "message": "Mobil ve tablet üzerinde sitenizi test etmek için simülatör"
+   },
+   "shortcut_real_simulation": {
+      "message": "Gerçek bir cihazda simülasyonu başlat/durdur"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Bu sadece bir resimdir. Kendi klavyenizi kullanın."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1, sayfalarının başka bir sayfa içinde görüntülenmesine izin vermiyor: site Firefox'ta simüle edilemez."
+   },
+   "simulator_header_info": {
+      "message": "Bu sadece bir resimdir. URL'yi değiştirmek için yukarıdaki Chrome alanını kullanın."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tabletler"
+   },
+   "try_it": {
+      "message": "Şimdi deneyin"
+   },
+   "update_4_14_5_description": {
+      "message": "Ekran görüntülerinin çözünürlüğü ve kalitesinde önemli iyileştirme."
+   },
+   "update_4_14_5_title": {
+      "message": "Daha Net Görüntüler"
+   },
+   "update_4_15_0_description": {
+      "message": "Akıllı telefonlar ve tabletlerde dokunmatik kaydırmayı etkinleştirme."
+   },
+   "update_4_15_0_title": {
+      "message": "Dokunmatik Kaydırma"
+   },
+   "update_4_15_5_description": {
+      "message": "Yerel dosyalarda tam sayfa ekran görüntüleri ve iOS 26 üzerindeki görüntüleme birimleri düzeltmeleri (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Düzeltmeler"
+   },
+   "update_4_16_0_description": {
+      "message": "Artık belirli boyutlarla kendi cihazlarınızı ekleyebilirsiniz."
+   },
+   "update_4_16_0_title": {
+      "message": "Özel Cihazlar"
+   },
+   "update_4_17_0_description": {
+      "message": "Birden fazla cihazı yan yana aynı anda karşılaştırın. Tıklamalar, kaydırmalar ve klavye senkronize edilir."
+   },
+   "update_4_17_0_title": {
+      "message": "Cihaz Karşılaştırması"
+   },
+   "update_4_19_0_description": {
+      "message": "3 Google Pixel 10 modeli, Motorola Razr 70 Ultra, Infinix Hot 70 ve Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 yeni Android cihaz"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max ve katlanabilir iPhone Duo, katlanmış ve açılmış versiyonlarıyla."
+   },
+   "update_4_21_0_title": {
+      "message": "4 yeni iPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "Sitenizi bulutta barındırılan ve sekmenizden canlı olarak kontrol edilen bir iOS veya Android cihazda çalıştırın."
+   },
+   "update_4_22_0_title": {
+      "message": "Live device'ı keşfedin"
+   },
+   "update_4_23_0_description": {
+      "message": "Simülatörün arka planını ayarlardan dilediğiniz bir görselle kişiselleştirin."
+   },
+   "update_4_23_0_title": {
+      "message": "Arka plan görseli"
+   },
+   "update_4_24_0_description": {
+      "message": "Yeni: Google Pixel 11 Pro ve Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (katlanmış ve açık), HP OmniBook 5 14\", Dell E2222H 22\" ekran ve Samsung The Frame 65\" TV.\n\nArtık ücretsiz: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 ve S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 yeni cihaz ve 8 ücretsiz"
+   },
+   "update_4_25_0_description": {
+      "message": "Ekran görüntüsü editörü artık ücretsiz: dışa aktarmadan önce ekran görüntülerinize oklar, metin ve şekiller ekleyin. Artık ekran görüntülerinizi tek tıklamayla paylaşabilirsiniz."
+   },
+   "update_4_25_0_title": {
+      "message": "Yeni ekran görüntüsü editörü ve paylaşım bağlantıları"
+   },
+   "update_4_26_0_description": {
+      "message": "Ekran görüntülerinizi doğrudan düzenleyicide kırpın. Bilgisayarlar artık kendi kategorisine sahip ve Mac'ler macOS 27'nin Safari çubuğunu gösteriyor.\n\nYeni: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" ve iPad A16 11\".\n\nArtık ücretsiz: Dell Latitude 3420 14\" ve Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Ekran görüntüsü kırpma ve 9 yeni cihaz"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15'ten 18'e kadar olan modeller iOS 27'yi ve 17 Android cihaz Android 17'yi, yeni durum çubuğuyla birlikte gösteriyor. Tüm iPad'ler artık iPadOS 27'nin Safari çubuğunu gösteriyor.\n\nDurum çubuğu simgelerini ve mobil ağ adını (5G, LTE, 4G…) Ayarlar > Cihaz > Özelleştirme (PRO) bölümünden seçin."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 ve durum çubuğu özelleştirmesi"
+   },
+   "update_4_28_0_description": {
+      "message": "Cihaz menüsünde işletim sistemi, marka, yıl ve ekran boyutuna göre yeni arama alanı ve filtreler.\n\niOS 27 klavyeleri, alan türüne (e-posta, numara, URL…) uyum sağlar. Video kayıtları artık site sesini içerir.\n\nVe Apple HomeView eklendi."
+   },
+   "update_4_28_0_title": {
+      "message": "Cihaz filtreleri, iOS 27 klavyeleri ve yeni HomeView cihazı"
+   },
+   "update_4_29_0_description": {
+      "message": "Simüle edilen cihazın dilini seçin: Test edilen site bunu alır ve arayüz Arapça veya İbranice için sağdan sola geçer.\n\nSayfayı yeniden yüklemeden dikeyden yataya geçin.\n\nYeni cihazlar: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a ve ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Cihaz Dili ve Anında Döndürme"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27'de görüntü artık gerçek bir iPhone'a göre ayarlandı: viewport, vh birimleri, safe-area ve Liquid Glass Safari çubuğu. PWA'lar artık iPhone'daki gibi açılıyor (black-translucent, fullscreen, minimal-ui).\n\nTest edilen sitelerin açık veya koyu teması artık uzantının temasını takip ediyor."
+   },
+   "update_4_30_0_title": {
+      "message": "Daha gerçekçi Safari iOS 26/27 ve diğer düzeltmeler"
+   },
+   "update_tag_feature": {
+      "message": "ÖZELLİK"
+   },
+   "update_tag_fix": {
+      "message": "DÜZELTME"
+   },
+   "update_tag_improvement": {
+      "message": "İYİLEŞTİRME"
+   },
+   "update_tag_new": {
+      "message": "YENİ"
+   },
+   "windows_taskbar_search": {
+      "message": "Ara"
+   }
+}

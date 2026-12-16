@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Телефони Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Телефони Apple"
+   },
+   "button_feedback": {
+      "message": "Додати оцінку"
+   },
+   "button_message": {
+      "message": "Надішліть нам повідомлення"
+   },
+   "close": {
+      "message": "Закрити"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Комп'ютери"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Назва пристрою"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, тощо."
+   },
+   "contact_title": {
+      "message": "Пристрій, який ви шукаєте, не в списку? Повідомте нам!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Активувати мобільний вигляд на цій вкладці"
+   },
+   "copied": {
+      "message": "Скопійовано"
+   },
+   "custom_device_add": {
+      "message": "Додати користувацький пристрій"
+   },
+   "custom_device_dpr": {
+      "message": "Device pixel ratio"
+   },
+   "custom_device_error_name": {
+      "message": "Назва пристрою є обов'язковою."
+   },
+   "custom_device_error_os": {
+      "message": "Операційна система є обов'язковою."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent є обов'язковим."
+   },
+   "custom_device_error_viewport": {
+      "message": "Ширина та висота viewport повинні бути в межах від 10 до 4096."
+   },
+   "custom_device_height": {
+      "message": "Висота viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "Менше налаштувань"
+   },
+   "custom_device_more": {
+      "message": "Більше налаштувань"
+   },
+   "custom_device_name": {
+      "message": "Назва пристрою"
+   },
+   "custom_device_network": {
+      "message": "Мережа"
+   },
+   "custom_device_os_name": {
+      "message": "Операційна система"
+   },
+   "custom_device_os_version": {
+      "message": "Версія ОС"
+   },
+   "custom_device_submit": {
+      "message": "Додати"
+   },
+   "custom_device_title": {
+      "message": "Додати користувацький пристрій"
+   },
+   "custom_device_ua": {
+      "message": "Рядок user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "Користувацький user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Ширина viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Візуалізацію пристрою не вдалося завантажити. Це може бути викликано блокувальником реклами або політикою безпеки вашої компанії. Симулятор залишається повністю функціональним, лише макет не відображається."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Макет пристрою недоступний"
+   },
+   "device_variant_folded": {
+      "message": "Складений"
+   },
+   "device_variant_unfolded": {
+      "message": "Розкладений"
+   },
+   "dimensions": {
+      "message": "Розміри"
+   },
+   "error": {
+      "message": "Помилка"
+   },
+   "error_contact": {
+      "message": "{Зв'яжіться з нами}, якщо проблема залишається."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - безкоштовне розширення Chrome для тестування та попереднього перегляду ваших сайтів на більш ніж 100 пристроях"
+   },
+   "extName": {
+      "message": "Симулятор мобільного телефону - тест сайту на адаптивність"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Не відповідати"
+   },
+   "feedback_company_type": {
+      "message": "Який тип вашої компанії?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Малий бізнес (10-49 співробітників)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Фріланс"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Дуже велика компанія / група (5000+ співробітників)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Мікропідприємство (1-9 співробітників)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Великий бізнес (250-4999 співробітників)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Середній бізнес (50-249 співробітників)"
+   },
+   "feedback_error_required": {
+      "message": "Всі поля порожні 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Як часто ви використовуєте це розширення?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Час від часу"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Кілька разів на тиждень"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Щодня"
+   },
+   "feedback_frequency_rare": {
+      "message": "Рідко"
+   },
+   "feedback_improvements": {
+      "message": "Які покращення ви хотіли б бачити?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Ідея, тертя, відсутність..."
+   },
+   "feedback_profession": {
+      "message": "Який ваш професійний відділ?"
+   },
+   "feedback_profession_designer": {
+      "message": "Дизайн"
+   },
+   "feedback_profession_developer": {
+      "message": "Розробка"
+   },
+   "feedback_profession_marketing": {
+      "message": "Маркетинг"
+   },
+   "feedback_profession_other": {
+      "message": "Інше"
+   },
+   "feedback_profession_product": {
+      "message": "Управління продуктом"
+   },
+   "feedback_profession_qa": {
+      "message": "Тестування / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Продажі"
+   },
+   "feedback_submit": {
+      "message": "Надіслати"
+   },
+   "feedback_submitted": {
+      "message": "Дуже дякуємо за ваш відгук 🤗"
+   },
+   "feedback_title": {
+      "message": "Допоможіть нам зробити Mobile FIRST ще кориснішим для вас 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Тестувати мій сайт, робити демо клієнтам..."
+   },
+   "feedback_use_cases": {
+      "message": "Чому ви використовуєте Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Отримати версію PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Останні оновлення"
+   },
+   "link": {
+      "message": "Посилання"
+   },
+   "logout_modale_button": {
+      "message": "Увійти"
+   },
+   "logout_modale_message": {
+      "message": "Цей пристрій більше не є частиною ваших авторизованих терміналів. Якщо ви видалили цей доступ вручну, необхідно виконати новий вхід."
+   },
+   "logout_modale_message2": {
+      "message": "З міркувань безпеки ви були автоматично відключені від вашого облікового запису. Але ви можете знову увійти, натиснувши кнопку нижче."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Ви хочете поділитися своєю підпискою? Щоб дозволити іншим особам, просто додайте їх у розділі \"Користувачі\" вашого облікового запису."
+   },
+   "logout_modale_title": {
+      "message": "Вас було автоматично відключено на цьому пристрої"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Пристрої, видимі на вкладці"
+   },
+   "menu_add_window": {
+      "message": "Додати вікно"
+   },
+   "menu_change_device": {
+      "message": "Змінити пристрій або порівняти"
+   },
+   "menu_close_alone": {
+      "message": "Вимкнути симулятор"
+   },
+   "menu_close_window": {
+      "message": "Закрити це вікно"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Пристрій, який ви шукаєте, не в списку? Повідомте нам!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Мої користувацькі пристрої"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Додайте власні користувацькі пристрої!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Вимкнути режим порівняння"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Увімкнути режим порівняння"
+   },
+   "menu_extensions": {
+      "message": "Відкрийте для себе наші інші розширення Chrome"
+   },
+   "menu_faq_all": {
+      "message": "Переглянути всі часті питання"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Як визначити, що мій сайт відображається в симуляторі?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Як активувати симулятор у режимі інкогніто?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Як інтегрувати зображення в рамку пристрою?"
+   },
+   "menu_faq_scroll": {
+      "message": "Неможливо прокрутити в симуляторі"
+   },
+   "menu_faq_shortcut": {
+      "message": "Як налаштувати гарячі клавіші?"
+   },
+   "menu_faq_subscription": {
+      "message": "Чому моя підписка не працює?"
+   },
+   "menu_faq_title": {
+      "message": "Часті питання"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Вибране"
+   },
+   "menu_filter_brand": {
+      "message": "Бренд"
+   },
+   "menu_filter_clear": {
+      "message": "Очистити"
+   },
+   "menu_filter_no_result": {
+      "message": "Жоден пристрій не відповідає цим фільтрам."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Скинути"
+   },
+   "menu_filter_screen": {
+      "message": "Екран"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Комп'ютер"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Мобільний"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Планшет"
+   },
+   "menu_filter_selected": {
+      "message": "$1 вибрано"
+   },
+   "menu_filter_year": {
+      "message": "Рік"
+   },
+   "menu_info_device": {
+      "message": "Характеристики та макет цього пристрою"
+   },
+   "menu_info_device_features": {
+      "message": "Характеристики (роздільна здатність viewport тощо)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Безкоштовний макет у прозорому PNG"
+   },
+   "menu_real_simulation_off": {
+      "message": "Повернутися до локальної симуляції"
+   },
+   "menu_real_simulation_on": {
+      "message": "Запустити на реальному пристрої"
+   },
+   "menu_report": {
+      "message": "Повідомити про помилку"
+   },
+   "menu_rotate": {
+      "message": "Змінити орієнтацію"
+   },
+   "menu_screencast": {
+      "message": "Записати відео з екрана"
+   },
+   "menu_screenshot": {
+      "message": "Зробити знімок екрана"
+   },
+   "menu_search_placeholder": {
+      "message": "Назва, роздільна здатність, OS…"
+   },
+   "menu_search_title": {
+      "message": "Пошук"
+   },
+   "menu_send_improvement": {
+      "message": "Запропонувати покращення"
+   },
+   "menu_send_message": {
+      "message": "Центр допомоги"
+   },
+   "menu_settings": {
+      "message": "Конфігурація"
+   },
+   "menu_share": {
+      "message": "Поділитися з колегою, другом,..."
+   },
+   "menu_vote_feature": {
+      "message": "Голосуйте за функції, які ви хочете"
+   },
+   "menu_zoom": {
+      "message": "Збільшити в пристрої"
+   },
+   "modale_bug_contact": {
+      "message": "У вас є помилка або ідея для покращення? {Зв'яжіться з нами}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Більше налаштувань"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Відкрийте для себе нову функцію порівняння кількох пристроїв прямо зараз!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Порівнюйте одночасне відображення кількох пристроїв в одному вікні. Прокрутка, кліки, клавіатура синхронізовані."
+   },
+   "new_video_feature_h1": {
+      "message": "Відкрийте для себе нову функцію запису відео!"
+   },
+   "new_video_feature_h2": {
+      "message": "Записуйте з кращою якістю, з новими опціями та з прозорим фоном"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Оновлення v4.14.5\u003C/strong>Значне підвищення \u003Cstrong>роздільної здатності та якості\u003C/strong> знімків екрану \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Оновлення v4.15.0\u003C/strong>Активація \u003Cstrong>сенсорної прокрутки\u003C/strong> для смартфонів та планшетів \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Оновлення v4.15.0\u003C/strong>Активація \u003Cstrong>прокрутки дотиком\u003C/strong> для смартфонів і планшетів."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Оновлення v4.15.5\u003C/strong>\u003Cul>\u003Cli>Виправлення щодо знімків екрана всієї сторінки на \u003Cstrong>локальних файлах\u003C/strong>.\u003C/li>\u003Cli>Виправлення щодо одиниць vh, dhv, lvh, svh на \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Оновлення v4.16.0\u003C/strong>Додано можливість створювати користувацькі пристрої \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Оновлення v4.17.0\u003C/strong>Додано функцію порівняння кількох пристроїв одночасно! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ласкаво просимо до Mobile FIRST 👋\u003C/strong>Симулюйте одним кліком телефони, планшети та комп'ютери для простого тестування та перегляду ваших сайтів.\u003Cbr>\u003Cbr>\u003Cstrong>Меню знаходиться праворуч ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Необов'язково"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Встановити"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Це розширення дозволяє захоплювати будь-який колір на екрані."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Color picker"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Ідентифікуйте шрифт, використаний у будь-якому тексті на веб-сторінці, одним кліком."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font finder"
+   },
+   "other_extensions_h1": {
+      "message": "Відкрийте для себе наші нові безкоштовні розширення"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Спеціальні"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Активувати опцію"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Цей симулятор не може бути активований за замовчуванням на локальних файлах (file:///), але ви можете вручну активувати цю опцію в налаштуваннях Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Цей симулятор не може бути активований за замовчуванням для локальних файлів (file:///) але ви можете дозволити доступ до локальних файлів у налаштуваннях розширення на Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Симулятор не може бути активований на цій рідній сторінці вашого браузера. Спробуйте на іншій вкладці або перейдіть на сайт, а потім перезапустіть."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Всі налаштування відео"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Порівняння кількох пристроїв"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Виставляється рахунок щорічно"
+   },
+   "pro_modale_button": {
+      "message": "Я підписуюся"
+   },
+   "pro_modale_from": {
+      "message": "Від"
+   },
+   "pro_modale_h1": {
+      "message": "Станьте PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Видаліть рекламу"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Конвертуйте ваші відеозаписи у формати GIF та MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Симулюйте всі пристрої"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Редагуйте ваші знімки"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Порівнюйте більше двох пристроїв одночасно"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Тестуйте свій сайт на реальному пристрої з хмари"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Розблокувати всі налаштування запису відео"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Розблокувати всі налаштування"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Записуйте відео без обмежень"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Робіть необмежену кількість знімків екрану"
+   },
+   "pro_modale_h2": {
+      "message": "Станьте PRO і активно сприяйте розвитку цього розширення, підтримуючи його розробника."
+   },
+   "pro_modale_link_1": {
+      "message": "Або"
+   },
+   "pro_modale_link_2": {
+      "message": "я входжу"
+   },
+   "pro_modale_link_3": {
+      "message": "в мій обліковий запис підписника"
+   },
+   "pro_modale_recurring_month": {
+      "message": "місяць"
+   },
+   "pro_modale_savings": {
+      "message": "Заощаджуйте"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Щорічно"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Щомісячно"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "після ваших 7 днів безкоштовного пробного періоду"
+   },
+   "pro_modale_trial_button": {
+      "message": "Почати мій 7-денний безкоштовний пробний період"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Спробуйте PRO-версію безкоштовно протягом 7 днів"
+   },
+   "pro_modale_trial_note": {
+      "message": "Нічого не потрібно платити сьогодні · Без зобов'язань, можна скасувати в будь-який час"
+   },
+   "pro_modale_trial_then": {
+      "message": "потім"
+   },
+   "pro_modale_trial_today": {
+      "message": "сьогодні"
+   },
+   "real_simulation_baseline": {
+      "message": "Проектуйте на симуляторі, завершуйте на Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Додати карту"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Підтвердження платежу не вдалося. Жодна сума не була списана."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Скасувати"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Платіж скасовано. Жодна сума не була списана."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Банківська картка"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Змінити"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Закрити"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Купівля хвилин недоступна у валюті вашого рахунку. Зв'яжіться з нами."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Платіж було відхилено вашим банком. Жодна сума не була списана."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Платіж було відхилено PayPal. Жодної суми не було списано."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Не вдалося здійснити платіж. Спробуйте ще раз через мить."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Платіж вже перебуває на стадії підтвердження. Завершіть його або зачекайте кілька хвилин."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Переглянути рахунок"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Рахунок виставляється за кожну покупку."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "На вашому рахунку не збережено жодної банківської карти."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Купівля хвилин доступна лише для активних підписок."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Сплатити $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Сплатити $1 за допомогою PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Спосіб оплати"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Ваш платіж обробляється: хвилини будуть додані після його підтвердження."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Спробувати ще раз"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Ваш банк може попросити вас підтвердити платіж у новій вкладці."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Проміжний підсумок (без ПДВ)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 хвилин було додано до вашого рахунку."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "ПДВ ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Хвилини вашого рахунку керуються його адміністратором. Зв'яжіться з ним для поповнення:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Хвилини вашого рахунку керуються його адміністратором. Зв'яжіться з ним для поповнення."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Купити $1 хв"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Разом (з ПДВ)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 за хвилину"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Змінити мою платіжну картку"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Без підписки, дійсні $1 місяців"
+   },
+   "real_simulation_contact": {
+      "message": "Контакт"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Зв'яжіться з адміністратором вашої команди, щоб отримати більше хвилин."
+   },
+   "real_simulation_contact_us": {
+      "message": "Зв'яжіться з нами"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Продовжуйте свої тести"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Сумісний Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Цей пристрій недоступний у реальній симуляції."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Переглянути сумісні пристрої"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 пристроїв симулятора можуть бути запущені в реальній симуляції. Інші залишаються доступними в локальній симуляції."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Сумісні пристрої"
+   },
+   "real_simulation_disabled": {
+      "message": "Симуляція на реальному пристрої тимчасово відключена. Ми працюємо над її відновленням якнайшвидше, будь ласка, спробуйте пізніше."
+   },
+   "real_simulation_error": {
+      "message": "Реальний пристрій недоступний. Перевірте своє з'єднання і спробуйте ще раз."
+   },
+   "real_simulation_geolocation": {
+      "message": "Геолокація"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Сеанс на реальному пристрої було зупинено після $1 бездіяльності."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Автоматичне вимкнення після бездіяльності"
+   },
+   "real_simulation_language": {
+      "message": "Мова"
+   },
+   "real_simulation_learn_more": {
+      "message": "Дізнатися більше"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Ваш старий платний план не включає симуляцію на реальному пристрої. Щоб скористатися цією функцією, перейдіть на один з наших нових планів."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Перейдіть на нові плани"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Оновити мою підписку"
+   },
+   "real_simulation_local_help": {
+      "message": "Як створити тунель?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Введіть публічну адресу, а не локальну адресу."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Цей сайт працює на локальному сервері: при запуску вам буде запропоновано відкрити його в Інтернеті через тунель (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Запустити через цей тунель"
+   },
+   "real_simulation_local_text": {
+      "message": "Відкрийте його через тунель, наприклад, за допомогою команди нижче, а потім вставте отриману публічну адресу."
+   },
+   "real_simulation_local_title": {
+      "message": "Цей сайт працює на локальному сервері, який реальний пристрій не може досягти."
+   },
+   "real_simulation_local_url": {
+      "message": "Реальна симуляція вимагає веб-сторінку на http(s). Вона не працює з локальними файлами."
+   },
+   "real_simulation_location_apply": {
+      "message": "Застосувати позицію"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Скасувати"
+   },
+   "real_simulation_location_change": {
+      "message": "Змінити GPS-позицію"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Перейти до координат"
+   },
+   "real_simulation_location_custom": {
+      "message": "Користувацька позиція"
+   },
+   "real_simulation_location_default": {
+      "message": "Париж"
+   },
+   "real_simulation_location_hint": {
+      "message": "Клацніть або перетягніть шпильку"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Шир."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Довг."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Місце не знайдено."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Перецентрувати на точку"
+   },
+   "real_simulation_location_recents": {
+      "message": "Недавні"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Визначення місця розташування…"
+   },
+   "real_simulation_location_results": {
+      "message": "Результати"
+   },
+   "real_simulation_location_search": {
+      "message": "Адреса, місто або координати"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Пошук наразі недоступний. Ви можете розмістити шпильку на карті."
+   },
+   "real_simulation_location_selected": {
+      "message": "Вибрана точка"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS-локація"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Збільшити"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Зменшити"
+   },
+   "real_simulation_login_required": {
+      "message": "Увійдіть у свій обліковий запис Mobile FIRST, щоб запустити свій сайт на реальному пристрої."
+   },
+   "real_simulation_max_duration": {
+      "message": "Сеанс на реальному пристрої досяг максимальної тривалості. Запустіть новий, щоб продовжити тестування."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 хвилин Live Device / місяць"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "включено з плану Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ всі PRO функції"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(пристрої, налаштування,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Переглянути список"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Від останніх iPhone до найпоширеніших Android."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 пристроїв готові за кілька секунд."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Нативні поля форм, системна клавіатура та налаштоване GPS-розташування."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Усі функції справжньої мобільної ОС"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Нативні Safari WebKit та Chrome Android, щоб виявити будь-які проблеми з відображенням."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Справжній рушій рендерингу."
+   },
+   "real_simulation_modale_from": {
+      "message": "від"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Проектуйте на симуляторі, завершуйте в реальних умовах"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Симулятор залишається ідеальним інструментом для швидкого проектування та ітерації на всіх форматах екранів.\u003Cbr>Під час затвердження Live device може взяти на себе управління з iOS або Android пристроєм, розміщеним у хмарі та керованим безпосередньо з вашої вкладки."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "У прямому ефірі"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Увійти"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Вже підписані?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Переглянути інші плани"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ місяць"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 хвилин\u003C/strong> / місяць включено у ваш план \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Переглянути плани"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Потрібно більше хвилин?"
+   },
+   "real_simulation_or": {
+      "message": "або"
+   },
+   "real_simulation_os_version": {
+      "message": "Версія $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Оновити платіж"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Останній платіж за вашу підписку не пройшов. Оновіть свій спосіб оплати, щоб відновити ваші хвилини симуляції на реальному пристрої."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Останній платіж за підписку вашої команди не пройшов. Ваші хвилини симуляції на реальному пристрої повернуться, як тільки адміністратор це виправить."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Очікується платіж"
+   },
+   "real_simulation_pro_only": {
+      "message": "Симуляція на реальному пристрої доступна лише в наших платних планах."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Ви використали $1 доступних хвилин"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Ви використали всі хвилини на реальному пристрої цього місяця. Локальна симуляція залишається доступною."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Скидання лімітів використання \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 хв залишилося цього місяця"
+   },
+   "real_simulation_retry": {
+      "message": "Спробувати ще раз"
+   },
+   "real_simulation_session_ended": {
+      "message": "Сеанс на реальному пристрої завершено після періоду бездіяльності."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Сеанс на реальному пристрої було перервано, оскільки він був відкритий у кількох місцях одночасно."
+   },
+   "real_simulation_start": {
+      "message": "Запустити хмарний симулятор"
+   },
+   "real_simulation_starting": {
+      "message": "Підключення до реального пристрою…"
+   },
+   "real_simulation_title": {
+      "message": "Симуляція Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "Симуляція на реальному пристрої недоступна під час пробного періоду. Ваші хвилини будуть доступні з початку вашої підписки."
+   },
+   "real_simulation_trial_title": {
+      "message": "Не включено під час пробного періоду"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Копіювати"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Документація Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Я зрозумів"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "завантаження"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Швидкі тунелі Cloudflare не вимагають реєстрації. Адреса змінюється при кожному запуску і вони призначені для тестування, а не для продукції."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Безкоштовно і без облікового запису."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Команда для Debian / Ubuntu (x86_64). Інші дистрибуції:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Реальний пристрій працює в хмарі: він не бачить вашу машину. Тунель надає вашому локальному серверу тимчасову публічну адресу на час ваших тестів."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Тестування локального сайту на реальному пристрої"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Якщо сторінка заблокована, дозвольте адресу тунелю"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Сервери розробки відмовляють у доступі до невідомих імен хостів. З Vite, додайте у vite.config; з webpack-dev-server, використовуйте allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Встановіть cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Скопіюйте адресу тунелю в терміналі"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Через кілька секунд з'явиться рамка «\u003Cem>Your quick Tunnel has been created!\u003C/em>». Скопіюйте адресу, що міститься в ній, у форматі \u003Cstrong>https://…trycloudflare.com\u003C/strong>, і вставте її в поле пристрою."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Запустіть тунель до вашого локального сервера"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Адреса може відповідати до хвилини після створення: якщо пристрій показує помилку, зачекайте та спробуйте знову."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Багато рядків \u003Ccode>INF\u003C/code> навколо є нормальними: це технічна інформація, яку можна ігнорувати."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Залиште термінал відкритим під час тестування: тунель зупиняється, коли ви його закриваєте або натискаєте \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Нова адреса генерується при кожному запуску."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Перейти на вищий план"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 за хвилину замість $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /місяць"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 хв/місяць"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Хвилини оновлюються щомісяця"
+   },
+   "real_simulation_usage": {
+      "message": "Використання"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Ви використали $1 хвилин з $2 хвилин плану $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Не вдалося отримати інформацію про ваше використання."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Як би ви оцінили це розширення?"
+   },
+   "review_note_feedback": {
+      "message": "Дякуємо за ваш відгук, не соромтеся надіслати нам повідомлення, щоб ми могли покращити це розширення."
+   },
+   "review_note_store": {
+      "message": "Дякуємо за ваш відгук, не соромтеся додати оцінку на сторінці розширення. Я буду вам дуже вдячний 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Доступ до камери заборонено."
+   },
+   "screencast_camera_resize": {
+      "message": "Перетягніть, щоб змінити розмір"
+   },
+   "screencast_error": {
+      "message": "Сталася помилка під час запису. {Натисніть тут} для вирішення."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Ваша версія Chrome занадто стара для цієї функції. Оновіть Chrome до версії вище 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Будь ласка, поділіться поточним вікном (а не всім екраном), щоб запис був правильно кадрований."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Ви досягли ліміту {n} відео на день."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Доступ до мікрофона заборонено."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Записи відео обмежені до 5 хвилин у безкоштовній версії."
+   },
+   "screencast_modale_converting": {
+      "message": "Конвертація… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Сумісний всюди, але нижча якість (з прозорістю, якщо опція активована)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Краща сумісність з PowerPoint, але без прозорості"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Завантажити у форматі за замовчуванням WEBM (з прозорістю, якщо опція активована)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Максимальна тривалість GIF - 60 секунд. Після цього файл буде занадто великим."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Порада: щоб конвертувати у MP4 набагато швидше, вимкніть опцію «Прозорий фон» перед записом."
+   },
+   "screencast_modale_resolution": {
+      "message": "Роздільна здатність"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Налаштована (ширина в px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Оригінальна"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Це відео занадто велике для спільного доступу (максимум 200 МБ)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Створіть посилання на це відео для клієнта або вашої команди"
+   },
+   "screencast_modale_share_login": {
+      "message": "Створіть посилання на це відео для клієнта або вашої команди. Достатньо безкоштовного облікового запису Mobile FIRST."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Скоротіть її за допомогою кнопки Редагувати, щоб мати змогу поділитися."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Завантаження… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Застосувати"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Скасувати"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Обріжте початок або кінець відео перед експортом"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Обрізка… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Якість відео впливає на бітрейт, fps та роздільну здатність запису. Чим вища якість, тим більший файл."
+   },
+   "screencast_start_recording": {
+      "message": "Почати запис"
+   },
+   "screencast_tooltip_device": {
+      "message": "Запис відео лише з пристрою"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Запис відео вкладки з пристроєм"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Створити знімок"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Намалювати стрілку"
+   },
+   "screenshot_editor_blur": {
+      "message": "Розмити область"
+   },
+   "screenshot_editor_bold": {
+      "message": "Жирний"
+   },
+   "screenshot_editor_clear": {
+      "message": "Очистити все"
+   },
+   "screenshot_editor_close": {
+      "message": "Закрити редактор"
+   },
+   "screenshot_editor_color": {
+      "message": "Колір лінії"
+   },
+   "screenshot_editor_crop": {
+      "message": "Обрізати"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Застосувати"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Скасувати обрізання"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Скинути рамку"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Користувацький колір"
+   },
+   "screenshot_editor_delete": {
+      "message": "Видалити"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Дублювати"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Намалювати коло"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Без заповнення"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Легке заповнення"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Суцільне заповнення"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Розмір тексту"
+   },
+   "screenshot_editor_hide": {
+      "message": "Приховати"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Маркер"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Інтенсивність розмиття"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Стрілка"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Розмита область"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Еліпс"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Виділення"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Лінія"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Вільний малюнок"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Прямокутник"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Значок"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Текст"
+   },
+   "screenshot_editor_layers": {
+      "message": "Шари"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Поки що немає шарів. Намалюйте на зображенні, щоб додати."
+   },
+   "screenshot_editor_line": {
+      "message": "Намалювати лінію"
+   },
+   "screenshot_editor_lock": {
+      "message": "Заблокувати"
+   },
+   "screenshot_editor_pen": {
+      "message": "Вільний малюнок"
+   },
+   "screenshot_editor_rect": {
+      "message": "Намалювати прямокутник"
+   },
+   "screenshot_editor_redo": {
+      "message": "Повторити"
+   },
+   "screenshot_editor_select": {
+      "message": "Вибрати та перемістити"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Тінь"
+   },
+   "screenshot_editor_show": {
+      "message": "Показати"
+   },
+   "screenshot_editor_size": {
+      "message": "Розмір"
+   },
+   "screenshot_editor_step": {
+      "message": "Нумерований значок"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Товщина лінії"
+   },
+   "screenshot_editor_text": {
+      "message": "Додати текст"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Текст на фоні"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Текст з контуром"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Простий текст"
+   },
+   "screenshot_editor_undo": {
+      "message": "Скасувати останню дію"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Розблокувати"
+   },
+   "screenshot_menu_1": {
+      "message": "Знімок з пристроєм"
+   },
+   "screenshot_menu_2": {
+      "message": "Знімок лише сайту"
+   },
+   "screenshot_menu_3": {
+      "message": "Знімок всієї сторінки"
+   },
+   "screenshot_menu_4": {
+      "message": "Знімок всієї вкладки"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Ви досягли ліміту в {n} знімків на день."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Зупинити перед кінцем сторінки"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Анотувати"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Додайте стрілки, текст і форми перед експортом"
+   },
+   "screenshot_modale_copy": {
+      "message": "Копіювати зображення в буфер обміну"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Копіювати зображення"
+   },
+   "screenshot_modale_download": {
+      "message": "Завантажити {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Завантажити у форматі PNG (без стиснення)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Завантажити у форматі WEBP, сумісний майже всюди і з оптимізованим стисненням (рекомендовано)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Редагувати знімок"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Редагувати"
+   },
+   "screenshot_modale_export": {
+      "message": "Експортувати"
+   },
+   "screenshot_modale_format": {
+      "message": "Формат"
+   },
+   "screenshot_modale_help": {
+      "message": "Щоб зберегти зображення у великому форматі, просто клацніть правою кнопкою миші на ньому, а потім \"Копіювати зображення\" або \"Зберегти\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Відкрити редактор"
+   },
+   "screenshot_modale_share": {
+      "message": "Поділитися"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Вже маєте обліковий запис?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Копіювати посилання"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Створити посилання для спільного доступу"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 день"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} днів"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Цей знімок занадто великий для спільного доступу (максимум 15 МБ)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Увійдіть у свій обліковий запис Mobile FIRST, щоб поділитися вашими знімками."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Ця опція доступна лише для підписників PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Ви досягли ліміту в 50 активних посилань безкоштовної версії. Зачекайте, поки посилання закінчиться, або перейдіть на версію PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Термін дії"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Це посилання закінчується {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Створіть посилання на цей знімок для клієнта або вашої команди"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Створіть посилання на цей знімок для клієнта або вашої команди. Достатньо безкоштовного облікового запису Mobile FIRST."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Переглянути мої спільні посилання"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Ніколи"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Це посилання ніколи не закінчується."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Створити інше посилання"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Захистити паролем"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Пароль"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Видалити це посилання"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Видно лише команді {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Видно лише вашій команді"
+   },
+   "screenshot_modale_title": {
+      "message": "Знімок екрану"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Знімок завантажено"
+   },
+   "screenshot_toast_open": {
+      "message": "Відкрити"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Контекст"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Через деякі технічні обмеження можливо, що під час знімка екрану ви отримаєте це повідомлення про помилку."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Обхідне рішення"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "У цьому випадку, щоб запустити знімок, просто клацніть правою кнопкою миші будь-де на сторінці, виберіть пункт «Мобільний симулятор», а потім «📷 Зробити знімок екрану»"
+   },
+   "screenshot_workaround_title": {
+      "message": "Обхідне рішення для знімка екрану"
+   },
+   "see_less": {
+      "message": "Дивитися менше"
+   },
+   "see_more": {
+      "message": "Дивитися більше"
+   },
+   "select": {
+      "message": "Вибрати..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Зареєструйтеся, щоб розблокувати версію PRO, або увійдіть, якщо у вас вже є обліковий запис."
+   },
+   "settings_account_cta_title": {
+      "message": "Увійдіть до свого облікового запису"
+   },
+   "settings_account_greeting": {
+      "message": "Привіт $1,"
+   },
+   "settings_background_image": {
+      "message": "Фонове зображення"
+   },
+   "settings_background_image_choose": {
+      "message": "Вибрати зображення"
+   },
+   "settings_background_image_empty": {
+      "message": "Немає зображення"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Не вдалося завантажити зображення"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Зображення занадто велике"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Цей файл не є зображенням"
+   },
+   "settings_background_image_layout": {
+      "message": "Розташування"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Ліворуч унизу"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Праворуч унизу"
+   },
+   "settings_background_image_layout_center": {
+      "message": "По центру"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Вписати"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Заповнити"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Замостити"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Розтягнути"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Ліворуч угорі"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Праворуч угорі"
+   },
+   "settings_background_image_remove": {
+      "message": "Видалити"
+   },
+   "settings_background_image_replace": {
+      "message": "Замінити"
+   },
+   "settings_background_image_size": {
+      "message": "Розмір"
+   },
+   "settings_batterie_level": {
+      "message": "Рівень заряду батареї у заголовку пристрою (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Вимкнути Service Workers у симуляторі"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker може віддавати сторінки зі свого кешу, оминаючи симулятор: тоді сайт може відображатися в десктопній версії, неправильною мовою або не відображатися взагалі. Знімайте позначку, лише якщо вашому сайту потрібен Service Worker для роботи."
+   },
+   "settings_camera": {
+      "message": "Камера"
+   },
+   "settings_change_analytics": {
+      "message": "Допоможіть розробнику покращити розширення, поділившись 100% анонімними та неперсональними даними використання."
+   },
+   "settings_change_background": {
+      "message": "Змінити колір фону"
+   },
+   "settings_change_cursor": {
+      "message": "Прокрутка дотиком і відображення мобільного курсору"
+   },
+   "settings_countdown": {
+      "message": "Зворотний відлік (секунди)"
+   },
+   "settings_default_device": {
+      "message": "Термінал за замовчуванням при кожній активації"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Вибрати пристрій"
+   },
+   "settings_device_default_url": {
+      "message": "Змінити URL, що відображається на пристрої"
+   },
+   "settings_device_forced_time": {
+      "message": "Примусово встановити час на пристрої"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Повернутися до поточного часу"
+   },
+   "settings_device_hide": {
+      "message": "Показати рамку пристрою"
+   },
+   "settings_device_language": {
+      "message": "Мова пристрою"
+   },
+   "settings_device_language_default": {
+      "message": "Мова браузера"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Параметри налаштування відображення не активні під час сеансу Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Сайт на весь екран у пристрої"
+   },
+   "settings_h2_advanced": {
+      "message": "Розширені налаштування"
+   },
+   "settings_h2_customization": {
+      "message": "Налаштування"
+   },
+   "settings_h2_device": {
+      "message": "Пристрій"
+   },
+   "settings_h2_display": {
+      "message": "Глобальне відображення"
+   },
+   "settings_h2_global": {
+      "message": "Загальні"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Режим багатовіконності"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Приховати інтерфейс браузера пристрою (адресний рядок тощо)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Імітувати появу клавіатури під час введення"
+   },
+   "settings_login_button": {
+      "message": "Увійти"
+   },
+   "settings_microphone": {
+      "message": "Мікрофон"
+   },
+   "settings_nav_account": {
+      "message": "Обліковий запис"
+   },
+   "settings_nav_advanced": {
+      "message": "Розширені"
+   },
+   "settings_nav_appearance": {
+      "message": "Зовнішній вигляд"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Пристрій"
+   },
+   "settings_nav_screencasts": {
+      "message": "Записи відео"
+   },
+   "settings_nav_screenshots": {
+      "message": "Знімки екрану"
+   },
+   "settings_network_name": {
+      "message": "Назва мобільної мережі"
+   },
+   "settings_network_name_disabled": {
+      "message": "Спочатку виберіть відображення «мережа + назва мережі + батарея» в іконках рядка стану."
+   },
+   "settings_os_display": {
+      "message": "Відображення ОС"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Відображає рядок стану ОС і браузера (адресний рядок)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Приховує браузер, але зберігає рядок стану ОС."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Приховує рядок стану ОС і браузер."
+   },
+   "settings_presenter_mode": {
+      "message": "Режим презентації (меню справа видно лише при наведенні)"
+   },
+   "settings_pro_account": {
+      "message": "Керувати моєю підпискою"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Ваше підписка закінчиться"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Не вдалося поновити вашу підписку. Будь ласка, оновіть платіжну інформацію, щоб зберегти версію PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Активувати мою підписку знову"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Автоматично виявляти та відображати PWA як мобільний додаток."
+   },
+   "settings_recording_click_animation": {
+      "message": "Показувати анімацію при кожному кліку під час запису"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Включити звук сайту у відео"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Автоматично завантажувати знімки на комп'ютер"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Формат за замовчуванням"
+   },
+   "settings_scrollbar_show": {
+      "message": "Показати рідний скролбар у пристрої"
+   },
+   "settings_shortcuts": {
+      "message": "Визначити гарячі клавіші"
+   },
+   "settings_signup_button": {
+      "message": "Зареєструватися"
+   },
+   "settings_status_bar": {
+      "message": "Іконки рядка стану"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Режим літака та батарея"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Мобільна мережа, 5G та батарея"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Мобільна мережа, Wi-Fi та батарея"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi та батарея"
+   },
+   "settings_subscribe": {
+      "message": "Розблокувати версію PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "Підписатися"
+   },
+   "settings_sync_events": {
+      "message": "Синхронізувати події між вікнами (клік, прокрутка тощо)"
+   },
+   "settings_theme": {
+      "message": "Тема"
+   },
+   "settings_theme_auto": {
+      "message": "Авто"
+   },
+   "settings_theme_dark": {
+      "message": "Темна"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Коли фон увімкнено, тема автоматично підлаштовується під його кольори."
+   },
+   "settings_theme_light": {
+      "message": "Світла"
+   },
+   "settings_title": {
+      "message": "Налаштування"
+   },
+   "settings_transparent_background": {
+      "message": "Прозорий фон"
+   },
+   "settings_transparent_background_info": {
+      "message": "Ця опція вимагає більше обчислень і, отже, потенційно може уповільнити відображення в залежності від вашого комп'ютера (сумісна лише з форматами WEBM і GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Якість відео"
+   },
+   "settings_video_quality_high": {
+      "message": "Відмінна"
+   },
+   "settings_video_quality_low": {
+      "message": "Середня"
+   },
+   "settings_video_quality_medium": {
+      "message": "Добра"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Цей мобільний симулятор корисний для вас?"
+   },
+   "sharing_h2": {
+      "message": "Тоді поділіться ним з колегами або друзями"
+   },
+   "sharing_review_1": {
+      "message": "І якщо у вас є хвилина, щоб"
+   },
+   "sharing_review_2": {
+      "message": "додати відгук"
+   },
+   "sharing_review_3": {
+      "message": "тоді це вишенька на торті! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Я додаю відгук"
+   },
+   "sharing_txt": {
+      "message": "Симулятор для тестування вашого сайту на мобільних пристроях і планшетах"
+   },
+   "shortcut_real_simulation": {
+      "message": "Запустити / зупинити симуляцію на реальному пристрої"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Це просто зображення. Використовуйте власну клавіатуру."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 не дозволяє відображати свої сторінки всередині іншої сторінки: сайт не може бути змодельований у Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Це просто зображення. Щоб змінити URL, використовуйте поле Chrome вище."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Планшети"
+   },
+   "try_it": {
+      "message": "Спробувати зараз"
+   },
+   "update_4_14_5_description": {
+      "message": "Значне покращення роздільної здатності та якості знімків екрана."
+   },
+   "update_4_14_5_title": {
+      "message": "Чіткіші знімки"
+   },
+   "update_4_15_0_description": {
+      "message": "Увімкнення сенсорної прокрутки на смартфонах та планшетах."
+   },
+   "update_4_15_0_title": {
+      "message": "Сенсорна прокрутка"
+   },
+   "update_4_15_5_description": {
+      "message": "Знімки всієї сторінки на локальних файлах та виправлення одиниць відображення на iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Виправлення"
+   },
+   "update_4_16_0_description": {
+      "message": "Тепер ви можете додавати власні пристрої з конкретними розмірами."
+   },
+   "update_4_16_0_title": {
+      "message": "Користувацькі пристрої"
+   },
+   "update_4_17_0_description": {
+      "message": "Порівнюйте кілька пристроїв поруч одночасно. Кліки, прокрутка та клавіатура синхронізовані."
+   },
+   "update_4_17_0_title": {
+      "message": "Порівняння пристроїв"
+   },
+   "update_4_19_0_description": {
+      "message": "3 моделі Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 та Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 нових пристроїв Android"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max та складаний iPhone Duo, у складеному та розкладеному вигляді."
+   },
+   "update_4_21_0_title": {
+      "message": "4 нових iPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "Запустіть свій сайт на пристрої iOS або Android, розміщеному в хмарі, і керуйте ним безпосередньо з вашої вкладки."
+   },
+   "update_4_22_0_title": {
+      "message": "Дізнайтеся про Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Налаштуйте фон симулятора за допомогою будь-якого зображення в налаштуваннях."
+   },
+   "update_4_23_0_title": {
+      "message": "Фонове зображення"
+   },
+   "update_4_24_0_description": {
+      "message": "Нові: Google Pixel 11 Pro та Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (складений і розкладений), HP OmniBook 5 14\", монітор Dell E2222H 22\" і телевізор Samsung The Frame 65\".\n\nТепер безкоштовні: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 і S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 нових пристроїв і 8 безкоштовних"
+   },
+   "update_4_25_0_description": {
+      "message": "Редактор знімків екрану тепер безкоштовний: анотуйте ваші знімки стрілками, текстом та формами перед експортом. Тепер ви також можете ділитися вашими знімками в один клік."
+   },
+   "update_4_25_0_title": {
+      "message": "Новий редактор знімків та посилання для спільного доступу"
+   },
+   "update_4_26_0_description": {
+      "message": "Обрізайте ваші знімки безпосередньо в редакторі. Комп'ютери тепер мають власну категорію, а на Mac відображається панель Safari macOS 27.\n\nНові: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" та iPad A16 11\".\n\nТепер безкоштовно: Dell Latitude 3420 14\" та Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Обрізання знімків та 9 нових пристроїв"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 до 18 відображають iOS 27, а 17 пристроїв Android відображають Android 17 з їх новим рядком стану. Усі iPad тепер відображають рядок Safari з iPadOS 27.\n\nВиберіть значки рядка стану та назву мобільної мережі (5G, LTE, 4G…) у Налаштуваннях > Пристрій > Налаштування (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 та налаштування рядка стану"
+   },
+   "update_4_28_0_description": {
+      "message": "Нове поле пошуку та фільтри за ОС, брендом, роком та розміром екрана в меню пристроїв.\n\nКлавіатури iOS 27 адаптуються до типу поля (електронна пошта, номер, URL тощо). Записи відео тепер включають звук сайту.\n\nІ додано Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Фільтри пристроїв, клавіатури iOS 27 та новий пристрій HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Виберіть мову симульованого пристрою: тестований сайт її отримує, а інтерфейс переходить зліва направо для арабської або івриту.\n\nПеремикайтеся з портретного на ландшафтний режим без перезавантаження сторінки.\n\nНові пристрої: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a та ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Мова пристрою та миттєве обертання"
+   },
+   "update_4_30_0_description": {
+      "message": "На iOS 26/27 відображення тепер налаштовано за справжнім iPhone: viewport, одиниці vh, safe-area та панель Safari у стилі Liquid Glass. PWA відкриваються так само, як на iPhone (black-translucent, fullscreen, minimal-ui).\n\nСвітла або темна тема сайтів, що тестуються, тепер відповідає темі розширення."
+   },
+   "update_4_30_0_title": {
+      "message": "Точніший Safari на iOS 26/27 та інші виправлення"
+   },
+   "update_tag_feature": {
+      "message": "ФУНКЦІЯ"
+   },
+   "update_tag_fix": {
+      "message": "ВИПРАВЛЕННЯ"
+   },
+   "update_tag_improvement": {
+      "message": "ПОКРАЩЕННЯ"
+   },
+   "update_tag_new": {
+      "message": "НОВИНКА"
+   },
+   "windows_taskbar_search": {
+      "message": "Пошук"
+   }
+}

@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android Phones"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple Phones"
+   },
+   "button_feedback": {
+      "message": "Add a rating"
+   },
+   "button_message": {
+      "message": "Send us a message"
+   },
+   "close": {
+      "message": "Close"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Computers"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Device name"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, etc."
+   },
+   "contact_title": {
+      "message": "The device you're looking for isn't in the list? Let us know!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Activate mobile view on this tab"
+   },
+   "copied": {
+      "message": "Copied"
+   },
+   "custom_device_add": {
+      "message": "Add a custom device"
+   },
+   "custom_device_dpr": {
+      "message": "Device Pixel Ratio"
+   },
+   "custom_device_error_name": {
+      "message": "Device name is required."
+   },
+   "custom_device_error_os": {
+      "message": "Operating system is required."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent is required."
+   },
+   "custom_device_error_viewport": {
+      "message": "Viewport width and height must be between 10 and 4096."
+   },
+   "custom_device_height": {
+      "message": "Viewport height (px)"
+   },
+   "custom_device_less": {
+      "message": "Less settings"
+   },
+   "custom_device_more": {
+      "message": "More settings"
+   },
+   "custom_device_name": {
+      "message": "Device Name"
+   },
+   "custom_device_network": {
+      "message": "Network"
+   },
+   "custom_device_os_name": {
+      "message": "Operating System"
+   },
+   "custom_device_os_version": {
+      "message": "OS Version"
+   },
+   "custom_device_submit": {
+      "message": "Add"
+   },
+   "custom_device_title": {
+      "message": "Add a custom device"
+   },
+   "custom_device_ua": {
+      "message": "User Agent String"
+   },
+   "custom_device_ua_custom": {
+      "message": "Custom User Agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User Agent"
+   },
+   "custom_device_width": {
+      "message": "Viewport width (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "The device visual could not be loaded. This may be due to an ad blocker or your company's security policy. The simulator remains fully usable, only the mockup is not displayed."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Device mockup unavailable"
+   },
+   "device_variant_folded": {
+      "message": "Folded"
+   },
+   "device_variant_unfolded": {
+      "message": "Unfolded"
+   },
+   "dimensions": {
+      "message": "Dimensions"
+   },
+   "error": {
+      "message": "Error"
+   },
+   "error_contact": {
+      "message": "{Please contact us} if the problem persists."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Free Chrome Extension to test and preview your site on 100+ devices."
+   },
+   "extName": {
+      "message": "Phone Simulator - Free Mobile View"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Do not reply"
+   },
+   "feedback_company_type": {
+      "message": "What is your company type?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Small business (10-49 employees)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Freelance"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Very large company / group (5000+ employees)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Micro-business (1-9 employees)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Large business (250-4999 employees)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Medium business (50-249 employees)"
+   },
+   "feedback_error_required": {
+      "message": "All fields are empty 🤔"
+   },
+   "feedback_frequency": {
+      "message": "How often do you use this extension?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Occasional"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Several times a week"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Daily"
+   },
+   "feedback_frequency_rare": {
+      "message": "Rare"
+   },
+   "feedback_improvements": {
+      "message": "What improvements would you like to see?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "An idea, a friction, a lack..."
+   },
+   "feedback_profession": {
+      "message": "What is your professional department?"
+   },
+   "feedback_profession_designer": {
+      "message": "Design"
+   },
+   "feedback_profession_developer": {
+      "message": "Development"
+   },
+   "feedback_profession_marketing": {
+      "message": "Marketing"
+   },
+   "feedback_profession_other": {
+      "message": "Other"
+   },
+   "feedback_profession_product": {
+      "message": "Product management"
+   },
+   "feedback_profession_qa": {
+      "message": "Test / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Sales"
+   },
+   "feedback_submit": {
+      "message": "Submit"
+   },
+   "feedback_submitted": {
+      "message": "Thank you very much for your feedback 🤗"
+   },
+   "feedback_title": {
+      "message": "Help us make Mobile FIRST even more useful for you 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Test my site, do client demos..."
+   },
+   "feedback_use_cases": {
+      "message": "Why do you use Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Get the PRO version"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Latest updates"
+   },
+   "link": {
+      "message": "Link"
+   },
+   "logout_modale_button": {
+      "message": "Log in"
+   },
+   "logout_modale_message": {
+      "message": "This device is no longer part of your authorized terminals. If you removed this access manually, a new login is required."
+   },
+   "logout_modale_message2": {
+      "message": "For security reasons, you have been automatically logged out of your account. But you can log back in by clicking the button below."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Want to share your subscription? To authorize others, simply add them from the \"Users\" section of your account."
+   },
+   "logout_modale_title": {
+      "message": "You have been automatically logged out on this device"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Visible devices in the tab"
+   },
+   "menu_add_window": {
+      "message": "Add a window"
+   },
+   "menu_change_device": {
+      "message": "Change device or compare"
+   },
+   "menu_close_alone": {
+      "message": "Disable the simulator"
+   },
+   "menu_close_window": {
+      "message": "Close this window"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> The device you're looking for isn't in the list? Let us know!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;My custom devices"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Add your own custom devices!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Disable comparison mode"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Enable comparison mode"
+   },
+   "menu_extensions": {
+      "message": "Discover our other Chrome extensions"
+   },
+   "menu_faq_all": {
+      "message": "See all frequently asked questions"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "How to detect that my site is displayed in the simulator?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "How to activate the simulator in incognito mode?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "How to integrate an image into the frame of a device?"
+   },
+   "menu_faq_scroll": {
+      "message": "Unable to scroll in the simulator"
+   },
+   "menu_faq_shortcut": {
+      "message": "How to set up keyboard shortcuts?"
+   },
+   "menu_faq_subscription": {
+      "message": "Why isn't my subscription working?"
+   },
+   "menu_faq_title": {
+      "message": "Frequently Asked Questions"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Favorites"
+   },
+   "menu_filter_brand": {
+      "message": "Brand"
+   },
+   "menu_filter_clear": {
+      "message": "Clear"
+   },
+   "menu_filter_no_result": {
+      "message": "No device matches these filters."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Reset"
+   },
+   "menu_filter_screen": {
+      "message": "Screen"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Desktop"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobile"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tablet"
+   },
+   "menu_filter_selected": {
+      "message": "$1 selected"
+   },
+   "menu_filter_year": {
+      "message": "Year"
+   },
+   "menu_info_device": {
+      "message": "Features and mockup of this device"
+   },
+   "menu_info_device_features": {
+      "message": "Features (viewport resolution, etc.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Free mockup in transparent PNG"
+   },
+   "menu_real_simulation_off": {
+      "message": "Back to local simulation"
+   },
+   "menu_real_simulation_on": {
+      "message": "Run on a Live device"
+   },
+   "menu_report": {
+      "message": "Report a bug"
+   },
+   "menu_rotate": {
+      "message": "Change orientation"
+   },
+   "menu_screencast": {
+      "message": "📹 Record a screen video"
+   },
+   "menu_screenshot": {
+      "message": "📷 Take a screenshot"
+   },
+   "menu_search_placeholder": {
+      "message": "Name, resolution, OS…"
+   },
+   "menu_search_title": {
+      "message": "Search"
+   },
+   "menu_send_improvement": {
+      "message": "Suggest an improvement"
+   },
+   "menu_send_message": {
+      "message": "Help center"
+   },
+   "menu_settings": {
+      "message": "Configuration"
+   },
+   "menu_share": {
+      "message": "Share with a colleague, a friend,..."
+   },
+   "menu_vote_feature": {
+      "message": "Vote for the features you want"
+   },
+   "menu_zoom": {
+      "message": "Zoom into the device"
+   },
+   "modale_bug_contact": {
+      "message": "Found a bug or have an idea for improvement? {Contact us}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "More settings"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Discover the new feature for comparing multiple devices now!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Compare the simultaneous display of multiple devices in the same window. Scroll, clicks, keyboard synchronized."
+   },
+   "new_video_feature_h1": {
+      "message": "Discover now the new video capture feature!"
+   },
+   "new_video_feature_h2": {
+      "message": "Record with better quality, with new options and with transparent background"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Update v4.14.5\u003C/strong>Significant increase in \u003Cstrong>resolution and quality\u003C/strong> of screenshots \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Update v4.15.0\u003C/strong>Activation of \u003Cstrong>touch scroll\u003C/strong> for smartphones and tablets \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Update v4.15.0\u003C/strong>Activation of \u003Cstrong>touch scroll\u003C/strong> for smartphones and tablets."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Update v4.15.5\u003C/strong>\u003Cul>\u003Cli>Fix for full page screenshots on \u003Cstrong>local files\u003C/strong>.\u003C/li>\u003Cli>Fix for vh, dhv, lvh, svh units on \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Update v4.16.0\u003C/strong>Added ability to create custom devices \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Update v4.17.0\u003C/strong>Added the feature to compare multiple devices simultaneously! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Welcome to Mobile FIRST 👋\u003C/strong>Simulate phones, tablets, and computers with one click to easily test and view your sites.\u003Cbr>\u003Cbr>\u003Cstrong>The menu is on the right ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Optional"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Install"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "This extension allows you to capture any color on the screen."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Color picker"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identify with one click the font used on any text of a web page."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font finder"
+   },
+   "other_extensions_h1": {
+      "message": "Discover our brand new free extensions"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Specials"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Enable the option"
+   },
+   "popup_activate_local_files_info": {
+      "message": "This simulator cannot be activated by default on local files (file:///) but you can manually enable the option in Chrome settings."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "This simulator cannot be activated by default on local files (file:///) but you can allow access to local files in the extension settings on Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "The simulator cannot be activated on this native page of your browser. Try another tab or browse a site and then relaunch."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "All video settings"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Multi-device comparison"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Billed annually"
+   },
+   "pro_modale_button": {
+      "message": "Upgrade to PRO"
+   },
+   "pro_modale_from": {
+      "message": "From"
+   },
+   "pro_modale_h1": {
+      "message": "Become a PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Remove ads"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Convert your video captures to GIF and MP4 formats"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simulate all devices"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Edit your captures"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Compare more than two devices simultaneously"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Test your site on a Live device"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Unlock all video recording settings"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Unlock all settings"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Record unlimited videos"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Take unlimited screenshots"
+   },
+   "pro_modale_h2": {
+      "message": "Become a PRO and actively contribute to the development of this extension by supporting its developer."
+   },
+   "pro_modale_link_1": {
+      "message": "Or"
+   },
+   "pro_modale_link_2": {
+      "message": "log in"
+   },
+   "pro_modale_link_3": {
+      "message": "to my subscriber account"
+   },
+   "pro_modale_recurring_month": {
+      "message": "month"
+   },
+   "pro_modale_savings": {
+      "message": "Save"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Annual"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Monthly"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "after your 7-day free trial"
+   },
+   "pro_modale_trial_button": {
+      "message": "Start my 7-day free trial"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Try the PRO version free for 7 days"
+   },
+   "pro_modale_trial_note": {
+      "message": "Nothing to pay today · No commitment, cancel anytime"
+   },
+   "pro_modale_trial_then": {
+      "message": "then"
+   },
+   "pro_modale_trial_today": {
+      "message": "today"
+   },
+   "real_simulation_baseline": {
+      "message": "Design on the simulator, finalize on a live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Add a card"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "The payment could not be verified. You have not been charged."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Cancel"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Payment canceled. You have not been charged."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Credit card"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Change"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Close"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Buying minutes is not available in your account's currency. Please contact us."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "The payment was declined by your bank. You have not been charged."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "The payment was declined by PayPal. No amount has been charged."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "The payment could not be completed. Please try again in a moment."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "A payment is already awaiting confirmation. Complete it or wait a few minutes."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "View invoice"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "An invoice is issued for every purchase."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "No payment card is saved on your account."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Buying minutes is only available with an active subscription."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Pay $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Pay $1 with PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Payment method"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Your payment is being processed: the minutes will be added as soon as it is confirmed."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Try again"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Your bank may ask you to confirm the payment in a new tab."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Subtotal (excl. tax)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minutes have been added to your account."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "Tax ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Your account's minutes are managed by its administrator. Contact them to top up:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Your account's minutes are managed by its administrator. Contact them to top up."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Buy $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Total (incl. tax)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 per minute"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Change my payment card"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "No subscription, valid for $1 months"
+   },
+   "real_simulation_contact": {
+      "message": "Contact"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Contact your team administrator to get more minutes."
+   },
+   "real_simulation_contact_us": {
+      "message": "Contact us"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Keep testing"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Compatible Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "This device isn't available for Live device simulation."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "See compatible devices"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 of the simulator's devices can be launched as a Live device simulation. The others remain available in local simulation."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Compatible devices"
+   },
+   "real_simulation_disabled": {
+      "message": "Live device simulation is temporarily unavailable. We're working to bring it back as soon as possible, please try again later."
+   },
+   "real_simulation_error": {
+      "message": "The Live device is unreachable. Check your connection and try again."
+   },
+   "real_simulation_geolocation": {
+      "message": "Location"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "The Live device session was stopped after $1 of inactivity."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Stop after inactivity"
+   },
+   "real_simulation_language": {
+      "message": "Language"
+   },
+   "real_simulation_learn_more": {
+      "message": "Learn more"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Your legacy paid plan doesn't include Live device simulation. To use this feature, switch to one of our new plans."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Switch to our new plans"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Upgrade my subscription"
+   },
+   "real_simulation_local_help": {
+      "message": "How do I create a tunnel?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Enter a public address, not a local one."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://example.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "This site runs on a local server: when you launch, you'll be asked to expose it to the Internet through a tunnel (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Launch through this tunnel"
+   },
+   "real_simulation_local_text": {
+      "message": "Expose it through a tunnel, for example with the command below, then paste the public address you get."
+   },
+   "real_simulation_local_title": {
+      "message": "This site runs on a local server, which the Live device can't reach."
+   },
+   "real_simulation_local_url": {
+      "message": "Live device simulation requires an http(s) web page. It doesn't work with local files."
+   },
+   "real_simulation_location_apply": {
+      "message": "Apply location"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Cancel"
+   },
+   "real_simulation_location_change": {
+      "message": "Change GPS location"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Go to coordinates"
+   },
+   "real_simulation_location_custom": {
+      "message": "Custom location"
+   },
+   "real_simulation_location_default": {
+      "message": "Paris"
+   },
+   "real_simulation_location_hint": {
+      "message": "Click or drag the pin"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Lat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Long."
+   },
+   "real_simulation_location_no_result": {
+      "message": "No place found."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Center on the pin"
+   },
+   "real_simulation_location_recents": {
+      "message": "Recent"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Identifying location…"
+   },
+   "real_simulation_location_results": {
+      "message": "Results"
+   },
+   "real_simulation_location_search": {
+      "message": "Address, city or coordinates"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Search is unavailable right now. You can still drop the pin on the map."
+   },
+   "real_simulation_location_selected": {
+      "message": "Selected point"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS location"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Zoom in"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Zoom out"
+   },
+   "real_simulation_login_required": {
+      "message": "Sign in to your Mobile FIRST account to run your site on a Live device."
+   },
+   "real_simulation_max_duration": {
+      "message": "The Live device session reached its maximum duration. Start a new one to keep testing."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 Live Device minutes / month"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "included from Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ all PRO features"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(devices, settings,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "See the list"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "From the latest iPhones to the most popular Android devices."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 devices ready in seconds."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Native form fields, system keyboard and custom GPS location."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Every feature of a genuine mobile OS"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Native Safari WebKit and Chrome Android, to catch the slightest display issue."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "The real rendering engine."
+   },
+   "real_simulation_modale_from": {
+      "message": "from"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Design on the simulator, finalize on a live device"
+   },
+   "real_simulation_modale_h2": {
+      "message": "The simulator remains the ideal tool to design and iterate quickly across every screen size.\u003Cbr>When it's time to validate, Live device can take over with an iOS or Android device hosted in the cloud and driven live from your tab."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Live"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Log in"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Already a subscriber?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "See other plans"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ month"
+   },
+   "real_simulation_modale_quota": {
+      "message": "$1 minutes / month included in your $2 plan"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "See the plans"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Need more minutes?"
+   },
+   "real_simulation_or": {
+      "message": "or"
+   },
+   "real_simulation_os_version": {
+      "message": "Version $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Update Payment"
+   },
+   "real_simulation_past_due_note": {
+      "message": "The last payment for your subscription failed. Update your payment method to regain your real device simulation minutes."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "The last payment for your team's subscription failed. Your real device simulation minutes will return once its administrator has resolved it."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Payment Pending"
+   },
+   "real_simulation_pro_only": {
+      "message": "Live device simulation is available on our paid plans only."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "You have used the $1 available minutes"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "You have used all your Live device minutes for this month. Local simulation is still available."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Usage limits reset on \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 min left this month"
+   },
+   "real_simulation_retry": {
+      "message": "Try again"
+   },
+   "real_simulation_session_ended": {
+      "message": "The Live device session ended after a period of inactivity."
+   },
+   "real_simulation_session_revoked": {
+      "message": "The Live device session was stopped because it was open in several places at once."
+   },
+   "real_simulation_start": {
+      "message": "Start the cloud simulator"
+   },
+   "real_simulation_starting": {
+      "message": "Connecting to a Live device…"
+   },
+   "real_simulation_title": {
+      "message": "Live device simulation"
+   },
+   "real_simulation_trial_note": {
+      "message": "Live device simulation isn't available during the trial period. Your minutes will be available as soon as your subscription starts."
+   },
+   "real_simulation_trial_title": {
+      "message": "Not included during the trial"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Copy"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare documentation"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Got it"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "downloads"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare Quick Tunnels require no sign-up. The address changes every time you start one, and they're meant for testing, not production."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Free, no account needed."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Command for Debian / Ubuntu (x86_64). Other distributions:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "The Live device runs remotely: it can't see your machine. A tunnel gives your local server a temporary public address for the duration of your tests."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Test a local site on a Live device"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "If the page is blocked, allow the tunnel address"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Development servers reject unknown host names. With Vite, add this to vite.config; with webpack-dev-server, use allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Install cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Copy the tunnel address from the terminal"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "After a few seconds, a “\u003Cem>Your quick Tunnel has been created!\u003C/em>” box appears. Copy the address inside it, in \u003Cstrong>https://…trycloudflare.com\u003C/strong>, and paste it into the field on the device."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Start the tunnel to your local server"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "The address may take up to a minute to respond after it's created: if the device shows an error, wait and try again."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "The many \u003Ccode>INF\u003C/code> lines around it are normal: they're technical details you can ignore."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Keep the terminal open while you test: the tunnel stops when you close it or press \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. A new address is generated each time you start it."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Upgrade to the next plan"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 per minute instead of $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /month"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/month"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minutes renew every month"
+   },
+   "real_simulation_usage": {
+      "message": "Usage"
+   },
+   "real_simulation_usage_detail": {
+      "message": "You have used $1 of the $2 minutes in your $3 plan"
+   },
+   "real_simulation_usage_error": {
+      "message": "Your usage could not be retrieved."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "How would you rate this extension?"
+   },
+   "review_note_feedback": {
+      "message": "Thank you for your feedback, feel free to send us a message so we can improve this extension."
+   },
+   "review_note_store": {
+      "message": "Thank you for your feedback, feel free to add a note on the extension page. I would be very grateful 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Camera access permission denied."
+   },
+   "screencast_camera_resize": {
+      "message": "Drag to resize"
+   },
+   "screencast_error": {
+      "message": "An error occurred during recording. {Click here} for a workaround."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Your version of Chrome is too old for this feature. Please update Chrome to a version higher than 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Please share the current window (and not the entire screen) so that the recording is properly framed."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "You have reached the limit of {n} videos per day."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Microphone access permission denied."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Video recordings are limited to 5 minutes in the free version."
+   },
+   "screencast_modale_converting": {
+      "message": "Converting… {n}%"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Compatible everywhere, but lower quality (with transparency if option enabled)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Better compatibility with PowerPoint, but no transparency"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Original format, no conversion (with transparency if option enabled)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "The maximum duration of a GIF is 60 seconds. Beyond that, the file would be too large."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Tip: to convert to MP4 much faster, disable the \"Transparent background\" option before recording."
+   },
+   "screencast_modale_resolution": {
+      "message": "Resolution"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Custom (width in px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Original"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "This video is too large to be shared (200 MB maximum)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Generate a link to this video for a client or your team"
+   },
+   "screencast_modale_share_login": {
+      "message": "Generate a link to this video for a client or your team. A free Mobile FIRST account is all you need."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Shorten it with the Edit button to be able to share it."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Uploading… {n}%"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Apply"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Cancel"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Cut the start or the end of the video before exporting it"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Trimming… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Video quality affects the bitrate, fps & resolution of the recording. The higher the quality, the larger the file."
+   },
+   "screencast_start_recording": {
+      "message": "Start recording"
+   },
+   "screencast_tooltip_device": {
+      "message": "Video capture of the device only"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Video capture of the tab with the device"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Take screenshot"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Draw an arrow"
+   },
+   "screenshot_editor_blur": {
+      "message": "Blur an area"
+   },
+   "screenshot_editor_bold": {
+      "message": "Bold"
+   },
+   "screenshot_editor_clear": {
+      "message": "Clear all"
+   },
+   "screenshot_editor_close": {
+      "message": "Close the editor"
+   },
+   "screenshot_editor_color": {
+      "message": "Stroke color"
+   },
+   "screenshot_editor_crop": {
+      "message": "Crop"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Apply"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Cancel Crop"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Reset Frame"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Custom color"
+   },
+   "screenshot_editor_delete": {
+      "message": "Delete"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Duplicate"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Draw a circle"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "No fill"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Light fill"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Solid fill"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Text size"
+   },
+   "screenshot_editor_hide": {
+      "message": "Hide"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Highlighter"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Blur intensity"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Arrow"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Blurred area"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Ellipse"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Highlight"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Line"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Freehand"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Rectangle"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Step"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Text"
+   },
+   "screenshot_editor_layers": {
+      "message": "Layers"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "No layers yet. Draw on the image to add one."
+   },
+   "screenshot_editor_line": {
+      "message": "Draw a line"
+   },
+   "screenshot_editor_lock": {
+      "message": "Lock"
+   },
+   "screenshot_editor_pen": {
+      "message": "Free drawing"
+   },
+   "screenshot_editor_rect": {
+      "message": "Draw a rectangle"
+   },
+   "screenshot_editor_redo": {
+      "message": "Redo"
+   },
+   "screenshot_editor_select": {
+      "message": "Select and move"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Drop shadow"
+   },
+   "screenshot_editor_show": {
+      "message": "Show"
+   },
+   "screenshot_editor_size": {
+      "message": "Size"
+   },
+   "screenshot_editor_step": {
+      "message": "Numbered step"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Stroke thickness"
+   },
+   "screenshot_editor_text": {
+      "message": "Add text"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Text on background"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Outlined text"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Plain text"
+   },
+   "screenshot_editor_undo": {
+      "message": "Undo the last action"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Unlock"
+   },
+   "screenshot_menu_1": {
+      "message": "Capture with the device"
+   },
+   "screenshot_menu_2": {
+      "message": "Capture the site only"
+   },
+   "screenshot_menu_3": {
+      "message": "Capture the entire page"
+   },
+   "screenshot_menu_4": {
+      "message": "Capture the entire tab"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "You have reached the limit of {n} screenshots per day."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Stop before the end of the page"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Annotate"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Add arrows, text and shapes before exporting"
+   },
+   "screenshot_modale_copy": {
+      "message": "Copy the image to the clipboard"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Copy image"
+   },
+   "screenshot_modale_download": {
+      "message": "Download {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Download in PNG format (no compression)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Download in WEBP format, compatible almost everywhere and optimized compression (recommended)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Edit the capture"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Edit"
+   },
+   "screenshot_modale_export": {
+      "message": "Export"
+   },
+   "screenshot_modale_format": {
+      "message": "Format"
+   },
+   "screenshot_modale_help": {
+      "message": "To save the image in large format, simply right-click on it and then \"Copy image\" or \"Save\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Open editor"
+   },
+   "screenshot_modale_share": {
+      "message": "Share"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Already have an account?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Copy link"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Create share link"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 day"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} days"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "This screenshot is too large to be shared (15 MB maximum)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Log in to your Mobile FIRST account to share your screenshots."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "This option is reserved for PRO subscribers."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "You have reached the limit of 50 active links on the free plan. Wait for a link to expire or upgrade to PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Expiration"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "This link expires on {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Generate a link to this screenshot for a client or your team"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Generate a link to this screenshot for a client or your team. A free Mobile FIRST account is all you need."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "View my shared links"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Never"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "This link never expires."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Create another link"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Password protection"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Password"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Delete this link"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Only visible to the {team} team"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Only visible to your team"
+   },
+   "screenshot_modale_title": {
+      "message": "Screenshot"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Screenshot downloaded"
+   },
+   "screenshot_toast_open": {
+      "message": "Open"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Context"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Due to certain technical limitations, it is possible that during the screenshot, you receive this error message."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Workaround"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "In this case, to start the capture, simply right-click anywhere on the page, choose the \"Mobile Simulator\" entry, then \"📷 Take a screenshot\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Screenshot workaround"
+   },
+   "see_less": {
+      "message": "See less"
+   },
+   "see_more": {
+      "message": "See more"
+   },
+   "select": {
+      "message": "Select..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Sign up to unlock the PRO version, or log in if you already have an account."
+   },
+   "settings_account_cta_title": {
+      "message": "Access your account"
+   },
+   "settings_account_greeting": {
+      "message": "Hello $1,"
+   },
+   "settings_background_image": {
+      "message": "Background image"
+   },
+   "settings_background_image_choose": {
+      "message": "Choose an image"
+   },
+   "settings_background_image_empty": {
+      "message": "No image"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "This image could not be loaded"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "This image is too large"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "This file is not an image"
+   },
+   "settings_background_image_layout": {
+      "message": "Layout"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Bottom left"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Bottom right"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Center"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Fit"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Fill"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Tile"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Stretch"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Top left"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Top right"
+   },
+   "settings_background_image_remove": {
+      "message": "Remove"
+   },
+   "settings_background_image_replace": {
+      "message": "Replace"
+   },
+   "settings_background_image_size": {
+      "message": "Size"
+   },
+   "settings_batterie_level": {
+      "message": "Battery level in the device header (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Disable Service Workers in the simulator"
+   },
+   "settings_block_service_workers_info": {
+      "message": "A Service Worker can serve pages from its cache, bypassing the simulator: the site may then display in its desktop version, in the wrong language, or not display at all. Only uncheck this if your site needs its Service Worker to work."
+   },
+   "settings_camera": {
+      "message": "Camera"
+   },
+   "settings_change_analytics": {
+      "message": "Help the developer improve the extension by sharing 100% anonymous and non-personal usage data."
+   },
+   "settings_change_background": {
+      "message": "Change background color"
+   },
+   "settings_change_cursor": {
+      "message": "Touch scroll & mobile cursor display"
+   },
+   "settings_countdown": {
+      "message": "Countdown (seconds)"
+   },
+   "settings_default_device": {
+      "message": "Default terminal on each activation"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Select a device"
+   },
+   "settings_device_default_url": {
+      "message": "Change the URL displayed in the device"
+   },
+   "settings_device_forced_time": {
+      "message": "Force the time displayed on the device"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Return to the current time"
+   },
+   "settings_device_hide": {
+      "message": "Show device frame"
+   },
+   "settings_device_language": {
+      "message": "Device language"
+   },
+   "settings_device_language_default": {
+      "message": "Browser's default"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Display customization settings are not active during a Live device session."
+   },
+   "settings_fullscreen": {
+      "message": "Fullscreen site in the device"
+   },
+   "settings_h2_advanced": {
+      "message": "Advanced settings"
+   },
+   "settings_h2_customization": {
+      "message": "Customization"
+   },
+   "settings_h2_device": {
+      "message": "Device"
+   },
+   "settings_h2_display": {
+      "message": "Global Display"
+   },
+   "settings_h2_global": {
+      "message": "General"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Multi-window Mode"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Hide the device's browser interface (address bar, etc.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simulate keyboard appearance during typing"
+   },
+   "settings_login_button": {
+      "message": "Log in"
+   },
+   "settings_microphone": {
+      "message": "Microphone"
+   },
+   "settings_nav_account": {
+      "message": "Account"
+   },
+   "settings_nav_advanced": {
+      "message": "Advanced"
+   },
+   "settings_nav_appearance": {
+      "message": "Appearance"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Device"
+   },
+   "settings_nav_screencasts": {
+      "message": "Screen recordings"
+   },
+   "settings_nav_screenshots": {
+      "message": "Screenshots"
+   },
+   "settings_network_name": {
+      "message": "Mobile network name"
+   },
+   "settings_network_name_disabled": {
+      "message": "First choose 'network + network name + battery' display in status bar icons."
+   },
+   "settings_os_display": {
+      "message": "OS Display"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Displays the OS status bar and the browser (address bar)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Hides the browser but keeps the OS status bar."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Hides the OS status bar and the browser."
+   },
+   "settings_presenter_mode": {
+      "message": "Presentation mode (right menu visible only on hover)"
+   },
+   "settings_pro_account": {
+      "message": "Manage my subscription"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Your subscription will end on"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Your subscription renewal has failed. Please update your payment information to keep the PRO version."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Reactivate my subscription"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Automatically detect and display PWAs as mobile applications."
+   },
+   "settings_recording_click_animation": {
+      "message": "Show an animation at each click during recording"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Include site audio in the video"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Automatically download screenshots to your computer"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Default format"
+   },
+   "settings_scrollbar_show": {
+      "message": "Show native scrollbar in the device"
+   },
+   "settings_shortcuts": {
+      "message": "Set keyboard shortcuts"
+   },
+   "settings_signup_button": {
+      "message": "Sign up"
+   },
+   "settings_status_bar": {
+      "message": "Status bar icons"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Airplane mode and battery"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobile network, 5G and battery"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobile network, Wi-Fi and battery"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi and battery"
+   },
+   "settings_subscribe": {
+      "message": "Unlock the PRO version"
+   },
+   "settings_subscribe_button": {
+      "message": "Subscribe"
+   },
+   "settings_sync_events": {
+      "message": "Synchronize events between windows (click, scroll, etc.)"
+   },
+   "settings_theme": {
+      "message": "Theme"
+   },
+   "settings_theme_auto": {
+      "message": "Auto"
+   },
+   "settings_theme_dark": {
+      "message": "Dark"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "When a background is active, the theme automatically adapts to its colors."
+   },
+   "settings_theme_light": {
+      "message": "Light"
+   },
+   "settings_title": {
+      "message": "Settings"
+   },
+   "settings_transparent_background": {
+      "message": "Transparent background"
+   },
+   "settings_transparent_background_info": {
+      "message": "This option involves more calculations and thus a potential slowdown of the display depending on your computer (only compatible with WEBM and GIF formats)"
+   },
+   "settings_video_quality": {
+      "message": "Video quality"
+   },
+   "settings_video_quality_high": {
+      "message": "Excellent"
+   },
+   "settings_video_quality_low": {
+      "message": "Average"
+   },
+   "settings_video_quality_medium": {
+      "message": "Good"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Is this mobile simulator useful to you?"
+   },
+   "sharing_h2": {
+      "message": "Then share it with your colleagues or friends"
+   },
+   "sharing_review_1": {
+      "message": "And if you have a minute to"
+   },
+   "sharing_review_2": {
+      "message": "add a review"
+   },
+   "sharing_review_3": {
+      "message": "then it's the icing on the cake! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "I add a review"
+   },
+   "sharing_txt": {
+      "message": "Simulator to test your site on mobile & tablet"
+   },
+   "shortcut_real_simulation": {
+      "message": "Start / stop a Live Device simulation"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "This is just an image. Use your own keyboard."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 does not allow its pages to be displayed inside another page: the site cannot be simulated on Firefox."
+   },
+   "simulator_header_info": {
+      "message": "This is just an image. To change the URL use the Chrome field above."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tablets"
+   },
+   "try_it": {
+      "message": "Try it now"
+   },
+   "update_4_14_5_description": {
+      "message": "Significant improvement in screenshot resolution and quality."
+   },
+   "update_4_14_5_title": {
+      "message": "Sharper captures"
+   },
+   "update_4_15_0_description": {
+      "message": "Enabled touch scrolling on smartphones and tablets."
+   },
+   "update_4_15_0_title": {
+      "message": "Touch scrolling"
+   },
+   "update_4_15_5_description": {
+      "message": "Full-page captures on local files and display unit fixes on iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Fixes"
+   },
+   "update_4_16_0_description": {
+      "message": "You can now add your own devices with specific dimensions."
+   },
+   "update_4_16_0_title": {
+      "message": "Custom devices"
+   },
+   "update_4_17_0_description": {
+      "message": "Compare multiple devices side by side simultaneously. Clicks, scrolls, and keyboard are synchronized."
+   },
+   "update_4_17_0_title": {
+      "message": "Device comparison"
+   },
+   "update_4_19_0_description": {
+      "message": "3 Google Pixel 10 models, Motorola Razr 70 Ultra, Infinix Hot 70, and Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 new Android devices"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max and the foldable iPhone Duo, in folded and unfolded versions."
+   },
+   "update_4_21_0_title": {
+      "message": "4 new iPhones"
+   },
+   "update_4_22_0_description": {
+      "message": "Run your site on an iOS or Android device hosted in the cloud, driven live from your tab."
+   },
+   "update_4_22_0_title": {
+      "message": "Introducing Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Customize the simulator background with the image of your choice, from the settings."
+   },
+   "update_4_23_0_title": {
+      "message": "Background image"
+   },
+   "update_4_24_0_description": {
+      "message": "New: Google Pixel 11 Pro and Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (folded and unfolded), HP OmniBook 5 14\", Dell E2222H 22\" monitor, and Samsung The Frame 65\" TV.\n\nNow free: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24, and S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 new devices and 8 free"
+   },
+   "update_4_25_0_description": {
+      "message": "The screenshot editor is now free: annotate your screenshots with arrows, text and shapes before exporting them. You can now also share your screenshots in one click."
+   },
+   "update_4_25_0_title": {
+      "message": "New screenshot editor and share links"
+   },
+   "update_4_26_0_description": {
+      "message": "Crop your captures directly in the editor. Computers now have their own category and Macs display the Safari bar of macOS 27.\n\nNew: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" and iPad A16 11\".\n\nNow free: Dell Latitude 3420 14\" and Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Cropping of captures and 9 new devices"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 to 18 display iOS 27 and 17 Android devices display Android 17, with their new status bar. All iPads now display the Safari bar of iPadOS 27.\n\nChoose the status bar icons and mobile network name (5G, LTE, 4G…) in Settings > Device > Customization (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 and status bar customization"
+   },
+   "update_4_28_0_description": {
+      "message": "New search field and filters by OS, brand, year and screen size in the device menu.\n\niOS 27 keyboards now adapt to the field type (email, number, URL…). Video recordings now include the website's sound.\n\nAnd the Apple HomeView is now available."
+   },
+   "update_4_28_0_title": {
+      "message": "Device filters, iOS 27 keyboards and new HomeView device"
+   },
+   "update_4_29_0_description": {
+      "message": "Choose the simulated device language: the tested site receives it, and the interface switches from right to left for Arabic or Hebrew.\n\nSwitch from portrait to landscape without reloading the page.\n\nNew devices: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a, and ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Device language and instant rotation"
+   },
+   "update_4_30_0_description": {
+      "message": "On iOS 26/27, the display is now calibrated on a real iPhone: viewport, vh units, safe-area and Liquid Glass Safari bar. PWAs open just like on iPhone (black-translucent, fullscreen, minimal-ui).\n\nThe light or dark theme of tested sites now follows the extension's theme."
+   },
+   "update_4_30_0_title": {
+      "message": "More accurate Safari iOS 26/27 and other fixes"
+   },
+   "update_tag_feature": {
+      "message": "FEATURE"
+   },
+   "update_tag_fix": {
+      "message": "FIX"
+   },
+   "update_tag_improvement": {
+      "message": "IMPROVEMENT"
+   },
+   "update_tag_new": {
+      "message": "NEW"
+   },
+   "windows_taskbar_search": {
+      "message": "Search"
+   }
+}

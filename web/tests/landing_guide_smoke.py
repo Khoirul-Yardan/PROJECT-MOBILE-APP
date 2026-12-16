@@ -2,6 +2,9 @@
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
 
 ORIGIN=os.environ.get('LANDING_URL','http://localhost:8096')
 OUTPUT=Path(__file__).resolve().parents[2]/'.work-landing-review'
@@ -17,13 +20,18 @@ def no_overlap(page):
       const guide=document.getElementById('guide');
       const r=guide.getBoundingClientRect();
       return [...document.querySelectorAll('main h1, main h2, main h3, main p, main a, main button')]
-        .filter(e=>!guide.contains(e) && e.getClientRects().length)
+        .filter(e=>!guide.contains(e) && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')
         .filter(e=>{ const b=e.getBoundingClientRect();return Math.min(r.right,b.right)-Math.max(r.left,b.left)>1 && Math.min(r.bottom,b.bottom)-Math.max(r.top,b.top)>1; })
         .map(e=>e.id || e.className || e.tagName);
     }''')
 
 
 def main():
+    global ORIGIN
+    if 'LANDING_URL' not in os.environ:
+        server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(OUTPUT.parent / 'landingpage' / 'public')))
+        Thread(target=server.serve_forever, daemon=True).start()
+        ORIGIN = f'http://127.0.0.1:{server.server_port}'
     OUTPUT.mkdir(exist_ok=True)
     (OUTPUT/'.gitignore').write_text('*\n',encoding='utf-8')
     with sync_playwright() as p:
@@ -57,13 +65,26 @@ def main():
             page.set_viewport_size({'width':width,'height':height})
             for target in POINTS:
                 jump(page,target)
+                if width <= 850:
+                    before = page.evaluate('({y:scrollY, height:document.documentElement.scrollHeight})')
                 page.wait_for_function('(id)=>document.getElementById("guide").dataset.section===id',arg=target)
                 page.wait_for_timeout(850)
+                if width <= 850:
+                    after = page.evaluate('({y:scrollY, height:document.documentElement.scrollHeight})')
+                    assert abs(before['y'] - after['y']) <= 1, (width, target, 'scroll jumped', before, after)
+                    assert before['height'] == after['height'], (width, target, 'layout changed', before, after)
                 dock=page.locator(f'[data-guide-dock="{target}"]').bounding_box()
                 copy=page.locator(f'#{target} .feature-copy').bounding_box()
                 g=page.locator('#guide').bounding_box()
                 assert g['x']>=0 and g['x']+g['width']<=width+1,(width,target,g)
                 assert g['height']<=dock['height']+1,(width,target,'dock height')
+                if width <= 850:
+                    assert dock['height'] - g['height'] < 64, (width, target, 'unused space below mascot', dock, g)
+                    assert page.locator('.guide-preview').count() == 7
+                    assert page.evaluate('''() => {
+                      const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+                      return new Set(ids).size === ids.length;
+                    }'''), 'Mobile cards must not duplicate IDs'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
                 assert not no_overlap(page),(width,target,no_overlap(page))
                 if width<=850:
@@ -132,7 +153,7 @@ def main():
         page.wait_for_timeout(100)
         jump(page,'fitur-ai')
         page.wait_for_timeout(100)
-        assert page.locator('.guide-sprite').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
+        assert page.locator('#guide .guide-sprite').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
         assert page.locator('#guide-motion').is_disabled()
         assert not errors,errors
         context.close()

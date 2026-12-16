@@ -1,0 +1,1294 @@
+[
+  {
+    "kind": "doi",
+    "key": "10.3390/healthcare13121447",
+    "url": "https://api.crossref.org/works/10.3390/healthcare13121447",
+    "title": [
+      "The Impact of AI Scribes on Streamlining Clinical Documentation: A Systematic Review"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-1694-1414",
+        "authenticated-orcid": false,
+        "given": "Maxime",
+        "family": "Sasseville",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Faculté des Sciences Infirmières, Université Laval, Québec, QC G1V 0A6, Canada"
+          },
+          {
+            "name": "VITAM—Centre de Recherche en Santé Durable, Québec, QC G1V 0A6, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Farzaneh",
+        "family": "Yousefi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculté des Sciences Infirmières, Université Laval, Québec, QC G1V 0A6, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2158-0043",
+        "authenticated-orcid": false,
+        "given": "Steven",
+        "family": "Ouellet",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculté des Sciences Infirmières, Université Laval, Québec, QC G1V 0A6, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6545-7018",
+        "authenticated-orcid": false,
+        "given": "Florian",
+        "family": "Naye",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculty of Health Sciences, Université de Sherbrooke, Sherbrooke, QC J1K 2R1, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9656-502X",
+        "authenticated-orcid": false,
+        "given": "Théo",
+        "family": "Stefan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "VITAM—Centre de Recherche en Santé Durable, Québec, QC G1V 0A6, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Valérie",
+        "family": "Carnovale",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "VITAM—Centre de Recherche en Santé Durable, Québec, QC G1V 0A6, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0978-7420",
+        "authenticated-orcid": false,
+        "given": "Frédéric",
+        "family": "Bergeron",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculté des Sciences Infirmières, Université Laval, Québec, QC G1V 0A6, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Linda",
+        "family": "Ling",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Canada Health Infoway, Toronto, ON M5H 1J9, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Bobby",
+        "family": "Gheorghiu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Canada Health Infoway, Toronto, ON M5H 1J9, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Simon",
+        "family": "Hagens",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Canada Health Infoway, Toronto, ON M5H 1J9, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0002-3078-8997",
+        "authenticated-orcid": false,
+        "given": "Samuel",
+        "family": "Gareau-Lajoie",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Clinique Médical le Carrefour, Groupe de Médecine de Famille, Laval, QC H7T 2P5, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5377-8102",
+        "authenticated-orcid": false,
+        "given": "Annie",
+        "family": "LeBlanc",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculté des Sciences Infirmières, Université Laval, Québec, QC G1V 0A6, Canada"
+          },
+          {
+            "name": "VITAM—Centre de Recherche en Santé Durable, Québec, QC G1V 0A6, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          6,
+          16
+        ]
+      ]
+    },
+    "container": [
+      "Healthcare"
+    ],
+    "volume": "13",
+    "issue": "12",
+    "page": "1447",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.2196/69651",
+    "url": "https://api.crossref.org/works/10.2196/69651",
+    "title": [
+      "Evaluating Nurses’ Perceptions of Documentation in the Electronic Health Record: Multimethod Analysis"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0005-4170-0614",
+        "authenticated-orcid": false,
+        "given": "Deborah",
+        "family": "Jacques",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3581-240X",
+        "authenticated-orcid": false,
+        "given": "John",
+        "family": "Will",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0005-2412-8302",
+        "authenticated-orcid": false,
+        "given": "Denise",
+        "family": "Dauterman",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0006-8897-3668",
+        "authenticated-orcid": false,
+        "given": "Kathleen Evanovich",
+        "family": "Zavotsky",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6930-4569",
+        "authenticated-orcid": false,
+        "given": "Barbara",
+        "family": "Delmore",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0006-0007-5346",
+        "authenticated-orcid": false,
+        "given": "Glenn Robert",
+        "family": "Doty",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0008-5923-3526",
+        "authenticated-orcid": false,
+        "given": "Kerry",
+        "family": "O'Brien",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7075-0216",
+        "authenticated-orcid": false,
+        "given": "Lisa",
+        "family": "Groom",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          28
+        ]
+      ]
+    },
+    "container": [
+      "JMIR Nursing"
+    ],
+    "volume": "8",
+    "issue": null,
+    "page": "e69651-e69651",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.1038/s43856-026-01823-z",
+    "url": "https://api.crossref.org/works/10.1038/s43856-026-01823-z",
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works/10.1038/s43856-026-01823-z"
+  },
+  {
+    "kind": "doi",
+    "key": "10.1142/9789819824755_0011",
+    "url": "https://api.crossref.org/works/10.1142/9789819824755_0011",
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works/10.1142/9789819824755_0011"
+  },
+  {
+    "kind": "doi",
+    "key": "10.1056/AIoa2501000",
+    "url": "https://api.crossref.org/works/10.1056/AIoa2501000",
+    "title": [
+      "Ambient AI Scribes in Clinical Practice: A Randomized Trial"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-3315-6613",
+        "authenticated-orcid": false,
+        "given": "Paul J.",
+        "family": "Lukac",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Pediatrics, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          },
+          {
+            "name": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0002-9773-1290",
+        "authenticated-orcid": false,
+        "given": "William",
+        "family": "Turner",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of General Internal Medicine and Health Services Research, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8842-5702",
+        "authenticated-orcid": false,
+        "given": "Sitaram",
+        "family": "Vangala",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of General Internal Medicine and Health Services Research, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9490-6580",
+        "authenticated-orcid": false,
+        "given": "Aaron T.",
+        "family": "Chin",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA"
+          },
+          {
+            "name": "Department of Pediatrics, Division of Immunology, Allergy and Rheumatology, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0009-3559-4332",
+        "authenticated-orcid": false,
+        "given": "Joshua",
+        "family": "Khalili",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Medicine, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7290-3864",
+        "authenticated-orcid": false,
+        "given": "Ya-Chen Tina",
+        "family": "Shih",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Medicine, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          },
+          {
+            "name": "Department of Radiation Oncology, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          },
+          {
+            "name": "Department of Health Policy and Management, Fielding School of Public Health, University of California, Los Angeles, Los Angeles, CA, USA"
+          },
+          {
+            "name": "Program in Cancer Health Economics Research, Jonsson Comprehensive Cancer Center, University of California, Los Angeles, Los Angeles, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2768-2323",
+        "authenticated-orcid": false,
+        "given": "Catherine",
+        "family": "Sarkisian",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of General Internal Medicine and Health Services Research, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          },
+          {
+            "name": "Veterans Administration Greater Los Angeles Geriatrics Research Education and Clinical Center, Los Angeles, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2568-5603",
+        "authenticated-orcid": false,
+        "given": "Eric M.",
+        "family": "Cheng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA"
+          },
+          {
+            "name": "Department of Neurology, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0322-7636",
+        "authenticated-orcid": false,
+        "given": "John N.",
+        "family": "Mafi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of General Internal Medicine and Health Services Research, David Geffen School of Medicine, University of California, Los Angeles, Los Angeles, CA, USA"
+          },
+          {
+            "name": "RAND Corporation, Santa Monica, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          11,
+          26
+        ]
+      ]
+    },
+    "container": [
+      "NEJM AI"
+    ],
+    "volume": "2",
+    "issue": "12",
+    "page": null,
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.21437/Interspeech.2024-989",
+    "url": "https://api.crossref.org/works/10.21437/Interspeech.2024-989",
+    "title": [
+      "Towards interfacing large language models with ASR systems using confidence measures and prompting"
+    ],
+    "author": [
+      {
+        "given": "Maryam",
+        "family": "Naderi",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Enno",
+        "family": "Hermann",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alexandre",
+        "family": "Nanchen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sevada",
+        "family": "Hovsepyan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mathew",
+        "family": "Magimai.-Doss",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          9,
+          1
+        ]
+      ]
+    },
+    "container": [
+      "Interspeech 2024"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "2980-2984",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.21437/Interspeech.2024-368",
+    "url": "https://api.crossref.org/works/10.21437/Interspeech.2024-368",
+    "title": [
+      "Investigating ASR Error Correction with Large Language Model and Multilingual 1-best Hypotheses"
+    ],
+    "author": [
+      {
+        "given": "Sheng",
+        "family": "Li",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Chen",
+        "family": "Chen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Chin Yuen",
+        "family": "Kwok",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Chenhui",
+        "family": "Chu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Eng Siong",
+        "family": "Chng",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hisashi",
+        "family": "Kawai",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          9,
+          1
+        ]
+      ]
+    },
+    "container": [
+      "Interspeech 2024"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "1315-1319",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.1093/jamiaopen/ooaf147",
+    "url": "https://api.crossref.org/works/10.1093/jamiaopen/ooaf147",
+    "title": [
+      "Benchmarking speech-to-text robustness in noisy emergency medical dialogues: an evaluation of models under realistic acoustic conditions"
+    ],
+    "author": [
+      {
+        "given": "Denis",
+        "family": "Moser",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Engineering and Computer Science, Bern University of Applied Sciences , Bern,",
+            "place": [
+              "Switzerland"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nikola",
+        "family": "Stanic",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Engineering and Computer Science, Bern University of Applied Sciences , Bern,",
+            "place": [
+              "Switzerland"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3432-2860",
+        "authenticated-orcid": false,
+        "given": "Murat",
+        "family": "Sariyar",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Engineering and Computer Science, Bern University of Applied Sciences , Bern,",
+            "place": [
+              "Switzerland"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          11,
+          3
+        ]
+      ]
+    },
+    "container": [
+      "JAMIA Open"
+    ],
+    "volume": "8",
+    "issue": "6",
+    "page": null,
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.18653/v1/2025.winlp-main.16",
+    "url": "https://api.crossref.org/works/10.18653/v1/2025.winlp-main.16",
+    "title": [
+      "ASR Under Noise: Exploring Robustness for Sundanese and Javanese"
+    ],
+    "author": [
+      {
+        "given": "Salsabila Zahirah",
+        "family": "Pranida",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Rifo Ahmad",
+        "family": "Genadi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Muhammad Cendekia",
+        "family": "Airlangga",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shady",
+        "family": "Shehata",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container": [
+      "Proceedings of the 9th Widening NLP Workshop"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "87-99",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.21437/Interspeech.2021-379",
+    "url": "https://api.crossref.org/works/10.21437/Interspeech.2021-379",
+    "title": [
+      "A Light-Weight Contextual Spelling Correction Model for Customizing Transducer-Based Speech Recognition Systems"
+    ],
+    "author": [
+      {
+        "given": "Xiaoqiang",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Yanqing",
+        "family": "Liu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Sheng",
+        "family": "Zhao",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Jinyu",
+        "family": "Li",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          8,
+          30
+        ]
+      ]
+    },
+    "container": [
+      "Interspeech 2021"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "1982-1986",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.1561/1500000019",
+    "url": "https://api.crossref.org/works/10.1561/1500000019",
+    "title": [
+      "The Probabilistic Relevance Framework: BM25 and Beyond"
+    ],
+    "author": [
+      {
+        "given": "Stephen",
+        "family": "Robertson",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Microsoft Research , 7 J J Thomson Avenue, Cambridge CB3 0FB,",
+            "place": [
+              "UK"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hugo",
+        "family": "Zaragoza",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Yahoo! Research, Av. Diagonal 177, Barcelona 08028, Spain"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          9,
+          17
+        ]
+      ]
+    },
+    "container": [
+      "Foundations and Trends® in Information Retrieval"
+    ],
+    "volume": "4",
+    "issue": "1-2",
+    "page": "1-174",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.2307/3001968",
+    "url": "https://api.crossref.org/works/10.2307/3001968",
+    "title": [
+      "Individual Comparisons by Ranking Methods"
+    ],
+    "author": [
+      {
+        "given": "Frank",
+        "family": "Wilcoxon",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1945,
+          12
+        ]
+      ]
+    },
+    "container": [
+      "Biometrics Bulletin"
+    ],
+    "volume": "1",
+    "issue": "6",
+    "page": "80",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.1214/aos/1176344552",
+    "url": "https://api.crossref.org/works/10.1214/aos/1176344552",
+    "title": [
+      "Bootstrap Methods: Another Look at the Jackknife"
+    ],
+    "author": [
+      {
+        "given": "B.",
+        "family": "Efron",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1979,
+          1,
+          1
+        ]
+      ]
+    },
+    "container": [
+      "The Annals of Statistics"
+    ],
+    "volume": "7",
+    "issue": "1",
+    "page": "1-26",
+    "status": "retrieved"
+  },
+  {
+    "kind": "doi",
+    "key": "10.1037/h0026256",
+    "url": "https://api.crossref.org/works/10.1037/h0026256",
+    "title": [
+      "Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit."
+    ],
+    "author": [
+      {
+        "given": "Jacob",
+        "family": "Cohen",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "container": [
+      "Psychological Bulletin"
+    ],
+    "volume": "70",
+    "issue": "4",
+    "page": "213-220",
+    "status": "retrieved"
+  },
+  {
+    "kind": "url",
+    "key": "0",
+    "url": "https://arxiv.org/abs/2511.16544v3",
+    "status": "retrieved",
+    "bytes": 42531,
+    "intro": "[2511.16544v3] WER is Unaware: Assessing How ASR Errors Distort Clinical Understanding in Patient Facing Dialogue Skip to main content Search Submit D"
+  },
+  {
+    "kind": "url",
+    "key": "1",
+    "url": "https://arxiv.org/abs/2409.17054v2",
+    "status": "retrieved",
+    "bytes": 42046,
+    "intro": "[2409.17054v2] Using LLM for Real-Time Transcription and Summarization of Doctor-Patient Interactions into ePuskesmas in Indonesia: A Proof-of-Concept"
+  },
+  {
+    "kind": "url",
+    "key": "2",
+    "url": "https://arxiv.org/abs/2512.17562v1",
+    "status": "retrieved",
+    "bytes": 43629,
+    "intro": "[2512.17562v1] When De-noising Hurts: A Systematic Study of Speech Enhancement Effects on Modern Medical ASR Systems Skip to main content Search Submi"
+  },
+  {
+    "kind": "url",
+    "key": "3",
+    "url": "https://arxiv.org/abs/2306.05685v4",
+    "status": "retrieved",
+    "bytes": 43082,
+    "intro": "[2306.05685v4] Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena Skip to main content Search Submit Donate Log in Search arXiv Press Enter to sea"
+  },
+  {
+    "kind": "url",
+    "key": "4",
+    "url": "https://arxiv.org/abs/2312.10997v5",
+    "status": "retrieved",
+    "bytes": 42969,
+    "intro": "[2312.10997v5] Retrieval-Augmented Generation for Large Language Models: A Survey Skip to main content Search Submit Donate Log in Search arXiv Press "
+  },
+  {
+    "kind": "url",
+    "key": "5",
+    "url": "https://proceedings.mlr.press/v202/radford23a.html",
+    "status": "retrieved",
+    "bytes": 14193,
+    "intro": "Robust Speech Recognition via Large-Scale Weak Supervision Proceedings of Machine Learning Research Volume 202 JMLR DMLR TMLR MLOSS FAQ Submission For"
+  },
+  {
+    "kind": "url",
+    "key": "6",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10148344/",
+    "status": "retrieved",
+    "bytes": 21353,
+    "intro": "Checking your browser - reCAPTCHA Checking your browser before accessing pmc.ncbi.nlm.nih.gov ... Click here if you are not automatically redirected a"
+  },
+  {
+    "kind": "url",
+    "key": "7",
+    "url": "https://www.assemblyai.com/docs/pre-recorded-audio/label-speakers",
+    "status": "retrieved",
+    "bytes": 442263,
+    "intro": "Speaker Diarization - AssemblyAI Documentation Index Fetch the complete documentation index at: /docs/llms.txt Use this file to discover all available"
+  },
+  {
+    "kind": "url",
+    "key": "8",
+    "url": "https://ai.google.dev/gemini-api/docs/models",
+    "status": "retrieved",
+    "bytes": 30476,
+    "intro": "> ## AI Agent Context\n> - Full documentation index: https://aistudio.google.com/llms.txt\n> - Gemini Docs MCP server (consistent live info): https://ge"
+  },
+  {
+    "kind": "url",
+    "key": "9",
+    "url": "https://satusehat.kemkes.go.id/platform/docs/id/interoperability/klaim-bpjs/",
+    "status": "retrieved",
+    "bytes": 73317,
+    "intro": "Pembiayaan Kesehatan Klaim BPJS Kesehatan | SATUSEHAT Platform Portal Dokumentasi SATUSEHAT Versi 7.25 telah hadir! Untuk informasi lebih lengkap sila"
+  },
+  {
+    "kind": "url",
+    "key": "10",
+    "url": "https://raw.githubusercontent.com/mastra-ai/mastra/main/docs/src/content/en/docs/agents/overview.mdx",
+    "status": "retrieved",
+    "bytes": 6965,
+    "intro": "---\ntitle: \"Agents\"\ndescription: \"Build Mastra agents that use LLMs, tools, memory, workflows, and subagents to reason through open-ended tasks and re"
+  },
+  {
+    "kind": "url",
+    "key": "11",
+    "url": "https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf",
+    "status": "error",
+    "error": "HTTPSConnectionPool(host='www.ime.usp.br', port=443): Max retries exceeded with url: /~abe/lista/pdf4R8xPVzCnX.pdf (Caused by NameResolutionError(\"HTTPSConnection(host='www.ime.usp.br', port=443): Failed to resolve 'www.ime.usp.br' ([Errno 11001] getaddrinfo failed)\"))"
+  },
+  {
+    "kind": "url",
+    "key": "12",
+    "url": "https://jdih.kemkes.go.id/storage/documents/pdfs/2022permenkes024.pdf",
+    "status": "retrieved",
+    "bytes": 419511,
+    "intro": "PDF saved"
+  }
+]

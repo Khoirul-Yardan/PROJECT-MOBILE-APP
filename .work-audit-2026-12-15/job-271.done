@@ -1,0 +1,1 @@
+{"action": "click", "selector": "[role=dialog]:visible label:has-text(\"Footer\")"}

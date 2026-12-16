@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Telefoane Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Telefoane Apple"
+   },
+   "button_feedback": {
+      "message": "Adaugă o notă"
+   },
+   "button_message": {
+      "message": "Trimiteți-ne un mesaj"
+   },
+   "close": {
+      "message": "Închide"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Calculatoare"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Numele dispozitivului"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, etc."
+   },
+   "contact_title": {
+      "message": "Dispozitivul pe care îl căutați nu este în listă? Spuneți-ne!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Activează vizualizarea mobilă pe acest tab"
+   },
+   "copied": {
+      "message": "Copiat"
+   },
+   "custom_device_add": {
+      "message": "Adăugați un dispozitiv personalizat"
+   },
+   "custom_device_dpr": {
+      "message": "Raportul de pixeli al dispozitivului"
+   },
+   "custom_device_error_name": {
+      "message": "Numele dispozitivului este obligatoriu."
+   },
+   "custom_device_error_os": {
+      "message": "Sistemul de operare este obligatoriu."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent-ul este obligatoriu."
+   },
+   "custom_device_error_viewport": {
+      "message": "Lățimea și înălțimea viewport-ului trebuie să fie între 10 și 4096."
+   },
+   "custom_device_height": {
+      "message": "Înălțimea viewport-ului (px)"
+   },
+   "custom_device_less": {
+      "message": "Mai puține setări"
+   },
+   "custom_device_more": {
+      "message": "Mai multe setări"
+   },
+   "custom_device_name": {
+      "message": "Numele dispozitivului"
+   },
+   "custom_device_network": {
+      "message": "Rețea"
+   },
+   "custom_device_os_name": {
+      "message": "Sistem de operare"
+   },
+   "custom_device_os_version": {
+      "message": "Versiunea OS"
+   },
+   "custom_device_submit": {
+      "message": "Adăugați"
+   },
+   "custom_device_title": {
+      "message": "Adăugați un dispozitiv personalizat"
+   },
+   "custom_device_ua": {
+      "message": "Șir user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "User agent personalizat"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Lățimea viewport-ului (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Vizualul dispozitivului nu a putut fi încărcat. Acest lucru poate fi cauzat de un blocator de reclame sau de politica de securitate a companiei dumneavoastră. Simulatorul rămâne pe deplin utilizabil, doar mockup-ul nu este afișat."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Mockup-ul dispozitivului indisponibil"
+   },
+   "device_variant_folded": {
+      "message": "Îndoit"
+   },
+   "device_variant_unfolded": {
+      "message": "Desfăcut"
+   },
+   "dimensions": {
+      "message": "Dimensiuni"
+   },
+   "error": {
+      "message": "Eroare"
+   },
+   "error_contact": {
+      "message": "{Contactați-ne} dacă problema persistă."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Extensie Chrome gratuită pentru a testa și previzualiza site-urile dvs. pe mai mult de 100 de dispozitive"
+   },
+   "extName": {
+      "message": "Simulator telefon mobil - test site responsive"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Nu răspunde"
+   },
+   "feedback_company_type": {
+      "message": "Care este tipul companiei dvs.?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Mică întreprindere (10-49 angajați)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Independent"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Întreprindere foarte mare / grup (5000+ angajați)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Micro-întreprindere (1-9 angajați)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Întreprindere mare (250-4999 angajați)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Întreprindere medie (50-249 angajați)"
+   },
+   "feedback_error_required": {
+      "message": "Toate câmpurile sunt goale 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Cât de des folosiți această extensie?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Ocazional"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "De câteva ori pe săptămână"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Zilnic"
+   },
+   "feedback_frequency_rare": {
+      "message": "Rar"
+   },
+   "feedback_improvements": {
+      "message": "Ce îmbunătățiri ați dori să vedeți?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "O idee, o fricțiune, o lipsă..."
+   },
+   "feedback_profession": {
+      "message": "Care este departamentul dvs. profesional?"
+   },
+   "feedback_profession_designer": {
+      "message": "Design"
+   },
+   "feedback_profession_developer": {
+      "message": "Dezvoltare"
+   },
+   "feedback_profession_marketing": {
+      "message": "Marketing"
+   },
+   "feedback_profession_other": {
+      "message": "Altul"
+   },
+   "feedback_profession_product": {
+      "message": "Management de produs"
+   },
+   "feedback_profession_qa": {
+      "message": "Testare / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Vânzări"
+   },
+   "feedback_submit": {
+      "message": "Trimite"
+   },
+   "feedback_submitted": {
+      "message": "Vă mulțumim foarte mult pentru feedback-ul dvs. 🤗"
+   },
+   "feedback_title": {
+      "message": "Ajutați-ne să facem Mobile FIRST și mai util pentru dvs. 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Testați site-ul meu, faceți demonstrații clienților..."
+   },
+   "feedback_use_cases": {
+      "message": "De ce folosiți Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Obține versiunea PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Ultimele actualizări"
+   },
+   "link": {
+      "message": "Link"
+   },
+   "logout_modale_button": {
+      "message": "Conectare"
+   },
+   "logout_modale_message": {
+      "message": "Acest dispozitiv nu mai face parte din terminalele dvs. autorizate. Dacă ați eliminat acest acces manual, este necesară o nouă conectare."
+   },
+   "logout_modale_message2": {
+      "message": "Din motive de securitate, ați fost deconectat automat de la contul dvs. Dar vă puteți reconecta făcând clic pe butonul de mai jos."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Doriți să partajați abonamentul dvs.? Pentru a autoriza alte persoane, adăugați-le pur și simplu din secțiunea \"Utilizatori\" a contului dvs."
+   },
+   "logout_modale_title": {
+      "message": "Ați fost deconectat automat de pe acest dispozitiv"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Dispozitive vizibile în filă"
+   },
+   "menu_add_window": {
+      "message": "Adaugă fereastră"
+   },
+   "menu_change_device": {
+      "message": "Schimbați dispozitivul sau comparați"
+   },
+   "menu_close_alone": {
+      "message": "Dezactivează simulatorul"
+   },
+   "menu_close_window": {
+      "message": "Închide această fereastră"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Dispozitivul pe care îl căutați nu este în listă? Spuneți-ne!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Dispozitivele mele personalizate"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Adăugați propriile dispozitive personalizate!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Dezactivare modul de comparare"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Activare modul de comparare"
+   },
+   "menu_extensions": {
+      "message": "Descoperiți celelalte extensii Chrome ale noastre"
+   },
+   "menu_faq_all": {
+      "message": "Vezi toate întrebările frecvente"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Cum pot detecta că site-ul meu este afișat în simulator?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Cum activez simulatorul în modul incognito?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Cum să integrezi o imagine în cadrul unui dispozitiv?"
+   },
+   "menu_faq_scroll": {
+      "message": "Nu pot derula în simulator"
+   },
+   "menu_faq_shortcut": {
+      "message": "Cum configurez scurtături de tastatură?"
+   },
+   "menu_faq_subscription": {
+      "message": "De ce nu funcționează abonamentul meu?"
+   },
+   "menu_faq_title": {
+      "message": "Întrebări frecvente"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Favorite"
+   },
+   "menu_filter_brand": {
+      "message": "Marcă"
+   },
+   "menu_filter_clear": {
+      "message": "Șterge"
+   },
+   "menu_filter_no_result": {
+      "message": "Niciun dispozitiv nu corespunde acestor filtre."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Resetare"
+   },
+   "menu_filter_screen": {
+      "message": "Ecran"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Calculator"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobil"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tabletă"
+   },
+   "menu_filter_selected": {
+      "message": "$1 selectat(e)"
+   },
+   "menu_filter_year": {
+      "message": "An"
+   },
+   "menu_info_device": {
+      "message": "Caracteristicile și mockup-ul acestui dispozitiv"
+   },
+   "menu_info_device_features": {
+      "message": "Caracteristici (rezoluție viewport, etc.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Mockup gratuit în PNG transparent"
+   },
+   "menu_real_simulation_off": {
+      "message": "Reveniți la simularea locală"
+   },
+   "menu_real_simulation_on": {
+      "message": "Lansați pe un dispozitiv real"
+   },
+   "menu_report": {
+      "message": "Raportează un bug"
+   },
+   "menu_rotate": {
+      "message": "Schimbă orientarea"
+   },
+   "menu_screencast": {
+      "message": "Înregistrați un videoclip al ecranului"
+   },
+   "menu_screenshot": {
+      "message": "Faceți o captură de ecran"
+   },
+   "menu_search_placeholder": {
+      "message": "Nume, rezoluție, OS…"
+   },
+   "menu_search_title": {
+      "message": "Căutare"
+   },
+   "menu_send_improvement": {
+      "message": "Propune o îmbunătățire"
+   },
+   "menu_send_message": {
+      "message": "Centru de ajutor"
+   },
+   "menu_settings": {
+      "message": "Configurare"
+   },
+   "menu_share": {
+      "message": "Partajează cu un coleg, un prieten,..."
+   },
+   "menu_vote_feature": {
+      "message": "Votează pentru funcțiile pe care le dorești"
+   },
+   "menu_zoom": {
+      "message": "Mărește în dispozitiv"
+   },
+   "modale_bug_contact": {
+      "message": "Aveți o eroare sau o idee de îmbunătățire? {Contactați-ne}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Mai multe setări"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Descoperiți acum noua funcționalitate de comparare a mai multor dispozitive!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Comparați afișajul simultan al mai multor dispozitive în aceeași fereastră. Derulare, clicuri, tastatură sincronizate."
+   },
+   "new_video_feature_h1": {
+      "message": "Descoperiți acum noua funcționalitate de captură video!"
+   },
+   "new_video_feature_h2": {
+      "message": "Înregistrați cu o calitate mai bună, cu opțiuni noi și cu fundal transparent"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualizare v4.14.5\u003C/strong>Crestere semnificativă a \u003Cstrong>rezoluției și calității\u003C/strong> capturilor de ecran \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualizare v4.15.0\u003C/strong>Activarea \u003Cstrong>derulării tactile\u003C/strong> pentru smartphone-uri și tablete \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualizare v4.15.0\u003C/strong>Activarea \u003Cstrong>derulării tactile\u003C/strong> pentru smartphone-uri și tablete."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualizare v4.15.5\u003C/strong>\u003Cul>\u003Cli>Corecție pentru capturile de ecran pe întreaga pagină pe \u003Cstrong>fișierele locale\u003C/strong>.\u003C/li>\u003Cli>Corecție pentru unitățile vh, dhv, lvh, svh pe \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualizare v4.16.0\u003C/strong>Adăugarea posibilității de a crea dispozitive personalizate \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualizare v4.17.0\u003C/strong>Adăugarea funcționalității de comparare a mai multor dispozitive simultan! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Bine ați venit la Mobile FIRST 👋\u003C/strong>Simulați cu un clic telefoane, tablete și computere pentru a testa și vizualiza simplu site-urile dvs.\u003Cbr>\u003Cbr>\u003Cstrong>Meniul se află în dreapta ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Opțional"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Instalează"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Această extensie vă permite să capturați orice culoare de pe ecran."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Color picker"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identificați cu un clic fontul utilizat pe orice text de pe o pagină web."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font finder"
+   },
+   "other_extensions_h1": {
+      "message": "Descoperiți cele mai noi extensii gratuite ale noastre"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Speciale"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Activează opțiunea"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Acest simulator nu poate fi activat implicit pe fișiere locale (file:///) dar puteți activa opțiunea manual în setările Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Acest simulator nu poate fi activat implicit pentru fișierele locale (file:///) dar puteți permite accesul la fișierele locale în setările extensiei pe Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulatorul nu poate fi activat pe această pagină nativă a browserului dvs. Încercați pe un alt tab sau navigați pe un site și relansați."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Toate setările video"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Comparație multi-dispozitive"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Facturat anual"
+   },
+   "pro_modale_button": {
+      "message": "Mă abonez"
+   },
+   "pro_modale_from": {
+      "message": "De la"
+   },
+   "pro_modale_h1": {
+      "message": "Deveniți un PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Eliminați reclamele"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Convertiți capturile video în formate GIF și MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simulați toate dispozitivele"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Editați capturile"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Comparați mai mult de două dispozitive simultan"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Testați site-ul dvs. pe un dispozitiv real, din cloud"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Deblocați toate setările de înregistrare video"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Deblocați toate setările"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Înregistrați videoclipuri fără limită"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Faceți capturi de ecran fără limită"
+   },
+   "pro_modale_h2": {
+      "message": "Deveniți un PRO și contribuiți activ la dezvoltarea acestei extensii susținând dezvoltatorul său."
+   },
+   "pro_modale_link_1": {
+      "message": "Sau"
+   },
+   "pro_modale_link_2": {
+      "message": "mă conectez"
+   },
+   "pro_modale_link_3": {
+      "message": "la contul meu de abonat"
+   },
+   "pro_modale_recurring_month": {
+      "message": "lună"
+   },
+   "pro_modale_savings": {
+      "message": "Economisiți"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Anual"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Lunar"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "după cele 7 zile de încercare gratuită"
+   },
+   "pro_modale_trial_button": {
+      "message": "Începeți încercarea gratuită de 7 zile"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Încercați versiunea PRO gratuit timp de 7 zile"
+   },
+   "pro_modale_trial_note": {
+      "message": "Nimic de plătit astăzi · Fără angajament, anulabil oricând"
+   },
+   "pro_modale_trial_then": {
+      "message": "apoi"
+   },
+   "pro_modale_trial_today": {
+      "message": "astăzi"
+   },
+   "real_simulation_baseline": {
+      "message": "Proiectați pe simulator, finalizați pe un Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Adăugați un card"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Validarea plății nu a reușit. Niciun montant nu a fost debitat."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Anulați"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Plată anulată. Niciun montant nu a fost debitat."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Card bancar"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Modifică"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Închideți"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Achiziționarea de minute nu este disponibilă în moneda contului dvs. Contactați-ne."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Plata a fost refuzată de banca dvs. Niciun montant nu a fost debitat."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Plata a fost refuzată de PayPal. Nicio sumă nu a fost debitată."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Plata nu a putut fi efectuată. Reîncercați în scurt timp."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "O plată este deja în curs de validare. Finalizați-o sau așteptați câteva minute."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Vezi factura"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "O factură este emisă pentru fiecare achiziție."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Niciun card bancar nu este salvat în contul dvs."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Achiziționarea de minute este rezervată abonamentelor active."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Plătiți $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Plătiți $1 cu PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Metodă de plată"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Plata dvs. este în curs de procesare: minutele vor fi adăugate odată cu confirmarea acesteia."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Reîncercați"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Banca dvs. vă poate cere să validați plata într-un nou tab."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Subtotal (fără TVA)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minute au fost adăugate în contul dvs."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "TVA ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Minutele contului dvs. sunt gestionate de administratorul său. Contactați-l pentru a le reîncărca:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Minutele contului dvs. sunt gestionate de administratorul său. Contactați-l pentru a le reîncărca."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Cumpărați $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Total (cu TVA)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 pe minut"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Modifică cardul meu de plată"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Fără abonament, valabile $1 luni"
+   },
+   "real_simulation_contact": {
+      "message": "Contact"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Contactați administratorul echipei dvs. pentru a obține mai multe minute."
+   },
+   "real_simulation_contact_us": {
+      "message": "Contactați-ne"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Continuați testele"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Compatibil Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Acest dispozitiv nu este disponibil în simularea reală."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Vezi dispozitivele compatibile"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 dispozitive din simulator pot fi lansate în simulare reală. Celelalte rămân disponibile în simulare locală."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Dispozitive compatibile"
+   },
+   "real_simulation_disabled": {
+      "message": "Simularea pe dispozitiv real este temporar dezactivată. Lucrăm pentru a o restabili cât mai curând posibil, vă rugăm să încercați mai târziu."
+   },
+   "real_simulation_error": {
+      "message": "Dispozitivul real nu poate fi contactat. Verificați conexiunea și încercați din nou."
+   },
+   "real_simulation_geolocation": {
+      "message": "Localizare"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Sesiunea pe dispozitiv real a fost oprită după $1 de inactivitate."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Oprire automată după inactivitate"
+   },
+   "real_simulation_language": {
+      "message": "Limbă"
+   },
+   "real_simulation_learn_more": {
+      "message": "Aflați mai multe"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Planul dvs. vechi plătit nu include simularea pe dispozitiv real. Pentru a beneficia de această funcționalitate, treceți la unul dintre noile noastre planuri."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Treceți la noile planuri"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Actualizați abonamentul"
+   },
+   "real_simulation_local_help": {
+      "message": "Cum să creați un tunel?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Introduceți o adresă publică, nu o adresă locală."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Acest site rulează pe un server local: la lansare, veți fi invitat să îl expuneți pe Internet printr-un tunel (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Lansați prin acest tunel"
+   },
+   "real_simulation_local_text": {
+      "message": "Expuneți-l cu un tunel, de exemplu cu comanda de mai jos, apoi lipiți adresa publică obținută."
+   },
+   "real_simulation_local_title": {
+      "message": "Acest site rulează pe un server local, pe care dispozitivul real nu îl poate accesa."
+   },
+   "real_simulation_local_url": {
+      "message": "Simularea reală necesită o pagină web în http(s). Nu funcționează pe fișiere locale."
+   },
+   "real_simulation_location_apply": {
+      "message": "Aplicați poziția"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Anulați"
+   },
+   "real_simulation_location_change": {
+      "message": "Modificați poziția GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Mergi la coordonate"
+   },
+   "real_simulation_location_custom": {
+      "message": "Poziție personalizată"
+   },
+   "real_simulation_location_default": {
+      "message": "Paris"
+   },
+   "real_simulation_location_hint": {
+      "message": "Faceți clic sau glisați pinul"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Lat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Long."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Niciun loc găsit."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Recentrati pe punct"
+   },
+   "real_simulation_location_recents": {
+      "message": "Recente"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Identificarea locației…"
+   },
+   "real_simulation_location_results": {
+      "message": "Rezultate"
+   },
+   "real_simulation_location_search": {
+      "message": "Adresă, oraș sau coordonate"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Căutarea nu este disponibilă momentan. Puteți plasa pinul pe hartă."
+   },
+   "real_simulation_location_selected": {
+      "message": "Punct selectat"
+   },
+   "real_simulation_location_title": {
+      "message": "Localizare GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Măriți"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Micșorați"
+   },
+   "real_simulation_login_required": {
+      "message": "Conectați-vă la contul dvs. Mobile FIRST pentru a lansa site-ul pe un dispozitiv real."
+   },
+   "real_simulation_max_duration": {
+      "message": "Sesiunea pe dispozitiv real a atins durata maximă. Lansați una nouă pentru a continua testele."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minute Live Device / lună"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "incluse de la Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ toate funcționalitățile PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(dispozitive, setări,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Vezi lista"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "De la ultimele iPhone-uri la cele mai răspândite Android-uri."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 dispozitive gata în câteva secunde."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Câmpuri de formular native, tastatură de sistem și poziție GPS personalizată."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Toate caracteristicile unui adevărat OS mobil"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit și Chrome Android native, pentru a identifica orice problemă de afișare."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Adevăratul motor de redare."
+   },
+   "real_simulation_modale_from": {
+      "message": "de la"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Proiectați pe simulator, finalizați în condiții reale"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simulatorul rămâne instrumentul ideal pentru a proiecta și itera rapid pe toate formatele de ecran.\u003Cbr>În momentul validării, Live device poate prelua controlul cu un dispozitiv iOS sau Android găzduit în cloud și controlat direct din fila dvs."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "În direct"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Conectează-te"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Deja abonat?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Vezi celelalte planuri"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ lună"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minute\u003C/strong> / lună incluse în planul dvs. \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Vezi planurile"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Aveți nevoie de mai multe minute?"
+   },
+   "real_simulation_or": {
+      "message": "sau"
+   },
+   "real_simulation_os_version": {
+      "message": "Versiunea $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Actualizați plata"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Ultima plată a abonamentului dvs. a eșuat. Actualizați metoda de plată pentru a vă recupera minutele de simulare pe dispozitiv real."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Ultima plată a abonamentului echipei dvs. a eșuat. Minutele dvs. de simulare pe dispozitiv real vor reveni de îndată ce administratorul său va regulariza situația."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Plată în așteptare"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simularea pe dispozitiv real este rezervată pentru planurile noastre plătite."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Ați consumat cele $1 minute disponibile"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Ați utilizat toate minutele pe dispozitiv real pentru această lună. Simularea locală rămâne disponibilă."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Resetarea limitelor de utilizare pe \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 min rămase în această lună"
+   },
+   "real_simulation_retry": {
+      "message": "Încercați din nou"
+   },
+   "real_simulation_session_ended": {
+      "message": "Sesiunea pe dispozitiv real s-a încheiat după o perioadă de inactivitate."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Sesiunea pe dispozitiv real a fost întreruptă deoarece era deschisă în mai multe locuri simultan."
+   },
+   "real_simulation_start": {
+      "message": "Lansați simulatorul cloud"
+   },
+   "real_simulation_starting": {
+      "message": "Conectare la un dispozitiv real…"
+   },
+   "real_simulation_title": {
+      "message": "Simulare Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simularea pe dispozitiv real nu este disponibilă în perioada de încercare. Minutele dvs. vor fi accesibile de la începutul abonamentului."
+   },
+   "real_simulation_trial_title": {
+      "message": "Neinclusă în timpul perioadei de încercare"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Copiați"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Documentația Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Am înțeles"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "descărcări"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Tunelurile rapide de la Cloudflare nu necesită nicio înregistrare. Adresa se schimbă la fiecare lansare și sunt rezervate pentru teste, nu pentru producție."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Gratuit și fără cont."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Comandă pentru Debian / Ubuntu (x86_64). Alte distribuții:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Dispozitivul real rulează în cloud: nu vede mașina dvs. Un tunel oferă serverului dvs. local o adresă publică temporară, pe durata testelor dvs."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Testați un site local pe un dispozitiv real"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Dacă pagina este blocată, permiteți adresa tunelului"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Serverele de dezvoltare refuză numele de gazdă necunoscute. Cu Vite, adăugați în vite.config; cu webpack-dev-server, utilizați allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Instalați cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Copiați adresa tunelului în terminal"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "După câteva secunde, apare un cadru „\u003Cem>Your quick Tunnel has been created!\u003C/em>”. Copiați adresa pe care o conține, în \u003Cstrong>https://…trycloudflare.com\u003C/strong>, și lipiți-o în câmpul dispozitivului."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Lansați tunelul către serverul dvs. local"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Adresa poate dura până la un minut pentru a răspunde după crearea sa: dacă dispozitivul afișează o eroare, așteptați și încercați din nou."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Numeroasele linii \u003Ccode>INF\u003C/code> din jur sunt normale: sunt informații tehnice, le puteți ignora."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Lăsați terminalul deschis în timpul testelor dvs.: tunelul se oprește când îl închideți sau apăsați \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. O nouă adresă este generată la fiecare lansare."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Treceți la planul superior"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 pe minut în loc de $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /lună"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/lună"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minute reînnoite în fiecare lună"
+   },
+   "real_simulation_usage": {
+      "message": "Utilizare"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Ați consumat $1 minute din cele $2 minute ale planului $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Imposibil de recuperat consumul dvs."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Cum ați evalua această extensie?"
+   },
+   "review_note_feedback": {
+      "message": "Mulțumim pentru feedback, nu ezitați să ne trimiteți un mesaj pentru a putea îmbunătăți această extensie."
+   },
+   "review_note_store": {
+      "message": "Mulțumesc pentru feedback, nu ezitați să adăugați o notă pe pagina extensiei. V-aș fi foarte recunoscător 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Permisiunea de acces la cameră a fost refuzată."
+   },
+   "screencast_camera_resize": {
+      "message": "Trageți pentru a redimensiona"
+   },
+   "screencast_error": {
+      "message": "A apărut o eroare în timpul înregistrării. {Faceți clic aici} pentru o soluție de ocolire."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Versiunea dvs. de Chrome este prea veche pentru această funcționalitate. Vă rugăm să actualizați Chrome la o versiune superioară 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Vă rugăm să partajați fereastra curentă (și nu întregul ecran) pentru ca înregistrarea să fie încadrată corect."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Ați atins limita de {n} videoclipuri pe zi."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Permisiunea de acces la microfon a fost refuzată."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Înregistrările video sunt limitate la 5 minute în versiunea gratuită."
+   },
+   "screencast_modale_converting": {
+      "message": "Conversie… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Compatibil peste tot, dar calitate inferioară (cu transparență dacă opțiunea este activată)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Compatibilitate mai bună cu PowerPoint, dar fără transparență"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Descărcați în formatul implicit WEBM (cu transparență dacă opțiunea este activată)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Durata maximă a unui GIF este de 60 de secunde. Dincolo de aceasta, fișierul ar fi mult prea mare."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Sfat: pentru a converti în MP4 mult mai rapid, dezactivați opțiunea „Fundal transparent” înainte de a înregistra."
+   },
+   "screencast_modale_resolution": {
+      "message": "Rezoluție"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Personalizată (lățime în px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Originală"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Acest videoclip este prea mare pentru a fi partajat (maximum 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Generați un link către acest videoclip pentru un client sau echipa dvs."
+   },
+   "screencast_modale_share_login": {
+      "message": "Generați un link către acest videoclip pentru un client sau echipa dvs. Un cont gratuit Mobile FIRST este suficient."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Scurtați-o cu butonul Editați pentru a o putea partaja."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Încărcare… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Aplică"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Anulează"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Tăiați începutul sau sfârșitul videoclipului înainte de a-l exporta"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Decupare… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Calitatea video influențează bitrate-ul, fps-ul și rezoluția înregistrării. Cu cât calitatea este mai mare, cu atât fișierul va fi mai mare."
+   },
+   "screencast_start_recording": {
+      "message": "Pornește înregistrarea"
+   },
+   "screencast_tooltip_device": {
+      "message": "Captură video doar a dispozitivului"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Captură video a filei cu dispozitivul"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Generează o captură"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Desenează o săgeată"
+   },
+   "screenshot_editor_blur": {
+      "message": "Estompați o zonă"
+   },
+   "screenshot_editor_bold": {
+      "message": "Îngroșat"
+   },
+   "screenshot_editor_clear": {
+      "message": "Ștergeți tot"
+   },
+   "screenshot_editor_close": {
+      "message": "Închide editorul"
+   },
+   "screenshot_editor_color": {
+      "message": "Culoarea liniei"
+   },
+   "screenshot_editor_crop": {
+      "message": "Decupați"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Aplicare"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Anulați decuparea"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Resetați cadrul"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Culoare personalizată"
+   },
+   "screenshot_editor_delete": {
+      "message": "Ștergeți"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Duplicați"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Desenează un cerc"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Fără umplere"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Umplere ușoară"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Umplere solidă"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Dimensiunea textului"
+   },
+   "screenshot_editor_hide": {
+      "message": "Ascundeți"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Subliniere"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Intensitatea estompării"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Săgeată"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Zonă estompată"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Elipsă"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Subliniere"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Linie"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Desen liber"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Dreptunghi"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Pastilă"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Text"
+   },
+   "screenshot_editor_layers": {
+      "message": "Straturi"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Niciun strat deocamdată. Desenați pe imagine pentru a adăuga."
+   },
+   "screenshot_editor_line": {
+      "message": "Desenează o linie"
+   },
+   "screenshot_editor_lock": {
+      "message": "Blocați"
+   },
+   "screenshot_editor_pen": {
+      "message": "Desen liber"
+   },
+   "screenshot_editor_rect": {
+      "message": "Desenează un dreptunghi"
+   },
+   "screenshot_editor_redo": {
+      "message": "Refă"
+   },
+   "screenshot_editor_select": {
+      "message": "Selectați și mutați"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Umbră"
+   },
+   "screenshot_editor_show": {
+      "message": "Afișați"
+   },
+   "screenshot_editor_size": {
+      "message": "Dimensiune"
+   },
+   "screenshot_editor_step": {
+      "message": "Pastilă numerotată"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Grosimea liniei"
+   },
+   "screenshot_editor_text": {
+      "message": "Adăugați text"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Text pe fundal"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Text cu contur"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Text simplu"
+   },
+   "screenshot_editor_undo": {
+      "message": "Anulează ultima acțiune"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Deblocați"
+   },
+   "screenshot_menu_1": {
+      "message": "Captură cu dispozitivul"
+   },
+   "screenshot_menu_2": {
+      "message": "Captură doar a site-ului"
+   },
+   "screenshot_menu_3": {
+      "message": "Captură a întregii pagini"
+   },
+   "screenshot_menu_4": {
+      "message": "Captură a întregului tab"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Ați atins limita de {n} capturi pe zi."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Opriți înainte de sfârșitul paginii"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Adnotați"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Adăugați săgeți, text și forme înainte de a exporta"
+   },
+   "screenshot_modale_copy": {
+      "message": "Copiază imaginea în clipboard"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Copiați imaginea"
+   },
+   "screenshot_modale_download": {
+      "message": "Descărcați {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Descărcați în format PNG (fără compresie)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Descărcați în format WEBP, compatibil aproape peste tot și compresie optimizată (recomandat)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Editează captura"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Editați"
+   },
+   "screenshot_modale_export": {
+      "message": "Exportați"
+   },
+   "screenshot_modale_format": {
+      "message": "Format"
+   },
+   "screenshot_modale_help": {
+      "message": "Pentru a salva imaginea la dimensiune mare, faceți clic dreapta pe ea și selectați \"Copiază imaginea\" sau \"Salvează\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Deschideți editorul"
+   },
+   "screenshot_modale_share": {
+      "message": "Partajați"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Aveți deja un cont?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Copiați linkul"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Creați un link de partajare"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 zi"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} zile"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Această captură este prea mare pentru a fi partajată (maximum 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Conectați-vă la contul dvs. Mobile FIRST pentru a partaja capturile."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Această opțiune este rezervată abonaților PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Ați atins limita de 50 de linkuri active ale versiunii gratuite. Așteptați să expire un link sau treceți la versiunea PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Expirare"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Acest link expiră pe {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Generați un link către această captură pentru un client sau echipa dvs."
+   },
+   "screenshot_modale_share_login": {
+      "message": "Generați un link către această captură pentru un client sau echipa dvs. Un cont gratuit Mobile FIRST este suficient."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Vizualizați linkurile mele partajate"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Niciodată"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Acest link nu expiră niciodată."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Creați un alt link"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Protejați cu parolă"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Parolă"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Ștergeți acest link"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Vizibil doar pentru echipa {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Vizibil doar pentru echipa dvs."
+   },
+   "screenshot_modale_title": {
+      "message": "Captură de ecran"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Captură descărcată"
+   },
+   "screenshot_toast_open": {
+      "message": "Deschideți"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Context"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Din cauza unor limitări tehnice, este posibil ca, în timpul capturii de ecran, să primiți acest mesaj de eroare."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Soluție de ocolire"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "În acest caz, pentru a lansa captura, este suficient să faceți clic dreapta oriunde pe pagină, să alegeți intrarea „Simulator mobil”, apoi „📷 Fă o captură de ecran”"
+   },
+   "screenshot_workaround_title": {
+      "message": "Soluție de ocolire pentru captura de ecran"
+   },
+   "see_less": {
+      "message": "Vezi mai puțin"
+   },
+   "see_more": {
+      "message": "Vezi mai mult"
+   },
+   "select": {
+      "message": "Selectați..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Înscrieți-vă pentru a debloca versiunea PRO sau conectați-vă dacă aveți deja un cont."
+   },
+   "settings_account_cta_title": {
+      "message": "Accesați-vă contul"
+   },
+   "settings_account_greeting": {
+      "message": "Bună $1,"
+   },
+   "settings_background_image": {
+      "message": "Imagine de fundal"
+   },
+   "settings_background_image_choose": {
+      "message": "Alege o imagine"
+   },
+   "settings_background_image_empty": {
+      "message": "Nicio imagine"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Imaginea nu a putut fi încărcată"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Această imagine este prea mare"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Acest fișier nu este o imagine"
+   },
+   "settings_background_image_layout": {
+      "message": "Aranjare"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Stânga jos"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Dreapta jos"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Centrare"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Încadrare"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Umplere"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Mozaic"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Întindere"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Stânga sus"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Dreapta sus"
+   },
+   "settings_background_image_remove": {
+      "message": "Elimină"
+   },
+   "settings_background_image_replace": {
+      "message": "Înlocuiește"
+   },
+   "settings_background_image_size": {
+      "message": "Dimensiune"
+   },
+   "settings_batterie_level": {
+      "message": "Nivelul bateriei în antetul dispozitivului (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Dezactivează Service Workers în simulator"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Un Service Worker poate servi paginile din propriul cache, fără a trece prin simulator: site-ul riscă astfel să se afișeze în versiunea pentru desktop, în limba greșită sau să nu se afișeze deloc. Debifați doar dacă site-ul dvs. are nevoie de Service Worker pentru a funcționa."
+   },
+   "settings_camera": {
+      "message": "Cameră"
+   },
+   "settings_change_analytics": {
+      "message": "Ajutați dezvoltatorul să îmbunătățească extensia prin partajarea datelor de utilizare 100% anonime și nepersonale."
+   },
+   "settings_change_background": {
+      "message": "Modifică culoarea de fundal"
+   },
+   "settings_change_cursor": {
+      "message": "Derulare tactilă și afișarea cursorului mobil"
+   },
+   "settings_countdown": {
+      "message": "Numărătoare inversă (secunde)"
+   },
+   "settings_default_device": {
+      "message": "Terminal implicit la fiecare activare"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Selectează un dispozitiv"
+   },
+   "settings_device_default_url": {
+      "message": "Modifică URL-ul afișat în dispozitiv"
+   },
+   "settings_device_forced_time": {
+      "message": "Forțează ora afișată pe dispozitiv"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Reveniți la ora actuală"
+   },
+   "settings_device_hide": {
+      "message": "Afișează cadrul dispozitivului"
+   },
+   "settings_device_language": {
+      "message": "Limba dispozitivului"
+   },
+   "settings_device_language_default": {
+      "message": "Cea a browserului"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Setările de personalizare a afișajului nu sunt active în timpul unei sesiuni Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Site în ecran complet în dispozitiv"
+   },
+   "settings_h2_advanced": {
+      "message": "Setări avansate"
+   },
+   "settings_h2_customization": {
+      "message": "Personalizare"
+   },
+   "settings_h2_device": {
+      "message": "Dispozitiv"
+   },
+   "settings_h2_display": {
+      "message": "Afișare globală"
+   },
+   "settings_h2_global": {
+      "message": "General"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Mod multi-fereastră"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Ascunde interfața browserului dispozitivului (bara de adrese, etc.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simulează apariția tastaturii în timpul tastării"
+   },
+   "settings_login_button": {
+      "message": "Conectează-te"
+   },
+   "settings_microphone": {
+      "message": "Microfon"
+   },
+   "settings_nav_account": {
+      "message": "Cont"
+   },
+   "settings_nav_advanced": {
+      "message": "Avansat"
+   },
+   "settings_nav_appearance": {
+      "message": "Aspect"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Dispozitiv"
+   },
+   "settings_nav_screencasts": {
+      "message": "Înregistrări video"
+   },
+   "settings_nav_screenshots": {
+      "message": "Capturi de ecran"
+   },
+   "settings_network_name": {
+      "message": "Numele rețelei mobile"
+   },
+   "settings_network_name_disabled": {
+      "message": "Alegeți mai întâi afișajul « rețea + numele rețelei + baterie » în pictogramele barei de stare."
+   },
+   "settings_os_display": {
+      "message": "Afișare OS"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Afișează bara de stare a OS și browserul (bara de adrese)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Ascunde browserul dar păstrează bara de stare a OS."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Ascunde bara de stare a OS și browserul."
+   },
+   "settings_presenter_mode": {
+      "message": "Mod prezentare (meniul din dreapta vizibil doar la hover)"
+   },
+   "settings_pro_account": {
+      "message": "Gestionează abonamentul meu"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Abonamentul tău se va încheia pe"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Reînnoirea abonamentului dvs. a eșuat. Vă rugăm să actualizați informațiile de plată pentru a păstra versiunea PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Reactivare abonamentul meu"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Detectează și afișează automat PWA-urile ca aplicație mobilă."
+   },
+   "settings_recording_click_animation": {
+      "message": "Afișează o animație la fiecare clic în timpul înregistrării"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Includeți sunetul site-ului în video"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Descărcați automat capturile pe computer"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Format implicit"
+   },
+   "settings_scrollbar_show": {
+      "message": "Afișează bara de defilare nativă în dispozitiv"
+   },
+   "settings_shortcuts": {
+      "message": "Definește scurtături de tastatură"
+   },
+   "settings_signup_button": {
+      "message": "Înscrie-te"
+   },
+   "settings_status_bar": {
+      "message": "Pictogramele barei de stare"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Mod avion și baterie"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Rețea mobilă, 5G și baterie"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Rețea mobilă, Wi-Fi și baterie"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi și baterie"
+   },
+   "settings_subscribe": {
+      "message": "Deblocați versiunea PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "Abonați-vă"
+   },
+   "settings_sync_events": {
+      "message": "Sincronizați evenimentele între ferestre (clic, derulare, etc.)"
+   },
+   "settings_theme": {
+      "message": "Temă"
+   },
+   "settings_theme_auto": {
+      "message": "Auto"
+   },
+   "settings_theme_dark": {
+      "message": "Întunecat"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Când fundalul este activ, tema se adaptează automat la culorile acestuia."
+   },
+   "settings_theme_light": {
+      "message": "Luminos"
+   },
+   "settings_title": {
+      "message": "Setări"
+   },
+   "settings_transparent_background": {
+      "message": "Fundal transparent"
+   },
+   "settings_transparent_background_info": {
+      "message": "Această opțiune implică mai multe calcule și, prin urmare, un potențial încetinire a afișajului în funcție de computerul dvs. (compatibil doar cu formatele WEBM și GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Calitate video"
+   },
+   "settings_video_quality_high": {
+      "message": "Excelentă"
+   },
+   "settings_video_quality_low": {
+      "message": "Mediu"
+   },
+   "settings_video_quality_medium": {
+      "message": "Bună"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Acest simulator mobil îți este util?"
+   },
+   "sharing_h2": {
+      "message": "Atunci împărtășește-l cu colegii sau prietenii tăi"
+   },
+   "sharing_review_1": {
+      "message": "Și dacă ai un minut pentru"
+   },
+   "sharing_review_2": {
+      "message": "a adăuga o recenzie"
+   },
+   "sharing_review_3": {
+      "message": "atunci este cireașa de pe tort! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Adaug o recenzie"
+   },
+   "sharing_txt": {
+      "message": "Simulator pentru a testa site-ul pe mobil și tabletă"
+   },
+   "shortcut_real_simulation": {
+      "message": "Pornește / oprește simularea pe un dispozitiv real"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Aceasta este doar o imagine. Folosiți propria tastatură."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 nu permite afișarea paginilor sale în cadrul unei alte pagini: site-ul nu poate fi simulat pe Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Aceasta este doar o imagine. Pentru a schimba URL-ul folosiți câmpul Chrome de mai sus."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tablete"
+   },
+   "try_it": {
+      "message": "Încercați acum"
+   },
+   "update_4_14_5_description": {
+      "message": "Îmbunătățire semnificativă a rezoluției și calității capturilor de ecran."
+   },
+   "update_4_14_5_title": {
+      "message": "Capturi mai clare"
+   },
+   "update_4_15_0_description": {
+      "message": "Activarea derulării tactile pe smartphone-uri și tablete."
+   },
+   "update_4_15_0_title": {
+      "message": "Derulare tactilă"
+   },
+   "update_4_15_5_description": {
+      "message": "Capturi de pagină întreagă pe fișiere locale și corecții ale unităților de afișare pe iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Corecții"
+   },
+   "update_4_16_0_description": {
+      "message": "Acum puteți adăuga propriile dispozitive cu dimensiuni specifice."
+   },
+   "update_4_16_0_title": {
+      "message": "Dispozitive personalizate"
+   },
+   "update_4_17_0_description": {
+      "message": "Comparați mai multe dispozitive simultan, unul lângă altul. Clicurile, derulările și tastatura sunt sincronizate."
+   },
+   "update_4_17_0_title": {
+      "message": "Comparație dispozitive"
+   },
+   "update_4_19_0_description": {
+      "message": "3 modele Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 și Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 noi dispozitive Android"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max și pliabilul iPhone Duo, în versiuni pliată și depliată."
+   },
+   "update_4_21_0_title": {
+      "message": "4 noi iPhone-uri"
+   },
+   "update_4_22_0_description": {
+      "message": "Rulați site-ul dvs. pe un dispozitiv iOS sau Android găzduit în cloud și controlat direct din fila dvs."
+   },
+   "update_4_22_0_title": {
+      "message": "Descoperiți Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Personalizați fundalul simulatorului cu imaginea dorită, din setări."
+   },
+   "update_4_23_0_title": {
+      "message": "Imagine de fundal"
+   },
+   "update_4_24_0_description": {
+      "message": "Noi: Google Pixel 11 Pro și Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (pliat și depliat), HP OmniBook 5 14\", ecran Dell E2222H 22\" și TV Samsung The Frame 65\".\n\nAcum gratuite: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 și S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 dispozitive noi și 8 gratuite"
+   },
+   "update_4_25_0_description": {
+      "message": "Editorul de capturi de ecran este acum gratuit: adnotați capturile cu săgeți, text și forme înainte de a le exporta. De asemenea, acum puteți partaja capturile cu un singur clic."
+   },
+   "update_4_25_0_title": {
+      "message": "Editor nou de capturi și linkuri de partajare"
+   },
+   "update_4_26_0_description": {
+      "message": "Decupați capturile direct în editor. Calculatoarele au acum propria categorie și Mac-urile afișează bara Safari de macOS 27.\n\nNoi: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" și iPad A16 11\".\n\nAcum gratuite: Dell Latitude 3420 14\" și Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Decupare capturi și 9 dispozitive noi"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone-urile 15 până la 18 afișează iOS 27 și 17 dispozitive Android afișează Android 17, cu noua lor bară de stare. Toate iPad-urile afișează acum bara Safari din iPadOS 27.\n\nAlegeți pictogramele barei de stare și numele rețelei mobile (5G, LTE, 4G…) în Setări > Dispozitiv > Personalizare (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 și personalizarea barei de stare"
+   },
+   "update_4_28_0_description": {
+      "message": "Câmp de căutare nou și filtre după OS, marcă, an și dimensiunea ecranului în meniul dispozitivelor.\n\nTastaturile iOS 27 se adaptează la tipul câmpului (e-mail, număr, URL…). Înregistrările video includ acum sunetul site-ului.\n\nȘi adăugarea Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Filtre de dispozitive, tastaturi iOS 27 și noul dispozitiv HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Alegeți limba dispozitivului simulat: site-ul testat o primește, iar interfața trece de la dreapta la stânga pentru arabă sau ebraică.\n\nTreceți de la portret la peisaj fără a reîncărca pagina.\n\nDispozitive noi: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a și ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Limba dispozitivului și rotație instantanee"
+   },
+   "update_4_30_0_description": {
+      "message": "Pe iOS 26/27, afișarea este acum calibrată după un iPhone real: viewport, unități vh, safe-area și bara Safari în Liquid Glass. PWA-urile se deschid ca pe iPhone (black-translucent, fullscreen, minimal-ui).\n\nTema deschisă sau întunecată a site-urilor testate urmează acum tema extensiei."
+   },
+   "update_4_30_0_title": {
+      "message": "Safari iOS 26/27 mai fidel și alte corecții"
+   },
+   "update_tag_feature": {
+      "message": "FUNCȚIONALITATE"
+   },
+   "update_tag_fix": {
+      "message": "CORECȚIE"
+   },
+   "update_tag_improvement": {
+      "message": "ÎMBUNĂTĂȚIRE"
+   },
+   "update_tag_new": {
+      "message": "NEW"
+   },
+   "windows_taskbar_search": {
+      "message": "Căutare"
+   }
+}

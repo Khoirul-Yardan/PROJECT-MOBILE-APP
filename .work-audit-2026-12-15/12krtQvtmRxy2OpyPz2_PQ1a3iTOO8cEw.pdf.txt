@@ -1,0 +1,382 @@
+
+PAGE 1
+Riwayat Perubahan
+POSTMAN SATUSEHAT
+Kami menyediakan Postman SATUSEHAT yang berisi Environment dan Postman Collection
+SATUSEHAT. 
+Anda 
+dapat 
+menggunakan 
+Postman 
+SATUSEHAT 
+tersebut 
+untuk
+mempermudah proses pemaham alur/skema dari pengiriman data SATUSEHAT pada
+modul ini ketika melakukan workshop secara mandiri.
+Details
+Modul ini sedang dalam tahap pengembangan (hanya tersedia di Environment
+Sandbox).
+
+PERHATIAN
+Silakan klik setiap teks yang berwarna biru muda, untuk membaca panduan lebih
+detail/lanjut ke bagian yang direferensikan.
+
+TIPS
+Silakan 
+terlebih 
+dahulu 
+men-download/mengunduh/froking 
+environment 
+dan
+Postman Collection SATUSEHAT sebelum mempelajari modul ini lebih dalam:
+1. Postman SATUSEHAT Public klik di sini.
+2. Sesuaikan environment yang digunakan, apabila masih dalam proses workshop
+secara mandiri (uji coba) maka download/unduh dan gunakan environment
+Sandbox.
+3. Pastikan men-download/mengunduh Postman Collection SATUSEHAT sesuai
+dengan modul yang saat ini Anda pelajari.
+
+PERINGATAN
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 2
+PREREQUISITES
+Sebelum melakukan pengiriman data SATUSEHAT, terdapat 4 langkah yang perlu dilakukan
+yaitu:
+1. Autentikasi ke SATUSEHAT,
+2. Registrasi Struktur Organisasi,
+3. Registrasi Struktur Lokasi,
+4. Menyimpan Nomor IHS untuk Tenaga Kesehatan ( Practitioner ).
+Autentikasi
+Informasi autentikasi atau pertukaran/transaksi data akan dibahas lebih lanjut pada
+Autentikasi
+Registrasi Struktur Organisasi
+Berikut ini adalah struktur organisasi dari Pembiayaan Kesehatan Klaim BPJS Kesehatan.
+Puskesmas
+UKM Pengembangan
+UKM Esensial &
+Perawatan
+Kesehatan
+Masyarakat
+Kesehatan Keluarga
+Perbaikan Gizi
+Promosi Kesehatan
+Kesehatan Lingkungan
+Program
+Pemberantasan
+penyakit (P2P)
+SDIDTK
+Pos Lansia
+P2 Imunisasi
+P2 DBD
+P2 Surveilans
+P2 TB
+P2 HIV
+P2 Hepatitis
+P2 Diare
+P2 ISPA
+P2 Kusta
+P2 Malaria
+P2 Tifoid
+P2 Rabies
+Posbindu PTM
+COVID-19
+Kesehatan Jiwa
+PKPR
+Kesehatan &
+Keselamatan Kerja
+Kesehatan Jasmani &
+Olah raga
+Kesehatan Tradisional
+& Komplementer
+UKS/UKGS
+Kesehatan Indra
+PIS-PK
+UKP, Kefarmasian,
+Laboratorium
+Koor Poli Umum
+Koor Poli Gigi
+Koor Pelayanan KIA
+Koor Poli MTBS
+Koor UGD
+Koor Rawat Inap
+Koor Apotek
+Koor Gudang Obat
+Koor Laboratorium
+Kamar Bersalin
+Rehab Medik
+Jaringan Pelayanan
+Puskesmas dan
+Jejaring Puskesmas
+PJ Posyandu A
+PJ Posyandu B
+PJ Posyandu C
+PJ Bidan Desa A
+PJ Bidan Desa B
+PJ Bidan Desa C
+Jej. Klinik / DPM A
+Jej. Klinik / DPM B
+Jej. Klinik / DPM C
+PJ Pos Imunisasi A
+PJ Pos Imunisasi B
+Bangunan Prasarana
+dan Peralatan
+Puskesmas
+Gedung Rawat Jalan
+Gedung Rawat Inap
+Ambulance
+IPAL
+Gambar 1. Registrasi Struktur Organisasi
+
+CATATAN
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 3
+Registrasi Struktur Lokasi
+Berikut ini adalah struktur lokasi dari Pembiayaan Kesehatan Klaim BPJS Kesehatan.
+Puskesmas
+R. Gudang Obat
+Gedung Rawat Inap
+Bed
+R. Bersalin 1
+R. Bersalin 2
+R. Bersalin 3
+R. Bersalin 4
+R. Anak 1
+Triase
+Ambulan
+R. Dewasa 1
+IGD Bed 2
+IGD Bed 1
+R. Anak 3
+R. Anak 2
+Isolasi
+R. Dewasa 2
+Gedung Rawat Jalan
+Poli Umum 1
+Poli Umum 2
+Poli Gigi 1
+Departemen KIA
+Poli TB
+R. Laboratorium
+Jejaring Puskesmas
+Posyandu A
+Posyandu B
+Posyandu C
+Balai Desa A
+Balai Desa B
+Balai Desa C
+Pos Imunisasi A
+Pos Imunisasi B
+Poli Dept KIA
+Poli ANC
+Poli INC
+Poli PNC
+Poli PKPR
+Poli KB
+Poli MTBS
+Poli Gizi
+R. Farmasi
+Gambar 2. Registrasi Struktur Lokasi
+Informasi terkait pemetaan nilai, penjelasan tipe mandatoris, deskripsi dan format
+pengisian dari setiap elemen data/path di dalam resource Organization (data
+suborganisasi), dapat dilihat di sini.
+Dapat dilihat juga pada Postman SATUSEHAT, silakan klik di sini.
+Dokumentasi ReST API SATUSEHAT (Katalog ReST API SATUSEHAT) dapat dilihat di
+sini.
+Silahkan tonton video tutorial di sini untuk mendapatkan informasi tambahan
+terkait POST Organization .
+
+CATATAN
+
+CATATAN
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 4
+Nomor IHS untuk Tenaga Kesehatan
+INTEGRASI
+Klaim Manfaat Pelayanan Kesehatan Jaminan Kesehatan yang selanjutnya disebut Klaim
+adalah permintaan pembayaran biaya pelayanan kesehatan oleh Fasilitas Kesehatan
+kepada BPJS Kesehatan (BPJS-K)
+.
+Playbook Modul Klaim BPJS-K (untuk BPJS-K) dibuat sebagai panduan teknis untuk BPJS-K,
+Fasyankes, serta PUSJAK (aplikasi E-Klaim) dalam melakukan proses integrasi dan
+interoperabilitas di dalam SATUSEHAT Platform (SSP), khususnya informasi terkait
+pelayanan klaim. Playbook ini menjelaskan secara detail mengenai standar tahapan alur
+integrasi dan format pengiriman data, mulai dari:
+1. BPJS-K - Mengirimkan Data Kepesertaan ( Coverage )
+Informasi terkait pemetaan nilai, penjelasan tipe mandatoris, deskripsi dan format
+pengisian dari setiap elemen data/path di dalam resource Location (data
+sublokasi), dapat dilihat di sini.
+Dapat dilihat juga pada Postman SATUSEHAT, silakan klik di sini.
+Dokumentasi ReST API SATUSEHAT (Katalog ReST API SATUSEHAT) dapat dilihat di
+sini.
+Silahkan tonton video tutorial di sini untuk mendapatkan informasi tambahan
+terkait POST Location .
+
+CATATAN
+Proses pencarian SATUSEHAT ID dari tenaga kesehatan {practitioner-ihs-number} dapat
+dilakukan melalui FHIR API dengan metode GET.
+Penjelasan tipe mandatoris, deskripsi dan format pengisian dari setiap elemen
+data/path di dalam resource Practitioner dapat dilihat di sini.
+Dapat dilihat juga pada Postman SATUSEHAT, silakan klik di sini.
+Dokumentasi ReST API SATUSEHAT (Katalog ReST API SATUSEHAT) dapat dilihat di
+sini.
+Silahkan tonton video tutorial di sini untuk mendapatkan informasi tambahan
+terkait GET Practitioner .
+
+CATATAN
+[1]
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 5
+2. Fasyankes - Mendapatkan Data Kepesertaan
+3. Fasyankes - Mengirimkan Eligibilitas Peserta ( CoverageEligibilityRequest ,
+QuestionnaireResponse , dan CoverageEligibilityResponse )
+4. Fasyankes - Mendaftarkan Kunjungan ( Encounter )
+5. Fasyankes - Mengirimkan Data Akun ( Account )
+6. Fasyankes - Mengirimkan Data Klinis ( Observation , Condition , Procedure , dan semua
+resource terkait data klinis)
+7. Fasyankes - Mengirimkan Data Billing ( ChargeItem )
+8. Fasyankes - Mengirimkan Invoice ( Invoice )
+resource FHIR yang digunakan pada modul pelayanan Modul Pembiayaan Kesehatan -
+Klaim BPJS ini, yaitu:
+1. resource terkait pembiayaan, meliputi:
+a. Account
+b. ChargeItem
+c. Coverage
+d. CoverageEligibilityRequest
+e. CoverageEligibilityResponse
+f. Invoice
+g. QuestionnaireResponse
+2. resource terkait data kunjungan dan data medis sesuai modul pelayanan yang terkait,
+baik modul Resume Medis - Rawat Jalan, Pelayanan Instalasi Gawat Darurat (IGD),
+maupun Rawat Inap maupun Modul Use Case di SATUSEHAT.
+Pengiriman data pada Modul Pembiayaan Kesehatan - Klaim BPJS Kesehatan meliputi alur
+proses bisnis dan variabel disesuaikan dengan hasil Workshop Modul Klaim BPJS Kesehatan
+pada 2 – 3 Mei 2024, pertemuan pembahasan Petunjuk Teknis (JUKNIS) Integrasi Pengajuan
+Klaim FKRTL Antara Aplikasi E-Klaim (INACBG) Dengan Aplikasi V-Klaim pada tanggal 23
+September 2024, dan Petunjuk Teknis Aplikasi INA-CBG v5.
+Tahapan alur integrasi dan resource yang digunakan pada proses klaim BPJS dan
+SATUSEHAT dapat dilihat pada gambar di bawah ini.
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 6
+Gambar 3. Alur Data Integrasi Klaim BPJS-K
+Gambar 4. Alur Data Integrasi Klaim BPJS-K (Juknis Integrasi E-Klaim dan V-Klaim)
+Tahapan alur integrasi pada klaim BPJS-K yaitu ketika pasien melakukan kunjungan ke
+fasyankes baik Rawat Jalan, IGD, maupun Rawat Inap mengikuti alur pelayanan setiap
+pintu masuk. Namun, untuk tahapan klaim, terdapat tambahan yang perlu dikirimkan
+terlebih dahulu berkaitan dengan proses klaim ke BPJS Kesehatan, yaitu terkait dengan
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 7
+data kepesertaan. Data tersebut dapat dikirimkan oleh BPJS-K menggunakan resource
+Coverage . 
+Adapun, 
+fasyankes 
+dapat 
+melakukan 
+pencarian 
+kepesertaan 
+dengan
+menggunakan metode GET Coverage .
+Selanjutnya, fasyankes dapat mengirimkan permintaan eligibilitas peserta melalui resource
+CoverageEligibilityRequest beserta respon eligibilitas peserta menggunakan resource
+CoverageEligibilityResponse yang didapatkan dari V-Klaim. Respon eligibilitas berupa
+nomor Surat Eligibilitas Peserta (SEP) yang selanjutkan akan digunakan sebagai identifier
+yang dapat digunakan untuk melacak status pengajuan klaim. Melalui mekanisme
+webhook, fasyankes dapat mengetahui respon dari permintaan eligibilitas peserta.
+Langkah berikutnya, fasyankes dapat mengirimkan data kunjungan dan data medis terkait
+klaim dan data medis lainnya mengacu pada Modul Pelayanan baik Rawat Jalan, IGD,
+maupun Rawat Inap di SATUSEHAT dimana data tersebut menjadi dasar untuk verifikasi
+klaim oleh asuransi. Dalam hal untuk proses klaim terdapat data tambahan, yaitu
+fasyankes perlu mengirimkan data akun pasien yang mengandung informasi terkait
+dengan asuransi yang akan digunakan oleh pasien untuk membiayai biaya perawatan
+menggunakan resource Account . Dalam hal ini, Account perlu direferensikan ke Encounter
+sehingga fasyankes perlu PATCH Encounter dengan elemen account.
+Selanjutnya, ketika pasien telah diberikan tindakan layanan, pada klaim BPJS-K tidak perlu
+dikirimkan dan mendapatkan persetujuan terlebih dahulu. Hal ini yang membedakan
+dengan klaim ke asuransi swasta. Oleh karena itu, pengiriman data billing yang meliputi
+tarif tindakan dan layanan yang diberikan kepada pasien melalui resource ChargeItem
+dapat dilakukan setelah selesai tindakan dan layanan diberikan kepada pasien. Ketika
+pasien telah selesai menjalani perawatan (discharge) dari fasyankes nilai billing pasien
+perlu dicatatkan juga pada invoice menggunakan resource Invoice .
+Selanjutnya, fasyankes dapat melakukan pengajuan klaim ke BPJS-K menggunakna API
+Call ke aplikasi E-Klaim. Proses klaim ini mensyaratkan fasyankes untuk terintegrasi ke
+SATUSEHAT terlebih dahulu dikarenakan proses validasi RME ke SATUSEHAT akan digunakan
+untuk 
+memastikan 
+pengajuan 
+klaim 
+yang 
+di 
+input 
+di 
+aplikasi 
+E-Klaim 
+untuk
+mengkalkulasikan besaran klaim yang bisa dicairkan sebagai benefit dari kepesertaan
+dengan metode validasi menggunakan API berdasarkan Encounter ID . Selanjutnya, E-Klaim
+mengirimkan data klaim melalui resource Claim beserta data RME pasien terkait klaim
+dalam Bundle yang telah diberikan signature ke BPJS-K yang dapat digunakan oleh BPJS-K
+dalam mendukung proses verifikasi klaim.
+Selanjutnya, BPJS-K menerima permintaan pengajuan klaim dan dapat melakukan
+purifikasi dan verifikasi klaim. Hasil purifikasi dan verifikasi klaim dari BPJS-K dikirim
+menggunakan resource ClaimResponse . Setelah hasil purifikasi dikirimkan, fasyankes dapat
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 8
+mengetahui respon hasil purifikasi melalui mekanisme webhook. Berdasarkan hasil
+purifikasi pada respon klaim, fasyankes dapat menindaklanjuti hasil purifikasi dengan
+menggunakan NON FHIR PurificationDecision . Tahap berikutnya, BPJS-K mengirimkan hasil
+verifikasi melalui resource ClaimResponse . Apabila terdapat excess atau kelebihan yang
+perlu ditanggung oleh pasien, nilai excess disimpan pada elemen item.adjudication
+dengan category=copay. Melalui mekanisme webhook juga, fasyankes dapat mengetahui
+respon klaim yang telah dikirimkan oleh BPJS-K. Demikian gambaran umum alur integrasi
+klaim BPJS-K.
+Pengiriman data kunjungan dan data medis pasien merujuk pada modul pelayanan yang
+terkait, baik modul Resume Medis - Rawat Jalan, Pelayanan Instalasi Gawat Darurat (IGD),
+maupun Rawat Inap di SATUSEHAT. Pada playbook ini difokuskan pada data-data yang
+perlu dikirimkan oleh fasyankes, E-Klaim, dan BPJS-K terkait dengan proses klaim.
+Playbook Pembiayaan Kesehatan Klaim BPJS Kesehatan
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 9
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026
+
+
+PAGE 10
+Unduh
+1. Peraturan Badan Penyelenggara Jaminan Sosial Kesehatan Nomor 7 Tahun 2018 tentang Pengelolaan
+Administrasi Klaim Fasilitas Kesehatan dalam Penyelenggaraan Jaminan Kesehatan.
+Isi dari dokumentasi ini dikelola oleh tim dari Kementerian Kesehatan Republik Indonesia
+Pembiayaan Kesehatan Klaim BPJS
+Kesehatan
+Terakhir disunting pada 10 September 2026

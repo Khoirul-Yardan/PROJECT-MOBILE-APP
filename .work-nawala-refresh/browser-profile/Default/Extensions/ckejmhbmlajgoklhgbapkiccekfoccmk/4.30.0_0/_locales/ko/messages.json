@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> 안드로이드 전화"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> 애플 전화"
+   },
+   "button_feedback": {
+      "message": "리뷰 추가"
+   },
+   "button_message": {
+      "message": "메시지 보내기"
+   },
+   "close": {
+      "message": "닫기"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> 컴퓨터"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "기기 이름"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, 등."
+   },
+   "contact_title": {
+      "message": "찾고 있는 기기가 목록에 없나요? 알려주세요!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "이 탭에서 모바일 보기 활성화"
+   },
+   "copied": {
+      "message": "복사됨"
+   },
+   "custom_device_add": {
+      "message": "사용자 정의 기기 추가"
+   },
+   "custom_device_dpr": {
+      "message": "기기 픽셀 비율"
+   },
+   "custom_device_error_name": {
+      "message": "기기 이름은 필수입니다."
+   },
+   "custom_device_error_os": {
+      "message": "운영 체제는 필수입니다."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent는 필수입니다."
+   },
+   "custom_device_error_viewport": {
+      "message": "뷰포트의 너비와 높이는 10에서 4096 사이여야 합니다."
+   },
+   "custom_device_height": {
+      "message": "뷰포트 높이 (px)"
+   },
+   "custom_device_less": {
+      "message": "적은 설정"
+   },
+   "custom_device_more": {
+      "message": "더 많은 설정"
+   },
+   "custom_device_name": {
+      "message": "기기 이름"
+   },
+   "custom_device_network": {
+      "message": "네트워크"
+   },
+   "custom_device_os_name": {
+      "message": "운영 체제"
+   },
+   "custom_device_os_version": {
+      "message": "OS 버전"
+   },
+   "custom_device_submit": {
+      "message": "추가"
+   },
+   "custom_device_title": {
+      "message": "사용자 정의 기기 추가"
+   },
+   "custom_device_ua": {
+      "message": "User agent 문자열"
+   },
+   "custom_device_ua_custom": {
+      "message": "사용자 정의 user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "뷰포트 너비 (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "장치의 시각적 표현을 로드할 수 없습니다. 이는 광고 차단기 또는 회사의 보안 정책 때문일 수 있습니다. 시뮬레이터는 여전히 완전히 사용 가능하며, 목업만 표시되지 않습니다."
+   },
+   "device_mockup_blocked_title": {
+      "message": "장치 목업을 사용할 수 없음"
+   },
+   "device_variant_folded": {
+      "message": "접힘"
+   },
+   "device_variant_unfolded": {
+      "message": "펼침"
+   },
+   "dimensions": {
+      "message": "치수"
+   },
+   "error": {
+      "message": "오류"
+   },
+   "error_contact": {
+      "message": "문제가 지속되면 {문의해 주세요}."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - 100개 이상의 기기에서 사이트를 테스트하고 미리 볼 수 있는 무료 Chrome 확장 프로그램"
+   },
+   "extName": {
+      "message": "모바일 전화 시뮬레이터 - 반응형 사이트 테스트"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "응답하지 않기"
+   },
+   "feedback_company_type": {
+      "message": "귀하의 회사 유형은 무엇입니까?"
+   },
+   "feedback_company_type_agency": {
+      "message": "소기업 (10-49명)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "프리랜서"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "매우 큰 기업 / 그룹 (5000명 이상)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "마이크로 비즈니스 (1-9명)"
+   },
+   "feedback_company_type_pme": {
+      "message": "대기업 (250-4999명)"
+   },
+   "feedback_company_type_startup": {
+      "message": "중소기업 (50-249명)"
+   },
+   "feedback_error_required": {
+      "message": "모든 필드가 비어 있습니다 🤔"
+   },
+   "feedback_frequency": {
+      "message": "이 확장을 얼마나 자주 사용하십니까?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "가끔"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "주 여러 번"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "매일"
+   },
+   "feedback_frequency_rare": {
+      "message": "드물게"
+   },
+   "feedback_improvements": {
+      "message": "어떤 개선 사항을 보고 싶으신가요?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "아이디어, 불편함, 부족한 점..."
+   },
+   "feedback_profession": {
+      "message": "귀하의 직무 부서는 무엇입니까?"
+   },
+   "feedback_profession_designer": {
+      "message": "디자인"
+   },
+   "feedback_profession_developer": {
+      "message": "개발"
+   },
+   "feedback_profession_marketing": {
+      "message": "마케팅"
+   },
+   "feedback_profession_other": {
+      "message": "기타"
+   },
+   "feedback_profession_product": {
+      "message": "제품 관리"
+   },
+   "feedback_profession_qa": {
+      "message": "테스트 / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "영업"
+   },
+   "feedback_submit": {
+      "message": "보내기"
+   },
+   "feedback_submitted": {
+      "message": "피드백 감사합니다 🤗"
+   },
+   "feedback_title": {
+      "message": "Mobile FIRST를 더 유용하게 만드는 데 도움을 주세요 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "내 사이트 테스트, 고객 데모 등..."
+   },
+   "feedback_use_cases": {
+      "message": "Mobile FIRST를 사용하는 이유는 무엇입니까?"
+   },
+   "get_pro": {
+      "message": "PRO 버전 얻기"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "최신 업데이트"
+   },
+   "link": {
+      "message": "링크"
+   },
+   "logout_modale_button": {
+      "message": "로그인"
+   },
+   "logout_modale_message": {
+      "message": "이 기기는 더 이상 승인된 기기 목록에 포함되지 않습니다. 이 접근을 수동으로 제거한 경우, 다시 로그인해야 합니다."
+   },
+   "logout_modale_message2": {
+      "message": "보안상의 이유로 계정에서 자동으로 로그아웃되었습니다. 하지만 아래 버튼을 클릭하여 다시 로그인할 수 있습니다."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ 구독을 공유하고 싶으신가요? 다른 사람을 승인하려면 계정의 \"사용자\" 섹션에서 추가하세요."
+   },
+   "logout_modale_title": {
+      "message": "이 기기에서 자동으로 로그아웃되었습니다."
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "탭에 표시되는 기기"
+   },
+   "menu_add_window": {
+      "message": "창 추가"
+   },
+   "menu_change_device": {
+      "message": "기기 변경 또는 비교"
+   },
+   "menu_close_alone": {
+      "message": "시뮬레이터 비활성화"
+   },
+   "menu_close_window": {
+      "message": "이 창 닫기"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> 찾고 있는 기기가 목록에 없나요? 알려주세요!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;내 사용자 정의 기기"
+   },
+   "menu_custom_devices_banner": {
+      "message": "사용자 정의 기기를 추가하세요!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "비교 모드 비활성화"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "비교 모드 활성화"
+   },
+   "menu_extensions": {
+      "message": "다른 Chrome 확장 프로그램을 확인하세요"
+   },
+   "menu_faq_all": {
+      "message": "모든 자주 묻는 질문 보기"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "내 사이트가 시뮬레이터에 표시되고 있는지 어떻게 감지할 수 있나요?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "비공개 모드에서 시뮬레이터를 활성화하는 방법은?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "기기 프레임에 이미지를 어떻게 통합하나요?"
+   },
+   "menu_faq_scroll": {
+      "message": "시뮬레이터에서 스크롤할 수 없습니다"
+   },
+   "menu_faq_shortcut": {
+      "message": "키보드 단축키를 설정하는 방법은?"
+   },
+   "menu_faq_subscription": {
+      "message": "내 구독이 작동하지 않는 이유는?"
+   },
+   "menu_faq_title": {
+      "message": "자주 묻는 질문"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> 즐겨찾기"
+   },
+   "menu_filter_brand": {
+      "message": "브랜드"
+   },
+   "menu_filter_clear": {
+      "message": "지우기"
+   },
+   "menu_filter_no_result": {
+      "message": "이 필터에 맞는 장치가 없습니다."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "재설정"
+   },
+   "menu_filter_screen": {
+      "message": "화면"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "데스크톱"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "모바일"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "태블릿"
+   },
+   "menu_filter_selected": {
+      "message": "$1개 선택됨"
+   },
+   "menu_filter_year": {
+      "message": "연도"
+   },
+   "menu_info_device": {
+      "message": "이 기기의 사양 및 목업"
+   },
+   "menu_info_device_features": {
+      "message": "특성 (뷰포트 해상도 등)"
+   },
+   "menu_info_device_mockup": {
+      "message": "투명 PNG 무료 목업"
+   },
+   "menu_real_simulation_off": {
+      "message": "로컬 시뮬레이션으로 돌아가기"
+   },
+   "menu_real_simulation_on": {
+      "message": "실제 기기에서 시작"
+   },
+   "menu_report": {
+      "message": "버그 신고"
+   },
+   "menu_rotate": {
+      "message": "방향 변경"
+   },
+   "menu_screencast": {
+      "message": "화면 비디오 녹화"
+   },
+   "menu_screenshot": {
+      "message": "스크린샷 찍기"
+   },
+   "menu_search_placeholder": {
+      "message": "이름, 해상도, OS…"
+   },
+   "menu_search_title": {
+      "message": "검색"
+   },
+   "menu_send_improvement": {
+      "message": "개선 제안하기"
+   },
+   "menu_send_message": {
+      "message": "도움말 센터"
+   },
+   "menu_settings": {
+      "message": "설정"
+   },
+   "menu_share": {
+      "message": "동료나 친구와 공유하기"
+   },
+   "menu_vote_feature": {
+      "message": "원하는 기능에 투표하세요"
+   },
+   "menu_zoom": {
+      "message": "기기 확대"
+   },
+   "modale_bug_contact": {
+      "message": "버그가 있거나 개선 아이디어가 있습니까? {문의하기}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "더 많은 설정"
+   },
+   "new_comparison_feature_h1": {
+      "message": "지금 바로 여러 기기 비교의 새로운 기능을 확인하세요!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "동일한 창에서 여러 기기의 디스플레이를 동시에 비교하세요. 스크롤, 클릭, 키보드가 동기화됩니다."
+   },
+   "new_video_feature_h1": {
+      "message": "새로운 비디오 캡처 기능을 지금 바로 확인하세요!"
+   },
+   "new_video_feature_h2": {
+      "message": "더 나은 품질로 녹화하고, 새로운 옵션과 투명한 배경을 제공합니다"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>업데이트 v4.14.5\u003C/strong>스크린샷의 \u003Cstrong>해상도와 품질\u003C/strong>이 크게 향상되었습니다 \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>업데이트 v4.15.0\u003C/strong>스마트폰 및 태블릿에 대한 \u003Cstrong>터치 스크롤\u003C/strong> 활성화 \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>업데이트 v4.15.0\u003C/strong>스마트폰 및 태블릿에 대한 \u003Cstrong>터치 스크롤\u003C/strong> 활성화."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>업데이트 v4.15.5\u003C/strong>\u003Cul>\u003Cli>\u003Cstrong>로컬 파일\u003C/strong>에서 전체 페이지 스크린샷과 관련된 수정 사항.\u003C/li>\u003Cli>\u003Cstrong>iOS&nbsp;26\u003C/strong>에서 vh, dhv, lvh, svh 단위와 관련된 수정 사항.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>업데이트 v4.16.0\u003C/strong>사용자 정의 기기를 생성할 수 있는 기능 추가 \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>업데이트 v4.17.0\u003C/strong>여러 기기를 동시에 비교하는 기능 추가! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Mobile FIRST에 오신 것을 환영합니다 👋\u003C/strong>한 번의 클릭으로 전화, 태블릿 및 컴퓨터를 시뮬레이션하여 사이트를 간단히 테스트하고 시각화하세요.\u003Cbr>\u003Cbr>\u003Cstrong>메뉴는 오른쪽에 있습니다 ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "선택 사항"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "설치"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "이 확장 프로그램은 화면의 어떤 색상이든 캡처할 수 있게 해줍니다."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "컬러 피커"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "웹 페이지의 어떤 텍스트에서든 사용된 폰트를 클릭 한 번으로 식별합니다."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "폰트 파인더"
+   },
+   "other_extensions_h1": {
+      "message": "새로운 무료 확장 프로그램을 확인하세요"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> 특수"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "옵션 활성화"
+   },
+   "popup_activate_local_files_info": {
+      "message": "이 시뮬레이터는 기본적으로 로컬 파일(file:///)에서 활성화할 수 없지만 Chrome 설정에서 수동으로 옵션을 활성화할 수 있습니다."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "이 시뮬레이터는 로컬 파일(file:///)에서 기본적으로 활성화될 수 없지만, Firefox의 확장 설정에서 로컬 파일에 대한 액세스를 허용할 수 있습니다."
+   },
+   "popup_site_incompatible": {
+      "message": "이 브라우저의 네이티브 페이지에서는 시뮬레이터를 활성화할 수 없습니다. 다른 탭에서 시도하거나 사이트를 탐색한 후 다시 시도하세요."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "모든 비디오 설정"
+   },
+   "pro_modale_avantage_2": {
+      "message": "다중 장치 비교"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "연간 청구"
+   },
+   "pro_modale_button": {
+      "message": "구독하기"
+   },
+   "pro_modale_from": {
+      "message": "부터"
+   },
+   "pro_modale_h1": {
+      "message": "PRO가 되세요"
+   },
+   "pro_modale_h1_ads": {
+      "message": "광고 제거"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "비디오 캡처를 GIF 및 MP4 형식으로 변환"
+   },
+   "pro_modale_h1_devices": {
+      "message": "모든 기기 시뮬레이션"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "캡처 편집"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "두 개 이상의 기기를 동시에 비교하세요"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "클라우드에서 실제 기기로 사이트 테스트하기"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "모든 비디오 녹화 설정 잠금 해제"
+   },
+   "pro_modale_h1_settings": {
+      "message": "모든 설정 잠금 해제"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "무제한 비디오 녹화"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "무제한 스크린샷 찍기"
+   },
+   "pro_modale_h2": {
+      "message": "PRO가 되어 이 확장 프로그램의 개발을 적극적으로 지원하고 개발자를 지원하세요."
+   },
+   "pro_modale_link_1": {
+      "message": "또는"
+   },
+   "pro_modale_link_2": {
+      "message": "로그인"
+   },
+   "pro_modale_link_3": {
+      "message": "구독 계정으로"
+   },
+   "pro_modale_recurring_month": {
+      "message": "월"
+   },
+   "pro_modale_savings": {
+      "message": "절약"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "연간"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "월간"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "7일 무료 체험 후"
+   },
+   "pro_modale_trial_button": {
+      "message": "7일 무료 체험 시작하기"
+   },
+   "pro_modale_trial_h1": {
+      "message": "PRO 버전을 7일 동안 무료로 체험해보세요"
+   },
+   "pro_modale_trial_note": {
+      "message": "오늘 결제 없음 · 약정 없음, 언제든지 취소 가능"
+   },
+   "pro_modale_trial_then": {
+      "message": "그 후"
+   },
+   "pro_modale_trial_today": {
+      "message": "오늘"
+   },
+   "real_simulation_baseline": {
+      "message": "시뮬레이터에서 설계하고 Live device에서 마무리하세요"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "카드 추가"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "결제 확인에 실패했습니다. 금액이 청구되지 않았습니다."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "취소"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "결제가 취소되었습니다. 금액이 청구되지 않았습니다."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "신용카드"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "수정"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "닫기"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "계정의 통화로는 분 구매가 불가능합니다. 문의하세요."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "은행에서 결제가 거부되었습니다. 금액이 청구되지 않았습니다."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "PayPal에서 결제가 거부되었습니다. 금액이 청구되지 않았습니다."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "결제를 완료할 수 없습니다. 잠시 후 다시 시도하세요."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "결제가 이미 확인 중입니다. 완료하거나 몇 분 기다려 주세요."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "청구서 보기"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "각 구매에 대해 청구서가 발행됩니다."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "계정에 저장된 신용카드가 없습니다."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "분 구매는 활성 구독에만 가능합니다."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "$1 결제"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "PayPal로 $1 결제"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "결제 수단"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "결제가 처리 중입니다: 확인되면 분이 추가됩니다."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "다시 시도"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "은행에서 새 탭에서 결제를 확인하도록 요청할 수 있습니다."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "소계 (세금 별도)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 분이 계정에 추가되었습니다."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "세금 ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "계정의 분은 관리자가 관리합니다. 충전을 위해 관리자에게 문의하세요:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "계정의 분은 관리자가 관리합니다. 충전을 위해 관리자에게 문의하세요."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "$1 분 구매"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "합계 (세금 포함)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "분당 $1"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "결제 카드 수정"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "구독 없이 $1개월 동안 유효"
+   },
+   "real_simulation_contact": {
+      "message": "연락처"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "추가 분을 얻으려면 팀 관리자에게 문의하세요."
+   },
+   "real_simulation_contact_us": {
+      "message": "문의하기"
+   },
+   "real_simulation_continue_tests": {
+      "message": "테스트 계속하기"
+   },
+   "real_simulation_device_compatible": {
+      "message": "호환되는 Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "이 기기는 실제 시뮬레이션에서 사용할 수 없습니다."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "호환 가능한 기기 보기"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "시뮬레이터의 $1 기기는 실제 시뮬레이션에서 실행할 수 있습니다. 나머지는 로컬 시뮬레이션에서 사용할 수 있습니다."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "호환 가능한 기기"
+   },
+   "real_simulation_disabled": {
+      "message": "실제 기기 시뮬레이션이 일시적으로 비활성화되었습니다. 가능한 한 빨리 복구하기 위해 작업 중이니 나중에 다시 시도하세요."
+   },
+   "real_simulation_error": {
+      "message": "실제 기기에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요."
+   },
+   "real_simulation_geolocation": {
+      "message": "위치"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "실제 기기 세션이 $1 비활성 상태 후 종료되었습니다."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "비활성 상태 시 자동 종료"
+   },
+   "real_simulation_language": {
+      "message": "언어"
+   },
+   "real_simulation_learn_more": {
+      "message": "자세히 알아보기"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "이전 유료 플랜에는 실제 기기 시뮬레이션이 포함되어 있지 않습니다. 이 기능을 사용하려면 새로운 플랜 중 하나로 전환하세요."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "새로운 플랜으로 전환"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "내 구독 업그레이드"
+   },
+   "real_simulation_local_help": {
+      "message": "터널을 만드는 방법?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "로컬 주소가 아닌 공개 주소를 입력하세요."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "이 사이트는 로컬 서버에서 실행 중입니다: 시작 시, 터널(cloudflared, ngrok…)을 통해 인터넷에 노출하라는 메시지가 표시됩니다."
+   },
+   "real_simulation_local_start": {
+      "message": "이 터널을 통해 시작"
+   },
+   "real_simulation_local_text": {
+      "message": "아래 명령어와 같은 터널을 사용하여 노출한 후, 얻은 공개 주소를 붙여넣으세요."
+   },
+   "real_simulation_local_title": {
+      "message": "이 사이트는 실제 기기가 접근할 수 없는 로컬 서버에서 실행 중입니다."
+   },
+   "real_simulation_local_url": {
+      "message": "실제 시뮬레이션은 http(s) 웹 페이지가 필요합니다. 로컬 파일에서는 작동하지 않습니다."
+   },
+   "real_simulation_location_apply": {
+      "message": "위치 적용"
+   },
+   "real_simulation_location_cancel": {
+      "message": "취소"
+   },
+   "real_simulation_location_change": {
+      "message": "GPS 위치 변경"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "좌표로 이동"
+   },
+   "real_simulation_location_custom": {
+      "message": "사용자 정의 위치"
+   },
+   "real_simulation_location_default": {
+      "message": "파리"
+   },
+   "real_simulation_location_hint": {
+      "message": "핀을 클릭하거나 드래그하세요"
+   },
+   "real_simulation_location_latitude": {
+      "message": "위도"
+   },
+   "real_simulation_location_longitude": {
+      "message": "경도"
+   },
+   "real_simulation_location_no_result": {
+      "message": "장소를 찾을 수 없습니다."
+   },
+   "real_simulation_location_recenter": {
+      "message": "지점으로 다시 중심 맞추기"
+   },
+   "real_simulation_location_recents": {
+      "message": "최근"
+   },
+   "real_simulation_location_resolving": {
+      "message": "위치 식별 중…"
+   },
+   "real_simulation_location_results": {
+      "message": "결과"
+   },
+   "real_simulation_location_search": {
+      "message": "주소, 도시 또는 좌표"
+   },
+   "real_simulation_location_search_error": {
+      "message": "현재 검색을 사용할 수 없습니다. 지도의 핀을 놓을 수 있습니다."
+   },
+   "real_simulation_location_selected": {
+      "message": "선택된 지점"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS 위치"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "확대"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "축소"
+   },
+   "real_simulation_login_required": {
+      "message": "실제 기기에서 사이트를 시작하려면 Mobile FIRST 계정에 로그인하세요."
+   },
+   "real_simulation_max_duration": {
+      "message": "실제 기기 세션이 최대 지속 시간에 도달했습니다. 테스트를 계속하려면 새로 시작하세요."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "월 10분 Live Device"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "Starter부터 포함"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ 모든 PRO 기능"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(기기, 설정,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "목록 보기"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "최신 iPhone부터 가장 널리 사용되는 Android까지."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 기기가 몇 초 만에 준비됩니다."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "네이티브 폼 필드, 시스템 키보드 및 사용자 지정 GPS 위치."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "진정한 모바일 OS의 모든 기능"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit 및 Chrome Android 네이티브로, 표시 문제를 식별합니다."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "진짜 렌더링 엔진."
+   },
+   "real_simulation_modale_from": {
+      "message": "부터"
+   },
+   "real_simulation_modale_h1": {
+      "message": "시뮬레이터에서 설계하고 실제 환경에서 마무리하세요"
+   },
+   "real_simulation_modale_h2": {
+      "message": "시뮬레이터는 모든 화면 형식에서 빠르게 설계하고 반복하는 데 이상적인 도구로 남아 있습니다.\u003Cbr>확인할 때, Live device는 클라우드에 호스팅된 iOS 또는 Android 장치와 함께 귀하의 탭에서 직접 제어할 수 있습니다."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "실시간"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "로그인"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "이미 구독하셨나요?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "다른 플랜 보기"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ 월"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 분\u003C/strong> / 월이 \u003Cstrong>$2\u003C/strong> 플랜에 포함됩니다."
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "플랜 보기"
+   },
+   "real_simulation_more_minutes": {
+      "message": "더 많은 분이 필요하신가요?"
+   },
+   "real_simulation_or": {
+      "message": "또는"
+   },
+   "real_simulation_os_version": {
+      "message": "버전 $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "결제 업데이트"
+   },
+   "real_simulation_past_due_note": {
+      "message": "구독의 마지막 결제가 실패했습니다. 실제 기기 시뮬레이션 시간을 복원하려면 결제 수단을 업데이트하세요."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "팀 구독의 마지막 결제가 실패했습니다. 관리자가 결제를 정상화하면 실제 기기 시뮬레이션 시간이 복원됩니다."
+   },
+   "real_simulation_past_due_title": {
+      "message": "결제 대기 중"
+   },
+   "real_simulation_pro_only": {
+      "message": "실제 기기 시뮬레이션은 유료 플랜에서만 사용할 수 있습니다."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "사용 가능한 $1 분을 모두 사용했습니다."
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "이번 달 실제 기기 사용 시간을 모두 소진했습니다. 로컬 시뮬레이션은 계속 사용할 수 있습니다."
+   },
+   "real_simulation_quota_reset": {
+      "message": "사용 제한은 \u003Cstrong>$1\u003C/strong>에 재설정됩니다."
+   },
+   "real_simulation_remaining": {
+      "message": "이번 달 남은 시간: $1분"
+   },
+   "real_simulation_retry": {
+      "message": "다시 시도"
+   },
+   "real_simulation_session_ended": {
+      "message": "비활성 상태 후 실제 기기 세션이 종료되었습니다."
+   },
+   "real_simulation_session_revoked": {
+      "message": "여러 위치에서 동시에 열려 있어 실제 기기 세션이 중단되었습니다."
+   },
+   "real_simulation_start": {
+      "message": "클라우드 시뮬레이터 시작"
+   },
+   "real_simulation_starting": {
+      "message": "실제 기기에 연결 중…"
+   },
+   "real_simulation_title": {
+      "message": "Live device 시뮬레이션"
+   },
+   "real_simulation_trial_note": {
+      "message": "실제 기기 시뮬레이션은 시험 기간 동안 사용할 수 없습니다. 구독 시작 시 분이 제공됩니다."
+   },
+   "real_simulation_trial_title": {
+      "message": "시험 기간 동안 포함되지 않음"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "복사"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare 문서"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "이해했습니다"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "다운로드"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare의 Quick Tunnels는 등록이 필요하지 않습니다. 주소는 매번 실행 시 변경되며 테스트에만 사용되고, 프로덕션에는 사용되지 않습니다."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "무료 및 계정 불필요."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Debian / Ubuntu (x86_64) 명령어. 다른 배포판:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "실제 기기는 클라우드에서 실행됩니다: 기기는 귀하의 컴퓨터를 볼 수 없습니다. 터널은 테스트 동안 로컬 서버에 임시 공개 주소를 제공합니다."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "실제 기기에서 로컬 사이트 테스트하기"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "페이지가 차단되면 터널 주소를 허용하세요"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "개발 서버는 알 수 없는 호스트 이름을 거부합니다. Vite에서는 vite.config에 추가하고, webpack-dev-server에서는 allowedHosts: 'all'을 사용하세요."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "cloudflared 설치"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "터미널에 터널 주소 복사"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "몇 초 후, \"\u003Cem>Your quick Tunnel has been created!\u003C/em>\"라는 프레임이 나타납니다. 포함된 주소를 \u003Cstrong>https://…trycloudflare.com\u003C/strong> 형식으로 복사하여 기기의 필드에 붙여넣으세요."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "로컬 서버로 터널 실행"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "주소는 생성 후 최대 1분까지 응답할 수 있습니다: 기기가 오류를 표시하면 기다렸다가 다시 시도하세요."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "주변의 많은 \u003Ccode>INF\u003C/code> 라인은 정상입니다: 기술 정보이며 무시해도 됩니다."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "테스트 동안 터미널을 열어두세요: 터널은 닫거나 \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>를 누르면 중지됩니다. 매번 실행 시 새로운 주소가 생성됩니다."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "업그레이드"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$2 대신 분당 $1"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /월"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 분/월"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "매월 분 갱신"
+   },
+   "real_simulation_usage": {
+      "message": "사용량"
+   },
+   "real_simulation_usage_detail": {
+      "message": "$3 플랜의 $2 분 중 $1 분을 사용했습니다."
+   },
+   "real_simulation_usage_error": {
+      "message": "사용량을 가져올 수 없습니다."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "이 확장을 어떻게 평가하시겠습니까?"
+   },
+   "review_note_feedback": {
+      "message": "피드백 감사합니다. 이 확장을 개선할 수 있도록 메시지를 보내주세요."
+   },
+   "review_note_store": {
+      "message": "귀하의 피드백에 감사드리며, 확장 프로그램 페이지에 평가를 추가해 주시면 매우 감사하겠습니다 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "카메라 접근 권한이 거부되었습니다."
+   },
+   "screencast_camera_resize": {
+      "message": "드래그하여 크기 조정"
+   },
+   "screencast_error": {
+      "message": "녹화 중 오류가 발생했습니다. 해결 방법은 {여기를 클릭}하세요."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Chrome 버전이 이 기능을 지원하기에 너무 오래되었습니다. Chrome을 94.0 이상으로 업데이트하세요."
+   },
+   "screencast_firefox_select_tab": {
+      "message": "올바르게 프레임을 맞추려면 현재 창(전체 화면이 아닌)을 공유하세요."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "하루에 {n}개의 비디오 제한에 도달했습니다."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "마이크 접근 권한이 거부되었습니다."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "무료 버전에서는 비디오 녹화가 5분으로 제한됩니다."
+   },
+   "screencast_modale_converting": {
+      "message": "변환 중… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "어디서나 호환 가능하지만 품질이 낮음 (옵션 활성화 시 투명도 포함)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "PowerPoint와의 더 나은 호환성, 투명도 없음"
+   },
+   "screencast_modale_download_webm": {
+      "message": "기본 WEBM 형식으로 다운로드 (옵션 활성화 시 투명도 포함)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "GIF의 최대 길이는 60초입니다. 그 이상은 파일이 너무 커질 것입니다."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "팁: 훨씬 더 빠르게 MP4로 변환하려면 녹화하기 전에 '투명 배경' 옵션을 비활성화하세요."
+   },
+   "screencast_modale_resolution": {
+      "message": "해상도"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "사용자 정의 (px 단위의 너비)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "원본"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "이 비디오는 공유하기에 너무 큽니다 (최대 200MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "고객이나 팀을 위한 이 비디오의 링크를 생성하세요"
+   },
+   "screencast_modale_share_login": {
+      "message": "고객이나 팀을 위한 이 비디오의 링크를 생성하세요. 무료 Mobile FIRST 계정만 있으면 됩니다."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "공유할 수 있도록 편집 버튼으로 줄이세요."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "업로드 중… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "적용"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "취소"
+   },
+   "screencast_modale_trim_help": {
+      "message": "내보내기 전에 비디오의 시작 또는 끝을 잘라내세요"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "자르기… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "비디오 품질은 비트레이트, fps 및 녹화 해상도에 영향을 미칩니다. 품질이 높을수록 파일 크기가 커집니다."
+   },
+   "screencast_start_recording": {
+      "message": "녹화 시작"
+   },
+   "screencast_tooltip_device": {
+      "message": "기기만 비디오 캡처"
+   },
+   "screencast_tooltip_tab": {
+      "message": "기기와 함께 탭 비디오 캡처"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "캡처 생성"
+   },
+   "screenshot_editor_arrow": {
+      "message": "화살표 그리기"
+   },
+   "screenshot_editor_blur": {
+      "message": "영역 흐리기"
+   },
+   "screenshot_editor_bold": {
+      "message": "굵게"
+   },
+   "screenshot_editor_clear": {
+      "message": "모두 지우기"
+   },
+   "screenshot_editor_close": {
+      "message": "편집기 닫기"
+   },
+   "screenshot_editor_color": {
+      "message": "선 색상"
+   },
+   "screenshot_editor_crop": {
+      "message": "자르기"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "적용"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "자르기 취소"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "프레임 재설정"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "사용자 정의 색상"
+   },
+   "screenshot_editor_delete": {
+      "message": "삭제"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "복제"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "원 그리기"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "채우기 없음"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "부드러운 채우기"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "단색 채우기"
+   },
+   "screenshot_editor_font_size": {
+      "message": "텍스트 크기"
+   },
+   "screenshot_editor_hide": {
+      "message": "숨기기"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "형광펜"
+   },
+   "screenshot_editor_intensity": {
+      "message": "흐림 강도"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "화살표"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "흐림 영역"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "타원"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "형광펜"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "선"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "자유 그리기"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "사각형"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "번호 매기기"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "텍스트"
+   },
+   "screenshot_editor_layers": {
+      "message": "레이어"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "현재 레이어가 없습니다. 이미지를 그려 추가하세요."
+   },
+   "screenshot_editor_line": {
+      "message": "선 그리기"
+   },
+   "screenshot_editor_lock": {
+      "message": "잠금"
+   },
+   "screenshot_editor_pen": {
+      "message": "자유 그리기"
+   },
+   "screenshot_editor_rect": {
+      "message": "사각형 그리기"
+   },
+   "screenshot_editor_redo": {
+      "message": "다시 실행"
+   },
+   "screenshot_editor_select": {
+      "message": "선택 및 이동"
+   },
+   "screenshot_editor_shadow": {
+      "message": "그림자"
+   },
+   "screenshot_editor_show": {
+      "message": "표시"
+   },
+   "screenshot_editor_size": {
+      "message": "크기"
+   },
+   "screenshot_editor_step": {
+      "message": "번호 매기기"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "선 두께"
+   },
+   "screenshot_editor_text": {
+      "message": "텍스트 추가"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "배경 텍스트"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "윤곽선 텍스트"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "일반 텍스트"
+   },
+   "screenshot_editor_undo": {
+      "message": "마지막 작업 취소"
+   },
+   "screenshot_editor_unlock": {
+      "message": "잠금 해제"
+   },
+   "screenshot_menu_1": {
+      "message": "기기와 함께 캡처"
+   },
+   "screenshot_menu_2": {
+      "message": "사이트만 캡처"
+   },
+   "screenshot_menu_3": {
+      "message": "전체 페이지 캡처"
+   },
+   "screenshot_menu_4": {
+      "message": "전체 탭 캡처"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "하루 {n}개의 캡처 제한에 도달했습니다."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "페이지 끝 전에 중지"
+   },
+   "screenshot_modale_annotate": {
+      "message": "주석 달기"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "내보내기 전에 화살표, 텍스트 및 도형을 추가하세요"
+   },
+   "screenshot_modale_copy": {
+      "message": "클립보드에 이미지 복사"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "이미지 복사"
+   },
+   "screenshot_modale_download": {
+      "message": "{format} 다운로드"
+   },
+   "screenshot_modale_download_png": {
+      "message": "PNG 형식으로 다운로드 (압축 없음)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "거의 모든 곳에서 호환 가능하고 최적화된 압축을 제공하는 WEBP 형식으로 다운로드 (추천)"
+   },
+   "screenshot_modale_edit": {
+      "message": "캡처 편집"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "편집"
+   },
+   "screenshot_modale_export": {
+      "message": "내보내기"
+   },
+   "screenshot_modale_format": {
+      "message": "형식"
+   },
+   "screenshot_modale_help": {
+      "message": "이미지를 큰 형식으로 저장하려면 이미지 위에서 마우스 오른쪽 버튼을 클릭한 후 \"이미지 복사\" 또는 \"저장\"을 선택하세요."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "편집기 열기"
+   },
+   "screenshot_modale_share": {
+      "message": "공유"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "이미 계정이 있습니까?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "링크 복사"
+   },
+   "screenshot_modale_share_create": {
+      "message": "공유 링크 생성"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1일"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n}일"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "이 캡처는 공유하기에 너무 큽니다 (최대 15MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "캡처를 공유하려면 Mobile FIRST 계정에 로그인하세요."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "이 옵션은 PRO 구독자에게만 제공됩니다."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "무료 버전의 활성 링크 50개 제한에 도달했습니다. 링크가 만료되기를 기다리거나 PRO 버전으로 업그레이드하세요."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "만료"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "이 링크는 {date}에 만료됩니다."
+   },
+   "screenshot_modale_share_help": {
+      "message": "고객이나 팀을 위한 이 캡처의 링크를 생성하세요"
+   },
+   "screenshot_modale_share_login": {
+      "message": "고객이나 팀을 위한 이 캡처의 링크를 생성하세요. 무료 Mobile FIRST 계정만 있으면 됩니다."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "내 공유 링크 보기"
+   },
+   "screenshot_modale_share_never": {
+      "message": "절대"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "이 링크는 절대 만료되지 않습니다."
+   },
+   "screenshot_modale_share_new": {
+      "message": "다른 링크 생성"
+   },
+   "screenshot_modale_share_password": {
+      "message": "비밀번호로 보호"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "비밀번호"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "이 링크 삭제"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "{team} 팀만 볼 수 있음"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "귀하의 팀만 볼 수 있음"
+   },
+   "screenshot_modale_title": {
+      "message": "스크린샷"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "캡처가 다운로드되었습니다"
+   },
+   "screenshot_toast_open": {
+      "message": "열기"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "컨텍스트"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "일부 기술적 제한으로 인해 스크린샷을 찍을 때 이 오류 메시지를 받을 수 있습니다."
+   },
+   "screenshot_workaround_solution": {
+      "message": "해결 방법"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "이 경우 캡처를 시작하려면 페이지의 아무 곳이나 마우스 오른쪽 버튼을 클릭하고 \"모바일 시뮬레이터\"를 선택한 다음 \"📷 스크린샷 찍기\"를 선택하세요."
+   },
+   "screenshot_workaround_title": {
+      "message": "스크린샷 해결 방법"
+   },
+   "see_less": {
+      "message": "간략히 보기"
+   },
+   "see_more": {
+      "message": "더 보기"
+   },
+   "select": {
+      "message": "선택..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "PRO 버전을 잠금 해제하려면 가입하거나 이미 계정이 있는 경우 로그인하세요."
+   },
+   "settings_account_cta_title": {
+      "message": "계정에 액세스"
+   },
+   "settings_account_greeting": {
+      "message": "안녕하세요 $1,"
+   },
+   "settings_background_image": {
+      "message": "배경 이미지"
+   },
+   "settings_background_image_choose": {
+      "message": "이미지 선택"
+   },
+   "settings_background_image_empty": {
+      "message": "이미지 없음"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "이미지를 불러올 수 없습니다"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "이미지가 너무 큽니다"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "이미지 파일이 아닙니다"
+   },
+   "settings_background_image_layout": {
+      "message": "레이아웃"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "왼쪽 아래"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "오른쪽 아래"
+   },
+   "settings_background_image_layout_center": {
+      "message": "가운데"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "맞추기"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "채우기"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "바둑판식"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "늘이기"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "왼쪽 위"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "오른쪽 위"
+   },
+   "settings_background_image_remove": {
+      "message": "삭제"
+   },
+   "settings_background_image_replace": {
+      "message": "바꾸기"
+   },
+   "settings_background_image_size": {
+      "message": "크기"
+   },
+   "settings_batterie_level": {
+      "message": "기기 헤더의 배터리 수준 (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "시뮬레이터에서 Service Worker 비활성화"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker는 시뮬레이터를 거치지 않고 자체 캐시에서 페이지를 제공할 수 있습니다. 이 경우 사이트가 데스크톱 버전으로 표시되거나, 잘못된 언어로 표시되거나, 아예 표시되지 않을 수 있습니다. 사이트가 작동하는 데 Service Worker가 필요한 경우에만 선택을 해제하세요."
+   },
+   "settings_camera": {
+      "message": "카메라"
+   },
+   "settings_change_analytics": {
+      "message": "100% 익명 및 비개인적인 사용 데이터를 공유하여 개발자가 확장을 개선할 수 있도록 돕습니다."
+   },
+   "settings_change_background": {
+      "message": "배경색 변경"
+   },
+   "settings_change_cursor": {
+      "message": "터치 스크롤 및 모바일 커서 표시"
+   },
+   "settings_countdown": {
+      "message": "카운트다운 (초)"
+   },
+   "settings_default_device": {
+      "message": "활성화 시 기본 단말기"
+   },
+   "settings_default_device_placeholder": {
+      "message": "기기 선택"
+   },
+   "settings_device_default_url": {
+      "message": "기기에 표시된 URL 수정"
+   },
+   "settings_device_forced_time": {
+      "message": "장치에 표시된 시간 강제 설정"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "현재 시간으로 복귀"
+   },
+   "settings_device_hide": {
+      "message": "장치 프레임 표시"
+   },
+   "settings_device_language": {
+      "message": "기기 언어"
+   },
+   "settings_device_language_default": {
+      "message": "브라우저 언어"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Live device 세션 중에는 디스플레이 사용자 정의 설정이 활성화되지 않습니다."
+   },
+   "settings_fullscreen": {
+      "message": "기기에서 전체 화면 사이트"
+   },
+   "settings_h2_advanced": {
+      "message": "고급 설정"
+   },
+   "settings_h2_customization": {
+      "message": "맞춤 설정"
+   },
+   "settings_h2_device": {
+      "message": "장치"
+   },
+   "settings_h2_display": {
+      "message": "전체 디스플레이"
+   },
+   "settings_h2_global": {
+      "message": "일반"
+   },
+   "settings_h2_multiwindow": {
+      "message": "다중 창 모드"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "장치의 브라우저 인터페이스 숨기기 (주소 표시줄 등)"
+   },
+   "settings_hide_keyboard": {
+      "message": "입력 시 키보드 나타남 시뮬레이션"
+   },
+   "settings_login_button": {
+      "message": "로그인"
+   },
+   "settings_microphone": {
+      "message": "마이크"
+   },
+   "settings_nav_account": {
+      "message": "계정"
+   },
+   "settings_nav_advanced": {
+      "message": "고급"
+   },
+   "settings_nav_appearance": {
+      "message": "외관"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "장치"
+   },
+   "settings_nav_screencasts": {
+      "message": "비디오 녹화"
+   },
+   "settings_nav_screenshots": {
+      "message": "스크린샷"
+   },
+   "settings_network_name": {
+      "message": "모바일 네트워크 이름"
+   },
+   "settings_network_name_disabled": {
+      "message": "먼저 상태 표시줄 아이콘에서 '네트워크 + 네트워크 이름 + 배터리' 표시를 선택하세요."
+   },
+   "settings_os_display": {
+      "message": "OS 디스플레이"
+   },
+   "settings_os_display_full_desc": {
+      "message": "OS 상태 표시줄과 브라우저(주소 표시줄)를 표시합니다."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "브라우저를 숨기지만 OS 상태 표시줄은 유지합니다."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "OS 상태 표시줄과 브라우저를 숨깁니다."
+   },
+   "settings_presenter_mode": {
+      "message": "프레젠테이션 모드 (오른쪽 메뉴는 마우스 오버 시에만 표시)"
+   },
+   "settings_pro_account": {
+      "message": "내 구독 관리"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "귀하의 구독은 다음 날짜에 종료됩니다"
+   },
+   "settings_pro_account_past_due": {
+      "message": "구독 갱신에 실패했습니다. PRO 버전을 유지하려면 결제 정보를 업데이트하세요."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "내 구독 재활성화"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "PWA를 자동으로 감지하고 모바일 애플리케이션으로 표시합니다."
+   },
+   "settings_recording_click_animation": {
+      "message": "녹화 중 클릭할 때마다 애니메이션 표시"
+   },
+   "settings_recording_tab_audio": {
+      "message": "비디오에 사이트의 소리 포함"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "캡처를 컴퓨터에 자동 다운로드"
+   },
+   "settings_screenshot_default_format": {
+      "message": "기본 형식"
+   },
+   "settings_scrollbar_show": {
+      "message": "기기에서 기본 스크롤바 표시"
+   },
+   "settings_shortcuts": {
+      "message": "키보드 단축키 설정"
+   },
+   "settings_signup_button": {
+      "message": "가입하기"
+   },
+   "settings_status_bar": {
+      "message": "상태 표시줄 아이콘"
+   },
+   "settings_status_bar_airplane": {
+      "message": "비행기 모드 및 배터리"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "모바일 네트워크, 5G 및 배터리"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "모바일 네트워크, Wi-Fi 및 배터리"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi 및 배터리"
+   },
+   "settings_subscribe": {
+      "message": "PRO 버전 잠금 해제"
+   },
+   "settings_subscribe_button": {
+      "message": "구독하기"
+   },
+   "settings_sync_events": {
+      "message": "창 간 이벤트 동기화 (클릭, 스크롤 등)"
+   },
+   "settings_theme": {
+      "message": "테마"
+   },
+   "settings_theme_auto": {
+      "message": "자동"
+   },
+   "settings_theme_dark": {
+      "message": "어두움"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "배경이 활성화되면 테마가 배경 색상에 맞춰 자동으로 조정됩니다."
+   },
+   "settings_theme_light": {
+      "message": "밝음"
+   },
+   "settings_title": {
+      "message": "설정"
+   },
+   "settings_transparent_background": {
+      "message": "투명 배경"
+   },
+   "settings_transparent_background_info": {
+      "message": "이 옵션은 더 많은 계산을 필요로 하며, 따라서 컴퓨터에 따라 표시가 느려질 수 있습니다 (WEBM 및 GIF 형식과만 호환 가능)"
+   },
+   "settings_video_quality": {
+      "message": "비디오 품질"
+   },
+   "settings_video_quality_high": {
+      "message": "최상"
+   },
+   "settings_video_quality_low": {
+      "message": "중간"
+   },
+   "settings_video_quality_medium": {
+      "message": "좋음"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "이 모바일 시뮬레이터가 유용한가요?"
+   },
+   "sharing_h2": {
+      "message": "그렇다면 동료나 친구와 공유하세요"
+   },
+   "sharing_review_1": {
+      "message": "그리고 시간이 있다면"
+   },
+   "sharing_review_2": {
+      "message": "리뷰를 추가하세요"
+   },
+   "sharing_review_3": {
+      "message": "그럼 정말 기쁠 것입니다! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "리뷰 추가하기"
+   },
+   "sharing_txt": {
+      "message": "모바일 및 태블릿에서 사이트를 테스트하기 위한 시뮬레이터"
+   },
+   "shortcut_real_simulation": {
+      "message": "실제 기기에서 시뮬레이션 시작 / 중지"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "이것은 단지 이미지입니다. 자신의 키보드를 사용하세요."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1은(는) 다른 페이지 내에서 페이지 표시를 허용하지 않습니다: 사이트는 Firefox에서 시뮬레이션될 수 없습니다."
+   },
+   "simulator_header_info": {
+      "message": "이것은 단지 이미지입니다. URL을 변경하려면 위의 Chrome 필드를 사용하세요."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> 태블릿"
+   },
+   "try_it": {
+      "message": "지금 시도하기"
+   },
+   "update_4_14_5_description": {
+      "message": "스크린샷의 해상도와 품질이 크게 향상되었습니다."
+   },
+   "update_4_14_5_title": {
+      "message": "더 선명한 캡처"
+   },
+   "update_4_15_0_description": {
+      "message": "스마트폰 및 태블릿에서 터치 스크롤 활성화."
+   },
+   "update_4_15_0_title": {
+      "message": "터치 스크롤"
+   },
+   "update_4_15_5_description": {
+      "message": "로컬 파일에서 전체 페이지 캡처 및 iOS 26의 디스플레이 단위 수정(vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "수정 사항"
+   },
+   "update_4_16_0_description": {
+      "message": "이제 특정 크기의 기기를 추가할 수 있습니다."
+   },
+   "update_4_16_0_title": {
+      "message": "맞춤형 기기"
+   },
+   "update_4_17_0_description": {
+      "message": "여러 기기를 동시에 나란히 비교하세요. 클릭, 스크롤 및 키보드가 동기화됩니다."
+   },
+   "update_4_17_0_title": {
+      "message": "기기 비교"
+   },
+   "update_4_19_0_description": {
+      "message": "3개의 Google Pixel 10 모델, Motorola Razr 70 Ultra, Infinix Hot 70 및 Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6개의 새로운 Android 기기"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max 및 접이식 iPhone Duo, 접힌 버전과 펼쳐진 버전."
+   },
+   "update_4_21_0_title": {
+      "message": "4개의 새로운 아이폰"
+   },
+   "update_4_22_0_description": {
+      "message": "클라우드에 호스팅된 iOS 또는 Android 기기에서 사이트를 실행하고 탭에서 직접 제어하세요."
+   },
+   "update_4_22_0_title": {
+      "message": "Live device를 발견하세요"
+   },
+   "update_4_23_0_description": {
+      "message": "설정에서 원하는 이미지로 시뮬레이터 배경을 꾸며 보세요."
+   },
+   "update_4_23_0_title": {
+      "message": "배경 이미지"
+   },
+   "update_4_24_0_description": {
+      "message": "새로운 기기: Google Pixel 11 Pro 및 Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (접힌 상태 및 펼친 상태), HP OmniBook 5 14\", Dell E2222H 22\" 모니터 및 Samsung The Frame 65\" TV.\n\n이제 무료: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 및 S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8개의 새로운 기기 및 8개의 무료 기기"
+   },
+   "update_4_25_0_description": {
+      "message": "캡처 편집기가 이제 무료입니다: 내보내기 전에 화살표, 텍스트 및 도형으로 캡처에 주석을 달 수 있습니다. 이제 클릭 한 번으로 캡처를 공유할 수도 있습니다."
+   },
+   "update_4_25_0_title": {
+      "message": "새로운 캡처 편집기 및 공유 링크"
+   },
+   "update_4_26_0_description": {
+      "message": "편집기에서 직접 캡처를 자르세요. 컴퓨터는 이제 자체 카테고리를 가지며 Mac은 macOS 27의 Safari 바를 표시합니다.\n\n새로운 기기: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" 및 iPad A16 11\".\n\n이제 무료: Dell Latitude 3420 14\" 및 Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "스크린샷 자르기 및 9개의 새로운 기기"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15에서 18은 iOS 27을 표시하고 17개의 Android 기기는 Android 17을 표시하며, 새로운 상태 표시줄이 포함되어 있습니다. 모든 iPad는 이제 iPadOS 27의 Safari 바를 표시합니다.\n\n설정 > 장치 > 사용자 지정(PRO)에서 상태 표시줄 아이콘과 모바일 네트워크 이름(5G, LTE, 4G 등)을 선택하세요."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 및 상태 표시줄 사용자 지정"
+   },
+   "update_4_28_0_description": {
+      "message": "기기 메뉴에 OS, 브랜드, 연도 및 화면 크기로 필터링할 수 있는 새로운 검색 필드가 추가되었습니다.\n\niOS 27 키보드는 필드 유형(이메일, 번호, URL 등)에 맞게 조정됩니다. 비디오 녹화에는 이제 사이트의 소리가 포함됩니다.\n\n그리고 Apple HomeView가 추가되었습니다."
+   },
+   "update_4_28_0_title": {
+      "message": "기기 필터, iOS 27 키보드 및 새로운 HomeView 기기"
+   },
+   "update_4_29_0_description": {
+      "message": "시뮬레이션된 기기의 언어를 선택하세요: 테스트 중인 사이트가 이를 수신하며, 아랍어나 히브리어의 경우 인터페이스가 오른쪽에서 왼쪽으로 전환됩니다.\n\n페이지를 새로 고치지 않고 세로 모드에서 가로 모드로 전환하세요.\n\n새로운 기기: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a 및 ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "기기 언어 및 즉시 회전"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27에서는 이제 실제 iPhone 기준으로 화면 표시가 조정됩니다: 뷰포트, vh 단위, safe-area 및 Liquid Glass 스타일의 Safari 바. PWA도 iPhone에서처럼 열립니다(black-translucent, fullscreen, minimal-ui).\n\n테스트 중인 사이트의 라이트 또는 다크 테마가 이제 확장 프로그램의 테마를 따릅니다."
+   },
+   "update_4_30_0_title": {
+      "message": "더 정확해진 Safari iOS 26/27 및 기타 수정 사항"
+   },
+   "update_tag_feature": {
+      "message": "기능"
+   },
+   "update_tag_fix": {
+      "message": "수정"
+   },
+   "update_tag_improvement": {
+      "message": "개선"
+   },
+   "update_tag_new": {
+      "message": "NEW"
+   },
+   "windows_taskbar_search": {
+      "message": "검색"
+   }
+}

@@ -1,0 +1,1700 @@
+
+PAGE 1
+ 
+ 
+ 
+ 
+Healthcare 2025, 13, 1447 
+https://doi.org/10.3390/healthcare13121447 
+Systematic Review 
+The Impact of AI Scribes on Streamlining Clinical  
+Documentation: A Systematic Review 
+Maxime Sasseville 1,2,*, Farzaneh Youseﬁ 1, Steven Ouellet 1, Florian Naye 3, Théo Stefan 2, Valérie Carnovale 2, 
+Frédéric Bergeron 1, Linda Ling 4, Bobby Gheorghiu 4, Simon Hagens 4, Samuel Gareau-Lajoie 5  
+and Annie LeBlanc 1,2 
+1 Faculté des Sciences Inﬁrmières, Université Laval, Québec, QC G1V 0A6, Canada;  
+farzaneh.youseﬁ.1@ulaval.ca (F.Y.); steven.ouellet@fsi.ulaval.ca (S.O.);  
+frederic.bergeron@bibl.ulaval.ca (F.B.); annie.leblanc@fmed.ulaval.ca (A.L.) 
+2 VITAM—Centre de Recherche en Santé Durable, Québec, QC G1V 0A6, Canada;  
+theo.stefan.ciussscn@ssss.gouv.qc.ca (T.S.); valerie.carnovale.ciussscn@ssss.gouv.qc.ca (V.C.) 
+3 Faculty of Health Sciences, Université de Sherbrooke, Sherbrooke, QC J1K 2R1, Canada;  
+ﬂorian.naye2@usherbrooke.ca 
+4 Canada Health Infoway, Toronto, ON M5H 1J9, Canada; lling@infoway-inforoute.ca (L.L.);  
+bgheorghiu@infoway-inforoute.ca (B.G.); shagens@infoway-inforoute.ca (S.H.) 
+5 Clinique Médical le Carrefour, Groupe de Médecine de Famille, Laval, QC H7T 2P5, Canada;  
+samuel.lajoie@gmail.com 
+* Correspondence: maxime.sasseville@fsi.ulaval.ca 
+Abstract: Background: Burnout among clinicians, including physicians, is a growing con-
+cern in healthcare. An overwhelming burden of clinical documentation is a signiﬁcant 
+contributor. While medical scribes have been employed to mitigate this burden, they have 
+limitations such as cost, training needs, and high turnover rates. Artiﬁcial intelligence (AI) 
+scribe systems can transcribe, summarize, and even interpret clinical conversations, oﬀer-
+ing a potential solution for improving clinician well-being. We aimed to evaluate the ef-
+fectiveness of AI scribes in streamlining clinical documentation, with a focus on clinician 
+experience, healthcare system eﬃciency, and patient engagement. Methods: We con-
+ducted a systematic review following Cochrane methods and PRISMA guidelines. Two 
+reviewers conducted the selection process independently. Eligible intervention studies 
+included quantitative and mixed-methods studies evaluating AI scribe systems. We sum-
+marized the data narratively. Results: Eight studies were included. AI scribes demon-
+strated positive eﬀects on healthcare provider engagement, with users reporting in-
+creased involvement in their workﬂows. The documentation burden showed signs of im-
+provement, as AI scribes helped alleviate the workload for some participants. Many cli-
+nicians have found AI systems to be user-friendly and intuitive, although some have ex-
+pressed concerns about scribe training and documentation quality. A limited impact on 
+reducing burnout was found, although documentation time improved in some studies. 
+Conclusions: Most of the studies reported in this review involved small sample sizes and 
+speciﬁc healthcare settings, limiting the generalizability of the ﬁndings to other contexts. 
+Accuracy and consistency can vary signiﬁcantly depending on the speciﬁc technology, 
+model training data, and implementation approach. AI scribes show promise in improv-
+ing documentation eﬃciency and clinician workﬂow, although the evidence remains lim-
+ited and heterogeneous. Broader and real-world evaluations are needed to conﬁrm their 
+eﬀectiveness and inform responsible implementations. 
+ 
+ 
+Academic Editor: Daniele Giansanti 
+Received: 18 April 2025 
+Revised: 9 June 2025 
+Accepted: 11 June 2025 
+Published: 16 June 2025 
+Citation: Sasseville, M.; Youseﬁ, F.; 
+Ouellet, S.; Naye, F.; Stefan, T.;  
+Carnovale, V.; Bergeron, F.; Ling, L.; 
+Gheorghiu, B.; Hagens, S.; et al. The 
+Impact of AI Scribes on Streamlining 
+Clinical Documentation: A  
+Systematic Review. Healthcare 2025, 
+13, 1447. https://doi.org/ 
+10.3390/healthcare13121447 
+Copyright: © 2025 by the authors. 
+Submitted for possible open access 
+publication under the terms and 
+conditions of the Creative Commons 
+Attribution (CC BY) license 
+(https://creativecommons.org/license
+s/by/4.0/). 
+
+
+PAGE 2
+Healthcare 2025, 13, 1447 
+2 of 25 
+ 
+ 
+Keywords: AI scribes; clinical well-being; healthcare system efficiency; patient  
+engagement; clinical documentation; systematic review 
+ 
+1. Introduction 
+Burnout among clinicians, including physicians, is a signiﬁcant issue in the 
+healthcare system. The overwhelming burden of clinical documentation is a major con-
+tributor to this problem [1,2]. According to the Canadian Medical Association, 60% of 
+physicians report an administrative burden as a direct contributor to declining mental 
+health [3]. Excessive time spent on documentation reduces the time available for patient 
+care [4,5] and leads to increased stress, low job satisfaction, and burnout among healthcare 
+providers [1,2,4,5]. Canadian physicians spend approximately 18.5 million hours each 
+year on unnecessary administrative tasks, equivalent to 55.6 million consultations, high-
+lighting the magnitude of this issue [3]. Emotional exhaustion, frustration, and a reduced 
+sense of accomplishment have far-reaching consequences for physicians’ well-being and 
+patient care [1–3]. 
+Medical (or human) scribes, deﬁned as professionals who specialize in the real-time 
+documentation of patient-physician interactions during medical examinations, were ini-
+tially employed to reduce administrative burden [6–8]. While they provide signiﬁcant re-
+lief, their high cost, training requirements, and high turnover rates make them unsustain-
+able in many healthcare contexts [9,10]. This has led to the development of digital scribes 
+that use speech recognition technology to transcribe and summarize clinical encounters. 
+Although they have improved eﬃciency, digital scribes still require human oversight and 
+are limited in understanding the clinical context, leading to errors in complex cases [11,12]. 
+Building on these limitations, the integration of artiﬁcial intelligence (AI) into the form of 
+AI scribes has emerged [13,14]. AI scribes, typically powered by large language models or 
+natural language processing algorithms, are designed to generate or support clinical doc-
+umentation from audio or textual inputs during medical encounters. AI simulates human 
+cognitive functions such as learning, reasoning, and language comprehension [15]. This 
+enables AI scribe systems to automate tasks, understand medical terminology, and assist 
+healthcare professionals in delivering more eﬃcient and accurate care [16,17]. 
+AI scribes are speciﬁc applications of AI that use advanced technologies such as 
+speech recognition, natural language processing (NLP), and machine learning to auto-
+mate clinical encounter documentation [18]. These systems can transcribe and summarize 
+conversations, enabling direct integration into electronic health records (EHRs) with lim-
+ited human intervention [11,18–20]. Unlike human and digital scribes, AI scribes oﬀer a 
+scalable, potentially cost-eﬀective, and sustainable solution that can enhance speed, accu-
+racy, and integration with clinical workﬂows [9,11,18–20]. By understanding medical ter-
+minology and context, AI scribes can enable accurate and eﬃcient documentation, reduce 
+clinician burnout, and improve patient care [11,21]. The rise of AI scribes aligns with rapid 
+advancements in NLP and machine learning, which have enhanced their ability to process 
+clinical language and produce accurate documentation [22,23]. 
+AI scribes have begun to be evaluated in clinical settings, showing promising results 
+and highlighting areas that require further assessment. The Permanente Medical Group 
+(TPMG) recently piloted ambient AI scribe technology within an integrated healthcare 
+system to determine the most eﬀective and safe way to integrate AI scribes into clinician 
+workﬂows [19]. The ﬁndings suggest that AI scribes improve physician engagement, en-
+hance the quality of clinical documents, and improve workﬂow eﬃciency [19]. While AI 
+scribes oﬀer great promise in terms of workﬂow improvement and clinician satisfaction, 
+
+
+PAGE 3
+Healthcare 2025, 13, 1447 
+3 of 25 
+ 
+ 
+the human element remains crucial, particularly for overseeing more complex cases and 
+addressing unforeseen system limitations [13,24]. 
+As these solutions continue to be used and implemented in clinical settings owing to 
+their clear advantages, there is an urgent need to synthesize existing scientiﬁc knowledge 
+on the impact of AI scribes, their technological capabilities, and their integration into 
+healthcare systems. Understanding these factors will provide crucial insights into opti-
+mizing the use of AI scribes in clinical environments and maximizing their beneﬁts for 
+both clinicians and patients. In this systematic review, we aimed to describe the eﬀective-
+ness of AI scribes (deﬁned as automated tools that assist with clinical documentation) by 
+examining their inﬂuence on clinician well-being, documentation quality, healthcare sys-
+tem eﬃciency, and patient engagement in all clinical settings. This is the ﬁrst systematic 
+review to focus speciﬁcally on the implementation and impact of AI scribes in clinical 
+documentation, addressing a critical gap in the literature as this emerging ﬁeld gains trac-
+tion in real-world healthcare settings. 
+2. Methods 
+2.1. Overview 
+The research question of interest was as follows: What are the impacts of AI scribes 
+on clinicians, healthcare system eﬃciency, documentation, and patient outcomes? This 
+review focused on evaluating AI tools designed to streamline clinical documentation for 
+healthcare providers across all clinical settings. We followed the Cochrane Handbook for 
+Systematic Reviews of Interventions for methodological guidance [25], conducted our re-
+view using a PICOS (Population, Intervention, Comparison, Outcomes, Study type) 
+framework, and reported data in accordance with the PRISMA 2020 statement [26]. The 
+PRISMA checklist is presented in Supplementary Materials. 
+2.2. Eligibility Criteria 
+We included AI-based interventions such as real-time transcription, automated EHR 
+data entry, natural language processing-based clinical summarization, and tools that 
+transform spoken interactions into organized clinical notes. We considered all sources that 
+assessed the following outcomes: clinician outcomes (e.g., overall experience, engage-
+ment, documentation burden), healthcare system eﬃciency metrics (e.g., wait times, pa-
+tient throughput, costs), documentation outcomes (e.g., accuracy, relevance, reduction in 
+manual note revisions), and patient outcomes (e.g., safety or quality of care and experi-
+ence with technology). We included all interventional study designs, including RCTs, 
+quasi-experimental designs, prospective cohorts, pre-post studies, observational studies, 
+and mixed-methods studies. There were no restrictions on the language or publication 
+year. We excluded protocols, ongoing studies, qualitative-only studies, reviews, and stud-
+ies on non-AI interventions. In accordance with our review protocol registered in PROS-
+PERO (CRD42024619680), the PICO(S) elements [26] are presented in Table 1. 
+Table 1. PICO(S) Elements. 
+PICO(S) Elements [26] 
+Elements in this Review  
+Participants  
+All healthcare providers engaged in clinical documentation 
+Intervention  
+AI tools designed to streamline clinical documentation, including:  
+• 
+Real-time transcription and notetaking 
+• 
+Automated data entry into EHRs 
+• 
+Natural Language Processing (NLP) for clinical summarization, contextual understand-
+ing, and structured documentation  
+• 
+Tools transforming spoken interactions into organized clinical notes 
+
+
+PAGE 4
+Healthcare 2025, 13, 1447 
+4 of 25 
+ 
+ 
+Comparison  
+Usual administrative practices with no additional AI support. 
+Outcomes  
+• 
+Clinician outcomes: stress, burnout, administrative time reduction (during and after clini-
+cal encounter), patient engagement focus, cognitive load. 
+• 
+Eﬃciency outcomes: healthcare system eﬃciency metrics (e.g., wait times, patient 
+throughput, costs). 
+• 
+Documentation outcomes: accuracy, relevance, reduction in manual note revisions.   
+• 
+Patient outcomes: quality of care, satisfaction.  
+Setting  
+All clinical settings  
+Specifications for the 
+studies  
+• 
+Eligible studies: Randomized controlled trials (RCTs), quasi-experimental designs, pro-
+spective cohort.  
+• 
+Studies, pre-post studies, observational, and mixed-method studies.  
+• 
+Excluded studies: Protocols, ongoing studies, qualitative-only studies, reviews, commen-
+taries, and non-AI tools.  
+Language and publica-
+tion year  
+No restrictions. 
+2.3. Information Sources and Search Strategy 
+This search strategy was developed in collaboration with an experienced librarian 
+(F.B.). The following databases were searched: Medline (OVID), Embase (Elsevier), CI-
+NAHL, and Web of Science. In addition, we searched the preprint repository Arxiv 
+(https://arxiv.org/) and Google Scholar to ensure that we captured relevant articles pub-
+lished in non-health science journals. 
+We used the expression “AI scribe” and a list of equivalent synonyms such as “Am-
+bient scribe”, “Clinical scribe”, and “Medical scribe. The sensitivity of the search strategy 
+was tested using three key references provided by our partners at Canada Health Infoway, 
+an independent non-proﬁt organization. The details of the search strings used in each da-
+tabase are provided in Appendix A (Table A1). We used the Covidence online software 
+[27] to manage the workﬂow of this review and an Excel spreadsheet to manage data ex-
+traction. 
+2.4. Selection and Data Collection Process 
+Two reviewers independently conducted the study selection. The screening criteria 
+were pilot-tested on 10 sources, with no discrepancies arising. Any conﬂicts in decision-
+making were resolved through discussion or, if necessary, by consulting a third experi-
+enced reviewer. Data extraction was carried out by two reviewers using a developed and 
+pilot-tested form. The extracted information was validated by an experienced reviewer 
+using full-text sources. Discrepancies were resolved through discussion or, when neces-
+sary, by consulting a senior third reviewer. 
+The extracted data included study design (e.g., cohort study, pilot study, compara-
+tive study, proof-of-concept study, mixed methods, quantitative descriptive, etc.), popu-
+lation characteristics (e.g., number of participants, providers from various specialties, 
+medical students, physicians, nurses, patients, etc.), intervention speciﬁcs (e.g., which AI 
+scribe was used, in which context, and for how long), comparator details (e.g., control 
+group characteristics, if applicable), outcomes (e.g., clinician, healthcare eﬃciency, docu-
+mentation, and patient-related), and reported impacts (e.g., positive, mixed, neutral, or 
+negative). 
+2.5. Synthesis Methods and Reporting Quality Assessment 
+We synthesized the data using structured narrative summaries based on our PICOS 
+elements. For qualitative data, a content analysis approach was applied by grouping the 
+information into themes. Our synthesis focuses on providing knowledge users with 
+
+
+PAGE 5
+Healthcare 2025, 13, 1447 
+5 of 25 
+ 
+ 
+insights into the impact, best practices, gaps, and challenges associated with AI scribes. 
+The quality of each included review was independently assessed by pairs of reviewers 
+using the Mixed Methods Appraisal Tool (MMAT) [28–30], with all scores veriﬁed by a 
+senior reviewer. Representatives from Canada Health Infoway actively participated in all 
+stages of this review. 
+3. Results 
+3.1. Study Selection 
+After removing 362 duplicates (344 by Covidence and 18 manually), 406 titles and 
+abstracts were screened independently. Following exclusion, 20 references remained for 
+the full-text review. Of these, 12 were excluded, leaving eight references suitable for in-
+clusion in this review [31–38]. A PRISMA 2020 ﬂow diagram [39] of the study inclusion 
+process is shown in Figure 1. All included studies were indexed in at least one of the core 
+bibliographic databases searched, and no study was identiﬁed solely through Arxiv or 
+Google Scholar. 
+ 
+Figure 1. PRISMA 2020 ﬂow diagram. 
+ 
+ 
+
+
+PAGE 6
+Healthcare 2025, 13, 1447 
+6 of 25 
+ 
+ 
+3.2. Study Characteristics 
+Most of the included studies were conducted in the United States (6/8, 75%), with one 
+study conducted in the Netherlands and the other in Bangladesh. Most studies (6/8, 75%) 
+were published in 2024, with one published in 2023 and the other published in 2021. The 
+main characteristics of the included studies are presented in Table 2. 
+3.3. Methods and Approaches to Evaluating AI Scribes’ Impacts 
+We identiﬁed a range of methods and approaches for evaluating various aspects of 
+the impact of AI scribes. These included two mixed-method pilot studies [32,35], two us-
+ability studies [36,37], a comparative study [34], a simulation of patient encounters [38], 
+an AI system development process followed by a post-test questionnaire [33], and a peer-
+matched controlled cohort study [31]. 
+3.4. Settings of Included Studies 
+The clinical settings across the eight included studies reﬂected a broad spectrum of 
+environments, emphasizing both real-world and simulated healthcare contexts. Outpa-
+tient and ambulatory care settings were represented in two studies [31,35]. One study ex-
+amined outpatient clinics within an integrated healthcare system [31], while the other fo-
+cused on clinical settings at a National Cancer Institute designated as a comprehensive 
+cancer center [35]. Simulated environments have also been presented in two studies 
+[34,37]. One study featured simulated patient-provider encounters across various ambu-
+latory specialties [34]. Another study assessed the impact of a Dutch AI scribe system on 
+clinical documentation eﬃciency and quality by incorporating medical students in a sim-
+ulated setting at Leiden University Medical Center [37]. Academic and integrated 
+healthcare systems have been identiﬁed in three other studies [32,33,38]. One study ex-
+plored a diverse group of 16 clinicians within an integrated academic healthcare system 
+[32], while another study was conducted in a medical college hospital [33]. One study 
+extended the scope to multiple departments within a university medical center, including 
+two medical students in their analysis [38]. Finally, a specialized context was identiﬁed, 
+focusing on phone call recordings from physicians for emergency department referrals at 
+the Nationwide Children’s Hospital Physician Consult and Transfer Center [36]. 
+3.5. Global Characteristics of AI Scribes Used in Interventions 
+The global characteristics of AI scribes used in the interventions are presented in Ta-
+ble 3. 
+
+
+PAGE 7
+Healthcare 2025, 13, 1447 
+7 of 25 
+ 
+ 
+Table 2. Characteristics of included studies. 
+Studies 
+Country Year 
+Aim of Study 
+Study Design 
+Study Setting and Participants 
+Outcomes Assessed 
+Haberle et 
+al. [31] 
+USA 
+2024 
+To assess the impact of an ambient listening and digi-
+tal scribing solution, Nuance Dragon Ambient eXperi-
+ence (DAX), on caregiver engagement, time spent on 
+Electronic Health Records (EHR), including after-hours 
+use, productivity, panel size for value-based care pro-
+viders, documentation timeliness, and Current Proce-
+dural Terminology (CPT) submissions. 
+Peer-matched con-
+trolled cohort 
+study 
+Outpatient clinics within an in-
+tegrated healthcare system. A 
+total of 99 providers from 12 
+specialties participated. Sev-
+enty-six matched control group 
+providers were included in the 
+analysis. 
+Primary: provider engagement, 
+productivity, panel size, documenta-
+tion, and coding timeliness.  
+Secondary: patient safety, likelihood 
+to recommend, and number of pa-
+tients opting out. 
+Hudelson et 
+al. [32] 
+USA 
+2024 
+(1) To identify and test virtual scribe solutions, both 
+live and asynchronous, tailored to the healthcare sys-
+tem’s needs; (2) to evaluate and implement these tech-
+nologies to reduce clinicians’ documentation burden, a 
+major contributor to physician burnout. 
+Mixed methods pi-
+lot study 
+An integrated academic 
+healthcare system. Sixteen cli-
+nicians from diverse special-
+ties. 
+Primary: clinicians’ documentation 
+burden, clinicians’ overall experience. 
+Secondary: none. 
+Islam et al. 
+[33] 
+Bangla-
+desh 
+2024 
+(1) To develop an automated scribe and intelligent pre-
+scribing system for health professionals by identifying 
+user requirements; (2) to design a system that gener-
+ates medical notes and prescriptions efficiently from 
+voice commands, enhancing the usability of digital 
+scribe solutions; and (3) to evaluate the system’s per-
+formance to ensure it meets clinicians’ needs and im-
+proves documentation processes. 
+AI system devel-
+opment process. 
+Post-test question-
+naire 
+A Medical College Hospital. 
+Enlisted the participation of 17 
+diabetes patients and six doc-
+tors. 
+Primary: similarity rates between AI 
+scribes and prescriptions compared to 
+those generated manually, the sys-
+tem’s usability. 
+Secondary: none. 
+Kernberg et 
+al. [34] 
+USA 
+2024 
+To evaluate the accuracy and quality of Subjective, Ob-
+jective, Assessment, and Plan (SOAP) notes generated 
+by ChatGPT-4 using established History and Physical 
+Examination transcripts as the gold standard, identify-
+ing errors and assessing performance across categories. 
+Comparative 
+Study 
+Fourteen simulated patient-
+provider encounters, including 
+professional standardized pa-
+tients, represented a wide 
+range of ambulatory specialties 
+and two clinical experts. 
+Primary: an AI model’s (ChatGPT-4) 
+performance evaluation (e.g., varia-
+tions in errors, accuracy, and quality 
+of notes generated) using established 
+transcripts of “History and Physical 
+Examination” as the gold standard. 
+Secondary: none. 
+Nguyen et 
+al. [35] 
+USA 
+2023 
+To pilot a digital scribe in live clinic settings at a Na-
+tional Cancer Institute–designated Comprehensive 
+Cancer Center, assess its impact on clinician well-being 
+Mixed-methods 
+longitudinal pilot 
+study 
+Clinic settings at a National 
+Cancer Institute–designated 
+Comprehensive Cancer Center, 
+Primary: Impact on clinician well-be-
+ing and documentation burden, im-
+plementation facilitators and barriers 
+
+
+PAGE 8
+Healthcare 2025, 13, 1447 
+8 of 25 
+ 
+ 
+and documentation burden, and identify facilitators 
+and barriers to effective implementation. 
+evaluated by 21 “clinician 
+champions”. 
+for effective AI scribe use, feasibility, 
+and usability. 
+Secondary: Clinicians reported some 
+patients expressed unease at having 
+their visits recorded on a smartphone. 
+Sezgin et al. 
+[36] 
+USA 
+2024 
+To present a proof-of-concept digital scribe system for 
+summarizing Emergency Department consultation 
+calls to support clinical documentation and report its 
+performance. 
+Usability Study. 
+Quantitative de-
+scriptive. 
+Nationwide Children’s Hospi-
+tal Physician Consult and 
+Transfer Center. One hundred 
+phone call recordings from 100 
+unique callers (physicians) for 
+ED referrals are used. 
+Primary: Performance (e.g., accuracy 
+rates in medical records, ability to 
+comprehend and replicate the struc-
+ture and flow of clinical dialogue) of 
+four pre-trained large language mod-
+els (T5-small39, T5-base39, PEGA-
+SUSPubMed47, and BART-Large-
+CNN46) to support clinical documen-
+tation.  
+Secondary: None. 
+van Buchem 
+et al. [37] 
+Nether-
+lands 
+2023 
+To assess the impact of a Dutch digital scribe system 
+on clinical documentation efficiency and quality. 
+Usability Study 
+Leiden University Medical 
+Center. Twenty-two medical 
+students with experience in 
+clinical practice and documen-
+tation. 
+Primary: Clinical documentation effi-
+ciency (i.e., summarization time) and 
+quality (e.g., accuracy, usefulness). 
+Secondary: None. 
+Wang et al. 
+[38] 
+USA 
+2021 
+To develop a digital scribe for automatic medical docu-
+mentation using patient-centered communication ele-
+ments. 
+Simulation of pa-
+tient encounters.  
+Quantitative de-
+scriptive. 
+Across multiple departments 
+within a university medical 
+center with two medical stu-
+dents. 
+Primary: efficiency, training required, 
+documentation speed, patient-cen-
+tered communication, and reliability. 
+Secondary: None. 
+Table 3. Characteristics of AI scribe interventions. 
+Studies Type of AI Scribe 
+(Name) 
+Key Global Characteristics 
+How the System Works 
+CD 
+RT 
+AN 
+ADE 
+AS 
+AA 
+Haberle et 
+al. [31] 
+Mobile App 
+(Nuance DAX) 
+An AI-powered, voice-enabled solution that automatically documents clinical encounters using ambient 
+listening and conversational AI to generate comprehensive documentation from patient-provider con-
+versations. 
+X 
+X 
+X 
+X 
+X 
+X 
+Hudelson 
+et al. [32] 
+Mobile App 
+(Not disclosed) 
+Two virtual scribe solutions were compared: (1) Live Virtual Scribe (All Human-Driven) and (2) Asyn-
+chronous Virtual Scribe (Hybrid AI/Human), which uses audio recordings, machine learning, and NLP 
+X 
+X 
+X 
+X 
+ 
+ 
+
+
+PAGE 9
+Healthcare 2025, 13, 1447 
+9 of 25 
+ 
+ 
+to pre-populate notes, then reviewed and finalized by a human scribe within 4 h, working asynchro-
+nously. 
+Islam et al. 
+[33] 
+Software 
+(Not disclosed) 
+The system converts patient voice descriptions into text to generate medical notes and uses extracted 
+medical terms for this purpose. It also creates e-prescriptions from doctors’ voice commands. Using 
+NLP and machine learning, it records medical information and generates prescriptions based on voice 
+input from healthcare professionals. 
+X 
+X 
+X 
+X 
+X 
+X 
+Kernberg 
+et al. [34] 
+Chatbot 
+(Not disclosed) 
+The ChatGPT–4–generated Subjective, Objective, Assessment, and Plan (SOAP) format is a standard 
+clinical documentation model that organizes interview data into structured headers. It provides a clear 
+framework for healthcare professionals to record and share patient information. 
+X 
+ 
+X 
+ 
+X 
+ 
+Nguyen et 
+al. [35] 
+Mobile App  
+(Dragon Ambient 
+eXperience)  
+DS smartphone app: The digital scribe’s AI components structured the recorded information into a visit 
+note, and the vendor’s staff performed initial editing before the notes were released to the clinician. 
+X 
+ 
+X 
+ 
+ 
+ 
+Sezgin et 
+al. [36] 
+Pre-trained large 
+language models 
+(Not disclosed) 
+The system converts audio recordings into text: AWS Transcribe transcribes the audio, and an annotator 
+reviews and corrects the transcript. Transcription documents are organized as text input for the model, 
+with nurse summary notes used as reference. Four pre-trained language models (T5-small, T5-base, 
+PEGASUS-PubMed, and BART-Large-CNN) are employed to summarize clinical conversations based 
+on their strengths in the healthcare domain. 
+ 
+ 
+ 
+ 
+X 
+ 
+van 
+Buchem et 
+al. [37] 
+Software  
+(Autoscriber) 
+A web-based tool that transcribes and summarizes medical conversations in Dutch, English, and Ger-
+man. It uses a transformer-based speech-to-text model fine-tuned to clinical data, along with large lan-
+guage models like GPT-3.5 and GPT-4, and a custom prompt structure for summarization. The tool also 
+features self-learning functionality, which was not evaluated in this study. 
+ 
+X 
+ 
+ 
+X 
+ 
+Wang et 
+al. [38] 
+Mobile App/Soft-
+ware 
+(Not disclosed)  
+It uses automatic speech recognition and natural language processing to transcribe and summarize con-
+versations between healthcare providers and patients into written text. 
+X 
+X 
+X 
+X 
+X 
+ 
+ 
+
+
+PAGE 10
+Healthcare 2025, 13, 1447 
+10 of 25 
+ 
+ 
+As shown in Table 3, several interventions have focused on ambient and automated 
+transcription technologies. One study highlighted Nuance DAX, a voice-enabled, AI-pow-
+ered solution that uses conversational AI to capture and document clinical encounters 
+through ambient listening [31]. Another study described the Dragon Ambient eXperience 
+(DAX) smartphone app, which uses AI components to structure recorded information into 
+visit notes with vendor staﬀ performing initial edits [35]. Other studies explored hybrid 
+models that blend AI with human expertise. For example, one study contrasted two vir-
+tual scribe solutions: a fully human-driven Live Virtual Scribe and a hybrid Asynchronous 
+Virtual Scribe, which leveraged machine learning and NLP to draft notes from audio re-
+cordings that were later reﬁned by medical scribes [32]. 
+We identiﬁed two studies that focused on the development and application of AI 
+scribe systems [33,34]. One study introduced an automated AI scribe and intelligent pre-
+scribing system capable of converting patient voice inputs into text for medical notes and 
+e-prescriptions [33]. Using NLP and machine learning, it extracts medical terms and inte-
+grates prescription capabilities. Another study explored the use of ChatGPT-4 to generate 
+Subjective, Objective, Assessment, and Plan (SOAP) notes, utilizing a standardized clini-
+cal documentation format to organize patient information [34]. 
+Advanced language models and speech-to-text systems have also been used. One 
+study utilized a two-step transcription process with AWS Transcribe and various pre-
+trained language models (e.g., T5, PEGASUS, and BART) to summarize clinical conversa-
+tions [36]. Another study detailed “Autoscriber”, a multilingual web-based tool that uses 
+transformer-based models and large language models (e.g., GPT-3.5, GPT-4) for transcrip-
+tion and summarization, featuring a unique self-learning capability [37]. Another study 
+described a patient-centered AI scribe designed to automate medical documentation 
+through automatic speech recognition and NLP [38]. 
+3.6. Features of AI Scribe Systems 
+As described in Table 3, we identiﬁed six of the most common features of these AI 
+scribe systems: clinical documentation (recording patient information in EHRs) was re-
+ported in six studies, real-time transcription (converting spoken language into text as con-
+versations occur) in ﬁve, automated notetaking (automatically generating organized clin-
+ical notes from interactions) in six, automated data entry (inputting patient data into EHRs 
+without manual intervention) in four, automated summarization (condensing clinical 
+conversations into key points) in six, and administrative assistance (supporting adminis-
+trative tasks such as scheduling and follow-up) in two studies (out of eight). 
+3.7. Overview of the Impacts of AI Scribe Systems 
+We identiﬁed the impact of AI scribes on each outcome category (clinician, healthcare 
+system eﬃciency, and documentation) as well as patient outcomes. The eﬀects are listed 
+in Table 4. 
+
+
+PAGE 11
+Healthcare 2025, 13, 1447 
+11 of 25 
+ 
+ 
+Table 4. Impact of AI scribes on each outcome category. 
+Categories of Outcomes 
+Impacts of AI Scribes 
+(1) Clinician outcomes 
+(e.g., experience with the 
+tool, stress, burnout, doc-
+umentation burden, etc.) 
+Provider engagement:  
+- 
+Positive trends in engagement among AI scribe (DAX) users, with a score of 3.62 vs. 3.37 for non-users, as measured by the Press Ganey Work-
+force Engagement surveys (5-point Likert scale) [31]. 
+Clinician documentation burden:  
+- 
+Metrics assessed through EHR metadata and surveys show a decreased documentation burden for some clinicians, suggesting AI scribes may 
+be eﬀective [32]. 
+Users’ overall experience:  
+- 
+Feedback from pre- and post-intervention surveys and semi-structured interviews was mixed. Some clinicians provided positive feedback, 
+while others expressed concerns about AI scribe training and quality [32]. 
+- 
+The system was generally found to be user-friendly, intuitive, and easy to use [33].  
+- 
+Usability, feasibility, and acceptability were assessed using a REDCap survey, with marginal scores for feasibility (16.0), acceptability (16.3), 
+and usability (68.6) [35]. However, the system showed limited improvements in reducing burnout, with no signiﬁcant change in burnout (p = 
+0.081) but improved perceptions of documentation time (p = 0.005). 
+- 
+User feedback: Medical students found the AI scribe (Autoscriber) useful and easy to use but criticized the length and rigid structure of the 
+summaries. During editing, medical students often added context and removed irrelevant text [37]. 
+(2) Healthcare system effi-
+ciency (e.g., wait times, 
+patient throughput, costs, 
+etc.) 
+Productivity (the volume and intensity of clinical services provided by healthcare providers):  
+- 
+Statistically signiﬁcant increase in work Relative Value Unit (wRVU) productivity for DAX users (94.2% vs. 90.6% at baseline) [31]. Data were 
+gathered from March to July 2022, with historical data included for comparison. The results showed positive trends in provider engagement, 
+whereas non-participants experienced a decline in engagement. Additionally, there was a statistically signiﬁcant, though modest, increase in 
+productivity, which, however, had limited practical signiﬁcance. 
+Attributed panel size (the number of patients assigned to a value-based care (VBC) provider):  
+- 
+No signiﬁcant change in panel size for VBC providers (773 vs. 776 at baseline) [31]. For primary care providers in value-based care (VBC), the 
+average panel size at baseline was 776 for the study cohort and 752 for the control cohort. By the end of the study, these averages were 773 and 
+742, respectively. A comparison of the baseline and study conclusion data showed no signiﬁcant diﬀerence (p = 0.17). 
+(3) Documentation out-
+comes (e.g., accuracy, rel-
+evance, deficiency rates, 
+etc.) 
+Documentation time and EHR usage:  
+- 
+Documentation time per patient decreased from 5.3 min to 4.54 min for AI scribe (DAX) users, but after-hours EHR work increased by 4.69% 
+for DAX users, compared to a decrease of 0.945% for the control group [31]. 
+Documentation deficiency rates:  
+- 
+There was a decrease in the 24 h documentation deﬁciency rate (8.6% to 6.3%), which was statistically signiﬁcant [31]. 
+- 
+There was an increase in the 24 h CPT submission deﬁciency rate (27.9% to 30.0%), which is also statistically signiﬁcant [31]. 
+Similarity rates:  
+
+
+PAGE 12
+Healthcare 2025, 13, 1447 
+12 of 25 
+ 
+ 
+- 
+System-generated outputs were evaluated for similarity to manually created notes: 87.5% for scribes and 96.2% for prescriptions, indicating 
+promising results in enhancing documentation eﬃciency and accuracy [33]. 
+ChatGPT-4 evaluation:  
+- 
+ChatGPT-4 showed substantial variability in errors, accuracy, and note quality, struggling particularly with non-objective data. These incon-
+sistencies suggest that it currently cannot meet clinical standards for documentation [34]. 
+Error and usability insights:  
+- 
+Errors were noted in parts of the note (e.g., patient education), with improvements in the editing workload over time [35]. Documentation 
+delays were reported due to the vendor release process before signing. 
+Pre-trained models’ evaluation:  
+- 
+Summarizations using AWS Transcribe and pre-trained models showed that BART-Large-CNN had an F1 ROUGE-1 score of 0.49, with 71.4% 
+recall and 67.7% accuracy in identifying key information. Performance declined by over 50% when a zero-shot approach was used [36]. 
+Impact of a commercial digital scribe system (Autoscriber):  
+- 
+Time eﬃciency was improved, with a median time for manual summarization at 202 s and for editing automatic summaries at 186 s. However, 
+automatic summaries had lower Physician Documentation Quality Instrument (PDQI-9) scores and higher word counts compared to manual 
+summaries, suggesting room for improvement [37]. 
+Individual variability:  
+- 
+Impact on documentation quality (PDQI-9) and time spent varied among medical students. Some students spent more time editing automatic 
+summaries than manually creating them [37]. 
+Patient-centered digital scribe:  
+- 
+A developed digital scribe was found to be 2.7 times faster than typing, 2.17 times faster than dictation for history sections, and 3.12 times 
+faster for physical exams [38]. It showed higher eﬃciency and reliability compared to traditional methods, with minimal training required. 
+(4) Patient outcomes (e.g., 
+safety or quality of care, 
+experience with technol-
+ogy, etc.) 
+Patient safety: 
+- 
+No reported patient safety events related to AI scribe (DAX) use and no signiﬁcant change in Likelihood to Recommend (LTR) scores [31].  
+Patient experience with technology: 
+- 
+Some patients expressed unease with recording via smartphones [35]. 
+Patient-centered communication:  
+- 
+A developed digital scribe using patient-centered communication techniques showed promise in enhancing patient-provider communication 
+while maintaining eﬀective documentation [38]. These techniques allowed providers to document relevant information without disengaging 
+from the patient. 
+ 
+
+
+PAGE 13
+Healthcare 2025, 13, 1447 
+13 of 25 
+ 
+ 
+As described in Table 4, we identiﬁed the impact of AI scribes on clinician outcomes 
+in four studies, including users’ overall experience, healthcare provider engagement, and 
+clinician documentation burden [31,33,35,37]. We identiﬁed the eﬀects on healthcare sys-
+tem eﬃciency in a single study that measured work productivity among AI scribe users 
+and evaluated the attributed panel sizes for value-based care providers [31]. We identiﬁed 
+documentation outcomes in seven studies, including eﬃciency in documentation time 
+and EHR usage, documentation deﬁciency rates, similarity of system-generated outputs 
+with manually created notes, accuracy and note quality, editing workload, time eﬃciency, 
+and reliability compared to traditional methods [31,33–38]. In three studies, we identiﬁed 
+patient outcomes related to their experience with this technology, patient safety, and the 
+role of patient-centered communication [31,35,38]. 
+3.8. Impacts of AI Scribes on Clinician Outcomes 
+AI scribes have demonstrated positive eﬀects on healthcare provider engagement, 
+with users reporting increased involvement in their workﬂow [31]. The documentation 
+burden showed signs of improvement, as EHR metadata and surveys suggested that AI 
+scribes helped alleviate the workload for some participants [32]. Overall, the user experi-
+ence was mixed. Many clinicians have found the system to be user-friendly and intuitive, 
+although some have expressed concerns about scribe training and documentation quality 
+[32,33]. During the one-month intervention, the usability, feasibility, and acceptability of 
+AI scribes were assessed across nine survey responses and eight interviews [35]. The re-
+sults revealed moderate satisfaction but a limited impact on reducing burnout, although 
+perceptions of documentation time improved [35]. Medical students with experience in 
+clinical practice and documentation appreciated the usefulness of the AI tool but found 
+its summaries too rigid, often requiring reﬁnements to improve clarity and relevance [37]. 
+3.9. Impacts of AI Scribes on Healthcare System Eﬃciency 
+In a single study investigating these impacts, AI scribes were associated with a sta-
+tistically signiﬁcant but modest increase in user productivity [31]. However, the practical 
+impact appeared limited, possibly due to the absence of incentives to exceed established 
+organizational expectations. Furthermore, there was no signiﬁcant change in the attribute 
+panel size for value-based care providers, suggesting that AI scribes did not directly in-
+ﬂuence patient volume management [31]. In addition, we identiﬁed no ﬁndings related to 
+healthcare system eﬃciency metrics such as wait times, patient throughput, and costs. 
+3.10. Impacts of AI Scribes on Documentation Outcomes 
+AI scribes have contributed to improved documentation eﬃciency, reducing docu-
+mentation time per patient while maintaining high similarity between system-generated 
+and manually created notes [31,33]. However, after-hours EHR work increased for users, 
+and documentation deﬁciency rates showed mixed results, with a reduction in general 
+deﬁciencies but an increase in CPT submission deﬁciencies [31]. ChatGPT-4 struggled 
+with accuracy and consistency, particularly in handling non-objective data, highlighting 
+its limitations in clinical documentation [34]. Errors were observed in speciﬁc note sec-
+tions, although the editing workload improved over time, and delays were reported due 
+to vendor release processes [35]. Evaluations of pre-trained models showed moderate per-
+formance in identifying key information, with declining accuracy in zero-shot scenarios 
+[36]. A commercial AI scribe system demonstrated improved time eﬃciency; however, its 
+automatically generated summaries had lower quality scores and higher word counts, re-
+quiring reﬁnement [37]. Individual variability in documentation quality and time spent 
+was noted, with some medical students ﬁnding automatic summaries more time-consum-
+ing to edit than manual documentation [37]. In another study, a patient-centered AI scribe 
+
+
+PAGE 14
+Healthcare 2025, 13, 1447 
+14 of 25 
+ 
+ 
+system outperformed traditional methods in terms of speed and reliability, requiring min-
+imal training to enhance clinical workﬂow [38]. 
+3.11. Impacts of AI Scribes on Patient Outcomes 
+A study investigating AI scribe patient safety concerns reported no adverse events 
+[31]. No signiﬁcant impact was found on patient satisfaction scores [31], although some 
+patients expressed ease with smartphone-based recordings [35]. A patient-centered AI 
+scribe system showed promise in improving provider-patient communication by enabling 
+seamless documentation without disrupting their engagement [38]. 
+3.12. Factors for Successful Adoption and Implementation of AI Scribes in Clinical Settings 
+We identiﬁed the factors for the successful adoption and implementation of AI 
+scribes in clinical settings. Table 5 presents the results. 
+
+
+PAGE 15
+Healthcare 2025, 13, 1447 
+15 of 25 
+ 
+ 
+Table 5. Factors for the Successful Adoption and Implementation of AI Scribes in Clinical Settings. 
+Categories of Factors 
+Items for Successful Adoption and Implementation of AI Scribes in Clinical Settings 
+(1) Training and sup-
+port needs 
+- 
+Continuous education and onboarding are essential for clinical users [31]. 
+- 
+Comprehensive training programs should align with institutional priorities and have executive sponsorship [32]. 
+- 
+Individualized training, on-site support, and clinician super-users improve workflow integration [35]. 
+- 
+Variability in performance suggests that a commercial digital scribe system may benefit some users more than others [37].  
+- 
+A developed patient-centered digital scribe system found that minimal training is required, with users improving their proficiency over time, 
+indicating strong potential for broad clinical adoption [38]. 
+(2) Organizational 
+preparation 
+- 
+Engaging key clinical stakeholders from the project’s inception is crucial [31]. 
+- 
+Implementation should follow a collaborative, iterative selection process aligned with institutional priorities [32]. 
+- 
+Caution is advised before the widespread adoption of AI-generated medical documentation (e.g., ChatGPT-4) due to variability in model perfor-
+mance and limitations [34]. 
+- 
+Inconsistent model performance highlights the need for user-centered design and systems thinking to address technical challenges [36]. 
+(3) Technical consid-
+erations and improve-
+ments 
+- 
+AI scribes should be customizable to meet healthcare providers’ needs, though this requires additional time and resources [31].  
+- 
+Ensuring interoperability with electronic health records (EHRs) is essential [32,33]. 
+- 
+Features such as real-time transcription, automated notetaking, intuitive user interface, and accurate medical term extraction should be prioritized 
+[33]. 
+- 
+Limitations include ChatGPT-4’s lack of real-time feedback, limiting learning from user interactions [34], variability in error types, and the inabil-
+ity to adjust temperature settings, which impacts output consistency [34]. 
+- 
+External factors like background noise and speaker inconsistencies affect transcription accuracy [36], while discrepancies between audio summar-
+ies and intake notes, particularly for follow-up details, need addressing [36]. 
+- 
+AI-generated summaries tend to have a higher word count and lower lexical diversity, potentially affecting downstream clinical processes [37]. 
+- 
+Future iterations could benefit from customizable verbal cues and improvements like reducing vendor turnaround time, standardizing consent 
+processes, and developing web-based interfaces for exam rooms [35,38]. 
+(4) Evaluation and 
+workflow integration 
+- 
+Many providers were unaware of AI scribes’ capabilities or lacked trust in their accuracy in documenting patient encounters [31]. 
+- 
+Ongoing evaluation and continuous feedback mechanisms are necessary for successful adoption [32]. 
+- 
+Standardized operating procedures and checklists could enhance adoption [35]. 
+- 
+While AI scribes can improve documentation efficiency, they require better workflow integration and error management [35]. 
+- 
+Inconsistent model performance (e.g., BART-Large-CNN) indicates a need for improved recognition capabilities, and documentation variations 
+suggest differences in nurses’ notetaking styles [36]. 
+(5) Ethical considera-
+tions 
+- 
+Concerns exist about the accessibility and transparency of AI scribes, as well as the potential misinterpretation of medical terminology, leading to 
+incorrect documentation [31]. 
+
+
+PAGE 16
+Healthcare 2025, 13, 1447 
+16 of 25 
+ 
+ 
+- 
+Some clinicians avoided AI scribes in shared office spaces due to privacy concerns, and patients with speech impairments may be excluded, rais-
+ing equity concerns [35]. 
+- 
+Evidence-based guidelines are needed to ensure ethical and secure AI use in healthcare, with implementation prioritizing data privacy, patient 
+consent, and seamless integration with electronic medical records [36,38]. 
+(6) Further research 
+and future directions 
+- 
+Studies should evaluate the impact of more advanced technologies (e.g., DAX Copilot, an advanced version of Nuance DAX) and compare person-
+alization or efficiency training with ambient AI documentation [31].  
+- 
+Larger-scale studies with control groups are needed to assess AI’s impact on clinician workload and efficiency [32]. 
+- 
+Research is required for real-world implementation, scalability, and improvements in AI accuracy, reducing variability and minimizing errors 
+[33,34]. 
+- 
+Investigating real-time training models and support mechanisms could enhance adoption while expanding research to include hybrid approaches 
+and language models would be beneficial [35,36]. 
+- 
+Comparative studies should assess documentation burden and human factors [36], with a focus on user-specific benefits based on age, specialty, 
+and typing skills [37]. 
+- 
+Future studies should also explore AI’s impact on physician-patient interactions, workflow, quality of care, and satisfaction [37], as well as the 
+integration of patient-centered communication to reduce physician burnout [38]. 
+- 
+Continuous evaluation is necessary as language models evolve rapidly, and further customization may optimize AI scribe communication styles 
+for individual users [37,38]. 
+ 
+
+
+PAGE 17
+Healthcare 2025, 13, 1447 
+17 of 25 
+ 
+ 
+We identiﬁed six main themes. Training and support needs were reported in ﬁve 
+studies [31,32,35,37,38], organizational preparation in four [31,32,34,36], technical consid-
+erations and improvements in all eight [31–38], evaluation and workﬂow integration in 
+four [31,32,35,36], and ethical considerations in four [31,35,36,38]. Finally, items for further 
+research and future directions were proposed in all eight studies [31–38]. 
+The successful implementation of AI scribes into clinical workﬂows requires careful 
+planning, implementation, and training, as outlined in the themes reported in Table 5. 
+Pilot testing and real-world evaluations are recommended to enhance the applicability 
+and measure the eﬀects on workﬂow, care quality, and patient experience. Technical im-
+provements should focus on building a robust infrastructure, ensuring seamless EHR in-
+tegration, standardizing procedures, and enhancing usability to enable AI systems to 
+adapt to dynamic clinical environments [32,33,35,38]. A training support framework em-
+phasizing comprehensive and personalized onboarding is important for user adoption 
+and proﬁciency [31,32,35–38]. Continuous evaluation is essential and requires iterative 
+feedback loops, ongoing assessments of eﬀectiveness, and reﬁnements based on user 
+needs [32,35,37,38]. Organizational preparation involves aligning AI adoption with insti-
+tutional priorities, fostering executive sponsorship, and developing operational plans that 
+emphasize accountability and inclusiveness [31,32,36]. All of these themes provide a pre-
+liminary roadmap from scientiﬁc literature for integrating AI scribes into healthcare. 
+3.13. Patient Perspectives and Ethical Considerations 
+Patient comfort and privacy are crucial considerations when implementing AI scribe 
+technology [35,36,38]. While some studies suggest that patients generally accept AI 
+scribes, the authors concluded that further research is needed to better understand their 
+perceptions and concerns. Ethical considerations, including data privacy and security, po-
+tential bias in AI algorithms, and the impact on the patient-physician relationship, also 
+need to be addressed [35,36,38]. 
+3.14. Quality Assessment of Included Studies 
+We appraised the methodological quality of the eight included studies using the 
+MMAT [28–30], and the assigned scores are presented in Appendix B (Table A2). 
+This peer-matched controlled cohort study enabled a comparative analysis of out-
+comes, such as caregiver engagement and productivity, involving 99 providers and 76 
+matched control providers [31]. This study received a score of 3 (out of 5) on the MMAT, 
+as the measurements for both the outcomes and the intervention were not entirely appro-
+priate. These results may have been biased by other factors, making it diﬃcult to make 
+statistically robust assessments of provider engagement. Additionally, the data were in-
+complete, as the survey data for the control group were unavailable. Although the produc-
+tivity comparison showed a statistically signiﬁcant diﬀerence, the eﬀect sizes were small 
+[31]. 
+Another study using simulation-based methodologies focused on the eﬃciency, 
+training requirements, documentation speed, and reliability of a developed AI scribe in-
+corporating patient-centered communication elements [38]. This quantitative, non-ran-
+domized study received a score of four stars (out of ﬁve). However, it lacks representation 
+of the target population, as the system was tested with only two medical students who 
+alternated between acting as both the physician and the patient, which may not capture 
+the diversity of provider-patient interactions. For example, the two study participants 
+typed at a faster average speed than the typical typing speed for physicians, meaning that 
+the results may not generalize to providers with average or below-average typing speeds 
+[38]. 
+
+
+PAGE 18
+Healthcare 2025, 13, 1447 
+18 of 25 
+ 
+ 
+The development and evaluation of AI scribes were highlighted in a Design Science 
+Research (DSR) approach study that focused on the development process [33]. A qualita-
+tive requirement elicitation study, consisting of semi-structured interviews with 
+healthcare professionals to gather user requirements, was followed by a quantitative eval-
+uation study that integrated a post-test questionnaire to assess the system’s performance, 
+ensuring that it met clinicians’ needs and enhanced documentation processes. Both the 
+quantitative and qualitative aspects of this study, which were distinct and not conceptu-
+alized for integration, received a score of 3 (out of 5) in the MMAT. 
+A comparative study provided insight into the accuracy and quality of OpenAI’s 
+ChatGPT-4 [34]. This quantitative descriptive study received a score of 4 stars (out of 5), 
+as the sampling strategy was not entirely appropriate for addressing the research ques-
+tion, particularly regarding the inability to draw conclusions about the correlation be-
+tween types of cases and associated errors. A substantially larger number of encounters is 
+required to better delineate this relationship [34]. 
+One mixed-methods pilot study aimed to explore clinicians’ documentation burden 
+and overall experience with AI scribes, combining both qualitative and quantitative per-
+spectives [32]. This study received strong evaluations for both the quantitative and quali-
+tative methods separately but scored poorly in the mixed-methods section, as the integra-
+tion of both methods was not eﬀectively and adequately executed. Another mixed-meth-
+ods longitudinal pilot study assessed changes in clinician well-being and documentation 
+burden over time [35]. This study received high scores for the qualitative section, particu-
+larly for the quality of the semi-structured interviews, but low scores for the quantitative 
+part, especially for the survey responses. 
+A usability study was performed to assess the performance of AI scribes in support-
+ing clinical documentation; a usability study was performed [36]. However, our quality 
+assessment revealed that the data collected, as identiﬁed by a “NO” in the S2 question of 
+the MMAT, did not fully address the research objective. This study evaluated four pre-
+trained LLM models and concluded that the use of the BART-Large-CNN model in clini-
+cal documentation has the potential to reduce documentation burden. Although this 
+study scored ﬁve stars (out of ﬁve) on the quantitative descriptive scale of the MMAT, it 
+lacks qualitative feedback from clinicians to further assess the perceived value and utility 
+of generated summaries and capture semantic completeness [36]. Another randomized 
+usability study assessed the impact of an AI scribe system on clinical documentation eﬃ-
+ciency and quality [37]. Evaluated through the quantitative RCT scale of the MMAT, this 
+study received three stars (out of 5), as it was unclear whether randomization was appro-
+priately performed, and the second question on the comparability of the groups at base-
+line was judged irrelevant. 
+4. Discussion 
+4.1. Summary of Results 
+Despite the growing interest in leveraging AI to reduce the overwhelming burden of 
+clinical documentation [11,40], no prior systematic review has speciﬁcally addressed this 
+topic. This review aims to assess the impact of AI scribes on clinical documentation, clini-
+cian well-being, healthcare system eﬃciency, and patient engagement. Our ﬁndings sug-
+gest that while AI scribes may reduce documentation time and improve clinician work-
+ﬂow, evidence of their impact on patient outcomes and systemic eﬃciency remains lim-
+ited and inconsistent. 
+Our review indicated that AI scribes showed positive trends in provider engagement, 
+reducing documentation time and may help alleviate the perception of documentation 
+burden for some clinicians [31,32]. Similarly, other studies have found that AI scribes can 
+reduce documentation burden without aﬀecting patient satisfaction [41], and automating 
+
+
+PAGE 19
+Healthcare 2025, 13, 1447 
+19 of 25 
+ 
+ 
+clinical documentation can enhance perceived eﬃciency through NLP-based solutions 
+[42]. However, these beneﬁts are not universal, as studies have generally reported only 
+limited improvements in overall productivity [31]. 
+We provide a comprehensive overview of the beneﬁts and limitations of AI scribes 
+while identifying key areas for future research. Despite the beneﬁts of decreasing docu-
+mentation time in some cases [31,37,38], AI scribes exhibit variability in performance and 
+limitations. Accuracy remains a key challenge, particularly in complex clinical scenarios 
+or longer transcripts, which often require substantial human intervention for corrections, 
+thus reducing potential time savings [34,35,37]. Additionally, their impact on clinician 
+productivity metrics, such as workload eﬃciency and patient panel size, is inconsistent 
+[31]. Concerns about patient comfort, ethical considerations, and data security further un-
+derscore the need to address these challenges for broader adoption [31,35,36,38]. Our ﬁnd-
+ings align with those of prior studies that highlight the challenges in the accuracy of AI-
+generated documentation. For instance, signiﬁcant technical limitations have been re-
+ported in NLP systems [11], and inaccuracies in AI scribes often require human oversight, 
+which limits their impact on workﬂow eﬃciency [43]. 
+From an implementation perspective, the description of the successful integration of 
+AI scribes depended on several key requirements. These include comprehensive and in-
+dividualized training programs [31,32,35], technical advancements, such as seamless EHR 
+integration [32,33], and organizational preparation to align AI implementation with insti-
+tutional priorities [31,32]. The inconsistent performance of some AI models underscores 
+the need for user-centered design and systems thinking to address technical challenges 
+[36], as well as the importance of ongoing evaluation and iterative feedback for continu-
+ous reﬁnement [32]. Consistent with ﬁndings from our review [35,36,38], the need to es-
+tablish standards and patient consent processes to maintain trust in clinical settings was 
+also reported in another study [44]. Ethical concerns, including data privacy and patient 
+consent, have been highlighted elsewhere, emphasizing the potential risks to the patient-
+physician relationship [45]. 
+4.2. Strengths 
+We collaborated with Canada Health Infoway, an independent non-proﬁt organiza-
+tion, throughout all steps of this review to enhance the transferability of the ﬁndings. Our 
+sources, all from 2023 to 2024, provide an up-to-date and comprehensive portrait of the 
+rapidly evolving landscape of AI scribe interventions, allowing us to identify both current 
+trends and emerging developments. 
+4.3. Limitations 
+4.3.1. Limitations of This Review 
+Our search strategy was not peer-reviewed by another librarian. However, to facili-
+tate replication, we provide detailed documentation in Appendix A (see Table A1). Data 
+from the included studies were initially extracted by two novice reviewers. Subsequently, 
+an experienced reviewer with advanced expertise in methodology and digital health tech-
+nologies validated all extracted data. Our search was also conducted using English-lan-
+guage terms; thus, only studies with an English title, abstract, or keywords were screened 
+and included, which may have led to the exclusion of potentially relevant studies pub-
+lished in other languages. 
+ 
+ 
+
+
+PAGE 20
+Healthcare 2025, 13, 1447 
+20 of 25 
+ 
+ 
+4.3.2. Open Issues and Research Gaps Identiﬁed in the Included Literature 
+The studies included in this review had limited sample sizes and were conducted in 
+speciﬁc healthcare settings, limiting the generalizability of their ﬁndings. The accuracy 
+and performance of AI scribe systems vary signiﬁcantly, depending on the underlying 
+technology, model training data, and implementation approach. Most studies have fo-
+cused on proximal outcomes such as documentation time and perceived eﬃciency gains. 
+A meta-analysis was not performed due to the signiﬁcant heterogeneity in study designs, 
+intervention characteristics, outcome measures, and reporting formats. As a result, narra-
+tive synthesis was conducted to summarize and interpret ﬁndings across studies in a 
+structured manner. 
+Due to the limited number of empirical evaluations on this subject, methodological 
+variability, inconsistent sample size justiﬁcation, lack of intervention standardization, and 
+heterogeneity in outcome measures weaken the strength of evidence. When the ﬁeld is 
+developed further, future reviews should consider stricter inclusion criteria and encour-
+age adherence to established reporting guidelines to enhance comparability and validity. 
+Most of the included studies reported favorable outcomes for AI scribes, which raises the 
+possibility of publication bias. Given the small number of eligible studies, we could not 
+formally assess this bias, which should be considered when interpreting the results. 
+While this review focused on clinical and implementation outcomes, a systematic 
+comparison of AI scribe architectures (e.g., rule-based NLP vs. deep learning models) was 
+not feasible due to inconsistent reporting and high variability in system descriptions 
+across studies. A dedicated technical review is warranted as the ﬁeld evolves and more 
+studies with standardized, transparent descriptions of algorithmic frameworks become 
+available. 
+4.4. Future Directions 
+To advance the integration of AI scribes in healthcare, future research should priori-
+tize improving accuracy, identifying and reducing errors, and optimizing the user expe-
+rience through adaptive learning and feedback mechanisms. Standardized evaluation 
+frameworks and cost-eﬀectiveness analyses are essential for demonstrating their value 
+across diverse clinical settings. Additionally, addressing ethical concerns such as data pri-
+vacy and algorithmic bias is crucial for fostering trust and promoting widespread adop-
+tion. Pragmatic trials and longitudinal studies could further elucidate the long-term im-
+pacts of these tools on clinician well-being, workﬂow eﬃciency, and patient outcomes. 
+Future studies should place greater emphasis on capturing patient perspectives, particu-
+larly in relation to trust, communication dynamics, and perceived quality of care when AI 
+scribes are used, as these dimensions remain critically underexplored and are essential for 
+informed equitable implementation. 
+For healthcare administrators, AI scribes represent a promising tool for addressing 
+the growing administrative burden that contributes to clinician burnout. However, imple-
+menting AI scribe technology, like any complex healthcare intervention, requires careful 
+planning and execution. A key aspect highlighted by these studies was the preparation of 
+an EHR system for integration with the AI scribe solution. This involved creating new 
+note types, templates, and workﬂows tailored speciﬁcally for notes generated by an AI 
+scribe. Eﬀective clinician training, engagement, and commitment were identiﬁed as es-
+sential facilitators of adoption. Individualized training, particularly one-on-one champion 
+training in the early stages, has been shown to improve the learning curve of providers. 
+Ongoing support, such as having an on-site support person, is also crucial for trouble-
+shooting the technical or workﬂow issues that may arise during implementation. The im-
+plementation of AI scribes raises important ethical considerations that must be addressed 
+to ensure its safe, equitable, and trustworthy use in clinical settings. Data privacy is a 
+
+
+PAGE 21
+Healthcare 2025, 13, 1447 
+21 of 25 
+ 
+ 
+central concern, particularly when systems rely on ambient listening or passive audio cap-
+ture that may involve sensitive patient information. Transparent data governance, secure 
+storage, and clearly communicated consent processes are essential to maintain patient 
+trust. AI scribes trained on limited or biased datasets also risk perpetuating systemic in-
+equities, potentially leading to inaccuracies in documentation for under-represented pop-
+ulations. Therefore, it is critical to assess and mitigate these biases through inclusive 
+model development and continuous monitoring. AI scribes may be less eﬀective or even 
+inaccessible in certain contexts, such as resource-limited settings, multilingual environ-
+ments, or when patients have speech impairments, thus raising the risk of digital exclu-
+sion. Addressing these factors thoroughly during the implementation process can signif-
+icantly enhance the eﬀectiveness of AI-scribe solutions in clinical practice. Studies have 
+indicated that the accuracy of AI scribes can vary depending on the speciﬁc system and 
+context. Some AI systems, especially those incorporating human reviews, can achieve 
+high levels of accuracy, while others still require further development to improve their 
+reliability. 
+5. Conclusions 
+AI scribes demonstrated the potential to reduce documentation time and alleviate 
+clinician burden in certain settings, particularly when integrated with tailored workﬂows 
+and supported by individualized training, although improvements in overall productiv-
+ity and accuracy have been inconsistent across studies. Documentation outcomes showed 
+the most consistent beneﬁts, including enhanced eﬃciency and quality in clinical notes, 
+while impacts on patient outcomes and healthcare system eﬃciency were limited or 
+mixed, highlighting the need for further evaluation through pragmatic, real-world stud-
+ies. Further research is needed to address concerns related to patients’ perspectives, data 
+privacy, algorithmic bias, job displacement, and evolving dynamics of the healthcare 
+workforce in the context of AI adoption. As thoughtfully integrated AI scribes have be-
+come more widespread, future studies could provide valuable data on long-term out-
+comes, enhancing our understanding of their eﬀects on patient care, cost-eﬀectiveness, 
+and environmental sustainability. Given the high perceived value of AI scribes, their 
+adoption is often accelerated, underscoring the urgent need for better preparation, includ-
+ing robust implementation strategies, stakeholder engagement, and system-level readi-
+ness to ensure sustainable and eﬀective integration. 
+Supplementary Materials: The following supporting information can be downloaded at: 
+https://www.mdpi.com/article/10.3390/healthcare13121447/s1, PRISMA 2020 Checklist. Ref. [46] is 
+cited in the supplementary materials. 
+Author Contributions: M.S. designed the study. F.Y., M.S., and S.O. wrote the ﬁrst draft of this 
+manuscript. F.B. developed the search strategy. F.Y. and S.O. conducted the entire selection process 
+and extracted the data. F.N., T.S., V.C., S.O., and M.S. assessed the quality of the studies using the 
+Mixed Methods Appraisal Tool. The Canada Health Infoway representatives (S.H., B.G., and L.L.) 
+actively participated in all stages of this review. They were involved in deﬁning the research ques-
+tion, objectives, search strategy, and interpretation of results. All authors (F.N., T.S., V.C., S.O., S.H., 
+B.G., L.L., S.G.-L. and A.L.) have contributed to the interpretation of the results, edited. All authors 
+have read and agreed to the published version of the manuscript. 
+Funding: This systematic review was funded by the SPOR Evidence Alliance project number 24-
+1156. The SPOR Evidence Alliance Network was supported by the Canadian Institutes of Health 
+Research (CIHR) under the initiative of Canada’s Strategy on Patient-Oriented Research (SPOR). 
+Institutional Review Board Statement: Not applicable. 
+
+
+PAGE 22
+Healthcare 2025, 13, 1447 
+22 of 25 
+ 
+ 
+Informed Consent Statement: Not applicable. 
+Acknowledgments: The research team would like to acknowledge the contribution of the team at 
+Canada Health Infoway, Simon Hagens, Bobby Gheorghiu, and Linda Ling. Generative AI was used 
+in this manuscript to improve the syntax of sentences and arguments as well as to translate speciﬁc 
+terms or sentences from French to English. 
+Conﬂicts of Interest: The authors declare no conﬂicts of interests. 
+Appendix A 
+Table A1. Search strategy for all databases. 
+Medline (Ovid) 
+Date of the search: 1 November 2024 
+Database limit: no database search limit has been applied. 
+# Search strategy 
+Results 
+1 ((Ambient OR Clinical OR Medical OR automated OR virtual OR Digital OR AI OR “Artificial Intelli-
+gence” OR E) adj1 scrib*).ti,ab,kf 
+189 
+Embase (Embase.com) 
+Date of the search: 1 November 2024 
+Database limit: results have been limited to Embase & prepublications only. 
+# Search strategy 
+Results 
+1 ((Ambient OR Clinical OR Medical OR automated OR virtual OR Digital OR AI OR “Artificial Intelli-
+gence” OR E) NEAR/1 scrib*):ti,ab,kw 
+254 
+2 #1 AND [embase]/lim NOT ([embase]/lim AND [medline]/lim) 
+97 
+CINAHL (EBSCO) 
+Date of the search: 1 November 2024 
+Database limit: no database search limit has been applied. 
+# Search strategy 
+Results 
+1 
+TI ((Ambient OR Clinical OR Medical OR automated OR virtual OR Digital OR AI OR “Artificial Intel-
+ligence” OR E) N1 scrib*) OR AB ((Ambient OR Clinical OR Medical OR automated OR virtual OR 
+Digital OR AI OR “Artificial Intelligence” OR E) N1 scrib*) 
+144 
+Web of Science 
+Date of the search: 1 November 2024 
+Database limit: no database search limit has been applied. 
+# Search strategy 
+Results 
+1 TS = ((Ambient OR Clinical OR Medical OR automated OR virtual OR Digital OR AI OR “Artificial 
+Intelligence” OR E) NEAR/1 scrib*) 
+321 
+2 TS = (health* OR care OR Medic* OR clinical) 
+11,720,971 
+3 #1 AND #2 
+233 
+Arxiv (https://arxiv.org/) 
+Date of the search: 1 November 2024 
+Database limit: search in all fields. 
+# Search strategy 
+Results 
+1 “Ambient scribe” OR “Clinical scribe” OR “Medical scribe” OR “automated scribe” OR “virtual 
+scribe” OR “Digital scribe” OR “AI scribe” OR “E scribe” 
+5 
+Google Scholar (https://harzing.com/resources/publish-or-perish) 
+Date of the search: 1 November 2024 
+Database limit: only up to the 100 first results have been considered; citations and patents options have been removed. 
+# Search strategy 
+Results 
+1 “Ambient scribe” OR “Clinical scribe” OR “Medical scribe” OR “automated scribe” OR “virtual 
+scribe” OR “Digital scribe” OR “AI scribe” OR “E scribe” 
+100 
+
+
+PAGE 23
+Healthcare 2025, 13, 1447 
+23 of 25 
+ 
+ 
+The search was conducted using the Publish or Perish tool (https://harzing.com/resources/publish-
+or-perish, accessed on 1 November 2024), which enables structured querying of Google Scholar and 
+exporting of search results. 
+Appendix B 
+Table A2. MMAT ratings in each study. 
+Studies 
+Criteria from the Mixed Methods Appraisal Tool 
+S1 
+S2 
+1.1 1.2 1.3 1.4 1.5 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 4.4 4.5 5.1 5.2 5.3 5.4 5.5 
+Haberle [31] 
+Yes 
+Yes 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1 0 0 1 1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Hudelson [32] 
+Yes 
+Yes 
+1 1 0 1 1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1 1 1 0 1 1 0 0 0 0 
+Islam [33] 
+Yes 
+Yes 
+1 1 1 0 0 
+ 
+ 
+ 
+ 
+ 
+1 0 1 0 1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Kernberg [34] 
+Yes 
+Yes 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0 1 1 1 1 
+ 
+ 
+ 
+ 
+ 
+Nguyen [35] 
+Yes 
+Yes 
+1 1 0 1 1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0 0 1 0 0 1 0 0 0 0 
+Sezgin [36] 
+Yes 
+No 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1 1 1 1 1 
+ 
+ 
+ 
+ 
+ 
+vanBuchem [37] 
+Yes 
+Yes 
+ 
+ 
+ 
+ 
+ 
+0 0 1 1 1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Wang et [38] 
+Yes 
+Yes 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0 1 1 1 1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+References 
+1. 
+Johnson, K.B.; Neuss, M.J.; Detmer, D.E. Electronic health records and clinician burnout: A story of three eras. J. Am. Med. Inform. 
+Assoc. 2021, 28, 967–973. 
+2. 
+Gardner, R.L.; Cooper, E.; Haskell, J.; Harris, D.A.; Poplau, S.; Kroth, P.J.; Linzer, M. Physician stress and burnout: The impact 
+of health information technology. J. Am. Med. Inform. Assoc. 2019, 26, 106–114. 
+3. 
+Canadian Medical Association. Administrative burden: Facts. Canadian Medical Association. 2024. Available online: 
+https://www.cma.ca/our-focus/administrative-burden/facts (accessed on 10 December 2024). 
+4. 
+Rao, S.K.; Kimball, A.B.; Lehrhoﬀ, S.R.; Hidrue, M.K.; Colton, D.G.; Ferris, T.G.; Torchiana, D.F. The impact of administrative 
+burden on academic physicians: Results of a hospital-wide physician survey. Acad. Med. 2017, 92, 237–243. 
+5. 
+Gesner, E.J.; Gazarian, P.K.; Dykes, P.C. The burden and burnout in documenting patient care: An integrative literature review. 
+Stud. Health Technol. Inform. 2019, 264, 1194–1198. 
+6. 
+Tran, B.D.; Rosenbaum, K.; Zheng, K. An interview study with medical scribes on how their work may alleviate clinician burn-
+out through delegated health IT tasks. J. Am. Med. Inform. Assoc. 2021, 28, 907–914. https://doi.org/10.1093/jamia/ocaa345. 
+7. 
+Corby, S.; Ash, J.S.; Mohan, V.; Becton, J.; Solberg, N.; Bergstrom, R.; Orwoll, B.; Hoekstra, C.; Gold, J.A. A qualitative study of 
+provider burnout: Do medical scribes hinder or help? JAMIA Open 2021, 4, ooab047. https://doi.org/10.1093/jamiaopen/ooab047. 
+8. 
+Sattler, A.; Rydel, T.; Nguyen, C.; Lin, S. One year of family physicians’ observations on working with medical scribes. J. Am. 
+Board. Fam. Med. 2018, 31, 49–56. https://doi.org/10.3122/jabfm.2018.01.170314. 
+9. 
+Walker, K.J.; Dunlop, W.; Liew, D.; Staples, M.P.; Johnson, M.; Ben-Meir, M.; Rodda, H.G.; Turner, I.; Phillips, D. An economic 
+evaluation of the costs of training a medical scribe to work in Emergency Medicine. Emerg. Med. J. 2016, 33, 865–869. 
+https://doi.org/10.1136/emermed-2016-205934. 
+10. 
+Ghatnekar, S.; Faletsky, A.; Nambudiri, V.E. Digital scribes in dermatology: Implications for practice. J. Am. Acad. Dermatol. 
+2022, 86, 968–969. https://doi.org/10.1016/j.jaad.2021.11.011. 
+11. 
+Quiroz, J.C.; Laranjo, L.; Kocaballi, A.B.; Berkovsky, S.; Rezazadegan, D.; Coiera, E. Challenges of developing a digital scribe to 
+reduce clinical documentation burden. NPJ Digit. Med. 2019, 2, 114. 
+12. 
+Coiera, E.; Kocaballi, B.; Halamka, J.; Laranjo, L. The digital scribe. NPJ Digit. Med. 2018, 1, 58. https://doi.org/10.1038/s41746-
+018-0066-9. 
+13. 
+Nawab, K. Artiﬁcial intelligence scribe: A new era in medical documentation. Artif. Intell. Health 2024, 1, 12–15. 
+https://doi.org/10.36922/aih.3103. 
+14. 
+Solano, L.A.; Smith, R. Can AI Hear Me? Nine Facts about the Artiﬁcial Intelligence scribe. Available online: 
+https://doi.org/10.59867/nhma0408 (accessed on 12 December 2024). 
+15. 
+Morandín-Ahuerma, F. What is artiﬁcial intelligence? Int. J. Res. Publ. Rev. 2022, 3, 1947–1951.  
+16. 
+Rathore, F.A.; Rathore, M.A. The emerging role of artiﬁcial intelligence in healthcare. J. Pak. Med. Assoc. 2023, 73, 1368–1369. 
+https://doi.org/10.47391/JPMA.23-48. 
+
+
+PAGE 24
+Healthcare 2025, 13, 1447 
+24 of 25 
+ 
+ 
+17. 
+Mishra, V.; Ugemuge, S.; Tiwade, Y. Artiﬁcial intelligence changing the future of healthcare diagnostics. J. Cell Biotechnol. 2023, 
+9, 161–168. https://doi.org/10.3233/JCB-230118. 
+18. 
+van Buchem, M.M.; Boosman, H.; Bauer, M.P.; Kant, I.M.J.; Cammel, S.A.; Steyerberg, E.W. The digital scribe in clinical practice: 
+A scoping review and research agenda. NPJ Digit. Med. 2021, 4, 57. https://doi.org/10.1038/s41746-021-00432-5. 
+19. 
+Tierney, A.A.; Gayre, G.; Hoberman, B.; Mattern, B.; Ballesca, M.; Kipnis, P.; Liu, V.; Lee, K. Ambient artiﬁcial intelligence scribes 
+to alleviate the burden of clinical documentation. NEJM Catal. Innov. Care Deliv. 2024, 5, CAT.23.0404. 
+20. 
+Finley, G.; Edwards, E.; Robinson, A.; Brenndoerfer, M.; Sadoughi, N.; Fone, J.; Axtmann, N.; Miller, M.; Suendermann-Oeft, D. 
+An automated medical scribe for documenting clinical encounters. In Proceedings of the 2018 Conference of the North American 
+Chapter of the Association for Computational Linguistics: Demonstrations, New Orleans, LA, USA, 2–4 June 2018; pp. 11–15. 
+21. 
+Crampton, N.H. Ambient virtual scribes: Mutuo Health’s AutoScribe as a case study of artiﬁcial intelligence-based technology. 
+Healthc. Manag. Forum 2020, 33, 34–38. https://doi.org/10.1177/0840470419872775. 
+22. 
+Shah, S.J.; Devon-Sand, A.; Ma, S.P.; Jeong, Y.; Crowell, T.; Smith, M.; Liang, A.S.; Delahaie, C.; Hsia, C.; Shanafelt, T.; et al. 
+Ambient artiﬁcial intelligence scribes: Physician burnout and perspectives on usability and documentation burden. J. Am. Med. 
+Inform. Assoc. 2025, 32, 375–380. https://doi.org/10.1093/jamia/ocae295. 
+23. 
+Biswas, A.; Talukdar, W. Intelligent clinical documentation: Harnessing generative AI for patient-centric clinical note genera-
+tion. Int. J. Inf. Technol. 2024, 12, 1483. https://doi.org/10.38124/ijisrt/IJISRT24MAY1483. 
+24. 
+Lynn, L.A. Artiﬁcial intelligence systems for complex decision-making in acute care medicine: A review. Patient Saf. Surg. 2019, 
+13, 6. https://doi.org/10.1186/s13037-019-0188-2. 
+25. 
+Higgins, J.P.T.; Thomas, J.; Chandler, J.; Cumpston, M.; Li, T.; Page, M.J.; Welch, V.A. (Eds.) Cochrane Handbook for Systematic 
+Reviews of Interventions Version 6.5 (updated August 2024); Cochrane: London, UK, 2024. Available online: www.train-
+ing.cochrane.org/handbook (accessed on 12 December 2024). 
+26. 
+Page, M.J.; McKenzie, J.E.; Bossuyt, P.M.; Boutron, I.; Hoﬀmann, T.C.; Mulrow, C.D.; Shamseer, L.; Tetzlaﬀ, J.M.; Akl, E.A.; 
+Brennan, S.E.; et al. The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. PLoS Med. 2021, 18, 
+e1003583. https://doi.org/10.1371/journal.pmed.1003583. 
+27. 
+Covidence. Covidence Systematic Review Software; Veritas Health Innovation: Melbourne, Australia. Available online: 
+https://www.covidence.org/ (accessed on 12 December 2024). 
+28. 
+Hong, Q.N.; Pluye, P.; Fàbregues, S.; Bartlett, G.; Boardman, F.; Cargo, M.; Dagenais, P.; Gagnon, M.P.; Griﬃths, F.; Nicolau, B.; 
+et al. Improving the content validity of the mixed methods appraisal tool: A modiﬁed e-Delphi study. J. Clin. Epidemiol. 2019, 
+111, 49–59. 
+29. 
+Hong, Q.N.; Fàbregues, S.; Bartlett, G.; Boardman, F.; Cargo, M.; Dagenais, P.; Gagnon, M.P.; Griﬃths, F.; Nicolau, B.; O’Cathain, 
+A.; et al. The mixed methods appraisal tool (MMAT) version 2018 for information professionals and researchers. EFI 2018, 34, 
+285–291. https://doi.org/10.3233/EFI-180221. 
+30. 
+Hong, Q.N.; Pluye, P.; Fàbregues, S.; Bartlett, G.; Boardman, F.; Cargo, M.; Dagenais, P.; Gagnon, M.P.; Griﬃths, F.; Nicolau, B.; 
+et al. Mixed methods appraisal tool (MMAT) version 2018, user guide. Mix. Methods Apprais. Tool 2018, 1148552, 1–7. Available 
+online: https://content.iospress.com/articles/education-for-information/eﬁ180221 (accessed on 11 February 2025). 
+31. 
+Haberle, T.; Cleveland, C.; Snow, G.L.; Barber, C.; Stookey, N.; Thornock, C.; Younger, L.; Mullahkhel, B.; Ize-Ludlow, D. The 
+impact of nuance DAX ambient listening AI documentation: A cohort study. J. Am. Med. Inform. Assoc. 2024, 31, 975–979. 
+32. 
+Hudelson, C.; Gunderson, M.A.; Pestka, D.; Christiaansen, T.; Stotka, B.; Kissock, L.; Markowitz, R.; Badlani, S.; Melton, G.B. 
+Selection and Implementation of Virtual Scribe Solutions to Reduce Documentation Burden: A Mixed Methods Pilot. AMIA 
+Summits Transl. Sci. Proc. 2024, 2024, 230–238. 
+33. 
+Islam, M.N.; Mim, S.T.; Tasﬁa, T.; Hossain, M.M. Enhancing patient treatment through automation: The development of an 
+eﬃcient scribe and prescribe system. Inform. Med. Unlocked 2024, 45, 101456. 
+34. 
+Kernberg, A.; Gold, J.A.; Mohan, V. Using ChatGPT-4 to Create Structured Medical Notes From Audio Recordings of Physician-
+Patient Encounters: Comparative Study. J. Med. Internet Res. 2024, 26, e54419. 
+35. 
+Nguyen, O.T.; Turner, K.; Charles, D.; Sprow, O.; Perkins, R.; Hong, Y.R.; Islam, J.Y.; Khanna, N.; Alishahi Tabriz, A.; Hallanger-
+Johnson, J.; et al. Implementing digital scribes to reduce electronic health record documentation burden among cancer care 
+clinicians: A mixed-methods pilot study. JCO Clin. Cancer Inform. 2023, 7, e2200166. 
+36. 
+Sezgin, E.; Sirrianni, J.W.; Kranz, K. Evaluation of a Digital Scribe: Conversation Summarization for Emergency Department 
+Consultation Calls. Appl. Clin. Inform. 2024, 15, 600–611. 
+37. 
+van Buchem, M.M.; Kant, I.M.; King, L.; Kazmaier, J.; Steyerberg, E.W.; Bauer, M.P. Impact of a digital scribe system on clinical 
+documentation time and quality: Usability study. JMIR AI 2024, 3, e60020. 
+
+
+PAGE 25
+Healthcare 2025, 13, 1447 
+25 of 25 
+ 
+ 
+38. 
+Wang, J.; Lavender, M.; Hoque, E.; Brophy, P.; Kautz, H. A patient-centred digital scribe for automatic medical documentation. 
+JAMIA Open 2021, 4, ooab003. 
+39. 
+PRISMA Statement. PRISMA 2020 Flow Diagram. Published 2021. Available online: https://www.prisma-statement.org/prisma-
+2020-ﬂow-diagram (accessed on 11 February 2025). 
+40. 
+Tran, B.D.; Chen, Y.; Liu, S.; Zheng, K. How does medical scribes’ work inform development of speech-based clinical documen-
+tation technologies? A systematic review. J. Am. Med. Inform. Assoc. 2020, 27, 808–817. https://doi.org/10.1093/jamia/ocaa020. 
+41. 
+Benko, S.; Idarraga, A.; Bohl, D.D.; Hamid, K.S. Virtual scribe services decrease documentation burden without aﬀecting patient 
+satisfaction: A randomized controlled trial. Foot Ankle Orthop. 2019, 4, S105. https://doi.org/10.1177/2473011419S00105. 
+42. 
+Li, B.; Crampton, N.; Yeates, T.; Xia, Y.; Tian, X.; Truong, K. Automating clinical documentation with digital scribes: Under-
+standing the impact on physicians. In Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems, 
+Yokohama, Japan, 8–13 May 2021; pp. 1–12. 
+43. 
+Mojeski, J.A.; Singh, J.; McCabe, J.; Colegio, O.R.; Rothman, I. An institutional scribe program increases productivity in a der-
+matology clinic. Health Policy Technol. 2020, 9, 174–176. https://doi.org/10.1016/j.hlpt.2020.03.008. 
+44. 
+Corby, S.; Gold, J.A.; Mohan, V.; Solberg, N.; Becton, J.; Bergstrom, R.; Orwoll, B.; Hoekstra, C.; Ash, J.S. A sociotechnical mul-
+tiple perspectives approach to the use of medical scribes: A deeper dive into the scribe-provider interaction. In AMIA Annual 
+Symposium Proceedings; American Medical Informatics Association: Bethesda, MD, USA, 2019; pp. 333–342. PMID:32308826; 
+PMCID: PMC7153135. 
+45. 
+Reuben, D.B.; Miller, N.; Glazier, E.; Koretz, B.K. Frontline account: Physician partners: An antidote to the electronic health 
+record. J. Gen. Intern. Med. 2016, 31, 961–963. https://doi.org/ 10.1007/s11606-016-3727-x. 
+46. 
+Page MJ, McKenzie JE, Bossuyt PM, Boutron I, Hoﬀmann TC, Mulrow CD, et al. The PRISMA 2020 statement: an updated 
+guideline for reporting systematic reviews. BMJ 2021, 372, n71. https://doi.org/10.1136/bmj.n71.  
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual au-
+thor(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to 
+people or property resulting from any ideas, methods, instructions or products referred to in the content. 

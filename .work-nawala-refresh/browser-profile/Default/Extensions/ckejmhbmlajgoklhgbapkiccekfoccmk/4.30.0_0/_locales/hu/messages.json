@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android telefonok"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple telefonok"
+   },
+   "button_feedback": {
+      "message": "Értékelés hozzáadása"
+   },
+   "button_message": {
+      "message": "Küldjön üzenetet nekünk"
+   },
+   "close": {
+      "message": "Bezárás"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Számítógépek"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Eszköz neve"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, stb."
+   },
+   "contact_title": {
+      "message": "Az eszköz, amit keres, nincs a listán? Mondja el nekünk!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Mobil nézet aktiválása ezen a lapon"
+   },
+   "copied": {
+      "message": "Másolva"
+   },
+   "custom_device_add": {
+      "message": "Egyéni eszköz hozzáadása"
+   },
+   "custom_device_dpr": {
+      "message": "Eszköz pixel arány"
+   },
+   "custom_device_error_name": {
+      "message": "Az eszköz neve kötelező."
+   },
+   "custom_device_error_os": {
+      "message": "Az operációs rendszer kötelező."
+   },
+   "custom_device_error_ua": {
+      "message": "A user agent kötelező."
+   },
+   "custom_device_error_viewport": {
+      "message": "A viewport szélességének és magasságának 10 és 4096 között kell lennie."
+   },
+   "custom_device_height": {
+      "message": "Viewport magasság (px)"
+   },
+   "custom_device_less": {
+      "message": "Kevesebb beállítás"
+   },
+   "custom_device_more": {
+      "message": "Több beállítás"
+   },
+   "custom_device_name": {
+      "message": "Eszköz neve"
+   },
+   "custom_device_network": {
+      "message": "Hálózat"
+   },
+   "custom_device_os_name": {
+      "message": "Operációs rendszer"
+   },
+   "custom_device_os_version": {
+      "message": "OS verzió"
+   },
+   "custom_device_submit": {
+      "message": "Hozzáadás"
+   },
+   "custom_device_title": {
+      "message": "Egyéni eszköz hozzáadása"
+   },
+   "custom_device_ua": {
+      "message": "User agent lánc"
+   },
+   "custom_device_ua_custom": {
+      "message": "Egyéni user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Viewport szélesség (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Az eszköz vizuális megjelenítése nem tölthető be. Ezt okozhatja egy reklámblokkoló vagy a vállalat biztonsági politikája. A szimulátor teljes mértékben használható marad, csak a makett nem jelenik meg."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Eszköz makett nem elérhető"
+   },
+   "device_variant_folded": {
+      "message": "Összehajtva"
+   },
+   "device_variant_unfolded": {
+      "message": "Kihajtva"
+   },
+   "dimensions": {
+      "message": "Méretek"
+   },
+   "error": {
+      "message": "Hiba"
+   },
+   "error_contact": {
+      "message": "{Vegye fel velünk a kapcsolatot}, ha a probléma továbbra is fennáll."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Ingyenes Chrome-bővítmény a webhelyek tesztelésére és előnézetére több mint 100 eszközön"
+   },
+   "extName": {
+      "message": "Mobiltelefon szimulátor - reszponzív webhely tesztelése"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Nem válaszolok"
+   },
+   "feedback_company_type": {
+      "message": "Milyen típusú vállalat az Ön cége?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Kisvállalkozás (10-49 alkalmazott)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Szabadúszó"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Nagyon nagy vállalat / csoport (5000+ alkalmazott)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikrovállalkozás (1-9 alkalmazott)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Nagyvállalat (250-4999 alkalmazott)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Középvállalkozás (50-249 alkalmazott)"
+   },
+   "feedback_error_required": {
+      "message": "Minden mező üres 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Milyen gyakran használja ezt a kiterjesztést?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Alkalmanként"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Hetente többször"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Napi"
+   },
+   "feedback_frequency_rare": {
+      "message": "Ritkán"
+   },
+   "feedback_improvements": {
+      "message": "Milyen fejlesztéseket szeretne látni?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Egy ötlet, egy súrlódás, egy hiány..."
+   },
+   "feedback_profession": {
+      "message": "Mi az Ön szakmai osztálya?"
+   },
+   "feedback_profession_designer": {
+      "message": "Design"
+   },
+   "feedback_profession_developer": {
+      "message": "Fejlesztés"
+   },
+   "feedback_profession_marketing": {
+      "message": "Marketing"
+   },
+   "feedback_profession_other": {
+      "message": "Egyéb"
+   },
+   "feedback_profession_product": {
+      "message": "Termékmenedzsment"
+   },
+   "feedback_profession_qa": {
+      "message": "Teszt / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Értékesítés"
+   },
+   "feedback_submit": {
+      "message": "Küldés"
+   },
+   "feedback_submitted": {
+      "message": "Nagyon köszönjük a visszajelzést 🤗"
+   },
+   "feedback_title": {
+      "message": "Segítsen nekünk, hogy a Mobile FIRST még hasznosabb legyen az Ön számára 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Webhely tesztelése, ügyfélbemutatók készítése..."
+   },
+   "feedback_use_cases": {
+      "message": "Miért használja a Mobile FIRST-t?"
+   },
+   "get_pro": {
+      "message": "PRO verzió beszerzése"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Legújabb frissítések"
+   },
+   "link": {
+      "message": "Link"
+   },
+   "logout_modale_button": {
+      "message": "Bejelentkezés"
+   },
+   "logout_modale_message": {
+      "message": "Ez az eszköz már nem része az engedélyezett termináljainak. Ha manuálisan távolította el ezt a hozzáférést, új bejelentkezés szükséges."
+   },
+   "logout_modale_message2": {
+      "message": "Biztonsági okokból automatikusan kijelentkeztünk a fiókjából. De újra bejelentkezhet az alábbi gombra kattintva."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Meg szeretné osztani az előfizetését? Más személyek engedélyezéséhez egyszerűen adja hozzá őket a fiókja \"Felhasználók\" szekciójában."
+   },
+   "logout_modale_title": {
+      "message": "Önt automatikusan kijelentkeztették ezen az eszközön"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Eszközök láthatók a lapon"
+   },
+   "menu_add_window": {
+      "message": "Ablak hozzáadása"
+   },
+   "menu_change_device": {
+      "message": "Eszköz váltása vagy összehasonlítása"
+   },
+   "menu_close_alone": {
+      "message": "Szimulátor kikapcsolása"
+   },
+   "menu_close_window": {
+      "message": "Fermer cette fenêtre"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Az eszköz, amit keres, nincs a listán? Mondja el nekünk!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Saját egyéni eszközeim"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Adja hozzá saját egyéni eszközeit!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Összehasonlító mód kikapcsolása"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Összehasonlító mód bekapcsolása"
+   },
+   "menu_extensions": {
+      "message": "Fedezze fel más Chrome kiterjesztéseinket"
+   },
+   "menu_faq_all": {
+      "message": "Összes gyakran ismételt kérdés megtekintése"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Hogyan lehet észlelni, hogy a webhelyem a szimulátorban jelenik meg?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Hogyan aktiválható a szimulátor inkognitó módban?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Hogyan lehet egy képet beilleszteni egy eszköz keretébe?"
+   },
+   "menu_faq_scroll": {
+      "message": "Nem lehet görgetni a szimulátorban"
+   },
+   "menu_faq_shortcut": {
+      "message": "Hogyan állíthatók be billentyűparancsok?"
+   },
+   "menu_faq_subscription": {
+      "message": "Miért nem működik az előfizetésem?"
+   },
+   "menu_faq_title": {
+      "message": "Gyakran ismételt kérdések"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Kedvencek"
+   },
+   "menu_filter_brand": {
+      "message": "Márka"
+   },
+   "menu_filter_clear": {
+      "message": "Törlés"
+   },
+   "menu_filter_no_result": {
+      "message": "Nincs olyan eszköz, amely megfelel ezeknek a szűrőknek."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Visszaállítás"
+   },
+   "menu_filter_screen": {
+      "message": "Képernyő"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Számítógép"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobil"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tablet"
+   },
+   "menu_filter_selected": {
+      "message": "$1 kiválasztva"
+   },
+   "menu_filter_year": {
+      "message": "Év"
+   },
+   "menu_info_device": {
+      "message": "Ennek az eszköznek a jellemzői és makettje"
+   },
+   "menu_info_device_features": {
+      "message": "Jellemzők (viewport felbontás, stb.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Ingyenes mockup átlátszó PNG-ben"
+   },
+   "menu_real_simulation_off": {
+      "message": "Visszatérés a helyi szimulációhoz"
+   },
+   "menu_real_simulation_on": {
+      "message": "Indítás valódi eszközön"
+   },
+   "menu_report": {
+      "message": "Hiba jelentése"
+   },
+   "menu_rotate": {
+      "message": "Tájolás megváltoztatása"
+   },
+   "menu_screencast": {
+      "message": "Képernyővideó rögzítése"
+   },
+   "menu_screenshot": {
+      "message": "Képernyőkép készítése"
+   },
+   "menu_search_placeholder": {
+      "message": "Név, felbontás, OS…"
+   },
+   "menu_search_title": {
+      "message": "Keresés"
+   },
+   "menu_send_improvement": {
+      "message": "Fejlesztési javaslat küldése"
+   },
+   "menu_send_message": {
+      "message": "Segítségközpont"
+   },
+   "menu_settings": {
+      "message": "Beállítások"
+   },
+   "menu_share": {
+      "message": "Megosztás kollégával, baráttal,..."
+   },
+   "menu_vote_feature": {
+      "message": "Szavazzon a kívánt funkciókra"
+   },
+   "menu_zoom": {
+      "message": "Nagyítás az eszközön"
+   },
+   "modale_bug_contact": {
+      "message": "Van egy hibád vagy egy fejlesztési ötleted? {Lépj kapcsolatba velünk}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "További beállítások"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Fedezze fel most a több eszköz összehasonlításának új funkcióját!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Hasonlítsa össze több eszköz megjelenítését egyidejűleg ugyanabban az ablakban. Görgetés, kattintások, billentyűzet szinkronizálva."
+   },
+   "new_video_feature_h1": {
+      "message": "Fedezze fel most az új videófelvételi funkciót!"
+   },
+   "new_video_feature_h2": {
+      "message": "Rögzítsen jobb minőségben, új opciókkal és átlátszó háttérrel"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Frissítés v4.14.5\u003C/strong>Jelentős növekedés a képernyőképek \u003Cstrong>felbontásában és minőségében\u003C/strong> \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Frissítés v4.15.0\u003C/strong> \u003Cstrong>Érintés görgetés\u003C/strong> aktiválása okostelefonok és táblagépek számára \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Frissítés v4.15.0\u003C/strong>A \u003Cstrong>touch scroll\u003C/strong> aktiválása okostelefonok és táblagépek számára."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Frissítés v4.15.5\u003C/strong>\u003Cul>\u003Cli>Javítás a teljes oldalas képernyőképeknél \u003Cstrong>helyi fájlok\u003C/strong> esetén.\u003C/li>\u003Cli>Javítás a vh, dhv, lvh, svh egységeknél \u003Cstrong>iOS&nbsp;26\u003C/strong> rendszeren.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Frissítés v4.16.0\u003C/strong>Lehetőség egyéni eszközök létrehozására \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Frissítés v4.17.0\u003C/strong>Hozzáadva a több eszköz egyidejű összehasonlításának funkciója! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Üdvözöljük a Mobile FIRST-ben 👋\u003C/strong>Szimuláljon egy kattintással telefonokat, táblagépeket és számítógépeket, hogy egyszerűen tesztelje és megtekintse webhelyeit.\u003Cbr>\u003Cbr>\u003Cstrong>A menü jobbra található ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Opcionális"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Telepítés"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Ez a kiterjesztés lehetővé teszi, hogy bármilyen színt rögzítsen a képernyőn."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Színválasztó"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Azonosítsa egy kattintással a betűtípust bármely weboldalon található szövegen."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Betűtípus kereső"
+   },
+   "other_extensions_h1": {
+      "message": "Fedezze fel vadonatúj ingyenes kiterjesztéseinket"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Speciális"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Opció engedélyezése"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Ez a szimulátor alapértelmezés szerint nem aktiválható helyi fájlokon (file:///), de manuálisan engedélyezheti az opciót a Chrome beállításaiban."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Ez a szimulátor alapértelmezés szerint nem aktiválható helyi fájlokon (file:///), de engedélyezheti a helyi fájlokhoz való hozzáférést a kiterjesztés beállításaiban a Firefoxon."
+   },
+   "popup_site_incompatible": {
+      "message": "A szimulátor nem aktiválható a böngésző natív oldalán. Próbálja meg egy másik lapon vagy böngésszen egy webhelyen, majd indítsa újra."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Minden videóbeállítás"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Több eszköz összehasonlítása"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Évente számlázva"
+   },
+   "pro_modale_button": {
+      "message": "Feliratkozom"
+   },
+   "pro_modale_from": {
+      "message": "Kezdve"
+   },
+   "pro_modale_h1": {
+      "message": "Legyen PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Hirdetések eltávolítása"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Konvertálja videófelvételeit GIF és MP4 formátumokra"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Minden eszköz szimulálása"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Képernyőképek szerkesztése"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Hasonlítson össze egyszerre több mint két eszközt"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Tesztelje webhelyét egy valódi eszközön, a felhőből"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Minden videófelvételi beállítás feloldása"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Minden beállítás feloldása"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Korlátlan videófelvételek készítése"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Korlátlan képernyőképek készítése"
+   },
+   "pro_modale_h2": {
+      "message": "Legyen PRO és támogassa aktívan ennek a kiterjesztésnek a fejlesztését a fejlesztő támogatásával."
+   },
+   "pro_modale_link_1": {
+      "message": "Vagy"
+   },
+   "pro_modale_link_2": {
+      "message": "bejelentkezem"
+   },
+   "pro_modale_link_3": {
+      "message": "az előfizetői fiókomba"
+   },
+   "pro_modale_recurring_month": {
+      "message": "hónap"
+   },
+   "pro_modale_savings": {
+      "message": "Megtakarítás"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Éves"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Havi"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "a 7 napos ingyenes próbaidőszak után"
+   },
+   "pro_modale_trial_button": {
+      "message": "Indítsa el a 7 napos ingyenes próbaverziómat"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Próbálja ki a PRO verziót ingyen 7 napig"
+   },
+   "pro_modale_trial_note": {
+      "message": "Ma semmit sem kell fizetni · Nincs kötelezettség, bármikor lemondható"
+   },
+   "pro_modale_trial_then": {
+      "message": "majd"
+   },
+   "pro_modale_trial_today": {
+      "message": "ma"
+   },
+   "real_simulation_baseline": {
+      "message": "Tervezzen a szimulátoron, fejezze be egy Live device-on"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Kártya hozzáadása"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "A fizetés megerősítése nem sikerült. Nem történt levonás."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Mégse"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Fizetés törölve. Nem történt levonás."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Bankkártya"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Módosítás"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Bezárás"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "A percek vásárlása nem elérhető a fiókja pénznemében. Lépjen kapcsolatba velünk."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "A fizetést a bankja elutasította. Nem történt levonás."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "A PayPal elutasította a fizetést. Nem történt levonás."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "A fizetést nem sikerült végrehajtani. Próbálja újra később."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Egy fizetés már folyamatban van. Fejezze be vagy várjon néhány percet."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Számla megtekintése"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Minden vásárlásról számla készül."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Nincs mentett bankkártya a fiókjában."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "A percek vásárlása csak aktív előfizetésekre vonatkozik."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Fizessen $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Fizessen $1-t PayPal-lal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Fizetési mód"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Fizetése feldolgozás alatt van: a percek hozzáadódnak, amint megerősítik."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Újrapróbálkozás"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Bankja kérheti, hogy erősítse meg a fizetést egy új lapon."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Részösszeg (nettó)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 perc hozzáadva a fiókjához."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "ÁFA ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Fiókja perceit az adminisztrátor kezeli. Lépjen kapcsolatba vele a feltöltéshez:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Fiókja perceit az adminisztrátor kezeli. Lépjen kapcsolatba vele a feltöltéshez."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Vásároljon $1 percet"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Végösszeg (bruttó)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 percenként"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Fizetési kártyám módosítása"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Előfizetés nélkül, érvényes $1 hónapig"
+   },
+   "real_simulation_contact": {
+      "message": "Kapcsolat"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Lépjen kapcsolatba a csapat adminisztrátorával további percekért."
+   },
+   "real_simulation_contact_us": {
+      "message": "Lépjen kapcsolatba velünk"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Folytassa a teszteket"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Kompatibilis Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Ez az eszköz nem érhető el valós szimulációban."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Kompatibilis eszközök megtekintése"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "A szimulátor $1 eszköze indítható valós szimulációban. A többi továbbra is elérhető helyi szimulációban."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Kompatibilis eszközök"
+   },
+   "real_simulation_disabled": {
+      "message": "A valódi eszköz szimulációja átmenetileg le van tiltva. Dolgozunk a helyreállításon, kérjük, próbálja meg később."
+   },
+   "real_simulation_error": {
+      "message": "A valódi eszköz nem elérhető. Ellenőrizze a kapcsolatot, és próbálja újra."
+   },
+   "real_simulation_geolocation": {
+      "message": "Helymeghatározás"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "A valós eszközön futó munkamenet $1 inaktivitás után leállt."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Automatikus leállás inaktivitás után"
+   },
+   "real_simulation_language": {
+      "message": "Nyelv"
+   },
+   "real_simulation_learn_more": {
+      "message": "Tudjon meg többet"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Régi fizetős csomagja nem tartalmazza a valós eszközön futó szimulációt. E funkció kihasználásához váltson egyik új csomagunkra."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Váltson új csomagokra"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Előfizetésem frissítése"
+   },
+   "real_simulation_local_help": {
+      "message": "Hogyan hozzunk létre alagutat?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Adjon meg egy nyilvános címet, ne egy helyi címet."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Ez az oldal egy helyi szerveren fut: indításkor felkérést kap, hogy tegye elérhetővé az interneten egy alagúton keresztül (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Indítás ezen az alagúton keresztül"
+   },
+   "real_simulation_local_text": {
+      "message": "Tegye elérhetővé egy alagúttal, például az alábbi parancs segítségével, majd illessze be a kapott nyilvános címet."
+   },
+   "real_simulation_local_title": {
+      "message": "Ez a webhely egy helyi szerveren fut, amelyet a valódi eszköz nem érhet el."
+   },
+   "real_simulation_local_url": {
+      "message": "A valós szimulációhoz http(s) weboldal szükséges. Helyi fájlokkal nem működik."
+   },
+   "real_simulation_location_apply": {
+      "message": "Helyzet alkalmazása"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Mégse"
+   },
+   "real_simulation_location_change": {
+      "message": "GPS helyzet módosítása"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Ugrás a koordinátákhoz"
+   },
+   "real_simulation_location_custom": {
+      "message": "Egyéni helyzet"
+   },
+   "real_simulation_location_default": {
+      "message": "Párizs"
+   },
+   "real_simulation_location_hint": {
+      "message": "Kattintson vagy húzza a jelölőt"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Szél."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Hossz."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Nem található hely."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Újraközéppontozás a pontra"
+   },
+   "real_simulation_location_recents": {
+      "message": "Legutóbbiak"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Helyazonosítás…"
+   },
+   "real_simulation_location_results": {
+      "message": "Eredmények"
+   },
+   "real_simulation_location_search": {
+      "message": "Cím, város vagy koordináták"
+   },
+   "real_simulation_location_search_error": {
+      "message": "A keresés jelenleg nem elérhető. Elhelyezheti a jelölőt a térképen."
+   },
+   "real_simulation_location_selected": {
+      "message": "Kiválasztott pont"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS helyzet"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Nagyítás"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Kicsinyítés"
+   },
+   "real_simulation_login_required": {
+      "message": "Jelentkezzen be a Mobile FIRST fiókjába, hogy elindíthassa webhelyét egy valódi eszközön."
+   },
+   "real_simulation_max_duration": {
+      "message": "A valódi eszközön futó munkamenet elérte a maximális időtartamot. Indítson újra egyet a tesztelés folytatásához."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 perc Live Device / hónap"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "tartalmazza már a Starter csomagban is"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ minden PRO funkció"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(eszközök, beállítások,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Lista megtekintése"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "A legújabb iPhone-októl a legelterjedtebb Androidokig."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 eszköz készen néhány másodperc alatt."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Natív űrlapmezők, rendszerbillentyűzet és testreszabott GPS pozíció."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Egy valódi mobil operációs rendszer összes funkciója"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Natív Safari WebKit és Chrome Android, hogy azonosíthassa a legkisebb megjelenítési problémát is."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "A valódi renderelő motor."
+   },
+   "real_simulation_modale_from": {
+      "message": "kezdve"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Tervezzen a szimulátoron, véglegesítsen valós körülmények között"
+   },
+   "real_simulation_modale_h2": {
+      "message": "A szimulátor továbbra is az ideális eszköz a különböző képernyőformátumok gyors tervezéséhez és iterálásához.\u003Cbr>Amikor eljön az érvényesítés ideje, a Live device átveheti a stafétát egy felhőben tárolt iOS vagy Android eszközzel, amelyet közvetlenül az Ön lapjáról irányítanak."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Élőben"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Bejelentkezés"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Már előfizető?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "További csomagok megtekintése"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ hónap"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 perc\u003C/strong> / hónap tartalmazza a \u003Cstrong>$2\u003C/strong> csomagban"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Csomagok megtekintése"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Több percre van szüksége?"
+   },
+   "real_simulation_or": {
+      "message": "vagy"
+   },
+   "real_simulation_os_version": {
+      "message": "Verzió $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Fizetés frissítése"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Az előfizetés utolsó fizetése sikertelen volt. Frissítse a fizetési módot, hogy visszakapja a valós eszköz szimulációs perceit."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "A csapata előfizetésének utolsó fizetése sikertelen volt. A valós eszköz szimulációs percei visszatérnek, amint az adminisztrátor rendezte azt."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Fizetés függőben"
+   },
+   "real_simulation_pro_only": {
+      "message": "A valós eszközön futó szimuláció csak fizetős csomagjainkban érhető el."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Felhasználta a rendelkezésre álló $1 percet"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Ebben a hónapban felhasználta az összes valódi eszközön töltött percét. A helyi szimuláció továbbra is elérhető."
+   },
+   "real_simulation_quota_reset": {
+      "message": "A használati korlátok visszaállítása ekkor: \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 perc maradt ebben a hónapban"
+   },
+   "real_simulation_retry": {
+      "message": "Újrapróbálkozás"
+   },
+   "real_simulation_session_ended": {
+      "message": "A valódi eszközön futó munkamenet inaktivitás miatt véget ért."
+   },
+   "real_simulation_session_revoked": {
+      "message": "A valódi eszközön futó munkamenet megszakadt, mert egyszerre több helyen volt megnyitva."
+   },
+   "real_simulation_start": {
+      "message": "Felhő szimulátor indítása"
+   },
+   "real_simulation_starting": {
+      "message": "Csatlakozás egy valódi eszközhöz…"
+   },
+   "real_simulation_title": {
+      "message": "Live device szimuláció"
+   },
+   "real_simulation_trial_note": {
+      "message": "A valós eszközön futó szimuláció nem érhető el a próbaidőszak alatt. A percek az előfizetés kezdetétől lesznek elérhetők."
+   },
+   "real_simulation_trial_title": {
+      "message": "Nem tartalmazza a próbaidőszak alatt"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Másolás"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare dokumentáció"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Értem"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "letöltések"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "A Cloudflare Quick Tunnels nem igényel regisztrációt. A cím minden indításkor változik, és csak tesztelésre szolgálnak, nem termelésre."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Ingyenes és fiók nélkül."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Parancs Debian / Ubuntu (x86_64) rendszerekhez. Más disztribúciók:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "A valódi eszköz a felhőben fut: nem látja az Ön gépét. Egy alagút ideiglenes nyilvános címet ad a helyi szerverének a tesztelés idejére."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Helyi webhely tesztelése valódi eszközön"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Ha az oldal blokkolva van, engedélyezze az alagút címét"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "A fejlesztői szerverek elutasítják az ismeretlen hosztneveket. Vite esetén adja hozzá a vite.config fájlhoz; webpack-dev-server esetén használja az allowedHosts: 'all' beállítást."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Telepítse a cloudflared-et"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Másolja be az alagút címét a terminálba"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Néhány másodperc múlva megjelenik egy „\u003Cem>Your quick Tunnel has been created!\u003C/em>” keret. Másolja ki a benne lévő címet, amely \u003Cstrong>https://…trycloudflare.com\u003C/strong>, és illessze be az eszköz mezőjébe."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Indítsa el az alagutat a helyi szerveréhez"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "A cím akár egy percig is eltarthat, amíg válaszol a létrehozása után: ha az eszköz hibát jelez, várjon, majd próbálja újra."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "A sok \u003Ccode>INF\u003C/code> sor normális: ezek technikai információk, figyelmen kívül hagyhatja őket."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Hagyja nyitva a terminált a tesztelés során: az alagút leáll, amikor bezárja vagy megnyomja a \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code> billentyűket. Minden indításkor új cím generálódik."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Frissítés a magasabb szintre"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 percenként ahelyett, hogy $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /hónap"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 perc/hónap"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Percek havonta megújulnak"
+   },
+   "real_simulation_usage": {
+      "message": "Használat"
+   },
+   "real_simulation_usage_detail": {
+      "message": "$1 percet használt fel a $3 csomag $2 percéből"
+   },
+   "real_simulation_usage_error": {
+      "message": "Nem sikerült lekérni a fogyasztását."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Hogyan értékelné ezt a kiterjesztést?"
+   },
+   "review_note_feedback": {
+      "message": "Köszönjük a visszajelzést, ne habozzon üzenetet küldeni nekünk, hogy javíthassuk ezt a kiterjesztést."
+   },
+   "review_note_store": {
+      "message": "Köszönöm a visszajelzését, ne habozzon értékelést hozzáadni a bővítmény oldalán. Nagyon hálás lennék érte 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Kamera hozzáférési engedély megtagadva."
+   },
+   "screencast_camera_resize": {
+      "message": "Húzza a méretezéshez"
+   },
+   "screencast_error": {
+      "message": "Hiba történt a felvétel során. {Kattintson ide} a megoldásért."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "A Chrome verziója túl régi ehhez a funkcióhoz. Kérjük, frissítse a Chrome-ot 94.0 feletti verzióra."
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Kérjük, ossza meg az aktuális ablakot (és ne az egész képernyőt), hogy a felvétel megfelelően legyen keretezve."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Elérte a napi {n} videó korlátot."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Mikrofon hozzáférési engedély megtagadva."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "A videófelvételek 5 percre korlátozottak az ingyenes verzióban."
+   },
+   "screencast_modale_converting": {
+      "message": "Átalakítás… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Mindenhol kompatibilis, de alacsonyabb minőség (átlátszósággal, ha az opció engedélyezve van)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Jobb kompatibilitás a PowerPoint-tal, de nincs átlátszóság"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Letöltés alapértelmezett WEBM formátumban (átlátszósággal, ha az opció engedélyezve van)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "A GIF maximális hossza 60 másodperc. Ezen túl a fájl túl nagy lenne."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Tipp: Az MP4 formátumba való sokkal gyorsabb konvertáláshoz kapcsolja ki az „Átlátszó háttér” opciót a felvétel előtt."
+   },
+   "screencast_modale_resolution": {
+      "message": "Felbontás"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Egyéni (szélesség px-ben)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Eredeti"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Ez a videó túl nagy a megosztáshoz (maximum 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Generáljon egy linket ehhez a videóhoz egy ügyfél vagy a csapata számára"
+   },
+   "screencast_modale_share_login": {
+      "message": "Generáljon egy linket ehhez a videóhoz egy ügyfél vagy a csapata számára. Egy ingyenes Mobile FIRST fiók elegendő."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Rövidítse meg a Szerkesztés gombbal, hogy megoszthassa."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Feltöltés… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Alkalmaz"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Mégse"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Vágja le a videó elejét vagy végét, mielőtt exportálná"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Vágás… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "A videó minősége befolyásolja a bitrátát, az fps-t és a felvétel felbontását. Minél magasabb a minőség, annál nagyobb lesz a fájl."
+   },
+   "screencast_start_recording": {
+      "message": "Felvétel indítása"
+   },
+   "screencast_tooltip_device": {
+      "message": "Csak az eszköz videórögzítése"
+   },
+   "screencast_tooltip_tab": {
+      "message": "A fül videórögzítése az eszközzel"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Képernyőkép generálása"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Nyíl rajzolása"
+   },
+   "screenshot_editor_blur": {
+      "message": "Terület elhomályosítása"
+   },
+   "screenshot_editor_bold": {
+      "message": "Félkövér"
+   },
+   "screenshot_editor_clear": {
+      "message": "Mindent töröl"
+   },
+   "screenshot_editor_close": {
+      "message": "Szerkesztő bezárása"
+   },
+   "screenshot_editor_color": {
+      "message": "Vonal színe"
+   },
+   "screenshot_editor_crop": {
+      "message": "Kivágás"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Alkalmaz"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Kivágás visszavonása"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Keret visszaállítása"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Egyéni szín"
+   },
+   "screenshot_editor_delete": {
+      "message": "Törlés"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Duplikálás"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Kör rajzolása"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Kitöltés nélkül"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Lágy kitöltés"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Teljes kitöltés"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Szöveg mérete"
+   },
+   "screenshot_editor_hide": {
+      "message": "Elrejtés"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Kiemelő"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Elhomályosítás intenzitása"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Nyíl"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Elhomályosított terület"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Ellipszis"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Kiemelés"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Vonal"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Szabadkézi rajz"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Téglalap"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Jel"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Szöveg"
+   },
+   "screenshot_editor_layers": {
+      "message": "Rétegek"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Jelenleg nincsenek rétegek. Rajzoljon a képre, hogy hozzáadjon."
+   },
+   "screenshot_editor_line": {
+      "message": "Vonal rajzolása"
+   },
+   "screenshot_editor_lock": {
+      "message": "Zárolás"
+   },
+   "screenshot_editor_pen": {
+      "message": "Szabadkézi rajz"
+   },
+   "screenshot_editor_rect": {
+      "message": "Téglalap rajzolása"
+   },
+   "screenshot_editor_redo": {
+      "message": "Újra"
+   },
+   "screenshot_editor_select": {
+      "message": "Kiválasztás és mozgatás"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Árnyék"
+   },
+   "screenshot_editor_show": {
+      "message": "Megjelenítés"
+   },
+   "screenshot_editor_size": {
+      "message": "Méret"
+   },
+   "screenshot_editor_step": {
+      "message": "Számozott jel"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Vonal vastagsága"
+   },
+   "screenshot_editor_text": {
+      "message": "Szöveg hozzáadása"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Háttérrel rendelkező szöveg"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Kontúros szöveg"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Egyszerű szöveg"
+   },
+   "screenshot_editor_undo": {
+      "message": "Utolsó művelet visszavonása"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Feloldás"
+   },
+   "screenshot_menu_1": {
+      "message": "Képernyőkép az eszközzel"
+   },
+   "screenshot_menu_2": {
+      "message": "Csak a webhely képernyőképe"
+   },
+   "screenshot_menu_3": {
+      "message": "Teljes oldal képernyőképe"
+   },
+   "screenshot_menu_4": {
+      "message": "Teljes lap képernyőképe"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Elérte a napi {n} képernyőkép limitet."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Megállítás az oldal vége előtt"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Jegyzetelés"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Adjon hozzá nyilakat, szöveget és alakzatokat exportálás előtt"
+   },
+   "screenshot_modale_copy": {
+      "message": "Kép másolása a vágólapra"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Kép másolása"
+   },
+   "screenshot_modale_download": {
+      "message": "Letöltés {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Letöltés PNG formátumban (nincs tömörítés)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Letöltés WEBP formátumban, szinte mindenhol kompatibilis és optimalizált tömörítés (ajánlott)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Képernyőkép szerkesztése"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Szerkesztés"
+   },
+   "screenshot_modale_export": {
+      "message": "Exportálás"
+   },
+   "screenshot_modale_format": {
+      "message": "Formátum"
+   },
+   "screenshot_modale_help": {
+      "message": "A kép nagy formátumban történő mentéséhez kattintson jobb gombbal rá, majd válassza a \"Kép másolása\" vagy \"Mentés\" lehetőséget."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Szerkesztő megnyitása"
+   },
+   "screenshot_modale_share": {
+      "message": "Megosztás"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Már van fiókja?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Link másolása"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Megosztási link létrehozása"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 nap"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} nap"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Ez a képernyőkép túl nagy a megosztáshoz (maximum 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Jelentkezzen be Mobile FIRST fiókjába a képernyőképek megosztásához."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Ez az opció csak PRO előfizetők számára elérhető."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Elérte az ingyenes verzió 50 aktív link limitjét. Várjon, amíg egy link lejár, vagy váltson PRO verzióra."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Lejárat"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Ez a link {date} dátumkor lejár."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Generáljon linket ehhez a képernyőképhez egy ügyfél vagy csapata számára"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Generáljon linket ehhez a képernyőképhez egy ügyfél vagy csapata számára. Egy ingyenes Mobile FIRST fiók elegendő."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Megosztott linkjeim megtekintése"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Soha"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Ez a link soha nem jár le."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Új link létrehozása"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Jelszóval védett"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Jelszó"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Link eltávolítása"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Csak a(z) {team} csapat számára látható"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Csak a csapata számára látható"
+   },
+   "screenshot_modale_title": {
+      "message": "Képernyőkép"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Képernyőkép letöltve"
+   },
+   "screenshot_toast_open": {
+      "message": "Megnyitás"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Környezet"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Bizonyos technikai korlátozások miatt előfordulhat, hogy a képernyőkép készítésekor ezt a hibaüzenetet kapja."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Megoldás"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Ebben az esetben a képernyőkép indításához kattintson jobb gombbal bárhol az oldalon, válassza a „Mobil szimulátor” bejegyzést, majd a „📷 Képernyőkép készítése” lehetőséget"
+   },
+   "screenshot_workaround_title": {
+      "message": "Képernyőkép megoldás"
+   },
+   "see_less": {
+      "message": "Kevesebbet látni"
+   },
+   "see_more": {
+      "message": "Többet látni"
+   },
+   "select": {
+      "message": "Kiválasztás..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Regisztráljon a PRO verzió feloldásához, vagy jelentkezzen be, ha már van fiókja."
+   },
+   "settings_account_cta_title": {
+      "message": "Férjen hozzá a fiókjához"
+   },
+   "settings_account_greeting": {
+      "message": "Szia $1,"
+   },
+   "settings_background_image": {
+      "message": "Háttérkép"
+   },
+   "settings_background_image_choose": {
+      "message": "Kép kiválasztása"
+   },
+   "settings_background_image_empty": {
+      "message": "Nincs kép"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "A kép nem tölthető be"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Ez a kép túl nagy"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Ez a fájl nem kép"
+   },
+   "settings_background_image_layout": {
+      "message": "Elrendezés"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Bal alsó"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Jobb alsó"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Középre"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Igazítás"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Kitöltés"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Mozaik"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Nyújtás"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Bal felső"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Jobb felső"
+   },
+   "settings_background_image_remove": {
+      "message": "Eltávolítás"
+   },
+   "settings_background_image_replace": {
+      "message": "Csere"
+   },
+   "settings_background_image_size": {
+      "message": "Méret"
+   },
+   "settings_batterie_level": {
+      "message": "Akkumulátor szintje az eszköz fejlécében (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Service Workerek letiltása a szimulátorban"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Egy Service Worker a saját gyorsítótárából is kiszolgálhatja az oldalakat, a szimulátor megkerülésével: ilyenkor előfordulhat, hogy az oldal asztali nézetben, rossz nyelven jelenik meg, vagy egyáltalán nem jelenik meg. Csak akkor törölje a jelölést, ha a webhelye működéséhez szükség van a Service Workerére."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Segítsen a fejlesztőnek az alkalmazás fejlesztésében azáltal, hogy 100%-ban anonim és nem személyes használati adatokat oszt meg."
+   },
+   "settings_change_background": {
+      "message": "Háttérszín módosítása"
+   },
+   "settings_change_cursor": {
+      "message": "Érintés görgetése és mobil kurzor megjelenítése"
+   },
+   "settings_countdown": {
+      "message": "Visszaszámlálás (másodperc)"
+   },
+   "settings_default_device": {
+      "message": "Alapértelmezett terminál minden aktiváláskor"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Eszköz kiválasztása"
+   },
+   "settings_device_default_url": {
+      "message": "Az eszközön megjelenített URL módosítása"
+   },
+   "settings_device_forced_time": {
+      "message": "Kényszerített idő megjelenítése az eszközön"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Visszatérés az aktuális időhöz"
+   },
+   "settings_device_hide": {
+      "message": "Az eszköz keretének megjelenítése"
+   },
+   "settings_device_language": {
+      "message": "Eszköz nyelve"
+   },
+   "settings_device_language_default": {
+      "message": "Böngésző nyelve"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "A testreszabási beállítások nem aktívak egy Live device munkamenet során."
+   },
+   "settings_fullscreen": {
+      "message": "Webhely teljes képernyőn az eszközön"
+   },
+   "settings_h2_advanced": {
+      "message": "Speciális beállítások"
+   },
+   "settings_h2_customization": {
+      "message": "Testreszabás"
+   },
+   "settings_h2_device": {
+      "message": "Eszköz"
+   },
+   "settings_h2_display": {
+      "message": "Globális megjelenítés"
+   },
+   "settings_h2_global": {
+      "message": "Általános"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Többablakos mód"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Az eszköz böngészőfelületének elrejtése (címmező stb.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "A billentyűzet megjelenítésének szimulálása gépelés közben"
+   },
+   "settings_login_button": {
+      "message": "Bejelentkezés"
+   },
+   "settings_microphone": {
+      "message": "Mikrofon"
+   },
+   "settings_nav_account": {
+      "message": "Fiók"
+   },
+   "settings_nav_advanced": {
+      "message": "Speciális"
+   },
+   "settings_nav_appearance": {
+      "message": "Megjelenés"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Eszköz"
+   },
+   "settings_nav_screencasts": {
+      "message": "Videófelvételek"
+   },
+   "settings_nav_screenshots": {
+      "message": "Képernyőképek"
+   },
+   "settings_network_name": {
+      "message": "Mobilhálózat neve"
+   },
+   "settings_network_name_disabled": {
+      "message": "Először válassza a „hálózat + hálózat neve + akkumulátor” megjelenítést az állapotsáv ikonoknál."
+   },
+   "settings_os_display": {
+      "message": "OS megjelenítése"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Megjeleníti az OS állapotsávját és a böngészőt (címsor)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Elrejti a böngészőt, de megtartja az OS állapotsávját."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Elrejti az OS állapotsávját és a böngészőt."
+   },
+   "settings_presenter_mode": {
+      "message": "Bemutató mód (a jobb oldali menü csak akkor látható, ha fölé viszi az egeret)"
+   },
+   "settings_pro_account": {
+      "message": "Előfizetésem kezelése"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Az előfizetése véget ér"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Az előfizetés megújítása nem sikerült. Kérjük, frissítse fizetési adatait a PRO verzió megtartásához."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Az előfizetésem újraaktiválása"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "A PWA-k automatikus észlelése és mobilalkalmazásként való megjelenítése."
+   },
+   "settings_recording_click_animation": {
+      "message": "Animáció megjelenítése minden kattintásnál a felvétel során"
+   },
+   "settings_recording_tab_audio": {
+      "message": "A webhely hangjának beillesztése a videóba"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Képernyőképek automatikus letöltése a számítógépre"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Alapértelmezett formátum"
+   },
+   "settings_scrollbar_show": {
+      "message": "A natív görgetősáv megjelenítése az eszközön"
+   },
+   "settings_shortcuts": {
+      "message": "Billentyűparancsok beállítása"
+   },
+   "settings_signup_button": {
+      "message": "Regisztráció"
+   },
+   "settings_status_bar": {
+      "message": "Állapotsáv ikonok"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Repülőgép mód és akkumulátor"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobilhálózat, 5G és akkumulátor"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobilhálózat, Wi-Fi és akkumulátor"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi és akkumulátor"
+   },
+   "settings_subscribe": {
+      "message": "PRO verzió feloldása"
+   },
+   "settings_subscribe_button": {
+      "message": "Feliratkozás"
+   },
+   "settings_sync_events": {
+      "message": "Szinkronizálja az eseményeket az ablakok között (kattintás, görgetés, stb.)"
+   },
+   "settings_theme": {
+      "message": "Téma"
+   },
+   "settings_theme_auto": {
+      "message": "Automatikus"
+   },
+   "settings_theme_dark": {
+      "message": "Sötét"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Ha a háttér aktív, a téma automatikusan igazodik a színeihez."
+   },
+   "settings_theme_light": {
+      "message": "Világos"
+   },
+   "settings_title": {
+      "message": "Beállítások"
+   },
+   "settings_transparent_background": {
+      "message": "Átlátszó háttér"
+   },
+   "settings_transparent_background_info": {
+      "message": "Ez az opció több számítást igényel, és így potenciálisan lassíthatja a megjelenítést a számítógép teljesítményétől függően (csak a WEBM és GIF formátumokkal kompatibilis)"
+   },
+   "settings_video_quality": {
+      "message": "Videó minősége"
+   },
+   "settings_video_quality_high": {
+      "message": "Kiváló"
+   },
+   "settings_video_quality_low": {
+      "message": "Közepes"
+   },
+   "settings_video_quality_medium": {
+      "message": "Jó"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Hasznos számodra ez a mobil szimulátor?"
+   },
+   "sharing_h2": {
+      "message": "Akkor oszd meg kollégáiddal vagy barátaiddal"
+   },
+   "sharing_review_1": {
+      "message": "És ha van egy perced"
+   },
+   "sharing_review_2": {
+      "message": "írj véleményt"
+   },
+   "sharing_review_3": {
+      "message": "akkor az a hab a tortán! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Vélemény hozzáadása"
+   },
+   "sharing_txt": {
+      "message": "Szimulátor a webhely mobil és táblagépes teszteléséhez"
+   },
+   "shortcut_real_simulation": {
+      "message": "Indítás / leállítás valós eszközön történő szimulációhoz"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Ez csak egy kép. Használja a saját billentyűzetét."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 nem engedélyezi az oldalainak megjelenítését egy másik oldalon belül: a webhely nem szimulálható a Firefoxon."
+   },
+   "simulator_header_info": {
+      "message": "Ez csak egy kép. Az URL megváltoztatásához használja a fenti Chrome mezőt."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Táblagépek"
+   },
+   "try_it": {
+      "message": "Próbálja ki most"
+   },
+   "update_4_14_5_description": {
+      "message": "A képernyőképek felbontásának és minőségének jelentős javítása."
+   },
+   "update_4_14_5_title": {
+      "message": "Élesebb képernyőképek"
+   },
+   "update_4_15_0_description": {
+      "message": "Érintéses görgetés engedélyezése okostelefonokon és táblagépeken."
+   },
+   "update_4_15_0_title": {
+      "message": "Érintéses görgetés"
+   },
+   "update_4_15_5_description": {
+      "message": "Teljes oldalas képernyőképek helyi fájlokon és kijelző egységek javításai iOS 26-on (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Javítások"
+   },
+   "update_4_16_0_description": {
+      "message": "Mostantól hozzáadhatja saját készülékeit specifikus méretekkel."
+   },
+   "update_4_16_0_title": {
+      "message": "Személyre szabott készülékek"
+   },
+   "update_4_17_0_description": {
+      "message": "Hasonlítsa össze több készüléket egymás mellett egyidejűleg. A kattintások, görgetések és a billentyűzet szinkronizálva vannak."
+   },
+   "update_4_17_0_title": {
+      "message": "Készülékek összehasonlítása"
+   },
+   "update_4_19_0_description": {
+      "message": "3 Google Pixel 10 modell, Motorola Razr 70 Ultra, Infinix Hot 70 és Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 új Android készülék"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max és a hajlítható iPhone Duo, hajtott és kihajtott változatban."
+   },
+   "update_4_21_0_title": {
+      "message": "4 új iPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "Futtassa webhelyét egy felhőben hosztolt iOS vagy Android eszközön, amelyet közvetlenül az Ön lapjáról vezérelhet."
+   },
+   "update_4_22_0_title": {
+      "message": "Fedezze fel a Live device funkciót"
+   },
+   "update_4_23_0_description": {
+      "message": "Szabja testre a szimulátor hátterét egy tetszőleges képpel a beállításokban."
+   },
+   "update_4_23_0_title": {
+      "message": "Háttérkép"
+   },
+   "update_4_24_0_description": {
+      "message": "Új: Google Pixel 11 Pro és Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (összehajtva és kihajtva), HP OmniBook 5 14\", Dell E2222H 22\" monitor és Samsung The Frame 65\" TV.\n\nMost ingyenes: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 és S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 új eszköz és 8 ingyenes"
+   },
+   "update_4_25_0_description": {
+      "message": "A képernyőkép szerkesztő most ingyenes: jegyzetelje képernyőképeit nyilakkal, szöveggel és alakzatokkal exportálás előtt. Mostantól egy kattintással megoszthatja képernyőképeit is."
+   },
+   "update_4_25_0_title": {
+      "message": "Új képernyőkép szerkesztő és megosztási linkek"
+   },
+   "update_4_26_0_description": {
+      "message": "Vágja át a képernyőképeket közvetlenül a szerkesztőben. A számítógépek mostantól saját kategóriával rendelkeznek, és a Mac-ek megjelenítik a macOS 27 Safari sávját.\n\nÚj: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" és iPad A16 11\".\n\nMost ingyenes: Dell Latitude 3420 14\" és Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Képkivágások és 9 új eszköz"
+   },
+   "update_4_27_0_description": {
+      "message": "Az iPhone 15-től 18-ig iOS 27-et, és 17 Android készülék Android 17-et jelenít meg, az új állapotsorral. Minden iPad mostantól az iPadOS 27 Safari sávját jeleníti meg.\n\nVálassza ki az állapotsor ikonjait és a mobilhálózat nevét (5G, LTE, 4G…) a Beállítások > Eszköz > Testreszabás (PRO) menüpontban."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 és az állapotsor testreszabása"
+   },
+   "update_4_28_0_description": {
+      "message": "Új keresőmező és szűrők operációs rendszer, márka, év és képernyőméret szerint az eszközök menüjében.\n\nAz iOS 27 billentyűzetek alkalmazkodnak a mező típusához (e-mail, szám, URL…). A videofelvételek mostantól tartalmazzák a webhely hangját is.\n\nÉs hozzáadásra került az Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Eszközszűrők, iOS 27 billentyűzetek és új HomeView eszköz"
+   },
+   "update_4_29_0_description": {
+      "message": "Válassza ki a szimulált eszköz nyelvét: a tesztelt webhely megkapja azt, és az interfész jobbról balra vált arab vagy héber nyelv esetén.\n\nVáltson portré és tájkép között az oldal újratöltése nélkül.\n\nÚj eszközök: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a és ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Eszköz nyelve és azonnali forgatás"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27 rendszeren a megjelenítés mostantól egy valódi iPhone-hoz van igazítva: viewport, vh egységek, safe-area és Liquid Glass Safari-sáv. A PWA-k úgy nyílnak meg, mint iPhone-on (black-translucent, fullscreen, minimal-ui).\n\nA tesztelt oldalak világos vagy sötét témája mostantól a bővítmény témáját követi."
+   },
+   "update_4_30_0_title": {
+      "message": "Hűbb Safari iOS 26/27 és egyéb javítások"
+   },
+   "update_tag_feature": {
+      "message": "JELLEMZŐ"
+   },
+   "update_tag_fix": {
+      "message": "JAVÍTÁS"
+   },
+   "update_tag_improvement": {
+      "message": "FEJLESZTÉS"
+   },
+   "update_tag_new": {
+      "message": "ÚJ"
+   },
+   "windows_taskbar_search": {
+      "message": "Keresés"
+   }
+}

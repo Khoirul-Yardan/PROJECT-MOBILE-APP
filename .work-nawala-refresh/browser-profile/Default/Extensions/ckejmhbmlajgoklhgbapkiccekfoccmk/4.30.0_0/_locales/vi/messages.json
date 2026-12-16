@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Điện thoại Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Điện thoại Apple"
+   },
+   "button_feedback": {
+      "message": "Thêm một đánh giá"
+   },
+   "button_message": {
+      "message": "Gửi cho chúng tôi một tin nhắn"
+   },
+   "close": {
+      "message": "Đóng"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Máy tính"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Tên thiết bị"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, v.v."
+   },
+   "contact_title": {
+      "message": "Thiết bị bạn tìm kiếm không có trong danh sách? Hãy cho chúng tôi biết!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Kích hoạt chế độ xem di động trên tab này"
+   },
+   "copied": {
+      "message": "Đã sao chép"
+   },
+   "custom_device_add": {
+      "message": "Thêm thiết bị tùy chỉnh"
+   },
+   "custom_device_dpr": {
+      "message": "Tỷ lệ pixel của thiết bị"
+   },
+   "custom_device_error_name": {
+      "message": "Tên thiết bị là bắt buộc."
+   },
+   "custom_device_error_os": {
+      "message": "Hệ điều hành là bắt buộc."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent là bắt buộc."
+   },
+   "custom_device_error_viewport": {
+      "message": "Chiều rộng và chiều cao của viewport phải nằm trong khoảng từ 10 đến 4096."
+   },
+   "custom_device_height": {
+      "message": "Chiều cao viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "Ít cài đặt hơn"
+   },
+   "custom_device_more": {
+      "message": "Thêm cài đặt"
+   },
+   "custom_device_name": {
+      "message": "Tên thiết bị"
+   },
+   "custom_device_network": {
+      "message": "Mạng"
+   },
+   "custom_device_os_name": {
+      "message": "Hệ điều hành"
+   },
+   "custom_device_os_version": {
+      "message": "Phiên bản OS"
+   },
+   "custom_device_submit": {
+      "message": "Thêm"
+   },
+   "custom_device_title": {
+      "message": "Thêm thiết bị tùy chỉnh"
+   },
+   "custom_device_ua": {
+      "message": "Chuỗi user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "User agent tùy chỉnh"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Chiều rộng viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Hình ảnh thiết bị không thể tải được. Điều này có thể do trình chặn quảng cáo hoặc chính sách bảo mật của công ty bạn. Trình mô phỏng vẫn có thể sử dụng đầy đủ, chỉ có mô phỏng không được hiển thị."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Mô phỏng thiết bị không khả dụng"
+   },
+   "device_variant_folded": {
+      "message": "Gấp lại"
+   },
+   "device_variant_unfolded": {
+      "message": "Mở ra"
+   },
+   "dimensions": {
+      "message": "Kích thước"
+   },
+   "error": {
+      "message": "Lỗi"
+   },
+   "error_contact": {
+      "message": "{Vui lòng liên hệ với chúng tôi} nếu vấn đề vẫn tiếp diễn."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Tiện ích mở rộng Chrome miễn phí để kiểm tra và xem trước trang web của bạn trên hơn 100 thiết bị"
+   },
+   "extName": {
+      "message": "Trình giả lập điện thoại di động - kiểm tra trang web đáp ứng"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Không trả lời"
+   },
+   "feedback_company_type": {
+      "message": "Loại công ty của bạn là gì?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Doanh nghiệp nhỏ (10-49 nhân viên)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Tự do"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Doanh nghiệp rất lớn / tập đoàn (5000+ nhân viên)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Doanh nghiệp nhỏ (1-9 nhân viên)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Doanh nghiệp lớn (250-4999 nhân viên)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Doanh nghiệp vừa (50-249 nhân viên)"
+   },
+   "feedback_error_required": {
+      "message": "Tất cả các trường đều trống 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Bạn sử dụng tiện ích mở rộng này với tần suất như thế nào?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Thỉnh thoảng"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Nhiều lần trong tuần"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Hàng ngày"
+   },
+   "feedback_frequency_rare": {
+      "message": "Hiếm"
+   },
+   "feedback_improvements": {
+      "message": "Bạn muốn thấy những cải tiến nào?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Một ý tưởng, một khó khăn, một thiếu sót..."
+   },
+   "feedback_profession": {
+      "message": "Bộ phận chuyên môn của bạn là gì?"
+   },
+   "feedback_profession_designer": {
+      "message": "Thiết kế"
+   },
+   "feedback_profession_developer": {
+      "message": "Phát triển"
+   },
+   "feedback_profession_marketing": {
+      "message": "Tiếp thị"
+   },
+   "feedback_profession_other": {
+      "message": "Khác"
+   },
+   "feedback_profession_product": {
+      "message": "Quản lý sản phẩm"
+   },
+   "feedback_profession_qa": {
+      "message": "Kiểm thử / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Bán hàng"
+   },
+   "feedback_submit": {
+      "message": "Gửi"
+   },
+   "feedback_submitted": {
+      "message": "Cảm ơn rất nhiều vì phản hồi của bạn 🤗"
+   },
+   "feedback_title": {
+      "message": "Giúp chúng tôi làm cho Mobile FIRST hữu ích hơn cho bạn 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Kiểm tra trang web của tôi, thực hiện demo cho khách hàng..."
+   },
+   "feedback_use_cases": {
+      "message": "Tại sao bạn sử dụng Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Nhận phiên bản PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Cập nhật mới nhất"
+   },
+   "link": {
+      "message": "Liên kết"
+   },
+   "logout_modale_button": {
+      "message": "Đăng nhập"
+   },
+   "logout_modale_message": {
+      "message": "Thiết bị này không còn là một trong những thiết bị được ủy quyền của bạn. Nếu bạn đã xóa quyền truy cập này theo cách thủ công, cần phải đăng nhập lại."
+   },
+   "logout_modale_message2": {
+      "message": "Vì lý do bảo mật, bạn đã tự động bị đăng xuất khỏi tài khoản của mình. Nhưng bạn có thể đăng nhập lại bằng cách nhấp vào nút bên dưới."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Bạn muốn chia sẻ gói đăng ký của mình? Để cho phép người khác, chỉ cần thêm họ từ phần \"Người dùng\" trong tài khoản của bạn."
+   },
+   "logout_modale_title": {
+      "message": "Bạn đã tự động đăng xuất trên thiết bị này"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Thiết bị hiển thị trong tab"
+   },
+   "menu_add_window": {
+      "message": "Thêm cửa sổ"
+   },
+   "menu_change_device": {
+      "message": "Thay đổi thiết bị hoặc so sánh"
+   },
+   "menu_close_alone": {
+      "message": "Tắt trình giả lập"
+   },
+   "menu_close_window": {
+      "message": "Đóng cửa sổ này"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Thiết bị bạn tìm kiếm không có trong danh sách? Hãy cho chúng tôi biết!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Thiết bị tùy chỉnh của tôi"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Thêm thiết bị tùy chỉnh của riêng bạn!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Tắt chế độ so sánh"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Kích hoạt chế độ so sánh"
+   },
+   "menu_extensions": {
+      "message": "Khám phá các tiện ích mở rộng Chrome khác của chúng tôi"
+   },
+   "menu_faq_all": {
+      "message": "Xem tất cả câu hỏi thường gặp"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Làm thế nào để phát hiện trang web của tôi đang được hiển thị trong trình mô phỏng?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Làm thế nào để kích hoạt trình giả lập trong chế độ ẩn danh?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Làm thế nào để tích hợp một hình ảnh vào khung của một thiết bị?"
+   },
+   "menu_faq_scroll": {
+      "message": "Không thể cuộn trong trình giả lập"
+   },
+   "menu_faq_shortcut": {
+      "message": "Làm thế nào để cài đặt phím tắt?"
+   },
+   "menu_faq_subscription": {
+      "message": "Tại sao đăng ký của tôi không hoạt động?"
+   },
+   "menu_faq_title": {
+      "message": "Câu hỏi thường gặp"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Yêu thích"
+   },
+   "menu_filter_brand": {
+      "message": "Thương hiệu"
+   },
+   "menu_filter_clear": {
+      "message": "Xóa"
+   },
+   "menu_filter_no_result": {
+      "message": "Không có thiết bị nào phù hợp với các bộ lọc này."
+   },
+   "menu_filter_os": {
+      "message": "Hệ điều hành"
+   },
+   "menu_filter_reset": {
+      "message": "Đặt lại"
+   },
+   "menu_filter_screen": {
+      "message": "Màn hình"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Máy tính để bàn"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Di động"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Máy tính bảng"
+   },
+   "menu_filter_selected": {
+      "message": "$1 đã chọn"
+   },
+   "menu_filter_year": {
+      "message": "Năm"
+   },
+   "menu_info_device": {
+      "message": "Đặc điểm và mô hình của thiết bị này"
+   },
+   "menu_info_device_features": {
+      "message": "Đặc điểm (độ phân giải viewport, v.v.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Mockup miễn phí trong PNG trong suốt"
+   },
+   "menu_real_simulation_off": {
+      "message": "Quay lại mô phỏng cục bộ"
+   },
+   "menu_real_simulation_on": {
+      "message": "Khởi chạy trên thiết bị thực"
+   },
+   "menu_report": {
+      "message": "Báo cáo lỗi"
+   },
+   "menu_rotate": {
+      "message": "Thay đổi hướng"
+   },
+   "menu_screencast": {
+      "message": "Ghi lại video màn hình"
+   },
+   "menu_screenshot": {
+      "message": "Chụp ảnh màn hình"
+   },
+   "menu_search_placeholder": {
+      "message": "Tên, độ phân giải, hệ điều hành…"
+   },
+   "menu_search_title": {
+      "message": "Tìm kiếm"
+   },
+   "menu_send_improvement": {
+      "message": "Đề xuất cải tiến"
+   },
+   "menu_send_message": {
+      "message": "Trung tâm trợ giúp"
+   },
+   "menu_settings": {
+      "message": "Cấu hình"
+   },
+   "menu_share": {
+      "message": "Chia sẻ với đồng nghiệp, bạn bè,..."
+   },
+   "menu_vote_feature": {
+      "message": "Bỏ phiếu cho các tính năng bạn muốn"
+   },
+   "menu_zoom": {
+      "message": "Phóng to trong thiết bị"
+   },
+   "modale_bug_contact": {
+      "message": "Bạn gặp lỗi hoặc có ý tưởng cải tiến? {Liên hệ với chúng tôi}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Thêm cài đặt"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Khám phá ngay tính năng so sánh mới của nhiều thiết bị!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "So sánh hiển thị đồng thời của nhiều thiết bị trong cùng một cửa sổ. Cuộn, nhấp chuột, bàn phím được đồng bộ hóa."
+   },
+   "new_video_feature_h1": {
+      "message": "Khám phá ngay tính năng ghi video mới!"
+   },
+   "new_video_feature_h2": {
+      "message": "Ghi lại với chất lượng tốt hơn, với các tùy chọn mới và với nền trong suốt"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Cập nhật v4.14.5\u003C/strong>Tăng đáng kể \u003Cstrong>độ phân giải và chất lượng\u003C/strong> của ảnh chụp màn hình \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Cập nhật v4.15.0\u003C/strong>Kích hoạt \u003Cstrong>cuộn cảm ứng\u003C/strong> cho điện thoại thông minh và máy tính bảng \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Cập nhật v4.15.0\u003C/strong>Kích hoạt \u003Cstrong>cuộn cảm ứng\u003C/strong> cho điện thoại thông minh và máy tính bảng."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Cập nhật v4.15.5\u003C/strong>\u003Cul>\u003Cli>Sửa lỗi liên quan đến chụp ảnh màn hình toàn trang trên \u003Cstrong>tệp cục bộ\u003C/strong>.\u003C/li>\u003Cli>Sửa lỗi liên quan đến đơn vị vh, dhv, lvh, svh trên \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Cập nhật v4.16.0\u003C/strong>Thêm khả năng tạo thiết bị tùy chỉnh \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Cập nhật v4.17.0\u003C/strong>Thêm tính năng so sánh nhiều thiết bị cùng lúc! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Chào mừng đến với Mobile FIRST 👋\u003C/strong>Mô phỏng chỉ với một cú nhấp chuột các điện thoại, máy tính bảng và máy tính để kiểm tra và xem trang web của bạn một cách đơn giản.\u003Cbr>\u003Cbr>\u003Cstrong>Menu nằm ở bên phải ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Tùy chọn"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Cài đặt"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Tiện ích mở rộng này cho phép bạn chụp bất kỳ màu nào trên màn hình."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Color picker"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Xác định font được sử dụng trên bất kỳ văn bản nào trên trang web chỉ với một cú nhấp chuột."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font finder"
+   },
+   "other_extensions_h1": {
+      "message": "Khám phá các tiện ích mở rộng miễn phí mới nhất của chúng tôi"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Đặc biệt"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Kích hoạt tùy chọn"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Trình giả lập này không thể kích hoạt mặc định trên các tệp cục bộ (file:///) nhưng bạn có thể kích hoạt tùy chọn này thủ công trong cài đặt của Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Trình mô phỏng này không thể được kích hoạt theo mặc định trên các tệp cục bộ (file:///) nhưng bạn có thể cho phép truy cập vào các tệp cục bộ trong cài đặt tiện ích mở rộng trên Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Trình giả lập không thể kích hoạt trên trang gốc của trình duyệt của bạn. Thử trên một tab khác hoặc duyệt một trang web rồi khởi động lại."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Tất cả cài đặt video"
+   },
+   "pro_modale_avantage_2": {
+      "message": "So sánh nhiều thiết bị"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Thanh toán hàng năm"
+   },
+   "pro_modale_button": {
+      "message": "Tôi đăng ký"
+   },
+   "pro_modale_from": {
+      "message": "Từ"
+   },
+   "pro_modale_h1": {
+      "message": "Trở thành PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Xóa quảng cáo"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Chuyển đổi ảnh chụp video của bạn sang định dạng GIF và MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Mô phỏng tất cả các thiết bị"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Chỉnh sửa ảnh chụp của bạn"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "So sánh hơn hai thiết bị cùng lúc"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Kiểm tra trang web của bạn trên thiết bị thực, từ đám mây"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Mở khóa tất cả cài đặt ghi video"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Mở khóa tất cả cài đặt"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Ghi video không giới hạn"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Chụp ảnh màn hình không giới hạn"
+   },
+   "pro_modale_h2": {
+      "message": "Trở thành PRO và đóng góp tích cực vào sự phát triển của tiện ích mở rộng này bằng cách hỗ trợ nhà phát triển."
+   },
+   "pro_modale_link_1": {
+      "message": "Hoặc"
+   },
+   "pro_modale_link_2": {
+      "message": "tôi đăng nhập"
+   },
+   "pro_modale_link_3": {
+      "message": "vào tài khoản đăng ký của tôi"
+   },
+   "pro_modale_recurring_month": {
+      "message": "tháng"
+   },
+   "pro_modale_savings": {
+      "message": "Tiết kiệm"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Hàng năm"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Hàng tháng"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "sau 7 ngày dùng thử miễn phí"
+   },
+   "pro_modale_trial_button": {
+      "message": "Bắt đầu dùng thử miễn phí 7 ngày"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Dùng thử PRO miễn phí trong 7 ngày"
+   },
+   "pro_modale_trial_note": {
+      "message": "Không phải trả tiền hôm nay · Không cam kết, có thể hủy bất cứ lúc nào"
+   },
+   "pro_modale_trial_then": {
+      "message": "sau đó"
+   },
+   "pro_modale_trial_today": {
+      "message": "hôm nay"
+   },
+   "real_simulation_baseline": {
+      "message": "Thiết kế trên trình mô phỏng, hoàn thiện trên Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Thêm thẻ"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Xác nhận thanh toán không thành công. Không có khoản nào bị trừ."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Hủy"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Thanh toán đã bị hủy. Không có khoản nào bị trừ."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Thẻ ngân hàng"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Thay đổi"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Đóng"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Mua phút không khả dụng trong đơn vị tiền tệ của tài khoản của bạn. Liên hệ với chúng tôi."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Thanh toán đã bị ngân hàng từ chối. Không có khoản nào bị trừ."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Thanh toán đã bị PayPal từ chối. Không có khoản tiền nào bị trừ."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Không thể thực hiện thanh toán. Thử lại sau."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Một thanh toán đang được xác nhận. Hoàn tất hoặc chờ vài phút."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Xem hóa đơn"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Một hóa đơn được phát hành cho mỗi lần mua."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Không có thẻ nào được lưu trên tài khoản của bạn."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Mua phút chỉ dành cho các đăng ký đang hoạt động."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Thanh toán $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Thanh toán $1 bằng PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Phương thức thanh toán"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Thanh toán của bạn đang được xử lý: phút sẽ được thêm vào khi xác nhận."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Thử lại"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Ngân hàng của bạn có thể yêu cầu xác nhận thanh toán trong một tab mới."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Tạm tính (chưa thuế)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 phút đã được thêm vào tài khoản của bạn."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "Thuế ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Phút trong tài khoản của bạn được quản lý bởi quản trị viên. Liên hệ với họ để nạp thêm:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Phút trong tài khoản của bạn được quản lý bởi quản trị viên. Liên hệ với họ để nạp thêm."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Mua $1 phút"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Tổng cộng (đã gồm thuế)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 mỗi phút"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Thay đổi thẻ thanh toán của tôi"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Không có đăng ký, có giá trị trong $1 tháng"
+   },
+   "real_simulation_contact": {
+      "message": "Liên hệ"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Liên hệ với quản trị viên nhóm của bạn để có thêm phút."
+   },
+   "real_simulation_contact_us": {
+      "message": "Liên hệ với chúng tôi"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Tiếp tục thử nghiệm của bạn"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Tương thích Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Thiết bị này không có sẵn trong mô phỏng thực."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Xem các thiết bị tương thích"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 thiết bị từ trình mô phỏng có thể được khởi chạy trong mô phỏng thực. Các thiết bị khác vẫn có sẵn trong mô phỏng cục bộ."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Thiết bị tương thích"
+   },
+   "real_simulation_disabled": {
+      "message": "Mô phỏng trên thiết bị thực tạm thời bị vô hiệu hóa. Chúng tôi đang làm việc để khôi phục nó càng sớm càng tốt, vui lòng thử lại sau."
+   },
+   "real_simulation_error": {
+      "message": "Thiết bị thực không thể kết nối. Kiểm tra kết nối của bạn và thử lại."
+   },
+   "real_simulation_geolocation": {
+      "message": "Vị trí"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Phiên trên thiết bị thực đã bị dừng sau $1 không hoạt động."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Tự động dừng sau khi không hoạt động"
+   },
+   "real_simulation_language": {
+      "message": "Ngôn ngữ"
+   },
+   "real_simulation_learn_more": {
+      "message": "Tìm hiểu thêm"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Gói trả phí cũ của bạn không bao gồm mô phỏng trên thiết bị thực. Để tận dụng tính năng này, hãy chuyển sang một trong các gói mới của chúng tôi."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Chuyển sang các gói mới"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Nâng cấp đăng ký của tôi"
+   },
+   "real_simulation_local_help": {
+      "message": "Làm thế nào để tạo một đường hầm?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Nhập một địa chỉ công khai, không phải địa chỉ cục bộ."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Trang web này chạy trên một máy chủ cục bộ: khi khởi chạy, bạn sẽ được yêu cầu công khai nó trên Internet thông qua một đường hầm (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Khởi chạy qua đường hầm này"
+   },
+   "real_simulation_local_text": {
+      "message": "Xuất bản nó với một đường hầm, ví dụ với lệnh dưới đây, sau đó dán địa chỉ công khai nhận được."
+   },
+   "real_simulation_local_title": {
+      "message": "Trang web này đang chạy trên máy chủ cục bộ, mà thiết bị thực không thể kết nối."
+   },
+   "real_simulation_local_url": {
+      "message": "Mô phỏng thực yêu cầu một trang web trên http(s). Nó không hoạt động trên các tệp cục bộ."
+   },
+   "real_simulation_location_apply": {
+      "message": "Áp dụng vị trí"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Hủy"
+   },
+   "real_simulation_location_change": {
+      "message": "Thay đổi vị trí GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Đi tới tọa độ"
+   },
+   "real_simulation_location_custom": {
+      "message": "Vị trí tùy chỉnh"
+   },
+   "real_simulation_location_default": {
+      "message": "Paris"
+   },
+   "real_simulation_location_hint": {
+      "message": "Nhấp hoặc kéo ghim"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Vĩ độ"
+   },
+   "real_simulation_location_longitude": {
+      "message": "Kinh độ"
+   },
+   "real_simulation_location_no_result": {
+      "message": "Không tìm thấy địa điểm nào."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Tái định vị điểm"
+   },
+   "real_simulation_location_recents": {
+      "message": "Gần đây"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Xác định vị trí…"
+   },
+   "real_simulation_location_results": {
+      "message": "Kết quả"
+   },
+   "real_simulation_location_search": {
+      "message": "Địa chỉ, thành phố hoặc tọa độ"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Tìm kiếm hiện không khả dụng. Bạn có thể đặt ghim trên bản đồ."
+   },
+   "real_simulation_location_selected": {
+      "message": "Điểm đã chọn"
+   },
+   "real_simulation_location_title": {
+      "message": "Vị trí GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Phóng to"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Thu nhỏ"
+   },
+   "real_simulation_login_required": {
+      "message": "Đăng nhập vào tài khoản Mobile FIRST của bạn để khởi chạy trang web trên thiết bị thực."
+   },
+   "real_simulation_max_duration": {
+      "message": "Phiên trên thiết bị thực đã đạt đến thời gian tối đa. Khởi chạy lại để tiếp tục thử nghiệm của bạn."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 phút Live Device / tháng"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "bao gồm từ Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ tất cả các tính năng PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(thiết bị, cài đặt,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Xem danh sách"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Từ iPhone mới nhất đến các Android phổ biến nhất."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 thiết bị sẵn sàng trong vài giây."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Trường biểu mẫu gốc, bàn phím hệ thống và vị trí GPS tùy chỉnh."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Tất cả các tính năng của một hệ điều hành di động thực sự"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit và Chrome Android gốc, để xác định mọi vấn đề hiển thị."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Động cơ kết xuất thực sự."
+   },
+   "real_simulation_modale_from": {
+      "message": "từ"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Thiết kế trên trình mô phỏng, hoàn thiện trong điều kiện thực tế"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Trình mô phỏng vẫn là công cụ lý tưởng để thiết kế và lặp lại nhanh chóng trên mọi định dạng màn hình.\u003Cbr>Khi cần xác nhận, Live device có thể tiếp quản với một thiết bị iOS hoặc Android được lưu trữ trên đám mây và điều khiển trực tiếp từ tab của bạn."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Trực tiếp"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Đăng nhập"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Đã đăng ký?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Xem các gói khác"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ tháng"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 phút\u003C/strong> / tháng bao gồm trong gói của bạn \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Xem các gói"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Cần thêm phút?"
+   },
+   "real_simulation_or": {
+      "message": "hoặc"
+   },
+   "real_simulation_os_version": {
+      "message": "Phiên bản $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Cập nhật thanh toán"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Thanh toán cuối cùng cho đăng ký của bạn đã thất bại. Cập nhật phương thức thanh toán của bạn để khôi phục phút mô phỏng trên thiết bị thực."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Thanh toán cuối cùng cho đăng ký của nhóm của bạn đã thất bại. Phút mô phỏng trên thiết bị thực của bạn sẽ trở lại ngay khi quản trị viên của nhóm đã điều chỉnh."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Thanh toán đang chờ xử lý"
+   },
+   "real_simulation_pro_only": {
+      "message": "Mô phỏng trên thiết bị thực chỉ dành cho các gói trả phí của chúng tôi."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Bạn đã sử dụng hết $1 phút có sẵn"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Bạn đã sử dụng hết số phút trên thiết bị thực cho tháng này. Mô phỏng cục bộ vẫn có sẵn."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Đặt lại giới hạn sử dụng vào \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 phút còn lại trong tháng này"
+   },
+   "real_simulation_retry": {
+      "message": "Thử lại"
+   },
+   "real_simulation_session_ended": {
+      "message": "Phiên trên thiết bị thực đã kết thúc sau một khoảng thời gian không hoạt động."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Phiên trên thiết bị thực đã bị gián đoạn vì nó đã được mở ở nhiều nơi cùng một lúc."
+   },
+   "real_simulation_start": {
+      "message": "Khởi chạy trình mô phỏng đám mây"
+   },
+   "real_simulation_starting": {
+      "message": "Đang kết nối với thiết bị thực…"
+   },
+   "real_simulation_title": {
+      "message": "Mô phỏng Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "Mô phỏng trên thiết bị thực không có sẵn trong thời gian dùng thử. Phút của bạn sẽ có sẵn ngay khi bắt đầu đăng ký của bạn."
+   },
+   "real_simulation_trial_title": {
+      "message": "Không bao gồm trong thời gian dùng thử"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Sao chép"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Tài liệu Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Tôi đã hiểu"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "tải xuống"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Các Quick Tunnels của Cloudflare không yêu cầu đăng ký. Địa chỉ thay đổi mỗi lần khởi chạy và chúng chỉ dành cho thử nghiệm, không phải sản xuất."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Miễn phí và không cần tài khoản."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Lệnh cho Debian / Ubuntu (x86_64). Các bản phân phối khác:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Thiết bị thực chạy trong đám mây: nó không thấy máy của bạn. Một đường hầm cung cấp cho máy chủ cục bộ của bạn một địa chỉ công khai tạm thời, trong thời gian thử nghiệm của bạn."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Kiểm tra trang web cục bộ trên thiết bị thực"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Nếu trang bị chặn, hãy cho phép địa chỉ đường hầm"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Các máy chủ phát triển từ chối các tên máy chủ không xác định. Với Vite, thêm vào vite.config; với webpack-dev-server, sử dụng allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Cài đặt cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Sao chép địa chỉ đường hầm trong terminal"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Sau vài giây, một khung « \u003Cem>Your quick Tunnel has been created!\u003C/em> » xuất hiện. Sao chép địa chỉ trong đó, trong \u003Cstrong>https://…trycloudflare.com\u003C/strong>, và dán vào trường của thiết bị."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Khởi chạy đường hầm đến máy chủ cục bộ của bạn"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Địa chỉ có thể mất đến một phút để phản hồi sau khi tạo: nếu thiết bị hiển thị lỗi, hãy kiên nhẫn và thử lại."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Nhiều dòng \u003Ccode>INF\u003C/code> xung quanh là bình thường: đó là thông tin kỹ thuật, bạn có thể bỏ qua chúng."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Giữ terminal mở trong suốt quá trình thử nghiệm: đường hầm dừng khi bạn đóng nó hoặc nhấn \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Một địa chỉ mới được tạo mỗi lần khởi chạy."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Nâng cấp gói"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 mỗi phút thay vì $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /tháng"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 phút/tháng"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Phút được gia hạn mỗi tháng"
+   },
+   "real_simulation_usage": {
+      "message": "Sử dụng"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Bạn đã sử dụng $1 phút trong số $2 phút của gói $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Không thể lấy thông tin sử dụng của bạn."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Bạn đánh giá tiện ích mở rộng này như thế nào?"
+   },
+   "review_note_feedback": {
+      "message": "Cảm ơn bạn đã phản hồi, đừng ngần ngại gửi cho chúng tôi một tin nhắn để chúng tôi có thể cải thiện tiện ích mở rộng này."
+   },
+   "review_note_store": {
+      "message": "Cảm ơn bạn đã phản hồi, đừng ngần ngại thêm đánh giá trên trang tiện ích mở rộng. Tôi sẽ rất biết ơn bạn 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Quyền truy cập camera bị từ chối."
+   },
+   "screencast_camera_resize": {
+      "message": "Kéo để thay đổi kích thước"
+   },
+   "screencast_error": {
+      "message": "Đã xảy ra lỗi trong quá trình ghi. {Nhấp vào đây} để có giải pháp thay thế."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Phiên bản Chrome của bạn quá cũ cho tính năng này. Vui lòng cập nhật Chrome lên phiên bản cao hơn 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Vui lòng chia sẻ cửa sổ hiện tại (không phải toàn bộ màn hình) để ghi hình được căn chỉnh chính xác."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Bạn đã đạt đến giới hạn {n} video mỗi ngày."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Quyền truy cập microphone bị từ chối."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Ghi video bị giới hạn ở 5 phút trong phiên bản miễn phí."
+   },
+   "screencast_modale_converting": {
+      "message": "Đang chuyển đổi… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Tương thích mọi nơi, nhưng chất lượng thấp hơn (với độ trong suốt nếu tùy chọn được kích hoạt)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Tương thích tốt hơn với PowerPoint, nhưng không có độ trong suốt"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Tải xuống định dạng mặc định WEBM (với độ trong suốt nếu tùy chọn được kích hoạt)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Thời lượng tối đa của GIF là 60 giây. Vượt quá sẽ làm tệp quá lớn."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Mẹo: để chuyển đổi sang MP4 nhanh hơn nhiều, hãy tắt tùy chọn \"Nền trong suốt\" trước khi ghi."
+   },
+   "screencast_modale_resolution": {
+      "message": "Độ phân giải"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Tùy chỉnh (chiều rộng tính bằng px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Gốc"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Video này quá lớn để chia sẻ (tối đa 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Tạo một liên kết đến video này cho khách hàng hoặc nhóm của bạn"
+   },
+   "screencast_modale_share_login": {
+      "message": "Tạo một liên kết đến video này cho khách hàng hoặc nhóm của bạn. Chỉ cần một tài khoản Mobile FIRST miễn phí."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Rút ngắn nó bằng nút Chỉnh sửa để có thể chia sẻ."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Đang tải lên… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Áp dụng"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Hủy"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Cắt đầu hoặc cuối video trước khi xuất"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Đang cắt… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Chất lượng video ảnh hưởng đến bitrate, fps & độ phân giải của bản ghi. Chất lượng càng cao, tệp càng lớn."
+   },
+   "screencast_start_recording": {
+      "message": "Bắt đầu ghi"
+   },
+   "screencast_tooltip_device": {
+      "message": "Quay video chỉ thiết bị"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Quay video tab với thiết bị"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Tạo ảnh chụp"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Vẽ mũi tên"
+   },
+   "screenshot_editor_blur": {
+      "message": "Làm mờ khu vực"
+   },
+   "screenshot_editor_bold": {
+      "message": "Đậm"
+   },
+   "screenshot_editor_clear": {
+      "message": "Xóa tất cả"
+   },
+   "screenshot_editor_close": {
+      "message": "Đóng trình chỉnh sửa"
+   },
+   "screenshot_editor_color": {
+      "message": "Màu của đường"
+   },
+   "screenshot_editor_crop": {
+      "message": "Cắt"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Áp dụng"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Hủy cắt"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Đặt lại khung"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Màu tùy chỉnh"
+   },
+   "screenshot_editor_delete": {
+      "message": "Xóa"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Nhân đôi"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Vẽ hình tròn"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Không tô"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Tô nhẹ"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Tô đầy"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Kích thước văn bản"
+   },
+   "screenshot_editor_hide": {
+      "message": "Ẩn"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Bút đánh dấu"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Độ mờ"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Mũi tên"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Khu vực mờ"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Hình elip"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Đánh dấu"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Đường thẳng"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Vẽ tự do"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Hình chữ nhật"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Chấm"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Văn bản"
+   },
+   "screenshot_editor_layers": {
+      "message": "Lớp"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Chưa có lớp nào. Vẽ lên hình ảnh để thêm."
+   },
+   "screenshot_editor_line": {
+      "message": "Vẽ đường thẳng"
+   },
+   "screenshot_editor_lock": {
+      "message": "Khóa"
+   },
+   "screenshot_editor_pen": {
+      "message": "Vẽ tự do"
+   },
+   "screenshot_editor_rect": {
+      "message": "Vẽ hình chữ nhật"
+   },
+   "screenshot_editor_redo": {
+      "message": "Làm lại"
+   },
+   "screenshot_editor_select": {
+      "message": "Chọn và di chuyển"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Bóng đổ"
+   },
+   "screenshot_editor_show": {
+      "message": "Hiển thị"
+   },
+   "screenshot_editor_size": {
+      "message": "Kích thước"
+   },
+   "screenshot_editor_step": {
+      "message": "Chấm số"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Độ dày của đường"
+   },
+   "screenshot_editor_text": {
+      "message": "Thêm văn bản"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Văn bản trên nền"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Văn bản có viền"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Văn bản đơn giản"
+   },
+   "screenshot_editor_undo": {
+      "message": "Hoàn tác hành động cuối cùng"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Mở khóa"
+   },
+   "screenshot_menu_1": {
+      "message": "Chụp với thiết bị"
+   },
+   "screenshot_menu_2": {
+      "message": "Chụp chỉ trang web"
+   },
+   "screenshot_menu_3": {
+      "message": "Chụp toàn bộ trang"
+   },
+   "screenshot_menu_4": {
+      "message": "Chụp toàn bộ tab"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Bạn đã đạt giới hạn {n} ảnh chụp mỗi ngày."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Dừng trước khi kết thúc trang"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Chú thích"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Thêm mũi tên, văn bản và hình dạng trước khi xuất"
+   },
+   "screenshot_modale_copy": {
+      "message": "Sao chép hình ảnh vào clipboard"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Sao chép hình ảnh"
+   },
+   "screenshot_modale_download": {
+      "message": "Tải xuống {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Tải xuống định dạng PNG (không nén)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Tải xuống định dạng WEBP, tương thích gần như mọi nơi và nén tối ưu (khuyến nghị)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Chỉnh sửa ảnh chụp"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Chỉnh sửa"
+   },
+   "screenshot_modale_export": {
+      "message": "Xuất"
+   },
+   "screenshot_modale_format": {
+      "message": "Định dạng"
+   },
+   "screenshot_modale_help": {
+      "message": "Để lưu hình ảnh ở định dạng lớn, chỉ cần nhấp chuột phải vào hình ảnh rồi chọn \"Sao chép hình ảnh\" hoặc \"Lưu\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Mở trình chỉnh sửa"
+   },
+   "screenshot_modale_share": {
+      "message": "Chia sẻ"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Bạn đã có tài khoản?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Sao chép liên kết"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Tạo liên kết chia sẻ"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 ngày"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} ngày"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Ảnh chụp này quá lớn để chia sẻ (tối đa 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Đăng nhập vào tài khoản Mobile FIRST của bạn để chia sẻ ảnh chụp của bạn."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Tùy chọn này chỉ dành cho người đăng ký PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Bạn đã đạt giới hạn 50 liên kết hoạt động của phiên bản miễn phí. Chờ một liên kết hết hạn hoặc nâng cấp lên phiên bản PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Hết hạn"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Liên kết này hết hạn vào ngày {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Tạo liên kết đến ảnh chụp này cho khách hàng hoặc nhóm của bạn"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Tạo liên kết đến ảnh chụp này cho khách hàng hoặc nhóm của bạn. Chỉ cần một tài khoản Mobile FIRST miễn phí."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Xem các liên kết đã chia sẻ của tôi"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Không bao giờ"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Liên kết này không bao giờ hết hạn."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Tạo liên kết khác"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Bảo vệ bằng mật khẩu"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Mật khẩu"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Xóa liên kết này"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Chỉ hiển thị cho nhóm {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Chỉ hiển thị cho nhóm của bạn"
+   },
+   "screenshot_modale_title": {
+      "message": "Chụp màn hình"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Ảnh chụp đã được tải xuống"
+   },
+   "screenshot_toast_open": {
+      "message": "Mở"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Ngữ cảnh"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Do một số hạn chế kỹ thuật, có thể khi chụp ảnh màn hình, bạn sẽ nhận được thông báo lỗi này."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Giải pháp thay thế"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Trong trường hợp này, để bắt đầu chụp, chỉ cần nhấp chuột phải vào bất kỳ đâu trên trang, chọn mục \"Trình giả lập di động\", sau đó \"📷 Chụp ảnh màn hình\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Giải pháp thay thế cho ảnh chụp màn hình"
+   },
+   "see_less": {
+      "message": "Xem ít hơn"
+   },
+   "see_more": {
+      "message": "Xem thêm"
+   },
+   "select": {
+      "message": "Chọn..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Đăng ký để mở khóa phiên bản PRO, hoặc đăng nhập nếu bạn đã có tài khoản."
+   },
+   "settings_account_cta_title": {
+      "message": "Truy cập vào tài khoản của bạn"
+   },
+   "settings_account_greeting": {
+      "message": "Xin chào $1,"
+   },
+   "settings_background_image": {
+      "message": "Hình nền"
+   },
+   "settings_background_image_choose": {
+      "message": "Chọn hình ảnh"
+   },
+   "settings_background_image_empty": {
+      "message": "Không có hình"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Không thể tải hình ảnh này"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Hình ảnh này quá lớn"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Tệp này không phải là hình ảnh"
+   },
+   "settings_background_image_layout": {
+      "message": "Bố cục"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Dưới cùng bên trái"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Dưới cùng bên phải"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Căn giữa"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Vừa khít"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Lấp đầy"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Lát gạch"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Kéo giãn"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Trên cùng bên trái"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Trên cùng bên phải"
+   },
+   "settings_background_image_remove": {
+      "message": "Xóa"
+   },
+   "settings_background_image_replace": {
+      "message": "Thay thế"
+   },
+   "settings_background_image_size": {
+      "message": "Kích thước"
+   },
+   "settings_batterie_level": {
+      "message": "Mức pin trong tiêu đề của thiết bị (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Tắt Service Workers trong trình mô phỏng"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker có thể phân phát các trang từ bộ nhớ đệm của nó mà không đi qua trình mô phỏng: khi đó trang web có thể hiển thị ở phiên bản máy tính, sai ngôn ngữ hoặc hoàn toàn không hiển thị. Chỉ bỏ chọn nếu trang web của bạn cần Service Worker để hoạt động."
+   },
+   "settings_camera": {
+      "message": "Camera"
+   },
+   "settings_change_analytics": {
+      "message": "Giúp nhà phát triển cải thiện tiện ích bằng cách chia sẻ dữ liệu sử dụng 100% ẩn danh và không cá nhân."
+   },
+   "settings_change_background": {
+      "message": "Thay đổi màu nền"
+   },
+   "settings_change_cursor": {
+      "message": "Cuộn cảm ứng & hiển thị con trỏ di động"
+   },
+   "settings_countdown": {
+      "message": "Đếm ngược (giây)"
+   },
+   "settings_default_device": {
+      "message": "Thiết bị mặc định khi kích hoạt"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Chọn một thiết bị"
+   },
+   "settings_device_default_url": {
+      "message": "Thay đổi URL hiển thị trong thiết bị"
+   },
+   "settings_device_forced_time": {
+      "message": "Buộc thời gian hiển thị trên thiết bị"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Quay lại thời gian hiện tại"
+   },
+   "settings_device_hide": {
+      "message": "Hiển thị khung thiết bị"
+   },
+   "settings_device_language": {
+      "message": "Ngôn ngữ của thiết bị"
+   },
+   "settings_device_language_default": {
+      "message": "Ngôn ngữ của trình duyệt"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Các cài đặt tùy chỉnh hiển thị không hoạt động trong phiên Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Trang web toàn màn hình trong thiết bị"
+   },
+   "settings_h2_advanced": {
+      "message": "Cài đặt nâng cao"
+   },
+   "settings_h2_customization": {
+      "message": "Tùy chỉnh"
+   },
+   "settings_h2_device": {
+      "message": "Thiết bị"
+   },
+   "settings_h2_display": {
+      "message": "Hiển thị toàn cầu"
+   },
+   "settings_h2_global": {
+      "message": "Chung"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Chế độ nhiều cửa sổ"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Ẩn giao diện trình duyệt của thiết bị (thanh địa chỉ, v.v.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Mô phỏng sự xuất hiện của bàn phím khi nhập liệu"
+   },
+   "settings_login_button": {
+      "message": "Đăng nhập"
+   },
+   "settings_microphone": {
+      "message": "Microphone"
+   },
+   "settings_nav_account": {
+      "message": "Tài khoản"
+   },
+   "settings_nav_advanced": {
+      "message": "Nâng cao"
+   },
+   "settings_nav_appearance": {
+      "message": "Giao diện"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Thiết bị"
+   },
+   "settings_nav_screencasts": {
+      "message": "Ghi video"
+   },
+   "settings_nav_screenshots": {
+      "message": "Ảnh chụp màn hình"
+   },
+   "settings_network_name": {
+      "message": "Tên mạng di động"
+   },
+   "settings_network_name_disabled": {
+      "message": "Trước tiên hãy chọn hiển thị \"mạng + tên mạng + pin\" trong biểu tượng thanh trạng thái."
+   },
+   "settings_os_display": {
+      "message": "Hiển thị hệ điều hành"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Hiển thị thanh trạng thái của hệ điều hành và trình duyệt (thanh địa chỉ)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Ẩn trình duyệt nhưng giữ lại thanh trạng thái của hệ điều hành."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Ẩn thanh trạng thái của hệ điều hành và trình duyệt."
+   },
+   "settings_presenter_mode": {
+      "message": "Chế độ trình bày (menu bên phải chỉ hiển thị khi di chuột)"
+   },
+   "settings_pro_account": {
+      "message": "Quản lý đăng ký của tôi"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Gói đăng ký của bạn sẽ kết thúc vào"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Việc gia hạn đăng ký của bạn đã thất bại. Vui lòng cập nhật thông tin thanh toán của bạn để duy trì phiên bản PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Kích hoạt lại gói đăng ký của tôi"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Tự động phát hiện và hiển thị PWA dưới dạng ứng dụng di động."
+   },
+   "settings_recording_click_animation": {
+      "message": "Hiển thị hoạt ảnh mỗi khi nhấp chuột trong khi ghi"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Bao gồm âm thanh của trang web trong video"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Tự động tải ảnh chụp xuống máy tính"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Định dạng mặc định"
+   },
+   "settings_scrollbar_show": {
+      "message": "Hiển thị thanh cuộn gốc trong thiết bị"
+   },
+   "settings_shortcuts": {
+      "message": "Đặt phím tắt"
+   },
+   "settings_signup_button": {
+      "message": "Đăng ký"
+   },
+   "settings_status_bar": {
+      "message": "Biểu tượng thanh trạng thái"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Chế độ máy bay và pin"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mạng di động, 5G và pin"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mạng di động, Wi-Fi và pin"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi và pin"
+   },
+   "settings_subscribe": {
+      "message": "Mở khóa phiên bản PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "Đăng ký"
+   },
+   "settings_sync_events": {
+      "message": "Đồng bộ hóa các sự kiện giữa các cửa sổ (nhấp chuột, cuộn, v.v.)"
+   },
+   "settings_theme": {
+      "message": "Chủ đề"
+   },
+   "settings_theme_auto": {
+      "message": "Tự động"
+   },
+   "settings_theme_dark": {
+      "message": "Tối"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Khi nền được bật, giao diện sẽ tự động thích ứng với màu sắc của nền."
+   },
+   "settings_theme_light": {
+      "message": "Sáng"
+   },
+   "settings_title": {
+      "message": "Cài đặt"
+   },
+   "settings_transparent_background": {
+      "message": "Nền trong suốt"
+   },
+   "settings_transparent_background_info": {
+      "message": "Tùy chọn này yêu cầu nhiều tính toán hơn và do đó có thể làm chậm hiển thị tùy thuộc vào máy tính của bạn (chỉ tương thích với định dạng WEBM và GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Chất lượng video"
+   },
+   "settings_video_quality_high": {
+      "message": "Xuất sắc"
+   },
+   "settings_video_quality_low": {
+      "message": "Trung bình"
+   },
+   "settings_video_quality_medium": {
+      "message": "Tốt"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Trình giả lập di động này có hữu ích cho bạn không?"
+   },
+   "sharing_h2": {
+      "message": "Vậy hãy chia sẻ nó với đồng nghiệp hoặc bạn bè của bạn"
+   },
+   "sharing_review_1": {
+      "message": "Và nếu bạn có một phút để"
+   },
+   "sharing_review_2": {
+      "message": "thêm một đánh giá"
+   },
+   "sharing_review_3": {
+      "message": "thì đó là quả cherry trên bánh! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Tôi thêm một đánh giá"
+   },
+   "sharing_txt": {
+      "message": "Trình giả lập để kiểm tra trang web của bạn trên di động & máy tính bảng"
+   },
+   "shortcut_real_simulation": {
+      "message": "Khởi chạy / dừng mô phỏng trên thiết bị thực"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Đây chỉ là một hình ảnh. Sử dụng bàn phím của bạn."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 không cho phép hiển thị các trang của nó bên trong một trang khác: trang web không thể được mô phỏng trên Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Đây chỉ là một hình ảnh. Để thay đổi URL, hãy sử dụng trường của Chrome phía trên."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Máy tính bảng"
+   },
+   "try_it": {
+      "message": "Thử ngay bây giờ"
+   },
+   "update_4_14_5_description": {
+      "message": "Cải thiện đáng kể độ phân giải và chất lượng ảnh chụp màn hình."
+   },
+   "update_4_14_5_title": {
+      "message": "Ảnh chụp sắc nét hơn"
+   },
+   "update_4_15_0_description": {
+      "message": "Kích hoạt cuộn cảm ứng trên điện thoại thông minh và máy tính bảng."
+   },
+   "update_4_15_0_title": {
+      "message": "Cuộn cảm ứng"
+   },
+   "update_4_15_5_description": {
+      "message": "Chụp toàn bộ trang trên tệp cục bộ và sửa lỗi đơn vị hiển thị trên iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Sửa lỗi"
+   },
+   "update_4_16_0_description": {
+      "message": "Bạn có thể thêm thiết bị của riêng mình với kích thước cụ thể."
+   },
+   "update_4_16_0_title": {
+      "message": "Thiết bị tùy chỉnh"
+   },
+   "update_4_17_0_description": {
+      "message": "So sánh nhiều thiết bị cùng lúc. Các lần nhấp, cuộn và bàn phím được đồng bộ hóa."
+   },
+   "update_4_17_0_title": {
+      "message": "So sánh thiết bị"
+   },
+   "update_4_19_0_description": {
+      "message": "3 mẫu Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 và Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 thiết bị Android mới"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max và iPhone Duo gập, ở phiên bản gập và mở."
+   },
+   "update_4_21_0_title": {
+      "message": "4 iPhones mới"
+   },
+   "update_4_22_0_description": {
+      "message": "Chạy trang web của bạn trên thiết bị iOS hoặc Android được lưu trữ trên đám mây và điều khiển trực tiếp từ tab của bạn."
+   },
+   "update_4_22_0_title": {
+      "message": "Khám phá Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Tùy chỉnh nền của trình mô phỏng bằng hình ảnh bạn chọn, trong phần cài đặt."
+   },
+   "update_4_23_0_title": {
+      "message": "Hình nền"
+   },
+   "update_4_24_0_description": {
+      "message": "Mới: Google Pixel 11 Pro và Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (gập và mở), HP OmniBook 5 14\", màn hình Dell E2222H 22\" và TV Samsung The Frame 65\".\n\nMiễn phí: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 và S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 thiết bị mới và 8 miễn phí"
+   },
+   "update_4_25_0_description": {
+      "message": "Trình chỉnh sửa ảnh chụp màn hình hiện miễn phí: chú thích ảnh chụp của bạn với mũi tên, văn bản và hình dạng trước khi xuất. Bạn cũng có thể chia sẻ ảnh chụp của mình chỉ với một cú nhấp chuột."
+   },
+   "update_4_25_0_title": {
+      "message": "Trình chỉnh sửa ảnh chụp mới và liên kết chia sẻ"
+   },
+   "update_4_26_0_description": {
+      "message": "Cắt xén ảnh chụp màn hình của bạn trực tiếp trong trình chỉnh sửa. Máy tính hiện có danh mục riêng và Mac hiển thị thanh Safari của macOS 27.\n\nMới: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" và iPad A16 11\".\n\nMiễn phí hiện nay: Dell Latitude 3420 14\" và Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Cắt xén ảnh chụp và 9 thiết bị mới"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 đến 18 hiển thị iOS 27 và 17 thiết bị Android hiển thị Android 17, với thanh trạng thái mới của chúng. Tất cả iPad hiện hiển thị thanh Safari của iPadOS 27.\n\nChọn biểu tượng thanh trạng thái và tên mạng di động (5G, LTE, 4G…) trong Cài đặt > Thiết bị > Tùy chỉnh (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 và tùy chỉnh thanh trạng thái"
+   },
+   "update_4_28_0_description": {
+      "message": "Trường tìm kiếm mới và bộ lọc theo hệ điều hành, thương hiệu, năm và kích thước màn hình trong menu thiết bị.\n\nBàn phím iOS 27 thích ứng với loại trường (email, số, URL…). Ghi âm video hiện bao gồm âm thanh từ trang web.\n\nVà thêm Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Bộ lọc thiết bị, bàn phím iOS 27 và thiết bị HomeView mới"
+   },
+   "update_4_29_0_description": {
+      "message": "Chọn ngôn ngữ của thiết bị mô phỏng: trang web được thử nghiệm sẽ nhận được ngôn ngữ này và giao diện sẽ chuyển từ phải sang trái cho tiếng Ả Rập hoặc tiếng Do Thái.\n\nChuyển từ chế độ dọc sang ngang mà không cần tải lại trang.\n\nThiết bị mới: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a và ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Ngôn ngữ thiết bị và xoay ngay lập tức"
+   },
+   "update_4_30_0_description": {
+      "message": "Trên iOS 26/27, phần hiển thị giờ đây được điều chỉnh theo iPhone thật: viewport, đơn vị vh, safe-area và thanh Safari kiểu Liquid Glass. Các PWA mở ra giống như trên iPhone (black-translucent, fullscreen, minimal-ui).\n\nGiao diện sáng hoặc tối của các trang web đang được kiểm thử giờ đây sẽ theo giao diện của tiện ích."
+   },
+   "update_4_30_0_title": {
+      "message": "Safari iOS 26/27 chân thực hơn và các bản sửa lỗi khác"
+   },
+   "update_tag_feature": {
+      "message": "TÍNH NĂNG"
+   },
+   "update_tag_fix": {
+      "message": "SỬA LỖI"
+   },
+   "update_tag_improvement": {
+      "message": "CẢI TIẾN"
+   },
+   "update_tag_new": {
+      "message": "MỚI"
+   },
+   "windows_taskbar_search": {
+      "message": "Tìm kiếm"
+   }
+}

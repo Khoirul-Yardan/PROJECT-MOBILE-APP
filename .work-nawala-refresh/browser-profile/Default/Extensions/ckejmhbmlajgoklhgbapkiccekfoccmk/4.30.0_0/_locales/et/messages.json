@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android telefonid"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple telefonid"
+   },
+   "button_feedback": {
+      "message": "Lisa hinnang"
+   },
+   "button_message": {
+      "message": "Saatke meile sõnum"
+   },
+   "close": {
+      "message": "Sulge"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Arvutid"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Seadme nimi"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max jne."
+   },
+   "contact_title": {
+      "message": "Kas otsitavat seadet pole nimekirjas? Andke meile teada!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Aktiveeri mobiilivaade sellel vahekaardil"
+   },
+   "copied": {
+      "message": "Kopeeritud"
+   },
+   "custom_device_add": {
+      "message": "Lisa kohandatud seade"
+   },
+   "custom_device_dpr": {
+      "message": "Seadme pikslite suhe"
+   },
+   "custom_device_error_name": {
+      "message": "Seadme nimi on kohustuslik."
+   },
+   "custom_device_error_os": {
+      "message": "Operatsioonisüsteem on kohustuslik."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent on kohustuslik."
+   },
+   "custom_device_error_viewport": {
+      "message": "Vaateakna laius ja kõrgus peavad olema vahemikus 10 kuni 4096."
+   },
+   "custom_device_height": {
+      "message": "Vaateakna kõrgus (px)"
+   },
+   "custom_device_less": {
+      "message": "Vähem seadeid"
+   },
+   "custom_device_more": {
+      "message": "Rohkem seadeid"
+   },
+   "custom_device_name": {
+      "message": "Seadme nimi"
+   },
+   "custom_device_network": {
+      "message": "Võrk"
+   },
+   "custom_device_os_name": {
+      "message": "Operatsioonisüsteem"
+   },
+   "custom_device_os_version": {
+      "message": "OS versioon"
+   },
+   "custom_device_submit": {
+      "message": "Lisa"
+   },
+   "custom_device_title": {
+      "message": "Lisa kohandatud seade"
+   },
+   "custom_device_ua": {
+      "message": "User agent string"
+   },
+   "custom_device_ua_custom": {
+      "message": "Kohandatud user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Vaateakna laius (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Seadme visuaali ei õnnestunud laadida. Selle põhjuseks võib olla reklaamiblokeerija või teie ettevõtte turvapoliitika. Simulaator on endiselt täielikult kasutatav, ainult maketti ei kuvata."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Seadme makett pole saadaval"
+   },
+   "device_variant_folded": {
+      "message": "Kokku volditud"
+   },
+   "device_variant_unfolded": {
+      "message": "Lahti volditud"
+   },
+   "dimensions": {
+      "message": "Mõõtmed"
+   },
+   "error": {
+      "message": "Viga"
+   },
+   "error_contact": {
+      "message": "{Võtke meiega ühendust} kui probleem püsib."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - tasuta Chrome'i laiendus, et testida ja eelvaadata oma saite rohkem kui 100 seadmes"
+   },
+   "extName": {
+      "message": "Mobiiltelefoni simulaator - testige reageerivat saiti"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Ära vasta"
+   },
+   "feedback_company_type": {
+      "message": "Mis tüüpi ettevõte teil on?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Väikeettevõte (10-49 töötajat)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Freelancer"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Väga suur ettevõte / grupp (5000+ töötajat)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikroettevõte (1-9 töötajat)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Suur ettevõte (250-4999 töötajat)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Keskmise suurusega ettevõte (50-249 töötajat)"
+   },
+   "feedback_error_required": {
+      "message": "Kõik väljad on tühjad 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Kui tihti te seda laiendust kasutate?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Aeg-ajalt"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Mitu korda nädalas"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Igapäevaselt"
+   },
+   "feedback_frequency_rare": {
+      "message": "Harva"
+   },
+   "feedback_improvements": {
+      "message": "Milliseid täiustusi sooviksite näha?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Idee, hõõrdumine, puudus..."
+   },
+   "feedback_profession": {
+      "message": "Mis on teie ametiosakond?"
+   },
+   "feedback_profession_designer": {
+      "message": "Disain"
+   },
+   "feedback_profession_developer": {
+      "message": "Arendus"
+   },
+   "feedback_profession_marketing": {
+      "message": "Turundus"
+   },
+   "feedback_profession_other": {
+      "message": "Muu"
+   },
+   "feedback_profession_product": {
+      "message": "Tootehaldus"
+   },
+   "feedback_profession_qa": {
+      "message": "Testimine / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Müük"
+   },
+   "feedback_submit": {
+      "message": "Saada"
+   },
+   "feedback_submitted": {
+      "message": "Suur tänu teie tagasiside eest 🤗"
+   },
+   "feedback_title": {
+      "message": "Aita meil muuta Mobile FIRST veelgi kasulikumaks sinu jaoks 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Testige oma saiti, tehke kliendidemonstratsioone..."
+   },
+   "feedback_use_cases": {
+      "message": "Miks kasutate Mobile FIRST-i?"
+   },
+   "get_pro": {
+      "message": "Hangi PRO versioon"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Viimased uuendused"
+   },
+   "link": {
+      "message": "Link"
+   },
+   "logout_modale_button": {
+      "message": "Logi sisse"
+   },
+   "logout_modale_message": {
+      "message": "See seade ei kuulu enam teie lubatud seadmete hulka. Kui eemaldasite selle juurdepääsu käsitsi, on vajalik uus sisselogimine."
+   },
+   "logout_modale_message2": {
+      "message": "Turvakaalutlustel logiti teid teie kontolt automaatselt välja. Kuid saate uuesti sisse logida, klõpsates alloleval nupul."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Kas soovite oma tellimust jagada? Teistele isikutele lubamiseks lisage need lihtsalt oma konto jaotises \"Kasutajad\"."
+   },
+   "logout_modale_title": {
+      "message": "Teid on sellelt seadmelt automaatselt välja logitud"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Seadmed, mis on vahekaardil nähtavad"
+   },
+   "menu_add_window": {
+      "message": "Lisa aken"
+   },
+   "menu_change_device": {
+      "message": "Muuda seadet või võrdle"
+   },
+   "menu_close_alone": {
+      "message": "Keela simulaator"
+   },
+   "menu_close_window": {
+      "message": "Sule see aken"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Kas otsitavat seadet pole nimekirjas? Andke meile teada!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Minu kohandatud seadmed"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Lisage oma kohandatud seadmed!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Keela võrdlusrežiim"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Luba võrdlusrežiim"
+   },
+   "menu_extensions": {
+      "message": "Avasta meie teisi Chrome'i laiendusi"
+   },
+   "menu_faq_all": {
+      "message": "Vaata kõiki korduma kippuvaid küsimusi"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Kuidas tuvastada, et minu sait on simulaatoris kuvatud?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Kuidas aktiveerida simulaator privaatses sirvimises?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Kuidas integreerida pilt seadme raami?"
+   },
+   "menu_faq_scroll": {
+      "message": "Simulaatoris ei saa kerida"
+   },
+   "menu_faq_shortcut": {
+      "message": "Kuidas seadistada kiirklahve?"
+   },
+   "menu_faq_subscription": {
+      "message": "Miks minu tellimus ei tööta?"
+   },
+   "menu_faq_title": {
+      "message": "Korduma kippuvad küsimused"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Lemmikud"
+   },
+   "menu_filter_brand": {
+      "message": "Bränd"
+   },
+   "menu_filter_clear": {
+      "message": "Kustuta"
+   },
+   "menu_filter_no_result": {
+      "message": "Ükski seade ei vasta nendele filtritele."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Lähtesta"
+   },
+   "menu_filter_screen": {
+      "message": "Ekraan"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Arvuti"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobiil"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tahvelarvuti"
+   },
+   "menu_filter_selected": {
+      "message": "$1 valitud"
+   },
+   "menu_filter_year": {
+      "message": "Aasta"
+   },
+   "menu_info_device": {
+      "message": "Selle seadme omadused ja makett"
+   },
+   "menu_info_device_features": {
+      "message": "Omadused (vaateakna resolutsioon jne)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Tasuta makett läbipaistvas PNG-s"
+   },
+   "menu_real_simulation_off": {
+      "message": "Naase kohalikule simulatsioonile"
+   },
+   "menu_real_simulation_on": {
+      "message": "Käivita tõelisel seadmel"
+   },
+   "menu_report": {
+      "message": "Teata veast"
+   },
+   "menu_rotate": {
+      "message": "Muuda orientatsiooni"
+   },
+   "menu_screencast": {
+      "message": "Salvesta ekraanivideo"
+   },
+   "menu_screenshot": {
+      "message": "Tee ekraanipilt"
+   },
+   "menu_search_placeholder": {
+      "message": "Nimi, resolutsioon, OS…"
+   },
+   "menu_search_title": {
+      "message": "Otsi"
+   },
+   "menu_send_improvement": {
+      "message": "Tee parandusettepanek"
+   },
+   "menu_send_message": {
+      "message": "Abikeskus"
+   },
+   "menu_settings": {
+      "message": "Seadistamine"
+   },
+   "menu_share": {
+      "message": "Jaga kolleegile, sõbrale,..."
+   },
+   "menu_vote_feature": {
+      "message": "Hääleta funktsioonide poolt, mida soovid"
+   },
+   "menu_zoom": {
+      "message": "Suumi seadmes"
+   },
+   "modale_bug_contact": {
+      "message": "Kas teil on viga või parandusettepanek? {Võtke meiega ühendust}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Rohkem seadeid"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Avastage kohe mitme seadme võrdlemise uus funktsioon!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Võrrelge mitme seadme kuvamist samaaegselt samas aknas. Sünkroniseeritud kerimine, klõpsud, klaviatuur."
+   },
+   "new_video_feature_h1": {
+      "message": "Avasta nüüd uus video salvestamise funktsioon!"
+   },
+   "new_video_feature_h2": {
+      "message": "Salvestage parema kvaliteediga, uute valikutega ja läbipaistva taustaga"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uuendus v4.14.5\u003C/strong>Oluline \u003Cstrong>resolutsiooni ja kvaliteedi\u003C/strong> tõus ekraanipiltidel \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Värskendus v4.15.0\u003C/strong>Aktiveerimine \u003Cstrong>puute kerimine\u003C/strong> nutitelefonidele ja tahvelarvutitele \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uuendus v4.15.0\u003C/strong>Aktiveerimine \u003Cstrong>puudutusega kerimine\u003C/strong> nutitelefonidele ja tahvelarvutitele."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Värskendus v4.15.5\u003C/strong>\u003Cul>\u003Cli>Parandus täisekraani ekraanipiltide jaoks \u003Cstrong>kohalikel failidel\u003C/strong>.\u003C/li>\u003Cli>Parandus vh, dhv, lvh, svh ühikute jaoks \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uuendus v4.16.0\u003C/strong>Lisatud võimalus luua kohandatud seadmeid \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uuendus v4.17.0\u003C/strong>Lisatud on mitme seadme samaaegse võrdlemise funktsioon! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Tere tulemast Mobile FIRST-i 👋\u003C/strong>Simuleerige ühe klõpsuga telefone, tahvelarvuteid ja arvuteid, et testida ja vaadata oma saite lihtsalt.\u003Cbr>\u003Cbr>\u003Cstrong>Menüü asub paremal ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Valikuline"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Paigalda"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "See laiendus võimaldab teil ekraanilt mis tahes värvi püüda."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Värvivalija"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Tuvastage ühe klõpsuga mis tahes veebilehe teksti font."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font finder"
+   },
+   "other_extensions_h1": {
+      "message": "Avasta meie täiesti uued tasuta laiendused"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Erilised"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Aktiveeri valik"
+   },
+   "popup_activate_local_files_info": {
+      "message": "See simulaator ei saa vaikimisi aktiveerida kohalikel failidel (file:///) kuid saate selle valiku käsitsi aktiveerida Chrome'i seadetes."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "See simulaatorit ei saa vaikimisi kohalike failide (file:///) jaoks aktiveerida, kuid saate lubada juurdepääsu kohalikele failidele Firefoxi laienduse seadetes."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulaatorit ei saa aktiveerida teie brauseri sellel lehel. Proovige teisel vahekaardil või navigeerige saidile ja proovige uuesti."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Kõik video seaded"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Mitme seadme võrdlus"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Arveldatakse aastas"
+   },
+   "pro_modale_button": {
+      "message": "Ma tellin"
+   },
+   "pro_modale_from": {
+      "message": "Alates"
+   },
+   "pro_modale_h1": {
+      "message": "Saage PRO-ks"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Eemaldage reklaamid"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Konverteerige oma videopildid GIF ja MP4 formaatidesse"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simuleerige kõiki seadmeid"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Redigeerige oma pilte"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Võrdle korraga rohkem kui kahte seadet"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Testige oma saiti tõelisel seadmel, pilvest"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Avage kõik video salvestamise seaded"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Avage kõik seaded"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Salvestage videoid piiramatult"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Tehke piiramatu arv ekraanipilte"
+   },
+   "pro_modale_h2": {
+      "message": "Saage PRO-ks ja aidake aktiivselt kaasa selle laienduse arendamisele, toetades selle arendajat."
+   },
+   "pro_modale_link_1": {
+      "message": "Või"
+   },
+   "pro_modale_link_2": {
+      "message": "ma logi sisse"
+   },
+   "pro_modale_link_3": {
+      "message": "oma tellimiskontole"
+   },
+   "pro_modale_recurring_month": {
+      "message": "kuu"
+   },
+   "pro_modale_savings": {
+      "message": "Säästke"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Aastane"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Kuu"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "pärast teie 7-päevast tasuta prooviperioodi"
+   },
+   "pro_modale_trial_button": {
+      "message": "Alusta minu 7-päevast tasuta prooviperioodi"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Proovige PRO versiooni tasuta 7 päeva"
+   },
+   "pro_modale_trial_note": {
+      "message": "Täna ei pea midagi maksma · Kohustusteta, tühistatav igal ajal"
+   },
+   "pro_modale_trial_then": {
+      "message": "siis"
+   },
+   "pro_modale_trial_today": {
+      "message": "täna"
+   },
+   "real_simulation_baseline": {
+      "message": "Kujundage simulaatoris, viimistlege Live device’is"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Lisa kaart"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Makse kinnitamine ebaõnnestus. Ühtegi summat ei ole debiteeritud."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Tühista"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Makse tühistatud. Ühtegi summat ei ole debiteeritud."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Pangakaart"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Muuda"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Sulge"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Minutite ostmine pole teie konto valuutas saadaval. Võtke meiega ühendust."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Teie pank keeldus makset. Ühtegi summat ei ole debiteeritud."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "PayPal keeldus maksmisest. Ühtegi summat ei võetud maha."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Makse ei õnnestunud. Proovige mõne aja pärast uuesti."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Makse kinnitamine on juba pooleli. Lõpetage see või oodake mõni minut."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Vaata arvet"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Iga ostu kohta väljastatakse arve."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Teie kontol pole salvestatud ühtegi pangakaarti."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Minutite ostmine on saadaval ainult aktiivsetele tellimustele."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Maksa $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Makske $1 PayPaliga"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Makseviis"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Teie makse on töötlemisel: minutid lisatakse kohe, kui see on kinnitatud."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Proovi uuesti"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Teie pank võib paluda teil makse kinnitada uues vahekaardis."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Vahesumma (km-ta)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minutit on lisatud teie kontole."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "Käibemaks ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Teie konto minuteid haldab administraator. Võtke temaga ühendust, et neid laadida:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Teie konto minuteid haldab administraator. Võtke temaga ühendust, et neid laadida."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Osta $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Kokku (koos km-ga)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 minut"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Muuda minu maksekaarti"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Ilma tellimuseta, kehtivad $1 kuud"
+   },
+   "real_simulation_contact": {
+      "message": "Kontakt"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Võtke ühendust oma meeskonna administraatoriga, et saada rohkem minuteid."
+   },
+   "real_simulation_contact_us": {
+      "message": "Võta meiega ühendust"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Jätkake oma teste"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Ühilduv Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "See seade ei ole reaalses simulatsioonis saadaval."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Vaata ühilduvaid seadmeid"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 simulaatori seadet saab käivitada reaalses simulatsioonis. Teised jäävad saadavale kohalikus simulatsioonis."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Ühilduvad seadmed"
+   },
+   "real_simulation_disabled": {
+      "message": "Tõelise seadme simulatsioon on ajutiselt keelatud. Töötame selle taastamise nimel, palun proovige hiljem uuesti."
+   },
+   "real_simulation_error": {
+      "message": "Tõeline seade on kättesaamatu. Kontrollige oma ühendust ja proovige uuesti."
+   },
+   "real_simulation_geolocation": {
+      "message": "Asukoht"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Seade sessioon lõpetati pärast $1 tegevusetust."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Automaatne seiskamine pärast tegevusetust"
+   },
+   "real_simulation_language": {
+      "message": "Keel"
+   },
+   "real_simulation_learn_more": {
+      "message": "Lisateave"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Teie vana tasuline plaan ei sisalda reaalset seadme simulatsiooni. Selle funktsiooni kasutamiseks liikuge ühe meie uue plaani juurde."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Üleminek uutele plaanidele"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Uuenda minu tellimust"
+   },
+   "real_simulation_local_help": {
+      "message": "Kuidas luua tunnel?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Sisestage avalik aadress, mitte kohalik aadress."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "See sait töötab kohalikul serveril: käivitamisel palutakse teil see Internetti jagada tunneli kaudu (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Käivita selle tunneli kaudu"
+   },
+   "real_simulation_local_text": {
+      "message": "Avaldage see tunneliga, näiteks alloleva käsuga, ja kleepige saadud avalik aadress."
+   },
+   "real_simulation_local_title": {
+      "message": "See sait töötab kohalikul serveril, mida tõeline seade ei saa ühendada."
+   },
+   "real_simulation_local_url": {
+      "message": "Reaalne simulatsioon nõuab veebilehte http(s) protokolliga. See ei tööta kohalikel failidel."
+   },
+   "real_simulation_location_apply": {
+      "message": "Rakenda asukoht"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Tühista"
+   },
+   "real_simulation_location_change": {
+      "message": "Muuda GPS-i asukohta"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Mine koordinaatidele"
+   },
+   "real_simulation_location_custom": {
+      "message": "Kohandatud asukoht"
+   },
+   "real_simulation_location_default": {
+      "message": "Pariis"
+   },
+   "real_simulation_location_hint": {
+      "message": "Klõpsake või lohistage nõela"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Laius."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Pikk."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Ühtegi kohta ei leitud."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Keskendu punktile"
+   },
+   "real_simulation_location_recents": {
+      "message": "Hiljutised"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Asukoha tuvastamine…"
+   },
+   "real_simulation_location_results": {
+      "message": "Tulemused"
+   },
+   "real_simulation_location_search": {
+      "message": "Aadress, linn või koordinaadid"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Otsing pole hetkel saadaval. Saate kaardi peal nõela paigutada."
+   },
+   "real_simulation_location_selected": {
+      "message": "Valitud punkt"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS-i asukoht"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Suumi sisse"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Suumi välja"
+   },
+   "real_simulation_login_required": {
+      "message": "Logige sisse oma Mobile FIRST kontole, et käivitada oma sait tõelisel seadmel."
+   },
+   "real_simulation_max_duration": {
+      "message": "Tõelise seadme sessioon saavutas maksimaalse kestuse. Käivitage uus sessioon, et jätkata testimist."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minutit Live Device / kuu"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "kaasatud alates Starterist"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ kõik PRO funktsioonid"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(seadmed, seaded,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Vaata nimekirja"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Viimastest iPhone'idest kuni kõige levinumate Androidideni."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 seadet valmis mõne sekundiga."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Natiivsed vormiväljad, süsteemi klaviatuur ja kohandatud GPS-i asukoht."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Kõik tõelise mobiilse OS-i funktsioonid"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit ja Chrome Androidi natiivsed, et tuvastada iga kuvamisprobleem."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Tõeline renderdamismootor."
+   },
+   "real_simulation_modale_from": {
+      "message": "alates"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Kujundage simulaatoris, viimistlege reaalsetes tingimustes"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simulaator on endiselt ideaalne tööriist kõigi ekraanisuuruste kiireks kujundamiseks ja iteratsiooniks.\u003Cbr>Kinnitamise ajal saab Live device üle võtta pilves hostitud iOS- või Android-seadmega, mida juhitakse otse teie vahekaardilt."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Otse"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Logi sisse"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Juba tellija?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Vaata teisi plaane"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ kuu"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minutit\u003C/strong> / kuu on kaasatud teie plaani \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Vaata plaane"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Vajate rohkem minuteid?"
+   },
+   "real_simulation_or": {
+      "message": "või"
+   },
+   "real_simulation_os_version": {
+      "message": "Versioon $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Uuenda makset"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Teie tellimuse viimane makse ebaõnnestus. Uuendage oma makseviisi, et taastada oma reaalsete seadmete simulatsiooni minutid."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Teie meeskonna tellimuse viimane makse ebaõnnestus. Teie reaalsete seadmete simulatsiooni minutid taastatakse, kui administraator on selle korrigeerinud."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Ootel makse"
+   },
+   "real_simulation_pro_only": {
+      "message": "Reaalne seadme simulatsioon on saadaval ainult meie tasuliste plaanidega."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Olete kasutanud $1 saadaolevat minutit"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Olete sel kuul kasutanud kõik oma tõelise seadme minutid. Kohalik simulatsioon on endiselt saadaval."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Kasutuslimiitide lähtestamine \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 minutit jäänud sel kuul"
+   },
+   "real_simulation_retry": {
+      "message": "Proovi uuesti"
+   },
+   "real_simulation_session_ended": {
+      "message": "Tõelise seadme sessioon lõppes pärast tegevusetuse perioodi."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Tõelise seadme sessioon katkestati, kuna see oli avatud mitmes kohas korraga."
+   },
+   "real_simulation_start": {
+      "message": "Käivita pilvesimulaator"
+   },
+   "real_simulation_starting": {
+      "message": "Ühendamine tõelise seadmega…"
+   },
+   "real_simulation_title": {
+      "message": "Live device simulatsioon"
+   },
+   "real_simulation_trial_note": {
+      "message": "Reaalne seadme simulatsioon ei ole saadaval prooviperioodil. Teie minutid on saadaval kohe, kui teie tellimus algab."
+   },
+   "real_simulation_trial_title": {
+      "message": "Pole kaasatud prooviperioodil"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Kopeeri"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare'i dokumentatsioon"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Sain aru"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "allalaadimised"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare'i Quick Tunnels ei nõua registreerimist. Aadress muutub iga käivitamise korral ja need on mõeldud ainult testimiseks, mitte tootmiseks."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Tasuta ja ilma kontota."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Käsk Debian / Ubuntu (x86_64) jaoks. Muud distributsioonid:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Tõeline seade töötab pilves: see ei näe teie masinat. Tunnel annab teie kohalikule serverile ajutise avaliku aadressi testimise ajaks."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Testige kohalikku saiti tõelisel seadmel"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Kui leht on blokeeritud, lubage tunneli aadress"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Arendusseadmed keelavad tundmatud hostinimed. Vite puhul lisage vite.config; webpack-dev-serveri puhul kasutage allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Installige cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Kopeerige tunneli aadress terminali"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Mõne sekundi pärast ilmub kast „\u003Cem>Your quick Tunnel has been created!\u003C/em>”. Kopeerige seal olev aadress, \u003Cstrong>https://…trycloudflare.com\u003C/strong>, ja kleepige see seadme väljale."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Käivitage tunnel oma kohaliku serveri juurde"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Aadress võib pärast loomist vastamisega kuni minut aega võtta: kui seade kuvab vea, oodake ja proovige uuesti."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Paljud \u003Ccode>INF\u003C/code> read ümber on normaalsed: need on tehnilised andmed, mida võite ignoreerida."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Jätke terminal testimise ajal avatuks: tunnel peatub, kui sulgete selle või vajutate \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Iga käivitamise korral luuakse uus aadress."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Uuenda plaani"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 minut, mitte $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /kuu"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/kuu"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minutid uuendatakse iga kuu"
+   },
+   "real_simulation_usage": {
+      "message": "Kasutus"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Olete kasutanud $1 minutit $2 minuti plaanist $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Teie kasutust ei saa tuua."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Kuidas hindaksite seda laiendust?"
+   },
+   "review_note_feedback": {
+      "message": "Tänan teid tagasiside eest, ärge kartke saata meile sõnumit, et saaksime seda laiendust parandada."
+   },
+   "review_note_store": {
+      "message": "Aitäh tagasiside eest, ärge kartke lisada hinnangut laienduse lehele. Oleksin teile väga tänulik 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Kaamera juurdepääsu luba on keelatud."
+   },
+   "screencast_camera_resize": {
+      "message": "Lohistamiseks lohistage"
+   },
+   "screencast_error": {
+      "message": "Salvestamisel tekkis viga. {Klõpsake siin} lahenduse leidmiseks."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Teie Chrome'i versioon on selle funktsiooni jaoks liiga vana. Palun uuendage Chrome'i versioonile üle 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Palun jagage praegust akent (mitte kogu ekraani), et salvestus oleks õigesti kadreeritud."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Olete jõudnud {n} video päevalimiidini."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Mikrofoni juurdepääsu luba on keelatud."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Tasuta versioonis on videote salvestamine piiratud 5 minutiga."
+   },
+   "screencast_modale_converting": {
+      "message": "Teisendamine… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Ühilduv kõikjal, kuid madalama kvaliteediga (läbipaistvusega, kui valik on aktiveeritud)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Parim ühilduvus PowerPointiga, kuid ilma läbipaistvuseta"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Laadi alla vaikimisi WEBM formaadis (läbipaistvusega, kui valik on aktiveeritud)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "GIF-i maksimaalne kestus on 60 sekundit. Pikem fail oleks liiga suur."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Vihje: MP4-ks teisendamiseks palju kiiremini, lülitage enne salvestamist välja valik „Läbipaistev taust“."
+   },
+   "screencast_modale_resolution": {
+      "message": "Resolutsioon"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Kohandatud (laius pikslites)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Originaal"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "See video on jagamiseks liiga suur (maksimaalselt 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Looge link sellele videole kliendile või oma meeskonnale"
+   },
+   "screencast_modale_share_login": {
+      "message": "Looge link sellele videole kliendile või oma meeskonnale. Piisab tasuta Mobile FIRST kontost."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Lühendage seda nupuga Redigeeri, et saaksite seda jagada."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Üleslaadimine… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Rakenda"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Tühista"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Lõigake video algus või lõpp enne eksportimist"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Lõikamine… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Videokvaliteet mõjutab bitikiirust, fps-i ja salvestuse resolutsiooni. Mida kõrgem kvaliteet, seda suurem fail."
+   },
+   "screencast_start_recording": {
+      "message": "Alusta salvestamist"
+   },
+   "screencast_tooltip_device": {
+      "message": "Ainult seadme video salvestamine"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Vahekaardi video salvestamine koos seadmega"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Genereeri pilt"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Joonista nool"
+   },
+   "screenshot_editor_blur": {
+      "message": "Hägusta ala"
+   },
+   "screenshot_editor_bold": {
+      "message": "Rasvane"
+   },
+   "screenshot_editor_clear": {
+      "message": "Kustuta kõik"
+   },
+   "screenshot_editor_close": {
+      "message": "Sulge redaktor"
+   },
+   "screenshot_editor_color": {
+      "message": "Joone värv"
+   },
+   "screenshot_editor_crop": {
+      "message": "Kärbi"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Rakenda"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Tühista kärpimine"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Lähtesta raam"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Kohandatud värv"
+   },
+   "screenshot_editor_delete": {
+      "message": "Kustuta"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Dubleeri"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Joonista ring"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Ilma täiteta"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Õrn täide"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Täistäide"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Teksti suurus"
+   },
+   "screenshot_editor_hide": {
+      "message": "Peida"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Esiletõstja"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Hägususe intensiivsus"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Nool"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Hägustatud ala"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Ellips"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Esiletõstmine"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Joon"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Vaba käega joonistamine"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Ristkülik"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Täpp"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Tekst"
+   },
+   "screenshot_editor_layers": {
+      "message": "Kihid"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Hetkel pole kihte. Joonistage pildile, et neid lisada."
+   },
+   "screenshot_editor_line": {
+      "message": "Joonista joon"
+   },
+   "screenshot_editor_lock": {
+      "message": "Lukusta"
+   },
+   "screenshot_editor_pen": {
+      "message": "Vaba joonistamine"
+   },
+   "screenshot_editor_rect": {
+      "message": "Joonista ristkülik"
+   },
+   "screenshot_editor_redo": {
+      "message": "Tee uuesti"
+   },
+   "screenshot_editor_select": {
+      "message": "Vali ja liigu"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Varju efekt"
+   },
+   "screenshot_editor_show": {
+      "message": "Näita"
+   },
+   "screenshot_editor_size": {
+      "message": "Suurus"
+   },
+   "screenshot_editor_step": {
+      "message": "Nummerdatud täpp"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Joone paksus"
+   },
+   "screenshot_editor_text": {
+      "message": "Lisa tekst"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Tekst taustal"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Kontuurtekst"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Lihttekst"
+   },
+   "screenshot_editor_undo": {
+      "message": "Tühista viimane toiming"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Vabasta lukustus"
+   },
+   "screenshot_menu_1": {
+      "message": "Ekraanipilt koos seadmega"
+   },
+   "screenshot_menu_2": {
+      "message": "Ainult saidi pilt"
+   },
+   "screenshot_menu_3": {
+      "message": "Kogu lehe pilt"
+   },
+   "screenshot_menu_4": {
+      "message": "Kogu vahekaardi pilt"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Olete jõudnud {n} ekraanitõmmise päevase piirini."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Peata enne lehe lõppu"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Märgi"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Lisa nooled, tekst ja kujundid enne eksportimist"
+   },
+   "screenshot_modale_copy": {
+      "message": "Kopeeri pilt lõikelauale"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Kopeeri pilt"
+   },
+   "screenshot_modale_download": {
+      "message": "Laadi alla {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Laadi alla PNG formaadis (ilma kompressioonita)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Laadi alla WEBP formaadis, ühilduv peaaegu kõikjal ja optimeeritud kompressioon (soovitatav)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Redigeeri pilti"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Muuda"
+   },
+   "screenshot_modale_export": {
+      "message": "Ekspordi"
+   },
+   "screenshot_modale_format": {
+      "message": "Formaat"
+   },
+   "screenshot_modale_help": {
+      "message": "Selleks, et salvestada pilti suures formaadis, klõpsake pildil paremklõpsuga ja valige \"Kopeeri pilt\" või \"Salvesta\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Ava redaktor"
+   },
+   "screenshot_modale_share": {
+      "message": "Jaga"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Kas teil on juba konto?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Kopeeri link"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Loo jagamislink"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 päev"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} päeva"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "See ekraanitõmmis on jagamiseks liiga suur (maksimaalselt 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Jagamiseks logige sisse oma Mobile FIRST kontole."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "See valik on saadaval ainult PRO tellijatele."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Olete jõudnud tasuta versiooni 50 aktiivse lingi piirini. Oodake, kuni link aegub, või uuendage PRO versioonile."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Aegumine"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "See link aegub {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Loo link sellele ekraanitõmmisele kliendi või oma meeskonna jaoks"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Loo link sellele ekraanitõmmisele kliendi või oma meeskonna jaoks. Tasuta Mobile FIRST konto on piisav."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Vaata minu jagatud linke"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Mitte kunagi"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "See link ei aegu kunagi."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Loo uus link"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Kaitse parooliga"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Parool"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Eemalda see link"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Näha ainult meeskonnale {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Näha ainult teie meeskonnale"
+   },
+   "screenshot_modale_title": {
+      "message": "Ekraanitõmmis"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Ekraanitõmmis alla laaditud"
+   },
+   "screenshot_toast_open": {
+      "message": "Ava"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Kontekst"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Teatud tehniliste piirangute tõttu on võimalik, et ekraanipildi tegemisel saate selle veateate."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Lahendus"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Sellisel juhul ekraanipildi tegemiseks klõpsake lehel parema hiireklõpsuga, valige \"Mobiilne simulaator\" ja seejärel \"📷 Tee ekraanipilt\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Ekraanipildi lahendus"
+   },
+   "see_less": {
+      "message": "Vaata vähem"
+   },
+   "see_more": {
+      "message": "Vaata rohkem"
+   },
+   "select": {
+      "message": "Valige..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Registreeru, et avada PRO versioon, või logi sisse, kui sul on juba konto."
+   },
+   "settings_account_cta_title": {
+      "message": "Juurdepääs oma kontole"
+   },
+   "settings_account_greeting": {
+      "message": "Tere $1,"
+   },
+   "settings_background_image": {
+      "message": "Taustapilt"
+   },
+   "settings_background_image_choose": {
+      "message": "Vali pilt"
+   },
+   "settings_background_image_empty": {
+      "message": "Pilt puudub"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Pilti ei saanud laadida"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "See pilt on liiga suur"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "See fail ei ole pilt"
+   },
+   "settings_background_image_layout": {
+      "message": "Paigutus"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "All vasakul"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "All paremal"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Keskele"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Sobita"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Täida"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Paanidena"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Venita"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Üleval vasakul"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Üleval paremal"
+   },
+   "settings_background_image_remove": {
+      "message": "Eemalda"
+   },
+   "settings_background_image_replace": {
+      "message": "Asenda"
+   },
+   "settings_background_image_size": {
+      "message": "Suurus"
+   },
+   "settings_batterie_level": {
+      "message": "Aku tase seadme päises (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Keela simulaatoris Service Workerid"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker võib lehti serveerida oma vahemälust simulaatorist mööda minnes: sel juhul võidakse sait kuvada lauaarvuti versioonis, vales keeles või jätta üldse kuvamata. Eemalda märge ainult siis, kui sinu sait vajab toimimiseks oma Service Workerit."
+   },
+   "settings_camera": {
+      "message": "Kaamera"
+   },
+   "settings_change_analytics": {
+      "message": "Aita arendajal täiustada laiendust, jagades 100% anonüümseid ja mitteisiklikke kasutusandmeid."
+   },
+   "settings_change_background": {
+      "message": "Muuda taustavärvi"
+   },
+   "settings_change_cursor": {
+      "message": "Puudutage kerimist ja mobiilse kursoriga kuvamist"
+   },
+   "settings_countdown": {
+      "message": "Tagasiloendus (sekundites)"
+   },
+   "settings_default_device": {
+      "message": "Vaikimisi terminal iga aktiveerimise korral"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Vali seade"
+   },
+   "settings_device_default_url": {
+      "message": "Muuda seadmes kuvatavat URL-i"
+   },
+   "settings_device_forced_time": {
+      "message": "Sundida seadmes kuvatav kellaaeg"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Naase praeguse aja juurde"
+   },
+   "settings_device_hide": {
+      "message": "Kuva seadme raam"
+   },
+   "settings_device_language": {
+      "message": "Seadme keel"
+   },
+   "settings_device_language_default": {
+      "message": "Brauseri oma"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Kuvamise kohandamise seaded ei ole aktiivsed Live device seansi ajal."
+   },
+   "settings_fullscreen": {
+      "message": "Sait täisekraanil seadmes"
+   },
+   "settings_h2_advanced": {
+      "message": "Täpsemad seaded"
+   },
+   "settings_h2_customization": {
+      "message": "Kohandamine"
+   },
+   "settings_h2_device": {
+      "message": "Seade"
+   },
+   "settings_h2_display": {
+      "message": "Üldine kuvamine"
+   },
+   "settings_h2_global": {
+      "message": "Üldine"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Mitme akna režiim"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Peida seadme brauseri liides (aadressiriba jne)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simuleeri klaviatuuri ilmumist sisestamisel"
+   },
+   "settings_login_button": {
+      "message": "Logi sisse"
+   },
+   "settings_microphone": {
+      "message": "Mikrofon"
+   },
+   "settings_nav_account": {
+      "message": "Konto"
+   },
+   "settings_nav_advanced": {
+      "message": "Täpsem"
+   },
+   "settings_nav_appearance": {
+      "message": "Välimus"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Seade"
+   },
+   "settings_nav_screencasts": {
+      "message": "Videosalvestused"
+   },
+   "settings_nav_screenshots": {
+      "message": "Ekraanitõmmised"
+   },
+   "settings_network_name": {
+      "message": "Mobiilivõrgu nimi"
+   },
+   "settings_network_name_disabled": {
+      "message": "Valige kõigepealt olekuriba ikoonide alt „võrk + võrgu nimi + aku“."
+   },
+   "settings_os_display": {
+      "message": "OS-i kuvamine"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Kuvab OS-i olekuriba ja brauseri (aadressiriba)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Peidab brauseri, kuid säilitab OS-i olekuriba."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Peidab OS-i olekuriba ja brauseri."
+   },
+   "settings_presenter_mode": {
+      "message": "Esitlusrežiim (parempoolne menüü nähtav ainult hiirega üle liikumisel)"
+   },
+   "settings_pro_account": {
+      "message": "Halda minu tellimust"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Teie tellimus lõpeb"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Teie tellimuse pikendamine ebaõnnestus. PRO-versiooni säilitamiseks värskendage oma makseteavet."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Taasta minu tellimus"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Tuvasta ja kuva PWA-d automaatselt mobiilirakendusena."
+   },
+   "settings_recording_click_animation": {
+      "message": "Kuva animatsioon iga klõpsu ajal salvestamise ajal"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Kaasa arvatud saidi heli videos"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Laadi ekraanitõmmised automaatselt arvutisse alla"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Vaikimisi formaat"
+   },
+   "settings_scrollbar_show": {
+      "message": "Kuva seadmes loomulik kerimisriba"
+   },
+   "settings_shortcuts": {
+      "message": "Määra kiirklahvid"
+   },
+   "settings_signup_button": {
+      "message": "Registreeru"
+   },
+   "settings_status_bar": {
+      "message": "Olekuri ikoonid"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Lennukirežiim ja aku"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobiilivõrk, 5G ja aku"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobiilivõrk, Wi-Fi ja aku"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi ja aku"
+   },
+   "settings_subscribe": {
+      "message": "Ava PRO versioon"
+   },
+   "settings_subscribe_button": {
+      "message": "Telli"
+   },
+   "settings_sync_events": {
+      "message": "Sünkroniseeri sündmused akende vahel (klõps, kerimine jne)"
+   },
+   "settings_theme": {
+      "message": "Teema"
+   },
+   "settings_theme_auto": {
+      "message": "Automaatne"
+   },
+   "settings_theme_dark": {
+      "message": "Tume"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Kui taust on aktiivne, kohandub teema automaatselt selle värvidega."
+   },
+   "settings_theme_light": {
+      "message": "Hele"
+   },
+   "settings_title": {
+      "message": "Seaded"
+   },
+   "settings_transparent_background": {
+      "message": "Läbipaistev taust"
+   },
+   "settings_transparent_background_info": {
+      "message": "See valik nõuab rohkem arvutusi ja võib seega aeglustada kuvamist sõltuvalt teie arvutist (ühilduv ainult WEBM ja GIF formaatidega)"
+   },
+   "settings_video_quality": {
+      "message": "Video kvaliteet"
+   },
+   "settings_video_quality_high": {
+      "message": "Suurepärane"
+   },
+   "settings_video_quality_low": {
+      "message": "Keskmine"
+   },
+   "settings_video_quality_medium": {
+      "message": "Hea"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Kas see mobiilne simulaator on teile kasulik?"
+   },
+   "sharing_h2": {
+      "message": "Siis jagage seda oma kolleegide või sõpradega"
+   },
+   "sharing_review_1": {
+      "message": "Ja kui teil on minut aega"
+   },
+   "sharing_review_2": {
+      "message": "lisage arvustus"
+   },
+   "sharing_review_3": {
+      "message": "siis on see kirss tordil! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Lisan arvustuse"
+   },
+   "sharing_txt": {
+      "message": "Simulaator oma saidi testimiseks mobiilil ja tahvelarvutil"
+   },
+   "shortcut_real_simulation": {
+      "message": "Käivita / peata simulatsioon reaalsel seadmel"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "See on lihtsalt pilt. Kasutage oma klaviatuuri."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 ei luba oma lehtede kuvamist teise lehe sees: saiti ei saa Firefoxis simuleerida."
+   },
+   "simulator_header_info": {
+      "message": "See on lihtsalt pilt. URL-i muutmiseks kasutage ülalolevat Chrome'i välja."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tahvelarvutid"
+   },
+   "try_it": {
+      "message": "Proovi kohe"
+   },
+   "update_4_14_5_description": {
+      "message": "Ekraanipiltide eraldusvõime ja kvaliteedi märkimisväärne parandamine."
+   },
+   "update_4_14_5_title": {
+      "message": "Teravamad ekraanipildid"
+   },
+   "update_4_15_0_description": {
+      "message": "Puute kerimise lubamine nutitelefonides ja tahvelarvutites."
+   },
+   "update_4_15_0_title": {
+      "message": "Puute kerimine"
+   },
+   "update_4_15_5_description": {
+      "message": "Täislehe ekraanipildid kohalikest failidest ja iOS 26 kuvamisühikute korrektuurid (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Korrektuurid"
+   },
+   "update_4_16_0_description": {
+      "message": "Nüüd saate lisada oma seadmeid konkreetsete mõõtmetega."
+   },
+   "update_4_16_0_title": {
+      "message": "Kohandatud seadmed"
+   },
+   "update_4_17_0_description": {
+      "message": "Võrrelge mitut seadet kõrvuti samaaegselt. Klõpsud, kerimised ja klaviatuur on sünkroniseeritud."
+   },
+   "update_4_17_0_title": {
+      "message": "Seadmete võrdlus"
+   },
+   "update_4_19_0_description": {
+      "message": "3 Google Pixel 10 mudelit, Motorola Razr 70 Ultra, Infinix Hot 70 ja Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 uut Android-seadet"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max ja volditav iPhone Duo, volditud ja lahtivolditud versioonid."
+   },
+   "update_4_21_0_title": {
+      "message": "4 uut iPhone'i"
+   },
+   "update_4_22_0_description": {
+      "message": "Käivitage oma sait pilves hostitud iOS- või Android-seadmel, mida juhitakse otse teie vahekaardilt."
+   },
+   "update_4_22_0_title": {
+      "message": "Avastage Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Kohandage seadetes simulaatori tausta enda valitud pildiga."
+   },
+   "update_4_23_0_title": {
+      "message": "Taustapilt"
+   },
+   "update_4_24_0_description": {
+      "message": "Uued: Google Pixel 11 Pro ja Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (kokkupandud ja lahtivolditud), HP OmniBook 5 14\", Dell E2222H 22\" ekraan ja Samsung The Frame 65\" TV.\n\nNüüd tasuta: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 ja S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 uut seadet ja 8 tasuta"
+   },
+   "update_4_25_0_description": {
+      "message": "Ekraanitõmmiste redaktor on nüüd tasuta: märkige oma ekraanitõmmiseid noolte, teksti ja kujunditega enne eksportimist. Nüüd saate oma ekraanitõmmiseid jagada ka ühe klõpsuga."
+   },
+   "update_4_25_0_title": {
+      "message": "Uus ekraanitõmmiste redaktor ja jagamislingid"
+   },
+   "update_4_26_0_description": {
+      "message": "Kärbi oma ekraanipilte otse redaktoris. Arvutitel on nüüd oma kategooria ja Macid kuvavad macOS 27 Safari riba.\n\nUued: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" ja iPad A16 11\".\n\nNüüd tasuta: Dell Latitude 3420 14\" ja Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Ekraanipiltide kärpimine ja 9 uut seadet"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone'id 15 kuni 18 kuvavad iOS 27 ja 17 Androidi seadet kuvavad Android 17 koos oma uue olekuribaga. Kõik iPadid kuvavad nüüd iPadOS 27 Safari riba.\n\nValige olekuriba ikoonid ja mobiilsidevõrgu nimi (5G, LTE, 4G…) Seaded > Seade > Kohandamine (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 ja olekuriba kohandamine"
+   },
+   "update_4_28_0_description": {
+      "message": "Uus otsinguväli ja filtrid operatsioonisüsteemi, brändi, aasta ja ekraani suuruse järgi seadmete menüüs.\n\niOS 27 klaviatuurid kohanduvad välja tüübiga (e-post, number, URL…). Videoklipid sisaldavad nüüd saidi heli.\n\nJa lisatud on Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Seadmefiltrid, iOS 27 klaviatuurid ja uus seade HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Valige simuleeritud seadme keel: testitav sait saab selle kätte ja liides muutub araabia või heebrea keele puhul paremalt vasakule.\n\nVahetage portree ja maastiku vahel ilma lehte uuesti laadimata.\n\nUued seadmed: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a ja ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Seadme keel ja kohene pööramine"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27 puhul on kuva nüüd häälestatud päris iPhone'i järgi: viewport, vh-ühikud, safe-area ja Liquid Glass stiilis Safari riba. PWA-d avanevad nagu iPhone'is (black-translucent, fullscreen, minimal-ui).\n\nTestitavate saitide hele või tume teema järgib nüüd laienduse teemat."
+   },
+   "update_4_30_0_title": {
+      "message": "Täpsem Safari iOS 26/27 ja muud parandused"
+   },
+   "update_tag_feature": {
+      "message": "FUNKTSIOON"
+   },
+   "update_tag_fix": {
+      "message": "KORREKTSIOON"
+   },
+   "update_tag_improvement": {
+      "message": "PARANDUS"
+   },
+   "update_tag_new": {
+      "message": "UUS"
+   },
+   "windows_taskbar_search": {
+      "message": "Otsing"
+   }
+}

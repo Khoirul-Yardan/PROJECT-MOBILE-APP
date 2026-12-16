@@ -1,0 +1,381 @@
+L A P O R A N P E N G UJ I A N · N AWA L A
+Uji metode koreksi pembanding
+Regex, Exact matching, CSC, Fuzzy, dan LLM
+Pembanding untuk memastikan pilihan Fuzzy dan LLM pada koreksi hasil STT percakapan perawat–pasien.
+Ringkasan hasil (3 rekaman, 6 masukan):
+Rata-rata WER: tanpa koreksi 14,66%, regex 14,41%, exact 14,15%, CSC-proxy 17,63%, Fuzzy 11,82%, LLM 10,34%. Makin kecil
+makin baik.
+Hanya Fuzzy dan LLM memperbaiki cukup banyak kata tanpa merusak satu kata benar pun (Fuzzy 14 kata diperbaiki, 0 dirusak;
+LLM rata-rata 4,78 kata per panggilan, 0 dirusak).
+Regex dan exact aman tetapi jangkauannya sempit (2 dan 4 kata diperbaiki). CSC-proxy memperbaiki 21 kata tetapi merusak 36
+kata yang tadinya benar.
+Tidak ada metode yang memperbaiki kesalahan pada angka dan negasi (9 dari 52 kata kritis salah sejak STT), sehingga tinjauan
+perawat tetap wajib.
+1. Tujuan dan bahan uji
+Fuzzy dan LLM dipilih sebagai metode koreksi utama karena alasan teoretis (lihat ringkasan metode). Laporan ini mengujinya bersama tiga
+metode lain pada transkrip yang sama, supaya pilihan itu didukung data dan bukan hanya pustaka.
+1. Rekaman
+3 rekaman remaja–batuk (16,
+17, 18), 2 jenis audio (asli dan
+praproses) = 6 masukan
+→
+2. STT
+Transkrip mentah AssemblyAI
+dari uji 10 November (tidak
+diulang)
+→
+3. Koreksi
+regex, exact, CSC-proxy, fuzzy
+(tersimpan), LLM 3 kali lewat
+Mastra
+→
+4. Penilaian
+WER terhadap acuan, dampak
+per kata, waktu
+Acuan yang dipakai adalah acuan sementara dari naskah dialog fiktif, bukan transkrip manual dari audio oleh dua orang. Perhitungan
+WER memakai penjajaran kata dan normalisasi yang sama dengan laporan 10 November; 48 angka dihitung ulang dari teks dan cocok
+dengan data tersimpan.
+2. Metode yang diuji
+Metode
+Cara kerja dan dasar
+Cara dibuat pada uji ini
+Regex
+Pola penulisan tangan: kata yang cocok pola diganti [1].
+13 aturan (huruf berulang, konsonan akhir ganda, f→p, dan
+sebagainya), ditulis sebelum hasil STT dilihat, lalu tidak diubah
+lagi selama pengujian agar tidak disesuaikan dengan jawaban.
+Exact matching
+Daftar pasangan salah → benar; hanya cocok bila persis sama [2].
+51 pasangan ejaan umum, juga ditulis lebih dulu dan tidak
+diubah lagi selama pengujian.
+CSC-proxy
+Pengganti sederhana untuk neural contextual spelling correction
+[4]: kata di luar kosakata diganti kandidat terdekat yang paling
+cocok dengan kata sekitarnya (model bahasa bigram).
+Dilatih hanya dari 181 kalimat naskah lain (kosakata 511 kata);
+naskah rekaman 16–18 tidak dipakai. Bukan neural CSC dan
+tidak dilatih pada pasangan STT–acuan.
+Fuzzy
+Kata diganti istilah kamus yang paling mirip, ambang 0,82 [2].
+Hasil tersimpan dari uji 10 November. Disetel pada rekaman
+17–18, jadi kedua rekaman itu menguntungkan fuzzy.
+LLM
+Model bahasa memperbaiki kata yang salah dengar menurut
+konteks [3][7].
+Claude (Sonnet) lewat Mastra NAWALA. Instruksi koreksinya
+sama persis dengan uji sebelumnya, dijalankan 3 kali per
+masukan, dengan pemeriksaan kewajaran hasil yang sama.
+LLM pada uji 10 November adalah Gemini dan hanya 1 dari 18 panggilan berhasil, jadi tidak dibandingkan di sini. Hasil LLM di laporan ini
+berasal dari Claude lewat Mastra dan berhasil 18 dari 18 panggilan.
+NAWALA · Laporan uji metode koreksi pembanding
+18 November 2026 · 1 / 5
+
+L A P O R A N P E N G UJ I A N · N AWA L A
+3. Dasar pengujian: audio dan transkrip yang sama
+Semua metode koreksi berangkat dari satu audio dan satu transkrip mentah yang sama. Jadi perbedaan hasil hanya berasal
+dari cara mengoreksinya, bukan dari audio, mesin STT, atau acuannya.
+Audio
+1 berkas rekaman per
+skenario (AAC → WAV
+16 kHz mono)
+→
+STT
+AssemblyAI,
+sekali
+per jenis audio; bahasa
+Indonesia, 2 pembicara
+→
+Transkrip T0
+satu teks yang dipakai
+semua
+metode (persis sama)
+→
+Koreksi
+regex, exact, CSC-
+proxy, Fuzzy, LLM ×3
+→
+Penilaian
+acuan, penjajaran, dan
+aturan WER yang sama
+Rekaman
+Berkas audio
+Jenis
+Durasi
+Proses STT
+Kata T0
+Kata acuan
+16 (tenang)
+16-remaja-batuk-tenang.aac
+asli
+53 dtk
+8,98 dtk
+131
+130
+16 (tenang)
+16-remaja-batuk-tenang.aac
+praproses
+53 dtk
+12,68 dtk
+130
+130
+17 (kipas/AC)
+17-remaja-batuk-kipas-ac.aac
+asli
+68 dtk
+13,86 dtk
+134
+130
+17 (kipas/AC)
+17-remaja-batuk-kipas-ac.aac
+praproses
+68 dtk
+10,17 dtk
+134
+130
+18 (jauh dan pelan)
+18-remaja-batuk-jauh-pelan-dialog2.aac
+asli
+29 dtk
+6,74 dtk
+55
+55
+18 (jauh dan pelan)
+18-remaja-batuk-jauh-pelan-dialog2.aac
+praproses
+29 dtk
+6,84 dtk
+55
+55
+Yang sama untuk semua metode
+Audio: rekaman yang sama; kondisi tenang (16), kipas/AC
+(17), jauh dan pelan (18).
+Mesin STT dan pengaturannya: AssemblyAI, bahasa
+Indonesia, pelabelan pembicara, tanda baca aktif. STT tidak
+dijalankan ulang di eksperimen ini.
+Teks masukan (T0): teks yang identik. Fuzzy, regex, exact,
+CSC-proxy, dan 3 panggilan LLM menerima teks yang sama
+persis; kesamaannya dicek dengan sidik jari digital (hash)
+teks.
+Acuan dan cara menilai: acuan sementara yang sama,
+penjajaran kata dan normalisasi WER yang sama dengan
+laporan 10 November.
+Satu-satunya yang berbeda
+Cara mengoreksi: aturan pola, daftar pasangan, model
+bahasa kecil, kemiripan kata, atau LLM.
+Waktu proses tiap metode dicatat terpisah dari STT.
+Dua jenis audio
+Asli: WAV hasil konversi rekaman. Praproses: audio yang sama
+setelah diolah (penyaring suara rendah di bawah 80 Hz,
+penekan derau, dan penyetel volume otomatis). STT dijalankan
+sekali pada tiap jenis, sehingga satu rekaman punya dua T0.
+Setiap metode hanya dibandingkan dengan T0 dari audio yang
+sama; hasil audio asli dan praproses tidak dicampur.
+Bukti masukan yang sama: setiap teks T0 diberi sidik jari digital (hash) dan dicocokkan saat eksperimen dijalankan. Audio asli dan praproses
+dicatat dengan cara yang sama di data hasil. Audio tidak disertakan di dokumen ini karena berisi suara; naskah dan acuan berasal dari dialog
+fiktif.
+NAWALA · Laporan uji metode koreksi pembanding
+18 November 2026 · 2 / 5
+
+L A P O R A N P E N G UJ I A N · N AWA L A
+4. Hasil: tingkat kesalahan kata (WER)
+WER = persentase kata yang salah terhadap acuan. LLM: rata-rata 3 panggilan. Makin kecil makin baik.
+Rekaman
+Audio
+Kata acuan
+Tanpa koreksi
+Regex
+Exact matching
+CSC-proxy
+Fuzzy
+LLM
+16 (tenang)
+asli
+130
+24,62%
+24,62%
+24,62%
+25,38%
+24,62%
+19,23%
+16 (tenang)
+praproses
+130
+24,62%
+24,62%
+24,62%
+23,85%
+23,08%
+15,90%
+17 (kipas/AC)
+asli
+130
+7,69%
+6,92%
+6,15%
+11,54%
+4,62%
+6,41%
+17 (kipas/AC)
+praproses
+130
+9,23%
+8,46%
+7,69%
+12,31%
+7,69%
+8,97%
+18 (jauh dan pelan)
+asli
+55
+10,91%
+10,91%
+10,91%
+16,36%
+3,64%
+6,67%
+18 (jauh dan pelan)
+praproses
+55
+10,91%
+10,91%
+10,91%
+16,36%
+7,27%
+4,85%
+Rata-rata 6 masukan
+14,66%
+14,41%
+14,15%
+17,63%
+11,82%
+10,34%
+5. Dampak per kata dan waktu
+Metode
+Kata diperbaiki
+Kata benar dirusak
+Salah pada angka/negasi
+Waktu
+Tanpa koreksi
+0
+0
+9
+-
+Regex
+2
+0
+9
+1,4 ms
+Exact matching
+4
+0
+9
+0,1 ms
+CSC-proxy
+21
+36
+9
+40,2 ms
+Fuzzy
+14
+0
+9
+5,2 ms
+LLM (Claude via Mastra)
+4,78 per panggilan (total 86/18)
+0 (dari 18 panggilan)
+1,50 per panggilan (tanpa koreksi
+1,50)
+8,86 detik
+“Diperbaiki” = kata yang salah di transkrip mentah tetapi benar setelah koreksi. “Dirusak” = kata yang benar di transkrip mentah tetapi salah setelah
+koreksi. Waktu LLM termasuk panggilan ke Claude lewat bridge laptop.
+NAWALA · Laporan uji metode koreksi pembanding
+18 November 2026 · 3 / 5
+
+L A P O R A N P E N G UJ I A N · N AWA L A
+6. Contoh koreksi
+Perbaikan ditulis “tertulis di STT → benar”. Kerusakan ditulis “benar → hasil koreksi”.
+Metode
+Kata yang diperbaiki
+Kata benar yang dirusak
+Regex
+“nafas” → “napas”
+—
+Exact matching
+“gatel” → “gatal”, “nafas” → “napas”
+—
+CSC-proxy
+“batu” → “batuk”, “batunya” → “batuknya”, “patuhnya” → “batuknya”,
+“sempal” → “sempat”
+“makin” → “makan”, “kering” → “sering”, “meriang”
+→ “memang”, “meriang” → “sering”, “sendiri” →
+“berdiri”, “meriang” → “demam”
+Fuzzy
+“katal” → “gatal”, “rewayat” → “riwayat”, “geluhan” → “keluhan”, “gatel” →
+“gatal”, “nafas” → “napas”, “osman” → “asma”
+—
+LLM
+“batu” → “batuk”, “batunya” → “batuknya”, “miri” → “nyeri”, “suka” →
+“sudah”, “patah” → “batuk”, “patuhnya” → “batuknya”, “katal” → “gatal”,
+“sempal” → “sempat”
+—
+7. Mengapa Fuzzy dan LLM adalah pilihan yang pas
+Fuzzy dipilih karena
+Memperbaiki 14 kata dan tidak merusak satu kata benar
+pun.
+Menangkap varian ejaan lewat kemiripan, tanpa mendaftar
+tiap varian. Exact (4 kata) dan regex (2 kata) hanya
+menangkap kesalahan yang sudah diantisipasi penulis
+aturan.
+Cepat (5,17 ms) dan setiap perubahan tercatat.
+LLM dipilih karena
+WER terendah (10,34%), rata-rata 4,78 kata diperbaiki per
+panggilan, 0 kata benar dirusak dalam 18 panggilan.
+Pada rekaman 16, yang tidak dipakai menyetel fuzzy, Fuzzy
+24,62% pada audio asli sedangkan LLM 19,23%.
+Tidak perlu daftar aturan atau data latih; cukup instruksi [3].
+Alasan metode lain tidak dipilih: regex dan exact aman tetapi daya jangkaunya kecil dan harus terus ditulis tangan. CSC-proxy
+merusak 36 kata benar karena kosakata latihnya hanya 511 kata, sehingga kata yang wajar tetapi belum pernah dilihat ikut diganti. Ini
+menunjukkan mengapa CSC butuh data latih besar [4], tetapi tidak membuktikan kinerja neural CSC yang sebenarnya, karena yang
+diuji hanya pengganti sederhana.
+Kelemahan yang tetap ada: Fuzzy hanya melihat bentuk huruf dan tidak memahami konteks; LLM bisa berubah antar panggilan (selisih
+WER antar panggilan rata-rata 1,32 poin) dan memakan waktu rata-rata 8,86 detik per panggilan. Karena itu keduanya diukur berdampingan
+dan transkrip asli selalu disimpan.
+NAWALA · Laporan uji metode koreksi pembanding
+18 November 2026 · 4 / 5
+
+L A P O R A N P E N G UJ I A N · N AWA L A
+8. Batas klaim
+Jumlah data kecil: 3 rekaman dari satu topik (batuk remaja) dan 2 jenis audio. Selisih antar metode belum dapat dinyatakan bermakna
+secara statistik; hasil ini bersifat deskriptif.
+Acuan sementara: kata acuan berasal dari naskah dialog, bukan transkrip manual dari audio oleh dua orang. Bila pembicara
+menyimpang dari naskah, kesalahan dan perbaikan dapat terhitung keliru.
+Fuzzy dulu disetel memakai rekaman 17–18, sehingga hasilnya pada dua rekaman itu terlalu baik. Hanya rekaman 16 yang tidak
+dipakai menyetel Fuzzy.
+Regex dan exact buatan kami. Hasilnya mencerminkan aturan yang kami tulis; aturan yang lebih lengkap dapat memperbaiki lebih
+banyak kata, dengan biaya penulisan dan pemeliharaan.
+CSC yang diuji hanya pengganti sederhana (bigram, 181 kalimat), bukan neural CSC. Tidak boleh dibaca sebagai kinerja metode Wang
+dkk. [4].
+LLM: Claude (Sonnet) lewat Claude Code di laptop, berbeda dari uji 10 November (Gemini). Hasil dapat berbeda untuk model lain. 3
+panggilan per masukan, tanpa pengulangan hari lain.
+Kesalahan pada angka dan negasi (9 dari 52 kata kritis) tidak diperbaiki oleh metode mana pun; koreksi otomatis tidak menggantikan
+tinjauan perawat.
+Tidak ada klaim kebaruan global. Ini evaluasi penerapan metode yang sudah ada pada data PA ini.
+9. Kesimpulan
+Pada data PA ini, Fuzzy dan LLM adalah dua metode yang menurunkan kesalahan kata tanpa merusak kata yang sudah benar, dan
+keduanya bekerja dengan prinsip berbeda (kemiripan bentuk dan konteks kalimat). Regex dan exact terlalu sempit, dan pengganti CSC
+tanpa data latih memadai justru merusak. Ini mendukung pilihan Fuzzy dan LLM sebagai metode utama, dengan batas klaim di atas.
+Sumber
+[1] Python Software Foundation. Regular Expression HOWTO.
+[2] Navarro, G. (2001). A Guided Tour to Approximate String Matching. ACM Computing Surveys, 33(1), 31–88. DOI 10.1145/375360.375365
+[3] Naderi, M., dkk. (2024). Towards interfacing large language models with ASR systems using confidence measures and prompting. Interspeech, 2980–2984. DOI
+10.21437/Interspeech.2024-989
+[4] Wang, X., dkk. (2021). A Light-Weight Contextual Spelling Correction Model for Customizing Transducer-Based Speech Recognition Systems. Interspeech, 1982–1986. DOI
+10.21437/Interspeech.2021-379
+[5] Rancangan PA v4 (3 November 2026), Perbandingan-Metode-Word-Error-PA-v4.pdf.
+[6] Laporan Uji 3 Rekaman (10 November 2026), Laporan-10-11/ (data STT, acuan sementara, dan keluaran Fuzzy).
+[7] Li, S., dkk. (2024). Investigating ASR Error Correction with Large Language Model and Multilingual 1-best Hypotheses. Interspeech, 1315–1319. DOI 10.21437/Interspeech.2024-
+368
+[8] Data hasil dan skrip penghitung laporan ini ada di proyek NAWALA (folder data-penelitian dan tool). Aturan regex dan exact ditulis sebelum hasil STT dilihat dan tidak diubah
+lagi; keutuhannya diperiksa dengan sidik jari digital (hash) saat laporan dibuat.
+NAWALA · Laporan uji metode koreksi pembanding
+18 November 2026 · 5 / 5

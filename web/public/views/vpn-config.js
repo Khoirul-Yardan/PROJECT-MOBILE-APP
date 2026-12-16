@@ -10,7 +10,7 @@ import { loadState, saveState, newId, profileSummary } from '../vpn_profiles.js'
 // .ovpn, SSH = host/port/username. Untuk OpenVPN, kolom yang tidak relevan
 // disembunyikan berdasarkan isi file (login hanya bila `auth-user-pass`,
 // password key hanya bila private key-nya terenkripsi).
-const PROTOCOLS = ['WireGuard', 'OpenVPN', 'SSH'];
+const PROTOCOLS = ['WireGuard', 'OpenVPN'];
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -109,7 +109,7 @@ export default async function render(root) {
     body.appendChild(nameField);
 
     const tabs = h('<div class="tabs"></div>');
-    PROTOCOLS.forEach((p) => {
+    (editing?.protocol === 'SSH' ? [...PROTOCOLS, 'SSH'] : PROTOCOLS).forEach((p) => {
       const b = h(`<button type="button" class="tab ${p === protocol ? 'active' : ''}">${p}</button>`);
       b.onclick = () => {
         protocol = p;
@@ -185,7 +185,7 @@ export default async function render(root) {
         wireOvpn();
       } else {
         panel.innerHTML = `
-          <p class="muted small">Tunnel SSH — cocok untuk akses server pribadi/agent, bukan VPN seluruh perangkat.</p>
+          <p class="muted small">Profil SSH lama, bukan VPN. Buka melalui tombol Terminal SSH pada halaman VPN &amp; SSH. Port forwarding belum tersedia.</p>
           <div class="field"><label for="ssh-host">Host</label>
             <input id="ssh-host" placeholder="203.0.113.10" value="${esc(ex('SSH', 'host'))}" /></div>
           <div class="field"><label for="ssh-port">Port</label>
@@ -196,10 +196,7 @@ export default async function render(root) {
             <input id="ssh-password" type="password" value="${esc(ex('SSH', 'password'))}" /></div>
           <div class="field"><label for="ssh-key">Private key (opsional, format OpenSSH/PEM)</label>
             <textarea id="ssh-key" rows="4" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----">${esc(ex('SSH', 'privateKey'))}</textarea></div>
-          <div class="field"><label for="ssh-local">Local port forward</label>
-            <input id="ssh-local" type="number" placeholder="8080" value="${esc(ex('SSH', 'localPort'))}" /></div>
-          <div class="field"><label for="ssh-remote">Remote port tujuan</label>
-            <input id="ssh-remote" type="number" placeholder="80" value="${esc(ex('SSH', 'remotePort'))}" /></div>`;
+          `;
       }
       addRevealToggles(panel);
     }
@@ -389,8 +386,6 @@ export default async function render(root) {
           username: val('#ssh-user'),
           password: $('#ssh-password').value,
           privateKey: val('#ssh-key'),
-          localPort: val('#ssh-local'),
-          remotePort: val('#ssh-remote'),
         };
       }
       profile.id = editing?.id ?? newId();

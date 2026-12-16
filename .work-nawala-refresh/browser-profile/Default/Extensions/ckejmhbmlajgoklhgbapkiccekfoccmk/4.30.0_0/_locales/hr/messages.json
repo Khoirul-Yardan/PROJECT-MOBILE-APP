@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android telefoni"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple telefoni"
+   },
+   "button_feedback": {
+      "message": "Dodajte ocjenu"
+   },
+   "button_message": {
+      "message": "Pošaljite nam poruku"
+   },
+   "close": {
+      "message": "Zatvori"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Računala"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Naziv uređaja"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, itd."
+   },
+   "contact_title": {
+      "message": "Uređaj koji tražite nije na popisu? Recite nam!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Aktivirajte mobilni prikaz na ovoj kartici"
+   },
+   "copied": {
+      "message": "Kopirano"
+   },
+   "custom_device_add": {
+      "message": "Dodajte prilagođeni uređaj"
+   },
+   "custom_device_dpr": {
+      "message": "Omjer piksela uređaja"
+   },
+   "custom_device_error_name": {
+      "message": "Naziv uređaja je obavezan."
+   },
+   "custom_device_error_os": {
+      "message": "Operativni sustav je obavezan."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent je obavezan."
+   },
+   "custom_device_error_viewport": {
+      "message": "Širina i visina prikaza moraju biti između 10 i 4096."
+   },
+   "custom_device_height": {
+      "message": "Visina prikaza (px)"
+   },
+   "custom_device_less": {
+      "message": "Manje postavki"
+   },
+   "custom_device_more": {
+      "message": "Više postavki"
+   },
+   "custom_device_name": {
+      "message": "Naziv uređaja"
+   },
+   "custom_device_network": {
+      "message": "Mreža"
+   },
+   "custom_device_os_name": {
+      "message": "Operativni sustav"
+   },
+   "custom_device_os_version": {
+      "message": "Verzija OS-a"
+   },
+   "custom_device_submit": {
+      "message": "Dodaj"
+   },
+   "custom_device_title": {
+      "message": "Dodajte prilagođeni uređaj"
+   },
+   "custom_device_ua": {
+      "message": "Niz user agenta"
+   },
+   "custom_device_ua_custom": {
+      "message": "Prilagođeni user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Širina prikaza (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Prikaz uređaja nije se mogao učitati. To može biti uzrokovano blokatorom oglasa ili sigurnosnom politikom vaše tvrtke. Simulator ostaje potpuno upotrebljiv, samo mockup nije prikazan."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Mockup uređaja nije dostupan"
+   },
+   "device_variant_folded": {
+      "message": "Sklopljen"
+   },
+   "device_variant_unfolded": {
+      "message": "Rasklopljen"
+   },
+   "dimensions": {
+      "message": "Dimenzije"
+   },
+   "error": {
+      "message": "Greška"
+   },
+   "error_contact": {
+      "message": "{Kontaktirajte nas} ako problem potraje."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Besplatno Chrome proširenje za testiranje i pregledavanje vaših stranica na više od 100 uređaja"
+   },
+   "extName": {
+      "message": "Simulacija mobilnog telefona - testiranje responzivnog web mjesta"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Ne odgovaraj"
+   },
+   "feedback_company_type": {
+      "message": "Koji je vaš tip tvrtke?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Malo poduzeće (10-49 zaposlenih)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Samostalni poduzetnik"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Vrlo veliko poduzeće / grupa (5000+ zaposlenih)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikro poduzeće (1-9 zaposlenih)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Veliko poduzeće (250-4999 zaposlenih)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Srednje poduzeće (50-249 zaposlenih)"
+   },
+   "feedback_error_required": {
+      "message": "Sva polja su prazna 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Koliko često koristite ovu ekstenziju?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Povremeno"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Nekoliko puta tjedno"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Dnevno"
+   },
+   "feedback_frequency_rare": {
+      "message": "Rijetko"
+   },
+   "feedback_improvements": {
+      "message": "Koja poboljšanja biste željeli vidjeti?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Ideja, prepreka, nedostatak..."
+   },
+   "feedback_profession": {
+      "message": "Koji je vaš profesionalni odjel?"
+   },
+   "feedback_profession_designer": {
+      "message": "Dizajn"
+   },
+   "feedback_profession_developer": {
+      "message": "Razvoj"
+   },
+   "feedback_profession_marketing": {
+      "message": "Marketing"
+   },
+   "feedback_profession_other": {
+      "message": "Ostalo"
+   },
+   "feedback_profession_product": {
+      "message": "Upravljanje proizvodom"
+   },
+   "feedback_profession_qa": {
+      "message": "Testiranje / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Prodaja"
+   },
+   "feedback_submit": {
+      "message": "Pošalji"
+   },
+   "feedback_submitted": {
+      "message": "Hvala vam puno na vašem povratnom odgovoru 🤗"
+   },
+   "feedback_title": {
+      "message": "Pomozite nam učiniti Mobile FIRST još korisnijim za vas 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Testiranje mog web mjesta, izrada klijentskih demonstracija..."
+   },
+   "feedback_use_cases": {
+      "message": "Zašto koristite Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Nabavite PRO verziju"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Najnovija ažuriranja"
+   },
+   "link": {
+      "message": "Link"
+   },
+   "logout_modale_button": {
+      "message": "Prijaviti se"
+   },
+   "logout_modale_message": {
+      "message": "Ovaj uređaj više nije dio vaših autoriziranih terminala. Ako ste ručno uklonili ovaj pristup, potrebno je ponovno prijavljivanje."
+   },
+   "logout_modale_message2": {
+      "message": "Iz sigurnosnih razloga automatski ste odjavljeni sa svog računa. No, možete se ponovno prijaviti klikom na gumb ispod."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Želite li podijeliti svoju pretplatu? Da biste autorizirali druge osobe, jednostavno ih dodajte iz odjeljka \"Korisnici\" na vašem računu."
+   },
+   "logout_modale_title": {
+      "message": "Automatski ste odjavljeni na ovom uređaju"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Uređaji vidljivi na kartici"
+   },
+   "menu_add_window": {
+      "message": "Dodaj prozor"
+   },
+   "menu_change_device": {
+      "message": "Promijeni uređaj ili usporedi"
+   },
+   "menu_close_alone": {
+      "message": "Deaktiviraj simulator"
+   },
+   "menu_close_window": {
+      "message": "Zatvori ovaj prozor"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Uređaj koji tražite nije na popisu? Recite nam!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Moji prilagođeni uređaji"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Dodajte vlastite prilagođene uređaje!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Onemogući način usporedbe"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Omogući način usporedbe"
+   },
+   "menu_extensions": {
+      "message": "Otkrijte naše druge Chrome ekstenzije"
+   },
+   "menu_faq_all": {
+      "message": "Pogledajte sva često postavljana pitanja"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Kako otkriti da je moja stranica prikazana u simulatoru?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Kako aktivirati simulator u privatnom pretraživanju?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Kako integrirati sliku u okvir uređaja?"
+   },
+   "menu_faq_scroll": {
+      "message": "Nemoguće je skrolati u simulatoru"
+   },
+   "menu_faq_shortcut": {
+      "message": "Kako postaviti prečace na tipkovnici?"
+   },
+   "menu_faq_subscription": {
+      "message": "Zašto moja pretplata ne radi?"
+   },
+   "menu_faq_title": {
+      "message": "Često postavljana pitanja"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Favoriti"
+   },
+   "menu_filter_brand": {
+      "message": "Marka"
+   },
+   "menu_filter_clear": {
+      "message": "Očisti"
+   },
+   "menu_filter_no_result": {
+      "message": "Nijedan uređaj ne odgovara ovim filtrima."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Poništi"
+   },
+   "menu_filter_screen": {
+      "message": "Zaslon"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Računalo"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobilni"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tablet"
+   },
+   "menu_filter_selected": {
+      "message": "$1 odabrano"
+   },
+   "menu_filter_year": {
+      "message": "Godina"
+   },
+   "menu_info_device": {
+      "message": "Značajke i mockup ovog uređaja"
+   },
+   "menu_info_device_features": {
+      "message": "Značajke (rezolucija prikaza, itd.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Besplatni mockup u prozirnom PNG-u"
+   },
+   "menu_real_simulation_off": {
+      "message": "Vrati se na lokalnu simulaciju"
+   },
+   "menu_real_simulation_on": {
+      "message": "Pokreni na pravom uređaju"
+   },
+   "menu_report": {
+      "message": "Prijavite grešku"
+   },
+   "menu_rotate": {
+      "message": "Promijeni orijentaciju"
+   },
+   "menu_screencast": {
+      "message": "Snimi video zaslona"
+   },
+   "menu_screenshot": {
+      "message": "Napravite snimku zaslona"
+   },
+   "menu_search_placeholder": {
+      "message": "Naziv, rezolucija, OS…"
+   },
+   "menu_search_title": {
+      "message": "Pretraži"
+   },
+   "menu_send_improvement": {
+      "message": "Predložite poboljšanje"
+   },
+   "menu_send_message": {
+      "message": "Centar za pomoć"
+   },
+   "menu_settings": {
+      "message": "Konfiguracija"
+   },
+   "menu_share": {
+      "message": "Podijelite s kolegom, prijateljem,..."
+   },
+   "menu_vote_feature": {
+      "message": "Glasajte za značajke koje želite"
+   },
+   "menu_zoom": {
+      "message": "Zumiraj u uređaju"
+   },
+   "modale_bug_contact": {
+      "message": "Imate li bug ili ideju za poboljšanje? {Kontaktirajte nas}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Više postavki"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Otkrijte novu značajku usporedbe više uređaja odmah!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Usporedite istovremeni prikaz više uređaja u istom prozoru. Pomicanje, klikovi, tipkovnica sinkronizirani."
+   },
+   "new_video_feature_h1": {
+      "message": "Otkrijte sada novu značajku video snimanja!"
+   },
+   "new_video_feature_h2": {
+      "message": "Snimajte s boljom kvalitetom, s novim opcijama i s prozirnom pozadinom"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ažuriranje v4.14.5\u003C/strong>Značajno povećanje \u003Cstrong>rezolucije i kvalitete\u003C/strong> snimki zaslona \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ažuriranje v4.15.0\u003C/strong>Omogućavanje \u003Cstrong>pomicanja dodirom\u003C/strong> za pametne telefone i tablete \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ažuriranje v4.15.0\u003C/strong>Aktivacija \u003Cstrong>touch scroll\u003C/strong> za pametne telefone i tablete."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ažuriranje v4.15.5\u003C/strong>\u003Cul>\u003Cli>Ispravak za snimke zaslona cijele stranice na \u003Cstrong>lokalnim datotekama\u003C/strong>.\u003C/li>\u003Cli>Ispravak za jedinice vh, dhv, lvh, svh na \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ažuriranje v4.16.0\u003C/strong>Dodana mogućnost stvaranja prilagođenih uređaja \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ažuriranje v4.17.0\u003C/strong>Dodana je funkcionalnost usporedbe više uređaja istovremeno! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Dobrodošli na Mobile FIRST 👋\u003C/strong>Simulirajte jednim klikom telefone, tablete i računala za jednostavno testiranje i pregledavanje vaših web mjesta.\u003Cbr>\u003Cbr>\u003Cstrong>Izbornik se nalazi desno ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Neobavezno"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Instaliraj"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Ova ekstenzija vam omogućuje da uhvatite bilo koju boju na ekranu."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Color picker"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identificirajte font korišten na bilo kojem tekstu na web stranici jednim klikom."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font finder"
+   },
+   "other_extensions_h1": {
+      "message": "Otkrijte naše potpuno nove besplatne ekstenzije"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Posebni"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Omogući opciju"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Ova simulacija se ne može aktivirati prema zadanim postavkama na lokalnim datotekama (file:///) ali možete ručno omogućiti opciju u postavkama Chromea."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Ovaj simulator ne može biti aktiviran prema zadanim postavkama na lokalnim datotekama (file:///) ali možete omogućiti pristup lokalnim datotekama u postavkama proširenja na Firefoxu."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulacija nije aktivna na ovoj izvornoj stranici vašeg preglednika. Pokušajte na drugoj kartici ili pregledajte web mjesto pa ponovno pokrenite."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Sve video postavke"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Usporedba više uređaja"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Naplaćuje se godišnje"
+   },
+   "pro_modale_button": {
+      "message": "Pretplatite se"
+   },
+   "pro_modale_from": {
+      "message": "Počevši od"
+   },
+   "pro_modale_h1": {
+      "message": "Postanite PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Uklonite oglase"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Pretvorite svoje video snimke u GIF i MP4 formate"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simulirajte sve uređaje"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Uredite svoje snimke"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Usporedite više od dva uređaja istovremeno"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Testirajte svoju stranicu na pravom uređaju, iz oblaka"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Otključajte sve postavke video snimanja"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Otključajte sve postavke"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Snimajte videozapise bez ograničenja"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Napravite neograničene snimke zaslona"
+   },
+   "pro_modale_h2": {
+      "message": "Postanite PRO i aktivno doprinesite razvoju ove ekstenzije podržavajući njenog programera."
+   },
+   "pro_modale_link_1": {
+      "message": "Ili"
+   },
+   "pro_modale_link_2": {
+      "message": "prijavite se"
+   },
+   "pro_modale_link_3": {
+      "message": "na svoj pretplatnički račun"
+   },
+   "pro_modale_recurring_month": {
+      "message": "mjesec"
+   },
+   "pro_modale_savings": {
+      "message": "Uštedite"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Godišnje"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Mjesečno"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "nakon vaših 7 dana besplatnog probnog razdoblja"
+   },
+   "pro_modale_trial_button": {
+      "message": "Započnite moje besplatno 7-dnevno probno razdoblje"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Isprobajte PRO verziju besplatno tijekom 7 dana"
+   },
+   "pro_modale_trial_note": {
+      "message": "Ništa za platiti danas · Bez obveze, može se otkazati u bilo kojem trenutku"
+   },
+   "pro_modale_trial_then": {
+      "message": "zatim"
+   },
+   "pro_modale_trial_today": {
+      "message": "danas"
+   },
+   "real_simulation_baseline": {
+      "message": "Dizajnirajte na simulatoru, završite na Live deviceu"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Dodajte karticu"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Potvrda plaćanja nije uspjela. Nije naplaćen iznos."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Odustani"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Plaćanje otkazano. Nije naplaćen iznos."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Kreditna kartica"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Promijeni"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Zatvori"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Kupnja minuta nije dostupna u valuti vašeg računa. Kontaktirajte nas."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Plaćanje je odbijeno od strane vaše banke. Nije naplaćen iznos."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Plaćanje je odbijeno od strane PayPala. Nije naplaćen iznos."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Plaćanje nije uspjelo. Pokušajte ponovno za trenutak."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Plaćanje je već u tijeku. Dovršite ga ili pričekajte nekoliko minuta."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Pogledajte račun"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Račun se izdaje za svaku kupnju."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Nijedna kartica nije spremljena na vašem računu."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Kupnja minuta je dostupna samo za aktivne pretplate."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Platite $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Platite $1 putem PayPala"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Način plaćanja"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Vaše plaćanje se obrađuje: minute će biti dodane nakon potvrde."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Pokušajte ponovno"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Vaša banka može zatražiti potvrdu plaćanja u novoj kartici."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Međuzbroj (bez PDV-a)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minuta je dodano na vaš račun."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "PDV ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Minute na vašem računu upravlja administrator. Kontaktirajte ga za ponovno punjenje:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Minute na vašem računu upravlja administrator. Kontaktirajte ga za ponovno punjenje."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Kupite $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Ukupno (s PDV-om)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 po minuti"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Promijeni moju karticu za plaćanje"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Bez pretplate, vrijedi $1 mjeseci"
+   },
+   "real_simulation_contact": {
+      "message": "Kontakt"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Kontaktirajte administratora vašeg tima za više minuta."
+   },
+   "real_simulation_contact_us": {
+      "message": "Kontaktirajte nas"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Nastavite svoje testove"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Kompatibilan Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Ovaj uređaj nije dostupan u stvarnoj simulaciji."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Pogledajte kompatibilne uređaje"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 uređaja iz simulatora mogu se pokrenuti u stvarnoj simulaciji. Ostali ostaju dostupni u lokalnoj simulaciji."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Kompatibilni uređaji"
+   },
+   "real_simulation_disabled": {
+      "message": "Simulacija na pravom uređaju je privremeno onemogućena. Radimo na njenom ponovnom uspostavljanju što je prije moguće, molimo pokušajte kasnije."
+   },
+   "real_simulation_error": {
+      "message": "Pravi uređaj je nedostupan. Provjerite svoju vezu i pokušajte ponovno."
+   },
+   "real_simulation_geolocation": {
+      "message": "Geolokacija"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Sesija na stvarnom uređaju je prekinuta nakon $1 neaktivnosti."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Automatsko isključivanje nakon neaktivnosti"
+   },
+   "real_simulation_language": {
+      "message": "Jezik"
+   },
+   "real_simulation_learn_more": {
+      "message": "Saznajte više"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Vaš stari plaćeni plan ne uključuje simulaciju na stvarnom uređaju. Da biste iskoristili ovu značajku, prijeđite na jedan od naših novih planova."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Prijeđite na nove planove"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Nadogradite svoju pretplatu"
+   },
+   "real_simulation_local_help": {
+      "message": "Kako stvoriti tunel?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Unesite javnu adresu, a ne lokalnu adresu."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://primjer.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Ova stranica radi na lokalnom serveru: prilikom pokretanja, bit ćete pozvani da je izložite na Internet putem tunela (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Pokreni putem ovog tunela"
+   },
+   "real_simulation_local_text": {
+      "message": "Izložite ga putem tunela, na primjer s naredbom ispod, zatim zalijepite dobivenu javnu adresu."
+   },
+   "real_simulation_local_title": {
+      "message": "Ova stranica radi na lokalnom poslužitelju, koji pravi uređaj ne može doseći."
+   },
+   "real_simulation_local_url": {
+      "message": "Stvarna simulacija zahtijeva web stranicu na http(s). Ne radi na lokalnim datotekama."
+   },
+   "real_simulation_location_apply": {
+      "message": "Primijeni poziciju"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Odustani"
+   },
+   "real_simulation_location_change": {
+      "message": "Promijenite GPS lokaciju"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Idi na koordinate"
+   },
+   "real_simulation_location_custom": {
+      "message": "Prilagođena pozicija"
+   },
+   "real_simulation_location_default": {
+      "message": "Pariz"
+   },
+   "real_simulation_location_hint": {
+      "message": "Kliknite ili povucite iglu"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Šir."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Duž."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Nijedno mjesto nije pronađeno."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Ponovno centriraj na točku"
+   },
+   "real_simulation_location_recents": {
+      "message": "Nedavno"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Prepoznavanje lokacije…"
+   },
+   "real_simulation_location_results": {
+      "message": "Rezultati"
+   },
+   "real_simulation_location_search": {
+      "message": "Adresa, grad ili koordinate"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Pretraga trenutno nije dostupna. Možete postaviti iglu na kartu."
+   },
+   "real_simulation_location_selected": {
+      "message": "Odabrana točka"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS lokacija"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Povećaj"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Smanji"
+   },
+   "real_simulation_login_required": {
+      "message": "Prijavite se na svoj Mobile FIRST račun da biste pokrenuli svoju stranicu na pravom uređaju."
+   },
+   "real_simulation_max_duration": {
+      "message": "Sesija na pravom uređaju dosegnula je maksimalno trajanje. Pokrenite novu za nastavak testiranja."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minuta Live Device / mjesec"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "uključeno već od Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ sve PRO značajke"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(uređaji, postavke,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Pogledajte popis"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Od najnovijih iPhonea do najraširenijih Androida."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 uređaja spremno u nekoliko sekundi."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Izvorna polja za unos, sistemska tipkovnica i prilagođena GPS lokacija."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Sve značajke pravog mobilnog OS-a"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit i Chrome Android nativni, za identifikaciju svakog problema s prikazom."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Pravi render engine."
+   },
+   "real_simulation_modale_from": {
+      "message": "od"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Dizajnirajte na simulatoru, završite u stvarnim uvjetima"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simulator ostaje idealan alat za brzo dizajniranje i iteriranje na svim formatima ekrana.\u003Cbr>Kada dođe vrijeme za potvrdu, Live device može preuzeti s iOS ili Android uređajem smještenim u oblaku i upravljanim izravno iz vaše kartice."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Uživo"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Prijavite se"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Već ste pretplaćeni?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Pogledajte druge planove"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ mjesec"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minuta\u003C/strong> / mjesec uključeno u vaš plan \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Pogledajte planove"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Trebate više minuta?"
+   },
+   "real_simulation_or": {
+      "message": "ili"
+   },
+   "real_simulation_os_version": {
+      "message": "Verzija $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Ažuriraj plaćanje"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Posljednje plaćanje vaše pretplate nije uspjelo. Ažurirajte svoj način plaćanja kako biste vratili svoje minute simulacije na stvarnom uređaju."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Posljednje plaćanje pretplate vašeg tima nije uspjelo. Vaše minute simulacije na stvarnom uređaju bit će vraćene čim ih administrator regulira."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Plaćanje na čekanju"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simulacija na stvarnom uređaju je rezervirana za naše plaćene planove."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Potrošili ste $1 dostupnih minuta"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Iskoristili ste sve minute na pravom uređaju za ovaj mjesec. Lokalna simulacija ostaje dostupna."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Ponovno postavljanje ograničenja korištenja \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 min preostalo ovaj mjesec"
+   },
+   "real_simulation_retry": {
+      "message": "Pokušaj ponovno"
+   },
+   "real_simulation_session_ended": {
+      "message": "Sesija na pravom uređaju završila je nakon razdoblja neaktivnosti."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Sesija na pravom uređaju je prekinuta jer je bila otvorena na više mjesta istovremeno."
+   },
+   "real_simulation_start": {
+      "message": "Pokreni cloud simulator"
+   },
+   "real_simulation_starting": {
+      "message": "Povezivanje s pravim uređajem…"
+   },
+   "real_simulation_title": {
+      "message": "Live device simulacija"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simulacija na stvarnom uređaju nije dostupna tijekom probnog razdoblja. Vaše minute bit će dostupne od početka vaše pretplate."
+   },
+   "real_simulation_trial_title": {
+      "message": "Nije uključeno tijekom probnog razdoblja"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Kopiraj"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare dokumentacija"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Razumijem"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "preuzimanja"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare Quick Tunnels ne zahtijevaju registraciju. Adresa se mijenja pri svakom pokretanju i namijenjeni su samo za testiranje, ne za produkciju."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Besplatno i bez računa."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Naredba za Debian / Ubuntu (x86_64). Druge distribucije:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Pravi uređaj radi u oblaku: ne vidi vaše računalo. Tunel daje vašem lokalnom poslužitelju privremenu javnu adresu, za vrijeme vaših testova."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Testirajte lokalnu stranicu na pravom uređaju"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Ako je stranica blokirana, dopustite adresu tunela"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Razvojni poslužitelji odbijaju nepoznata imena domaćina. S Vite, dodajte u vite.config; s webpack-dev-server, koristite allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Instalirajte cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Kopirajte adresu tunela u terminal"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Nakon nekoliko sekundi, pojavit će se okvir « \u003Cem>Your quick Tunnel has been created!\u003C/em> ». Kopirajte adresu koju sadrži, u \u003Cstrong>https://…trycloudflare.com\u003C/strong>, i zalijepite je u polje uređaja."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Pokrenite tunel prema svom lokalnom poslužitelju"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Adresa može trebati do jedne minute da odgovori nakon stvaranja: ako uređaj prikaže grešku, pričekajte pa pokušajte ponovno."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Brojne linije \u003Ccode>INF\u003C/code> oko su normalne: to su tehničke informacije, možete ih ignorirati."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Ostavite terminal otvorenim tijekom testiranja: tunel se zaustavlja kada ga zatvorite ili pritisnete \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Nova adresa se generira pri svakom pokretanju."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Nadogradite plan"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 po minuti umjesto $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /mjesec"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/mjesec"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minute se obnavljaju svaki mjesec"
+   },
+   "real_simulation_usage": {
+      "message": "Korištenje"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Potrošili ste $1 minuta od $2 minuta plana $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Nije moguće dohvatiti vašu potrošnju."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Kako biste ocijenili ovu ekstenziju?"
+   },
+   "review_note_feedback": {
+      "message": "Hvala na vašem povratnom odgovoru, slobodno nam pošaljite poruku kako bismo mogli poboljšati ovu ekstenziju."
+   },
+   "review_note_store": {
+      "message": "Hvala vam na povratnim informacijama, slobodno dodajte ocjenu na stranici proširenja. Bio bih vam vrlo zahvalan 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Dopuštenje za pristup kameri odbijeno."
+   },
+   "screencast_camera_resize": {
+      "message": "Povucite za promjenu veličine"
+   },
+   "screencast_error": {
+      "message": "Došlo je do greške tijekom snimanja. {Kliknite ovdje} za zaobilazno rješenje."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Vaša verzija Chromea je previše zastarjela za ovu značajku. Molimo ažurirajte Chrome na verziju iznad 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Molimo podijelite trenutni prozor (a ne cijeli zaslon) kako bi snimanje bilo ispravno uokvireno."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Dosegli ste dnevno ograničenje od {n} videozapisa."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Dopuštenje za pristup mikrofonu odbijeno."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Video snimke su ograničene na 5 minuta u besplatnoj verziji."
+   },
+   "screencast_modale_converting": {
+      "message": "Pretvaranje… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Kompatibilno svugdje, ali niža kvaliteta (s prozirnošću ako je opcija omogućena)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Bolja kompatibilnost s PowerPointom, ali bez prozirnosti"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Preuzmite u zadanim WEBM formatima (s prozirnošću ako je opcija omogućena)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Maksimalno trajanje GIF-a je 60 sekundi. Preko toga datoteka bi bila prevelika."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Savjet: za mnogo brže pretvaranje u MP4, isključite opciju \"Prozirna pozadina\" prije snimanja."
+   },
+   "screencast_modale_resolution": {
+      "message": "Rezolucija"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Prilagođena (širina u px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Izvorna"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Ovaj videozapis je prevelik za dijeljenje (maksimalno 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Generirajte poveznicu na ovaj videozapis za klijenta ili vaš tim"
+   },
+   "screencast_modale_share_login": {
+      "message": "Generirajte poveznicu na ovaj videozapis za klijenta ili vaš tim. Dovoljan je besplatan Mobile FIRST račun."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Skratite ga pomoću gumba Uredi kako biste ga mogli podijeliti."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Slanje… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Primijeni"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Odustani"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Izrežite početak ili kraj videozapisa prije izvoza"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Rezanje… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Kvaliteta videa utječe na bitrate, fps i rezoluciju snimanja. Što je kvaliteta veća, datoteka će biti veća."
+   },
+   "screencast_start_recording": {
+      "message": "Započnite snimanje"
+   },
+   "screencast_tooltip_device": {
+      "message": "Video snimka samo uređaja"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Video snimka kartice s uređajem"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Generiraj snimku"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Nacrtaj strelicu"
+   },
+   "screenshot_editor_blur": {
+      "message": "Zamagli područje"
+   },
+   "screenshot_editor_bold": {
+      "message": "Podebljano"
+   },
+   "screenshot_editor_clear": {
+      "message": "Obriši sve"
+   },
+   "screenshot_editor_close": {
+      "message": "Zatvori uređivač"
+   },
+   "screenshot_editor_color": {
+      "message": "Boja linije"
+   },
+   "screenshot_editor_crop": {
+      "message": "Izreži"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Primijeni"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Odustani od izrezivanja"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Poništi okvir"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Prilagođena boja"
+   },
+   "screenshot_editor_delete": {
+      "message": "Izbriši"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Dupliciraj"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Nacrtaj krug"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Bez ispune"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Lagano ispunjenje"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Puno ispunjenje"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Veličina teksta"
+   },
+   "screenshot_editor_hide": {
+      "message": "Sakrij"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Označivač"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Intenzitet zamagljenja"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Strelica"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Zamagljeno područje"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Elipsa"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Označavanje"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Linija"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Slobodno crtanje"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Pravokutnik"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Oznaka"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Tekst"
+   },
+   "screenshot_editor_layers": {
+      "message": "Slojevi"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Trenutno nema slojeva. Nacrtajte na slici da biste ih dodali."
+   },
+   "screenshot_editor_line": {
+      "message": "Nacrtaj liniju"
+   },
+   "screenshot_editor_lock": {
+      "message": "Zaključaj"
+   },
+   "screenshot_editor_pen": {
+      "message": "Slobodno crtanje"
+   },
+   "screenshot_editor_rect": {
+      "message": "Nacrtaj pravokutnik"
+   },
+   "screenshot_editor_redo": {
+      "message": "Ponovi"
+   },
+   "screenshot_editor_select": {
+      "message": "Odaberi i premjesti"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Sjena"
+   },
+   "screenshot_editor_show": {
+      "message": "Prikaži"
+   },
+   "screenshot_editor_size": {
+      "message": "Veličina"
+   },
+   "screenshot_editor_step": {
+      "message": "Numerirana oznaka"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Debljina linije"
+   },
+   "screenshot_editor_text": {
+      "message": "Dodaj tekst"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Tekst na pozadini"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Tekst s obrisom"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Jednostavan tekst"
+   },
+   "screenshot_editor_undo": {
+      "message": "Poništi posljednju akciju"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Otključaj"
+   },
+   "screenshot_menu_1": {
+      "message": "Snimka s uređajem"
+   },
+   "screenshot_menu_2": {
+      "message": "Snimka samo web mjesta"
+   },
+   "screenshot_menu_3": {
+      "message": "Snimka cijele stranice"
+   },
+   "screenshot_menu_4": {
+      "message": "Snimka cijele kartice"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Dosegli ste dnevno ograničenje od {n} snimaka."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Zaustavi prije kraja stranice"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Označi"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Dodajte strelice, tekst i oblike prije izvoza"
+   },
+   "screenshot_modale_copy": {
+      "message": "Kopiraj sliku u međuspremnik"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Kopiraj sliku"
+   },
+   "screenshot_modale_download": {
+      "message": "Preuzmi {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Preuzmite u PNG formatu (bez kompresije)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Preuzmite u WEBP formatu, kompatibilno gotovo svugdje i optimizirana kompresija (preporučeno)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Uredi snimku"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Uredi"
+   },
+   "screenshot_modale_export": {
+      "message": "Izvoz"
+   },
+   "screenshot_modale_format": {
+      "message": "Format"
+   },
+   "screenshot_modale_help": {
+      "message": "Za spremanje slike u velikom formatu jednostavno desnim klikom na nju odaberite \"Kopiraj sliku\" ili \"Spremi\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Otvori uređivač"
+   },
+   "screenshot_modale_share": {
+      "message": "Podijeli"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Već imate račun?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Kopiraj vezu"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Kreiraj vezu za dijeljenje"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 dan"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} dana"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Ovaj snimak je prevelik za dijeljenje (maksimalno 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Prijavite se na svoj Mobile FIRST račun kako biste podijelili svoje snimke."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Ova opcija je dostupna samo PRO pretplatnicima."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Dosegli ste ograničenje od 50 aktivnih veza u besplatnoj verziji. Pričekajte da veza istekne ili nadogradite na PRO verziju."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Istječe"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Ova veza istječe {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Generirajte vezu do ovog snimka za klijenta ili vaš tim"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Generirajte vezu do ovog snimka za klijenta ili vaš tim. Besplatan Mobile FIRST račun je dovoljan."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Pogledaj moje podijeljene veze"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Nikad"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Ova veza nikad ne istječe."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Kreiraj drugu vezu"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Zaštiti lozinkom"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Lozinka"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Ukloni ovu vezu"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Vidljivo samo timu {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Vidljivo samo vašem timu"
+   },
+   "screenshot_modale_title": {
+      "message": "Snimka zaslona"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Snimka preuzeta"
+   },
+   "screenshot_toast_open": {
+      "message": "Otvori"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Kontekst"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Zbog određenih tehničkih ograničenja, moguće je da ćete prilikom snimanja zaslona primiti ovu poruku o grešci."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Zaobilazno rješenje"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "U tom slučaju za pokretanje snimanja, jednostavno desnim klikom bilo gdje na stranici odaberite unos \"Mobilni simulator\", zatim \"📷 Napravite snimku zaslona\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Zaobilazno rješenje za snimku zaslona"
+   },
+   "see_less": {
+      "message": "Pogledaj manje"
+   },
+   "see_more": {
+      "message": "Pogledaj više"
+   },
+   "select": {
+      "message": "Odaberite..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Prijavite se kako biste otključali PRO verziju ili se prijavite ako već imate račun."
+   },
+   "settings_account_cta_title": {
+      "message": "Pristupite svom računu"
+   },
+   "settings_account_greeting": {
+      "message": "Pozdrav $1,"
+   },
+   "settings_background_image": {
+      "message": "Pozadinska slika"
+   },
+   "settings_background_image_choose": {
+      "message": "Odaberi sliku"
+   },
+   "settings_background_image_empty": {
+      "message": "Nema slike"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Sliku nije moguće učitati"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Ova slika je prevelika"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Ova datoteka nije slika"
+   },
+   "settings_background_image_layout": {
+      "message": "Raspored"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Dolje lijevo"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Dolje desno"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Centriraj"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Prilagodi"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Ispuni"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Popločaj"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Rastegni"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Gore lijevo"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Gore desno"
+   },
+   "settings_background_image_remove": {
+      "message": "Ukloni"
+   },
+   "settings_background_image_replace": {
+      "message": "Zamijeni"
+   },
+   "settings_background_image_size": {
+      "message": "Veličina"
+   },
+   "settings_batterie_level": {
+      "message": "Razina baterije u zaglavlju uređaja (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Onemogući Service Workers u simulatoru"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker može posluživati stranice iz svoje predmemorije, zaobilazeći simulator: stranica se tada može prikazati u verziji za računalo, na pogrešnom jeziku ili se uopće neće prikazati. Poništite odabir samo ako vaša stranica treba svoj Service Worker za rad."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Pomozite programeru poboljšati proširenje dijeljenjem 100 % anonimnih i neosobnih podataka o korištenju."
+   },
+   "settings_change_background": {
+      "message": "Promijeni boju pozadine"
+   },
+   "settings_change_cursor": {
+      "message": "Pomicanje dodirom i prikaz mobilnog kursora"
+   },
+   "settings_countdown": {
+      "message": "Odbrojavanje (sekunde)"
+   },
+   "settings_default_device": {
+      "message": "Zadani terminal pri svakoj aktivaciji"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Odaberi uređaj"
+   },
+   "settings_device_default_url": {
+      "message": "Promijeni URL prikazan u uređaju"
+   },
+   "settings_device_forced_time": {
+      "message": "Prisiliti prikazano vrijeme na uređaju"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Vrati se na trenutno vrijeme"
+   },
+   "settings_device_hide": {
+      "message": "Prikaži okvir uređaja"
+   },
+   "settings_device_language": {
+      "message": "Jezik uređaja"
+   },
+   "settings_device_language_default": {
+      "message": "Ona preglednika"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Postavke prilagodbe prikaza nisu aktivne tijekom sesije Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Web stranica na cijelom zaslonu u uređaju"
+   },
+   "settings_h2_advanced": {
+      "message": "Napredne postavke"
+   },
+   "settings_h2_customization": {
+      "message": "Prilagodba"
+   },
+   "settings_h2_device": {
+      "message": "Uređaj"
+   },
+   "settings_h2_display": {
+      "message": "Globalni prikaz"
+   },
+   "settings_h2_global": {
+      "message": "Općenito"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Način rada s više prozora"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Sakrij sučelje preglednika uređaja (adresna traka, itd.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simuliraj pojavu tipkovnice tijekom unosa"
+   },
+   "settings_login_button": {
+      "message": "Prijava"
+   },
+   "settings_microphone": {
+      "message": "Mikrofon"
+   },
+   "settings_nav_account": {
+      "message": "Račun"
+   },
+   "settings_nav_advanced": {
+      "message": "Napredno"
+   },
+   "settings_nav_appearance": {
+      "message": "Izgled"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Uređaj"
+   },
+   "settings_nav_screencasts": {
+      "message": "Video snimke"
+   },
+   "settings_nav_screenshots": {
+      "message": "Snimke zaslona"
+   },
+   "settings_network_name": {
+      "message": "Naziv mobilne mreže"
+   },
+   "settings_network_name_disabled": {
+      "message": "Prvo odaberite prikaz „mreža + naziv mreže + baterija“ u ikonama statusne trake."
+   },
+   "settings_os_display": {
+      "message": "Prikaz OS-a"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Prikazuje statusnu traku OS-a i preglednika (adresna traka)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Sakriva preglednik, ali zadržava statusnu traku OS-a."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Sakriva statusnu traku OS-a i preglednik."
+   },
+   "settings_presenter_mode": {
+      "message": "Način prezentacije (desni izbornik vidljiv samo pri prelasku mišem)"
+   },
+   "settings_pro_account": {
+      "message": "Upravljajte mojom pretplatom"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Vaša pretplata završit će"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Obnova vaše pretplate nije uspjela. Ažurirajte svoje podatke o plaćanju kako biste zadržali PRO verziju."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Ponovno aktiviraj moju pretplatu"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Automatski otkrij i prikaži PWA kao mobilnu aplikaciju."
+   },
+   "settings_recording_click_animation": {
+      "message": "Prikaži animaciju pri svakom kliku tijekom snimanja"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Uključite zvuk stranice u videozapis"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Automatski preuzmi snimke na računalo"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Zadani format"
+   },
+   "settings_scrollbar_show": {
+      "message": "Prikaži izvornu traku za pomicanje u uređaju"
+   },
+   "settings_shortcuts": {
+      "message": "Postavite prečace na tipkovnici"
+   },
+   "settings_signup_button": {
+      "message": "Prijavite se"
+   },
+   "settings_status_bar": {
+      "message": "Ikone statusne trake"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Zrakoplovni način i baterija"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobilna mreža, 5G i baterija"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobilna mreža, Wi-Fi i baterija"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi i baterija"
+   },
+   "settings_subscribe": {
+      "message": "Otključajte PRO verziju"
+   },
+   "settings_subscribe_button": {
+      "message": "Pretplatite se"
+   },
+   "settings_sync_events": {
+      "message": "Sinkroniziraj događaje između prozora (klik, pomicanje, itd.)"
+   },
+   "settings_theme": {
+      "message": "Tema"
+   },
+   "settings_theme_auto": {
+      "message": "Auto"
+   },
+   "settings_theme_dark": {
+      "message": "Tamna"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Kad je pozadina aktivna, tema se automatski prilagođava njezinim bojama."
+   },
+   "settings_theme_light": {
+      "message": "Svijetla"
+   },
+   "settings_title": {
+      "message": "Postavke"
+   },
+   "settings_transparent_background": {
+      "message": "Prozirna pozadina"
+   },
+   "settings_transparent_background_info": {
+      "message": "Ova opcija uključuje više izračuna i stoga potencijalno usporavanje prikaza ovisno o vašem računalu (kompatibilno samo s WEBM i GIF formatima)"
+   },
+   "settings_video_quality": {
+      "message": "Kvaliteta videa"
+   },
+   "settings_video_quality_high": {
+      "message": "Izvrsna"
+   },
+   "settings_video_quality_low": {
+      "message": "Srednja"
+   },
+   "settings_video_quality_medium": {
+      "message": "Dobra"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Je li vam ovaj mobilni simulator koristan?"
+   },
+   "sharing_h2": {
+      "message": "Podijelite ga sa svojim kolegama ili prijateljima"
+   },
+   "sharing_review_1": {
+      "message": "Ako imate minutu za"
+   },
+   "sharing_review_2": {
+      "message": "dodavanje recenzije"
+   },
+   "sharing_review_3": {
+      "message": "to je šlag na torti! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Dodajem recenziju"
+   },
+   "sharing_txt": {
+      "message": "Simulator za testiranje vašeg web mjesta na mobilnim uređajima i tabletima"
+   },
+   "shortcut_real_simulation": {
+      "message": "Pokreni / zaustavi simulaciju na stvarnom uređaju"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Ovo je samo slika. Koristite vlastitu tipkovnicu."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 ne dopušta prikaz svojih stranica unutar druge stranice: web mjesto se ne može simulirati na Firefoxu."
+   },
+   "simulator_header_info": {
+      "message": "Ovo je samo slika. Za promjenu URL-a koristite Chrome polje iznad."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tableti"
+   },
+   "try_it": {
+      "message": "Isprobajte sada"
+   },
+   "update_4_14_5_description": {
+      "message": "Značajno poboljšanje razlučivosti i kvalitete snimki zaslona."
+   },
+   "update_4_14_5_title": {
+      "message": "Oštrije snimke"
+   },
+   "update_4_15_0_description": {
+      "message": "Omogućavanje dodirnog pomicanja na pametnim telefonima i tabletima."
+   },
+   "update_4_15_0_title": {
+      "message": "Dodirno pomicanje"
+   },
+   "update_4_15_5_description": {
+      "message": "Snimke cijele stranice na lokalnim datotekama i ispravci prikaznih jedinica na iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Ispravci"
+   },
+   "update_4_16_0_description": {
+      "message": "Sada možete dodati vlastite uređaje s određenim dimenzijama."
+   },
+   "update_4_16_0_title": {
+      "message": "Prilagođeni uređaji"
+   },
+   "update_4_17_0_description": {
+      "message": "Usporedite više uređaja jedan pored drugog istovremeno. Klikovi, pomicanje i tipkovnica su sinkronizirani."
+   },
+   "update_4_17_0_title": {
+      "message": "Usporedba uređaja"
+   },
+   "update_4_19_0_description": {
+      "message": "3 modela Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 i Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 novih Android uređaja"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max i sklopivi iPhone Duo, u sklopljenoj i rasklopljenoj verziji."
+   },
+   "update_4_21_0_title": {
+      "message": "4 nova iPhonea"
+   },
+   "update_4_22_0_description": {
+      "message": "Pokrenite svoju stranicu na iOS ili Android uređaju smještenom u oblaku i upravljajte njime izravno iz svoje kartice."
+   },
+   "update_4_22_0_title": {
+      "message": "Otkrijte Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Prilagodite pozadinu simulatora slikom po vlastitom izboru u postavkama."
+   },
+   "update_4_23_0_title": {
+      "message": "Pozadinska slika"
+   },
+   "update_4_24_0_description": {
+      "message": "Novi: Google Pixel 11 Pro i Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (presavijen i rasklopljen), HP OmniBook 5 14\", ekran Dell E2222H 22\" i TV Samsung The Frame 65\".\n\nSada besplatni: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 i S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 novih uređaja i 8 besplatnih"
+   },
+   "update_4_25_0_description": {
+      "message": "Uređivač snimaka zaslona sada je besplatan: označite svoje snimke strelicama, tekstom i oblicima prije izvoza. Također sada možete dijeliti svoje snimke jednim klikom."
+   },
+   "update_4_25_0_title": {
+      "message": "Novi uređivač snimaka i veze za dijeljenje"
+   },
+   "update_4_26_0_description": {
+      "message": "Obrežite svoje snimke izravno u uređivaču. Računala sada imaju svoju vlastitu kategoriju i Mac računala prikazuju Safari traku macOS-a 27.\n\nNovo: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" i iPad A16 11\".\n\nSada besplatno: Dell Latitude 3420 14\" i Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Obrezivanje snimaka i 9 novih uređaja"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 do 18 prikazuju iOS 27, a 17 Android uređaja prikazuju Android 17, s njihovom novom statusnom trakom. Svi iPad uređaji sada prikazuju Safari traku iPadOS-a 27.\n\nOdaberite ikone statusne trake i naziv mobilne mreže (5G, LTE, 4G…) u Postavke > Uređaj > Prilagodba (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 i prilagodba statusne trake"
+   },
+   "update_4_28_0_description": {
+      "message": "Novo polje za pretraživanje i filtri prema OS-u, marki, godini i veličini zaslona u izborniku uređaja.\n\niOS 27 tipkovnice prilagođavaju se vrsti polja (e-mail, broj, URL…). Video snimke sada uključuju zvuk stranice.\n\nI dodan je Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Filtar uređaja, iOS 27 tipkovnice i novi uređaj HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Odaberite jezik simuliranog uređaja: testirana stranica ga prima, a sučelje prelazi s desna na lijevo za arapski ili hebrejski.\n\nPrebacite se iz portreta u pejzaž bez ponovnog učitavanja stranice.\n\nNovi uređaji: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a i ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Jezik uređaja i trenutna rotacija"
+   },
+   "update_4_30_0_description": {
+      "message": "Na iOS-u 26/27 prikaz je sada usklađen sa stvarnim iPhoneom: viewport, vh jedinice, safe-area i Safari traka s Liquid Glass dizajnom. PWA aplikacije otvaraju se kao na iPhoneu (black-translucent, fullscreen, minimal-ui).\n\nSvijetla ili tamna tema testiranih web-mjesta sada prati temu proširenja."
+   },
+   "update_4_30_0_title": {
+      "message": "Vjerniji Safari na iOS-u 26/27 i ostali ispravci"
+   },
+   "update_tag_feature": {
+      "message": "ZNAČAJKA"
+   },
+   "update_tag_fix": {
+      "message": "ISPRAVAK"
+   },
+   "update_tag_improvement": {
+      "message": "POBOLJŠANJE"
+   },
+   "update_tag_new": {
+      "message": "NOVO"
+   },
+   "windows_taskbar_search": {
+      "message": "Pretraži"
+   }
+}

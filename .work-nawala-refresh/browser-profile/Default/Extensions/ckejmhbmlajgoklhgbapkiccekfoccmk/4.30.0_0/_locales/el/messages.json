@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Τηλέφωνα Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Τηλέφωνα Apple"
+   },
+   "button_feedback": {
+      "message": "Προσθήκη αξιολόγησης"
+   },
+   "button_message": {
+      "message": "Στείλτε μας ένα μήνυμα"
+   },
+   "close": {
+      "message": "Κλείσιμο"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Υπολογιστές"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Όνομα συσκευής"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, κ.λπ."
+   },
+   "contact_title": {
+      "message": "Η συσκευή που ψάχνετε δεν είναι στη λίστα; Πείτε μας!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Ενεργοποιήστε την προβολή κινητού σε αυτήν την καρτέλα"
+   },
+   "copied": {
+      "message": "Αντιγράφηκε"
+   },
+   "custom_device_add": {
+      "message": "Προσθήκη προσαρμοσμένης συσκευής"
+   },
+   "custom_device_dpr": {
+      "message": "Αναλογία pixel συσκευής"
+   },
+   "custom_device_error_name": {
+      "message": "Το όνομα της συσκευής είναι υποχρεωτικό."
+   },
+   "custom_device_error_os": {
+      "message": "Το λειτουργικό σύστημα είναι υποχρεωτικό."
+   },
+   "custom_device_error_ua": {
+      "message": "Ο user agent είναι υποχρεωτικός."
+   },
+   "custom_device_error_viewport": {
+      "message": "Το πλάτος και το ύψος του viewport πρέπει να είναι μεταξύ 10 και 4096."
+   },
+   "custom_device_height": {
+      "message": "Ύψος viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "Λιγότερες ρυθμίσεις"
+   },
+   "custom_device_more": {
+      "message": "Περισσότερες ρυθμίσεις"
+   },
+   "custom_device_name": {
+      "message": "Όνομα συσκευής"
+   },
+   "custom_device_network": {
+      "message": "Δίκτυο"
+   },
+   "custom_device_os_name": {
+      "message": "Λειτουργικό σύστημα"
+   },
+   "custom_device_os_version": {
+      "message": "Έκδοση OS"
+   },
+   "custom_device_submit": {
+      "message": "Προσθήκη"
+   },
+   "custom_device_title": {
+      "message": "Προσθήκη προσαρμοσμένης συσκευής"
+   },
+   "custom_device_ua": {
+      "message": "Αλυσίδα user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "Προσαρμοσμένος user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Πλάτος viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Η οπτική αναπαράσταση της συσκευής δεν μπόρεσε να φορτωθεί. Αυτό μπορεί να οφείλεται σε έναν αποκλειστή διαφημίσεων ή στην πολιτική ασφαλείας της εταιρείας σας. Ο προσομοιωτής παραμένει πλήρως λειτουργικός, μόνο η μακέτα δεν εμφανίζεται."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Η μακέτα της συσκευής δεν είναι διαθέσιμη"
+   },
+   "device_variant_folded": {
+      "message": "Διπλωμένο"
+   },
+   "device_variant_unfolded": {
+      "message": "Ξεδιπλωμένο"
+   },
+   "dimensions": {
+      "message": "Διαστάσεις"
+   },
+   "error": {
+      "message": "Σφάλμα"
+   },
+   "error_contact": {
+      "message": "{Επικοινωνήστε μαζί μας} αν το πρόβλημα παραμένει."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Δωρεάν επέκταση Chrome για να δοκιμάσετε και να προβάλετε τους ιστότοπούς σας σε περισσότερες από 100 συσκευές"
+   },
+   "extName": {
+      "message": "Προσομοιωτής κινητού τηλεφώνου - δοκιμή responsive ιστοσελίδας"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Μην απαντήσετε"
+   },
+   "feedback_company_type": {
+      "message": "Ποιος είναι ο τύπος της εταιρείας σας;"
+   },
+   "feedback_company_type_agency": {
+      "message": "Μικρή επιχείρηση (10-49 υπάλληλοι)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Ελεύθερος επαγγελματίας"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Πολύ μεγάλη επιχείρηση / όμιλος (5000+ υπάλληλοι)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Μικροεπιχείρηση (1-9 υπάλληλοι)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Μεγάλη επιχείρηση (250-4999 υπάλληλοι)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Μεσαία επιχείρηση (50-249 υπάλληλοι)"
+   },
+   "feedback_error_required": {
+      "message": "Όλα τα πεδία είναι κενά 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Πόσο συχνά χρησιμοποιείτε αυτήν την επέκταση;"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Περιστασιακά"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Πολλές φορές την εβδομάδα"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Καθημερινά"
+   },
+   "feedback_frequency_rare": {
+      "message": "Σπάνια"
+   },
+   "feedback_improvements": {
+      "message": "Ποιες βελτιώσεις θα θέλατε να δείτε;"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Μια ιδέα, μια δυσκολία, μια έλλειψη..."
+   },
+   "feedback_profession": {
+      "message": "Ποιο είναι το επαγγελματικό σας τμήμα;"
+   },
+   "feedback_profession_designer": {
+      "message": "Σχεδιασμός"
+   },
+   "feedback_profession_developer": {
+      "message": "Ανάπτυξη"
+   },
+   "feedback_profession_marketing": {
+      "message": "Μάρκετινγκ"
+   },
+   "feedback_profession_other": {
+      "message": "Άλλο"
+   },
+   "feedback_profession_product": {
+      "message": "Διαχείριση προϊόντων"
+   },
+   "feedback_profession_qa": {
+      "message": "Δοκιμές / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Πωλήσεις"
+   },
+   "feedback_submit": {
+      "message": "Υποβολή"
+   },
+   "feedback_submitted": {
+      "message": "Σας ευχαριστούμε πολύ για τα σχόλιά σας 🤗"
+   },
+   "feedback_title": {
+      "message": "Βοηθήστε μας να κάνουμε το Mobile FIRST ακόμα πιο χρήσιμο για εσάς 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Δοκιμή του ιστότοπού μου, παρουσίαση σε πελάτες..."
+   },
+   "feedback_use_cases": {
+      "message": "Γιατί χρησιμοποιείτε το Mobile FIRST;"
+   },
+   "get_pro": {
+      "message": "Αποκτήστε την έκδοση PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Τελευταίες ενημερώσεις"
+   },
+   "link": {
+      "message": "Σύνδεσμος"
+   },
+   "logout_modale_button": {
+      "message": "Σύνδεση"
+   },
+   "logout_modale_message": {
+      "message": "Αυτή η συσκευή δεν αποτελεί πλέον μέρος των εξουσιοδοτημένων τερματικών σας. Εάν καταργήσατε αυτήν την πρόσβαση χειροκίνητα, απαιτείται νέα σύνδεση."
+   },
+   "logout_modale_message2": {
+      "message": "Για λόγους ασφαλείας, έχετε αποσυνδεθεί αυτόματα από τον λογαριασμό σας. Αλλά μπορείτε να συνδεθείτε ξανά κάνοντας κλικ στο κουμπί παρακάτω."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Θέλετε να μοιραστείτε τη συνδρομή σας; Για να επιτρέψετε σε άλλα άτομα, απλώς προσθέστε τα από την ενότητα \"Χρήστες\" του λογαριασμού σας."
+   },
+   "logout_modale_title": {
+      "message": "Έχετε αποσυνδεθεί αυτόματα από αυτήν τη συσκευή"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Συσκευές ορατές στην καρτέλα"
+   },
+   "menu_add_window": {
+      "message": "Προσθήκη παραθύρου"
+   },
+   "menu_change_device": {
+      "message": "Αλλαγή συσκευής ή σύγκριση"
+   },
+   "menu_close_alone": {
+      "message": "Απενεργοποίηση του προσομοιωτή"
+   },
+   "menu_close_window": {
+      "message": "Κλείσιμο αυτού του παραθύρου"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Η συσκευή που ψάχνετε δεν είναι στη λίστα; Πείτε μας!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Οι προσαρμοσμένες συσκευές μου"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Προσθέστε τις δικές σας προσαρμοσμένες συσκευές!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Απενεργοποίηση λειτουργίας σύγκρισης"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Ενεργοποίηση λειτουργίας σύγκρισης"
+   },
+   "menu_extensions": {
+      "message": "Ανακαλύψτε τις άλλες επεκτάσεις μας για το Chrome"
+   },
+   "menu_faq_all": {
+      "message": "Δείτε όλες τις συχνές ερωτήσεις"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Πώς να ανιχνεύσω ότι ο ιστότοπός μου εμφανίζεται στον προσομοιωτή;"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Πώς να ενεργοποιήσετε τον προσομοιωτή σε ιδιωτική περιήγηση;"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Πώς να ενσωματώσετε μια εικόνα στο πλαίσιο μιας συσκευής;"
+   },
+   "menu_faq_scroll": {
+      "message": "Δεν είναι δυνατή η κύλιση στον προσομοιωτή"
+   },
+   "menu_faq_shortcut": {
+      "message": "Πώς να ρυθμίσετε συντομεύσεις πληκτρολογίου;"
+   },
+   "menu_faq_subscription": {
+      "message": "Γιατί η συνδρομή μου δεν λειτουργεί;"
+   },
+   "menu_faq_title": {
+      "message": "Συχνές ερωτήσεις"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Αγαπημένα"
+   },
+   "menu_filter_brand": {
+      "message": "Μάρκα"
+   },
+   "menu_filter_clear": {
+      "message": "Καθαρισμός"
+   },
+   "menu_filter_no_result": {
+      "message": "Κανένα συσκευή δεν αντιστοιχεί σε αυτά τα φίλτρα."
+   },
+   "menu_filter_os": {
+      "message": "ΛΣ"
+   },
+   "menu_filter_reset": {
+      "message": "Επαναφορά"
+   },
+   "menu_filter_screen": {
+      "message": "Οθόνη"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Υπολογιστής"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Κινητό"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Ταμπλέτα"
+   },
+   "menu_filter_selected": {
+      "message": "$1 επιλεγμένο(α)"
+   },
+   "menu_filter_year": {
+      "message": "Έτος"
+   },
+   "menu_info_device": {
+      "message": "Χαρακτηριστικά και mockup αυτής της συσκευής"
+   },
+   "menu_info_device_features": {
+      "message": "Χαρακτηριστικά (ανάλυση viewport, κ.λπ.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Δωρεάν mockup σε διαφανές PNG"
+   },
+   "menu_real_simulation_off": {
+      "message": "Επιστροφή σε τοπική προσομοίωση"
+   },
+   "menu_real_simulation_on": {
+      "message": "Εκκίνηση σε πραγματική συσκευή"
+   },
+   "menu_report": {
+      "message": "Αναφορά σφάλματος"
+   },
+   "menu_rotate": {
+      "message": "Αλλαγή προσανατολισμού"
+   },
+   "menu_screencast": {
+      "message": "Εγγραφή βίντεο οθόνης"
+   },
+   "menu_screenshot": {
+      "message": "Λήψη στιγμιότυπου οθόνης"
+   },
+   "menu_search_placeholder": {
+      "message": "Όνομα, ανάλυση, ΛΣ…"
+   },
+   "menu_search_title": {
+      "message": "Αναζήτηση"
+   },
+   "menu_send_improvement": {
+      "message": "Προτείνετε μια βελτίωση"
+   },
+   "menu_send_message": {
+      "message": "Κέντρο βοήθειας"
+   },
+   "menu_settings": {
+      "message": "Ρυθμίσεις"
+   },
+   "menu_share": {
+      "message": "Μοιραστείτε με έναν συνάδελφο, φίλο,..."
+   },
+   "menu_vote_feature": {
+      "message": "Ψηφίστε για τις λειτουργίες που θέλετε"
+   },
+   "menu_zoom": {
+      "message": "Μεγέθυνση στη συσκευή"
+   },
+   "modale_bug_contact": {
+      "message": "Έχετε κάποιο σφάλμα ή μια ιδέα βελτίωσης; {Επικοινωνήστε μαζί μας}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Περισσότερες ρυθμίσεις"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Ανακαλύψτε τώρα τη νέα δυνατότητα σύγκρισης πολλαπλών συσκευών!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Συγκρίνετε την ταυτόχρονη προβολή πολλαπλών συσκευών στο ίδιο παράθυρο. Συγχρονισμένο scroll, κλικ, πληκτρολόγιο."
+   },
+   "new_video_feature_h1": {
+      "message": "Ανακαλύψτε τώρα τη νέα δυνατότητα καταγραφής βίντεο!"
+   },
+   "new_video_feature_h2": {
+      "message": "Εγγραφή με καλύτερη ποιότητα, με νέες επιλογές και με διαφανές φόντο"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ενημέρωση v4.14.5\u003C/strong>Σημαντική αύξηση της \u003Cstrong>ανάλυσης και της ποιότητας\u003C/strong> των στιγμιότυπων οθόνης \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ενημέρωση v4.15.0\u003C/strong>Ενεργοποίηση του \u003Cstrong>touch scroll\u003C/strong> για smartphones και tablets \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ενημέρωση v4.15.0\u003C/strong>Ενεργοποίηση του \u003Cstrong>touch scroll\u003C/strong> για smartphones και tablets."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ενημέρωση v4.15.5\u003C/strong>\u003Cul>\u003Cli>Διόρθωση για τις λήψεις οθόνης πλήρους σελίδας σε \u003Cstrong>τοπικά αρχεία\u003C/strong>.\u003C/li>\u003Cli>Διόρθωση για τις μονάδες vh, dhv, lvh, svh στο \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ενημέρωση v4.16.0\u003C/strong>Προσθήκη δυνατότητας δημιουργίας προσαρμοσμένων συσκευών \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Ενημέρωση v4.17.0\u003C/strong>Προστέθηκε η δυνατότητα σύγκρισης πολλών συσκευών ταυτόχρονα! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Καλώς ήρθατε στο Mobile FIRST 👋\u003C/strong>Προσομοιώστε με ένα κλικ τηλέφωνα, tablets και υπολογιστές για να δοκιμάσετε και να δείτε εύκολα τους ιστότοπούς σας.\u003Cbr>\u003Cbr>\u003Cstrong>Το μενού βρίσκεται δεξιά ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Προαιρετικό"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Εγκατάσταση"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Αυτή η επέκταση σας επιτρέπει να καταγράψετε οποιοδήποτε χρώμα στην οθόνη."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Color picker"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Αναγνωρίστε με ένα κλικ τη γραμματοσειρά που χρησιμοποιείται σε οποιοδήποτε κείμενο μιας ιστοσελίδας."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font finder"
+   },
+   "other_extensions_h1": {
+      "message": "Ανακαλύψτε τις ολοκαίνουργιες δωρεάν επεκτάσεις μας"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Ειδικά"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Ενεργοποίηση επιλογής"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Αυτός ο προσομοιωτής δεν μπορεί να ενεργοποιηθεί από προεπιλογή σε τοπικά αρχεία (file:///), αλλά μπορείτε να ενεργοποιήσετε την επιλογή χειροκίνητα στις ρυθμίσεις του Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Αυτός ο προσομοιωτής δεν μπορεί να ενεργοποιηθεί από προεπιλογή σε τοπικά αρχεία (file:///) αλλά μπορείτε να επιτρέψετε την πρόσβαση σε τοπικά αρχεία στις ρυθμίσεις της επέκτασης στο Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Ο προσομοιωτής δεν μπορεί να ενεργοποιηθεί σε αυτήν τη σελίδα του προγράμματος περιήγησής σας. Δοκιμάστε σε άλλη καρτέλα ή περιηγηθείτε σε έναν ιστότοπο και επανεκκινήστε."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Όλες οι ρυθμίσεις βίντεο"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Σύγκριση πολλαπλών συσκευών"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Χρεώνεται ετησίως"
+   },
+   "pro_modale_button": {
+      "message": "Εγγράφομαι"
+   },
+   "pro_modale_from": {
+      "message": "Από"
+   },
+   "pro_modale_h1": {
+      "message": "Γίνετε PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Αφαιρέστε τις διαφημίσεις"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Μετατρέψτε τις λήψεις βίντεο σας σε μορφές GIF και MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Προσομοιώστε όλες τις συσκευές"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Επεξεργαστείτε τις λήψεις σας"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Συγκρίνετε περισσότερες από δύο συσκευές ταυτόχρονα"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Δοκιμάστε τον ιστότοπό σας σε πραγματική συσκευή, από το cloud"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Ξεκλειδώστε όλες τις ρυθμίσεις εγγραφής βίντεο"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Ξεκλειδώστε όλες τις ρυθμίσεις"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Καταγράψτε βίντεο χωρίς όριο"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Κάντε λήψεις οθόνης χωρίς όριο"
+   },
+   "pro_modale_h2": {
+      "message": "Γίνετε PRO και συμβάλλετε ενεργά στην ανάπτυξη αυτής της επέκτασης υποστηρίζοντας τον προγραμματιστή της."
+   },
+   "pro_modale_link_1": {
+      "message": "Ή"
+   },
+   "pro_modale_link_2": {
+      "message": "συνδέομαι"
+   },
+   "pro_modale_link_3": {
+      "message": "στον λογαριασμό μου"
+   },
+   "pro_modale_recurring_month": {
+      "message": "μήνας"
+   },
+   "pro_modale_savings": {
+      "message": "Εξοικονομήστε"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Ετήσιο"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Μηνιαίο"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "μετά τη δωρεάν δοκιμή 7 ημερών"
+   },
+   "pro_modale_trial_button": {
+      "message": "Ξεκινήστε τη δωρεάν δοκιμή 7 ημερών"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Δοκιμάστε τη PRO έκδοση δωρεάν για 7 ημέρες"
+   },
+   "pro_modale_trial_note": {
+      "message": "Τίποτα να πληρώσετε σήμερα · Χωρίς δέσμευση, ακυρώσιμο ανά πάσα στιγμή"
+   },
+   "pro_modale_trial_then": {
+      "message": "στη συνέχεια"
+   },
+   "pro_modale_trial_today": {
+      "message": "σήμερα"
+   },
+   "real_simulation_baseline": {
+      "message": "Σχεδιάστε στον προσομοιωτή, ολοκληρώστε σε ένα Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Προσθήκη κάρτας"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Η επιβεβαίωση της πληρωμής απέτυχε. Δεν χρεώθηκε κανένα ποσό."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Ακύρωση"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Η πληρωμή ακυρώθηκε. Δεν χρεώθηκε κανένα ποσό."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Πιστωτική κάρτα"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Αλλαγή"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Κλείσιμο"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Η αγορά λεπτών δεν είναι διαθέσιμη στο νόμισμα του λογαριασμού σας. Επικοινωνήστε μαζί μας."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Η πληρωμή απορρίφθηκε από την τράπεζά σας. Δεν χρεώθηκε κανένα ποσό."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Η πληρωμή απορρίφθηκε από το PayPal. Δεν χρεώθηκε κανένα ποσό."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Η πληρωμή δεν μπόρεσε να ολοκληρωθεί. Δοκιμάστε ξανά σε λίγο."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Μια πληρωμή είναι ήδη σε εξέλιξη. Ολοκληρώστε την ή περιμένετε λίγα λεπτά."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Προβολή τιμολογίου"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Ένα τιμολόγιο εκδίδεται για κάθε αγορά."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Δεν υπάρχει αποθηκευμένη κάρτα στον λογαριασμό σας."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Η αγορά λεπτών είναι διαθέσιμη μόνο για ενεργές συνδρομές."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Πληρωμή $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Πληρώστε $1 με PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Μέθοδος πληρωμής"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Η πληρωμή σας επεξεργάζεται: τα λεπτά θα προστεθούν μόλις επιβεβαιωθεί."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Δοκιμάστε ξανά"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Η τράπεζά σας μπορεί να σας ζητήσει να επιβεβαιώσετε την πληρωμή σε μια νέα καρτέλα."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Μερικό σύνολο (χωρίς ΦΠΑ)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 λεπτά προστέθηκαν στον λογαριασμό σας."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "ΦΠΑ ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Τα λεπτά του λογαριασμού σας διαχειρίζονται από τον διαχειριστή του. Επικοινωνήστε μαζί του για ανανέωση:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Τα λεπτά του λογαριασμού σας διαχειρίζονται από τον διαχειριστή του. Επικοινωνήστε μαζί του για ανανέωση."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Αγορά $1 λεπτών"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Σύνολο (με ΦΠΑ)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 ανά λεπτό"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Αλλαγή της κάρτας πληρωμής μου"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Χωρίς συνδρομή, ισχύει για $1 μήνες"
+   },
+   "real_simulation_contact": {
+      "message": "Επικοινωνία"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Επικοινωνήστε με τον διαχειριστή της ομάδας σας για περισσότερα λεπτά."
+   },
+   "real_simulation_contact_us": {
+      "message": "Επικοινωνήστε μαζί μας"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Συνεχίστε τις δοκιμές σας"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Συμβατή Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Αυτή η συσκευή δεν είναι διαθέσιμη σε πραγματική προσομοίωση."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Δείτε τις συμβατές συσκευές"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 συσκευές του προσομοιωτή μπορούν να εκκινηθούν σε πραγματική προσομοίωση. Οι υπόλοιπες παραμένουν διαθέσιμες σε τοπική προσομοίωση."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Συμβατές συσκευές"
+   },
+   "real_simulation_disabled": {
+      "message": "Η προσομοίωση σε πραγματική συσκευή είναι προσωρινά απενεργοποιημένη. Εργαζόμαστε για την αποκατάστασή της το συντομότερο δυνατό, παρακαλώ δοκιμάστε ξανά αργότερα."
+   },
+   "real_simulation_error": {
+      "message": "Η πραγματική συσκευή είναι απρόσιτη. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+   },
+   "real_simulation_geolocation": {
+      "message": "Τοποθεσία"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Η συνεδρία σε πραγματική συσκευή διακόπηκε μετά από $1 αδράνειας."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Αυτόματη διακοπή μετά από αδράνεια"
+   },
+   "real_simulation_language": {
+      "message": "Γλώσσα"
+   },
+   "real_simulation_learn_more": {
+      "message": "Μάθετε περισσότερα"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Το παλιό σας επί πληρωμή πακέτο δεν περιλαμβάνει την προσομοίωση σε πραγματική συσκευή. Για να επωφεληθείτε από αυτή τη δυνατότητα, αναβαθμίστε σε ένα από τα νέα μας πακέτα."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Αναβαθμίστε στα νέα πακέτα"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Αναβάθμιση της συνδρομής μου"
+   },
+   "real_simulation_local_help": {
+      "message": "Πώς να δημιουργήσετε ένα τούνελ;"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Εισάγετε μια δημόσια διεύθυνση, όχι μια τοπική διεύθυνση."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Αυτός ο ιστότοπος λειτουργεί σε τοπικό διακομιστή: κατά την εκκίνηση, θα σας ζητηθεί να τον εκθέσετε στο Διαδίκτυο μέσω σήραγγας (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Εκκίνηση μέσω αυτού του τούνελ"
+   },
+   "real_simulation_local_text": {
+      "message": "Εκθέστε τον με ένα τούνελ, για παράδειγμα με την παρακάτω εντολή, και στη συνέχεια επικολλήστε τη δημόσια διεύθυνση που αποκτήθηκε."
+   },
+   "real_simulation_local_title": {
+      "message": "Αυτός ο ιστότοπος εκτελείται σε τοπικό διακομιστή, τον οποίο η πραγματική συσκευή δεν μπορεί να προσεγγίσει."
+   },
+   "real_simulation_local_url": {
+      "message": "Η πραγματική προσομοίωση απαιτεί μια ιστοσελίδα σε http(s). Δεν λειτουργεί σε τοπικά αρχεία."
+   },
+   "real_simulation_location_apply": {
+      "message": "Εφαρμογή θέσης"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Ακύρωση"
+   },
+   "real_simulation_location_change": {
+      "message": "Αλλαγή τοποθεσίας GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Μετάβαση στις συντεταγμένες"
+   },
+   "real_simulation_location_custom": {
+      "message": "Προσαρμοσμένη θέση"
+   },
+   "real_simulation_location_default": {
+      "message": "Παρίσι"
+   },
+   "real_simulation_location_hint": {
+      "message": "Κάντε κλικ ή σύρετε την καρφίτσα"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Γεωγρ. πλάτος"
+   },
+   "real_simulation_location_longitude": {
+      "message": "Γεωγρ. μήκος"
+   },
+   "real_simulation_location_no_result": {
+      "message": "Δεν βρέθηκε καμία τοποθεσία."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Επαναφορά στο σημείο"
+   },
+   "real_simulation_location_recents": {
+      "message": "Πρόσφατα"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Εντοπισμός τοποθεσίας…"
+   },
+   "real_simulation_location_results": {
+      "message": "Αποτελέσματα"
+   },
+   "real_simulation_location_search": {
+      "message": "Διεύθυνση, πόλη ή συντεταγμένες"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Η αναζήτηση δεν είναι διαθέσιμη αυτή τη στιγμή. Μπορείτε να τοποθετήσετε την καρφίτσα στον χάρτη."
+   },
+   "real_simulation_location_selected": {
+      "message": "Επιλεγμένο σημείο"
+   },
+   "real_simulation_location_title": {
+      "message": "Τοποθεσία GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Μεγέθυνση"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Σμίκρυνση"
+   },
+   "real_simulation_login_required": {
+      "message": "Συνδεθείτε στον λογαριασμό σας Mobile FIRST για να εκκινήσετε τον ιστότοπό σας σε πραγματική συσκευή."
+   },
+   "real_simulation_max_duration": {
+      "message": "Η συνεδρία σε πραγματική συσκευή έφτασε στη μέγιστη διάρκειά της. Εκκινήστε μια νέα για να συνεχίσετε τις δοκιμές σας."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 λεπτά Live Device / μήνα"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "περιλαμβάνονται από το Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ όλες οι δυνατότητες PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(συσκευές, ρυθμίσεις,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Δείτε τη λίστα"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Από τα τελευταία iPhone έως τα πιο διαδεδομένα Android."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 συσκευές έτοιμες σε λίγα δευτερόλεπτα."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Γηγενή πεδία φόρμας, σύστημα πληκτρολογίου και προσαρμοσμένη θέση GPS."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Όλες οι δυνατότητες ενός πραγματικού κινητού OS"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Γηγενείς Safari WebKit και Chrome Android, για να εντοπίσετε το παραμικρό πρόβλημα εμφάνισης."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Ο πραγματικός κινητήρας απόδοσης."
+   },
+   "real_simulation_modale_from": {
+      "message": "από"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Σχεδιάστε στον προσομοιωτή, ολοκληρώστε σε πραγματικές συνθήκες"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Ο προσομοιωτής παραμένει το ιδανικό εργαλείο για σχεδιασμό και γρήγορη επανάληψη σε όλες τις μορφές οθόνης.\u003Cbr>Όταν έρθει η ώρα της επικύρωσης, το Live device μπορεί να αναλάβει με μια συσκευή iOS ή Android που φιλοξενείται στο cloud και ελέγχεται απευθείας από την καρτέλα σας."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Ζωντανά"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Σύνδεση"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Ήδη συνδρομητής;"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Δείτε τα άλλα πακέτα"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ μήνα"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 λεπτά\u003C/strong> / μήνα περιλαμβάνονται στο πακέτο σας \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Δείτε τα πακέτα"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Χρειάζεστε περισσότερα λεπτά;"
+   },
+   "real_simulation_or": {
+      "message": "ή"
+   },
+   "real_simulation_os_version": {
+      "message": "Έκδοση $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Ενημέρωση πληρωμής"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Η τελευταία πληρωμή της συνδρομής σας απέτυχε. Ενημερώστε τον τρόπο πληρωμής σας για να ανακτήσετε τα λεπτά προσομοίωσης σε πραγματική συσκευή."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Η τελευταία πληρωμή της συνδρομής της ομάδας σας απέτυχε. Τα λεπτά προσομοίωσης σε πραγματική συσκευή θα επιστρέψουν μόλις ο διαχειριστής της το τακτοποιήσει."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Εκκρεμής Πληρωμή"
+   },
+   "real_simulation_pro_only": {
+      "message": "Η προσομοίωση σε πραγματική συσκευή είναι διαθέσιμη μόνο στα επί πληρωμή πακέτα μας."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Έχετε καταναλώσει τα $1 διαθέσιμα λεπτά"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Έχετε χρησιμοποιήσει όλα τα λεπτά σας σε πραγματική συσκευή για αυτόν τον μήνα. Η τοπική προσομοίωση παραμένει διαθέσιμη."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Επαναφορά των ορίων χρήσης στις \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 λεπτά απομένουν αυτόν τον μήνα"
+   },
+   "real_simulation_retry": {
+      "message": "Δοκιμάστε ξανά"
+   },
+   "real_simulation_session_ended": {
+      "message": "Η συνεδρία σε πραγματική συσκευή τερματίστηκε μετά από περίοδο αδράνειας."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Η συνεδρία σε πραγματική συσκευή διακόπηκε επειδή ήταν ανοιχτή σε πολλά μέρη ταυτόχρονα."
+   },
+   "real_simulation_start": {
+      "message": "Εκκίνηση του cloud προσομοιωτή"
+   },
+   "real_simulation_starting": {
+      "message": "Σύνδεση σε πραγματική συσκευή…"
+   },
+   "real_simulation_title": {
+      "message": "Προσομοίωση Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "Η προσομοίωση σε πραγματική συσκευή δεν είναι διαθέσιμη κατά τη διάρκεια της δοκιμαστικής περιόδου. Τα λεπτά σας θα είναι διαθέσιμα από την αρχή της συνδρομής σας."
+   },
+   "real_simulation_trial_title": {
+      "message": "Δεν περιλαμβάνεται κατά τη δοκιμή"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Αντιγραφή"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Τεκμηρίωση Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Κατάλαβα"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "λήψεις"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Τα Quick Tunnels του Cloudflare δεν απαιτούν καμία εγγραφή. Η διεύθυνση αλλάζει σε κάθε εκκίνηση και προορίζονται μόνο για δοκιμές, όχι για παραγωγή."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Δωρεάν και χωρίς λογαριασμό."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Εντολή για Debian / Ubuntu (x86_64). Άλλες διανομές:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Η πραγματική συσκευή εκτελείται στο cloud: δεν βλέπει το μηχάνημά σας. Ένα τούνελ δίνει στον τοπικό σας διακομιστή μια προσωρινή δημόσια διεύθυνση, για τη διάρκεια των δοκιμών σας."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Δοκιμή τοπικού ιστότοπου σε πραγματική συσκευή"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Αν η σελίδα είναι μπλοκαρισμένη, επιτρέψτε τη διεύθυνση του τούνελ"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Οι διακομιστές ανάπτυξης αρνούνται άγνωστα ονόματα κεντρικών υπολογιστών. Με το Vite, προσθέστε στο vite.config; με το webpack-dev-server, χρησιμοποιήστε allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Εγκαταστήστε το cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Αντιγράψτε τη διεύθυνση του τούνελ στο τερματικό"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Μετά από λίγα δευτερόλεπτα, εμφανίζεται ένα πλαίσιο «\u003Cem>Your quick Tunnel has been created!\u003C/em>». Αντιγράψτε τη διεύθυνση που περιέχει, σε \u003Cstrong>https://…trycloudflare.com\u003C/strong>, και επικολλήστε την στο πεδίο της συσκευής."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Εκτελέστε το τούνελ προς τον τοπικό σας διακομιστή"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Η διεύθυνση μπορεί να χρειαστεί έως και ένα λεπτό για να απαντήσει μετά τη δημιουργία της: αν η συσκευή εμφανίσει σφάλμα, περιμένετε και δοκιμάστε ξανά."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Οι πολλές γραμμές \u003Ccode>INF\u003C/code> γύρω είναι φυσιολογικές: είναι τεχνικές πληροφορίες, μπορείτε να τις αγνοήσετε."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Αφήστε το τερματικό ανοιχτό κατά τη διάρκεια των δοκιμών σας: το τούνελ σταματά όταν το κλείνετε ή πατάτε \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Μια νέα διεύθυνση δημιουργείται σε κάθε εκκίνηση."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Αναβάθμιση του προγράμματος"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 το λεπτό αντί για $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /μήνα"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 λεπτά/μήνα"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Τα λεπτά ανανεώνονται κάθε μήνα"
+   },
+   "real_simulation_usage": {
+      "message": "Χρήση"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Έχετε καταναλώσει $1 λεπτά από τα $2 λεπτά του πακέτου $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Αδυναμία ανάκτησης της κατανάλωσής σας."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Πώς θα αξιολογούσατε αυτήν την επέκταση;"
+   },
+   "review_note_feedback": {
+      "message": "Ευχαριστούμε για τα σχόλιά σας, μην διστάσετε να μας στείλετε ένα μήνυμα για να βελτιώσουμε αυτήν την επέκταση."
+   },
+   "review_note_store": {
+      "message": "Ευχαριστώ για τα σχόλιά σας, μη διστάσετε να προσθέσετε μια αξιολόγηση στη σελίδα της επέκτασης. Θα σας ήμουν πολύ ευγνώμων 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Η άδεια πρόσβασης στην κάμερα απορρίφθηκε."
+   },
+   "screencast_camera_resize": {
+      "message": "Σύρετε για αλλαγή μεγέθους"
+   },
+   "screencast_error": {
+      "message": "Παρουσιάστηκε σφάλμα κατά την εγγραφή. {Κάντε κλικ εδώ} για μια λύση."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Η έκδοση του Chrome σας είναι πολύ παλιά για αυτήν τη λειτουργία. Παρακαλώ ενημερώστε το Chrome σε έκδοση μεγαλύτερη από 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Παρακαλώ μοιραστείτε το τρέχον παράθυρο (και όχι ολόκληρη την οθόνη) ώστε η εγγραφή να είναι σωστά πλαισιωμένη."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Έχετε φτάσει το όριο των {n} βίντεο ανά ημέρα."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Η άδεια πρόσβασης στο μικρόφωνο απορρίφθηκε."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Οι εγγραφές βίντεο περιορίζονται σε 5 λεπτά στη δωρεάν έκδοση."
+   },
+   "screencast_modale_converting": {
+      "message": "Μετατροπή… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Συμβατό παντού, αλλά χαμηλότερη ποιότητα (με διαφάνεια αν είναι ενεργοποιημένη η επιλογή)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Καλύτερη συμβατότητα με το PowerPoint, αλλά χωρίς διαφάνεια"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Λήψη στη προεπιλεγμένη μορφή WEBM (με διαφάνεια αν είναι ενεργοποιημένη η επιλογή)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Η μέγιστη διάρκεια ενός GIF είναι 60 δευτερόλεπτα. Πέρα από αυτό, το αρχείο θα ήταν πολύ μεγάλο."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Συμβουλή: για να μετατρέψετε σε MP4 πολύ πιο γρήγορα, απενεργοποιήστε την επιλογή «Διαφανές φόντο» πριν από την εγγραφή."
+   },
+   "screencast_modale_resolution": {
+      "message": "Ανάλυση"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Προσαρμοσμένη (πλάτος σε px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Αρχική"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Αυτό το βίντεο είναι πολύ μεγάλο για να κοινοποιηθεί (μέγιστο 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Δημιουργήστε έναν σύνδεσμο για αυτό το βίντεο για έναν πελάτη ή την ομάδα σας"
+   },
+   "screencast_modale_share_login": {
+      "message": "Δημιουργήστε έναν σύνδεσμο για αυτό το βίντεο για έναν πελάτη ή την ομάδα σας. Αρκεί ένας δωρεάν λογαριασμός Mobile FIRST."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Συντομεύστε το με το κουμπί Επεξεργασία για να μπορέσετε να το μοιραστείτε."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Αποστολή… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Εφαρμογή"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Ακύρωση"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Κόψτε την αρχή ή το τέλος του βίντεο πριν το εξάγετε"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Περικοπή… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Η ποιότητα του βίντεο επηρεάζει το bitrate, το fps & την ανάλυση της εγγραφής. Όσο υψηλότερη είναι η ποιότητα, τόσο μεγαλύτερο θα είναι το αρχείο."
+   },
+   "screencast_start_recording": {
+      "message": "Έναρξη εγγραφής"
+   },
+   "screencast_tooltip_device": {
+      "message": "Καταγραφή βίντεο μόνο της συσκευής"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Καταγραφή βίντεο της καρτέλας με τη συσκευή"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Δημιουργία λήψης"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Σχεδίαση βέλους"
+   },
+   "screenshot_editor_blur": {
+      "message": "Θάμπωμα περιοχής"
+   },
+   "screenshot_editor_bold": {
+      "message": "Έντονα"
+   },
+   "screenshot_editor_clear": {
+      "message": "Διαγραφή όλων"
+   },
+   "screenshot_editor_close": {
+      "message": "Κλείσιμο του επεξεργαστή"
+   },
+   "screenshot_editor_color": {
+      "message": "Χρώμα γραμμής"
+   },
+   "screenshot_editor_crop": {
+      "message": "Περικοπή"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Εφαρμογή"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Ακύρωση περικοπής"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Επαναφορά πλαισίου"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Προσαρμοσμένο χρώμα"
+   },
+   "screenshot_editor_delete": {
+      "message": "Διαγραφή"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Διπλασιασμός"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Σχεδίαση κύκλου"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Χωρίς γέμισμα"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Απαλό γέμισμα"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Συμπαγές γέμισμα"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Μέγεθος κειμένου"
+   },
+   "screenshot_editor_hide": {
+      "message": "Απόκρυψη"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Επισήμανση"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Ένταση θολώματος"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Βέλος"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Θολωμένη περιοχή"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Έλλειψη"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Επισήμανση"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Γραμμή"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Ελεύθερο σχέδιο"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Ορθογώνιο"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Ετικέτα"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Κείμενο"
+   },
+   "screenshot_editor_layers": {
+      "message": "Επίπεδα"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Δεν υπάρχουν επίπεδα προς το παρόν. Σχεδιάστε στην εικόνα για να προσθέσετε."
+   },
+   "screenshot_editor_line": {
+      "message": "Σχεδίαση γραμμής"
+   },
+   "screenshot_editor_lock": {
+      "message": "Κλείδωμα"
+   },
+   "screenshot_editor_pen": {
+      "message": "Ελεύθερη σχεδίαση"
+   },
+   "screenshot_editor_rect": {
+      "message": "Σχεδίαση ορθογωνίου"
+   },
+   "screenshot_editor_redo": {
+      "message": "Επαναφορά"
+   },
+   "screenshot_editor_select": {
+      "message": "Επιλογή και μετακίνηση"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Σκιά"
+   },
+   "screenshot_editor_show": {
+      "message": "Εμφάνιση"
+   },
+   "screenshot_editor_size": {
+      "message": "Μέγεθος"
+   },
+   "screenshot_editor_step": {
+      "message": "Αριθμημένη ετικέτα"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Πάχος γραμμής"
+   },
+   "screenshot_editor_text": {
+      "message": "Προσθήκη κειμένου"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Κείμενο με φόντο"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Κείμενο με περίγραμμα"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Απλό κείμενο"
+   },
+   "screenshot_editor_undo": {
+      "message": "Αναίρεση της τελευταίας ενέργειας"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Ξεκλείδωμα"
+   },
+   "screenshot_menu_1": {
+      "message": "Λήψη με τη συσκευή"
+   },
+   "screenshot_menu_2": {
+      "message": "Λήψη μόνο του ιστότοπου"
+   },
+   "screenshot_menu_3": {
+      "message": "Λήψη ολόκληρης της σελίδας"
+   },
+   "screenshot_menu_4": {
+      "message": "Λήψη ολόκληρης της καρτέλας"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Έχετε φτάσει το όριο των {n} λήψεων ανά ημέρα."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Διακοπή πριν το τέλος της σελίδας"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Σχολιασμός"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Προσθέστε βέλη, κείμενο και σχήματα πριν από την εξαγωγή"
+   },
+   "screenshot_modale_copy": {
+      "message": "Αντιγραφή της εικόνας στο πρόχειρο"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Αντιγραφή εικόνας"
+   },
+   "screenshot_modale_download": {
+      "message": "Λήψη {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Λήψη σε μορφή PNG (χωρίς συμπίεση)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Λήψη σε μορφή WEBP, συμβατή σχεδόν παντού και με βελτιστοποιημένη συμπίεση (συνιστάται)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Επεξεργασία της λήψης"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Επεξεργασία"
+   },
+   "screenshot_modale_export": {
+      "message": "Εξαγωγή"
+   },
+   "screenshot_modale_format": {
+      "message": "Μορφή"
+   },
+   "screenshot_modale_help": {
+      "message": "Για να αποθηκεύσετε την εικόνα σε μεγάλο μέγεθος, απλώς κάντε δεξί κλικ πάνω της και επιλέξτε \"Αντιγραφή εικόνας\" ή \"Αποθήκευση\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Άνοιγμα επεξεργαστή"
+   },
+   "screenshot_modale_share": {
+      "message": "Κοινοποίηση"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Έχετε ήδη λογαριασμό;"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Αντιγραφή συνδέσμου"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Δημιουργία συνδέσμου κοινοποίησης"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 ημέρα"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} ημέρες"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Αυτή η λήψη είναι πολύ μεγάλη για κοινοποίηση (μέγιστο 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Συνδεθείτε στον λογαριασμό σας Mobile FIRST για να κοινοποιήσετε τις λήψεις σας."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Αυτή η επιλογή είναι διαθέσιμη μόνο για συνδρομητές PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Έχετε φτάσει το όριο των 50 ενεργών συνδέσμων της δωρεάν έκδοσης. Περιμένετε να λήξει ένας σύνδεσμος ή αναβαθμίστε στην έκδοση PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Λήξη"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Αυτός ο σύνδεσμος λήγει στις {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Δημιουργήστε έναν σύνδεσμο προς αυτή τη λήψη για έναν πελάτη ή την ομάδα σας"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Δημιουργήστε έναν σύνδεσμο προς αυτή τη λήψη για έναν πελάτη ή την ομάδα σας. Αρκεί ένας δωρεάν λογαριασμός Mobile FIRST."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Δείτε τους κοινοποιημένους συνδέσμους μου"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Ποτέ"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Αυτός ο σύνδεσμος δεν λήγει ποτέ."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Δημιουργία άλλου συνδέσμου"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Προστασία με κωδικό πρόσβασης"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Κωδικός πρόσβασης"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Διαγραφή αυτού του συνδέσμου"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Ορατό μόνο από την ομάδα {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Ορατό μόνο από την ομάδα σας"
+   },
+   "screenshot_modale_title": {
+      "message": "Στιγμιότυπο οθόνης"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Η λήψη ολοκληρώθηκε"
+   },
+   "screenshot_toast_open": {
+      "message": "Άνοιγμα"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Πλαίσιο"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Λόγω ορισμένων τεχνικών περιορισμών, είναι πιθανό κατά τη λήψη στιγμιότυπου οθόνης να λάβετε αυτό το μήνυμα σφάλματος."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Λύση"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Σε αυτήν την περίπτωση, για να ξεκινήσετε τη λήψη, απλώς κάντε δεξί κλικ οπουδήποτε στη σελίδα, επιλέξτε την καταχώρηση «Προσομοιωτής κινητού» και στη συνέχεια «📷 Λήψη στιγμιότυπου οθόνης»"
+   },
+   "screenshot_workaround_title": {
+      "message": "Λύση για το πρόβλημα λήψης στιγμιότυπου οθόνης"
+   },
+   "see_less": {
+      "message": "Δείτε λιγότερα"
+   },
+   "see_more": {
+      "message": "Δείτε περισσότερα"
+   },
+   "select": {
+      "message": "Επιλογή..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Εγγραφείτε για να ξεκλειδώσετε την έκδοση PRO ή συνδεθείτε αν έχετε ήδη λογαριασμό."
+   },
+   "settings_account_cta_title": {
+      "message": "Πρόσβαση στον λογαριασμό σας"
+   },
+   "settings_account_greeting": {
+      "message": "Γεια σου $1,"
+   },
+   "settings_background_image": {
+      "message": "Εικόνα φόντου"
+   },
+   "settings_background_image_choose": {
+      "message": "Επιλογή εικόνας"
+   },
+   "settings_background_image_empty": {
+      "message": "Καμία εικόνα"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Δεν ήταν δυνατή η φόρτωση της εικόνας"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Η εικόνα είναι πολύ μεγάλη"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Αυτό το αρχείο δεν είναι εικόνα"
+   },
+   "settings_background_image_layout": {
+      "message": "Διάταξη"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Κάτω αριστερά"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Κάτω δεξιά"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Στο κέντρο"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Προσαρμογή"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Γέμισμα"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Παράθεση"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Τέντωμα"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Πάνω αριστερά"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Πάνω δεξιά"
+   },
+   "settings_background_image_remove": {
+      "message": "Αφαίρεση"
+   },
+   "settings_background_image_replace": {
+      "message": "Αντικατάσταση"
+   },
+   "settings_background_image_size": {
+      "message": "Μέγεθος"
+   },
+   "settings_batterie_level": {
+      "message": "Επίπεδο μπαταρίας στην κεφαλίδα της συσκευής (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Απενεργοποίηση των Service Workers στον προσομοιωτή"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Ένας Service Worker μπορεί να εξυπηρετεί τις σελίδες από την κρυφή μνήμη του, παρακάμπτοντας τον προσομοιωτή: σε αυτή την περίπτωση, ο ιστότοπος ενδέχεται να εμφανιστεί στην έκδοση για υπολογιστή, σε λάθος γλώσσα ή να μην εμφανιστεί καθόλου. Καταργήστε την επιλογή μόνο εάν ο ιστότοπός σας χρειάζεται τον Service Worker του για να λειτουργεί."
+   },
+   "settings_camera": {
+      "message": "Κάμερα"
+   },
+   "settings_change_analytics": {
+      "message": "Βοηθήστε τον προγραμματιστή να βελτιώσει την επέκταση μοιράζοντας 100% ανώνυμα και μη προσωπικά δεδομένα χρήσης."
+   },
+   "settings_change_background": {
+      "message": "Αλλαγή του χρώματος φόντου"
+   },
+   "settings_change_cursor": {
+      "message": "Κύλιση αφής & εμφάνιση κινητού δείκτη"
+   },
+   "settings_countdown": {
+      "message": "Αντίστροφη μέτρηση (δευτερόλεπτα)"
+   },
+   "settings_default_device": {
+      "message": "Προεπιλεγμένη συσκευή κατά την ενεργοποίηση"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Επιλογή συσκευής"
+   },
+   "settings_device_default_url": {
+      "message": "Αλλαγή της URL που εμφανίζεται στη συσκευή"
+   },
+   "settings_device_forced_time": {
+      "message": "Εξαναγκασμός της ώρας που εμφανίζεται στη συσκευή"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Επιστροφή στην τρέχουσα ώρα"
+   },
+   "settings_device_hide": {
+      "message": "Εμφάνιση του πλαισίου της συσκευής"
+   },
+   "settings_device_language": {
+      "message": "Γλώσσα συσκευής"
+   },
+   "settings_device_language_default": {
+      "message": "Αυτή του προγράμματος περιήγησης"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Οι ρυθμίσεις προσαρμογής εμφάνισης δεν είναι ενεργές κατά τη διάρκεια μιας συνεδρίας Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Ιστότοπος σε πλήρη οθόνη στη συσκευή"
+   },
+   "settings_h2_advanced": {
+      "message": "Ρυθμίσεις για προχωρημένους"
+   },
+   "settings_h2_customization": {
+      "message": "Προσαρμογή"
+   },
+   "settings_h2_device": {
+      "message": "Συσκευή"
+   },
+   "settings_h2_display": {
+      "message": "Γενική προβολή"
+   },
+   "settings_h2_global": {
+      "message": "Γενικά"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Λειτουργία πολλαπλών παραθύρων"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Απόκρυψη της διεπαφής του προγράμματος περιήγησης της συσκευής (γραμμή διευθύνσεων, κ.λπ.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Προσομοίωση εμφάνισης του πληκτρολογίου κατά την πληκτρολόγηση"
+   },
+   "settings_login_button": {
+      "message": "Σύνδεση"
+   },
+   "settings_microphone": {
+      "message": "Μικρόφωνο"
+   },
+   "settings_nav_account": {
+      "message": "Λογαριασμός"
+   },
+   "settings_nav_advanced": {
+      "message": "Για προχωρημένους"
+   },
+   "settings_nav_appearance": {
+      "message": "Εμφάνιση"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Συσκευή"
+   },
+   "settings_nav_screencasts": {
+      "message": "Καταγραφές βίντεο"
+   },
+   "settings_nav_screenshots": {
+      "message": "Λήψεις οθόνης"
+   },
+   "settings_network_name": {
+      "message": "Όνομα κινητού δικτύου"
+   },
+   "settings_network_name_disabled": {
+      "message": "Επιλέξτε πρώτα την εμφάνιση «δίκτυο + όνομα δικτύου + μπαταρία» στα εικονίδια γραμμής κατάστασης."
+   },
+   "settings_os_display": {
+      "message": "Προβολή OS"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Εμφανίζει τη γραμμή κατάστασης του OS και το πρόγραμμα περιήγησης (γραμμή διευθύνσεων)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Αποκρύπτει το πρόγραμμα περιήγησης αλλά διατηρεί τη γραμμή κατάστασης του OS."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Αποκρύπτει τη γραμμή κατάστασης του OS και το πρόγραμμα περιήγησης."
+   },
+   "settings_presenter_mode": {
+      "message": "Λειτουργία παρουσίασης (το μενού δεξιά ορατό μόνο κατά την αιώρηση)"
+   },
+   "settings_pro_account": {
+      "message": "Διαχείριση της συνδρομής μου"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Η συνδρομή σας θα λήξει στις"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Η ανανέωση της συνδρομής σας απέτυχε. Παρακαλώ ενημερώστε τις πληροφορίες πληρωμής σας για να διατηρήσετε την έκδοση PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Επανενεργοποίηση της συνδρομής μου"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Αυτόματη ανίχνευση και εμφάνιση των PWA ως εφαρμογή για κινητά."
+   },
+   "settings_recording_click_animation": {
+      "message": "Εμφάνιση κινούμενης εικόνας σε κάθε κλικ κατά την εγγραφή"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Συμπερίληψη του ήχου του ιστότοπου στο βίντεο"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Αυτόματη λήψη των λήψεων στον υπολογιστή"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Προεπιλεγμένη μορφή"
+   },
+   "settings_scrollbar_show": {
+      "message": "Εμφάνιση της εγγενούς γραμμής κύλισης στη συσκευή"
+   },
+   "settings_shortcuts": {
+      "message": "Ορισμός συντομεύσεων πληκτρολογίου"
+   },
+   "settings_signup_button": {
+      "message": "Εγγραφή"
+   },
+   "settings_status_bar": {
+      "message": "Εικονίδια γραμμής κατάστασης"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Λειτουργία πτήσης και μπαταρία"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Κινητό δίκτυο, 5G και μπαταρία"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Κινητό δίκτυο, Wi-Fi και μπαταρία"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi και μπαταρία"
+   },
+   "settings_subscribe": {
+      "message": "Ξεκλείδωμα της έκδοσης PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "Εγγραφή"
+   },
+   "settings_sync_events": {
+      "message": "Συγχρονισμός των γεγονότων μεταξύ των παραθύρων (κλικ, κύλιση, κ.λπ.)"
+   },
+   "settings_theme": {
+      "message": "Θέμα"
+   },
+   "settings_theme_auto": {
+      "message": "Αυτόματο"
+   },
+   "settings_theme_dark": {
+      "message": "Σκοτεινό"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Όταν το φόντο είναι ενεργό, το θέμα προσαρμόζεται αυτόματα στα χρώματά του."
+   },
+   "settings_theme_light": {
+      "message": "Φωτεινό"
+   },
+   "settings_title": {
+      "message": "Ρυθμίσεις"
+   },
+   "settings_transparent_background": {
+      "message": "Διαφανές φόντο"
+   },
+   "settings_transparent_background_info": {
+      "message": "Αυτή η επιλογή συνεπάγεται περισσότερους υπολογισμούς και επομένως πιθανή επιβράδυνση της εμφάνισης ανάλογα με τον υπολογιστή σας (συμβατό μόνο με τις μορφές WEBM και GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Ποιότητα βίντεο"
+   },
+   "settings_video_quality_high": {
+      "message": "Εξαιρετική"
+   },
+   "settings_video_quality_low": {
+      "message": "Μέτρια"
+   },
+   "settings_video_quality_medium": {
+      "message": "Καλή"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Αυτός ο προσομοιωτής κινητού σας είναι χρήσιμος;"
+   },
+   "sharing_h2": {
+      "message": "Τότε μοιραστείτε τον με τους συναδέλφους ή φίλους σας"
+   },
+   "sharing_review_1": {
+      "message": "Και αν έχετε ένα λεπτό για"
+   },
+   "sharing_review_2": {
+      "message": "να προσθέσετε μια κριτική"
+   },
+   "sharing_review_3": {
+      "message": "τότε είναι το κερασάκι στην τούρτα! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Προσθέτω μια κριτική"
+   },
+   "sharing_txt": {
+      "message": "Προσομοιωτής για να δοκιμάσετε την ιστοσελίδα σας σε κινητό & tablet"
+   },
+   "shortcut_real_simulation": {
+      "message": "Έναρξη / διακοπή της προσομοίωσης σε μια πραγματική συσκευή"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Αυτή είναι απλώς μια εικόνα. Χρησιμοποιήστε το δικό σας πληκτρολόγιο."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 δεν επιτρέπει την εμφάνιση των σελίδων του μέσα σε άλλη σελίδα: ο ιστότοπος δεν μπορεί να προσομοιωθεί στο Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Αυτή είναι απλώς μια εικόνα. Για να αλλάξετε το URL, χρησιμοποιήστε το πεδίο του Chrome παραπάνω."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tablets"
+   },
+   "try_it": {
+      "message": "Δοκιμάστε τώρα"
+   },
+   "update_4_14_5_description": {
+      "message": "Σημαντική βελτίωση στην ανάλυση και την ποιότητα των στιγμιότυπων οθόνης."
+   },
+   "update_4_14_5_title": {
+      "message": "Πιο καθαρές λήψεις"
+   },
+   "update_4_15_0_description": {
+      "message": "Ενεργοποίηση αφής κύλισης σε smartphones και tablets."
+   },
+   "update_4_15_0_title": {
+      "message": "Αφή κύλισης"
+   },
+   "update_4_15_5_description": {
+      "message": "Πλήρεις σελίδες στιγμιότυπα σε τοπικά αρχεία και διορθώσεις μονάδων εμφάνισης σε iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Διορθώσεις"
+   },
+   "update_4_16_0_description": {
+      "message": "Μπορείτε πλέον να προσθέσετε τις δικές σας συσκευές με συγκεκριμένες διαστάσεις."
+   },
+   "update_4_16_0_title": {
+      "message": "Προσαρμοσμένες συσκευές"
+   },
+   "update_4_17_0_description": {
+      "message": "Συγκρίνετε πολλές συσκευές δίπλα-δίπλα ταυτόχρονα. Τα κλικ, οι κύλιση και το πληκτρολόγιο συγχρονίζονται."
+   },
+   "update_4_17_0_title": {
+      "message": "Σύγκριση συσκευών"
+   },
+   "update_4_19_0_description": {
+      "message": "3 μοντέλα Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 και Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 νέες συσκευές Android"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max και το αναδιπλούμενο iPhone Duo, σε διπλωμένη και ανοιχτή έκδοση."
+   },
+   "update_4_21_0_title": {
+      "message": "4 νέα iPhones"
+   },
+   "update_4_22_0_description": {
+      "message": "Εκτελέστε τον ιστότοπό σας σε συσκευή iOS ή Android που φιλοξενείται στο cloud και ελέγχεται απευθείας από την καρτέλα σας."
+   },
+   "update_4_22_0_title": {
+      "message": "Ανακαλύψτε το Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Προσαρμόστε το φόντο του προσομοιωτή με την εικόνα της επιλογής σας, από τις ρυθμίσεις."
+   },
+   "update_4_23_0_title": {
+      "message": "Εικόνα φόντου"
+   },
+   "update_4_24_0_description": {
+      "message": "Νέες: Google Pixel 11 Pro και Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (διπλωμένο και ανοιχτό), HP OmniBook 5 14\", οθόνη Dell E2222H 22\" και τηλεόραση Samsung The Frame 65\".\n\nΠλέον δωρεάν: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 και S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 νέες συσκευές και 8 δωρεάν"
+   },
+   "update_4_25_0_description": {
+      "message": "Ο επεξεργαστής λήψεων οθόνης είναι πλέον δωρεάν: σχολιάστε τις λήψεις σας με βέλη, κείμενο και σχήματα πριν από την εξαγωγή. Μπορείτε επίσης να κοινοποιήσετε τις λήψεις σας με ένα κλικ."
+   },
+   "update_4_25_0_title": {
+      "message": "Νέος επεξεργαστής λήψεων και σύνδεσμοι κοινοποίησης"
+   },
+   "update_4_26_0_description": {
+      "message": "Περικόψτε τις λήψεις σας απευθείας στον επεξεργαστή. Οι υπολογιστές έχουν πλέον τη δική τους κατηγορία και οι Mac εμφανίζουν τη γραμμή Safari του macOS 27.\n\nΝέα: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" και iPad A16 11\".\n\nΠλέον δωρεάν: Dell Latitude 3420 14\" και Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Περικοπή στιγμιότυπων και 9 νέες συσκευές"
+   },
+   "update_4_27_0_description": {
+      "message": "Τα iPhone 15 έως 18 εμφανίζουν το iOS 27 και 17 συσκευές Android εμφανίζουν το Android 17, με τη νέα τους γραμμή κατάστασης. Όλα τα iPad εμφανίζουν πλέον τη γραμμή Safari του iPadOS 27.\n\nΕπιλέξτε τα εικονίδια της γραμμής κατάστασης και το όνομα του κινητού δικτύου (5G, LTE, 4G…) στις Ρυθμίσεις > Συσκευή > Προσαρμογή (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 και προσαρμογή της γραμμής κατάστασης"
+   },
+   "update_4_28_0_description": {
+      "message": "Νέο πεδίο αναζήτησης και φίλτρα ανά λειτουργικό σύστημα, μάρκα, έτος και μέγεθος οθόνης στο μενού συσκευών.\n\nΤα πληκτρολόγια iOS 27 προσαρμόζονται στον τύπο πεδίου (e-mail, αριθμός, URL…). Οι εγγραφές βίντεο περιλαμβάνουν πλέον τον ήχο του ιστότοπου.\n\nΚαι προσθήκη του Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Φίλτρα συσκευών, πληκτρολόγια iOS 27 και νέα συσκευή HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Επιλέξτε τη γλώσσα της προσομοιωμένης συσκευής: ο ιστότοπος που δοκιμάζεται τη λαμβάνει και η διεπαφή αλλάζει από δεξιά προς τα αριστερά για τα αραβικά ή τα εβραϊκά.\n\nΜεταβείτε από την κατακόρυφη στην οριζόντια προβολή χωρίς να ανανεώσετε τη σελίδα.\n\nΝέες συσκευές: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a και ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Γλώσσα συσκευής και άμεση περιστροφή"
+   },
+   "update_4_30_0_description": {
+      "message": "Στο iOS 26/27, η προβολή έχει πλέον ρυθμιστεί με βάση ένα πραγματικό iPhone: viewport, μονάδες vh, safe-area και γραμμή Safari σε Liquid Glass. Οι PWA ανοίγουν όπως σε iPhone (black-translucent, fullscreen, minimal-ui).\n\nΤο ανοιχτό ή σκούρο θέμα των ιστότοπων που δοκιμάζετε ακολουθεί πλέον το θέμα της επέκτασης."
+   },
+   "update_4_30_0_title": {
+      "message": "Πιο πιστό Safari iOS 26/27 και άλλες διορθώσεις"
+   },
+   "update_tag_feature": {
+      "message": "ΛΕΙΤΟΥΡΓΙΑ"
+   },
+   "update_tag_fix": {
+      "message": "ΔΙΟΡΘΩΣΗ"
+   },
+   "update_tag_improvement": {
+      "message": "ΒΕΛΤΙΩΣΗ"
+   },
+   "update_tag_new": {
+      "message": "NEW"
+   },
+   "windows_taskbar_search": {
+      "message": "Αναζήτηση"
+   }
+}

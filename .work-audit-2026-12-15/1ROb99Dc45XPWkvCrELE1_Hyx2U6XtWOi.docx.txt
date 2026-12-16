@@ -1,0 +1,195 @@
+P0: 
+P1: 
+P2: DOKUMEN KEBUTUHAN PRODUK
+P3: AI Hub
+P4: Aplikasi AI Multi Provider dan VPN dengan Modul Dokumentasi Klinis
+P5: Versi 1.1 | Revisi 12 Oktober 2026
+P6: Dasar pengembangan fitur, arsitektur, dan pengujian produk
+P7: 
+P8: Daftar Isi
+P9: 
+P10: 1 Ringkasan Produk	
+P11: Cakupan Produk	
+P12: 2 Tujuan dan Batasan Produk	
+P13: 2.1 Tujuan	
+P14: 2.2 Batasan	
+P15: 3 Teknologi yang Digunakan	
+P16: 3.1 Lapisan Native Flutter	
+P17: 3.2 Aplikasi Web	
+P18: 3.3 Backend dan Deployment	
+P19: 3.4 Integrasi Layanan AI	
+P20: 4 Pengguna dan Kebutuhannya	
+P21: 5 Kebutuhan Fungsional	
+P22: 5.1 Autentikasi	
+P23: 5.2 Percakapan dengan Layanan dan Agen AI	
+P24: 5.3 Pengelolaan API Key	
+P25: 5.4 Penanganan Gangguan pada Gemini	
+P26: 5.5 Koneksi VPN	
+P27: 5.6 Dokumentasi Klinis melalui Bot BPJS	
+P28: 5.7 Log Aktivitas	
+P29: 6 Model Data	
+P30: 7 Arsitektur Sistem	
+P31: 7.1 Pembagian Tanggung Jawab	
+P32: 7.2 Komunikasi Web dan Native	
+P33: 8 Kebutuhan Nonfungsional	
+P34: 9 Tahapan Pengembangan	
+P35: Fase 0 Fondasi	
+P36: Fase 1 Autentikasi dan Navigasi	
+P37: Fase 2 Percakapan AI dan Pengelolaan API Key	
+P38: Fase 3 Pemulihan Gangguan dan Riwayat Percakapan	
+P39: Fase 4 Koneksi VPN	
+P40: Fase 5 Dokumentasi Klinis	
+P41: Fase 6 Pengujian dan Persiapan Rilis	
+P42: 10 Risiko dan Penanganan	
+P43: 11 Kriteria Penerimaan	
+P44: 
+P45: 1 Ringkasan Produk
+P46: AI Hub adalah rancangan aplikasi Android untuk mengakses beberapa penyedia layanan AI dan agen AI, mengelola koneksi VPN pribadi, serta menyusun dokumentasi percakapan perawat dan pasien melalui modul Bot BPJS. Dokumen ini menjadi acuan pengembangan dan pengujian; fitur yang dijelaskan merupakan kebutuhan produk, bukan laporan hasil implementasi.
+P47: Aplikasi menggunakan Flutter sebagai lapisan native dan satu WebView persisten untuk antarmuka web. Layar Bot BPJS, perekaman suara, koneksi VPN, serta penyimpanan konfigurasi VPN ditangani di sisi native. Antarmuka lainnya disajikan melalui aplikasi web yang berjalan pada Docker dan nginx. Pemisahan ini memungkinkan pembaruan antarmuka web dilakukan secara terpisah dari rilis aplikasi Android.
+P48: Cakupan Produk
+P49: Fitur umum meliputi percakapan dengan penyedia layanan dan agen AI, pengelolaan API key, serta koneksi VPN pribadi.
+P50: Bot BPJS merupakan modul Proyek Akhir yang menggunakan Speech-to-Text (STT) dan Large Language Model (LLM) untuk membantu penyusunan dokumentasi klinis.
+P51: 
+P52: Gambar 1 Tampilan Pembuka
+P53: Rancangan layar pembuka AI Hub.
+P54: 2 Tujuan dan Batasan Produk
+P55: 2.1 Tujuan
+P56: Memudahkan pengguna mengakses beberapa penyedia layanan dan agen AI melalui satu aplikasi.
+P57: Mendukung penggunaan API key milik pengguna dengan pemakaian layanan yang dibebankan langsung oleh penyedia terkait.
+P58: Membantu perawat menyusun draf dokumentasi percakapan dengan pasien untuk diperiksa dan dibagikan kepada dokter.
+P59: Menyediakan akses ke jaringan pribadi melalui VPN, dengan WireGuard sebagai protokol utama.
+P60: Memisahkan pembaruan antarmuka web dari rilis komponen native agar pemeliharaan aplikasi lebih mudah.
+P61: 2.2 Batasan
+P62: Fitur jejaring sosial dan pertemanan antar pengguna tidak termasuk dalam cakupan produk.
+P63: AI Hub tidak menyediakan model AI sendiri. Rancangan awal menggunakan API key pengguna untuk mengakses penyedia layanan secara langsung, tanpa server proksi aplikasi.
+P64: Bot BPJS hanya membantu penyusunan dokumentasi. Penetapan diagnosis dan pemrosesan klaim BPJS berada di luar cakupan; keputusan klinis dan administratif tetap mengikuti proses yang berlaku di fasilitas pelayanan.
+P65: Perekaman Bot BPJS dimulai melalui tombol mikrofon. Deteksi kata pemicu suara secara terus-menerus di latar belakang tidak termasuk dalam cakupan.
+P66: 3 Teknologi yang Digunakan
+P67: Flutter menangani fungsi native Android, sedangkan aplikasi web menangani sebagian besar antarmuka. Supabase digunakan untuk autentikasi dan penyimpanan data. Rancangan awal tidak mencakup server aplikasi khusus di luar layanan tersebut.
+P68: 3.1 Lapisan Native Flutter
+P69: 3.2 Aplikasi Web
+P70: 3.3 Backend dan Deployment
+P71: 3.4 Integrasi Layanan AI
+P72: Integrasi direncanakan melalui empat adapter API berikut. Penambahan layanan dapat menggunakan konfigurasi katalog selama formatnya sesuai dengan adapter yang tersedia.
+P73: API kompatibel OpenAI untuk layanan seperti OpenAI dan OpenRouter, serta endpoint agen Hermes yang menggunakan format tersebut.
+P74: API Anthropic untuk mengakses Claude.
+P75: API Google Gemini, termasuk pemilihan model dan penanganan pergantian model.
+P76: Gateway khusus untuk agen yang dikelola sendiri, seperti OpenClaw, sesuai kontrak API gateway yang digunakan.
+P77: 
+P78: 4 Pengguna dan Kebutuhannya
+P79: 5 Kebutuhan Fungsional
+P80: 5.1 Autentikasi
+P81: 
+P82: Gambar 2 Halaman Masuk
+P83: Formulir masuk menggunakan email dan kata sandi melalui Supabase Auth.
+P84: 5.2 Percakapan dengan Layanan dan Agen AI
+P85: 
+P86: Gambar 3 Halaman Percakapan
+P87: Rancangan percakapan dengan Gemini, pemilih model, dan akses perintah skill.
+P88: 5.3 Pengelolaan API Key
+P89: 5.4 Penanganan Gangguan pada Gemini
+P90: 5.5 Koneksi VPN
+P91: 
+P92: Gambar 4 Halaman VPN
+P93: Daftar server, status koneksi, dan tombol untuk menghubungkan VPN.
+P94: 
+P95: 5.6 Dokumentasi Klinis melalui Bot BPJS
+P96: Perawat mengakses Bot BPJS dari halaman Bot Hub. Tombol mikrofon membuka alur sesi; perekaman dimulai setelah nama pasien dan dokter tujuan diisi. Setelah perekaman dihentikan, sistem menyusun draf untuk diperiksa perawat sebelum diekspor atau dibagikan.
+P97: 
+P98: Gambar 5 Katalog Bot
+P99: Bot BPJS menjadi modul utama pada rancangan awal Bot Hub.
+P100: 
+P101: Gambar 6 Awal Sesi
+P102: Tombol mikrofon membuka alur pengisian data dan perekaman.
+P103: 
+P104: Gambar 7 Data Pasien
+P105: Nama pasien diisi sebelum perekaman dimulai.
+P106: 
+P107: Gambar 8 Dokter Tujuan
+P108: Nama dan instansi dokter diisi secara manual sebagai informasi tujuan dokumentasi.
+P109: 5.7 Log Aktivitas
+P110: 
+P111: Gambar 9 Halaman Pengaturan
+P112: Akses ke pengelolaan akun, API dan agen, VPN, riwayat Bot BPJS, serta log aktivitas.
+P113: 
+P114: 6 Model Data
+P115: Data disimpan dalam tujuh tabel Supabase. Row Level Security (RLS) membatasi akses pengguna aplikasi pada data miliknya sendiri. Rancangan ini tidak menyediakan akses langsung lintas akun; dokumen dibagikan melalui fasilitas berbagi pada perangkat.
+P116: 7 Arsitektur Sistem
+P117: 7.1 Pembagian Tanggung Jawab
+P118: WebView memuat aplikasi web untuk navigasi dan fitur umum. Flutter menangani alur Bot BPJS dan fungsi yang memerlukan akses ke sistem operasi. Pembagian tanggung jawab setiap komponen dijelaskan pada tabel berikut.
+P119: 7.2 Komunikasi Web dan Native
+P120: Kontrak awal native bridge mencakup tujuh pesan: session_changed, get_vpn_config, save_vpn_config, vpn_connect, vpn_disconnect, open_bot_bpjs, dan sign_out. Pesan tersebut digunakan untuk sinkronisasi sesi, konfigurasi dan koneksi VPN, serta pembukaan Bot BPJS. API key layanan AI tidak termasuk dalam kontrak bridge saat ini. Jalur akses kredensial untuk pemrosesan LLM pada Bot BPJS perlu diperjelas sebelum implementasi.
+P121: 8 Kebutuhan Nonfungsional
+P122: 
+P123: 9 Tahapan Pengembangan
+P124: Pengembangan dibagi menjadi tujuh fase, yaitu Fase 0 sampai Fase 6. Hasil setiap fase diuji sebelum pekerjaan berlanjut ke tahap berikutnya.
+P125: Fase 0 Fondasi
+P126: Hasil yang ditargetkan adalah kerangka aplikasi, autentikasi, dan penyimpanan data yang siap digunakan untuk pengembangan fitur.
+P127: Menyiapkan Supabase Auth, skema database awal, dan kebijakan RLS.
+P128: Menyiapkan Docker dan nginx untuk menyajikan aplikasi web tanpa proses build.
+P129: Membuat proyek Flutter dengan WebView persisten dan kontrak komunikasi web–native.
+P130: Menyiapkan hash router dan struktur halaman setiap modul.
+P131: Fase 1 Autentikasi dan Navigasi
+P132: Pengguna dapat mendaftar, masuk, dan berpindah antarhalaman utama.
+P133: Menghubungkan halaman Masuk dan Daftar ke Supabase Auth.
+P134: Memeriksa sesi pada router dan mengarahkan pengguna sesuai status masuk.
+P135: Membuat halaman Beranda, Pengaturan, dan navigasi bawah.
+P136: Mencatat aktivitas dasar dan menampilkan pembaruan log secara langsung.
+P137: Fase 2 Percakapan AI dan Pengelolaan API Key
+P138: Pengguna dapat menambahkan API key dan mengirim pesan ke layanan AI pilihannya.
+P139: Membuat katalog penyedia layanan dan agen, serta identifikasi awal penyedia berdasarkan format API key.
+P140: Menerapkan enkripsi AES-GCM dan sinkronisasi kredensial melalui akun pengguna.
+P141: Membuat adapter untuk API kompatibel OpenAI, Anthropic, Gemini, dan gateway khusus.
+P142: Membuat pemilih layanan, pengiriman pesan, dan tampilan balasan pada halaman Chat.
+P143: Menambahkan perintah skill untuk mengatur instruksi sistem, membersihkan riwayat, dan menampilkan bantuan.
+P144: Fase 3 Pemulihan Gangguan dan Riwayat Percakapan
+P145: Aplikasi menangani gangguan API yang dapat dipulihkan dan menyimpan riwayat percakapan antar sesi penggunaan.
+P146: Mendukung beberapa slot API key per penyedia serta perpindahan slot saat terjadi batas pemakaian.
+P147: Menerapkan penemuan dan pergantian model Gemini ketika model yang dipilih tidak dapat digunakan.
+P148: Menyimpan riwayat percakapan ke database.
+P149: Membuat halaman Riwayat dengan pengelompokan berdasarkan layanan atau agen AI.
+P150: Fase 4 Koneksi VPN
+P151: Pengguna dapat menyimpan konfigurasi VPN pribadi dan mengaktifkan koneksi WireGuard dari aplikasi.
+P152: Membuat formulir konfigurasi WireGuard, OpenVPN, dan SSH.
+P153: Mengintegrasikan tunnel WireGuard dengan layanan VPN Android.
+P154: Menampilkan status yang membedakan konfigurasi tersimpan dan tunnel aktif untuk setiap protokol.
+P155: Fase 5 Dokumentasi Klinis
+P156: Perawat dapat menjalankan alur perekaman, pemeriksaan draf, dan ekspor dokumentasi.
+P157: Membuat layar perekaman native dan menguji dukungan STT pada perangkat sasaran.
+P158: Membuat formulir nama pasien serta nama dan instansi dokter tujuan.
+P159: Mengintegrasikan LLM untuk menyusun draf dokumentasi dari transkrip.
+P160: Membuat halaman pemeriksaan draf dengan kolom yang dapat diedit perawat.
+P161: Menyediakan salin teks, ekspor PDF dan DOCX, serta berbagi melalui fasilitas sistem operasi.
+P162: Fase 6 Pengujian dan Persiapan Rilis
+P163: Aplikasi menjalani pengujian menyeluruh sebelum uji pengguna dan pengajuan ke Play Store.
+P164: Menguji alur utama di perangkat fisik, mulai dari masuk hingga ekspor dokumentasi.
+P165: Menyesuaikan layar pembuka dan navigasi sistem agar tampil konsisten pada perangkat sasaran.
+P166: Menyiapkan penjelasan arsitektur dan pembagian fungsi web–native untuk proses peninjauan Play Store.
+P167: Menguji keamanan penyimpanan kredensial dan pembatasan akses melalui RLS.
+P168: 
+P169: 10 Risiko dan Penanganan
+P170: 11 Kriteria Penerimaan
+P171: Pengembangan dinyatakan memenuhi kebutuhan utama apabila hasil pengujian menunjukkan bahwa:
+P172: Pengguna dapat mendaftar, masuk, dan menghubungkan setidaknya satu API key tanpa bantuan pengembang.
+P173: Jika tersedia slot API key atau model alternatif yang dapat digunakan, percakapan dapat dilanjutkan setelah gangguan yang sesuai dengan mekanisme pemulihan.
+P174: Riwayat percakapan yang sudah tersimpan tetap tersedia setelah aplikasi ditutup dan dibuka kembali.
+P175: Tunnel WireGuard aktif dan koneksi ke jaringan tujuan berhasil diuji pada perangkat Android fisik.
+P176: Perawat dapat menyelesaikan satu sesi Bot BPJS, dari perekaman hingga ekspor draf yang telah diedit, tanpa kegagalan yang menghentikan alur.
+P177: Pengujian antar akun membuktikan bahwa pengguna tidak dapat membaca atau mengubah data milik pengguna lain melalui aplikasi.
+P178: 
+P179: Dokumen kebutuhan produk AI Hub | Versi 1.1 | 12 Oktober 2026
+T0: Komponen | Teknologi | Fungsi | Framework | Flutter / Dart | Lapisan native Android, WebView, dan layar Bot BPJS. | Klien backend | supabase_flutter | Sinkronisasi sesi dan pencatatan aktivitas dari layar native. | WebView | webview_flutter | Memuat aplikasi web dalam satu WebView persisten. | Penyimpanan aman | flutter_secure_storage | Menyimpan konfigurasi VPN melalui penyimpanan aman perangkat. | VPN | wireguard_flutter | Mengintegrasikan tunnel WireGuard dengan layanan VPN Android. | Speech-to-Text | speech_to_text | Mengakses pengenalan suara perangkat untuk transkripsi Bot BPJS. Dukungan on-device perlu diuji. | Kriptografi | cryptography | Dekripsi AES-GCM pada sisi native; penggunaannya perlu diselaraskan dengan jalur kredensial Bot BPJS. | Ekspor dokumen | pdf, printing, docx_creator | Membuat dokumen PDF dan DOCX dari hasil pemeriksaan draf. | Berbagi berkas | share_plus | Membuka pilihan aplikasi berbagi pada perangkat.
+T1: Komponen | Teknologi | Fungsi | Antarmuka | Vanilla JavaScript dan ES Modules | Menyusun antarmuka web sebagai berkas statis tanpa framework atau bundler. | Klien backend | Supabase JS SDK | Menangani autentikasi, query database, dan pembaruan langsung dari WebView. | Kriptografi | Web Crypto API | Mengenkripsi API key dengan AES-GCM sebelum disimpan. | Navigasi | Hash router khusus | Memindahkan halaman tanpa memuat ulang WebView.
+T2: Komponen | Teknologi | Fungsi | Autentikasi dan data | Supabase Auth, PostgreSQL, RLS, Realtime | Menyediakan autentikasi, database, pembatasan akses, dan pembaruan data. | Web server | nginx 1.27-alpine | Menyajikan berkas statis aplikasi web. Versi mengikuti konfigurasi awal. | Kontainer | Docker Compose | Menjalankan layanan web pada server deployment.
+T3: Pengguna | Kebutuhan | Pengguna umum | Mengakses layanan atau agen AI, mengelola API key antarperangkat, dan terhubung ke VPN pribadi. | Perawat | Merekam percakapan dengan pasien, memeriksa draf dokumentasi, dan membagikannya kepada dokter. | Pengembang | Memelihara integrasi AI dan antarmuka web secara terpisah dari komponen native.
+T4: ID | Kebutuhan | FR-AUTH-01 | Pengguna dapat mendaftar dan masuk dengan email serta kata sandi melalui Supabase Auth. | FR-AUTH-02 | Router memeriksa sesi pada setiap navigasi. Pengguna yang belum masuk diarahkan ke halaman Masuk; pengguna yang sudah masuk diarahkan ke halaman aplikasi. | FR-AUTH-03 | Sesi web disinkronkan ke klien native agar Bot BPJS dapat mencatat aktivitas dengan akun yang sama tanpa meminta pengguna masuk kembali.
+T5: ID | Kebutuhan | FR-CHAT-01 | Pengguna memilih penyedia layanan atau agen dari satu daftar koneksi aktif. Keduanya ditampilkan pada tingkat navigasi yang sama. | FR-CHAT-02 | Sistem mendukung empat adapter API yang dijelaskan pada bagian 3.4. | FR-CHAT-03 | Kolom chat menyediakan perintah skill untuk mengatur instruksi sistem, membersihkan riwayat, dan menampilkan bantuan. Daftar perintah muncul saat pengguna mengetik tanda “/”. | FR-CHAT-04 | Riwayat percakapan disimpan agar tetap tersedia setelah perpindahan halaman dan penutupan aplikasi. | FR-CHAT-05 | Halaman Riwayat mengelompokkan percakapan berdasarkan layanan atau agen, menampilkan pratinjau pesan terakhir, dan membuka percakapan yang dipilih.
+T6: ID | Kebutuhan | FR-KEY-01 | Pengguna dapat menempelkan API key tanpa memilih penyedia terlebih dahulu. Sistem mengidentifikasi penyedia berdasarkan format key; jika tidak dikenali, pengguna memilih dari katalog atau mengisi konfigurasi manual. | FR-KEY-02 | Alur penambahan koneksi membedakan pilihan “Provider AI” dan “Agent” sejak langkah awal. | FR-KEY-03 | Satu penyedia dapat memiliki beberapa slot API key dengan nama masing-masing. Pada halaman Chat, penyedia tersebut tetap ditampilkan sebagai satu entri. | FR-KEY-04 | Jika API key mengalami batas kuota atau laju permintaan, sistem mencoba slot lain dari penyedia yang sama dan memberi tahu pengguna. Kesalahan di luar kategori tersebut tidak memicu pergantian slot. | FR-KEY-05 | API key dienkripsi sebelum disimpan dan disinkronkan melalui akun agar dapat digunakan pada perangkat lain. | FR-KEY-06 | Pengguna dapat melihat daftar slot dan menghapus satu slot tanpa menghapus slot lain pada penyedia yang sama.
+T7: ID | Kebutuhan | FR-GEM-01 | Sistem mencoba model Gemini alternatif yang tersedia apabila model pilihan tidak tersedia, tidak memiliki kuota gratis, atau sedang kelebihan permintaan. | FR-GEM-02 | Pada respons server sibuk, sistem mencoba ulang permintaan sebelum beralih model. | FR-GEM-03 | Pengguna dapat memilih model secara manual atau memasukkan ID model.
+T8: ID | Kebutuhan | FR-VPN-01 | Formulir konfigurasi menyesuaikan protokol yang dipilih, yaitu WireGuard, OpenVPN, atau SSH. | FR-VPN-02 | Tombol Hubungkan untuk WireGuard mengaktifkan tunnel melalui layanan VPN sistem operasi. | FR-VPN-03 | Protokol yang belum mendukung koneksi ditampilkan dengan status “Konfigurasi tersimpan, tunnel belum aktif”. | FR-VPN-04 | Saat diakses melalui browser di luar aplikasi native, halaman VPN diberi keterangan sebagai pratinjau antarmuka tanpa koneksi VPN aktif.
+T9: ID | Kebutuhan | FR-BPJS-01 | Perawat membuka alur sesi melalui tombol mikrofon. Perekaman dimulai setelah data awal diisi, tanpa deteksi kata pemicu di latar belakang. | FR-BPJS-02 | Sebelum merekam, perawat mengisi nama pasien serta nama dan instansi dokter tujuan sebagai teks bebas. | FR-BPJS-03 | STT mentranskripsikan suara selama sesi berlangsung, dengan pemrosesan on-device sebagai target yang perlu diuji pada perangkat sasaran. Jeda bicara tidak diperlakukan sebagai kesalahan; sistem melanjutkan pengenalan suara sesuai kemampuan layanan. | FR-BPJS-04 | Setelah sesi dihentikan, transkrip dikirim ke layanan atau agen AI terhubung untuk menyusun draf dokumentasi. Transkrip tetap disimpan jika pemrosesan AI gagal. | FR-BPJS-05 | Draf ditampilkan dalam kolom yang dapat diedit agar perawat dapat memeriksa dan memperbaikinya sebelum dibagikan. | FR-BPJS-06 | Perawat dapat menyalin teks, mengekspor PDF atau DOCX, dan membagikan dokumen melalui aplikasi lain. Isi hasil ekspor harus mengikuti versi terakhir yang telah diedit. | FR-BPJS-07 | Sistem mencatat status sesi untuk audit dan evaluasi akademik, mulai dari merekam, memproses, siap dikirim, hingga tindakan berbagi. Definisi status “terkirim” perlu ditetapkan sebelum digunakan.
+T10: ID | Kebutuhan | FR-LOG-01 | Sistem mencatat aktivitas penting, meliputi pengiriman chat, penambahan koneksi API, sesi VPN, dan sesi Bot BPJS, beserta kategori, judul, dan status. | FR-LOG-02 | Log hanya dapat ditambahkan. Pengguna tidak dapat mengedit atau menghapus entri melalui aplikasi. | FR-LOG-03 | Halaman log menampilkan entri baru secara langsung tanpa pemuatan ulang manual.
+T11: Tabel | Data utama | Keterangan | profiles | id, display_name, role, bio | Identitas dasar pengguna. | activity_log | category, title, badge | Catatan aktivitas yang hanya dapat ditambahkan. | api_credentials | provider_id, label, type, format, endpoint, model, encrypted_key, iv | Kredensial terenkripsi; mendukung beberapa slot per penyedia. | chat_messages | provider_id, provider_label, role, content, is_error | Riwayat percakapan berdasarkan layanan atau agen. | bpjs_sessions | perawat_id, dokter_nama, dokter_instansi, pasien_nama, status | Identitas sesi dan dokter tujuan yang diisi manual. | bpjs_transcripts | session_id, speaker, text_segment, timestamp_offset_ms | Segmen transkrip yang terhubung ke sesi. | bpjs_documents | session_id, ringkasan, dokumentasi_terstruktur, alur_percakapan | Draf dokumentasi hasil pemrosesan transkrip.
+T12: Komponen | Lapisan | Tanggung jawab | Bot BPJS dan STT | Native | Menjalankan layar sesi, perekaman, dan akses pengenalan suara perangkat. | Koneksi WireGuard | Native | Mengakses layanan VPN sistem operasi. | Konfigurasi VPN | Native | Menyimpan konfigurasi melalui penyimpanan aman perangkat. | API key layanan AI | Web | Mengenkripsi kredensial dan menyinkronkannya melalui Supabase. Jalur akses oleh Bot BPJS masih perlu diperjelas. | Antarmuka umum | Web | Menampilkan Masuk, Beranda, Chat, Riwayat, Bot Hub, VPN, Pengaturan, dan Log Aktivitas.
+T13: Aspek | Kebutuhan | Keamanan | API key dienkripsi sebelum disimpan. RLS membatasi akses data berdasarkan pemilik akun. | Privasi dokumentasi | Pengguna aplikasi hanya dapat mengakses data Bot BPJS dari sesi miliknya sendiri. | Pembaruan | Antarmuka web dapat diperbarui secara terpisah dari komponen native, dengan tetap memperhatikan ketentuan distribusi aplikasi. | Pemulihan gangguan | Sistem mencoba slot API key atau model alternatif untuk gangguan yang didukung. Jika tidak ada alternatif, kegagalan ditampilkan dengan jelas. | Antarmuka native | Layar pembuka dan navigasi sistem tampil konsisten serta tidak menutupi elemen antarmuka. | Modularitas | Layanan baru dapat ditambahkan melalui katalog apabila menggunakan adapter API yang sudah tersedia. Format baru memerlukan penambahan adapter.
+T14: Risiko | Penanganan | Penolakan distribusi aplikasi berbasis WebView | Menyiapkan penjelasan pembagian fungsi web dan native serta memeriksa persyaratan distribusi sebelum pengajuan. | Kebocoran API key | Menerapkan enkripsi AES-GCM dan RLS. Pengelolaan kunci enkripsi perlu dirinci dan diuji sebelum rilis. | Batas pemakaian API menghentikan percakapan | Mencoba slot lain milik pengguna pada penyedia yang sama sesuai FR-KEY-04. | Model AI tidak tersedia atau sibuk | Menerapkan percobaan ulang dan pergantian model Gemini sesuai bagian 5.4. | Draf LLM memuat informasi yang tidak sesuai transkrip | Menyediakan pemeriksaan dan penyuntingan draf oleh perawat sebelum ekspor atau berbagi. | Pengguna mengira Bot BPJS memproses klaim | Menjelaskan fungsi dokumentasi dan batasan pemrosesan klaim pada antarmuka. | Akses tidak sah terhadap data dokumentasi | Membatasi akses pengguna melalui RLS per pemilik sesi dan menguji akses lintas akun.

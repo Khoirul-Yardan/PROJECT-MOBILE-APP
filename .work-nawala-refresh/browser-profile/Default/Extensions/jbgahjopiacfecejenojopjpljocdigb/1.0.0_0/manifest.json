@@ -1,0 +1,21 @@
+{
+   "action": {
+      "default_popup": "popup.html",
+      "default_title": "DESIGN.md Generator — extract this site's design"
+   },
+   "author": "claude_skill",
+   "description": "Extract any website's design system as DESIGN.md or SKILL.md — feed to Claude Code, Cursor, or Codex.",
+   "homepage_url": "https://designmd-generator-production.up.railway.app",
+   "icons": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtD5anPXfmP26W1sGxi3Zjc6coXH+Q5C3c5/1qAwq2i0imUPM/xFcWEZacN+mAhsDF5U/qgr/hI/mH818yDZFMFgQL1+e7bkkw7mR6H16NhAMnaqNeS425qg6HSoWTR5/5JWkNzHDHlmTdOXF2cJmtZFWc7mNbjNjjX4lK7VfRhbFZbGYUkicyyp99c0vGgTnYFQirqylP1H7B1xdYS1n8Qhy+eHr669DjWj97sWg6O3vCol0ueafqQV4H4ZkBS+jYZehmASY/FqH3MwosUUDkBcZElEm7hTmTi3rdvKPq6bQkfw25vMZmoB1q+nI9H01sakKRMoRevcZ6/gc9CCusQIDAQAB",
+   "manifest_version": 3,
+   "name": "DESIGN.md Generator",
+   "permissions": [ "activeTab", "scripting" ],
+   "short_name": "DESIGN.md",
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.0.0"
+}

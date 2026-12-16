@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android 手機"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple 手機"
+   },
+   "button_feedback": {
+      "message": "添加評分"
+   },
+   "button_message": {
+      "message": "給我們發消息"
+   },
+   "close": {
+      "message": "關閉"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> 電腦"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "設備名稱"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, 等等。"
+   },
+   "contact_title": {
+      "message": "您尋找的設備不在列表中？告訴我們！"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "在此標籤頁啟用移動視圖"
+   },
+   "copied": {
+      "message": "已複製"
+   },
+   "custom_device_add": {
+      "message": "新增自訂裝置"
+   },
+   "custom_device_dpr": {
+      "message": "裝置像素比"
+   },
+   "custom_device_error_name": {
+      "message": "裝置名稱為必填項目。"
+   },
+   "custom_device_error_os": {
+      "message": "作業系統為必填項目。"
+   },
+   "custom_device_error_ua": {
+      "message": "User agent 為必填項目。"
+   },
+   "custom_device_error_viewport": {
+      "message": "視口的寬度和高度必須介於 10 到 4096 之間。"
+   },
+   "custom_device_height": {
+      "message": "視口高度 (px)"
+   },
+   "custom_device_less": {
+      "message": "較少設定"
+   },
+   "custom_device_more": {
+      "message": "更多設定"
+   },
+   "custom_device_name": {
+      "message": "裝置名稱"
+   },
+   "custom_device_network": {
+      "message": "網路"
+   },
+   "custom_device_os_name": {
+      "message": "作業系統"
+   },
+   "custom_device_os_version": {
+      "message": "OS 版本"
+   },
+   "custom_device_submit": {
+      "message": "新增"
+   },
+   "custom_device_title": {
+      "message": "新增自訂裝置"
+   },
+   "custom_device_ua": {
+      "message": "User agent 字串"
+   },
+   "custom_device_ua_custom": {
+      "message": "自訂 user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "視口寬度 (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "設備的視覺效果無法加載。這可能是由於廣告攔截器或您的企業安全政策所致。模擬器仍然可以完全使用，只是模型未顯示。"
+   },
+   "device_mockup_blocked_title": {
+      "message": "設備模型不可用"
+   },
+   "device_variant_folded": {
+      "message": "摺疊"
+   },
+   "device_variant_unfolded": {
+      "message": "展開"
+   },
+   "dimensions": {
+      "message": "尺寸"
+   },
+   "error": {
+      "message": "錯誤"
+   },
+   "error_contact": {
+      "message": "{如果問題持續，請聯繫我們}。"
+   },
+   "extDescription": {
+      "message": "Phone Simulator - 免費的 Chrome 擴充功能，用於在超過 100 種設備上測試和預覽您的網站"
+   },
+   "extName": {
+      "message": "手機模擬器 - 測試響應式網站"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "不回應"
+   },
+   "feedback_company_type": {
+      "message": "您的公司類型是什麼？"
+   },
+   "feedback_company_type_agency": {
+      "message": "小型企業（10-49 名員工）"
+   },
+   "feedback_company_type_freelance": {
+      "message": "自由職業者"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "超大型企業 / 集團（5000+ 名員工）"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "微型企業（1-9 名員工）"
+   },
+   "feedback_company_type_pme": {
+      "message": "大型企業（250-4999 名員工）"
+   },
+   "feedback_company_type_startup": {
+      "message": "中型企業（50-249 名員工）"
+   },
+   "feedback_error_required": {
+      "message": "所有字段均為空 🤔"
+   },
+   "feedback_frequency": {
+      "message": "您多頻繁使用此擴展？"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "偶爾"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "每週多次"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "每日"
+   },
+   "feedback_frequency_rare": {
+      "message": "很少"
+   },
+   "feedback_improvements": {
+      "message": "您希望看到哪些改進？"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "一個想法，一個摩擦，一個缺失..."
+   },
+   "feedback_profession": {
+      "message": "您的職業部門是什麼？"
+   },
+   "feedback_profession_designer": {
+      "message": "設計"
+   },
+   "feedback_profession_developer": {
+      "message": "開發"
+   },
+   "feedback_profession_marketing": {
+      "message": "市場營銷"
+   },
+   "feedback_profession_other": {
+      "message": "其他"
+   },
+   "feedback_profession_product": {
+      "message": "產品管理"
+   },
+   "feedback_profession_qa": {
+      "message": "測試 / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "銷售"
+   },
+   "feedback_submit": {
+      "message": "發送"
+   },
+   "feedback_submitted": {
+      "message": "非常感謝您的反饋 🤗"
+   },
+   "feedback_title": {
+      "message": "幫助我們使 Mobile FIRST 對您更有用 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "測試我的網站，做客戶演示..."
+   },
+   "feedback_use_cases": {
+      "message": "您為什麼使用 Mobile FIRST？"
+   },
+   "get_pro": {
+      "message": "獲取 PRO 版本"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "最新更新"
+   },
+   "link": {
+      "message": "連結"
+   },
+   "logout_modale_button": {
+      "message": "登入"
+   },
+   "logout_modale_message": {
+      "message": "此設備不再是您授權的終端之一。如果您是手動刪除此訪問，則需要重新登錄。"
+   },
+   "logout_modale_message2": {
+      "message": "出於安全考量，您已自動從帳戶登出。但您可以點擊下方按鈕重新登入。"
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ 您想分享您的訂閱嗎？要授權其他人，請直接從您的帳戶的“用戶”部分添加他們。"
+   },
+   "logout_modale_title": {
+      "message": "您已在此設備上自動登出"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "選項卡中可見的設備"
+   },
+   "menu_add_window": {
+      "message": "新增視窗"
+   },
+   "menu_change_device": {
+      "message": "更換設備或比較"
+   },
+   "menu_close_alone": {
+      "message": "停用模擬器"
+   },
+   "menu_close_window": {
+      "message": "關閉此視窗"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> 您尋找的設備不在列表中？告訴我們！"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;我的自訂裝置"
+   },
+   "menu_custom_devices_banner": {
+      "message": "新增您自己的自訂裝置！"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "停用比較模式"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "啟用比較模式"
+   },
+   "menu_extensions": {
+      "message": "探索我們的其他 Chrome 擴展"
+   },
+   "menu_faq_all": {
+      "message": "查看所有常見問題"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "如何檢測我的網站是否顯示在模擬器中？"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "如何在隱私模式下啟用模擬器？"
+   },
+   "menu_faq_integrate_image": {
+      "message": "如何將圖片整合到設備框架中？"
+   },
+   "menu_faq_scroll": {
+      "message": "無法在模擬器中滾動"
+   },
+   "menu_faq_shortcut": {
+      "message": "如何設置鍵盤快捷鍵？"
+   },
+   "menu_faq_subscription": {
+      "message": "為什麼我的訂閱不起作用？"
+   },
+   "menu_faq_title": {
+      "message": "常見問題"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> 收藏夾"
+   },
+   "menu_filter_brand": {
+      "message": "品牌"
+   },
+   "menu_filter_clear": {
+      "message": "清除"
+   },
+   "menu_filter_no_result": {
+      "message": "沒有符合這些篩選條件的裝置。"
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "重設"
+   },
+   "menu_filter_screen": {
+      "message": "螢幕"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "電腦"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "手機"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "平板"
+   },
+   "menu_filter_selected": {
+      "message": "已選擇 $1 項"
+   },
+   "menu_filter_year": {
+      "message": "年份"
+   },
+   "menu_info_device": {
+      "message": "此設備的特徵和模型"
+   },
+   "menu_info_device_features": {
+      "message": "特點（視口分辨率等）"
+   },
+   "menu_info_device_mockup": {
+      "message": "免費透明 PNG 模型"
+   },
+   "menu_real_simulation_off": {
+      "message": "返回本地模擬"
+   },
+   "menu_real_simulation_on": {
+      "message": "在真實設備上啟動"
+   },
+   "menu_report": {
+      "message": "報告錯誤"
+   },
+   "menu_rotate": {
+      "message": "更改方向"
+   },
+   "menu_screencast": {
+      "message": "錄製螢幕影片"
+   },
+   "menu_screenshot": {
+      "message": "截圖"
+   },
+   "menu_search_placeholder": {
+      "message": "名稱、解析度、OS…"
+   },
+   "menu_search_title": {
+      "message": "搜尋"
+   },
+   "menu_send_improvement": {
+      "message": "提出改進建議"
+   },
+   "menu_send_message": {
+      "message": "幫助中心"
+   },
+   "menu_settings": {
+      "message": "配置"
+   },
+   "menu_share": {
+      "message": "分享給同事、朋友..."
+   },
+   "menu_vote_feature": {
+      "message": "為您想要的功能投票"
+   },
+   "menu_zoom": {
+      "message": "放大設備"
+   },
+   "modale_bug_contact": {
+      "message": "您有錯誤或改進的想法嗎？{聯絡我們}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "更多設定"
+   },
+   "new_comparison_feature_h1": {
+      "message": "立即探索全新的多設備比較功能！"
+   },
+   "new_comparison_feature_h2": {
+      "message": "在同一窗口中同時比較多個設備的顯示。滾動、點擊、鍵盤同步。"
+   },
+   "new_video_feature_h1": {
+      "message": "立即探索新視頻錄製功能！"
+   },
+   "new_video_feature_h2": {
+      "message": "以更高質量錄製，擁有新選項和透明背景"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.14.5\u003C/strong>顯著提高截圖的\u003Cstrong>分辨率和質量\u003C/strong> \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.15.0\u003C/strong>啟用智慧型手機和平板電腦的\u003Cstrong>觸控滾動\u003C/strong>\u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.15.0\u003C/strong>為智能手機和平板電腦啟用\u003Cstrong>觸控滾動\u003C/strong>功能。"
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.15.5\u003C/strong>\u003Cul>\u003Cli>修正\u003Cstrong>本地文件\u003C/strong>的整頁截圖問題。\u003C/li>\u003Cli>修正\u003Cstrong>iOS&nbsp;26\u003C/strong>上的vh、dhv、lvh、svh單位問題。\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.16.0\u003C/strong>新增建立自訂裝置的功能 \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>更新 v4.17.0\u003C/strong>新增同時比較多個設備的功能！\u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>歡迎使用 Mobile FIRST 👋\u003C/strong>只需點擊即可模擬手機、平板電腦和電腦，輕鬆測試和查看您的網站。\u003Cbr>\u003Cbr>\u003Cstrong>菜單在右側 ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "可選"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "安裝"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "此擴展允許您捕捉屏幕上的任何顏色。"
+   },
+   "other_extensions_color_picker_title": {
+      "message": "顏色選擇器"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "只需點擊即可識別網頁上任何文本使用的字體。"
+   },
+   "other_extensions_font_finder_title": {
+      "message": "字體查找器"
+   },
+   "other_extensions_h1": {
+      "message": "探索我們全新的免費擴展"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> 特殊"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "啟用選項"
+   },
+   "popup_activate_local_files_info": {
+      "message": "此模擬器無法預設啟用於本地文件 (file:///) 上，但您可以在 Chrome 設定中手動啟用此選項。"
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "此模擬器無法預設在本地文件 (file:///) 上啟用，但您可以在 Firefox 的擴充功能設定中允許存取本地文件。"
+   },
+   "popup_site_incompatible": {
+      "message": "模擬器無法在您的瀏覽器本地頁面上啟用。請嘗試在其他標籤頁或導航至網站後重新啟動。"
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "所有視頻設置"
+   },
+   "pro_modale_avantage_2": {
+      "message": "多設備比較"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "按年計費"
+   },
+   "pro_modale_button": {
+      "message": "我訂閱"
+   },
+   "pro_modale_from": {
+      "message": "起始於"
+   },
+   "pro_modale_h1": {
+      "message": "成為 PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "移除廣告"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "將您的視頻截圖轉換為 GIF 和 MP4 格式"
+   },
+   "pro_modale_h1_devices": {
+      "message": "模擬所有設備"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "編輯您的截圖"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "同時比較兩個以上的設備"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "在雲端上的真實設備上測試您的網站"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "解鎖所有視頻錄製設置"
+   },
+   "pro_modale_h1_settings": {
+      "message": "解鎖所有設置"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "錄製影片無限制"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "無限制截圖"
+   },
+   "pro_modale_h2": {
+      "message": "成為 PRO 並通過支持開發者積極貢獻於此擴展的開發。"
+   },
+   "pro_modale_link_1": {
+      "message": "或"
+   },
+   "pro_modale_link_2": {
+      "message": "我登錄"
+   },
+   "pro_modale_link_3": {
+      "message": "到我的訂閱帳戶"
+   },
+   "pro_modale_recurring_month": {
+      "message": "月"
+   },
+   "pro_modale_savings": {
+      "message": "節省"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "年度"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "每月"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "在您7天的免費試用期後"
+   },
+   "pro_modale_trial_button": {
+      "message": "開始我的7天免費試用"
+   },
+   "pro_modale_trial_h1": {
+      "message": "免費試用PRO版本7天"
+   },
+   "pro_modale_trial_note": {
+      "message": "今天不付款 · 無需承諾，隨時可取消"
+   },
+   "pro_modale_trial_then": {
+      "message": "然後"
+   },
+   "pro_modale_trial_today": {
+      "message": "今天"
+   },
+   "real_simulation_baseline": {
+      "message": "在模擬器上設計，在 Live device 上完成"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "添加卡片"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "付款驗證未成功。未扣除任何金額。"
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "取消"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "付款已取消。未扣除任何金額。"
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "信用卡"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "修改"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "關閉"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "您的帳戶貨幣不支持購買分鐘。請聯絡我們。"
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "您的銀行拒絕了付款。未扣除任何金額。"
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "PayPal 拒絕了付款。未扣除任何金額。"
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "無法完成付款。請稍後重試。"
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "一筆付款正在驗證中。完成它或等待幾分鐘。"
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "查看發票"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "每次購買都會開具發票。"
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "您的帳戶中未保存任何信用卡。"
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "購買分鐘僅限於活躍訂閱。"
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "支付 $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "使用 PayPal 支付 $1"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "付款方式"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "您的付款正在處理中：確認後將添加分鐘數。"
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "重試"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "您的銀行可能會要求您在新標籤頁中確認付款。"
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "小計（未稅）"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 分鐘已添加到您的帳戶。"
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "稅金（$1）"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "您的帳戶分鐘數由其管理員管理。請聯絡他們以充值："
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "您的帳戶分鐘數由其管理員管理。請聯絡他們以充值。"
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "購買 $1 分鐘"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "總計（含稅）"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "每分鐘 $1"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "修改我的付款卡"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "無需訂閱，有效期 $1 個月"
+   },
+   "real_simulation_contact": {
+      "message": "聯絡"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "聯絡您的團隊管理員以獲取更多分鐘數。"
+   },
+   "real_simulation_contact_us": {
+      "message": "聯絡我們"
+   },
+   "real_simulation_continue_tests": {
+      "message": "繼續您的測試"
+   },
+   "real_simulation_device_compatible": {
+      "message": "兼容 Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "此設備在實際模擬中不可用。"
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "查看兼容設備"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "模擬器的 $1 設備可以在實際模擬中啟動。其他設備仍然可以在本地模擬中使用。"
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "兼容設備"
+   },
+   "real_simulation_disabled": {
+      "message": "真實設備模擬暫時停用。我們正在努力盡快恢復，請稍後再試。"
+   },
+   "real_simulation_error": {
+      "message": "真實設備無法連接。請檢查您的連接並重試。"
+   },
+   "real_simulation_geolocation": {
+      "message": "地理位置"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "由於閒置 $1，實際設備上的會話已停止。"
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "閒置後自動關閉"
+   },
+   "real_simulation_language": {
+      "message": "語言"
+   },
+   "real_simulation_learn_more": {
+      "message": "了解更多"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "您的舊付費方案不包括實際設備模擬。要享受此功能，請升級到我們的新方案之一。"
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "升級到新方案"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "升級我的訂閱"
+   },
+   "real_simulation_local_help": {
+      "message": "如何創建隧道？"
+   },
+   "real_simulation_local_invalid": {
+      "message": "請輸入公共地址，而不是本地地址。"
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "此網站在本地伺服器上運行：啟動時，您將被邀請通過隧道（cloudflared, ngrok…）將其暴露在互聯網上。"
+   },
+   "real_simulation_local_start": {
+      "message": "通過此隧道啟動"
+   },
+   "real_simulation_local_text": {
+      "message": "使用隧道公開，例如使用以下命令，然後粘貼獲得的公共地址。"
+   },
+   "real_simulation_local_title": {
+      "message": "此網站在本地伺服器上運行，真實設備無法連接。"
+   },
+   "real_simulation_local_url": {
+      "message": "實際模擬需要一個 http(s) 的網頁。它不適用於本地文件。"
+   },
+   "real_simulation_location_apply": {
+      "message": "應用位置"
+   },
+   "real_simulation_location_cancel": {
+      "message": "取消"
+   },
+   "real_simulation_location_change": {
+      "message": "修改 GPS 位置"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "前往座標"
+   },
+   "real_simulation_location_custom": {
+      "message": "自訂位置"
+   },
+   "real_simulation_location_default": {
+      "message": "巴黎"
+   },
+   "real_simulation_location_hint": {
+      "message": "點擊或拖動圖釘"
+   },
+   "real_simulation_location_latitude": {
+      "message": "緯度"
+   },
+   "real_simulation_location_longitude": {
+      "message": "經度"
+   },
+   "real_simulation_location_no_result": {
+      "message": "未找到任何地點。"
+   },
+   "real_simulation_location_recenter": {
+      "message": "重新定位到點"
+   },
+   "real_simulation_location_recents": {
+      "message": "最近"
+   },
+   "real_simulation_location_resolving": {
+      "message": "正在識別位置…"
+   },
+   "real_simulation_location_results": {
+      "message": "結果"
+   },
+   "real_simulation_location_search": {
+      "message": "地址、城市或座標"
+   },
+   "real_simulation_location_search_error": {
+      "message": "目前無法進行搜索。您可以在地圖上放置圖釘。"
+   },
+   "real_simulation_location_selected": {
+      "message": "選擇的點"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS 定位"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "放大"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "縮小"
+   },
+   "real_simulation_login_required": {
+      "message": "登入您的 Mobile FIRST 帳戶以在真實設備上啟動您的網站。"
+   },
+   "real_simulation_max_duration": {
+      "message": "真實設備會話已達到最大持續時間。重新啟動以繼續測試。"
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "每月 10 分鐘 Live Device"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "從 Starter 開始包含"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ 所有 PRO 功能"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "（設備、設置，..）"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "查看列表"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "從最新的 iPhone 到最常見的 Android。"
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 設備在幾秒鐘內準備就緒。"
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "原生表單字段、系統鍵盤和自定義 GPS 位置。"
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "所有真正移動操作系統的功能"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "原生 Safari WebKit 和 Chrome Android，用於識別顯示問題。"
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "真正的渲染引擎。"
+   },
+   "real_simulation_modale_from": {
+      "message": "起"
+   },
+   "real_simulation_modale_h1": {
+      "message": "在模擬器上設計，在真實環境中完成"
+   },
+   "real_simulation_modale_h2": {
+      "message": "模擬器仍然是設計和快速迭代所有螢幕格式的理想工具。\u003Cbr>在驗證時，Live device 可以接手，使用雲端中托管的 iOS 或 Android 設備，並直接從您的標籤頁進行控制。"
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "直播"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "登入"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "已訂閱？"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "查看其他方案"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ 月"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 分鐘\u003C/strong> / 月包含在您的 \u003Cstrong>$2\u003C/strong> 計劃中"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "查看方案"
+   },
+   "real_simulation_more_minutes": {
+      "message": "需要更多分鐘？"
+   },
+   "real_simulation_or": {
+      "message": "或"
+   },
+   "real_simulation_os_version": {
+      "message": "版本 $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "更新付款"
+   },
+   "real_simulation_past_due_note": {
+      "message": "您的訂閱上次付款失敗。更新您的付款方式以恢復真實設備模擬分鐘數。"
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "您的團隊訂閱上次付款失敗。當管理員完成付款後，您的真實設備模擬分鐘數將恢復。"
+   },
+   "real_simulation_past_due_title": {
+      "message": "付款待處理"
+   },
+   "real_simulation_pro_only": {
+      "message": "實際設備模擬僅限於我們的付費方案。"
+   },
+   "real_simulation_quota_consumed": {
+      "message": "您已使用 $1 分鐘"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "您已用完本月的真實設備分鐘數。本地模擬仍然可用。"
+   },
+   "real_simulation_quota_reset": {
+      "message": "使用限制將於 \u003Cstrong>$1\u003C/strong> 重置"
+   },
+   "real_simulation_remaining": {
+      "message": "本月剩餘 $1 分鐘"
+   },
+   "real_simulation_retry": {
+      "message": "重試"
+   },
+   "real_simulation_session_ended": {
+      "message": "由於不活動，真實設備會話已結束。"
+   },
+   "real_simulation_session_revoked": {
+      "message": "真實設備會話已中斷，因為它在多個地方同時開啟。"
+   },
+   "real_simulation_start": {
+      "message": "啟動雲端模擬器"
+   },
+   "real_simulation_starting": {
+      "message": "正在連接到真實設備…"
+   },
+   "real_simulation_title": {
+      "message": "Live device 模擬"
+   },
+   "real_simulation_trial_note": {
+      "message": "實際設備模擬在試用期間不可用。您的分鐘數將在訂閱開始時可用。"
+   },
+   "real_simulation_trial_title": {
+      "message": "試用期間不包含"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "複製"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare 文檔"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "我明白了"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "下載"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare 的快速隧道不需要註冊。地址在每次啟動時更改，僅用於測試，不適用於生產。"
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "免費且無需帳戶。"
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Debian / Ubuntu（x86_64）的命令。其他發行版："
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "真實設備在雲端運行：它看不到您的機器。隧道為您的本地伺服器提供了一個臨時公共地址，以便進行測試。"
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "在真實設備上測試本地網站"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "如果頁面被阻止，請允許隧道地址"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "開發伺服器拒絕未知的主機名。使用 Vite，請在 vite.config 中添加；使用 webpack-dev-server，請使用 allowedHosts: 'all'。"
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "安裝 cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "將隧道地址複製到終端"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "幾秒鐘後，會出現一個「\u003Cem>Your quick Tunnel has been created!\u003C/em>」的框架。複製其中的地址，以 \u003Cstrong>https://…trycloudflare.com\u003C/strong> 開頭，並將其粘貼到設備的欄位中。"
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "啟動隧道到您的本地伺服器"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "地址創建後可能需要一分鐘才能響應：如果設備顯示錯誤，請耐心等待然後重試。"
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "周圍的許多 \u003Ccode>INF\u003C/code> 行是正常的：這些是技術信息，您可以忽略它們。"
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "在測試期間保持終端開啟：當您關閉它或按下 \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code> 時，隧道會停止。每次啟動時都會生成一個新地址。"
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "升級計劃"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "每分鐘 $1，原價 $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /月"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 分鐘/月"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "每月更新分鐘數"
+   },
+   "real_simulation_usage": {
+      "message": "使用"
+   },
+   "real_simulation_usage_detail": {
+      "message": "您已使用 $1 分鐘，計劃 $3 的總分鐘數為 $2 分鐘"
+   },
+   "real_simulation_usage_error": {
+      "message": "無法檢索您的使用情況。"
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "您如何評價此擴展？"
+   },
+   "review_note_feedback": {
+      "message": "感謝您的反饋，請隨時給我們發送消息，以便我們改進此擴展。"
+   },
+   "review_note_store": {
+      "message": "感謝您的反饋，隨時可以在擴充功能頁面上添加評分。我將非常感激 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "攝像頭訪問權限被拒絕。"
+   },
+   "screencast_camera_resize": {
+      "message": "拖動以調整大小"
+   },
+   "screencast_error": {
+      "message": "錄製時發生錯誤。{點擊這裡}查看解決方案。"
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "您的 Chrome 版本過舊，無法使用此功能。請將 Chrome 更新至 94.0 以上版本。"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "請分享當前視窗（而不是整個螢幕），以便正確框定錄製範圍。"
+   },
+   "screencast_menu_daily_limit": {
+      "message": "您已達到每天 {n} 部影片的限制。"
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "麥克風訪問權限被拒絕。"
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "在免費版本中，視頻錄製限制為 5 分鐘。"
+   },
+   "screencast_modale_converting": {
+      "message": "轉換中… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "幾乎兼容所有地方，但質量較低（如果啟用選項則帶透明）"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "與 PowerPoint 更兼容，但不支持透明"
+   },
+   "screencast_modale_download_webm": {
+      "message": "下載為默認 WEBM 格式（如果啟用選項則帶透明）"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "GIF 的最大持續時間為 60 秒。超過此時間文件將過大。"
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "提示：若要更快地轉換為 MP4，請在錄製前停用「透明背景」選項。"
+   },
+   "screencast_modale_resolution": {
+      "message": "解析度"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "自訂（寬度以 px 為單位）"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "原始"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "此影片過大，無法分享（最大 200 MB）。"
+   },
+   "screencast_modale_share_help": {
+      "message": "為客戶或您的團隊生成此影片的連結"
+   },
+   "screencast_modale_share_login": {
+      "message": "為客戶或您的團隊生成此影片的連結。只需一個免費的 Mobile FIRST 帳戶。"
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "請使用編輯按鈕縮短它以便分享。"
+   },
+   "screencast_modale_share_uploading": {
+      "message": "上傳中… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "套用"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "取消"
+   },
+   "screencast_modale_trim_help": {
+      "message": "在匯出前剪輯影片的開頭或結尾"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "剪輯中… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "視頻質量影響錄製的比特率、fps 和分辨率。質量越高，文件越大。"
+   },
+   "screencast_start_recording": {
+      "message": "開始錄製"
+   },
+   "screencast_tooltip_device": {
+      "message": "僅錄製設備視頻"
+   },
+   "screencast_tooltip_tab": {
+      "message": "錄製帶有設備的標籤頁視頻"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "生成截圖"
+   },
+   "screenshot_editor_arrow": {
+      "message": "畫箭頭"
+   },
+   "screenshot_editor_blur": {
+      "message": "模糊區域"
+   },
+   "screenshot_editor_bold": {
+      "message": "粗體"
+   },
+   "screenshot_editor_clear": {
+      "message": "全部清除"
+   },
+   "screenshot_editor_close": {
+      "message": "關閉編輯器"
+   },
+   "screenshot_editor_color": {
+      "message": "線條顏色"
+   },
+   "screenshot_editor_crop": {
+      "message": "裁剪"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "套用"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "取消裁剪"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "重設框架"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "自訂顏色"
+   },
+   "screenshot_editor_delete": {
+      "message": "刪除"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "複製"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "畫圓形"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "無填充"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "輕填充"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "實心填充"
+   },
+   "screenshot_editor_font_size": {
+      "message": "文字大小"
+   },
+   "screenshot_editor_hide": {
+      "message": "隱藏"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "螢光筆"
+   },
+   "screenshot_editor_intensity": {
+      "message": "模糊強度"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "箭頭"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "模糊區域"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "橢圓"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "螢光"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "線條"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "自由繪畫"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "矩形"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "標記"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "文字"
+   },
+   "screenshot_editor_layers": {
+      "message": "圖層"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "目前沒有圖層。在圖片上繪製以添加。"
+   },
+   "screenshot_editor_line": {
+      "message": "畫線"
+   },
+   "screenshot_editor_lock": {
+      "message": "鎖定"
+   },
+   "screenshot_editor_pen": {
+      "message": "自由繪畫"
+   },
+   "screenshot_editor_rect": {
+      "message": "畫矩形"
+   },
+   "screenshot_editor_redo": {
+      "message": "重做"
+   },
+   "screenshot_editor_select": {
+      "message": "選擇並移動"
+   },
+   "screenshot_editor_shadow": {
+      "message": "陰影"
+   },
+   "screenshot_editor_show": {
+      "message": "顯示"
+   },
+   "screenshot_editor_size": {
+      "message": "大小"
+   },
+   "screenshot_editor_step": {
+      "message": "編號標記"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "線條粗細"
+   },
+   "screenshot_editor_text": {
+      "message": "添加文字"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "背景文字"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "輪廓文字"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "普通文字"
+   },
+   "screenshot_editor_undo": {
+      "message": "撤銷上一步操作"
+   },
+   "screenshot_editor_unlock": {
+      "message": "解鎖"
+   },
+   "screenshot_menu_1": {
+      "message": "使用設備截圖"
+   },
+   "screenshot_menu_2": {
+      "message": "僅截取網站"
+   },
+   "screenshot_menu_3": {
+      "message": "截取整頁"
+   },
+   "screenshot_menu_4": {
+      "message": "截取整個標籤頁"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "您已達到每天 {n} 張截圖的限制。"
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "在頁面結束前停止"
+   },
+   "screenshot_modale_annotate": {
+      "message": "註解"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "在匯出前添加箭頭、文字和形狀"
+   },
+   "screenshot_modale_copy": {
+      "message": "將圖片複製到剪貼板"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "複製圖片"
+   },
+   "screenshot_modale_download": {
+      "message": "下載 {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "下載為 PNG 格式（無壓縮）"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "下載為 WEBP 格式，幾乎兼容所有地方且壓縮優化（推薦）"
+   },
+   "screenshot_modale_edit": {
+      "message": "編輯截圖"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "編輯"
+   },
+   "screenshot_modale_export": {
+      "message": "匯出"
+   },
+   "screenshot_modale_format": {
+      "message": "格式"
+   },
+   "screenshot_modale_help": {
+      "message": "要保存大格式圖片，只需右鍵點擊圖片，然後選擇“複製圖片”或“保存”。"
+   },
+   "screenshot_modale_open_editor": {
+      "message": "打開編輯器"
+   },
+   "screenshot_modale_share": {
+      "message": "分享"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "已經有帳戶了？"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "複製連結"
+   },
+   "screenshot_modale_share_create": {
+      "message": "創建共享連結"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 天"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} 天"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "此截圖過大，無法分享（最大 15 MB）。"
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "登入您的 Mobile FIRST 帳戶以分享您的截圖。"
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "此選項僅限 PRO 訂閱者使用。"
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "您已達到免費版本的 50 個活動連結限制。請等待連結過期或升級到 PRO 版本。"
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "到期"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "此連結將於 {date} 到期。"
+   },
+   "screenshot_modale_share_help": {
+      "message": "為客戶或團隊生成此截圖的連結"
+   },
+   "screenshot_modale_share_login": {
+      "message": "為客戶或團隊生成此截圖的連結。只需一個免費的 Mobile FIRST 帳戶。"
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "查看我的共享連結"
+   },
+   "screenshot_modale_share_never": {
+      "message": "從不"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "此連結永不過期。"
+   },
+   "screenshot_modale_share_new": {
+      "message": "創建另一個連結"
+   },
+   "screenshot_modale_share_password": {
+      "message": "密碼保護"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "密碼"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "刪除此連結"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "僅團隊 {team} 可見"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "僅您的團隊可見"
+   },
+   "screenshot_modale_title": {
+      "message": "螢幕截圖"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "截圖已下載"
+   },
+   "screenshot_toast_open": {
+      "message": "打開"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "上下文"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "由於某些技術限制，截圖時可能會收到此錯誤消息。"
+   },
+   "screenshot_workaround_solution": {
+      "message": "解決方案"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "在這種情況下，要啟動截圖，只需在頁面上任意位置右鍵點擊，選擇“移動模擬器”條目，然後選擇“📷 截圖”"
+   },
+   "screenshot_workaround_title": {
+      "message": "截圖的解決方案"
+   },
+   "see_less": {
+      "message": "查看更少"
+   },
+   "see_more": {
+      "message": "查看更多"
+   },
+   "select": {
+      "message": "選擇..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "註冊以解鎖專業版，或如果您已有帳戶，請登入。"
+   },
+   "settings_account_cta_title": {
+      "message": "訪問您的帳戶"
+   },
+   "settings_account_greeting": {
+      "message": "你好 $1,"
+   },
+   "settings_background_image": {
+      "message": "背景圖片"
+   },
+   "settings_background_image_choose": {
+      "message": "選擇圖片"
+   },
+   "settings_background_image_empty": {
+      "message": "無圖片"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "無法載入此圖片"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "此圖片過大"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "此檔案不是圖片"
+   },
+   "settings_background_image_layout": {
+      "message": "版面配置"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "左下角"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "右下角"
+   },
+   "settings_background_image_layout_center": {
+      "message": "置中"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "符合"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "填滿"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "並排"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "延展"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "左上角"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "右上角"
+   },
+   "settings_background_image_remove": {
+      "message": "移除"
+   },
+   "settings_background_image_replace": {
+      "message": "取代"
+   },
+   "settings_background_image_size": {
+      "message": "大小"
+   },
+   "settings_batterie_level": {
+      "message": "設備標題中的電池電量水平（%）"
+   },
+   "settings_block_service_workers": {
+      "message": "在模擬器中停用 Service Workers"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker 可能會直接從其快取提供頁面，而不經過模擬器：網站因此可能以桌面版顯示、顯示錯誤的語言，或完全無法顯示。只有在您的網站需要 Service Worker 才能運作時，才取消勾選此選項。"
+   },
+   "settings_camera": {
+      "message": "攝像頭"
+   },
+   "settings_change_analytics": {
+      "message": "透過分享 100% 匿名且非個人的使用數據，協助開發者改進擴充功能。"
+   },
+   "settings_change_background": {
+      "message": "更改背景顏色"
+   },
+   "settings_change_cursor": {
+      "message": "觸控滾動和顯示移動光標"
+   },
+   "settings_countdown": {
+      "message": "倒計時（秒）"
+   },
+   "settings_default_device": {
+      "message": "每次啟用時的默認終端"
+   },
+   "settings_default_device_placeholder": {
+      "message": "選擇一個設備"
+   },
+   "settings_device_default_url": {
+      "message": "更改設備中顯示的URL"
+   },
+   "settings_device_forced_time": {
+      "message": "強制顯示設備上的時間"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "返回當前時間"
+   },
+   "settings_device_hide": {
+      "message": "顯示設備框架"
+   },
+   "settings_device_language": {
+      "message": "裝置語言"
+   },
+   "settings_device_language_default": {
+      "message": "瀏覽器的語言"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "在 Live device 會話期間，顯示自訂設定未啟用。"
+   },
+   "settings_fullscreen": {
+      "message": "設備中的全屏網站"
+   },
+   "settings_h2_advanced": {
+      "message": "進階設定"
+   },
+   "settings_h2_customization": {
+      "message": "自訂"
+   },
+   "settings_h2_device": {
+      "message": "裝置"
+   },
+   "settings_h2_display": {
+      "message": "全域顯示"
+   },
+   "settings_h2_global": {
+      "message": "一般"
+   },
+   "settings_h2_multiwindow": {
+      "message": "多窗口模式"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "隱藏設備的瀏覽器介面（地址欄等）"
+   },
+   "settings_hide_keyboard": {
+      "message": "模擬輸入時鍵盤的出現"
+   },
+   "settings_login_button": {
+      "message": "登入"
+   },
+   "settings_microphone": {
+      "message": "麥克風"
+   },
+   "settings_nav_account": {
+      "message": "帳戶"
+   },
+   "settings_nav_advanced": {
+      "message": "進階"
+   },
+   "settings_nav_appearance": {
+      "message": "外觀"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "設備"
+   },
+   "settings_nav_screencasts": {
+      "message": "影片錄製"
+   },
+   "settings_nav_screenshots": {
+      "message": "截圖"
+   },
+   "settings_network_name": {
+      "message": "行動網路名稱"
+   },
+   "settings_network_name_disabled": {
+      "message": "首先在狀態列圖示中選擇顯示「網路 + 網路名稱 + 電池」。"
+   },
+   "settings_os_display": {
+      "message": "OS 顯示"
+   },
+   "settings_os_display_full_desc": {
+      "message": "顯示 OS 狀態列和瀏覽器（地址欄）。"
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "隱藏瀏覽器但保留 OS 狀態列。"
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "隱藏 OS 狀態列和瀏覽器。"
+   },
+   "settings_presenter_mode": {
+      "message": "演示模式（僅在懸停時顯示右側菜單）"
+   },
+   "settings_pro_account": {
+      "message": "管理我的訂閱"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "您的訂閱將於"
+   },
+   "settings_pro_account_past_due": {
+      "message": "您的訂閱續訂失敗。請更新您的付款資訊以保留 PRO 版本。"
+   },
+   "settings_pro_account_reactivate": {
+      "message": "重新啟用我的訂閱"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "自動檢測並顯示 PWA 為行動應用程式。"
+   },
+   "settings_recording_click_animation": {
+      "message": "錄製時每次點擊顯示動畫"
+   },
+   "settings_recording_tab_audio": {
+      "message": "在影片中包含網站音效"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "自動下載截圖到電腦"
+   },
+   "settings_screenshot_default_format": {
+      "message": "預設格式"
+   },
+   "settings_scrollbar_show": {
+      "message": "在設備中顯示本機滾動條"
+   },
+   "settings_shortcuts": {
+      "message": "設置鍵盤快捷鍵"
+   },
+   "settings_signup_button": {
+      "message": "註冊"
+   },
+   "settings_status_bar": {
+      "message": "狀態列圖示"
+   },
+   "settings_status_bar_airplane": {
+      "message": "飛行模式和電池"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "行動網路、5G 和電池"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "行動網路、Wi-Fi 和電池"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi 和電池"
+   },
+   "settings_subscribe": {
+      "message": "解鎖專業版"
+   },
+   "settings_subscribe_button": {
+      "message": "訂閱"
+   },
+   "settings_sync_events": {
+      "message": "在窗口之間同步事件（點擊、滾動等）"
+   },
+   "settings_theme": {
+      "message": "主題"
+   },
+   "settings_theme_auto": {
+      "message": "自動"
+   },
+   "settings_theme_dark": {
+      "message": "深色"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "啟用背景後，主題會依其顏色自動調整。"
+   },
+   "settings_theme_light": {
+      "message": "淺色"
+   },
+   "settings_title": {
+      "message": "設定"
+   },
+   "settings_transparent_background": {
+      "message": "透明背景"
+   },
+   "settings_transparent_background_info": {
+      "message": "此選項涉及更多計算，因此可能會根據您的電腦導致顯示速度變慢（僅與 WEBM 和 GIF 格式兼容）"
+   },
+   "settings_video_quality": {
+      "message": "視頻質量"
+   },
+   "settings_video_quality_high": {
+      "message": "優秀"
+   },
+   "settings_video_quality_low": {
+      "message": "中等"
+   },
+   "settings_video_quality_medium": {
+      "message": "良好"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "這個移動模擬器對你有幫助嗎？"
+   },
+   "sharing_h2": {
+      "message": "那就分享給你的同事或朋友吧"
+   },
+   "sharing_review_1": {
+      "message": "如果你有一分鐘時間"
+   },
+   "sharing_review_2": {
+      "message": "添加評論"
+   },
+   "sharing_review_3": {
+      "message": "那就是錦上添花！🙂"
+   },
+   "sharing_review_button": {
+      "message": "我添加評論"
+   },
+   "sharing_txt": {
+      "message": "模擬器用於測試您的網站在移動和平板上的顯示"
+   },
+   "shortcut_real_simulation": {
+      "message": "在真實設備上啟動/停止模擬"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "這只是一張圖片。請使用您自己的鍵盤。"
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 不允許在其他頁面中顯示其頁面：該網站無法在 Firefox 上模擬。"
+   },
+   "simulator_header_info": {
+      "message": "這只是一張圖片。要更改 URL，請使用上方的 Chrome 欄位。"
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> 平板電腦"
+   },
+   "try_it": {
+      "message": "立即嘗試"
+   },
+   "update_4_14_5_description": {
+      "message": "顯著提高截圖的分辨率和質量。"
+   },
+   "update_4_14_5_title": {
+      "message": "更清晰的截圖"
+   },
+   "update_4_15_0_description": {
+      "message": "在智能手機和平板電腦上啟用觸控滾動。"
+   },
+   "update_4_15_0_title": {
+      "message": "觸控滾動"
+   },
+   "update_4_15_5_description": {
+      "message": "本地文件的整頁截圖和 iOS 26 上顯示單位的修正（vh, dhv, lvh, svh）。"
+   },
+   "update_4_15_5_title": {
+      "message": "修正"
+   },
+   "update_4_16_0_description": {
+      "message": "您現在可以添加具有特定尺寸的自定義設備。"
+   },
+   "update_4_16_0_title": {
+      "message": "自定義設備"
+   },
+   "update_4_17_0_description": {
+      "message": "同時並排比較多個設備。點擊、滾動和鍵盤操作是同步的。"
+   },
+   "update_4_17_0_title": {
+      "message": "設備比較"
+   },
+   "update_4_19_0_description": {
+      "message": "3 款 Google Pixel 10 型號，Motorola Razr 70 Ultra，Infinix Hot 70 和 Samsung Galaxy A17。"
+   },
+   "update_4_19_0_title": {
+      "message": "6 款新 Android 設備"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro、iPhone 18 Pro Max 和可折疊的 iPhone Duo，提供折疊和展開版本。"
+   },
+   "update_4_21_0_title": {
+      "message": "4 款新 iPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "在雲端中運行的 iOS 或 Android 設備上運行您的網站，並直接從您的標籤頁進行控制。"
+   },
+   "update_4_22_0_title": {
+      "message": "探索 Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "在設定中使用您喜愛的圖片自訂模擬器背景。"
+   },
+   "update_4_23_0_title": {
+      "message": "背景圖片"
+   },
+   "update_4_24_0_description": {
+      "message": "新增：Google Pixel 11 Pro 和 Pro XL、Motorola Moto G87、Samsung Galaxy Z Fold8（折疊和展開）、HP OmniBook 5 14\"、Dell E2222H 22\" 顯示器和 Samsung The Frame 65\" 電視。\n\n現在免費：iPhone 15、15 Plus、15 Pro、15 Pro Max、Pixel 8、Galaxy S22 Ultra、S24 和 S24 Ultra。"
+   },
+   "update_4_24_0_title": {
+      "message": "8 個新裝置和 8 個免費"
+   },
+   "update_4_25_0_description": {
+      "message": "截圖編輯器現在免費：在匯出前用箭頭、文字和形狀註解您的截圖。您現在也可以一鍵分享您的截圖。"
+   },
+   "update_4_25_0_title": {
+      "message": "新的截圖編輯器和共享連結"
+   },
+   "update_4_26_0_description": {
+      "message": "直接在編輯器中裁剪您的截圖。電腦現在有自己的類別，Mac 顯示 macOS 27 的 Safari 工具列。\n\n新增：小米 17、17 Ultra、17T、17T Pro、紅米 Note 17、MacBook Air M5 13\"、MacBook Pro M5 16\"、Studio Display 27\" 和 iPad A16 11\"。\n\n現在免費：Dell Latitude 3420 14\" 和 Samsung Galaxy A17。"
+   },
+   "update_4_26_0_title": {
+      "message": "裁剪截圖和9款新設備"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 到 18 顯示 iOS 27，17 台 Android 裝置顯示 Android 17，並具有其新的狀態列。所有 iPad 現在都顯示 iPadOS 27 的 Safari 列。\n\n在 設定 > 裝置 > 自訂 (PRO) 中選擇狀態列圖示和行動網路名稱 (5G, LTE, 4G…)。"
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27，Android 17 和狀態列自訂"
+   },
+   "update_4_28_0_description": {
+      "message": "在設備菜單中新增搜尋欄位和依作業系統、品牌、年份和螢幕尺寸篩選的功能。\n\niOS 27 鍵盤會根據欄位類型（電子郵件、號碼、URL 等）進行調整。錄影現在包含網站音效。\n\n並新增了 Apple HomeView。"
+   },
+   "update_4_28_0_title": {
+      "message": "設備篩選器、iOS 27 鍵盤和新設備 HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "選擇模擬裝置的語言：測試的網站會接收到該語言，並且介面會針對阿拉伯語或希伯來語從右到左顯示。\n\n在不重新載入頁面的情況下，從縱向切換到橫向。\n\n新裝置：iPad Pro 13\" (2026)、Honor 600 Pro、Galaxy Tab Active5 Pro 5G、HP Chromebook 14a 和 ThinkPad P14s Gen 6。"
+   },
+   "update_4_29_0_title": {
+      "message": "裝置語言和即時旋轉"
+   },
+   "update_4_30_0_description": {
+      "message": "在 iOS 26/27 上，顯示效果現已依照真實 iPhone 校準：viewport、vh 單位、safe-area，以及 Liquid Glass 風格的 Safari 列。PWA 的開啟方式與在 iPhone 上相同（black-translucent、fullscreen、minimal-ui）。\n\n受測網站的淺色或深色主題現在會跟隨擴充功能的主題。"
+   },
+   "update_4_30_0_title": {
+      "message": "更貼近真實的 iOS 26/27 Safari 及其他修正"
+   },
+   "update_tag_feature": {
+      "message": "功能"
+   },
+   "update_tag_fix": {
+      "message": "修正"
+   },
+   "update_tag_improvement": {
+      "message": "改進"
+   },
+   "update_tag_new": {
+      "message": "新"
+   },
+   "windows_taskbar_search": {
+      "message": "搜尋"
+   }
+}

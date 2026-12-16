@@ -1,0 +1,17 @@
+2026/12/13-14:23:24.963 27c8 Creating DB D:\DOKUMEN\PROJECT MOBILE APP\.work-nawala-refresh\browser-profile\Default\Sync Data\LevelDB since it was missing.
+2026/12/13-14:23:24.970 27c8 Reusing MANIFEST D:\DOKUMEN\PROJECT MOBILE APP\.work-nawala-refresh\browser-profile\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/12/13-14:24:33.542 27c8 Level-0 table #5: started
+2026/12/13-14:24:33.546 27c8 Level-0 table #5: 173903 bytes OK
+2026/12/13-14:24:33.547 27c8 Delete type=0 #3
+2026/12/13-14:24:34.901 5b58 Level-0 table #7: started
+2026/12/13-14:24:34.907 5b58 Level-0 table #7: 122875 bytes OK
+2026/12/13-14:24:34.908 5b58 Delete type=0 #4
+2026/12/13-14:24:36.030 4080 Level-0 table #9: started
+2026/12/13-14:24:36.033 4080 Level-0 table #9: 121984 bytes OK
+2026/12/13-14:24:36.034 4080 Delete type=0 #6
+2026/12/13-14:24:38.760 4080 Level-0 table #11: started
+2026/12/13-14:24:38.767 4080 Level-0 table #11: 123053 bytes OK
+2026/12/13-14:24:38.769 4080 Delete type=0 #8
+2026/12/13-14:24:40.401 4080 Level-0 table #13: started
+2026/12/13-14:24:40.405 4080 Level-0 table #13: 121868 bytes OK
+2026/12/13-14:24:40.406 4080 Delete type=0 #10

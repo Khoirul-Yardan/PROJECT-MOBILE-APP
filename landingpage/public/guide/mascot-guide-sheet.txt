@@ -1,0 +1,4 @@
+Source: web/public/assets/nawala-mascot-guide-sheet.png (unchanged copy).
+Original supplied sheet: LOGO/Gemini_Generated_Image_ouvfpouvfpouvfpo.jpeg.
+12 columns x 4 rows; 144 x 168 pixels per frame; 1728 x 672 pixels total.
+Rows: greeting, guiding, celebration, thinking.

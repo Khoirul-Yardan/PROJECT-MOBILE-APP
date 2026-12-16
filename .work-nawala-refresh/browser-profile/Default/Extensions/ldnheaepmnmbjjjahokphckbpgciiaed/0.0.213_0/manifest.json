@@ -1,0 +1,48 @@
+{
+   "action": {
+      "default_icon": {
+         "16": "icons/16.png",
+         "19": "icons/19.png",
+         "32": "icons/32.png",
+         "38": "icons/38.png"
+      },
+      "default_popup": "src/entries/popup/index.html"
+   },
+   "background": {
+      "service_worker": "service-worker-loader.js",
+      "type": "module"
+   },
+   "commands": {
+      "capture-full": {
+         "description": "Capture full page.",
+         "suggested_key": {
+            "default": "Shift+Alt+E"
+         }
+      },
+      "capture-selection": {
+         "description": "Capture selection.",
+         "suggested_key": {
+            "default": "Shift+Alt+D"
+         }
+      }
+   },
+   "description": "Convert any website into fully editable Figma designs.",
+   "host_permissions": [  ],
+   "icons": {
+      "128": "icons/128.png",
+      "16": "icons/16.png",
+      "19": "icons/19.png",
+      "32": "icons/32.png",
+      "38": "icons/38.png",
+      "48": "icons/48.png",
+      "64": "icons/64.png",
+      "96": "icons/96.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjM5N0GPFeiR3x2bWfCt9v30XIYaFL6wp8l19QW/pmuYpATPTlS+vMCKouT7G6xOu7L17LWThiQQ224ELPPH0I3MGwmYk7CLv8KhhcKHmwthJRACS5/+RJCsmfkgIcKVu/FhhqN1aJm64TtXoJ3pQJ50GD943FC6CQ8zXVATtneJ67TN7tENFeCDkrYTxjv4GGG4ahPY9xgrZyrmgncmtwgaCe/vSo1Ndpy8mOz3GgylfamvKGq0yNeU9ocdV4/V1M9sqwNkNbaTEWF229EkTJuEbaKZKyDejoZH+Fz9sDEZQUlEou5DQUzNoVr+RWzt23yWffB7qW/8QrKkjMqlVgwIDAQAB",
+   "manifest_version": 3,
+   "name": "html.to.design",
+   "optional_host_permissions": [ "*://*/*", "file:///*" ],
+   "permissions": [ "activeTab", "contextMenus", "scripting", "debugger", "downloads", "identity", "storage", "webNavigation" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "0.0.213"
+}

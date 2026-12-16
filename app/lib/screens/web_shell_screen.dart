@@ -136,7 +136,7 @@ class _WebShellScreenState extends State<WebShellScreen> {
             return;
           }
           await VpnTunnelService.connect(config);
-          if (id != null) await _reply(id, {'connected': true});
+          if (id != null) await _reply(id, await VpnTunnelService.status());
         } catch (e) {
           if (id != null) {
             await _reply(id, {'connected': false, 'message': e.toString()});
@@ -147,18 +147,22 @@ class _WebShellScreenState extends State<WebShellScreen> {
       case 'vpn_state':
         // Real tunnel state, so the web page doesn't have to assume
         // "disconnected" every time it (re)loads.
-        var connectedNow = false;
         try {
-          connectedNow = await VpnTunnelService.isConnected();
-        } catch (_) {}
-        if (id != null) await _reply(id, {'connected': connectedNow});
+          final status = await VpnTunnelService.status();
+          if (id != null) await _reply(id, status);
+        } catch (_) {
+          if (id != null)
+            await _reply(id, {'connected': false, 'unknown': true});
+        }
         return;
 
       case 'vpn_disconnect':
         try {
           await VpnTunnelService.disconnect();
-        } catch (_) {
-          // Best-effort — still report disconnected so the UI doesn't get stuck.
+        } catch (e) {
+          if (id != null)
+            await _reply(id, {'connected': true, 'message': '$e'});
+          return;
         }
         if (id != null) await _reply(id, {'connected': false});
         return;
@@ -363,11 +367,27 @@ class _WebShellScreenState extends State<WebShellScreen> {
 
       case 'open_terminal':
         if (id != null) await _reply(id, {});
+        final config = await VpnConfigService.load();
+        Map<String, dynamic>? ssh;
+        if (payload['profileId'] != null && config?['profiles'] is List) {
+          for (final p in config!['profiles'] as List) {
+            if (p is Map &&
+                p['id'] == payload['profileId'] &&
+                p['protocol'] == 'SSH') {
+              ssh = Map<String, dynamic>.from(p);
+              break;
+            }
+          }
+        }
         if (mounted) {
           await Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => const TerminalScreen()),
+            MaterialPageRoute(
+              builder: (_) => TerminalScreen(initialConnection: ssh),
+            ),
           );
+          if (mounted)
+            await _controller.runJavaScript("window.location.hash = '/vpn';");
         }
         return;
 

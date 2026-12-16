@@ -8,6 +8,7 @@
 import { sb } from './db.js';
 import { KNOWN_PROVIDERS } from './providers.js';
 import { escapeHtml } from './ui.js';
+import { maintenanceNoticeKey, inNoticeWindow, noticeItems } from './notice-policy.js';
 
 const DISMISS_KEY = 'aihub.dismissedNotices';
 const state = { maintenance: null, announcements: [], bots: [] };
@@ -28,9 +29,7 @@ export const getRemoteBots = () => state.bots;
 export function activeMaintenance(now = Date.now()) {
   const m = state.maintenance;
   if (!m?.enabled) return null;
-  const s = m.starts_at ? Date.parse(m.starts_at) : 0;
-  const e = m.ends_at ? Date.parse(m.ends_at) : Infinity;
-  return now >= s && now < e ? m : null;
+  return inNoticeWindow(m, now) ? m : null;
 }
 
 // ---- pengambilan data --------------------------------------------------------
@@ -69,7 +68,9 @@ function ensureStyle() {
   const st = document.createElement('style');
   st.id = 'remote-config-style';
   st.textContent = `
-    #notice-stack { position:fixed; z-index:900; left:0; right:0; top:0; display:flex; flex-direction:column; gap:8px; padding:10px 12px; pointer-events:none; }
+    #notice-stack { display:flex; flex-direction:column; gap:8px; padding:10px 12px 0; }
+    #notice-stack:empty { display:none; }
+    @media print { #notice-stack, #maintenance-overlay { display:none !important; } }
     .notice-bar { pointer-events:auto; max-width:656px; width:100%; margin:0 auto; display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border:1px solid var(--line-strong); border-radius:12px; background:var(--sky); box-shadow:var(--shadow); font-size:13px; }
     .notice-bar.kind-warning { background:var(--butter); } .notice-bar.kind-success { background:var(--ok-tint); }
     .notice-bar.kind-maintenance { background:var(--warn-tint); }
@@ -114,32 +115,26 @@ function render() {
   if (!stack) {
     stack = document.createElement('div');
     stack.id = 'notice-stack';
-    document.body.appendChild(stack);
+    document.body.prepend(stack);
   }
-  const visible = state.announcements.filter((a) => {
-    const s = a.starts_at ? Date.parse(a.starts_at) : 0;
-    const e = a.ends_at ? Date.parse(a.ends_at) : Infinity;
-    if (now < s || now >= e || seen.has(a.id)) return false;
+  const visible = noticeItems(state.maintenance, state.announcements, seen, now).filter((a) => {
     // Saat overlay sudah menutup layar, banner maintenance dobel tidak perlu.
     return !(maint && maint.block !== false && a.kind === 'maintenance' && !onPatientLink());
   });
-  const m = state.maintenance;
-  const upcoming = m?.enabled && m.starts_at && Date.parse(m.starts_at) > now && !visible.some((a) => a.kind === 'maintenance');
   stack.innerHTML = '';
-  if (upcoming) {
-    const bar = document.createElement('div');
-    bar.className = 'notice-bar kind-maintenance';
-    bar.innerHTML = `<div style="flex:1"><b>Pemeliharaan terjadwal</b><p>${escapeHtml(m.message)}\nMulai ${escapeHtml(fmt(m.starts_at))}${m.ends_at ? `, selesai ${escapeHtml(fmt(m.ends_at))}` : ''}.</p></div>`;
-    stack.appendChild(bar);
-  }
   visible.slice(0, 3).forEach((a) => {
     const bar = document.createElement('div');
     const kind = ['info', 'success', 'warning', 'maintenance'].includes(a.kind) ? a.kind : 'info';
     bar.className = `notice-bar kind-${kind}`;
     bar.setAttribute('role', 'status');
-    bar.innerHTML = `<div style="flex:1"><b>${escapeHtml(a.title)}</b>${a.body ? `<p>${escapeHtml(a.body)}</p>` : ''}</div>
+    bar.innerHTML = `<div style="flex:1"><b>${escapeHtml(a.title)}</b>${a.body ? `<p>${escapeHtml(a.body)}</p>` : ''}
+      ${a.kind === 'maintenance' && a.starts_at ? `<p>Mulai ${escapeHtml(fmt(a.starts_at))}${a.ends_at ? ` · Selesai ${escapeHtml(fmt(a.ends_at))}` : ''}</p>` : ''}</div>
       <button type="button" aria-label="Tutup">×</button>`;
-    bar.querySelector('button').onclick = () => { dismiss(a.id); render(); };
+    bar.querySelector('button').onclick = () => {
+      dismiss(a.id);
+      if (a.kind === 'maintenance') dismiss(maintenanceNoticeKey(state.maintenance));
+      render();
+    };
     stack.appendChild(bar);
   });
 }
@@ -163,7 +158,7 @@ export async function initRemoteConfig() {
       .subscribe();
   } catch { /* realtime opsional; timer di bawah tetap menyegarkan */ }
   setInterval(render, 30000); // jendela waktu bergeser (mulai/selesai) tanpa perlu event
-  setInterval(refresh, 5 * 60000);
+  setInterval(refresh, 30000);
   window.addEventListener('hashchange', render);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 }

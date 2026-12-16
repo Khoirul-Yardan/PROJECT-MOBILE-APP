@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive Viewer</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        background: #1e1e20;
+        color: #f4f4f5;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      ol {
+        padding-left: 20px;
+      }
+      button {
+        margin-top: 12px;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: #fbbf24;
+        color: #111;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      small {
+        display: block;
+        margin-top: 16px;
+        color: #a1a1aa;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Turn on access to local files</h1>
+    <p>
+      Chrome does not let Responsive Viewer open a local file (a page whose
+      address starts with <code>file://</code>) until you allow it.
+    </p>
+    <ol>
+      <li>Click the button below to open the extension's settings.</li>
+      <li>Turn on <strong>Allow access to file URLs</strong>.</li>
+      <li>Go back to your page and click the Responsive Viewer icon.</li>
+    </ol>
+    <button id="open">Open extension settings</button>
+    <small>
+      This message also appears on pages Chrome never lets extensions open, such
+      as chrome:// pages. Those cannot be fixed.
+    </small>
+    <script src="file-access.js"></script>
+  </body>
+</html>

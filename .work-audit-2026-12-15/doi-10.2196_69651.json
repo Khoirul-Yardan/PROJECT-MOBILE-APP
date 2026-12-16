@@ -1,0 +1,470 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        12,
+        10
+      ]
+    ],
+    "date-time": "2026-12-10T17:10:24Z",
+    "timestamp": 1796922624212,
+    "version": "4.11.3"
+  },
+  "reference-count": 27,
+  "publisher": "JMIR Publications Inc.",
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "JMIR Nursing"
+  ],
+  "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:sec sec-type=\"background\">\n                    <jats:title>Background</jats:title>\n                    <jats:p>Nurses are one of the largest user groups of the electronic health record (EHR) system, relying on its tools to support patient care and nursing workflows. Recent studies suggested that the redesign of nursing documentation may reduce the time spent in the EHR system and improve nurse satisfaction.</jats:p>\n                  </jats:sec>\n                  <jats:sec sec-type=\"objective\">\n                    <jats:title>Objective</jats:title>\n                    <jats:p>We aimed to assess nurses’ perceptions of the redesigned EHR, evaluate the impact of documentation interventions, and identify future improvement needs.</jats:p>\n                  </jats:sec>\n                  <jats:sec sec-type=\"methods\">\n                    <jats:title>Methods</jats:title>\n                    <jats:p>Guided by the American Nursing Informatics Association’s Six Domains of Burden conceptual framework, this multimethod project combined both qualitative and quantitative approaches. Registered nurses across the academic health system were recruited via email invitations to participate in focus group discussions. The focus groups were conducted via a web conference and ranged from 60 to 90 minutes in duration. The focus group discussions were transcribed and analyzed through thematic analysis. The EHR vendor’s time data were used to analyze nurses’ time spent in documentation.</jats:p>\n                  </jats:sec>\n                  <jats:sec sec-type=\"results\">\n                    <jats:title>Results</jats:title>\n                    <jats:p>In total, 20 registered nurses participated in the focus group discussions, and 17 nurses completed the demographic survey; 88% (15/17) of participants had ≥3 years of EHR experience at the academic health system, and 53% (9/17) self-reported being competent in the EHR system. The following six themes emerged: positive feedback, usability and workflow opportunities, nuisance, training and education, communication, and time spent in the system. EHR vendor time data revealed that the time spent in flowsheets averaged 31.11% per 12-hour shift.</jats:p>\n                  </jats:sec>\n                  <jats:sec sec-type=\"conclusions\">\n                    <jats:title>Conclusions</jats:title>\n                    <jats:p>Overall, participants reported a positive experience and that the EHR supported patient care. There are opportunities to further reduce redundancies in documentation and implement programs that support continuous learning about EHR and health technology tools. Specific suggestions include optimizing the oral health assessment tool. Analyzing frontline nursing perspectives in the redesign of EHR workflows is imperative for identifying interventions that support nurses’ satisfaction with the EHR.</jats:p>\n                  </jats:sec>",
+  "DOI": "10.2196/69651",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        3,
+        22
+      ]
+    ],
+    "date-time": "2025-03-22T20:00:09Z",
+    "timestamp": 1742673609000
+  },
+  "page": "e69651-e69651",
+  "source": "Crossref",
+  "is-referenced-by-count": 25,
+  "title": [
+    "Evaluating Nurses’ Perceptions of Documentation in the Electronic Health Record: Multimethod Analysis"
+  ],
+  "prefix": "10.2196",
+  "volume": "8",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0009-0005-4170-0614",
+      "authenticated-orcid": false,
+      "given": "Deborah",
+      "family": "Jacques",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-3581-240X",
+      "authenticated-orcid": false,
+      "given": "John",
+      "family": "Will",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0005-2412-8302",
+      "authenticated-orcid": false,
+      "given": "Denise",
+      "family": "Dauterman",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0006-8897-3668",
+      "authenticated-orcid": false,
+      "given": "Kathleen Evanovich",
+      "family": "Zavotsky",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-6930-4569",
+      "authenticated-orcid": false,
+      "given": "Barbara",
+      "family": "Delmore",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0006-0007-5346",
+      "authenticated-orcid": false,
+      "given": "Glenn Robert",
+      "family": "Doty",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0008-5923-3526",
+      "authenticated-orcid": false,
+      "given": "Kerry",
+      "family": "O'Brien",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-7075-0216",
+      "authenticated-orcid": false,
+      "given": "Lisa",
+      "family": "Groom",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "1010",
+  "published-online": {
+    "date-parts": [
+      [
+        2025,
+        4,
+        28
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "issue": "12",
+      "key": "R1",
+      "doi-asserted-by": "publisher",
+      "first-page": "845",
+      "DOI": "10.1097/CIN.0000000000000736",
+      "article-title": "Nursing documentation variation across different medical facilities within an integrated healthcare system",
+      "volume": "39",
+      "author": "Kang",
+      "journal-title": "Comput Inform Nurs"
+    },
+    {
+      "key": "R2",
+      "unstructured": "Brass CT Jackson PJ Lake JE Spar K Vincent CH . American Recovery and Reinvestment Act of 2009 (P.L. 111-5): summary and legislative history. Congressional Research Service; 2009. URL: https://crsreports.congress.gov/product/pdf/R/R40537/6 [Accessed 11-04-2025]"
+    },
+    {
+      "issue": "9",
+      "key": "R3",
+      "doi-asserted-by": "publisher",
+      "first-page": "1947",
+      "DOI": "10.1093/jamia/ocab102",
+      "article-title": "A decade post-HITECH: critical access hospitals have electronic health records but struggle to keep up with other advanced functions",
+      "volume": "28",
+      "author": "Apathy",
+      "journal-title": "J Am Med Inform Assoc"
+    },
+    {
+      "issue": "2",
+      "key": "R4",
+      "doi-asserted-by": "publisher",
+      "first-page": "60",
+      "DOI": "10.1097/CIN.0000000000000522",
+      "article-title": "Documentation burden and cognitive burden: how much is too much information?",
+      "volume": "37",
+      "author": "Padden",
+      "journal-title": "Comput Inform Nurs"
+    },
+    {
+      "key": "R5",
+      "unstructured": "25x5 Documentation Burden Reduction Toolkit. American Medical Informatics Association. URL: https://brand.amia.org/m/3aaa0f687a601441/original/25x5-toolkit.pdf [Accessed 21-06-2024]"
+    },
+    {
+      "key": "R6",
+      "volume": "2018",
+      "author": "Collins",
+      "journal-title": "AMIA Annu Symp Proc"
+    },
+    {
+      "key": "R7",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.3233/SHTI190415",
+      "article-title": "The burden and burnout in documenting patient care: an integrative literature review",
+      "volume": "264",
+      "author": "Gesner",
+      "journal-title": "Stud Health Technol Inform"
+    },
+    {
+      "key": "R8",
+      "unstructured": "Strategy on reducing regulatory and administrative burden relating to the use of health IT and EHRs. Office of the National Coordinator for Health Information Technology; 2020. URL: https://www.healthit.gov/sites/default/files/page/2020-02/BurdenReport_0.pdf [Accessed 25-06-2024]"
+    },
+    {
+      "issue": "5",
+      "key": "R9",
+      "doi-asserted-by": "publisher",
+      "first-page": "1102",
+      "DOI": "10.1093/jamia/ocv066",
+      "article-title": "Report of the AMIA EHR-2020 Task Force on the status and future direction of EHRs",
+      "volume": "22",
+      "author": "Payne",
+      "journal-title": "J Am Med Inform Assoc"
+    },
+    {
+      "key": "R10",
+      "unstructured": "ANA’s principles for nursing documentation: guidance for registered nurses. American Nurses Association. 2010. URL: https://www.nursingworld.org/globalassets/docs/ana/ethics/principles-of-nursing-documentation.pdf [Accessed 21-06-2024]"
+    },
+    {
+      "issue": "3",
+      "key": "R11",
+      "doi-asserted-by": "publisher",
+      "first-page": "711",
+      "DOI": "10.1055/a-1868-6431",
+      "article-title": "Implementing best practices to redesign workflow and optimize nursing documentation in the electronic health record",
+      "volume": "13",
+      "author": "Lindsay",
+      "journal-title": "Appl Clin Inform"
+    },
+    {
+      "issue": "1",
+      "key": "R12",
+      "doi-asserted-by": "publisher",
+      "first-page": "10",
+      "DOI": "10.1055/a-2203-3787",
+      "article-title": "Interventions to reduce electronic health record-related burnout: a systematic review",
+      "volume": "15",
+      "author": "Kang",
+      "journal-title": "Appl Clin Inform"
+    },
+    {
+      "issue": "2",
+      "key": "R13",
+      "doi-asserted-by": "publisher",
+      "first-page": "e01232",
+      "DOI": "10.1097/CIN.0000000000001232",
+      "article-title": "Frequency and characteristics of flowsheet documentation recorded utilizing documentation efficiency tools",
+      "volume": "43",
+      "author": "Will",
+      "journal-title": "Comput Inform Nurs"
+    },
+    {
+      "key": "R14",
+      "unstructured": "Sengstack PP Adrian B Boyd DL et al. The six domains of burden: a conceptual framework to address the burden of documentation in the electronic health record. American Nursing Informatics Association. URL: https://www.ania.org/assets/documents/position/ehrBurdenPosition.pdf [Accessed 11-04-2025]"
+    },
+    {
+      "issue": "5",
+      "key": "R15",
+      "doi-asserted-by": "publisher",
+      "first-page": "279",
+      "DOI": "10.1097/NND.0000000000000750",
+      "article-title": "Virtual focus groups as an answer to research during a pandemic: implications for nursing professional development",
+      "volume": "38",
+      "author": "Smith",
+      "journal-title": "J Nurses Prof Dev"
+    },
+    {
+      "issue": "6",
+      "key": "R16",
+      "doi-asserted-by": "publisher",
+      "first-page": "411",
+      "DOI": "10.1016/j.outlook.2012.02.001",
+      "article-title": "Focus groups in nursing research: methodological perspectives",
+      "volume": "60",
+      "author": "Jayasekara",
+      "journal-title": "Nurs Outlook"
+    },
+    {
+      "key": "R17",
+      "unstructured": "How is user system time and behavior data measured?Epic Systems. URL: https://galaxy.epic.com/?#Browse/page=1!68!50!100001668,100028978,100028981&from=Galaxy-Redirect [Accessed 11-04-2025]"
+    },
+    {
+      "issue": "3",
+      "key": "R18",
+      "first-page": "402",
+      "volume": "82",
+      "author": "Benner",
+      "journal-title": "Am J Nurs"
+    },
+    {
+      "key": "R19",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.nedt.2021.104770",
+      "article-title": "Using virtual simulation and electronic health records to assess student nurses’ documentation and critical thinking skills",
+      "volume": "99",
+      "author": "Everett-Thomas",
+      "journal-title": "Nurse Educ Today"
+    },
+    {
+      "issue": "6",
+      "key": "R20",
+      "doi-asserted-by": "publisher",
+      "first-page": "543",
+      "DOI": "10.1177/1062860615605176",
+      "article-title": "SQUIRE 2.0 (Standards for QUality Improvement Reporting Excellence): revised publication guidelines from a detailed consensus process",
+      "volume": "30",
+      "author": "Ogrinc",
+      "journal-title": "Am J Med Qual"
+    },
+    {
+      "issue": "2",
+      "key": "R21",
+      "doi-asserted-by": "publisher",
+      "first-page": "90",
+      "DOI": "10.1097/CIN.0000000000000793",
+      "article-title": "A comparison of voice recognition program and traditional keyboard charting for nurse documentation",
+      "volume": "40",
+      "author": "Mayer",
+      "journal-title": "Comput Inform Nurs"
+    },
+    {
+      "issue": "3",
+      "key": "R22",
+      "doi-asserted-by": "publisher",
+      "first-page": "446",
+      "DOI": "10.1055/s-0044-1787007",
+      "article-title": "Toward alleviating clinician documentation burden: a scoping review of burden reduction efforts",
+      "volume": "15",
+      "author": "Sloss",
+      "journal-title": "Appl Clin Inform"
+    },
+    {
+      "key": "R23",
+      "unstructured": "Petrovic K . Reducing the burden: eliminating 168 accreditation requirements is just the start. The Joint Commission. Jan24, 2023. URL: https://web.archive.org/web/20250120003137/https://www.jointcommission.org/resources/news-and-multimedia/blogs/dateline-tjc/2023/01/reducing-the-burden/ [Accessed 11-04-2025]"
+    },
+    {
+      "issue": "4",
+      "key": "R24",
+      "doi-asserted-by": "publisher",
+      "first-page": "164",
+      "DOI": "10.62116/NEC.2023.41.4.164",
+      "article-title": "An organization’s documentation burden reduction initiative: a quality improvement project",
+      "volume": "41",
+      "author": "Donohue-Ryan",
+      "journal-title": "Nurs Econ"
+    },
+    {
+      "issue": "2",
+      "key": "R25",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1093/jamiaopen/ooac025",
+      "article-title": "Department-focused electronic health record thrive training",
+      "volume": "5",
+      "author": "Livingston",
+      "journal-title": "JAMIA Open"
+    },
+    {
+      "issue": "12",
+      "key": "R26",
+      "doi-asserted-by": "publisher",
+      "first-page": "879",
+      "DOI": "10.1097/CIN.0000000000001156",
+      "article-title": "A pilot study toward development of the Digital Literacy, Usability, and Acceptability of Technology Instrument for healthcare",
+      "volume": "42",
+      "author": "Groom",
+      "journal-title": "Comput Inform Nurs"
+    },
+    {
+      "issue": "5",
+      "key": "R27",
+      "doi-asserted-by": "publisher",
+      "first-page": "998",
+      "DOI": "10.1093/jamia/ocaa325",
+      "article-title": "Measurement of clinical documentation burden among physicians and nurses using electronic health records: a scoping review",
+      "volume": "28",
+      "author": "Moy",
+      "journal-title": "J Am Med Inform Assoc"
+    }
+  ],
+  "container-title": [
+    "JMIR Nursing"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://nursing.jmir.org/2025/1/e69651",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        6,
+        30
+      ]
+    ],
+    "date-time": "2026-06-30T17:57:40Z",
+    "timestamp": 1782842260000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://nursing.jmir.org/2025/1/e69651"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        4,
+        28
+      ]
+    ]
+  },
+  "references-count": 27,
+  "URL": "https://doi.org/10.2196/69651",
+  "relation": {},
+  "ISSN": [
+    "2562-7600"
+  ],
+  "issn-type": [
+    {
+      "value": "2562-7600",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        4,
+        28
+      ]
+    ]
+  },
+  "article-number": "v8i12e69651"
+}

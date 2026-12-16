@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> โทรศัพท์ Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> โทรศัพท์ Apple"
+   },
+   "button_feedback": {
+      "message": "เพิ่มคะแนน"
+   },
+   "button_message": {
+      "message": "ส่งข้อความถึงเรา"
+   },
+   "close": {
+      "message": "ปิด"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> คอมพิวเตอร์"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "ชื่ออุปกรณ์"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, ฯลฯ."
+   },
+   "contact_title": {
+      "message": "อุปกรณ์ที่คุณค้นหาไม่อยู่ในรายการหรือไม่? บอกเรา!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "เปิดใช้งานมุมมองมือถือในแท็บนี้"
+   },
+   "copied": {
+      "message": "คัดลอกแล้ว"
+   },
+   "custom_device_add": {
+      "message": "เพิ่มอุปกรณ์ที่กำหนดเอง"
+   },
+   "custom_device_dpr": {
+      "message": "อัตราส่วนพิกเซลของอุปกรณ์"
+   },
+   "custom_device_error_name": {
+      "message": "ชื่ออุปกรณ์เป็นสิ่งจำเป็น."
+   },
+   "custom_device_error_os": {
+      "message": "ระบบปฏิบัติการเป็นสิ่งจำเป็น."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent เป็นสิ่งจำเป็น."
+   },
+   "custom_device_error_viewport": {
+      "message": "ความกว้างและความสูงของ viewport ต้องอยู่ระหว่าง 10 ถึง 4096."
+   },
+   "custom_device_height": {
+      "message": "ความสูงของ viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "การตั้งค่าน้อยลง"
+   },
+   "custom_device_more": {
+      "message": "การตั้งค่าเพิ่มเติม"
+   },
+   "custom_device_name": {
+      "message": "ชื่ออุปกรณ์"
+   },
+   "custom_device_network": {
+      "message": "เครือข่าย"
+   },
+   "custom_device_os_name": {
+      "message": "ระบบปฏิบัติการ"
+   },
+   "custom_device_os_version": {
+      "message": "เวอร์ชัน OS"
+   },
+   "custom_device_submit": {
+      "message": "เพิ่ม"
+   },
+   "custom_device_title": {
+      "message": "เพิ่มอุปกรณ์ที่กำหนดเอง"
+   },
+   "custom_device_ua": {
+      "message": "สตริง user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "User agent ที่กำหนดเอง"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "ความกว้างของ viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "ไม่สามารถโหลดภาพจำลองของอุปกรณ์ได้ อาจเกิดจากตัวบล็อกโฆษณาหรือจากนโยบายความปลอดภัยของบริษัทของคุณ ตัวจำลองยังคงใช้งานได้เต็มที่ เพียงแต่ภาพจำลองไม่ได้แสดงผล"
+   },
+   "device_mockup_blocked_title": {
+      "message": "Mockup ของอุปกรณ์ไม่พร้อมใช้งาน"
+   },
+   "device_variant_folded": {
+      "message": "พับ"
+   },
+   "device_variant_unfolded": {
+      "message": "กางออก"
+   },
+   "dimensions": {
+      "message": "ขนาด"
+   },
+   "error": {
+      "message": "ข้อผิดพลาด"
+   },
+   "error_contact": {
+      "message": "{กรุณาติดต่อเรา} หากปัญหายังคงอยู่."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - ส่วนขยาย Chrome ฟรีสำหรับทดสอบและดูตัวอย่างเว็บไซต์ของคุณบนอุปกรณ์กว่า 100 เครื่อง"
+   },
+   "extName": {
+      "message": "โปรแกรมจำลองโทรศัพท์มือถือ - ทดสอบเว็บไซต์ที่ตอบสนอง"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "ไม่ตอบ"
+   },
+   "feedback_company_type": {
+      "message": "ประเภทบริษัทของคุณคืออะไร?"
+   },
+   "feedback_company_type_agency": {
+      "message": "ธุรกิจขนาดเล็ก (10-49 พนักงาน)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "อิสระ"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "ธุรกิจขนาดใหญ่มาก / กลุ่ม (5000+ พนักงาน)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "ธุรกิจขนาดเล็ก (1-9 พนักงาน)"
+   },
+   "feedback_company_type_pme": {
+      "message": "ธุรกิจขนาดใหญ่ (250-4999 พนักงาน)"
+   },
+   "feedback_company_type_startup": {
+      "message": "ธุรกิจขนาดกลาง (50-249 พนักงาน)"
+   },
+   "feedback_error_required": {
+      "message": "ทุกช่องว่างเปล่า 🤔"
+   },
+   "feedback_frequency": {
+      "message": "คุณใช้โปรแกรมเสริมนี้บ่อยแค่ไหน?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "เป็นครั้งคราว"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "หลายครั้งต่อสัปดาห์"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "ทุกวัน"
+   },
+   "feedback_frequency_rare": {
+      "message": "หายาก"
+   },
+   "feedback_improvements": {
+      "message": "คุณต้องการเห็นการปรับปรุงอะไรบ้าง?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "ไอเดีย ความขัดข้อง การขาดแคลน..."
+   },
+   "feedback_profession": {
+      "message": "แผนกอาชีพของคุณคืออะไร?"
+   },
+   "feedback_profession_designer": {
+      "message": "การออกแบบ"
+   },
+   "feedback_profession_developer": {
+      "message": "การพัฒนา"
+   },
+   "feedback_profession_marketing": {
+      "message": "การตลาด"
+   },
+   "feedback_profession_other": {
+      "message": "อื่น ๆ"
+   },
+   "feedback_profession_product": {
+      "message": "การจัดการผลิตภัณฑ์"
+   },
+   "feedback_profession_qa": {
+      "message": "การทดสอบ / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "การขาย"
+   },
+   "feedback_submit": {
+      "message": "ส่ง"
+   },
+   "feedback_submitted": {
+      "message": "ขอบคุณมากสำหรับความคิดเห็นของคุณ 🤗"
+   },
+   "feedback_title": {
+      "message": "ช่วยให้เราทำให้ Mobile FIRST มีประโยชน์มากขึ้นสำหรับคุณ 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "ทดสอบเว็บไซต์ของฉัน ทำการสาธิตลูกค้า..."
+   },
+   "feedback_use_cases": {
+      "message": "ทำไมคุณถึงใช้ Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "รับเวอร์ชัน PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "อัปเดตล่าสุด"
+   },
+   "link": {
+      "message": "ลิงก์"
+   },
+   "logout_modale_button": {
+      "message": "เข้าสู่ระบบ"
+   },
+   "logout_modale_message": {
+      "message": "อุปกรณ์นี้ไม่ใช่อุปกรณ์ที่ได้รับอนุญาตอีกต่อไป หากคุณได้ลบการเข้าถึงนี้ด้วยตนเอง จำเป็นต้องเข้าสู่ระบบใหม่อีกครั้ง"
+   },
+   "logout_modale_message2": {
+      "message": "เพื่อความปลอดภัย คุณได้ออกจากระบบบัญชีของคุณโดยอัตโนมัติ แต่คุณสามารถเข้าสู่ระบบอีกครั้งได้โดยคลิกที่ปุ่มด้านล่าง"
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ คุณต้องการแชร์การสมัครสมาชิกของคุณหรือไม่? เพื่ออนุญาตให้ผู้อื่นใช้งาน เพียงเพิ่มพวกเขาจากส่วน \"ผู้ใช้\" ในบัญชีของคุณ"
+   },
+   "logout_modale_title": {
+      "message": "คุณได้ออกจากระบบอัตโนมัติบนอุปกรณ์นี้"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "อุปกรณ์ที่มองเห็นได้ในแท็บ"
+   },
+   "menu_add_window": {
+      "message": "เพิ่มหน้าต่าง"
+   },
+   "menu_change_device": {
+      "message": "เปลี่ยนอุปกรณ์หรือเปรียบเทียบ"
+   },
+   "menu_close_alone": {
+      "message": "ปิดโปรแกรมจำลอง"
+   },
+   "menu_close_window": {
+      "message": "ปิดหน้าต่างนี้"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> อุปกรณ์ที่คุณค้นหาไม่อยู่ในรายการหรือไม่? บอกเรา!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;อุปกรณ์ที่กำหนดเองของฉัน"
+   },
+   "menu_custom_devices_banner": {
+      "message": "เพิ่มอุปกรณ์ที่กำหนดเองของคุณ!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "ปิดโหมดเปรียบเทียบ"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "เปิดโหมดเปรียบเทียบ"
+   },
+   "menu_extensions": {
+      "message": "ค้นพบส่วนขยาย Chrome อื่น ๆ ของเรา"
+   },
+   "menu_faq_all": {
+      "message": "ดูคำถามที่พบบ่อยทั้งหมด"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "จะตรวจจับได้อย่างไรว่ามีการแสดงไซต์ของฉันในตัวจำลอง?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "จะเปิดใช้งานโปรแกรมจำลองในโหมดไม่ระบุตัวตนได้อย่างไร?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "จะใส่รูปภาพในกรอบอุปกรณ์ได้อย่างไร?"
+   },
+   "menu_faq_scroll": {
+      "message": "ไม่สามารถเลื่อนในโปรแกรมจำลอง"
+   },
+   "menu_faq_shortcut": {
+      "message": "จะตั้งค่าทางลัดแป้นพิมพ์ได้อย่างไร?"
+   },
+   "menu_faq_subscription": {
+      "message": "ทำไมการสมัครสมาชิกของฉันไม่ทำงาน?"
+   },
+   "menu_faq_title": {
+      "message": "คำถามที่พบบ่อย"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> รายการโปรด"
+   },
+   "menu_filter_brand": {
+      "message": "ยี่ห้อ"
+   },
+   "menu_filter_clear": {
+      "message": "ล้าง"
+   },
+   "menu_filter_no_result": {
+      "message": "ไม่มีอุปกรณ์ที่ตรงกับตัวกรองเหล่านี้"
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "รีเซ็ต"
+   },
+   "menu_filter_screen": {
+      "message": "หน้าจอ"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "คอมพิวเตอร์"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "มือถือ"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "แท็บเล็ต"
+   },
+   "menu_filter_selected": {
+      "message": "เลือก $1 รายการ"
+   },
+   "menu_filter_year": {
+      "message": "ปี"
+   },
+   "menu_info_device": {
+      "message": "คุณสมบัติและภาพจำลองของอุปกรณ์นี้"
+   },
+   "menu_info_device_features": {
+      "message": "คุณสมบัติ (ความละเอียด viewport ฯลฯ)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Mockup ฟรีใน PNG โปร่งใส"
+   },
+   "menu_real_simulation_off": {
+      "message": "กลับไปที่การจำลองในเครื่อง"
+   },
+   "menu_real_simulation_on": {
+      "message": "เริ่มบนอุปกรณ์จริง"
+   },
+   "menu_report": {
+      "message": "รายงานข้อบกพร่อง"
+   },
+   "menu_rotate": {
+      "message": "เปลี่ยนการวางแนว"
+   },
+   "menu_screencast": {
+      "message": "บันทึกวิดีโอหน้าจอ"
+   },
+   "menu_screenshot": {
+      "message": "จับภาพหน้าจอ"
+   },
+   "menu_search_placeholder": {
+      "message": "ชื่อ, ความละเอียด, OS…"
+   },
+   "menu_search_title": {
+      "message": "ค้นหา"
+   },
+   "menu_send_improvement": {
+      "message": "เสนอการปรับปรุง"
+   },
+   "menu_send_message": {
+      "message": "ศูนย์ช่วยเหลือ"
+   },
+   "menu_settings": {
+      "message": "การตั้งค่า"
+   },
+   "menu_share": {
+      "message": "แชร์ให้เพื่อนร่วมงาน เพื่อน,..."
+   },
+   "menu_vote_feature": {
+      "message": "โหวตสำหรับฟีเจอร์ที่คุณต้องการ"
+   },
+   "menu_zoom": {
+      "message": "ซูมในอุปกรณ์"
+   },
+   "modale_bug_contact": {
+      "message": "คุณพบข้อบกพร่องหรือมีแนวคิดในการปรับปรุงหรือไม่? {ติดต่อเรา}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "การตั้งค่าเพิ่มเติม"
+   },
+   "new_comparison_feature_h1": {
+      "message": "ค้นพบคุณสมบัติการเปรียบเทียบอุปกรณ์หลายเครื่องใหม่ได้แล้ววันนี้!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "เปรียบเทียบการแสดงผลของอุปกรณ์หลายเครื่องพร้อมกันในหน้าต่างเดียวกัน เลื่อน คลิก แป้นพิมพ์ซิงโครไนซ์."
+   },
+   "new_video_feature_h1": {
+      "message": "ค้นพบฟีเจอร์การจับภาพวิดีโอใหม่!"
+   },
+   "new_video_feature_h2": {
+      "message": "บันทึกด้วยคุณภาพที่ดีขึ้น พร้อมตัวเลือกใหม่และพื้นหลังโปร่งใส"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>อัปเดต v4.14.5\u003C/strong>เพิ่มความละเอียดและคุณภาพของภาพหน้าจออย่างมีนัยสำคัญ \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>อัปเดต v4.15.0\u003C/strong>เปิดใช้งาน \u003Cstrong>การเลื่อนด้วยการสัมผัส\u003C/strong> สำหรับสมาร์ทโฟนและแท็บเล็ต \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>อัปเดต v4.15.0\u003C/strong>เปิดใช้งาน \u003Cstrong>การเลื่อนด้วยการสัมผัส\u003C/strong> สำหรับสมาร์ทโฟนและแท็บเล็ต."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>อัปเดต v4.15.5\u003C/strong>\u003Cul>\u003Cli>แก้ไขเกี่ยวกับการจับภาพหน้าจอเต็มหน้าบน \u003Cstrong>ไฟล์ท้องถิ่น\u003C/strong>.\u003C/li>\u003Cli>แก้ไขเกี่ยวกับหน่วย vh, dhv, lvh, svh บน \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>อัปเดต v4.16.0\u003C/strong>เพิ่มความสามารถในการสร้างอุปกรณ์ที่กำหนดเอง \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>อัปเดต v4.17.0\u003C/strong>เพิ่มฟีเจอร์การเปรียบเทียบอุปกรณ์หลายเครื่องพร้อมกัน! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>ยินดีต้อนรับสู่ Mobile FIRST 👋\u003C/strong>จำลองโทรศัพท์ แท็บเล็ต และคอมพิวเตอร์ด้วยคลิกเดียวเพื่อทดสอบและดูเว็บไซต์ของคุณได้อย่างง่ายดาย.\u003Cbr>\u003Cbr>\u003Cstrong>เมนูอยู่ทางขวา ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "ไม่บังคับ"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "ติดตั้ง"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "ส่วนขยายนี้ช่วยให้คุณจับสีใด ๆ บนหน้าจอได้."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Color picker"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "ระบุฟอนต์ที่ใช้บนข้อความใด ๆ ของหน้าเว็บด้วยคลิกเดียว."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font finder"
+   },
+   "other_extensions_h1": {
+      "message": "ค้นพบส่วนขยายฟรีใหม่ล่าสุดของเรา"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> พิเศษ"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "เปิดใช้งานตัวเลือก"
+   },
+   "popup_activate_local_files_info": {
+      "message": "โปรแกรมจำลองนี้ไม่สามารถเปิดใช้งานโดยค่าเริ่มต้นบนไฟล์ท้องถิ่น (file:///) แต่คุณสามารถเปิดใช้งานตัวเลือกนี้ด้วยตนเองในการตั้งค่า Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "ตัวจำลองนี้ไม่สามารถเปิดใช้งานได้โดยค่าเริ่มต้นบนไฟล์ท้องถิ่น (file:///) แต่คุณสามารถอนุญาตการเข้าถึงไฟล์ท้องถิ่นในการตั้งค่าส่วนขยายบน Firefox ได้"
+   },
+   "popup_site_incompatible": {
+      "message": "โปรแกรมจำลองไม่สามารถเปิดใช้งานบนหน้านี้ซึ่งเป็นหน้าเนทีฟของเบราว์เซอร์ของคุณ ลองในแท็บอื่นหรือเรียกดูเว็บไซต์แล้วลองใหม่."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "การตั้งค่าวิดีโอทั้งหมด"
+   },
+   "pro_modale_avantage_2": {
+      "message": "การเปรียบเทียบหลายอุปกรณ์"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "เรียกเก็บเงินรายปี"
+   },
+   "pro_modale_button": {
+      "message": "ฉันสมัครสมาชิก"
+   },
+   "pro_modale_from": {
+      "message": "เริ่มต้นที่"
+   },
+   "pro_modale_h1": {
+      "message": "เป็น PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "ลบโฆษณา"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "แปลงภาพวิดีโอของคุณเป็นรูปแบบ GIF และ MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "จำลองอุปกรณ์ทั้งหมด"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "แก้ไขภาพหน้าจอของคุณ"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "เปรียบเทียบอุปกรณ์มากกว่าสองเครื่องพร้อมกัน"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "ทดสอบเว็บไซต์ของคุณบนอุปกรณ์จริงจากคลาวด์"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "ปลดล็อกการตั้งค่าการบันทึกวิดีโอทั้งหมด"
+   },
+   "pro_modale_h1_settings": {
+      "message": "ปลดล็อกการตั้งค่าทั้งหมด"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "บันทึกวิดีโอได้ไม่จำกัด"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "ถ่ายภาพหน้าจอได้ไม่จำกัด"
+   },
+   "pro_modale_h2": {
+      "message": "เป็น PRO และมีส่วนร่วมในการพัฒนาโปรแกรมเสริมนี้โดยสนับสนุนนักพัฒนา."
+   },
+   "pro_modale_link_1": {
+      "message": "หรือ"
+   },
+   "pro_modale_link_2": {
+      "message": "ฉันเข้าสู่ระบบ"
+   },
+   "pro_modale_link_3": {
+      "message": "ในบัญชีสมาชิกของฉัน"
+   },
+   "pro_modale_recurring_month": {
+      "message": "เดือน"
+   },
+   "pro_modale_savings": {
+      "message": "ประหยัด"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "รายปี"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "รายเดือน"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "หลังจาก 7 วันทดลองใช้ฟรีของคุณ"
+   },
+   "pro_modale_trial_button": {
+      "message": "เริ่มการทดลองใช้ฟรี 7 วันของฉัน"
+   },
+   "pro_modale_trial_h1": {
+      "message": "ลองใช้เวอร์ชัน PRO ฟรี 7 วัน"
+   },
+   "pro_modale_trial_note": {
+      "message": "ไม่มีค่าใช้จ่ายวันนี้ · ไม่มีข้อผูกมัด ยกเลิกได้ทุกเมื่อ"
+   },
+   "pro_modale_trial_then": {
+      "message": "จากนั้น"
+   },
+   "pro_modale_trial_today": {
+      "message": "วันนี้"
+   },
+   "real_simulation_baseline": {
+      "message": "ออกแบบบนเครื่องจำลอง เสร็จสิ้นบน Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "เพิ่มบัตร"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "การยืนยันการชำระเงินไม่สำเร็จ ไม่มีจำนวนเงินที่ถูกหัก."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "ยกเลิก"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "การชำระเงินถูกยกเลิก ไม่มีจำนวนเงินที่ถูกหัก."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "บัตรธนาคาร"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "แก้ไข"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "ปิด"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "การซื้อนาทีไม่สามารถใช้ได้ในสกุลเงินของบัญชีของคุณ ติดต่อเรา."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "การชำระเงินถูกปฏิเสธโดยธนาคารของคุณ ไม่มีจำนวนเงินที่ถูกหัก."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "การชำระเงินถูกปฏิเสธโดย PayPal ไม่มีการหักเงินใด ๆ"
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "ไม่สามารถทำการชำระเงินได้ ลองใหม่อีกครั้งในภายหลัง."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "มีการชำระเงินที่กำลังรอการยืนยันอยู่แล้ว ทำให้เสร็จสิ้นหรือรอสักครู่."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "ดูใบแจ้งหนี้"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "มีการออกใบแจ้งหนี้สำหรับการซื้อแต่ละครั้ง."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "ไม่มีบัตรที่บันทึกไว้ในบัญชีของคุณ."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "การซื้อนาทีสงวนไว้สำหรับการสมัครสมาชิกที่ใช้งานอยู่."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "จ่าย $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "ชำระเงิน $1 ด้วย PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "วิธีการชำระเงิน"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "การชำระเงินของคุณกำลังดำเนินการ: นาทีจะถูกเพิ่มเมื่อได้รับการยืนยัน."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "ลองใหม่"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "ธนาคารของคุณอาจขอให้คุณยืนยันการชำระเงินในแท็บใหม่."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "ยอดรวมย่อย (ไม่รวมภาษี)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 นาทีถูกเพิ่มไปยังบัญชีของคุณ."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "ภาษี ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "นาทีในบัญชีของคุณถูกจัดการโดยผู้ดูแล ติดต่อเขาเพื่อเติมเงิน:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "นาทีในบัญชีของคุณถูกจัดการโดยผู้ดูแล ติดต่อเขาเพื่อเติมเงิน."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "ซื้อ $1 นาที"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "ยอดรวม (รวมภาษี)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 ต่อนาที"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "แก้ไขบัตรชำระเงินของฉัน"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "ไม่มีการสมัครสมาชิก ใช้ได้ $1 เดือน"
+   },
+   "real_simulation_contact": {
+      "message": "ติดต่อ"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "ติดต่อผู้ดูแลทีมของคุณเพื่อรับนาทีเพิ่มเติม."
+   },
+   "real_simulation_contact_us": {
+      "message": "ติดต่อเรา"
+   },
+   "real_simulation_continue_tests": {
+      "message": "ดำเนินการทดสอบต่อ"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Compatible Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "อุปกรณ์นี้ไม่สามารถใช้งานได้ในการจำลองจริง."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "ดูอุปกรณ์ที่รองรับ"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 อุปกรณ์จากตัวจำลองสามารถเปิดใช้งานในการจำลองจริง. อื่นๆ ยังคงสามารถใช้งานได้ในการจำลองท้องถิ่น."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "อุปกรณ์ที่รองรับ"
+   },
+   "real_simulation_disabled": {
+      "message": "การจำลองบนอุปกรณ์จริงถูกปิดใช้งานชั่วคราว เรากำลังทำงานเพื่อคืนค่าให้เร็วที่สุด โปรดลองอีกครั้งในภายหลัง"
+   },
+   "real_simulation_error": {
+      "message": "ไม่สามารถติดต่ออุปกรณ์จริงได้ ตรวจสอบการเชื่อมต่อของคุณและลองอีกครั้ง"
+   },
+   "real_simulation_geolocation": {
+      "message": "ตำแหน่ง"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "เซสชันบนอุปกรณ์จริงถูกหยุดหลังจากไม่มีการใช้งาน $1."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "หยุดอัตโนมัติหลังจากไม่มีการใช้งาน"
+   },
+   "real_simulation_language": {
+      "message": "ภาษา"
+   },
+   "real_simulation_learn_more": {
+      "message": "เรียนรู้เพิ่มเติม"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "แผนการชำระเงินเก่าของคุณไม่รวมการจำลองบนอุปกรณ์จริง. เพื่อใช้ประโยชน์จากคุณสมบัตินี้ โปรดเปลี่ยนไปใช้แผนใหม่ของเรา."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "เปลี่ยนไปใช้แผนใหม่"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "อัปเกรดการสมัครของฉัน"
+   },
+   "real_simulation_local_help": {
+      "message": "วิธีสร้างอุโมงค์?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "กรุณาใส่ที่อยู่สาธารณะ ไม่ใช่ที่อยู่ในเครื่อง"
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "ไซต์นี้ทำงานบนเซิร์ฟเวอร์ท้องถิ่น: เมื่อเริ่มต้น คุณจะได้รับการเชิญให้เปิดเผยบนอินเทอร์เน็ตผ่านทางอุโมงค์ (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "เริ่มผ่านอุโมงค์นี้"
+   },
+   "real_simulation_local_text": {
+      "message": "เปิดเผยด้วยอุโมงค์ เช่น ด้วยคำสั่งด้านล่าง จากนั้นวางที่อยู่สาธารณะที่ได้รับ"
+   },
+   "real_simulation_local_title": {
+      "message": "เว็บไซต์นี้ทำงานบนเซิร์ฟเวอร์ในเครื่อง ซึ่งอุปกรณ์จริงไม่สามารถเข้าถึงได้"
+   },
+   "real_simulation_local_url": {
+      "message": "การจำลองจริงต้องการหน้าเว็บใน http(s). ไม่ทำงานบนไฟล์ท้องถิ่น."
+   },
+   "real_simulation_location_apply": {
+      "message": "ใช้ตำแหน่ง"
+   },
+   "real_simulation_location_cancel": {
+      "message": "ยกเลิก"
+   },
+   "real_simulation_location_change": {
+      "message": "เปลี่ยนตำแหน่ง GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "ไปยังพิกัด"
+   },
+   "real_simulation_location_custom": {
+      "message": "ตำแหน่งที่กำหนดเอง"
+   },
+   "real_simulation_location_default": {
+      "message": "ปารีส"
+   },
+   "real_simulation_location_hint": {
+      "message": "คลิกหรือเลื่อนหมุด"
+   },
+   "real_simulation_location_latitude": {
+      "message": "ละติจูด"
+   },
+   "real_simulation_location_longitude": {
+      "message": "ลองจิจูด"
+   },
+   "real_simulation_location_no_result": {
+      "message": "ไม่พบสถานที่."
+   },
+   "real_simulation_location_recenter": {
+      "message": "จัดกึ่งกลางที่จุด"
+   },
+   "real_simulation_location_recents": {
+      "message": "ล่าสุด"
+   },
+   "real_simulation_location_resolving": {
+      "message": "กำลังระบุตำแหน่ง…"
+   },
+   "real_simulation_location_results": {
+      "message": "ผลลัพธ์"
+   },
+   "real_simulation_location_search": {
+      "message": "ที่อยู่ เมือง หรือพิกัด"
+   },
+   "real_simulation_location_search_error": {
+      "message": "การค้นหาไม่สามารถใช้งานได้ในขณะนี้ คุณสามารถวางหมุดบนแผนที่."
+   },
+   "real_simulation_location_selected": {
+      "message": "จุดที่เลือก"
+   },
+   "real_simulation_location_title": {
+      "message": "ตำแหน่ง GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "ซูมเข้า"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "ซูมออก"
+   },
+   "real_simulation_login_required": {
+      "message": "เข้าสู่ระบบบัญชี Mobile FIRST ของคุณเพื่อเริ่มเว็บไซต์ของคุณบนอุปกรณ์จริง"
+   },
+   "real_simulation_max_duration": {
+      "message": "เซสชันบนอุปกรณ์จริงถึงระยะเวลาสูงสุดแล้ว เริ่มใหม่เพื่อดำเนินการทดสอบต่อ"
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 นาที Live Device / เดือน"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "รวมตั้งแต่ Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ คุณสมบัติ PRO ทั้งหมด"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(อุปกรณ์, การตั้งค่า,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "ดูรายการ"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "จาก iPhone ล่าสุดถึง Android ที่แพร่หลายที่สุด."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 อุปกรณ์พร้อมในไม่กี่วินาที."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "ฟอร์มเนทีฟ คีย์บอร์ดระบบ และตำแหน่ง GPS ที่กำหนดเอง."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "คุณสมบัติทั้งหมดของระบบปฏิบัติการมือถือจริง"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit และ Chrome Android ดั้งเดิม เพื่อระบุปัญหาการแสดงผลที่เล็กที่สุด."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "เครื่องมือการเรนเดอร์ที่แท้จริง."
+   },
+   "real_simulation_modale_from": {
+      "message": "เริ่มต้นที่"
+   },
+   "real_simulation_modale_h1": {
+      "message": "ออกแบบบนเครื่องจำลอง เสร็จสิ้นในสภาพการใช้งานจริง"
+   },
+   "real_simulation_modale_h2": {
+      "message": "เครื่องมือจำลองยังคงเป็นเครื่องมือที่เหมาะสำหรับการออกแบบและทำซ้ำอย่างรวดเร็วในทุกขนาดหน้าจอ\u003Cbr>เมื่อถึงเวลาตรวจสอบ Live device สามารถเข้ามาแทนที่ด้วยอุปกรณ์ iOS หรือ Android ที่โฮสต์ในคลาวด์และควบคุมโดยตรงจากแท็บของคุณ."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "สด"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "เข้าสู่ระบบ"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "สมัครสมาชิกแล้ว?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "ดูแผนอื่นๆ"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ เดือน"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 นาที\u003C/strong> / เดือน รวมอยู่ในแผนของคุณ \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "ดูแผน"
+   },
+   "real_simulation_more_minutes": {
+      "message": "ต้องการนาทีเพิ่มเติม?"
+   },
+   "real_simulation_or": {
+      "message": "หรือ"
+   },
+   "real_simulation_os_version": {
+      "message": "เวอร์ชัน $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "อัปเดตการชำระเงิน"
+   },
+   "real_simulation_past_due_note": {
+      "message": "การชำระเงินครั้งล่าสุดสำหรับการสมัครสมาชิกของคุณล้มเหลว อัปเดตวิธีการชำระเงินของคุณเพื่อรับนาทีการจำลองบนอุปกรณ์จริงกลับคืน"
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "การชำระเงินครั้งล่าสุดสำหรับการสมัครสมาชิกทีมของคุณล้มเหลว นาทีการจำลองบนอุปกรณ์จริงของคุณจะกลับคืนเมื่อผู้ดูแลระบบของทีมได้ดำเนินการแก้ไขแล้ว"
+   },
+   "real_simulation_past_due_title": {
+      "message": "การชำระเงินที่รอดำเนินการ"
+   },
+   "real_simulation_pro_only": {
+      "message": "การจำลองบนอุปกรณ์จริงสงวนไว้สำหรับแผนการชำระเงินของเรา."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "คุณได้ใช้ $1 นาทีที่มีอยู่แล้ว"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "คุณใช้เวลาทั้งหมดบนอุปกรณ์จริงสำหรับเดือนนี้แล้ว การจำลองในเครื่องยังคงใช้งานได้"
+   },
+   "real_simulation_quota_reset": {
+      "message": "การรีเซ็ตขีดจำกัดการใช้งานในวันที่ \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "เหลือ $1 นาทีในเดือนนี้"
+   },
+   "real_simulation_retry": {
+      "message": "ลองอีกครั้ง"
+   },
+   "real_simulation_session_ended": {
+      "message": "เซสชันบนอุปกรณ์จริงสิ้นสุดลงหลังจากไม่มีการใช้งาน"
+   },
+   "real_simulation_session_revoked": {
+      "message": "เซสชันบนอุปกรณ์จริงถูกยกเลิกเนื่องจากเปิดอยู่ในหลายที่พร้อมกัน"
+   },
+   "real_simulation_start": {
+      "message": "เริ่มตัวจำลองคลาวด์"
+   },
+   "real_simulation_starting": {
+      "message": "กำลังเชื่อมต่อกับอุปกรณ์จริง…"
+   },
+   "real_simulation_title": {
+      "message": "การจำลอง Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "การจำลองบนอุปกรณ์จริงไม่สามารถใช้ได้ในช่วงทดลองใช้. นาทีของคุณจะสามารถเข้าถึงได้ตั้งแต่เริ่มต้นการสมัครของคุณ."
+   },
+   "real_simulation_trial_title": {
+      "message": "ไม่รวมในช่วงทดลองใช้"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "คัดลอก"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "เอกสาร Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "ฉันเข้าใจแล้ว"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "ดาวน์โหลด"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Quick Tunnels ของ Cloudflare ไม่ต้องการการลงทะเบียน ที่อยู่จะเปลี่ยนทุกครั้งที่เปิดและสงวนไว้สำหรับการทดสอบ ไม่ใช่การผลิต"
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "ฟรีและไม่ต้องมีบัญชี"
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "คำสั่งสำหรับ Debian / Ubuntu (x86_64) การแจกจ่ายอื่น ๆ:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "อุปกรณ์จริงทำงานในคลาวด์: มันไม่เห็นเครื่องของคุณ อุโมงค์จะให้ที่อยู่สาธารณะชั่วคราวแก่เซิร์ฟเวอร์ในเครื่องของคุณในระหว่างการทดสอบ"
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "ทดสอบเว็บไซต์ในเครื่องบนอุปกรณ์จริง"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "หากหน้าถูกบล็อก อนุญาตที่อยู่ของอุโมงค์"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "เซิร์ฟเวอร์การพัฒนาไม่ยอมรับชื่อโฮสต์ที่ไม่รู้จัก ด้วย Vite ให้เพิ่มใน vite.config; ด้วย webpack-dev-server ใช้ allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "ติดตั้ง cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "คัดลอกที่อยู่ของอุโมงค์ในเทอร์มินัล"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "หลังจากไม่กี่วินาที กรอบ \"\u003Cem>Your quick Tunnel has been created!\u003C/em>\" จะปรากฏขึ้น คัดลอกที่อยู่ที่มีในนั้นใน \u003Cstrong>https://…trycloudflare.com\u003C/strong> และวางลงในช่องของอุปกรณ์"
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "เปิดอุโมงค์ไปยังเซิร์ฟเวอร์ในเครื่องของคุณ"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "ที่อยู่อาจใช้เวลาถึงหนึ่งนาทีในการตอบสนองหลังจากสร้าง: หากอุปกรณ์แสดงข้อผิดพลาด โปรดรอแล้วลองอีกครั้ง"
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "บรรทัด \u003Ccode>INF\u003C/code> จำนวนมากรอบ ๆ เป็นเรื่องปกติ: เป็นข้อมูลทางเทคนิค คุณสามารถละเว้นได้"
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "ปล่อยให้เทอร์มินัลเปิดอยู่ในระหว่างการทดสอบของคุณ: อุโมงค์จะหยุดเมื่อคุณปิดหรือกด \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code> ที่อยู่ใหม่จะถูกสร้างขึ้นทุกครั้งที่เปิด"
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "อัปเกรดแผน"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 ต่อนาทีแทนที่จะเป็น $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /เดือน"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 นาที/เดือน"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "นาทีต่ออายุทุกเดือน"
+   },
+   "real_simulation_usage": {
+      "message": "การใช้งาน"
+   },
+   "real_simulation_usage_detail": {
+      "message": "คุณได้ใช้ $1 นาทีจาก $2 นาทีของแผน $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "ไม่สามารถดึงข้อมูลการใช้งานของคุณ."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "คุณจะให้คะแนนโปรแกรมเสริมนี้อย่างไร?"
+   },
+   "review_note_feedback": {
+      "message": "ขอบคุณสำหรับความคิดเห็นของคุณ อย่าลังเลที่จะส่งข้อความถึงเราเพื่อให้เราสามารถปรับปรุงโปรแกรมเสริมนี้."
+   },
+   "review_note_store": {
+      "message": "ขอบคุณสำหรับความคิดเห็นของคุณ อย่าลังเลที่จะเพิ่มคะแนนในหน้าส่วนขยาย ฉันจะขอบคุณมาก 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "การอนุญาตเข้าถึงกล้องถูกปฏิเสธ."
+   },
+   "screencast_camera_resize": {
+      "message": "ลากเพื่อปรับขนาด"
+   },
+   "screencast_error": {
+      "message": "เกิดข้อผิดพลาดระหว่างการบันทึก {คลิกที่นี่} สำหรับวิธีแก้ปัญหา."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "เวอร์ชัน Chrome ของคุณเก่าเกินไปสำหรับฟีเจอร์นี้ กรุณาอัปเดต Chrome เป็นเวอร์ชันที่สูงกว่า 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "โปรดแชร์หน้าต่างปัจจุบัน (ไม่ใช่ทั้งหน้าจอ) เพื่อให้การบันทึกถูกจัดกรอบอย่างถูกต้อง"
+   },
+   "screencast_menu_daily_limit": {
+      "message": "คุณถึงขีดจำกัด {n} วิดีโอต่อวันแล้ว"
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "การอนุญาตเข้าถึงไมโครโฟนถูกปฏิเสธ."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "การบันทึกวิดีโอถูกจำกัดไว้ที่ 5 นาทีในเวอร์ชันฟรี."
+   },
+   "screencast_modale_converting": {
+      "message": "กำลังแปลง… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "เข้ากันได้ทุกที่ แต่คุณภาพต่ำกว่า (พร้อมความโปร่งใสหากเปิดใช้งานตัวเลือก)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "ความเข้ากันได้ที่ดีกับ PowerPoint แต่ไม่มีความโปร่งใส"
+   },
+   "screencast_modale_download_webm": {
+      "message": "ดาวน์โหลดในรูปแบบเริ่มต้น WEBM (พร้อมความโปร่งใสหากเปิดใช้งานตัวเลือก)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "ระยะเวลาสูงสุดของ GIF คือ 60 วินาที เกินกว่านั้นไฟล์จะมีขนาดใหญ่เกินไป."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "เคล็ดลับ: เพื่อแปลงเป็น MP4 ได้เร็วขึ้นมาก ให้ปิดตัวเลือก \"พื้นหลังโปร่งใส\" ก่อนบันทึก"
+   },
+   "screencast_modale_resolution": {
+      "message": "ความละเอียด"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "กำหนดเอง (ความกว้างเป็นพิกเซล)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "ดั้งเดิม"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "วิดีโอนี้ใหญ่เกินไปที่จะแชร์ได้ (สูงสุด 200 MB)"
+   },
+   "screencast_modale_share_help": {
+      "message": "สร้างลิงก์ไปยังวิดีโอนี้สำหรับลูกค้าหรือทีมของคุณ"
+   },
+   "screencast_modale_share_login": {
+      "message": "สร้างลิงก์ไปยังวิดีโอนี้สำหรับลูกค้าหรือทีมของคุณ บัญชี Mobile FIRST ฟรีก็เพียงพอแล้ว"
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "ย่อให้สั้นลงด้วยปุ่มแก้ไขเพื่อให้สามารถแชร์ได้"
+   },
+   "screencast_modale_share_uploading": {
+      "message": "กำลังอัปโหลด… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "ใช้"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "ยกเลิก"
+   },
+   "screencast_modale_trim_help": {
+      "message": "ตัดจุดเริ่มต้นหรือจุดสิ้นสุดของวิดีโอก่อนส่งออก"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "กำลังตัด… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "คุณภาพวิดีโอมีผลต่อบิตเรต, fps & ความละเอียดของการบันทึก ยิ่งคุณภาพสูงไฟล์จะยิ่งมีขนาดใหญ่."
+   },
+   "screencast_start_recording": {
+      "message": "เริ่มการบันทึก"
+   },
+   "screencast_tooltip_device": {
+      "message": "บันทึกวิดีโอเฉพาะอุปกรณ์"
+   },
+   "screencast_tooltip_tab": {
+      "message": "บันทึกวิดีโอแท็บพร้อมอุปกรณ์"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "สร้างภาพหน้าจอ"
+   },
+   "screenshot_editor_arrow": {
+      "message": "วาดลูกศร"
+   },
+   "screenshot_editor_blur": {
+      "message": "เบลอพื้นที่"
+   },
+   "screenshot_editor_bold": {
+      "message": "ตัวหนา"
+   },
+   "screenshot_editor_clear": {
+      "message": "ล้างทั้งหมด"
+   },
+   "screenshot_editor_close": {
+      "message": "ปิดตัวแก้ไข"
+   },
+   "screenshot_editor_color": {
+      "message": "สีของเส้น"
+   },
+   "screenshot_editor_crop": {
+      "message": "ครอบตัด"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "ใช้"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "ยกเลิกการครอบตัด"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "รีเซ็ตกรอบ"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "สีที่กำหนดเอง"
+   },
+   "screenshot_editor_delete": {
+      "message": "ลบ"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "ทำซ้ำ"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "วาดวงกลม"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "ไม่มีการเติม"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "เติมเบา"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "เติมเต็ม"
+   },
+   "screenshot_editor_font_size": {
+      "message": "ขนาดข้อความ"
+   },
+   "screenshot_editor_hide": {
+      "message": "ซ่อน"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "ปากกาเน้นข้อความ"
+   },
+   "screenshot_editor_intensity": {
+      "message": "ความเข้มของการเบลอ"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "ลูกศร"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "พื้นที่เบลอ"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "วงรี"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "การเน้นข้อความ"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "เส้น"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "วาดเสรี"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "สี่เหลี่ยมผืนผ้า"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "ป้าย"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "ข้อความ"
+   },
+   "screenshot_editor_layers": {
+      "message": "เลเยอร์"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "ยังไม่มีเลเยอร์ วาดบนภาพเพื่อเพิ่ม"
+   },
+   "screenshot_editor_line": {
+      "message": "วาดเส้น"
+   },
+   "screenshot_editor_lock": {
+      "message": "ล็อก"
+   },
+   "screenshot_editor_pen": {
+      "message": "วาดเสรี"
+   },
+   "screenshot_editor_rect": {
+      "message": "วาดสี่เหลี่ยม"
+   },
+   "screenshot_editor_redo": {
+      "message": "ทำซ้ำ"
+   },
+   "screenshot_editor_select": {
+      "message": "เลือกและย้าย"
+   },
+   "screenshot_editor_shadow": {
+      "message": "เงา"
+   },
+   "screenshot_editor_show": {
+      "message": "แสดง"
+   },
+   "screenshot_editor_size": {
+      "message": "ขนาด"
+   },
+   "screenshot_editor_step": {
+      "message": "ป้ายหมายเลข"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "ความหนาของเส้น"
+   },
+   "screenshot_editor_text": {
+      "message": "เพิ่มข้อความ"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "ข้อความบนพื้นหลัง"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "ข้อความมีขอบ"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "ข้อความธรรมดา"
+   },
+   "screenshot_editor_undo": {
+      "message": "ยกเลิกการกระทำล่าสุด"
+   },
+   "screenshot_editor_unlock": {
+      "message": "ปลดล็อก"
+   },
+   "screenshot_menu_1": {
+      "message": "จับภาพพร้อมอุปกรณ์"
+   },
+   "screenshot_menu_2": {
+      "message": "จับภาพเฉพาะเว็บไซต์"
+   },
+   "screenshot_menu_3": {
+      "message": "จับภาพทั้งหน้า"
+   },
+   "screenshot_menu_4": {
+      "message": "จับภาพทั้งแท็บ"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "คุณถึงขีดจำกัด {n} ภาพต่อวันแล้ว"
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "หยุดก่อนสิ้นสุดหน้า"
+   },
+   "screenshot_modale_annotate": {
+      "message": "ใส่คำอธิบายประกอบ"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "เพิ่มลูกศร ข้อความ และรูปร่างก่อนส่งออก"
+   },
+   "screenshot_modale_copy": {
+      "message": "คัดลอกรูปภาพไปยังคลิปบอร์ด"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "คัดลอกรูปภาพ"
+   },
+   "screenshot_modale_download": {
+      "message": "ดาวน์โหลด {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "ดาวน์โหลดในรูปแบบ PNG (ไม่มีการบีบอัด)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "ดาวน์โหลดในรูปแบบ WEBP, เข้ากันได้เกือบทุกที่และการบีบอัดที่เหมาะสม (แนะนำ)"
+   },
+   "screenshot_modale_edit": {
+      "message": "แก้ไขภาพหน้าจอ"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "แก้ไข"
+   },
+   "screenshot_modale_export": {
+      "message": "ส่งออก"
+   },
+   "screenshot_modale_format": {
+      "message": "รูปแบบ"
+   },
+   "screenshot_modale_help": {
+      "message": "เพื่อบันทึกรูปภาพในรูปแบบขนาดใหญ่เพียงคลิกขวาที่รูปภาพแล้วเลือก \"คัดลอกรูปภาพ\" หรือ \"บันทึก\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "เปิดโปรแกรมแก้ไข"
+   },
+   "screenshot_modale_share": {
+      "message": "แชร์"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "คุณมีบัญชีอยู่แล้วหรือไม่?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "คัดลอกลิงก์"
+   },
+   "screenshot_modale_share_create": {
+      "message": "สร้างลิงก์แชร์"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 วัน"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} วัน"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "ภาพนี้มีขนาดใหญ่เกินไปที่จะแชร์ (สูงสุด 15 MB)"
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "เข้าสู่ระบบบัญชี Mobile FIRST ของคุณเพื่อแชร์ภาพของคุณ"
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "ตัวเลือกนี้สำหรับสมาชิก PRO เท่านั้น"
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "คุณถึงขีดจำกัด 50 ลิงก์ที่ใช้งานได้ของเวอร์ชันฟรีแล้ว รอให้ลิงก์หมดอายุหรืออัปเกรดเป็นเวอร์ชัน PRO"
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "วันหมดอายุ"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "ลิงก์นี้จะหมดอายุในวันที่ {date}"
+   },
+   "screenshot_modale_share_help": {
+      "message": "สร้างลิงก์ไปยังภาพนี้สำหรับลูกค้าหรือทีมของคุณ"
+   },
+   "screenshot_modale_share_login": {
+      "message": "สร้างลิงก์ไปยังภาพนี้สำหรับลูกค้าหรือทีมของคุณ บัญชี Mobile FIRST ฟรีก็เพียงพอแล้ว"
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "ดูลิงก์ที่แชร์ของฉัน"
+   },
+   "screenshot_modale_share_never": {
+      "message": "ไม่เคย"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "ลิงก์นี้ไม่มีวันหมดอายุ"
+   },
+   "screenshot_modale_share_new": {
+      "message": "สร้างลิงก์ใหม่"
+   },
+   "screenshot_modale_share_password": {
+      "message": "ป้องกันด้วยรหัสผ่าน"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "รหัสผ่าน"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "ลบลิงก์นี้"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "มองเห็นได้เฉพาะทีม {team} เท่านั้น"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "มองเห็นได้เฉพาะทีมของคุณ"
+   },
+   "screenshot_modale_title": {
+      "message": "ภาพหน้าจอ"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "ดาวน์โหลดภาพแล้ว"
+   },
+   "screenshot_toast_open": {
+      "message": "เปิด"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "บริบท"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "เนื่องจากข้อจำกัดทางเทคนิคบางประการ อาจเป็นไปได้ว่าเมื่อจับภาพหน้าจอคุณจะได้รับข้อความแสดงข้อผิดพลาดนี้."
+   },
+   "screenshot_workaround_solution": {
+      "message": "วิธีแก้ปัญหา"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "ในกรณีนี้เพื่อเริ่มการจับภาพ เพียงคลิกขวาที่ใดก็ได้บนหน้า เลือกรายการ \"โปรแกรมจำลองมือถือ\" แล้ว \"📷 ถ่ายภาพหน้าจอ\""
+   },
+   "screenshot_workaround_title": {
+      "message": "วิธีแก้ปัญหาสำหรับการจับภาพหน้าจอ"
+   },
+   "see_less": {
+      "message": "ดูน้อยลง"
+   },
+   "see_more": {
+      "message": "ดูเพิ่มเติม"
+   },
+   "select": {
+      "message": "เลือก..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "สมัครสมาชิกเพื่อปลดล็อกเวอร์ชัน PRO หรือเข้าสู่ระบบหากคุณมีบัญชีอยู่แล้ว"
+   },
+   "settings_account_cta_title": {
+      "message": "เข้าถึงบัญชีของคุณ"
+   },
+   "settings_account_greeting": {
+      "message": "สวัสดี $1,"
+   },
+   "settings_background_image": {
+      "message": "ภาพพื้นหลัง"
+   },
+   "settings_background_image_choose": {
+      "message": "เลือกภาพ"
+   },
+   "settings_background_image_empty": {
+      "message": "ไม่มีภาพ"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "ไม่สามารถโหลดภาพนี้ได้"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "ภาพนี้มีขนาดใหญ่เกินไป"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "ไฟล์นี้ไม่ใช่ภาพ"
+   },
+   "settings_background_image_layout": {
+      "message": "การจัดวาง"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "ซ้ายล่าง"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "ขวาล่าง"
+   },
+   "settings_background_image_layout_center": {
+      "message": "กึ่งกลาง"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "พอดี"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "เติมเต็ม"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "เรียงต่อกัน"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "ยืด"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "ซ้ายบน"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "ขวาบน"
+   },
+   "settings_background_image_remove": {
+      "message": "ลบ"
+   },
+   "settings_background_image_replace": {
+      "message": "แทนที่"
+   },
+   "settings_background_image_size": {
+      "message": "ขนาด"
+   },
+   "settings_batterie_level": {
+      "message": "ระดับแบตเตอรี่ในส่วนหัวของอุปกรณ์ (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "ปิดใช้งาน Service Workers ในเครื่องจำลอง"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker อาจแสดงหน้าเว็บจากแคชของตัวเองโดยไม่ผ่านเครื่องจำลอง ซึ่งอาจทำให้เว็บไซต์แสดงผลเป็นเวอร์ชันคอมพิวเตอร์ แสดงผิดภาษา หรือไม่แสดงเลย ให้ยกเลิกการเลือกเฉพาะเมื่อเว็บไซต์ของคุณจำเป็นต้องใช้ Service Worker เพื่อให้ทำงานได้เท่านั้น"
+   },
+   "settings_camera": {
+      "message": "กล้อง"
+   },
+   "settings_change_analytics": {
+      "message": "ช่วยนักพัฒนาในการปรับปรุงส่วนขยายโดยการแบ่งปันข้อมูลการใช้งานที่ไม่ระบุตัวตนและไม่ใช่ข้อมูลส่วนบุคคล 100%"
+   },
+   "settings_change_background": {
+      "message": "เปลี่ยนสีพื้นหลัง"
+   },
+   "settings_change_cursor": {
+      "message": "เลื่อนด้วยการสัมผัส & แสดงเคอร์เซอร์มือถือ"
+   },
+   "settings_countdown": {
+      "message": "นับถอยหลัง (วินาที)"
+   },
+   "settings_default_device": {
+      "message": "อุปกรณ์เริ่มต้นทุกครั้งที่เปิดใช้งาน"
+   },
+   "settings_default_device_placeholder": {
+      "message": "เลือกอุปกรณ์"
+   },
+   "settings_device_default_url": {
+      "message": "แก้ไข URL ที่แสดงในอุปกรณ์"
+   },
+   "settings_device_forced_time": {
+      "message": "บังคับเวลาแสดงในอุปกรณ์"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "กลับไปที่เวลาปัจจุบัน"
+   },
+   "settings_device_hide": {
+      "message": "แสดงกรอบอุปกรณ์"
+   },
+   "settings_device_language": {
+      "message": "ภาษาของอุปกรณ์"
+   },
+   "settings_device_language_default": {
+      "message": "ของเบราว์เซอร์"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "การตั้งค่าการปรับแต่งการแสดงผลไม่ทำงานในระหว่างเซสชัน Live device."
+   },
+   "settings_fullscreen": {
+      "message": "เว็บไซต์เต็มหน้าจอในอุปกรณ์"
+   },
+   "settings_h2_advanced": {
+      "message": "การตั้งค่าขั้นสูง"
+   },
+   "settings_h2_customization": {
+      "message": "การปรับแต่ง"
+   },
+   "settings_h2_device": {
+      "message": "อุปกรณ์"
+   },
+   "settings_h2_display": {
+      "message": "การแสดงผลโดยรวม"
+   },
+   "settings_h2_global": {
+      "message": "ทั่วไป"
+   },
+   "settings_h2_multiwindow": {
+      "message": "โหมดหลายหน้าต่าง"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "ซ่อนอินเทอร์เฟซของเบราว์เซอร์อุปกรณ์ (แถบที่อยู่ ฯลฯ)"
+   },
+   "settings_hide_keyboard": {
+      "message": "จำลองการปรากฏของแป้นพิมพ์เมื่อพิมพ์"
+   },
+   "settings_login_button": {
+      "message": "เข้าสู่ระบบ"
+   },
+   "settings_microphone": {
+      "message": "ไมโครโฟน"
+   },
+   "settings_nav_account": {
+      "message": "บัญชี"
+   },
+   "settings_nav_advanced": {
+      "message": "ขั้นสูง"
+   },
+   "settings_nav_appearance": {
+      "message": "ลักษณะที่ปรากฏ"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "อุปกรณ์"
+   },
+   "settings_nav_screencasts": {
+      "message": "การบันทึกวิดีโอ"
+   },
+   "settings_nav_screenshots": {
+      "message": "ภาพหน้าจอ"
+   },
+   "settings_network_name": {
+      "message": "ชื่อเครือข่ายมือถือ"
+   },
+   "settings_network_name_disabled": {
+      "message": "เลือกการแสดงผล « เครือข่าย + ชื่อเครือข่าย + แบตเตอรี่ » ในไอคอนแถบสถานะก่อน"
+   },
+   "settings_os_display": {
+      "message": "การแสดงผลของระบบปฏิบัติการ"
+   },
+   "settings_os_display_full_desc": {
+      "message": "แสดงแถบสถานะของระบบปฏิบัติการและเบราว์เซอร์ (แถบที่อยู่)"
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "ซ่อนเบราว์เซอร์แต่ยังคงแสดงแถบสถานะของระบบปฏิบัติการ"
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "ซ่อนแถบสถานะของระบบปฏิบัติการและเบราว์เซอร์"
+   },
+   "settings_presenter_mode": {
+      "message": "โหมดการนำเสนอ (เมนูด้านขวาแสดงเฉพาะเมื่อวางเมาส์)"
+   },
+   "settings_pro_account": {
+      "message": "จัดการการสมัครสมาชิกของฉัน"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "การสมัครของคุณจะสิ้นสุดในวันที่"
+   },
+   "settings_pro_account_past_due": {
+      "message": "การต่ออายุการสมัครของคุณล้มเหลว โปรดอัปเดตข้อมูลการชำระเงินของคุณเพื่อรักษาเวอร์ชัน PRO ไว้"
+   },
+   "settings_pro_account_reactivate": {
+      "message": "เปิดใช้งานการสมัครของฉันอีกครั้ง"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "ตรวจจับและแสดง PWA โดยอัตโนมัติเป็นแอปพลิเคชันมือถือ."
+   },
+   "settings_recording_click_animation": {
+      "message": "แสดงภาพเคลื่อนไหวทุกครั้งที่คลิกขณะบันทึก"
+   },
+   "settings_recording_tab_audio": {
+      "message": "รวมเสียงจากเว็บไซต์ในวิดีโอ"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "ดาวน์โหลดภาพอัตโนมัติไปยังคอมพิวเตอร์"
+   },
+   "settings_screenshot_default_format": {
+      "message": "รูปแบบเริ่มต้น"
+   },
+   "settings_scrollbar_show": {
+      "message": "แสดงแถบเลื่อนแบบเนทีฟในอุปกรณ์"
+   },
+   "settings_shortcuts": {
+      "message": "กำหนดทางลัดแป้นพิมพ์"
+   },
+   "settings_signup_button": {
+      "message": "สมัครสมาชิก"
+   },
+   "settings_status_bar": {
+      "message": "ไอคอนแถบสถานะ"
+   },
+   "settings_status_bar_airplane": {
+      "message": "โหมดเครื่องบินและแบตเตอรี่"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "เครือข่ายมือถือ, 5G และแบตเตอรี่"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "เครือข่ายมือถือ, Wi-Fi และแบตเตอรี่"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi และแบตเตอรี่"
+   },
+   "settings_subscribe": {
+      "message": "ปลดล็อกเวอร์ชัน PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "สมัครสมาชิก"
+   },
+   "settings_sync_events": {
+      "message": "ซิงค์เหตุการณ์ระหว่างหน้าต่าง (คลิก, เลื่อน, ฯลฯ)"
+   },
+   "settings_theme": {
+      "message": "ธีม"
+   },
+   "settings_theme_auto": {
+      "message": "อัตโนมัติ"
+   },
+   "settings_theme_dark": {
+      "message": "มืด"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "เมื่อเปิดใช้พื้นหลัง ธีมจะปรับตามสีของพื้นหลังโดยอัตโนมัติ"
+   },
+   "settings_theme_light": {
+      "message": "สว่าง"
+   },
+   "settings_title": {
+      "message": "การตั้งค่า"
+   },
+   "settings_transparent_background": {
+      "message": "พื้นหลังโปร่งใส"
+   },
+   "settings_transparent_background_info": {
+      "message": "ตัวเลือกนี้เกี่ยวข้องกับการคำนวณเพิ่มเติมและอาจทำให้การแสดงผลช้าลงขึ้นอยู่กับคอมพิวเตอร์ของคุณ (เข้ากันได้เฉพาะกับรูปแบบ WEBM และ GIF)"
+   },
+   "settings_video_quality": {
+      "message": "คุณภาพวิดีโอ"
+   },
+   "settings_video_quality_high": {
+      "message": "ยอดเยี่ยม"
+   },
+   "settings_video_quality_low": {
+      "message": "ปานกลาง"
+   },
+   "settings_video_quality_medium": {
+      "message": "ดี"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "โปรแกรมจำลองมือถือมีประโยชน์กับคุณหรือไม่?"
+   },
+   "sharing_h2": {
+      "message": "ถ้าใช่ แชร์ให้เพื่อนร่วมงานหรือเพื่อนของคุณ"
+   },
+   "sharing_review_1": {
+      "message": "และถ้าคุณมีเวลาสักนาทีเพื่อ"
+   },
+   "sharing_review_2": {
+      "message": "เพิ่มรีวิว"
+   },
+   "sharing_review_3": {
+      "message": "นั่นคือเชอร์รี่บนเค้ก! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "ฉันเพิ่มรีวิว"
+   },
+   "sharing_txt": {
+      "message": "โปรแกรมจำลองเพื่อทดสอบเว็บไซต์บนมือถือและแท็บเล็ต"
+   },
+   "shortcut_real_simulation": {
+      "message": "เริ่ม / หยุดการจำลองบนอุปกรณ์จริง"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "นี่เป็นเพียงภาพเท่านั้น ใช้แป้นพิมพ์ของคุณเอง."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 ไม่อนุญาตให้แสดงหน้าเว็บภายในหน้าอื่น: ไม่สามารถจำลองเว็บไซต์บน Firefox ได้"
+   },
+   "simulator_header_info": {
+      "message": "นี่เป็นเพียงภาพเท่านั้น หากต้องการเปลี่ยน URL ให้ใช้ช่องของ Chrome ด้านบน."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> แท็บเล็ต"
+   },
+   "try_it": {
+      "message": "ลองเลยตอนนี้"
+   },
+   "update_4_14_5_description": {
+      "message": "การปรับปรุงความละเอียดและคุณภาพของการจับภาพหน้าจออย่างมีนัยสำคัญ."
+   },
+   "update_4_14_5_title": {
+      "message": "การจับภาพที่คมชัดขึ้น"
+   },
+   "update_4_15_0_description": {
+      "message": "เปิดใช้งานการเลื่อนด้วยการสัมผัสบนสมาร์ทโฟนและแท็บเล็ต."
+   },
+   "update_4_15_0_title": {
+      "message": "การเลื่อนด้วยการสัมผัส"
+   },
+   "update_4_15_5_description": {
+      "message": "การจับภาพหน้าเต็มในไฟล์ท้องถิ่นและการแก้ไขหน่วยแสดงผลบน iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "การแก้ไข"
+   },
+   "update_4_16_0_description": {
+      "message": "ตอนนี้คุณสามารถเพิ่มอุปกรณ์ของคุณเองด้วยขนาดเฉพาะได้แล้ว."
+   },
+   "update_4_16_0_title": {
+      "message": "อุปกรณ์ที่กำหนดเอง"
+   },
+   "update_4_17_0_description": {
+      "message": "เปรียบเทียบอุปกรณ์หลายเครื่องเคียงข้างกันในเวลาเดียวกัน การคลิก การเลื่อน และแป้นพิมพ์จะถูกซิงโครไนซ์."
+   },
+   "update_4_17_0_title": {
+      "message": "การเปรียบเทียบอุปกรณ์"
+   },
+   "update_4_19_0_description": {
+      "message": "3 รุ่นของ Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 และ Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "อุปกรณ์ Android ใหม่ 6 เครื่อง"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max และ iPhone Duo แบบพับได้ ในเวอร์ชันพับและกางออก."
+   },
+   "update_4_21_0_title": {
+      "message": "iPhone ใหม่ 4 รุ่น"
+   },
+   "update_4_22_0_description": {
+      "message": "เรียกใช้เว็บไซต์ของคุณบนอุปกรณ์ iOS หรือ Android ที่โฮสต์ในคลาวด์และควบคุมแบบสดจากแท็บของคุณ"
+   },
+   "update_4_22_0_title": {
+      "message": "ค้นพบ Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "ปรับแต่งพื้นหลังของซิมูเลเตอร์ด้วยภาพที่คุณเลือกได้จากการตั้งค่า"
+   },
+   "update_4_23_0_title": {
+      "message": "ภาพพื้นหลัง"
+   },
+   "update_4_24_0_description": {
+      "message": "ใหม่: Google Pixel 11 Pro และ Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (พับและกางออก), HP OmniBook 5 14\", จอภาพ Dell E2222H 22\" และทีวี Samsung The Frame 65\".\n\nฟรีในขณะนี้: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 และ S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "อุปกรณ์ใหม่ 8 รายการและฟรี 8 รายการ"
+   },
+   "update_4_25_0_description": {
+      "message": "โปรแกรมแก้ไขภาพหน้าจอฟรีแล้ว: ใส่คำอธิบายประกอบภาพของคุณด้วยลูกศร ข้อความ และรูปร่างก่อนส่งออก คุณยังสามารถแชร์ภาพของคุณได้ในคลิกเดียว"
+   },
+   "update_4_25_0_title": {
+      "message": "โปรแกรมแก้ไขภาพใหม่และลิงก์แชร์"
+   },
+   "update_4_26_0_description": {
+      "message": "ครอบตัดภาพหน้าจอของคุณโดยตรงในตัวแก้ไข คอมพิวเตอร์มีหมวดหมู่ของตัวเองแล้วและ Mac จะแสดงแถบ Safari ของ macOS 27\n\nใหม่: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" และ iPad A16 11\"\n\nฟรีแล้ว: Dell Latitude 3420 14\" และ Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "การครอบตัดภาพหน้าจอและอุปกรณ์ใหม่ 9 รายการ"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 ถึง 18 แสดง iOS 27 และอุปกรณ์ Android 17 เครื่องแสดง Android 17 พร้อมแถบสถานะใหม่ ตอนนี้ iPad ทั้งหมดแสดงแถบ Safari ของ iPadOS 27\n\nเลือกไอคอนแถบสถานะและชื่อเครือข่ายมือถือ (5G, LTE, 4G…) ในการตั้งค่า > อุปกรณ์ > การปรับแต่ง (PRO)"
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 และการปรับแต่งแถบสถานะ"
+   },
+   "update_4_28_0_description": {
+      "message": "ช่องค้นหาใหม่และตัวกรองตามระบบปฏิบัติการ, แบรนด์, ปี และขนาดหน้าจอในเมนูอุปกรณ์\n\nคีย์บอร์ด iOS 27 ปรับให้เข้ากับประเภทของช่อง (อีเมล, หมายเลข, URL…) การบันทึกวิดีโอรวมถึงเสียงจากเว็บไซต์แล้ว\n\nและเพิ่ม Apple HomeView"
+   },
+   "update_4_28_0_title": {
+      "message": "ตัวกรองอุปกรณ์, คีย์บอร์ด iOS 27 และอุปกรณ์ใหม่ HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "เลือกภาษาของอุปกรณ์ที่จำลอง: เว็บไซต์ที่ทดสอบจะได้รับภาษา และอินเทอร์เฟซจะเปลี่ยนจากขวาไปซ้ายสำหรับภาษาอาหรับหรือฮีบรู\n\nเปลี่ยนจากแนวตั้งเป็นแนวนอนโดยไม่ต้องรีโหลดหน้า\n\nอุปกรณ์ใหม่: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a และ ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "ภาษาอุปกรณ์และการหมุนทันที"
+   },
+   "update_4_30_0_description": {
+      "message": "บน iOS 26/27 การแสดงผลได้รับการปรับให้ตรงกับ iPhone จริงแล้ว ได้แก่ viewport, หน่วย vh, safe-area และแถบ Safari แบบ Liquid Glass ส่วน PWA จะเปิดขึ้นเหมือนบน iPhone (black-translucent, fullscreen, minimal-ui)\n\nตอนนี้ธีมสว่างหรือมืดของเว็บไซต์ที่ทดสอบจะเปลี่ยนตามธีมของส่วนขยาย"
+   },
+   "update_4_30_0_title": {
+      "message": "Safari iOS 26/27 สมจริงยิ่งขึ้นและการแก้ไขอื่นๆ"
+   },
+   "update_tag_feature": {
+      "message": "คุณสมบัติ"
+   },
+   "update_tag_fix": {
+      "message": "การแก้ไข"
+   },
+   "update_tag_improvement": {
+      "message": "การปรับปรุง"
+   },
+   "update_tag_new": {
+      "message": "ใหม่"
+   },
+   "windows_taskbar_search": {
+      "message": "ค้นหา"
+   }
+}

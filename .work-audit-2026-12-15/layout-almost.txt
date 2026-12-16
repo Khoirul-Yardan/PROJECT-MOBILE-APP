@@ -1,0 +1,1252 @@
+﻿PROYEK[a][b][c][d][e] AKHIR A logo with blue and yellow circles
+
+AI-generated content may be incorrect. 
+  
+
+
+
+PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN SEBAGAI PENDUKUNG VERIFIKASI DIAGNOSIS PASIEN MENGGUNAKAN SPEECH-TO-TEXT DAN LARGE LANGUAGE MODEL
+Khoirul Yardan Mauluddin Zhorif
+NRP. 3124521022
+
+
+
+
+
+
+
+
+DOSEN PEMBIMBING 
+
+
+Amma Liesvarastranta Haz, S.Tr.T., M.T.
+NIP. 199804102025061011
+
+
+Sritrusta Sukaridhoto, S.T., Ph.D.
+NIP. 197903062002121002
+
+
+
+
+
+
+
+
+
+
+PROGRAM DIPLOMA TIGA
+TEKNIK INFORMATIKA PSDKU LAMONGAN
+DEPARTEMEN TEKNIK INFORMATIKA DAN KOMPUTER
+
+
+POLITEKNIK ELEKTRONIKA NEGERI SURABAYA
+2026
+
+
+
+
+
+
+PROYEK AKHIR
+
+
+
+
+
+
+
+
+PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN SEBAGAI PENDUKUNG VERIFIKASI DIAGNOSIS PASIEN MENGGUNAKAN SPEECH-TO-TEXT DAN LARGE LANGUAGE MODEL
+
+
+
+
+
+
+Khoirul Yardan Mauluddin Zhorif
+NRP. 3124521022
+
+
+
+
+DOSEN PEMBIMBING
+Amma Liesvarastranta Haz, S.Tr.T., M.T.
+NIP. 199804102025061011
+
+
+Sritrusta Sukaridhoto, S.T., Ph.D.
+NIP. 197903062002121002
+
+
+
+
+
+
+
+
+
+
+
+
+PROGRAM DIPLOMA TIGA 
+TEKNIK INFORMATIKA PSDKU LAMONGAN
+DEPARTEMEN TEKNIK INFORMATIKA DAN KOMPUTER
+POLITEKNIK ELEKTRONIKA NEGERI SURABAYA 2026
+
+
+
+
+
+
+
+
+HALAMAN PENGESAHAN
+
+
+PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN SEBAGAI PENDUKUNG VERIFIKASI DIAGNOSIS PASIEN MENGGUNAKAN SPEECH-TO-TEXT DAN LARGE LANGUAGE MODEL
+
+
+ A group of grey and yellow circles
+
+AI-generated content may be incorrect. 
+Oleh:
+Khoirul Yardan Mauluddin Zhorif
+NRP. 3124521022
+
+
+Proyek Akhir ini digunakan sebagai salah satu syarat untuk 
+menyelesaikan Program Diploma Tiga Teknik Informatika 
+di Politeknik Elektronika Negeri Surabaya
+2026
+
+
+Disetujui oleh:
+
+
+Pembimbing 1        : Amma Liesvarastranta Haz, S.Tr.T., M.T.          (     )
+                          NIP. 199804102025061011
+Pembimbing 2        : Sritrusta Sukaridhoto, S.T., Ph.D.                    (      )
+                          NIP. 197903062002121002
+Penguji 1                : Nama Lengkap dan Gelar                              (      )
+                          NIP.
+Penguji 2                : Nama Lengkap dan Gelar                              (      )
+                          NIP.
+
+
+Mengetahui,
+Ketua Program Studi Diploma Tiga Teknik Informatika PSDKU Lamongan
+Politeknik Elektronika Negeri Surabaya
+
+
+Mohammad Robihul Mufid, S.ST., M.Tr.Kom.
+NIP. 199408222020121002
+PERNYATAAN ORISINALITAS
+
+
+Dengan ini saya menyatakan bahwa bagian atau keseluruhan proyek akhir ini:
+1. Adalah hasil karya sendiri dan tidak mengandung unsur plagiat dari pihak lain,
+2. Tidak pernah diajukan untuk mendapatkan gelar akademis pada suatu Perguruan Tinggi,
+3. Tidak pernah dipublikasikan atau ditulis oleh pihak lain
+4. Mencantumkan rujukan dan kutipan dengan jujur dan benar terhadap sumber referensi lain yang menunjang pembahasan pada proyek akhir ini.
+Apabila ditemukan bukti bahwa pernyataan saya di atas tidak benar, maka saya bersedia menerima sanksi sesuai dengan ketentuan yang berlaku di Politeknik Elektronika Negeri Surabaya.
+
+
+
+
+Surabaya, [tanggal penandatanganan]
+
+
+
+
+
+
+Khoirul Yardan Mauluddin Zhorif
+NRP. 3124521022
+________________
+PERNYATAAN PENGALIHAN HAK CIPTA
+
+
+Dengan ini, saya yang bertanda tangan di bawah ini:
+Nama                        : Khoirul Yardan Mauluddin Zhorif
+NRP                        : 3124521022
+Judul Proyek Akhir        : “Pengembangan Aplikasi Mobile untuk Otomatisasi     Dokumentasi Percakapan Perawat-Pasien sebagai Pendukung Verifikasi Diagnosis Pasien Menggunakan Speech-to-Text dan Large Language Model”
+Tanggal                : Surabaya, [tanggal penandatanganan]
+
+
+menyatakan bahwa saya selaku penulis (dan/atau mewakili seluruh penulis) secara sadar dan sukarela mengalihkan hak cipta (copyright) atas proyek akhir tersebut kepada Politeknik Elektronika Negeri Surabaya.
+Demikian pernyataan ini saya buat dengan sebenar-benarnya dan tanpa paksaan dari pihak mana pun.
+
+
+Hormat saya,
+
+
+[Meterai]
+
+
+[Nama dan tanda tangan]
+
+
+________________
+
+
+ABSTRAK
+
+
+Dokumentasi percakapan perawat-pasien memerlukan informasi yang dapat ditelusuri dan diperiksa sebelum digunakan dalam pelayanan. Transkripsi otomatis dapat memuat salah dengar, sedangkan model bahasa dapat mengubah fakta yang sebelumnya benar. Penelitian ini mengembangkan NAWALA, aplikasi Android, untuk mendukung dokumentasi percakapan perawat-pasien berbahasa Indonesia. Speech-to-Text (STT) menghasilkan transkrip dan Large Language Model (LLM) membantu koreksi serta penyusunan draf. Perawat memeriksa draf terhadap transkrip asli sebelum membagikannya kepada dokter. AI tidak menetapkan diagnosis atau obat; dokter menelaah di luar aplikasi. Audit sumber menemukan perbedaan antara PDF laporan dan arsip eksperimen lokal yang sama-sama bertanggal 2 Desember 2026. Karena hubungan versinya belum dibuktikan, kedua hasil tidak digabungkan. Analisis eksploratif dalam naskah ini memakai arsip lokal yang dapat dihitung ulang, terdiri atas delapan rekaman manusia dan dua belas audio sintetis, sehingga tidak disebut penelitian terhadap dua puluh peserta manusia. Lima metode koreksi dibandingkan pada transkrip STT yang sama: regex, pencocokan persis, koreksi ejaan kontekstual sederhana, pencocokan fuzzy, dan LLM. Skenario uji dikecualikan dari pengembangan menurut kode. Tiga pengulangan LLM diperlakukan sebagai pengulangan teknis, bukan sampel independen. WER dihitung dari substitusi, penghapusan, dan sisipan setelah normalisasi teks. Enam acuan masih berstatus draf dan empat belas berasal dari naskah, sehingga validasi terhadap ucapan aktual belum lengkap. Pada delapan rekaman manusia, rata-rata WER berubah dari 12,43% menjadi 11,76% setelah koreksi LLM: empat rekaman membaik, satu tetap, dan tiga memburuk. Pada dua belas audio sintetis, rata-rata berubah dari 4,62% menjadi 2,23%. Rata-rata gabungan berubah dari 7,75% menjadi 6,04%, tetapi angka gabungan tidak mewakili dua puluh manusia independen. Praproses mengubah rata-rata WER gabungan dari 7,75% menjadi 7,56%; perbedaan ini tidak menunjukkan bukti kuat perbaikan pada uji yang tersimpan. Penurunan kesalahan transkrip belum membuktikan peningkatan kualitas dokumentasi akhir. Evaluasi utama STT saja dibandingkan STT dan LLM masih memerlukan penilaian kelengkapan, kesesuaian isi, konsistensi faktual, serta waktu kerja perawat dengan format catatan yang setara. Hasil bersifat eksploratif sampai versi data dan acuan dipastikan.[f]
+Kata Kunci: Dokumentasi keperawatan, Speech-to-Text, Large Language Model, Speaker diarization, Aplikasi mobile
+________________
+
+
+ABSTRACT
+
+
+Documenting nurse-patient conversations requires traceable information that can be reviewed before use in care. Automatic transcription may contain recognition errors, while language models may alter previously correct facts. This study develops NAWALA, an Android application based on Flutter and WebView, to support documentation of Indonesian nurse-patient conversations. Speech-to-text (STT) produces transcripts, and a large language model (LLM) assists correction and draft preparation. Nurses review and edit drafts against the original transcripts before sharing them with physicians. Physicians review nurse-approved drafts outside the application; AI does not establish diagnoses. A source audit identified discrepancies between a PDF report and local experiment files, both dated 2 December 2026. Their results are not pooled. The exploratory analysis presented here uses locally archived outputs that can be recalculated. The dataset comprises eight human recordings and twelve synthetic audio samples, rather than twenty independently recruited human participants. Five correction methods are compared on identical STT transcripts: regular expressions, exact matching, simplified contextual spelling correction, fuzzy matching, and an LLM. Test scenarios are excluded from method development according to the code. Three LLM repetitions are treated as technical replicates, not independent samples. WER is calculated using substitutions, deletions, and insertions after text normalization. Six references retain draft status and fourteen originate from scripts; validation against actual speech is therefore incomplete. For the eight human recordings, mean WER changes from 12.43% to 11.76% after LLM correction: four recordings improve, one remains unchanged, and three deteriorate. For the twelve synthetic samples, the mean changes from 4.62% to 2.23%. The combined mean changes from 7.75% to 6.04%, but this combined figure does not represent twenty independent people. Preprocessing changes combined mean WER from 7.75% to 7.56%; the archived test does not provide strong evidence of improvement. Reduced transcription error does not establish improved final documentation. The principal comparison of STT alone with STT plus an LLM still requires completeness, content agreement, factual consistency, and nursing-work-time assessments using equivalent note formats. These findings remain exploratory.
+Keywords: nursing documentation, speech-to-text, large language model, speaker diarization, mobile application
+
+
+________________
+
+
+KATA PENGANTAR
+
+
+Puji syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa sehingga proyek akhir berjudul “Pengembangan Aplikasi Mobile untuk Otomatisasi Dokumentasi Percakapan Perawat-Pasien sebagai Pendukung Verifikasi Diagnosis Pasien Menggunakan Speech-to-Text dan Large Language Model” dapat diselesaikan. Proyek akhir ini disusun sebagai salah satu syarat untuk menyelesaikan Program Diploma Tiga Teknik Informatika di Politeknik Elektronika Negeri Surabaya.
+Dalam penyusunan proyek akhir ini, penulis menerima bimbingan dan dukungan dari berbagai pihak. Untuk itu, penulis menyampaikan terima kasih kepada: Amma Liesvarastranta Haz, S.Tr.T., M.T., selaku Dosen Pembimbing 1, atas arahan dan masukan selama penyusunan proyek akhir; Sritrusta Sukaridhoto, S.T., Ph.D., selaku Dosen Pembimbing 2, atas bimbingan dan diskusi mengenai arah penelitian; Ketua Program Studi beserta seluruh dosen dan staf Politeknik Elektronika Negeri Surabaya yang telah memberikan ilmu dan fasilitas selama perkuliahan; Para tenaga kesehatan yang telah memberikan masukan awal mengenai alur dokumentasi pengkajian; Orang tua penulis atas doa, dukungan, dan semangat yang tidak pernah putus; dan Rekan Bagus Insan Pradana dan Maulana Chandra Irawan atas bantuan, diskusi, dan kerja sama selama pengerjaan proyek akhir ini. Penulis menyadari bahwa naskah ini masih memiliki kekurangan. Oleh karena itu, kritik dan saran yang membangun sangat penulis harapkan. Semoga proyek akhir ini bermanfaat bagi pengembangan aplikasi pendukung dokumentasi keperawatan pada lingkungan pelayanan kesehatan.
+
+
+        
+DAFTAR ISI
+
+
+HALAMAN JUDUL
+HALAMAN PENGESAHAN
+PERNYATAAN ORISINALITAS        4
+PERNYATAAN PENGALIHAN HAK CIPTA        4
+ABSTRAK        6
+ABSTRACT        8
+KATA PENGANTAR        10
+DAFTAR ISI        11
+DAFTAR GAMBAR        13
+DAFTAR TABEL        14
+BAB 1 PENDAHULUAN        15
+1.1 LATAR BELAKANG        15
+1.2 PERMASALAHAN        18
+1.3 BATASAN MASALAH        19
+1.4 TUJUAN        20
+1.5 MANFAAT        21
+1.6 SISTEMATIKA PENULISAN        22
+BAB 2 KAJIAN PUSTAKA        25
+2.1 DESKRIPSI PERMASALAHAN        25
+2.2 TEORI PENUNJANG        26
+2.2.1 Dokumentasi Pengkajian dan Batas dengan Klaim        26
+2.2.2 Speech-to-Text        27
+2.2.3 Speaker Diarization dan Identifikasi Peran        28
+2.2.4 Large Language Model untuk Dokumentasi Terstruktur        28
+2.2.5 Metode Koreksi Transkrip        29
+2.2.6 Metrik Evaluasi        30
+2.2.7 Basis Pengetahuan RAG dan BM25        32
+2.3 PENELITIAN TERKAIT        33
+BAB 3 DESAIN SISTEM        35
+3.1 DESKRIPSI SOLUSI        35
+3.2 PERANCANGAN SISTEM        37
+3.2.1 Arsitektur Sistem        37
+3.2.2 Kebutuhan Sistem        39
+3.2.3 Diagram Aktivitas Pemrosesan        39
+3.2.4 Rancangan Basis Data        40
+3.2.5 Tampilan Prototipe NAWALA        42
+3.2.6 Struktur Dokumentasi dan Aturan Pemrosesan        49
+3.2.7 Keamanan dan Privasi Data        50
+3.2.8 Rancangan Pengujian        51
+3.2.9 Rancangan Variabel dan Analisis Data        52
+3.2.10 Validitas dan Batas Rancangan        52
+BAB 4
+EKSPERIMEN DAN ANALISIS        55
+4.1 PARAMETER EKSPERIMEN        55
+4.2 KARAKTERISTIK DATA DAN KONDISI AKUSTIK        55
+4.3 TEMPAT UJI COBA        55
+4.4 WAKTU UJI COBA        56
+4.5 SPESIFIKASI PERALATAN UJI COBA        56
+4.6 HASIL EKSPERIMEN        56
+4.6.1 Hasil praproses audio        56
+4.6.2 Perbandingan metode koreksi        57
+4.7 ANALISIS HASIL EKSPERIMEN        59
+BAB 5 PENUTUP        61
+5.1 KESIMPULAN        61
+5.2 SARAN        61
+DAFTAR PUSTAKA        63
+LAMPIRAN        68
+LAMPIRAN A. IDENTITAS UNIT PENGUJIAN        68
+LAMPIRAN B. FORMAT CATATAN EVALUASI DAN KELUARAN DOKUMENTASI        69
+
+
+
+
+
+
+DAFTAR GAMBAR
+
+Gambar 3.1 Arsitektur sistem  …  38
+Gambar 3.2 Desain sistem  …  38
+Gambar 3.3 Diagram aktivitas pemrosesan  …  40
+Gambar 3.4 Diagram relasi entitas  …  41
+Gambar 3.5 Halaman masuk aplikasi NAWALA  …  43
+Gambar 3.6 Beranda NAWALA dalam Mode Medis  …  44
+Gambar 3.7 Bot Hub pada aplikasi NAWALA  …  45
+Gambar 3.8 Halaman dokumentasi pasien  …  46
+Gambar 3.9 Contoh laporan perawat dengan data fiktif  …  47
+Gambar 3.10 Landing page NAWALA  …  48
+Gambar 3.11 Panel admin untuk pengaturan maintenance  …  49
+Gambar 4.1 WER sebelum dan sesudah praproses, hasil eksploratif  …  59
+Gambar 4.2 WER menurut jenis sumber, hasil eksploratif  …  59
+________________
+
+
+DAFTAR TABEL
+
+Tabel 2.1 Posisi penelitian terhadap pustaka terkait  …  33
+Tabel 3.1 Status implementasi dan kebutuhan penguatan  …  36
+Tabel 3.2 Kebutuhan sistem  …  39
+Tabel 3.3 Fungsi tabel basis data  …  41
+Tabel 3.4 Skema dokumentasi terstruktur  …  49
+Tabel 3.5 Pemetaan permasalahan, solusi, tujuan, manfaat, dan pengujian  …  52
+Tabel 4.1 Parameter eksperimen terbaru  …  55
+Tabel 4.2 Informasi perangkat dan bukti yang masih perlu dilengkapi  …  56
+Tabel 4.3 Perbandingan audio asli dan hasil praproses  …  57
+Tabel 4.4 Kesalahan kata menurut metode koreksi  …  57
+Tabel 4.5 Perubahan hasil LLM menurut jenis sumber  …  58
+Tabel 4.6 Perbandingan waktu dan batas interpretasi  …  58
+Tabel A.1 Identitas unit uji, status acuan, dan WER  …  68
+Tabel B.1 Kolom catatan evaluasi … 69
+Tabel B.2 Contoh isi draf pengkajian, seluruh data fiktif … 70
+
+
+1. 
+PENDAHULUAN
+
+
+   1. LATAR BELAKANG
+Transformasi digital pada pelayanan kesehatan mendorong pengelolaan informasi pasien melalui rekam medis elektronik. Peraturan Menteri Kesehatan Republik Indonesia Nomor 24 Tahun 2022 tentang Rekam Medis menjadi salah satu landasan penyelenggaraan rekam medis elektronik di Indonesia, termasuk perhatian terhadap keamanan, kerahasiaan, keutuhan, dan ketersediaan data [13]. Dalam konteks tersebut, dokumentasi perlu disusun dengan jelas agar informasi yang diperoleh pada satu tahap pelayanan dapat ditinjau pada tahap berikutnya.
+Salah satu sumber informasi pelayanan adalah percakapan antara perawat dan pasien ketika pengkajian. Percakapan dapat memuat keluhan, waktu munculnya keluhan, riwayat kesehatan, penggunaan obat, serta respons pasien terhadap kondisi yang dialami. Informasi tersebut perlu dicatat secara tepat agar dapat digunakan untuk asuhan keperawatan dan komunikasi antarprofesi. Catatan perawat merupakan bagian dari rekam medis, bukan sekadar laporan administratif untuk dokter. Pencatatan dilakukan oleh pemberi pelayanan dengan identitas dan waktu yang jelas serta diintegrasikan dengan catatan profesi lain [13].
+Informasi hasil pengkajian menjadi bagian dokumentasi keperawatan dan tidak otomatis merupakan diagnosis medis. Standar Profesi Perawat mengatur kompetensi profesi [11], sedangkan ketentuan pengelolaan tenaga kesehatan menjadi konteks kewenangan pelayanan [14]. Pada penelitian ini, AI hanya menyusun informasi yang dinyatakan dalam percakapan; keputusan klinis tetap berada pada tenaga kesehatan yang berwenang.
+Dalam asuhan rawat inap terintegrasi, instrumen akreditasi rumah sakit memuat evaluasi berkala dan verifikasi harian oleh dokter penanggung jawab pelayanan (DPJP), dengan bukti pada Catatan Perkembangan Pasien Terintegrasi (CPPT) [4]. Telaah ini berhubungan dengan koordinasi asuhan. Verifikasi klaim merupakan proses tersendiri yang melibatkan dokter, koder, dan verifikator BPJS Kesehatan [12]. Oleh karena itu, ketiga proses tersebut perlu dibedakan dalam rancangan aplikasi.
+Teknologi pengenalan suara atau speech recognition menyediakan cara untuk mengubah ucapan menjadi teks. Tinjauan sistematis terbaru menunjukkan bahwa pemanfaatan pengenalan suara dan AI scribe pada dokumentasi klinis memberi hasil yang beragam menurut lingkungan serta cara penggunaannya [26]. Oleh sebab itu, keluaran Speech-to-Text (STT) perlu dievaluasi, khususnya pada kata yang berpengaruh terhadap makna, seperti penyangkalan, angka, durasi, dan istilah kesehatan.
+Transkripsi otomatis belum dengan sendirinya menghasilkan dokumentasi yang ringkas dan terstruktur. Ucapan dapat mengandung pengulangan, pertanyaan yang belum dijawab, koreksi informasi, maupun percakapan di luar keluhan. Pendekatan AI scribe memanfaatkan pemrosesan suara dan teks untuk membantu penyusunan catatan. Sasseville et al. menemukan potensi pengurangan beban dokumentasi pada sebagian penerapan, tetapi bukti yang tersedia masih beragam dan belum menjamin manfaat yang sama pada setiap lingkungan pelayanan [26]. Temuan tersebut mendukung perlunya pengujian pada konteks penggunaan yang spesifik.
+Jacques et al. melaporkan bahwa waktu perawat pada pengisian flowsheet rekam medis elektronik rata-rata mencapai 31,11% per sif 12 jam [10]. Angka tersebut berasal dari konteks penelitian tersebut dan tidak digunakan sebagai estimasi beban kerja di Rumah Sakit Ahmad Yani Surabaya. Temuan ini memberi alasan untuk mengukur waktu penyusunan catatan bersama kualitas informasinya pada konteks penelitian ini.
+Large Language Model (LLM) dapat digunakan untuk mengolah transkripsi menjadi ringkasan dan menempatkan informasi pada struktur yang ditentukan. Christof et al. membahas penggunaan LLM dalam dukungan alur kerja pelayanan primer, termasuk dokumentasi dan pengelolaan informasi, dengan perhatian terhadap reliabilitas serta pengawasan manusia [3]. Dalam penelitian ini, LLM diarahkan untuk mengekstraksi informasi yang dinyatakan dalam percakapan. Informasi yang tidak tersedia tidak boleh diisi berdasarkan dugaan model, sedangkan pernyataan yang belum jelas perlu ditandai untuk dikonfirmasi.
+Percakapan perawat dan pasien juga memerlukan atribusi pembicara yang tepat. Pertanyaan perawat mengenai suatu gejala tidak dapat langsung dianggap sebagai keluhan pasien. Speaker diarization memisahkan bagian rekaman berdasarkan pembicara, sementara identifikasi peran memetakan label pembicara menjadi perawat atau pasien. Zolensky et al. menunjukkan bahwa kedua proses tersebut berbeda dan informasi diarization yang akurat dapat membantu identifikasi peran dalam percakapan klinis [33]. Karena itu, aplikasi perlu menyediakan pemeriksaan label peran sebelum dokumentasi digunakan lebih lanjut.
+Penelitian ini mengembangkan modul dokumentasi percakapan perawat–pasien pada aplikasi NAWALA berbasis Flutter dan WebView. Modul masih bernama Bot BPJS pada kode, tetapi dipakai untuk dokumentasi pengkajian. Perawat merekam percakapan, AssemblyAI menghasilkan transkrip berlabel, dan agen Mastra dirancang mengelola penyusunan draf dengan LLM. Perawat memeriksa hasil sebelum membagikannya kepada dokter. Fokus penelitian adalah ketepatan informasi dan manfaat bantuan AI pada dokumentasi.
+Studi kasus diarahkan pada Rumah Sakit Ahmad Yani Surabaya. Unit pelayanan, format pengkajian, serta prosedur penyerahan dan telaah dokumentasi perlu dikonfirmasi melalui observasi dan wawancara dengan pihak rumah sakit. Masukan awal dari luar lokasi studi tidak dianggap mewakili alur kerja rumah sakit tersebut. Pengujian awal menggunakan percakapan simulasi; naskah ini tidak menyatakan bahwa pengumpulan data pelayanan nyata atau penerapan operasional telah dilaksanakan.
+Pustaka yang ada memberi landasan perlunya evaluasi, tetapi bukan eksperimen langsung atas prototipe, bahasa, dan tugas perawat yang dirancang pada penelitian ini. Lukac et al. menguji dua AI scribe terhadap praktik biasa pada 238 dokter rawat jalan dan menemukan penurunan waktu pencatatan pada salah satu aplikasi, sedangkan aplikasi lainnya tidak menunjukkan perubahan yang signifikan terhadap kontrol [18]. Penelitian tersebut menunjukkan bahwa manfaat waktu perlu diuji menurut sistem dan alur penggunaannya; pembandingnya bukan penyusunan catatan perawat dari transkrip STT yang disamakan.
+Celah yang ditangani adalah kebutuhan bukti manfaat tambahan LLM pada penyusunan dokumentasi percakapan perawat–pasien berbahasa Indonesia dengan transkrip masukan dan format catatan akhir yang sama. Kontribusi penelitian terletak pada penerapan alur perekaman, atribusi pembicara, penyusunan draf, serta pemeriksaan perawat yang dievaluasi secara terpisah. Penelitian menilai waktu penyelesaian dan kualitas catatan, termasuk ketika ucapan mengandung negasi, koreksi, ketidakpastian, dan kondisi rekaman yang kurang ideal.
+Kesalahan transkripsi pada percakapan klinis tidak selalu terwakili oleh word error rate (WER). Ellis et al. menunjukkan bahwa WER berkorelasi lemah dengan penilaian risiko oleh klinisi, karena satu penyangkalan atau angka yang salah dapat membalik makna meskipun WER rendah [6]. Salah dengar dapat dikoreksi setelah transkripsi dengan beberapa cara, mulai dari aturan pola (regex), kamus pasangan kata (exact matching), koreksi ejaan kontekstual (CSC), pencocokan kemiripan terhadap daftar istilah (fuzzy matching), hingga LLM yang diarahkan hanya membetulkan kata [21], [17]. LLM telah dicoba untuk transkripsi dan ringkasan percakapan dokter–pasien berbahasa Indonesia [16], tetapi belum dibandingkan secara berpasangan dengan metode koreksi lain pada percakapan keperawatan berbahasa Indonesia. Karena itu, penelitian ini menguji koreksi LLM terhadap seluruh metode koreksi tersebut pada transkrip STT yang sama dari banyak pembicara dan beberapa tingkat derau.
+
+
+   2. PERMASALAHAN
+Percakapan perawat–pasien yang diubah menjadi teks dan draf catatan oleh STT dan LLM dapat mengurangi pekerjaan dokumentasi, tetapi hasilnya dapat memuat kesalahan kata, pertukaran label pembicara, penyangkalan atau angka yang berubah, serta informasi yang tidak didukung percakapan. Kesalahan tersebut terbawa ke catatan yang dibaca dokter sehingga perlu dideteksi dan dibatasi. Selain itu, belum jelas apakah koreksi otomatis dengan LLM lebih baik daripada metode koreksi lain (regex, exact matching, CSC, dan fuzzy) dalam memperbaiki transkrip tanpa merusak kata yang sudah benar, dan apakah dokumentasi yang dihasilkan tetap lengkap dan sesuai percakapan pada kondisi perekaman yang tidak ideal. Berdasarkan latar belakang tersebut, penelitian ini memuat lima permasalahan berikut.
+1.        Bagaimana merekam percakapan perawat–pasien dan menangani kegagalan pemrosesan dengan memanfaatkan sumber audio atau transkrip yang masih tersedia?
+2.        Bagaimana menghasilkan transkrip percakapan berbahasa Indonesia dengan atribusi peran perawat dan pasien yang dapat diperiksa, dan seberapa tepat transkrip tersebut (kesalahan kata, penyangkalan, dan angka) pada kondisi perekaman yang berbeda?
+3.        Bagaimana mengoreksi kesalahan transkrip dengan LLM dan metode pembanding tanpa merusak kata yang sudah benar, lalu menyusun draf terstruktur yang mempertahankan fakta, negasi, dan ketidakpastian sumber?
+4.        Bagaimana menyediakan pemeriksaan dan penyuntingan draf oleh perawat serta penyampaian dokumentasi kepada dokter dengan akses data yang terbatas pada pemilik sesi dan status sesi yang jelas?
+5. Bagaimana perbedaan kualitas dokumentasi dan waktu penyelesaian antara STT saja dan STT dengan LLM pada sumber serta format catatan yang sama, dan bagaimana hasil perbandingan metode koreksi sebagai eksperimen pendukung?
+
+
+   3. BATASAN MASALAH
+Agar pembahasan tetap terfokus pada rumusan masalah tersebut, ruang lingkup proyek akhir ini dibatasi sebagai berikut.
+1. Aplikasi berjalan pada Android dan dirancang untuk merekam percakapan perawat-pasien. STT serta penyusunan draf dilakukan setelah perekaman selesai. Audio TTS digunakan sebagai bahan eksperimen simulasi, bukan pengganti bukti percakapan pelayanan nyata.
+2.        Sumber utama adalah percakapan satu perawat dan satu pasien berbahasa Indonesia. STT menggunakan AssemblyAI dengan label pembicara. Pemetaan peran diperiksa berdasarkan konteks percakapan, bukan biometrik suara. Koreksi label berbasis LLM diuji terpisah dari keluaran STT mentah. Pembicara tambahan dan generalisasi ke seluruh bahasa daerah berada di luar cakupan utama.
+3.        Penyusunan draf dirancang memakai agen Mastra yang memanggil model LLM. Versi agent, penyedia dan nama model, instruksi, serta pengaturan aktual dicatat dan ditetapkan sebelum pengujian. Agent hanya mengolah informasi percakapan untuk lima bagian pengkajian. Koreksi transkrip dibatasi pada pembetulan salah dengar oleh LLM dan empat metode pembanding (regex, exact matching, CSC, dan fuzzy); seluruh metode tidak boleh menambah, menghapus, atau menyimpulkan isi. Diagnosis, resep, dan tindakan otomatis berada di luar fungsi sistem.
+4.        Perawat memeriksa dan menyunting draf, lalu membagikan teks, PDF, atau DOCX kepada dokter tujuan. Dokter menelaah hasil di luar aplikasi tanpa akun dokter. Penelitian berfokus pada dokumentasi dengan agen Mastra; fitur chat umum, VPN, SSH, dan kendali komputer berada di luar pengujian. Integrasi langsung rekam medis dan autentikasi resmi CPPT belum menjadi cakupan.
+5. Evaluasi eksploratif memakai 20 unit audio: delapan rekaman manusia dan dua belas audio TTS dengan dialog fiktif. Label usia dan jenis kelamin sintetis merupakan atribut skenario. Kondisi D35/D50/D60 merupakan simulasi derau; jumlah unit tidak disamakan dengan jumlah peserta manusia. Hasil dipisahkan berdasarkan jenis sumber [31].
+
+
+   4. TUJUAN
+Penelitian bertujuan mengembangkan dokumentasi percakapan perawat-pasien berbahasa Indonesia yang dapat ditelusuri ke transkrip asli. Kontribusinya adalah integrasi alur perekaman dan pemeriksaan perawat, serta evaluasi koreksi LLM terhadap metode pembanding pada transkrip yang sama. Penelitian tidak mengklaim sebagai yang pertama menggabungkan STT dan LLM. Evaluasi dokumentasi akhir tetap diperlukan karena penurunan kesalahan transkrip belum membuktikan bahwa draf lebih lengkap, benar, atau cepat diselesaikan [6], [27].
+Sejalan dengan rumusan masalah dan batasan tersebut, tujuan proyek akhir ini adalah sebagai berikut.
+1.        Mengintegrasikan perekaman audio, penyimpanan hasil pemrosesan, dan proses ulang berdasarkan sumber yang masih tersedia, serta mengidentifikasi batas pemulihannya.
+2.        Mengintegrasikan STT, pemisahan pembicara, dan pemeriksaan label perawat–pasien serta mengukur kesalahan kata dan label secara terpisah.
+3. Mengembangkan koreksi transkrip dan penyusunan draf pengkajian dengan LLM, disertai pengukuran perbaikan maupun kerusakan kata dan pemeriksaan terhadap fakta sumber.
+4.        Mengembangkan peninjauan draf yang dapat disunting perawat serta penyampaian dokumentasi kepada dokter dalam bentuk salinan teks, PDF, atau DOCX, dengan akses data terbatas pada perawat pemilik sesi.
+5. Membandingkan STT saja dengan STT dan LLM berdasarkan WER, kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu proses pada masukan serta acuan yang sama; membandingkan lima metode koreksi sebagai eksperimen pendukung.
+
+
+   5. MANFAAT
+Tercapainya tujuan tersebut diharapkan memberikan manfaat berikut. Setiap manfaat berkaitan dengan tujuan pada nomor yang sama dan akan dinilai melalui pengujian.
+1.        Membantu perawat melanjutkan dokumentasi dari audio atau transkrip yang masih tersedia, serta memberikan informasi yang jelas ketika sesi tidak dapat dipulihkan.
+2.        Membantu perawat dan dokter membedakan pertanyaan perawat dari informasi yang disampaikan pasien serta menelusuri kesalahan atribusi.
+3.        Membantu perawat menyusun informasi pengkajian ke dalam catatan terstruktur yang tetap dapat diperiksa terhadap sumbernya.
+4.        Memudahkan perawat menyampaikan dokumentasi yang telah diperiksa kepada dokter melalui kanal yang sudah dipakai sehari-hari serta memperjelas tanggung jawab perawat atas isi catatan sebelum dibagikan.
+5.        Menyediakan bukti bagi institusi dan pengembang untuk memilih metode koreksi transkrip dari perbandingan LLM dengan metode lain berdasarkan kualitas transkrip, kualitas catatan, dan waktu penyelesaiannya.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   6. SISTEMATIKA PENULISAN
+Untuk mencapai tujuan tersebut secara runtut, sistematika pembahasan dalam buku proyek akhir ini meliputi:
+________________
+
+
+Bab 1
+	Pendahuluan
+Membahas latar belakang, permasalahan, batasan masalah, tujuan, manfaat, dan sistematika penulisan.
+	Bab 2
+	Kajian Pustaka
+Membahas deskripsi permasalahan, teori penunjang tentang dokumentasi pengkajian, STT, diarization, LLM, dan metrik evaluasi, serta penelitian terkait.
+	Bab 3
+	Desain Sistem
+Membahas deskripsi solusi dan perancangan sistem meliputi arsitektur, kebutuhan sistem, diagram, basis data, antarmuka, struktur dokumentasi, keamanan data, rancangan pengujian, serta rancangan variabel dan analisis data.
+	Bab 4
+	Eksperimen dan Analisis
+Membahas parameter eksperimen, karakteristik data, tempat dan waktu uji coba, spesifikasi peralatan, hasil eksperimen, dan analisis hasil. Nilai pengukuran diisi setelah pengujian dilaksanakan.
+	Bab 5
+	Penutup
+Memuat kesimpulan dan saran berdasarkan hasil pengujian.
+
+
+	Pembahasan selanjutnya diawali dengan kajian pustaka pada Bab 2 sebagai landasan rancangan sistem.
+________________
+
+
+________________
+
+
+   2. 
+KAJIAN PUSTAKA
+Bab 1 menunjukkan bahwa dokumentasi pengkajian dari percakapan perawat–pasien perlu mempertahankan fakta, atribusi pembicara, dan pemeriksaan perawat sebelum digunakan dokter. Bab ini menguraikan permasalahan dalam dokumentasi percakapan perawat–pasien, kemudian membahas teori penunjang pada bidang yang terkait, yaitu dokumentasi pengkajian, Speech-to-Text, speaker diarization, dan Large Language Model. Bab ini ditutup dengan ulasan penelitian terkait yang memperjelas posisi penelitian.
+
+
+      7. DESKRIPSI PERMASALAHAN
+Permasalahan pada Subbab 1.2 diuraikan lebih rinci berdasarkan kondisi prototipe NAWALA yang sudah berjalan. Uraian disusun menurut lima topik yang sama sebagai berikut.
+1.        Implementasi merekam audio lokal dan mempertahankannya sementara apabila STT gagal agar dapat diproses ulang. Setelah STT berhasil, berkas audio lokal dihapus sebelum seluruh penyimpanan lanjutan selesai. Karena itu, keberadaan proses ulang belum menjamin pemulihan ketika aplikasi ditutup paksa atau penyimpanan basis data gagal. Penelitian memerlukan salinan audio terkontrol untuk penyusunan referensi dan pemeriksaan hasil.
+2.        AssemblyAI menghasilkan kelompok pembicara yang dipetakan menjadi perawat dan pasien. Urutan kelompok tidak membuktikan peran. Ketika hanya satu kelompok terdeteksi, aplikasi dapat meminta LLM menaksir peran dari teks. Hasil tersebut bukan pemisahan suara berdasarkan audio dan perlu dibedakan dari diarization mentah. Pertanyaan balik pasien serta jawaban perawat menjadi kasus penting dalam evaluasi. Ketepatan transkrip pada kondisi perekaman yang tidak ideal (gangguan latar, jarak jauh, dan suara pelan) belum diketahui, dan satu penyangkalan atau angka yang salah dapat membalik makna meskipun WER rendah [6].
+3.        Transkrip memuat informasi yang tersebar, pengulangan, dan ketidakpastian. agen Mastra dipilih untuk mengelola penyusunan draf dengan LLM. Draf harus mempertahankan fakta serta asal informasi. Jika agent atau model gagal, perawat tetap menggunakan transkrip untuk menyusun catatan. Salah dengar pada transkrip dapat dikoreksi oleh LLM yang hanya diizinkan membetulkan kata [21] atau oleh metode yang lebih sederhana (regex, exact matching, CSC, dan fuzzy); LLM perlu dibandingkan dengan setiap metode tersebut dan tidak boleh merusak kata yang sudah benar.
+4.        Perawat perlu memeriksa transkrip dan draf sebelum menyampaikan hasil kepada dokter. Aplikasi menyediakan penyuntingan serta ekspor tanpa akun dokter. Proses berbagi tidak membuktikan bahwa dokter telah menerima, membaca, atau memverifikasi dokumentasi. Pengujian perlu memeriksa kesesuaian isi ekspor, status sesi, dan pembatasan akses pengguna.
+5.        Waktu pemrosesan LLM dan waktu koreksi dapat mengurangi manfaat otomatisasi. Jumlah kata atau rasio pemendekan tidak membuktikan ketepatan catatan. Manfaat dinilai melalui pembandingan catatan akhir pada tugas yang setara, dengan draf awal disimpan agar kesalahan model tidak tertutupi oleh koreksi perawat. Perbandingan utama adalah koreksi LLM terhadap setiap metode koreksi lain (regex, exact matching, CSC, dan fuzzy), dengan STT tanpa koreksi sebagai titik acuan.
+
+
+      8. TEORI PENUNJANG
+Subbab ini membahas teori yang mendasari rancangan, yaitu dokumentasi pengkajian dan batasnya dengan klaim, Speech-to-Text, speaker diarization dan identifikasi peran, Large Language Model untuk dokumentasi terstruktur, serta metrik yang dipakai dalam evaluasi.
+2.2.1 Dokumentasi Pengkajian dan Batas dengan Klaim
+Dokumentasi perawat mencatat pengkajian serta asuhan sesuai lingkup profesinya. Pencatatan terintegrasi tidak menghilangkan identitas atau tanggung jawab masing-masing penulis [13]. Dalam rancangan ini, draf otomatis hanya memuat informasi percakapan; penilaian dan tindakan yang belum tercatat tetap dilengkapi oleh pemberi pelayanan.
+Perawat memeriksa akurasi catatannya, sedangkan dokter menelaah informasi yang relevan untuk pelayanan. Pada rawat inap, telaah DPJP atas asuhan terintegrasi mempunyai dasar pada elemen PAP 1.2 [4]. Cara pelaksanaan, interval, dan formulir di unit studi kasus mengikuti SOP rumah sakit. Diagnosis keperawatan tidak harus sama dengan diagnosis medis karena objek penilaiannya berbeda [11]. Penetapan atau konfirmasi diagnosis medis memerlukan penilaian dokter beserta informasi klinis yang relevan.
+Istilah verifikasi perlu dibedakan menjadi tiga hal, yaitu pemeriksaan kesesuaian draf dengan sumber oleh perawat, telaah informasi oleh dokter untuk koordinasi asuhan dan penilaian diagnosis, serta verifikasi klaim pembiayaan. Prototipe menyediakan fungsi pertama dan menyiapkan bahan untuk fungsi kedua; fungsi ketiga berada di luar cakupan.
+Dalam pedoman INA-CBG, diagnosis dan resume medis menjadi tanggung jawab dokter, sedangkan pengodean dan pemeriksaan berkas klaim dilakukan oleh koder serta verifikator BPJS Kesehatan [12], [15]. Catatan keperawatan dapat menjadi informasi pendukung, tetapi tidak menggantikan resume medis maupun syarat klaim, sehingga prototipe tidak dimaksudkan untuk menjamin klaim dibayar.
+2.2.2 Speech-to-Text
+Speech-to-Text (STT) mengubah sinyal ucapan menjadi teks. Hasil pemanfaatannya pada dokumentasi klinis beragam menurut lingkungan dan alur kerja [26]. Implementasi yang ditelaah merekam berkas audio terlebih dahulu, kemudian mengirimkannya ke layanan AssemblyAI. Dengan demikian, hasil akhir tidak ditampilkan sebagai transkripsi langsung setiap kata selama perekaman.
+Whisper merupakan contoh perkembangan STT multibahasa [23], sedangkan prototipe ini menggunakan AssemblyAI. Konfigurasi eksperimen menetapkan bahasa Indonesia dan perkiraan dua pembicara [1]. Nama serta versi model yang benar-benar dipakai harus dicatat dari pelaksanaan uji, bukan disimpulkan dari nama penyedianya.
+Keluaran STT pada percakapan klinis dapat memuat salah dengar yang mengubah makna. Ellis et al. melaporkan bahwa WER berkorelasi lemah dengan penilaian risiko oleh klinisi sehingga negasi, angka, dan nama obat perlu dinilai terpisah [6]. Tran et al. menguji empat mesin STT pada 36 percakapan layanan primer dokter–pasien berbahasa Inggris dengan WER 8,8% sampai 10,5% [27]; angka tersebut tidak sebanding langsung dengan percakapan perawat–pasien berbahasa Indonesia. Pengurangan noise juga tidak selalu membantu: studi pada ASR medis melaporkan bahwa speech enhancement dapat menurunkan akurasi [2]. Pengujian pada dialog medis dengan beberapa tingkat derau menunjukkan bahwa kesalahan meningkat tajam ketika derau lebih keras daripada suara percakapan [20], dan pola serupa ditemukan pada ASR bahasa daerah Indonesia ketika SNR turun [22]. Karena itu, derau latar dan kejernihan suara dicatat per peserta.
+2.2.3 Speaker Diarization dan Identifikasi Peran
+Speaker diarization mengelompokkan bagian audio menurut pembicara, sedangkan identifikasi peran memetakan kelompok tersebut menjadi perawat atau pasien [33]. Label kelompok A atau B tidak langsung menyatakan profesi seseorang. Pada aplikasi, pemetaan awal perlu diperiksa dan dapat ditukar oleh perawat. Pemeriksaan mengacu pada isi serta konteks sesi. Kemampuan memutar cuplikan audio per kelompok belum dinyatakan sebagai fitur yang tersedia.
+Jika layanan hanya mendeteksi satu pembicara, aplikasi dapat melakukan relabel berbasis LLM terhadap potongan teks. Prediksi ini memakai pola bahasa dan dapat keliru ketika pasien bertanya atau perawat menjawab. Evaluasi menyimpan label mentah sebelum relabel, label sesudah relabel, dan hasil koreksi perawat sebagai tahap yang berbeda. Diarization maupun pemetaan peran tersebut bukan autentikasi identitas biometrik.
+2.2.4 Large Language Model untuk Dokumentasi Terstruktur
+LLM dapat mengolah transkrip menjadi ringkasan dan mengisi struktur yang ditentukan. Christof et al. menekankan reliabilitas dan pengawasan manusia pada penggunaan LLM untuk dokumentasi pelayanan primer [3], sedangkan Sasseville et al. menunjukkan bahwa bukti manfaat AI scribe masih beragam [26]. Karena itu, keluaran LLM diperlakukan sebagai draf yang diperiksa perawat.
+Mastra adalah kerangka kerja untuk membangun agent AI. Agent menerima instruksi dan memakai model LLM untuk menyelesaikan tugas; model serta penyedianya dapat dikonfigurasi [19]. Pada rancangan PA ini, tugas agent dibatasi pada ekstraksi dan penyusunan draf pengkajian dari transkrip. Mastra menjadi lapisan pengelola proses, sedangkan kemampuan bahasa berasal dari model LLM di belakangnya. Draf tetap diperiksa perawat.
+2.2.5 Metode Koreksi Transkrip
+Salah dengar pada keluaran STT dapat dikoreksi setelah transkripsi tanpa mengubah layanan STT. Penelitian ini memakai lima metode koreksi yang bekerja pada teks yang sama. Regex mengganti potongan kata yang cocok dengan aturan pola yang ditulis tangan, misalnya “nafas” menjadi “napas”. Exact matching mengganti kata hanya bila kata tersebut persis terdapat pada kamus pasangan salah–benar. Koreksi ejaan kontekstual (CSC) memilih kandidat pengganti berdasarkan kemiripan ejaan dan kata di sekitarnya; versi yang dipakai adalah versi sederhana, bukan model neural yang dilatih pada data besar [28]. Pencocokan fuzzy mengganti kata yang mirip istilah pada daftar tetap berdasarkan jarak edit (jarak Levenshtein) dan ambang kemiripan. Keempat metode tersebut deterministik dan cepat, tetapi hanya menjangkau kesalahan yang tercakup aturan, kamus, atau daftar istilahnya.
+LLM memperbaiki salah dengar dengan mempertimbangkan konteks [21], [17]. Instruksinya membatasi perubahan fakta, negasi, dan angka. Pengaturan metode ditetapkan dari data pengembangan sebelum pengujian; contoh pada instruksi tidak sama dengan pelatihan ulang bobot model. LLM dijalankan tiga kali untuk melihat variasi hasil. Penilaian dokumentasi dengan model lain dapat menjadi pemeriksaan tambahan, tetapi tetap perlu dibandingkan dengan penilaian manusia [30].
+2.2.6 Metrik Evaluasi
+Akurasi transkripsi diukur menggunakan Word Error Rate (WER), yaitu proporsi operasi penggantian, penghapusan, dan penambahan kata terhadap jumlah kata referensi. Persamaan yang digunakan adalah sebagai berikut.
+WER = (S + D + I) / N × 100%  (2.1)
+S menyatakan jumlah penggantian kata, D jumlah penghapusan, I jumlah penambahan, dan N jumlah kata pada transkrip referensi. WER lebih rendah menunjukkan lebih sedikit kesalahan pengenalan kata dan nilainya dapat melebihi 100% jika penambahan sangat banyak. Teks dinormalisasi dengan aturan yang sama untuk referensi dan keluaran STT, sedangkan negasi, angka, satuan, serta kata yang memengaruhi arti tidak dihapus.
+Kelengkapan informasi dinilai berdasarkan daftar fakta relevan pada transkrip referensi. Fakta dianggap tercakup apabila maknanya benar, atribusi pembicaranya tepat, dan negasi atau ketidakpastiannya dipertahankan. Kelengkapan dihitung dengan Persamaan 2.2.
+K = (Fbenar) / (Freferensi) × 100%  (2.2)
+Fbenar adalah jumlah fakta referensi yang tercakup dengan benar dan Freferensi adalah jumlah seluruh fakta relevan pada audio referensi. Apabila Freferensi nol, nilai dilaporkan tidak dapat dihitung. Informasi yang tidak disebutkan tidak dihitung sebagai fakta yang hilang. Fakta acuan mengikuti ucapan yang benar-benar terekam, termasuk improvisasi dan koreksi dalam percakapan.
+Kesesuaian isi dinilai per fakta: isi, negasi, angka, waktu, dan pembicara harus sesuai acuan. Nilainya adalah jumlah fakta keluaran yang sesuai dibagi seluruh fakta keluaran yang dapat dinilai × 100%; jenis kesalahan dilaporkan bersama jumlah benar/total. Konsistensi faktual menilai dukungan sumber atas setiap pernyataan keluaran, yang dikelompokkan menjadi didukung, bertentangan, atau tidak didukung. Acuan utama ialah audio dan transkrip manual; pada draf LLM, dukungan dari transkrip masukan juga ditelusuri.
+KF = (Cdidukung) / (Ckeluaran) × 100%  (2.3)
+Cdidukung adalah jumlah klaim yang didukung sumber, sedangkan Ckeluaran adalah seluruh klaim faktual unik pada keluaran. Jika keluaran tidak memuat klaim, KF dilaporkan sebagai tidak dapat dihitung, bukan 100%. Klaim tidak didukung dan klaim bertentangan juga dilaporkan sebagai jumlah per sesi agar persentase tinggi tidak menyembunyikan kesalahan yang penting.
+Waktu STT diukur sejak audio dikirim hingga transkrip diterima. Waktu LLM dan waktu kerja perawat dicatat terpisah; waktu kerja dimulai saat transkrip atau draf dibuka sampai catatan siap. Durasi audio, jumlah gagal/total percobaan, serta waktu total sampai catatan siap dilaporkan. Tahap yang berjalan bersamaan tidak dijumlahkan dua kali.
+Tmesin = Tkeluaran diterima − Tmasukan dikirim  (2.4)
+Ketepatan atribusi mengukur proporsi kata yang memiliki label perawat atau pasien yang benar di antara kata keluaran STT yang cocok dengan kata referensi setelah penyelarasan. Persamaan 2.5 digunakan untuk setiap tahap label secara terpisah. Ukuran ini adalah ketepatan peran bersyarat pada kata yang cocok, bukan diarization error rate berbasis durasi audio.
+KA = (Wbenar) / (Wsejajar) × 100%  (2.5)
+Wbenar adalah jumlah kata cocok dengan label peran benar; Wsejajar adalah jumlah seluruh kata yang cocok dan dapat diberi label acuan. Kata hasil substitusi atau sisipan tidak dimasukkan dalam penyebut ini, tetapi tetap dihitung pada WER. Jumlah kata yang dapat dinilai dan proporsinya terhadap kata referensi dilaporkan. Jika tidak ada kata yang memenuhi syarat, nilai atribusi dilaporkan tidak dapat dihitung. Bagian tumpang tindih yang tidak dapat dinilai dicatat beserta alasannya.
+Keberhasilan pemulihan mengukur proporsi percobaan gangguan yang dapat dilanjutkan menggunakan audio atau transkrip yang masih tersedia tanpa mengulang seluruh wawancara. Keberhasilan tidak cukup dinilai dari terisinya kolom: sumber harus sesuai sesi, hasil harus dapat ditinjau, dan kehilangan data harus dicatat. Persamaan 2.6 digunakan per jenis gangguan; waktu pemulihan dihitung sejak upaya pemulihan dimulai sampai hasil siap diperiksa. Gangguan yang tidak dapat dipulihkan tetap dilaporkan sebagai kegagalan.
+KP = (Nberhasil) / (Nskenario) × 100%  (2.6)
+Nberhasil adalah jumlah skenario gangguan yang berhasil dipulihkan, sedangkan Nskenario adalah seluruh skenario gangguan yang diuji.
+Pada koreksi transkrip, dihitung pula jumlah kata salah yang berhasil dibetulkan dan jumlah kata benar yang dirusak oleh koreksi. Kesalahan pada kata penyangkalan dan angka dilaporkan terpisah karena WER leksikal tidak menggambarkan risiko klinis [6]. Kestabilan LLM dinyatakan sebagai selisih WER antarpanggilan pada audio dan metode yang sama, sedangkan waktu koreksi dilaporkan terpisah dari waktu STT.
+Hasil pada Bab 4 menggunakan arsip lokal uji20-aai-20261202 yang dapat ditelusuri ke manifest dan keluaran model [31]. PDF laporan 2 Desember [32] menyebut hasil 9,5% menjadi 7,7% dan 20 orang, sedangkan arsip lokal memuat delapan rekaman manusia serta dua belas audio sintetis dengan hasil berbeda. Hubungan versi belum diketahui; angka PDF tidak digabungkan dengan hasil lokal. WER lokal memakai substitusi, penghapusan, dan sisipan setelah normalisasi. Kode mengubah angka menjadi kata, mengabaikan kapitalisasi dan tanda baca, serta membuang daftar tertentu kata pengisi dari kedua sisi. Dampak normalisasi angka desimal, satuan, dan negasi perlu diuji tersendiri.
+Analisis berpasangan menggunakan bootstrap 10.000 pengambilan ulang dengan seed 2026 [5], Wilcoxon [29], dan koreksi Holm [9] untuk empat perbandingan LLM terhadap metode koreksi lain. Perhitungan ini mengikuti arsip lokal [31]. Namun, dua belas audio sintetis bukan peserta manusia independen; skenario dan suara dapat saling berkaitan. Nilai p gabungan tidak dipakai sebagai bukti keunggulan klinis atau hasil pada 20 manusia. Unit analisis manusia dan sintetis disajikan terpisah, dan acuan draf harus diverifikasi sebelum inferensi final.
+2.2.7        Basis Pengetahuan RAG dan BM25[g]
+Retrieval-Augmented Generation (RAG) mengambil rujukan sebelum LLM menyusun jawaban [7]. BM25 merupakan fungsi pemeringkatan berbasis kecocokan istilah [25]. Dokumentasi aplikasi memuat pencarian BM25 pada ringkasan panduan lokal; parameter dan isi indeks harus dicatat untuk versi yang diuji. Fitur ini merupakan pendukung dan tidak menjadi sumber data pasien pada eksperimen koreksi. Keberadaan kutipan tidak menjamin kebenaran jawaban.
+
+
+      9. PENELITIAN TERKAIT
+Penelitian terkait memuat hasil penelitian pihak lain pada permasalahan yang berdekatan dengan penelitian ini. Sasseville et al. meninjau dampak AI scribe [26], sedangkan Lukac et al. menjadi pembanding empiris karena menguji dua AI scribe terhadap praktik biasa pada dokter rawat jalan [18]. Christof et al. membahas penggunaan LLM pada pelayanan primer [3], Zolensky et al. membahas identifikasi peran pembicara pada percakapan klinis [33], dan Radford et al. memperkenalkan model pengenalan suara multibahasa [23]. Tran et al. menguji mesin STT pada percakapan dokter–pasien [27], Ellis et al. menilai dampak kesalahan STT terhadap risiko klinis [6], Chondhekar et al. meneliti pengaruh pengurangan derau pada ASR medis [2], dan Moser et al. menguji ketahanan STT terhadap derau pada dialog medis [20]. Untuk koreksi transkrip, Naderi et al. menelaah antarmuka LLM dengan keluaran ASR [21], Li et al. menguji koreksi ASR dengan LLM pada beberapa bahasa termasuk bahasa Indonesia [17], dan Wang et al. mengusulkan koreksi ejaan kontekstual setelah ASR [28]. Khatim et al. menerapkan LLM untuk transkripsi dan ringkasan percakapan dokter–pasien berbahasa Indonesia [16].
+Tabel 2.1 memetakan isi pustaka, batas cakupannya terhadap penelitian ini, dan tindak lanjut yang diuji. Posisi penelitian adalah evaluasi penerapan pada tugas pengkajian perawat–pasien, bukan klaim pertama menggabungkan STT dan LLM.
+________________
+
+
+
+
+
+
+Pustaka
+	Cakupan pembanding
+	Tindak lanjut penelitian
+	Moser et al. [20]
+	STT pada dialog medis dengan beberapa tingkat derau.
+	Catat derau dan kejernihan suara per peserta.
+	Sasseville et al. [26]
+	Tinjauan AI scribe; bukti beragam.
+	Nilai kualitas draf dan beban koreksi.
+	Lukac et al. [18]
+	Uji acak AI scribe pada dokter rawat jalan.
+	Uji tugas perawat dengan masukan setara.
+	Christof et al. [3]
+	LLM untuk pelayanan primer.
+	Pertahankan pemeriksaan tenaga kesehatan.
+	Zolensky et al. [33]
+	Identifikasi peran dalam percakapan klinis.
+	Pisahkan label akustik dan peran semantik.
+	Radford et al. [23]
+	Model STT multibahasa.
+	Landasan STT; bukan engine yang dipakai.
+	Tran et al. [27]
+	STT 4 mesin pada 36 percakapan dokter–pasien berbahasa Inggris; WER 8,8–10,5%.
+	Ukur pada percakapan perawat–pasien berbahasa Indonesia.
+	Ellis et al. [6]
+	WER berkorelasi lemah dengan risiko klinis.
+	Ukur penyangkalan dan angka secara terpisah.
+	Chondhekar et al. [2]
+	Speech enhancement dapat merugikan ASR medis.
+	Bandingkan audio asli dan praproses.
+	Naderi et al. [21]
+	Antarmuka LLM dan ASR untuk koreksi hasil.
+	Uji LLM terhadap regex, exact, CSC, dan fuzzy.
+	Penelitian ini
+	Percakapan perawat–pasien berbahasa Indonesia.
+	Uji koreksi LLM terhadap setiap metode koreksi lain secara berpasangan.
+	Tabel 2.1 Posisi penelitian terhadap pustaka terkait
+
+
+
+
+
+
+Posisi penelitian pada Tabel 2.1 menjadi dasar rancangan solusi yang diuraikan pada Bab 3.
+________________
+
+
+      3. 
+DESAIN SISTEM
+
+
+Bab ini menjelaskan rancangan NAWALA, alur dokumentasi, penyimpanan, serta pengujiannya. Fungsi yang tersedia pada prototipe dibedakan dari rencana integrasi dan kemampuan yang belum diuji.
+
+
+         10. DESKRIPSI SOLUSI
+Berdasarkan permasalahan pada Subbab 2.1, solusi disusun dalam lima butir dengan nomor dan topik yang sama. Seluruh solusi mempertahankan prinsip bahwa sistem hanya menyusun draf dari informasi yang disebutkan dalam sumber, perawat memeriksa isinya, dan diagnosis tetap menjadi penilaian dokter.
+1.        Audio direkam ke berkas lokal melalui mikrofon Android. Jika STT gagal, rekaman dapat dipertahankan sementara untuk proses ulang. Jika STT berhasil, kode menghapus audio lokal, kemudian membuat sesi dan menyimpan hasil. Pengujian mencatat batas urutan tersebut, termasuk kegagalan basis data setelah audio terhapus. Arsip audio penelitian disiapkan secara terpisah sebelum pemrosesan; penyimpanan audio permanen tidak diasumsikan tersedia pada aplikasi.
+2.        AssemblyAI memproses audio setelah perekaman selesai dan mengembalikan teks beserta label serta waktu segmen. Aplikasi memetakan label menjadi perawat dan pasien. Perawat dapat memeriksa dan menukar pemetaan yang salah. Relabel berbasis LLM ketika hanya satu pembicara terdeteksi dicatat sebagai tahap tambahan dan dievaluasi terpisah.
+3. Transkrip asli dipertahankan sebagai sumber pemeriksaan. Koreksi LLM dan fuzzy dibandingkan sebagai metode pengolahan teks; hasil koreksi tidak boleh dianggap selalu benar. Mastra direncanakan untuk mengelola penyusunan draf pengkajian, sedangkan diagnosis dan saran obat tidak menjadi keluaran AI. Jika layanan gagal, perawat tetap dapat menggunakan transkrip yang tersedia.
+4.        Draf ditampilkan pada layar tinjauan yang dapat disunting perawat. Setelah diperiksa, draf disalin atau diekspor ke PDF dan DOCX, lalu dibagikan oleh perawat kepada dokter melalui kanal yang sudah dipakai sehari-hari. Data setiap sesi hanya dapat diakses oleh perawat pemilik sesi melalui kebijakan keamanan tingkat baris (row level security), dan status sesi (merekam, diproses, siap dikirim, terkirim) ditampilkan secara jelas. Status siap dikirim diberikan setelah draf tersimpan, sedangkan status terkirim diberikan otomatis ketika perawat menyalin teks atau membuka menu berbagi untuk berkas PDF atau DOCX. Status terkirim menunjukkan bahwa perawat telah menyerahkan dokumen ke aplikasi lain, bukan bukti bahwa dokter telah menerima atau membacanya.
+5. Evaluasi utama yang dirancang membandingkan dokumentasi STT saja dengan STT dan LLM pada audio serta format akhir yang sama. Kondisi STT saja menggunakan transkrip untuk penyusunan catatan oleh perawat tanpa bantuan LLM; kondisi STT dan LLM menyediakan draf untuk diperiksa perawat. WER dinilai pada lapisan transkrip, sedangkan kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu dinilai pada dokumentasi. Urutan tugas perlu diseimbangkan untuk mengurangi efek belajar. Hasil yang sudah tersedia baru mencakup eksperimen pendukung lima metode koreksi, bukan evaluasi dokumentasi akhir [31].
+
+
+Keberadaan fungsi pada kode belum membuktikan bahwa fungsi telah lulus pengujian perangkat atau layak digunakan pada pelayanan nyata.
+________________
+
+
+
+
+
+
+Bagian solusi
+	Implementasi pada kode
+	Penguatan dan evaluasi
+	Perekaman dan STT
+	Audio lokal; AssemblyAI setelah rekaman selesai.
+	Ukur WER dan waktu tiap kondisi suara.
+	Penyimpanan
+	Sesi, transkrip, dan draf di Supabase; audio dihapus setelah STT.
+	Siapkan arsip audio penelitian terpisah.
+	Atribusi
+	Label pembicara, pemetaan peran, relabel LLM, dan tukar peran.
+	Simpan serta nilai tiap tahap label.
+	Penanganan gagal
+	Proses ulang jika audio masih ada; transkrip bila LLM gagal.
+	Uji kehilangan data dan batas pemulihan.
+	Penyusunan draf
+	Modul lama memanggil LLM langsung; koneksi agen Mastra tersedia untuk chat.
+	Hubungkan Mastra ke dokumentasi; uji format dan kebenaran isi.
+	Pemeriksaan
+	Draf dapat disunting, disalin, dan diekspor.
+	Uji isi ekspor, status, dan akses akun.
+	Evaluasi
+	Metrik operasional serta paket CSV tersedia.
+	Kumpulkan referensi, penilaian, dan waktu aktual.
+	Tabel 3.1 Status implementasi dan kebutuhan penguatan
+
+
+
+
+
+
+
+
+
+
+         11. PERANCANGAN SISTEM
+Perancangan sistem menguraikan komponen dan urutan proses dari solusi secara teknis. Pembahasan dimulai dari arsitektur secara menyeluruh, dilanjutkan dengan kebutuhan, alur kerja, diagram, basis data, antarmuka, struktur dokumentasi, keamanan data, rancangan pengujian, serta rancangan variabel dan analisis data.
+         1. Arsitektur Sistem
+Gambar 3.1 menggambarkan rancangan Android, layanan STT, pengolahan LLM, dan Supabase. Flutter menangani fungsi perangkat, sedangkan WebView menyajikan antarmuka. Mastra merupakan bagian rancangan pengelolaan proses LLM dan belum dibuktikan oleh eksperimen koreksi pada Bab 4. Perawat tetap memeriksa hasil sebelum berbagi kepada dokter.
+Alur inti adalah merekam percakapan, menghasilkan transkrip, menyusun draf, lalu memeriksa dan membagikannya. Praproses audio pada laporan eksperimen tidak otomatis membuktikan bahwa langkah yang sama berjalan pada Android. Chat umum, RAG, Papan Komunikasi, dan Anamnesis Terpandu merupakan fitur pendukung. Pada Anamnesis Terpandu, pertanyaan dibacakan dengan TTS dan bukan rekaman ucapan perawat. Verifikasi dokter dilakukan di luar aplikasi.[h]
+  
+
+Gambar 3.1 Arsitektur sistem
+Gambar 3.2 menunjukkan rancangan urutan pemrosesan. Langkah praproses dan pengelolaan draf melalui Mastra harus dibuktikan pada perangkat sebelum dinyatakan sebagai alur yang telah teruji. Transkrip asli tetap menjadi sumber pemeriksaan, draf tidak menetapkan diagnosis, dan akses sesi dibatasi pada pemiliknya.
+  
+
+Gambar 3.2 Desain sistem
+         2. Kebutuhan Sistem
+Kebutuhan sistem mencakup perekaman, transkripsi, penyusunan draf melalui Mastra, pemeriksaan perawat, dan evaluasi. Ketentuan akses data, perlindungan kredensial, keterlacakan sumber, serta batas keluaran berlaku pada seluruh fungsi. Tabel 3.2 merangkum kebutuhan tersebut dengan nama yang langsung menjelaskan fungsinya.
+________________
+
+
+
+
+
+
+No.
+	Kebutuhan
+	Keterangan
+	1
+	Perekaman dan penanganan gagal
+	Rekam audio; proses ulang jika sumber tersedia; tampilkan kegagalan.
+	2
+	Transkripsi dan atribusi
+	STT setelah rekam; label peran dapat diperiksa dan dikoreksi.
+	3
+	Penyusunan draf
+	LLM menyusun lima kolom; hasil dan kegagalan dibedakan.
+	4
+	Pemeriksaan dan penyampaian
+	Sunting, simpan, salin, PDF/DOCX; dokter menelaah di luar aplikasi.
+	5
+	Evaluasi
+	Arsip keluaran per tahap, referensi, rubrik, dan waktu penelitian.
+	6
+	Kontrol akses
+	Akses cloud mengikuti pemilik sesi; diuji dengan akun berbeda.
+	7
+	Kredensial
+	Kunci terlindungi; tidak dimasukkan ke laporan atau repositori.
+	8
+	Keterlacakan
+	Pisahkan STT mentah, relabel, draf awal, dan catatan akhir.
+	9
+	Batas keluaran
+	Tanpa diagnosis, resep, atau tindakan otomatis; wajib ditinjau.
+	Tabel 3.2 Kebutuhan sistem
+
+
+
+
+
+
+
+
+         3. Diagram Aktivitas Pemrosesan
+Gambar 3.3 menunjukkan alur pemrosesan dari perekaman hingga pembagian catatan pada tiga jalur, yaitu perawat, aplikasi NAWALA, dan layanan. Transkrip asli disimpan sebelum koreksi. Jika transkrip tidak dapat diterima, perawat memproses ulang audio atau menyusun catatan secara manual.
+  
+
+Gambar 3.3 Diagram aktivitas pemrosesan
+         4. Rancangan Basis Data
+Basis data menggunakan PostgreSQL pada Supabase. Hubungan antartabel inti ditunjukkan pada Gambar 3.4 dan rincian fungsi tabel pada Tabel 3.3. Satu perawat dapat memiliki banyak sesi, satu sesi memiliki banyak segmen transkrip, dan setiap sesi memiliki dokumen draf.
+  
+
+Gambar 3.4 Diagram relasi entitas
+________________
+
+
+
+
+
+
+Penyimpanan
+	Atribut atau isi utama
+	Fungsi dan status
+	profiles
+	id, display_name, role
+	Profil akun; tersedia pada skema.
+	api_credentials
+	user_id, provider_id, model, encrypted_key, iv
+	Konfigurasi penyedia; tersedia.
+	bpjs_sessions
+	id, perawat_id, dokter_nama, pasien_nama, status
+	Metadata dan kepemilikan sesi.
+	bpjs_transcripts
+	session_id, speaker, text_segment, timestamp_offset_ms
+	Segmen hasil pemrosesan; dapat diganti.
+	bpjs_documents
+	session_id, ringkasan, dokumentasi_terstruktur, alur_percakapan
+	Dokumen dan salinan percakapan.
+	bpjs_documents
+	perbandingan
+	JSON metrik operasional; bukan skor validitas otomatis.
+	Arsip audio penelitian
+	Kode rekaman, audio, hash, kondisi, izin
+	Rancangan arsip eksternal; bukan tabel produksi.
+	Arsip keluaran penelitian
+	STT mentah, label tiap tahap, draf awal, catatan akhir
+	Versi evaluasi disimpan terpisah.
+	Lembar evaluasi CSV
+	Kode rekaman, kondisi, penilai, skor, waktu, kegagalan
+	Pencatatan penelitian; evaluation_logs belum ada.
+	Tabel 3.3 Fungsi tabel basis data
+
+
+
+
+
+
+
+
+Kebijakan tingkat baris membatasi data sesi berdasarkan perawat_id dan hubungan session_id. Dokter tujuan disimpan sebagai teks, bukan sebagai akun penerima dengan hak akses. Tabel evaluation_logs tidak ditemukan pada skema yang diperiksa. Karena penggantian segmen dapat menimpa label sebelumnya dan audio lokal dihapus setelah STT berhasil, data evaluasi mentah harus disalin ke penyimpanan penelitian terkontrol. Rancangan arsip penelitian pada Tabel 3.3 bukan tabel produksi yang sudah aktif.
+________________
+
+
+         5. Tampilan Prototipe NAWALA
+Gambar 3.5–3.9 merangkum alur antarmuka dari login hingga tinjauan dokumentasi. Cuplikan ini menunjukkan tampilan prototipe, bukan bukti keberhasilan perekaman atau pemrosesan klinis.
+  
+
+Gambar 3.5 Login
+	  
+
+Gambar 3.6 Beranda
+	  
+
+Gambar 3.7 Bot Hub
+	  
+
+Gambar 3.8 Dokumentasi
+	  
+
+Gambar 3.9 Contoh laporan
+	Alur penggunaan
+Masuk → Beranda → Bot Hub → Dokumentasi → Tinjauan laporan
+Transkrip dan draf diperiksa perawat sebelum dibagikan. Contoh laporan memakai data fiktif.
+	Sumber: dokumentasi antarmuka NAWALA, 13 Desember 2026; contoh laporan fiktif.
+Gambar 3.10–3.11 memperlihatkan tampilan pendukung. Landing page menyediakan informasi aplikasi, sedangkan panel admin mengatur pemberitahuan dan pemeliharaan layanan.
+  
+
+Gambar 3.10 Landing page
+	  
+
+Gambar 3.11 Panel admin
+	
+
+
+
+         6. Struktur Dokumentasi dan Aturan Pemrosesan
+Struktur dasar draf memuat ringkasan, keluhan utama, durasi gejala, riwayat kesehatan, dan hasil anamnesis. Tampilan web terbaru juga menyediakan format laporan asuhan keperawatan sembilan lembar. Bagian yang diambil dari percakapan ditandai dan wajib diperiksa; diagnosis, pemeriksaan fisik, dan perencanaan tetap kosong untuk dilengkapi tenaga kesehatan. Keberadaan format sembilan lembar tidak berarti AI menghasilkan rekam medis lengkap. Tabel 3.4 menjelaskan struktur dasar, sedangkan Gambar 3.9 memperlihatkan lembar pertama contoh fiktif pada format terbaru.
+________________
+
+
+
+
+
+
+Kolom atau aturan
+	Isi
+	Kriteria pemeriksaan
+	keluhan_utama
+	Keluhan yang disampaikan pasien.
+	Pertanyaan tidak dianggap keluhan.
+	durasi_gejala
+	Waktu mulai dan durasi yang disebutkan.
+	Angka, satuan, dan koreksi terjaga.
+	riwayat_kesehatan
+	Riwayat, obat, atau alergi yang disebutkan.
+	Tidak diketahui ≠ tidak ada.
+	hasil_anamnesis
+	Rincian pengkajian dari percakapan.
+	Tanpa diagnosis atau tindakan rekaan.
+	ringkasan
+	Ringkasan informasi yang didukung sumber.
+	Tidak menambah fakta baru.
+	Ketidakpastian
+	Aturan untuk seluruh kolom.
+	Catat kebutuhan konfirmasi; bukan kolom JSON baru.
+	Keterlacakan
+	Transkrip dan versi keluaran pada arsip.
+	Rujukan fakta dinilai pada lembar evaluasi.
+	Tabel 3.4 Skema dokumentasi terstruktur
+
+
+
+
+
+
+
+
+Aturan yang diuji meliputi pemeliharaan fakta, negasi, ketidakpastian, dan koreksi yang dinyatakan jelas. Pertanyaan “Apakah ada demam?” tanpa jawaban tidak boleh berubah menjadi “pasien demam”. Pernyataan “saya belum tahu alergi saya” tidak boleh diringkas menjadi “tidak ada alergi”. Ketidaksesuaian dicatat sebagai kesalahan, meskipun semua kolom JSON terisi. Penanda perlu konfirmasi dan rujukan sumber dapat dicatat pada lembar evaluasi; keduanya belum dinyatakan sebagai kolom JSON wajib yang sudah diterapkan.
+         7. Keamanan dan Privasi Data
+Data kesehatan termasuk data pribadi spesifik; suara pemeran juga dapat menjadi data pribadi jika orangnya dapat dikenali. Pengolahan memerlukan dasar yang sah, informasi tujuan, serta pengamanan. Untuk peserta anak, persetujuan orang tua atau wali perlu diperhatikan. Sebelum memakai layanan STT/LLM eksternal, peneliti menetapkan peran pengendali dan prosesor, retensi, penghapusan, serta ketentuan transfer lintas negara. Penilaian dampak diperlukan bila pemrosesan termasuk berisiko tinggi. Bukti persetujuan dan pengaturan tersebut belum diverifikasi dalam audit naskah ini [24]. RLS dan enkripsi kredensial merupakan kontrol teknis, bukan bukti kepatuhan menyeluruh. Izin institusi dan penilaian etik diselesaikan sebelum penelitian pelayanan nyata. Draf penelitian bukan otomatis rekam medis resmi; penerapan pada fasilitas pelayanan mengikuti ketentuan pencatatan, hak akses, kerahasiaan, dan integritas rekam medis [13]. Arsip penelitian harus memiliki penanggung jawab serta pembatasan akses, termasuk pada audio simulasi. Durasi retensi penelitian tidak disamakan begitu saja dengan retensi rekam medis fasilitas pelayanan.
+         8. Rancangan Pengujian
+Pengujian mencakup praproses audio, ketepatan transkripsi, koreksi transkrip, dan kualitas draf dokumentasi.
+Manifest lokal memuat delapan rekaman manusia dan dua belas audio sintetis [31]. Kode jenis sumber dipertahankan pada Lampiran A. Istilah unit uji dipakai untuk gabungan ini; label kelompok usia dan jenis kelamin pada suara sintetis merupakan label skenario, bukan demografi responden manusia. Jumlah pemeran unik pada delapan rekaman masih perlu dikonfirmasi.[i]
+Dua belas audio sintetis memakai kondisi simulasi D35, D50, atau D60; delapan rekaman manusia tidak memiliki pengukuran bunyi lingkungan langsung yang terverifikasi dalam manifest. Kondisi simulasi tidak boleh disajikan sebagai hasil pengukuran ruangan dengan sound level meter. SNR merupakan estimasi dari berkas audio.
+Kode menetapkan data pengembangan AssemblyAI dari skenario lama, lalu mengeluarkan skenario tertentu untuk model koreksi yang dipakai pada unit uji. Pengecualian skenario belum membuktikan pemisahan identitas suara sintetis. Model LLM pada arsip adalah gemini-3.1-flash-lite dan model STT yang tercatat adalah universal-2. Pengulangan panggilan teknis tidak menambah jumlah peserta. Tiga keluaran LLM pada setiap unit dirata-rata [31]. Dokumentasi katalog Gemini [8] digunakan sebagai rujukan layanan; identitas model eksperimen tetap mengikuti arsip pemanggilan.
+Analisis yang tersedia melaporkan rata-rata kesalahan kata, perubahan per peserta, estimasi SNR, dan waktu koreksi. Analisis statistik berpasangan dirancang seperti pada Subbab 2.2.6. Nilai yang belum tersedia tidak diganti dengan perkiraan. Tiga panggilan LLM pada peserta yang sama merupakan pengulangan teknis, bukan tiga peserta independen.
+         9. Rancangan Variabel dan Analisis Data
+Variabel bebas adalah metode koreksi transkrip. Variabel hasil meliputi kesalahan kata, perubahan kata penting, dan waktu koreksi. Audio, transkrip masukan, acuan, dan aturan penilaian dibuat sama untuk perbandingan metode. Tingkat derau serta kelompok peserta dilaporkan sebagai konteks, bukan bukti sebab-akibat. Evaluasi inti dokumentasi membandingkan STT saja dengan STT dan LLM pada kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu kerja perawat. Bagian ini belum selesai pada laporan terbaru.
+Tabel 3.5 menghubungkan masalah yang dihadapi, solusi, tujuan, dan pengujiannya. Nama kelompok pengujian dipakai langsung agar hubungan antarbagiannya mudah diikuti.
+________________
+
+
+
+
+
+
+No.
+	Permasalahan
+	Solusi
+	Tujuan dan manfaat
+	Pengujian
+	1
+	Gangguan pemrosesan.
+	Rekam dan proses ulang sumber tersedia.
+	Keberlanjutan dengan batas jelas.
+	pemulihan.
+	2
+	Kesalahan kata/peran.
+	STT dan pemeriksaan atribusi.
+	Transkrip dapat ditelusuri.
+	WER, atribusi.
+	3
+	Transkrip belum terstruktur.
+	Draf LLM lima kolom.
+	Membantu penyusunan catatan.
+	kualitas draf.
+	4
+	Draf perlu ditinjau.
+	Sunting, ekspor, akses pemilik.
+	Penyampaian catatan yang diperiksa.
+	fungsi, akses.
+	5
+	Manfaat belum terukur.
+	Evaluasi utama: STT saja versus STT + LLM untuk dokumentasi. Eksperimen koreksi merupakan pengujian pendukung.
+	Bukti kualitas dan waktu.
+	WER, kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu kerja perawat; uji berpasangan pada unit yang sama.
+	Tabel 3.5 Pemetaan permasalahan, solusi, tujuan, manfaat, dan pengujian
+
+
+
+
+
+
+3.2.10        Validitas dan Batas Rancangan
+Hasil pengujian hanya berlaku pada kondisi yang diuji, sehingga batas rancangan dinyatakan sejak awal.
+Delapan rekaman manusia dan dua belas audio sintetis memiliki distribusi sumber, skenario, dan kondisi berbeda. Rata-rata gabungan tidak dapat digeneralisasi ke populasi perawat-pasien. Perbandingan antarkelompok usia atau jenis kelamin tidak sah sebagai kesimpulan demografis dari label suara sintetis.
+Enam referensi berstatus DRAF dan empat belas berstatus NASKAH; belum ada yang berstatus DIVERIFIKASI dalam analisis lokal. Perhitungan ulang dapat konsisten dengan kode tetapi tetap bias jika acuan tidak sesuai ucapan. Verifikasi manual terhadap audio harus mendahului penilaian akurasi final. CSC yang diuji merupakan pendekatan sederhana, bukan keseluruhan keluarga model CSC neural [31].
+Layanan eksternal dan keluaran LLM dapat berubah antarpemanggilan. Versi model yang dilaporkan penyedia, tanggal, prompt, parameter, dan kondisi jaringan dicatat. Bila API tidak mengungkap versi tertentu, keterbatasan itu dilaporkan. Kinerja STT dan pemisahan pembicara dipengaruhi kualitas audio. Relabel berbasis teks tidak dianggap perbaikan akustik dan tidak dicampurkan ke skor STT mentah.
+Penelitian ini tidak mengukur akurasi diagnosis, pengodean, atau kelayakan klaim, dan tidak menilai manfaat klinis bagi pasien. Penggunaan kunci API milik pengguna berlaku pada tahap prototipe, sehingga penerapan di rumah sakit memerlukan penyedia yang dikelola institusi (Subbab 3.2.7).
+Rancangan, metrik, dan prosedur pada bab ini menjadi acuan pelaksanaan pengujian pada Bab 4.
+________________
+
+
+BAB 4
+EKSPERIMEN DAN ANALISIS
+Bab ini melaporkan analisis eksploratif arsip lokal yang tersedia, bukan hasil rekrutmen 20 peserta manusia. PDF 2 Desember dan arsip lokal berbeda; versi PDF tetap dicatat sebagai sumber historis [32], sedangkan angka tabel berikut mengikuti analisis lokal [31].
+4.1 PARAMETER EKSPERIMEN
+
+
+Parameter
+	Keterangan
+	Sumber
+	Arsip lokal uji20-aai-20261202; berbeda dari PDF 2 Desember
+	Unit
+	8 rekaman manusia + 12 audio sintetis
+	Acuan
+	6 DRAF; 14 NASKAH; belum DIVERIFIKASI
+	STT / LLM
+	universal-2 / gemini-3.1-flash-lite
+	Pengulangan
+	3 keluaran LLM per unit; bukan sampel independen
+	Tabel 4.1 Parameter eksperimen terbaru
+
+
+4.2 KARAKTERISTIK DATA DAN KONDISI AKUSTIK
+Dataset terdiri atas delapan rekaman manusia dan dua belas audio sintetis. Distribusi hasil dipisahkan berdasarkan jenis sumber. Kondisi derau audio sintetis dibentuk pada simulasi dan tidak sama dengan pengukuran dB SPL di ruangan pelayanan.
+Kode P02–P05, P07–P10, dan P17–P20 adalah unit sintetis pada manifest lokal. Nama audio di folder Drive tidak cukup untuk membuktikan bahwa berkasnya sama dengan masukan eksperimen. Pemetaan wajib memakai identitas berkas dan hash, bukan mengganti kode atau topik berdasarkan posisi urutan.
+4.3 TEMPAT UJI COBA
+Delapan rekaman manusia dan dua belas audio sintetis merupakan data simulasi penelitian. Tidak ada bukti pada arsip yang diperiksa bahwa data berasal dari pelayanan pasien di Rumah Sakit Ahmad Yani Surabaya.
+4.4 WAKTU UJI COBA
+Angka pada bab ini berasal dari arsip eksperimen uji20-aai-20261202 [31], yang diperiksa pada 15 Desember 2026. Tanggal pada nama arsip dibedakan dari tanggal perekaman dan pemanggilan model. PDF laporan 2 Desember [32] merupakan versi historis yang tidak digabungkan ke hasil ini.
+4.5 SPESIFIKASI PERALATAN UJI COBA
+
+
+Komponen
+	Informasi yang tersedia / perlu dilengkapi
+	Aplikasi
+	Prototipe Android Flutter dengan antarmuka web. Tangkapan web terbaru bukan versi perangkat uji.
+	Layanan AI
+	AssemblyAI dan Gemini. ID model serta parameter setiap panggilan harus mengikuti log eksperimen terbaru.
+	Perangkat rekam
+	Merek, tipe, mikrofon, OS, serta jarak perlu dicantumkan dari catatan pengambilan audio.
+	Praproses
+	Dilaporkan sebagai pengurangan derau; versi perangkat lunak dan urutan langkah perlu dilampirkan.
+	Jaringan dan waktu
+	Waktu koreksi dilaporkan sumber; kondisi jaringan dan spesifikasi komputer belum cukup rinci untuk generalisasi.
+	Tabel 4.2 Informasi perangkat dan bukti yang masih perlu dilengkapi
+
+
+4.6 HASIL EKSPERIMEN
+4.6.1 Hasil praproses audio
+Pada gabungan 20 unit uji, estimasi SNR rata-rata berubah dari 19,615 menjadi 27,115 dB. WER rata-rata berubah dari 7,7459% menjadi 7,5555%, yaitu selisih −0,1904 poin persentase. Arsip memuat interval bootstrap selisih [−0,8012; 0,4094] dan p Wilcoxon 0,5525. Hasil eksploratif ini tidak menunjukkan bukti kuat perbaikan transkripsi; delapan unit membaik, tujuh tetap, dan lima memburuk [31].
+
+
+Ukuran
+	Audio asli
+	Praproses
+	Perubahan
+	Estimasi SNR (dB)
+	19,615
+	27,115
+	+7,500
+	WER gabungan (%)
+	7,7459
+	7,5555
+	−0,1904 poin
+	Tabel 4.3 Perbandingan audio asli dan hasil praproses
+
+
+4.6.2 Perbandingan metode koreksi
+Pada gabungan unit, rata-rata WER LLM adalah 6,04%, dibandingkan 7,75% untuk STT tanpa koreksi. Rekaman manusia berubah dari 12,43% menjadi 11,76%, sedangkan audio sintetis dari 4,62% menjadi 2,23%. Hasil sintetis tidak digunakan untuk memperbesar jumlah peserta manusia. Semua angka masih bergantung pada acuan yang belum diverifikasi lengkap [31].
+Tabel menggunakan rata-rata WER per unit (macro-average). Perhitungan ulang STT dari jumlah substitusi, penghapusan, sisipan, dan kata acuan menghasilkan WER gabungan berbobot kata 7,5504%, berbeda dari rata-rata per unit 7,7459%. Perbedaan definisi agregasi ini harus dipertahankan. CSV audit menyediakan pembilang dan penyebut tanpa isi percakapan.
+________________
+
+
+
+
+Metode
+	WER (%)
+	Selisih (poin)
+	STT
+	7,75
+	0,00
+	regex
+	7,78
+	0,03
+	exact
+	8,05
+	0,31
+	csc
+	7,78
+	0,03
+	fuzzy
+	7,67
+	-0,07
+	llm
+	6,04
+	-1,70
+	Tabel 4.4 Kesalahan kata menurut metode koreksi
+
+
+Arsip lokal menyediakan empat perbandingan berpasangan LLM dengan regex, exact, CSC, dan fuzzy. Nilai p Holm berturut-turut adalah 0,02279; 0,00234; 0,02279; dan 0,02279. Angka ini berbeda dari rentang PDF 2 Desember. Statistik gabungan bersifat eksploratif karena independensi sumber sintetis dan validitas acuan belum dipastikan; bukti utama tetap berupa hasil terpisah dan keterbatasannya [31].
+
+
+Sumber
+	Jumlah unit
+	Membaik / tetap / memburuk
+	Manusia
+	8
+	4 / 1 / 3
+	Sintetis
+	12
+	12 / 0 / 0
+	Gabungan
+	20
+	16 / 1 / 3
+	Tabel 4.5 Perubahan hasil LLM menurut jenis sumber
+
+
+Pada delapan rekaman manusia, empat membaik, satu tetap, dan tiga memburuk: N03 (10,42% menjadi 12,96%), N04 (3,85% menjadi 6,59%), serta N06 (4,88% menjadi 7,93%). Dua belas unit sintetis membaik. Pengelompokan membaik/tetap/memburuk pada kode memakai toleransi 0,05 poin persentase [31].
+________________
+
+
+
+
+Aspek
+	Fuzzy
+	LLM
+	Rata-rata waktu koreksi lokal
+	2,91 ms
+	2,89 detik
+	Interpretasi
+	Komputasi lokal; bukan waktu kerja perawat
+	Waktu layanan pada arsip; bukan waktu kerja perawat
+	Tabel 4.6 Perbandingan waktu dan batas interpretasi
+
+
+Penilaian kata kritis pada kode menggunakan daftar token negasi dan angka yang terbatas, sehingga tidak menggantikan penilaian makna klinis. Waktu koreksi lokal juga berbeda dari PDF dan tidak sama dengan waktu kerja perawat. Keluaran LLM harus tetap diperiksa terhadap sumber [31].
+________________
+
+
+  
+
+Gambar 4.1 WER sebelum dan sesudah praproses
+
+
+  
+
+Gambar 4.2 WER menurut jenis sumber audio
+
+
+Sumber Gambar 4.1 dan 4.2: analisis lokal uji20-aai-20261202 [31]. Angka bersifat eksploratif dan memisahkan sumber manusia dari sintetis; belum merupakan hasil tervalidasi pelayanan klinis.
+4.7 ANALISIS HASIL EKSPERIMEN
+Perbaikan rata-rata LLM lebih besar pada sumber sintetis daripada rekaman manusia. Penggabungan keduanya dapat memberi gambaran yang terlalu optimistis untuk penggunaan nyata. Tiga dari delapan rekaman manusia memburuk. Keunggulan keseluruhan tidak dinyatakan sebelum acuan draf diperiksa dan rancangan sampling dipastikan.
+Skenario, suara, jenis sumber, dan kondisi akustik tidak terpisah sebagai variabel eksperimen. Karena itu, pengaruh derau tidak disimpulkan secara kausal. Perubahan SNR tidak langsung menunjukkan perubahan dB SPL lingkungan atau keberhasilan dokumentasi.
+Celah utama yang tersisa adalah kualitas dokumentasi akhir. Perbandingan STT saja dengan STT dan LLM perlu memakai audio, acuan, dan format catatan yang sama, lalu menilai kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu pemeriksaan perawat. Ketepatan peran pembicara, pemulihan kegagalan, akses data, serta isi hasil ekspor juga memerlukan pengujian tersendiri. RAG tidak termasuk hasil eksperimen ini.
+________________
+BAB 5 PENUTUP
+5.1 KESIMPULAN
+1. NAWALA menyediakan rancangan dokumentasi percakapan perawat-pasien dengan transkrip yang dapat diperiksa. Hasil eksperimen yang tersedia berfokus pada koreksi transkrip, sehingga keberhasilan seluruh alur dokumentasi belum dapat dinyatakan.
+2. Analisis eksploratif lokal memakai delapan rekaman manusia dan dua belas audio sintetis. WER rata-rata manusia berubah dari 12,43% menjadi 11,76%, sedangkan sintetis dari 4,62% menjadi 2,23%; angka tersebut belum tervalidasi karena enam acuan masih berstatus draf.
+3. Praproses mengubah WER gabungan dari 7,75% menjadi 7,56%, dengan interval selisih yang mencakup nol. Peningkatan estimasi SNR tidak membuktikan peningkatan akurasi yang konsisten.
+4. Pada rekaman manusia, empat unit membaik, satu tetap, dan tiga memburuk setelah koreksi LLM. Pengawasan perawat dan penyimpanan transkrip asli tetap diperlukan.
+5. Naskah memakai arsip lokal yang dapat dihitung ulang sebagai sumber analisis; PDF 2 Desember dipisahkan sebagai versi historis. Validasi acuan masih diperlukan. Kualitas dokumentasi akhir, atribusi pembicara, penghematan waktu kerja perawat, integrasi menyeluruh, dan manfaat klinis belum dibuktikan oleh eksperimen koreksi transkrip ini.
+5.2 SARAN
+1. Lengkapi arsip audio, transkrip acuan, identitas versi dataset, pembagian data pengembangan, pengaturan metode, dan hasil mentah tiga panggilan LLM agar perhitungan dapat direproduksi.
+2. Selesaikan evaluasi dokumentasi STT saja dibandingkan STT dan LLM pada fakta, kelengkapan, kesesuaian isi, serta waktu kerja perawat. Nilai negasi, angka, dan atribusi peran secara terpisah.
+3. Uji alur Android dari perekaman sampai ekspor, termasuk kegagalan jaringan, kehilangan data, serta pembatasan akses antarpengguna. Bedakan hasil uji perangkat dari tampilan web.
+4. Tambah variasi peserta dan kondisi akustik dengan rancangan yang memisahkan pengaruh skenario, pembicara, jarak, dan derau. Penggunaan data pelayanan nyata dilakukan setelah izin institusi dan penilaian etik terpenuhi.
+5. Pertahankan pemeriksaan perawat, transkrip asli, dan telaah dokter di luar aplikasi. Pengujian RAG serta integrasi tambahan dilakukan terpisah dari eksperimen inti.
+________________
+DAFTAR PUSTAKA
+[1] AssemblyAI, “Speaker diarization,” dokumentasi pengembang. [Online]. Available: https://www.assemblyai.com/docs/pre-recorded-audio/label-speakers. Diakses: 12 Desember 2026.
+[2] S. Chondhekar et al., “When de-noising hurts: A systematic study of speech enhancement effects on modern medical ASR systems,” arXiv:2512.17562v1, 2025. https://arxiv.org/abs/2512.17562v1.
+[3] M. Christof, K. Patel, J. Zhou, and A. A. Armoundas, "Evidence, use cases, and implementation safeguards of large language models in primary care," Communications Medicine, vol. 6, Art. no. 458, 2026, doi: 10.1038/s43856-026-01823-z.
+[4] Direktorat Jenderal Pelayanan Kesehatan, Keputusan Direktur Jenderal Pelayanan Kesehatan Nomor HK.02.02/D/47104/2024 tentang Instrumen Survei Akreditasi Rumah Sakit, PAP 1.2, 2024. [Online]. Available: https://keslan.kemkes.go.id/unduhan/fileunduhan_1737603973_377193.pdf Diakses: 12 Desember 2026.
+[5] B. Efron, “Bootstrap methods: Another look at the jackknife,” The Annals of Statistics, vol. 7, no. 1, pp. 1–26, 1979, doi: 10.1214/aos/1176344552.
+[6] Z. Ellis et al., “WER is Unaware: Assessing How ASR Errors Distort Clinical Understanding in Patient Facing Dialogue,” arXiv:2511.16544v3, 19 Januari 2026. https://arxiv.org/abs/2511.16544v3.
+[7] Y. Gao et al., “Retrieval-augmented generation for large language models: A survey,” arXiv:2312.10997v5, 27 Maret 2024. https://arxiv.org/abs/2312.10997v5.
+[8] Google, “Gemini API models,” dokumentasi resmi. https://ai.google.dev/gemini-api/docs/models. Diakses: 12 Desember 2026.
+[9] S. Holm, “A simple sequentially rejective multiple test procedure,” Scandinavian Journal of Statistics, vol. 6, no. 2, pp. 65–70, 1979. https://www.jstor.org/stable/4615733.
+[10] D. Jacques, J. Will, D. Dauterman, K. E. Zavotsky, B. Delmore, G. R. Doty, K. O'Brien, and L. Groom, “Evaluating nurses’ perceptions of documentation in the electronic health record: Multimethod analysis,” JMIR Nursing, vol. 8, Art. no. e69651, 2025, doi: 10.2196/69651.
+[11] Kementerian Kesehatan Republik Indonesia, Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/425/2020 tentang Standar Profesi Perawat. Jakarta, Indonesia, 2020. [Online]. Available: https://repositori-ditjen-nakes.kemkes.go.id/307/ Diakses: 12 Desember 2026.
+[12] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehatan Nomor 26 Tahun 2021 tentang Pedoman Indonesian Case Base Groups (INA-CBG) dalam Pelaksanaan Jaminan Kesehatan, lampiran bab I bagian C, 2021. [Online]. Available: https://peraturan.bpk.go.id/Details/353186/permenkes-no-26-tahun-2021 Diakses: 12 Desember 2026.
+[13] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehatan Republik Indonesia Nomor 24 Tahun 2022 tentang Rekam Medis. Jakarta, Indonesia, 2022. https://peraturan.bpk.go.id/Details/245544/permenkes-no-24-tahun-2022.
+[14] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehatan Nomor 13 Tahun 2025 tentang Pengelolaan Sumber Daya Manusia Kesehatan, 2025. [Online]. Available: https://peraturan.bpk.go.id/Details/335214/permenkes-no-13-tahun-2025 Diakses: 12 Desember 2026.
+[15] Kementerian Kesehatan Republik Indonesia, “Pembiayaan Kesehatan Klaim BPJS Kesehatan,” SATUSEHAT Platform, versi 2, 24 Agustus 2026. [Online]. Available: https://satusehat.kemkes.go.id/platform/docs/id/interoperability/klaim-bpjs/. Diakses: 12 Desember 2026.
+[16] N. A. Khatim, A. A. Irfan, dan M. M. Arief, “Using LLM for Real-Time Transcription and Summarization of Doctor-Patient Interactions into ePuskesmas in Indonesia: A Proof-of-Concept Study,” arXiv:2409.17054v2, 23 Agustus 2025. https://arxiv.org/abs/2409.17054v2. Versi pertama terbit 25 September 2024.
+[17] S. Li et al., “Investigating ASR error correction with large language model and multilingual 1-best hypotheses,” in Proc. Interspeech 2024, pp. 1315–1319, doi: 10.21437/Interspeech.2024-368.
+[18] P. J. Lukac et al., "Ambient AI scribes in clinical practice: A randomized trial," NEJM AI, vol. 2, no. 12, 2025, doi: 10.1056/AIoa2501000.
+[19] Mastra, “Agents,” dokumentasi resmi. https://github.com/mastra-ai/mastra/blob/main/docs/src/content/en/docs/agents/overview.mdx. Diakses: 12 Desember 2026.
+[20] D. Moser, N. Stanic, and M. Sariyar, “Benchmarking speech-to-text robustness in noisy emergency medical dialogues: An evaluation of models under realistic acoustic conditions,” JAMIA Open, vol. 8, no. 6, 2025, doi: 10.1093/jamiaopen/ooaf147.
+[21] M. Naderi, E. Hermann, A. Nanchen, S. Hovsepyan, and M. Magimai-Doss, “Towards interfacing large language models with ASR systems using confidence measures and prompting,” in Proc. Interspeech 2024, pp. 2980–2984, doi: 10.21437/Interspeech.2024-989.
+[22] S. Z. Pranida, R. A. Genadi, M. C. Airlangga, and S. Shehata, “ASR under noise: Exploring robustness for Sundanese and Javanese,” in Proc. 9th Widening NLP Workshop, 2025, pp. 87–99, doi: 10.18653/v1/2025.winlp-main.16.
+[23] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, "Robust speech recognition via large-scale weak supervision," in Proceedings of the 40th International Conference on Machine Learning, vol. 202, pp. 28492–28518, 2023. https://proceedings.mlr.press/v202/radford23a.html.
+[24] Republik Indonesia, Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi. Jakarta, Indonesia, 2022. https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022.
+[25] S. Robertson and H. Zaragoza, “The probabilistic relevance framework: BM25 and beyond,” Foundations and Trends in Information Retrieval, vol. 3, no. 4, pp. 333–389, 2009, doi: 10.1561/1500000019.
+[26] M. Sasseville et al., "The impact of AI scribes on streamlining clinical documentation: A systematic review," Healthcare, vol. 13, no. 12, Art. no. 1447, 2025, doi: 10.3390/healthcare13121447.
+[27] B. D. Tran, R. Mangu, M. Tai-Seale, J. E. Lafata, dan K. Zheng, “Automatic speech recognition performance for digital scribes: a performance comparison between general-purpose and specialized models tuned for patient-clinician conversations,” AMIA Annual Symposium Proceedings, vol. 2022, hlm. 1072–1080, 29 April 2023. PMID: 37128439. https://pubmed.ncbi.nlm.nih.gov/37128439/.
+[28] X. Wang et al., “A light-weight contextual spelling correction model for customizing transducer-based speech recognition systems,” in Proc. Interspeech 2021, pp. 1982–1986, doi: 10.21437/Interspeech.2021-379.
+[29] F. Wilcoxon, “Individual comparisons by ranking methods,” Biometrics Bulletin, vol. 1, no. 6, pp. 80–83, 1945, doi: 10.2307/3001968.
+[30] L. Zheng et al., “Judging LLM-as-a-judge with MT-Bench and Chatbot Arena,” in Adv. Neural Inf. Process. Syst. (NeurIPS), 2023, arXiv:2306.05685v4. https://arxiv.org/abs/2306.05685v4.
+[31] K. Y. M. Zhorif, “Arsip eksperimen uji20-aai-20261202,” data penelitian internal NAWALA, 2026. Berkas manifest.json, stt.json, metode.json, dan analisis.json; kode tool/sintesis/uji20_aai.py dan skor.py. Salinan lokal diaudit 15 Desember 2026; hash dan hasil perhitungan pada Verifikasi-data-lokal.json. Berbeda dari PDF laporan 2 Desember; bukan publikasi telaah sejawat.
+[32] K. Y. M. Zhorif, “Pengujian 20 Peserta: Alasan, Hasil, dan Jalur Penelitian,” laporan internal proyek akhir, 2 Desember 2026, berkas “Laporan jalur penelitian.pdf”. https://drive.google.com/file/d/1MW7lnPYJaxeUJTCyeVxH9vCnC5mX4XM2/view. Salinan diperiksa 15 Desember 2026. Isi laporan berbeda dari arsip eksperimen lokal; dipertahankan sebagai sumber historis.
+[33] A. Zolensky et al., "Speaker role identification in clinical conversations," in Pacific Symposium on Biocomputing 2026, vol. 31, pp. 144–157, 2026, doi: 10.1142/9789819824755_0011.
+________________
+LAMPIRAN
+Lampiran memuat identitas 20 unit audio dan status acuannya, format catatan evaluasi, serta contoh keluaran dokumentasi fiktif.
+LAMPIRAN A. IDENTITAS UNIT PENGUJIAN
+Lampiran mengikuti kode dan jenis sumber pada manifest lokal [31]. Status DRAF berarti acuan belum disahkan; NASKAH juga perlu dicocokkan dengan ucapan aktual. Nomor unit tidak menunjukkan peserta manusia yang berbeda.
+________________
+
+
+
+
+No./kode
+	Jenis sumber
+	Acuan
+	STT %
+	LLM %
+	1/N01
+	rekaman
+	DRAF
+	11,90
+	11,31
+	2/N02
+	rekaman
+	DRAF
+	9,62
+	9,62
+	3/N03
+	rekaman
+	DRAF
+	10,42
+	12,96
+	4/N04
+	rekaman
+	DRAF
+	3,85
+	6,59
+	5/N05
+	rekaman
+	DRAF
+	5,71
+	3,57
+	6/L02
+	rekaman
+	NASKAH
+	23,26
+	17,83
+	7/P17
+	sintetis
+	NASKAH
+	6,11
+	4,44
+	8/P18
+	sintetis
+	NASKAH
+	4,07
+	2,33
+	9/P19
+	sintetis
+	NASKAH
+	7,59
+	6,33
+	10/P20
+	sintetis
+	NASKAH
+	7,14
+	3,57
+	11/N06
+	rekaman
+	DRAF
+	4,88
+	7,93
+	12/P02
+	sintetis
+	NASKAH
+	5,08
+	1,52
+	13/P03
+	sintetis
+	NASKAH
+	2,02
+	0,51
+	14/P04
+	sintetis
+	NASKAH
+	2,75
+	0,55
+	15/P05
+	sintetis
+	NASKAH
+	3,39
+	0,00
+	16/L01
+	rekaman
+	NASKAH
+	29,80
+	24,24
+	17/P07
+	sintetis
+	NASKAH
+	10,15
+	4,57
+	18/P08
+	sintetis
+	NASKAH
+	0,51
+	0,00
+	19/P09
+	sintetis
+	NASKAH
+	1,09
+	0,55
+	20/P10
+	sintetis
+	NASKAH
+	5,59
+	2,42
+	Tabel A.1 Identitas unit uji, status acuan, dan WER
+
+
+N01–N06, L01, dan L02 adalah delapan rekaman manusia; kode P adalah audio sintetis. Jangan menggunakan label usia/jenis kelamin sintetis sebagai demografi manusia. CSV pendamping memuat skor, jumlah kata, S/D/I, jenis sumber, status acuan, dan hash acuan tanpa menyalin isi percakapan. Lokasi sumber: data-penelitian/uji20-aai-20261202/. SHA-256 manifest.json: 96154f467b6c8c3e2ff38cb72721695d2d54b05993f6d7578d1fd057bfd295ae. SHA-256 analisis.json: fcd5da7e4d8ad8ae61a143fdade426f71f92f4906a7dd6f66f0b7c477376b404. Hash mengidentifikasi salinan yang dihitung ulang, bukan pengesahan validitas acuan.
+LAMPIRAN B. FORMAT CATATAN EVALUASI DAN KELUARAN DOKUMENTASI
+Catatan evaluasi memuat kode rekaman, versi dataset, acuan, metode, model, waktu pemrosesan, status kegagalan, dan lokasi hasil mentah. Data ini digunakan untuk menghubungkan setiap angka dengan sumbernya; bukan klaim bahwa semua kolom sudah menjadi tabel produksi.
+________________
+
+
+
+
+Kolom
+	Isi
+	recording_id
+	Kode unit audio pada manifest, misalnya N01 atau P02; bukan identitas pasien.
+	session_id
+	Pengenal sesi aplikasi bila tersedia.
+	tingkat_derau
+	Kondisi simulasi D35/D50/D60 pada TTS; SNR audio dicatat terpisah. Kebisingan ruangan rekaman manusia tidak diukur langsung.
+	tahap
+	STT, relabel, draf, pemeriksaan, atau ekspor.
+	waktu_mulai
+	Cap waktu awal dan sumber pencatatannya.
+	waktu_selesai
+	Cap waktu akhir; kegagalan diberi status terpisah.
+	Tabel B.1 Kolom catatan evaluasi
+
+
+Lima bagian draf dijelaskan dengan bahasa biasa pada Tabel B.2. Isinya merupakan contoh fiktif dan bukan hasil baru dari pengujian model. Kolom yang tidak memiliki sumber ditandai belum disebutkan. Perawat memeriksa draf terhadap transkrip asli sebelum membagikannya.
+________________
+
+
+
+
+Bagian
+	Contoh isi
+	Ringkasan
+	Pasien melaporkan mual sejak pagi.
+	Keluhan utama
+	Mual.
+	Durasi gejala
+	Sejak pagi; waktu tepat belum disebutkan.
+	Riwayat kesehatan
+	Belum disebutkan.
+	Hasil anamnesis
+	Informasi lain belum disebutkan dan perlu dikonfirmasi.
+	Tabel B.2 Contoh isi draf pengkajian, seluruh data fiktif
+
+
+
+
+
+
+
+
+[a]Catatan audit 15 Desember 2026 — REFERENSI DAN BATAS KLAIM: audit menemukan metadata ePuskesmas perlu memakai penulis pertama N. A. Khatim (arXiv:2409.17054); entri Tran perlu dicocokkan dengan PubMed 37128439. Daftar pustaka dan sitasi masih perlu sinkronisasi menyeluruh di versi daring. RLS/enkripsi bukan bukti kepatuhan hukum menyeluruh. Evaluasi kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu dokumentasi belum lengkap; LLM tidak menetapkan diagnosis dan dokter menelaah di luar aplikasi.
+[b]Pembaruan revisi 15 Desember 2026 — TINDAK LANJUT SELESAI: abstrak Indonesia/Inggris, metode, tabel 4.1–4.6, diagram 4.1–4.2, analisis, kesimpulan, serta lampiran telah diselaraskan dengan arsip uji20-aai-20261202. Dataset dinyatakan sebagai 20 unit audio (8 rekaman manusia + 12 TTS); kondisi dB sintetis adalah simulasi. Hasil gabungan 7,75% menjadi 6,04% disertai pemisahan hasil manusia dan sintetis. Angka protokol lama tidak dipakai sebagai hasil utama. Daftar pustaka berisi 33 entri yang semuanya disitir; nomor sitasi, daftar isi, daftar gambar/tabel, dan halaman telah diperiksa. Diagram hasil berbentuk tabel batang yang dapat diedit karena akses anonim tidak mengizinkan unggahan gambar baru. Catatan lama bahwa penyelarasan tabel/referensi belum selesai sudah ditindaklanjuti. Batas ilmiah yang tetap berlaku: enam acuan DRAF harus diverifikasi terhadap audio, status NASKAH juga perlu dicocokkan dengan ucapan, dan evaluasi kelengkapan, kesesuaian isi, konsistensi faktual, serta waktu kerja perawat pada dokumentasi akhir belum lengkap. Penyuntingan naskah tidak mengubah keterbatasan ini menjadi bukti keberhasilan klinis.
+[c]Catatan audit 15 Desember 2026 — BELUM FINAL: hasil lama 18,1% menjadi 13,8%, PDF 2 Desember 9,5% menjadi 7,7%, dan arsip lokal 7,7459% menjadi 6,0418% tidak boleh dicampur. Tabel/gambar/kesimpulan lama masih perlu diselaraskan dengan satu versi sumber. Enam acuan N01–N06 berstatus DRAF. Hasil lokal manusia saja: 12,4286% menjadi 11,7564%, tiga rekaman memburuk; sintetis: 4,6241% menjadi 2,2320%. Kecocokan hitungan bukan bukti validitas acuan atau keamanan klinis.
+[d]Catatan audit 15 Desember 2026 — AKUSTIK: D35/D50/D60 pada manifest merupakan kondisi simulasi derau digital. SNR (dB) dan noise floor (dBFS) dari rekaman berbeda dari dB SPL/dB(A) ruangan. Jangan mengklaim pengukuran ruangan, alat ukur, kalibrasi, atau kondisi ruang nyata tanpa log pengukuran. Paket lama dengan D65/variasi jarak tidak otomatis menjadi protokol manifest ini.
+[e]Catatan audit 15 Desember 2026 — UNIT ANALISIS: jumlah 20 dipertahankan sebagai unit audio, terdiri atas 8 rekaman manusia dan 12 audio TTS menurut manifest uji20-aai-20261202. TTS tidak dihitung sebagai manusia atau demografi peserta. Jumlah pemeran manusia unik belum dibuktikan oleh manifest. Pisahkan hasil kelompok manusia dan sintetis dalam pembahasan.
+[f]Inti PA: NAWALA mendokumentasikan percakapan perawat–pasien (STT + LLM) menjadi draf lima kolom yang diperiksa perawat. RAG hanya fitur pendukung. Angka pada abstrak berasal dari pengujian 20 peserta (Bab 4).
+[g]RAG adalah fitur pendukung (tanya jawab panduan, BM25 di perangkat). Ia tidak memakai data pasien dan bukan bagian utama dokumentasi percakapan.
+[h]Alur inti sistem: audio → praproses → AssemblyAI → koreksi → agent Mastra → draf lima kolom → tinjauan perawat → Supabase (RLS). Gambar 3.1–3.3 mengikuti alur ini.
+[i]Pengujian inti: 20 peserta (10 remaja, 10 dewasa) membacakan dialog, dengan derau latar 35, 50, 60, dan 65 dB; 8 peserta direkam tanpa pengukuran derau. Ini menggantikan skenario lama.

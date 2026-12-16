@@ -87,6 +87,7 @@ async function render(root, fallback) {
   current = result;
   root.replaceChildren(...container.childNodes);
   window.scrollTo(0, 0);
+  window.dispatchEvent(new CustomEvent('nawala:route-ready', { detail: { path } }));
 }
 
 export function navigate(path) {

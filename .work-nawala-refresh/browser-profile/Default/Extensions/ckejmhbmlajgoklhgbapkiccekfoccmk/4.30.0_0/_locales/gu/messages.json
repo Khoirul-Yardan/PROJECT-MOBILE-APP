@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> એન્ડ્રોઇડ ફોન"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> એપલ ફોન"
+   },
+   "button_feedback": {
+      "message": "રેટિંગ ઉમેરો"
+   },
+   "button_message": {
+      "message": "અમને સંદેશ મોકલો"
+   },
+   "close": {
+      "message": "બંધ કરો"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> કમ્પ્યુટર"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "ઉપકરણનું નામ"
+   },
+   "contact_message_field_placeholder": {
+      "message": "સેમસંગ ગેલેક્સી S24 અલ્ટ્રા, iPhone 17 પ્રો મેક્સ, વગેરે."
+   },
+   "contact_title": {
+      "message": "તમે શોધી રહ્યા છો તે ઉપકરણ યાદીમાં નથી? અમને જણાવો!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "આ ટેબ પર મોબાઇલ દૃશ્ય સક્રિય કરો"
+   },
+   "copied": {
+      "message": "કૉપિ થયું"
+   },
+   "custom_device_add": {
+      "message": "કસ્ટમ ડિવાઇસ ઉમેરો"
+   },
+   "custom_device_dpr": {
+      "message": "ડિવાઇસ પિક્સેલ રેશિયો"
+   },
+   "custom_device_error_name": {
+      "message": "ડિવાઇસનું નામ જરૂરી છે."
+   },
+   "custom_device_error_os": {
+      "message": "ઓપરેટિંગ સિસ્ટમ જરૂરી છે."
+   },
+   "custom_device_error_ua": {
+      "message": "યુઝર એજન્ટ જરૂરી છે."
+   },
+   "custom_device_error_viewport": {
+      "message": "વ્યુપોર્ટ પહોળાઈ અને ઊંચાઈ 10 અને 4096 વચ્ચે હોવી જોઈએ."
+   },
+   "custom_device_height": {
+      "message": "વ્યુપોર્ટ ઊંચાઈ (px)"
+   },
+   "custom_device_less": {
+      "message": "ઓછી સેટિંગ્સ"
+   },
+   "custom_device_more": {
+      "message": "વધુ સેટિંગ્સ"
+   },
+   "custom_device_name": {
+      "message": "ડિવાઇસનું નામ"
+   },
+   "custom_device_network": {
+      "message": "નેટવર્ક"
+   },
+   "custom_device_os_name": {
+      "message": "ઓપરેટિંગ સિસ્ટમ"
+   },
+   "custom_device_os_version": {
+      "message": "ઓએસ વર્ઝન"
+   },
+   "custom_device_submit": {
+      "message": "ઉમેરો"
+   },
+   "custom_device_title": {
+      "message": "કસ્ટમ ડિવાઇસ ઉમેરો"
+   },
+   "custom_device_ua": {
+      "message": "યુઝર એજન્ટ સ્ટ્રિંગ"
+   },
+   "custom_device_ua_custom": {
+      "message": "કસ્ટમ યુઝર એજન્ટ"
+   },
+   "custom_device_ua_preset": {
+      "message": "યુઝર એજન્ટ"
+   },
+   "custom_device_width": {
+      "message": "વ્યુપોર્ટ પહોળાઈ (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "ડિવાઇસનો વિઝ્યુઅલ લોડ કરી શકાયો નથી. આ જાહેરાત બ્લોકર અથવા તમારી કંપનીની સુરક્ષા નીતિના કારણે હોઈ શકે છે. સિમ્યુલેટર સંપૂર્ણપણે ઉપયોગમાં લેવા યોગ્ય છે, ફક્ત મૉકઅપ દર્શાવવામાં આવ્યો નથી."
+   },
+   "device_mockup_blocked_title": {
+      "message": "ડિવાઇસ મૉકઅપ ઉપલબ્ધ નથી"
+   },
+   "device_variant_folded": {
+      "message": "મોડેલું"
+   },
+   "device_variant_unfolded": {
+      "message": "અનમોડેલું"
+   },
+   "dimensions": {
+      "message": "પરિમાણો"
+   },
+   "error": {
+      "message": "ભૂલ"
+   },
+   "error_contact": {
+      "message": "{મહેરબાની કરીને અમારો સંપર્ક કરો} જો સમસ્યા ચાલુ રહે."
+   },
+   "extDescription": {
+      "message": "ફોન સિમ્યુલેટર - 100 થી વધુ ઉપકરણો પર તમારી સાઇટ્સનું પરીક્ષણ અને પૂર્વાવલોકન કરવા માટે મફત ક્રોમ એક્સ્ટેન્શન"
+   },
+   "extName": {
+      "message": "મોબાઇલ ફોન સિમ્યુલેટર - પ્રતિસાદી સાઇટ પરીક્ષણ"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "જવાબ ન આપો"
+   },
+   "feedback_company_type": {
+      "message": "તમારી કંપનીનો પ્રકાર શું છે?"
+   },
+   "feedback_company_type_agency": {
+      "message": "નાની કંપની (10-49 કર્મચારીઓ)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "ફ્રીલાન્સ"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "ખૂબ મોટી કંપની / ગ્રુપ (5000+ કર્મચારીઓ)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "માઇક્રો-બિઝનેસ (1-9 કર્મચારીઓ)"
+   },
+   "feedback_company_type_pme": {
+      "message": "મોટી કંપની (250-4999 કર્મચારીઓ)"
+   },
+   "feedback_company_type_startup": {
+      "message": "મધ્યમ કંપની (50-249 કર્મચારીઓ)"
+   },
+   "feedback_error_required": {
+      "message": "બધા ક્ષેત્રો ખાલી છે 🤔"
+   },
+   "feedback_frequency": {
+      "message": "તમે આ એક્સ્ટેન્શનનો ઉપયોગ કેટલી વાર કરો છો?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "અવકાશિક"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "અઠવાડિયામાં ઘણી વાર"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "દૈનિક"
+   },
+   "feedback_frequency_rare": {
+      "message": "દુર્લભ"
+   },
+   "feedback_improvements": {
+      "message": "તમે કયા સુધારાઓ જોવા માંગો છો?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "એક વિચાર, એક ઘર્ષણ, એક અભાવ..."
+   },
+   "feedback_profession": {
+      "message": "તમારો વ્યાવસાયિક વિભાગ શું છે?"
+   },
+   "feedback_profession_designer": {
+      "message": "ડિઝાઇન"
+   },
+   "feedback_profession_developer": {
+      "message": "ડેવલપમેન્ટ"
+   },
+   "feedback_profession_marketing": {
+      "message": "માર્કેટિંગ"
+   },
+   "feedback_profession_other": {
+      "message": "અન્ય"
+   },
+   "feedback_profession_product": {
+      "message": "પ્રોડક્ટ મેનેજમેન્ટ"
+   },
+   "feedback_profession_qa": {
+      "message": "ટેસ્ટ / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "વેચાણ"
+   },
+   "feedback_submit": {
+      "message": "મોકલો"
+   },
+   "feedback_submitted": {
+      "message": "તમારા પ્રતિસાદ માટે ખૂબ આભાર 🤗"
+   },
+   "feedback_title": {
+      "message": "Mobile FIRST ને તમારા માટે વધુ ઉપયોગી બનાવવા માટે અમને મદદ કરો 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "મારી સાઇટનું પરીક્ષણ, ગ્રાહક ડેમો..."
+   },
+   "feedback_use_cases": {
+      "message": "તમે Mobile FIRST નો ઉપયોગ શા માટે કરો છો?"
+   },
+   "get_pro": {
+      "message": "PRO વર્ઝન મેળવો"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "તાજેતના અપડેટ્સ"
+   },
+   "link": {
+      "message": "લિંક"
+   },
+   "logout_modale_button": {
+      "message": "લૉગિન કરો"
+   },
+   "logout_modale_message": {
+      "message": "આ ઉપકરણ હવે તમારા અધિકૃત ઉપકરણોમાંનો ભાગ નથી. જો તમે આ ઍક્સેસને મેન્યુઅલી દૂર કરી છે, તો નવી લૉગિન જરૂરી છે."
+   },
+   "logout_modale_message2": {
+      "message": "સુરક્ષાના પગલાં તરીકે, તમને આપમેળે તમારા ખાતામાંથી લૉગ આઉટ કરવામાં આવ્યા છે. પરંતુ તમે નીચેના બટન પર ક્લિક કરીને ફરીથી લૉગ ઇન કરી શકો છો."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ તમે તમારી સબ્સ્ક્રિપ્શન શેર કરવા માંગો છો? અન્ય લોકોને અધિકૃત કરવા માટે, તેમને તમારા ખાતાની \"વપરાશકર્તાઓ\" વિભાગમાંથી સરળતાથી ઉમેરો."
+   },
+   "logout_modale_title": {
+      "message": "તમે આ ઉપકરણ પર આપમેળે લૉગ આઉટ થઈ ગયા છો"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "ટેબમાં દેખાતા ઉપકરણો"
+   },
+   "menu_add_window": {
+      "message": "વિન્ડો ઉમેરો"
+   },
+   "menu_change_device": {
+      "message": "ઉપકરણ બદલો અથવા સરખાવો"
+   },
+   "menu_close_alone": {
+      "message": "સિમ્યુલેટર નિષ્ક્રિય કરો"
+   },
+   "menu_close_window": {
+      "message": "આ વિન્ડો બંધ કરો"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> તમે શોધી રહ્યા છો તે ઉપકરણ યાદીમાં નથી? અમને જણાવો!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;મારા કસ્ટમ ડિવાઇસેસ"
+   },
+   "menu_custom_devices_banner": {
+      "message": "તમારા પોતાના કસ્ટમ ડિવાઇસેસ ઉમેરો!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "તુલના મોડ નિષ્ક્રિય કરો"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "તુલના મોડ સક્રિય કરો"
+   },
+   "menu_extensions": {
+      "message": "અમારી અન્ય Chrome એક્સ્ટેન્શન્સ શોધો"
+   },
+   "menu_faq_all": {
+      "message": "બધા વારંવાર પૂછાતા પ્રશ્નો જુઓ"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "મારું સાઇટ સિમ્યુલેટરમાં દર્શાવવામાં આવ્યું છે કે કેમ તે કેવી રીતે શોધવું?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "નિજી બ્રાઉઝિંગમાં સિમ્યુલેટર કેવી રીતે સક્રિય કરવું?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "એક ઉપકરણના ફ્રેમમાં છબી કેવી રીતે એકત્રિત કરવી?"
+   },
+   "menu_faq_scroll": {
+      "message": "સિમ્યુલેટરમાં સ્ક્રોલ કરી શકાતું નથી"
+   },
+   "menu_faq_shortcut": {
+      "message": "કીસબોર્ડ શૉર્ટકટ્સ કેવી રીતે સેટ કરવું?"
+   },
+   "menu_faq_subscription": {
+      "message": "મારું સબ્સ્ક્રિપ્શન કેમ કામ કરતું નથી?"
+   },
+   "menu_faq_title": {
+      "message": "વારંવાર પૂછાતા પ્રશ્નો"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> મનપસંદ"
+   },
+   "menu_filter_brand": {
+      "message": "બ્રાન્ડ"
+   },
+   "menu_filter_clear": {
+      "message": "સાફ કરો"
+   },
+   "menu_filter_no_result": {
+      "message": "આ ફિલ્ટર્સને કોઈ ઉપકરણ મેળ ખાતું નથી."
+   },
+   "menu_filter_os": {
+      "message": "ઓએસ"
+   },
+   "menu_filter_reset": {
+      "message": "રીસેટ કરો"
+   },
+   "menu_filter_screen": {
+      "message": "સ્ક્રીન"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "ડેસ્કટોપ"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "મોબાઇલ"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "ટેબ્લેટ"
+   },
+   "menu_filter_selected": {
+      "message": "$1 પસંદ કરેલ"
+   },
+   "menu_filter_year": {
+      "message": "વર્ષ"
+   },
+   "menu_info_device": {
+      "message": "આ ઉપકરણની વિશેષતાઓ અને મૉકઅપ"
+   },
+   "menu_info_device_features": {
+      "message": "વિશેષતાઓ (વ્યુપોર્ટ રિઝોલ્યુશન, વગેરે)"
+   },
+   "menu_info_device_mockup": {
+      "message": "પારદર્શક PNG માં મૉકઅપ મફત"
+   },
+   "menu_real_simulation_off": {
+      "message": "સ્થાનિક સિમ્યુલેશન પર પાછા જાઓ"
+   },
+   "menu_real_simulation_on": {
+      "message": "વાસ્તવિક ઉપકરણ પર શરૂ કરો"
+   },
+   "menu_report": {
+      "message": "બગ રિપોર્ટ કરો"
+   },
+   "menu_rotate": {
+      "message": "ઓરિએન્ટેશન બદલો"
+   },
+   "menu_screencast": {
+      "message": "સ્ક્રીન વિડિઓ રેકોર્ડ કરો"
+   },
+   "menu_screenshot": {
+      "message": "સ્ક્રીનશોટ લો"
+   },
+   "menu_search_placeholder": {
+      "message": "નામ, રિઝોલ્યુશન, ઓએસ…"
+   },
+   "menu_search_title": {
+      "message": "શોધો"
+   },
+   "menu_send_improvement": {
+      "message": "સુધારણા સૂચવો"
+   },
+   "menu_send_message": {
+      "message": "સહાય કેન્દ્ર"
+   },
+   "menu_settings": {
+      "message": "કૉન્ફિગરેશન"
+   },
+   "menu_share": {
+      "message": "સહકર્મી, મિત્ર,... સાથે શેર કરો"
+   },
+   "menu_vote_feature": {
+      "message": "તમે ઇચ્છતા ફીચર્સ માટે મત આપો"
+   },
+   "menu_zoom": {
+      "message": "ડિવાઇસમાં ઝૂમ કરો"
+   },
+   "modale_bug_contact": {
+      "message": "તમને કોઈ બગ છે કે સુધારણા સૂચન છે? {અમારો સંપર્ક કરો}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "વધુ સેટિંગ્સ"
+   },
+   "new_comparison_feature_h1": {
+      "message": "એકથી વધુ ઉપકરણોની તુલના કરવાની નવી સુવિધા હવે શોધો!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "એક જ વિન્ડોમાં એકથી વધુ ઉપકરણોના સમકાલીન પ્રદર્શનની તુલના કરો. સ્ક્રોલ, ક્લિક્સ, કીબોર્ડ સુમેળમાં."
+   },
+   "new_video_feature_h1": {
+      "message": "હવે નવી વિડિઓ કૅપ્ચર ફીચર શોધો!"
+   },
+   "new_video_feature_h2": {
+      "message": "ઉત્તમ ગુણવત્તા સાથે રેકોર્ડ કરો, નવી વિકલ્પો સાથે અને પારદર્શક પૃષ્ઠભૂમિ સાથે"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>અપડેટ v4.14.5\u003C/strong>સ્ક્રીનશૉટ્સની \u003Cstrong>રિઝોલ્યુશન અને ગુણવત્તામાં\u003C/strong> નોંધપાત્ર વધારો \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>અપડેટ v4.15.0\u003C/strong>સ્માર્ટફોન અને ટેબ્લેટ માટે\u003Cstrong>ટચ સ્ક્રોલ\u003C/strong> સક્રિય કરવું\u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>અપડેટ v4.15.0\u003C/strong>સ્માર્ટફોન અને ટેબ્લેટ માટે \u003Cstrong>ટચ સ્ક્રોલ\u003C/strong> સક્રિય કરવું."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>અપડેટ v4.15.5\u003C/strong>\u003Cul>\u003Cli>\u003Cstrong>સ્થાનિક ફાઇલો\u003C/strong> પર સંપૂર્ણ પૃષ્ઠ સ્ક્રીનશોટ્સ માટે સુધારો.\u003C/li>\u003Cli>\u003Cstrong>iOS&nbsp;26\u003C/strong> પર vh, dhv, lvh, svh એકમો માટે સુધારો.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>અપડેટ v4.16.0\u003C/strong>કસ્ટમ ડિવાઇસેસ બનાવવાની ક્ષમતા ઉમેરવામાં આવી \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>અપડેટ v4.17.0\u003C/strong>એક સાથે અનેક ઉપકરણોની તુલના કરવાની સુવિધા ઉમેરવામાં આવી! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Mobile FIRST પર આપનું સ્વાગત છે 👋\u003C/strong>તમારા સાઇટ્સને સરળતાથી પરીક્ષણ અને જોવા માટે એક ક્લિકમાં ફોન, ટેબ્લેટ અને કમ્પ્યુટર્સનું સિમ્યુલેટ કરો.\u003Cbr>\u003Cbr>\u003Cstrong>મેનુ જમણી બાજુ છે ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "વૈકલ્પિક"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "ઇન્સ્ટોલ કરો"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "આ એક્સ્ટેન્શન તમને સ્ક્રીન પર કોઈપણ રંગ કૅપ્ચર કરવાની મંજૂરી આપે છે."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "કલર પિકર"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "કોઈપણ વેબ પેજના ટેક્સ્ટ પર ઉપયોગમાં લેવાતા ફોન્ટને એક ક્લિકથી ઓળખો."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "ફોન્ટ ફાઇન્ડર"
+   },
+   "other_extensions_h1": {
+      "message": "અમારી નવીનતમ મફત એક્સ્ટેન્શન્સ શોધો"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> વિશેષ"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "વિકલ્પ સક્રિય કરો"
+   },
+   "popup_activate_local_files_info": {
+      "message": "આ સિમ્યુલેટર ડિફોલ્ટ દ્વારા સ્થાનિક ફાઇલો (file:///) પર સક્રિય કરી શકાતું નથી પરંતુ તમે Chrome સેટિંગ્સમાં વિકલ્પને મેન્યુઅલી સક્રિય કરી શકો છો."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "આ સિમ્યુલેટર ડિફોલ્ટ દ્વારા સ્થાનિક ફાઇલો (file:///) પર સક્રિય કરી શકાતું નથી પરંતુ તમે Firefox પર એક્સ્ટેન્શન સેટિંગ્સમાં સ્થાનિક ફાઇલોને ઍક્સેસ કરવાની મંજૂરી આપી શકો છો."
+   },
+   "popup_site_incompatible": {
+      "message": "સિમ્યુલેટર તમારા બ્રાઉઝરની આ મૂળ પેજ પર સક્રિય કરી શકાયું નથી. અન્ય ટેબ પર પ્રયાસ કરો અથવા સાઇટ પર જાઓ અને ફરીથી શરૂ કરો."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "બધા વિડિઓ સેટિંગ્સ"
+   },
+   "pro_modale_avantage_2": {
+      "message": "મલ્ટી-ડિવાઇસ સરખામણી"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "વાર્ષિક બિલ"
+   },
+   "pro_modale_button": {
+      "message": "હું સબ્સ્ક્રાઇબ કરું છું"
+   },
+   "pro_modale_from": {
+      "message": "શરૂઆતથી"
+   },
+   "pro_modale_h1": {
+      "message": "PRO બનો"
+   },
+   "pro_modale_h1_ads": {
+      "message": "જાહેરાતો દૂર કરો"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "તમારા વિડિઓ કૅપ્ચર્સને GIF અને MP4 ફોર્મેટમાં રૂપાંતરિત કરો"
+   },
+   "pro_modale_h1_devices": {
+      "message": "બધા ઉપકરણોનું સિમ્યુલેટ કરો"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "તમારા કૅપ્ચર્સ સંપાદિત કરો"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "એક સાથે બે કરતાં વધુ ઉપકરણોની તુલના કરો"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "તમારી સાઇટને વાસ્તવિક ઉપકરણ પર ક્લાઉડમાંથી પરીક્ષણ કરો"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "બધા વિડિઓ રેકોર્ડિંગ સેટિંગ્સ અનલૉક કરો"
+   },
+   "pro_modale_h1_settings": {
+      "message": "બધા સેટિંગ્સ અનલૉક કરો"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "અસીમિત વિડિઓઝ રેકોર્ડ કરો"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "અસીમિત સ્ક્રીનશૉટ્સ લો"
+   },
+   "pro_modale_h2": {
+      "message": "PRO બનો અને આ એક્સ્ટેન્શનના વિકાસમાં સક્રિય રીતે યોગદાન આપો તેના ડેવલપરને ટેકો આપીને."
+   },
+   "pro_modale_link_1": {
+      "message": "અથવા"
+   },
+   "pro_modale_link_2": {
+      "message": "હું લૉગ ઇન કરું છું"
+   },
+   "pro_modale_link_3": {
+      "message": "મારા સબ્સ્ક્રાઇબર એકાઉન્ટમાં"
+   },
+   "pro_modale_recurring_month": {
+      "message": "મહિનો"
+   },
+   "pro_modale_savings": {
+      "message": "બચત કરો"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "વાર્ષિક"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "માસિક"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "તમારા 7 દિવસના મફત ટ્રાયલ પછી"
+   },
+   "pro_modale_trial_button": {
+      "message": "મારા 7 દિવસના મફત ટ્રાયલને શરૂ કરો"
+   },
+   "pro_modale_trial_h1": {
+      "message": "PRO વર્ઝનને મફત 7 દિવસ માટે અજમાવો"
+   },
+   "pro_modale_trial_note": {
+      "message": "આજે કશું ચૂકવવાનું નથી · કોઈ બાંધછોડ નથી, કોઈ પણ સમયે રદ કરી શકાય છે"
+   },
+   "pro_modale_trial_then": {
+      "message": "પછી"
+   },
+   "pro_modale_trial_today": {
+      "message": "આજે"
+   },
+   "real_simulation_baseline": {
+      "message": "સિમ્યુલેટરમાં ડિઝાઇન કરો, Live device પર પૂર્ણ કરો"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "કાર્ડ ઉમેરો"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "ચુકવણીની માન્યતા નિષ્ફળ ગઈ. કોઈ રકમ ડેબિટ કરવામાં આવી નથી."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "રદ કરો"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "ચુકવણી રદ કરી. કોઈ રકમ ડેબિટ કરવામાં આવી નથી."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "બેંક કાર્ડ"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "બદલો"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "બંધ કરો"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "તમારા ખાતાની ચલણમાં મિનિટની ખરીદી ઉપલબ્ધ નથી. અમારો સંપર્ક કરો."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "ચુકવણી તમારી બેંક દ્વારા નકારી કાઢવામાં આવી છે. કોઈ રકમ ડેબિટ કરવામાં આવી નથી."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "ચુકવણી PayPal દ્વારા નકારી દેવામાં આવી. કોઈ રકમ ડેબિટ કરવામાં આવી નથી."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "ચુકવણી કરવામાં આવી શકી નથી. થોડા સમય પછી ફરી પ્રયાસ કરો."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "ચુકવણી પહેલેથી જ માન્યતા માટે પ્રગતિમાં છે. તેને પૂર્ણ કરો અથવા થોડા મિનિટ રાહ જુઓ."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "ભરતિયું જુઓ"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "દરેક ખરીદી માટે ભરતિયું જારી કરવામાં આવે છે."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "તમારા ખાતામાં કોઈ કાર્ડ સંગ્રહિત નથી."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "મિનિટની ખરીદી સક્રિય સબ્સ્ક્રિપ્શન્સ માટે મર્યાદિત છે."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "$1 ચૂકવો"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "PayPal સાથે $1 ચૂકવો"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "ચુકવણી પદ્ધતિ"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "તમારી ચુકવણી પ્રક્રિયામાં છે: મિનિટ તેની પુષ્ટિ પર ઉમેરવામાં આવશે."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "ફરી પ્રયાસ કરો"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "તમારી બેંક તમને નવા ટેબમાં ચુકવણી માન્ય કરવા માટે કહી શકે છે."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "પેટાસરવાળો (કર વિના)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 મિનિટ તમારા ખાતામાં ઉમેરવામાં આવી છે."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "કર ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "તમારા ખાતાની મિનિટ તેના એડમિનિસ્ટ્રેટર દ્વારા સંચાલિત થાય છે. તેને રિચાર્જ કરવા માટે સંપર્ક કરો:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "તમારા ખાતાની મિનિટ તેના એડમિનિસ્ટ્રેટર દ્વારા સંચાલિત થાય છે. તેને રિચાર્જ કરવા માટે સંપર્ક કરો."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "$1 મિનિટ ખરીદો"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "કુલ (કર સહિત)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "પ્રતિ મિનિટ $1"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "મારી ચુકવણી કાર્ડ બદલો"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "કોઈ સબ્સ્ક્રિપ્શન વિના, માન્ય $1 મહિના"
+   },
+   "real_simulation_contact": {
+      "message": "સંપર્ક"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "વધુ મિનિટ મેળવવા માટે તમારી ટીમના એડમિનિસ્ટ્રેટરનો સંપર્ક કરો."
+   },
+   "real_simulation_contact_us": {
+      "message": "અમારો સંપર્ક કરો"
+   },
+   "real_simulation_continue_tests": {
+      "message": "તમારા પરીક્ષણો ચાલુ રાખો"
+   },
+   "real_simulation_device_compatible": {
+      "message": "લાઇવ ડિવાઇસ સાથે સુસંગત"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "આ ઉપકરણ વાસ્તવિક સિમ્યુલેશનમાં ઉપલબ્ધ નથી."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "સુસંગત ઉપકરણો જુઓ"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "સિમ્યુલેટરના $1 ઉપકરણો વાસ્તવિક સિમ્યુલેશનમાં શરૂ કરી શકાય છે. અન્ય લોકો સ્થાનિક સિમ્યુલેશનમાં ઉપલબ્ધ રહે છે."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "સુસંગત ઉપકરણો"
+   },
+   "real_simulation_disabled": {
+      "message": "વાસ્તવિક ઉપકરણ પર સિમ્યુલેશન તાત્કાલિક અક્ષમ છે. અમે તેને જલદી પુનઃસ્થાપિત કરવા માટે કામ કરી રહ્યા છીએ, કૃપા કરીને પછીથી ફરી પ્રયાસ કરો."
+   },
+   "real_simulation_error": {
+      "message": "વાસ્તવિક ઉપકરણ અપ્રાપ્ય છે. તમારી કનેક્શન તપાસો અને ફરી પ્રયાસ કરો."
+   },
+   "real_simulation_geolocation": {
+      "message": "ભૌગોલિક સ્થાન"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "વાસ્તવિક ઉપકરણ પર સત્ર $1 ની નિષ્ક્રિયતા પછી બંધ કરવામાં આવ્યું છે."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "નિષ્ક્રિયતા પછી આપમેળે બંધ"
+   },
+   "real_simulation_language": {
+      "message": "ભાષા"
+   },
+   "real_simulation_learn_more": {
+      "message": "વધુ જાણો"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "તમારી જૂની ચૂકવણીની યોજના વાસ્તવિક ઉપકરણ પર સિમ્યુલેશનનો સમાવેશ કરતી નથી. આ સુવિધાનો લાભ લેવા માટે, અમારી નવી યોજનાઓમાંથી એક પર જાઓ."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "નવી યોજનાઓ પર જાઓ"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "મારું સબ્સ્ક્રિપ્શન અપગ્રેડ કરો"
+   },
+   "real_simulation_local_help": {
+      "message": "ટનલ કેવી રીતે બનાવવી?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "જાહેર સરનામું દાખલ કરો, સ્થાનિક સરનામું નહીં."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "આ સાઇટ સ્થાનિક સર્વર પર ચાલી રહી છે: શરૂ કરતી વખતે, તમને ઇન્ટરનેટ પર ટનલ (cloudflared, ngrok…) દ્વારા તેને એક્સપોઝ કરવા માટે પૂછવામાં આવશે."
+   },
+   "real_simulation_local_start": {
+      "message": "આ ટનલ દ્વારા શરૂ કરો"
+   },
+   "real_simulation_local_text": {
+      "message": "તેને ટનલ સાથે એક્સપોઝ કરો, ઉદાહરણ તરીકે નીચેની કમાન્ડ સાથે, પછી પ્રાપ્ત થયેલ જાહેર સરનામું પેસ્ટ કરો."
+   },
+   "real_simulation_local_title": {
+      "message": "આ સાઇટ સ્થાનિક સર્વર પર ચાલી રહી છે, જે વાસ્તવિક ઉપકરણ જોડાઈ શકતું નથી."
+   },
+   "real_simulation_local_url": {
+      "message": "વાસ્તવિક સિમ્યુલેશન માટે http(s) વેબ પેજની જરૂર છે. તે સ્થાનિક ફાઇલો પર કાર્ય કરતું નથી."
+   },
+   "real_simulation_location_apply": {
+      "message": "સ્થિતિ લાગુ કરો"
+   },
+   "real_simulation_location_cancel": {
+      "message": "રદ કરો"
+   },
+   "real_simulation_location_change": {
+      "message": "GPS સ્થાન બદલો"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "સ્થાનાંક પર જાઓ"
+   },
+   "real_simulation_location_custom": {
+      "message": "કસ્ટમ સ્થિતિ"
+   },
+   "real_simulation_location_default": {
+      "message": "પેરિસ"
+   },
+   "real_simulation_location_hint": {
+      "message": "પિન ક્લિક કરો અથવા ખેંચો"
+   },
+   "real_simulation_location_latitude": {
+      "message": "અક્ષાંશ"
+   },
+   "real_simulation_location_longitude": {
+      "message": "રેખાંશ"
+   },
+   "real_simulation_location_no_result": {
+      "message": "કોઈ સ્થાન મળ્યું નથી."
+   },
+   "real_simulation_location_recenter": {
+      "message": "બિંદુ પર ફરી કેન્દ્રિત કરો"
+   },
+   "real_simulation_location_recents": {
+      "message": "તાજેતરના"
+   },
+   "real_simulation_location_resolving": {
+      "message": "સ્થાન ઓળખી રહ્યું છે…"
+   },
+   "real_simulation_location_results": {
+      "message": "પરિણામો"
+   },
+   "real_simulation_location_search": {
+      "message": "સરનામું, શહેર અથવા સ્થાનાંક"
+   },
+   "real_simulation_location_search_error": {
+      "message": "શોધ હાલમાં ઉપલબ્ધ નથી. તમે નકશા પર પિન મૂકી શકો છો."
+   },
+   "real_simulation_location_selected": {
+      "message": "પસંદ કરેલ બિંદુ"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS સ્થાન"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "ઝૂમ ઇન"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "ઝૂમ આઉટ"
+   },
+   "real_simulation_login_required": {
+      "message": "તમારી સાઇટને વાસ્તવિક ઉપકરણ પર શરૂ કરવા માટે Mobile FIRST ખાતામાં લૉગિન કરો."
+   },
+   "real_simulation_max_duration": {
+      "message": "વાસ્તવિક ઉપકરણ પર સત્રે તેની મહત્તમ અવધિ પહોંચી છે. તમારા પરીક્ષણો ચાલુ રાખવા માટે નવું સત્ર શરૂ કરો."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 મિનિટ Live Device / મહિનો"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "સ્ટાર્ટરથી જ સમાવેશ થાય છે"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ તમામ PRO સુવિધાઓ"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(ઉપકરણો, સેટિંગ્સ,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "યાદી જુઓ"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "તાજેતરના iPhone થી સૌથી વધુ પ્રચલિત Android સુધી."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 ઉપકરણો સેકન્ડોમાં તૈયાર."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "મૂળભૂત ફોર્મ ફીલ્ડ્સ, સિસ્ટમ કીબોર્ડ અને કસ્ટમ GPS સ્થાન."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "વાસ્તવિક મોબાઇલ OS ની તમામ સુવિધાઓ"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "સફારી WebKit અને ક્રોમ એન્ડ્રોઇડ મૂળભૂત, પ્રદર્શન સમસ્યાઓ ઓળખવા માટે."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "વાસ્તવિક રેન્ડરિંગ એન્જિન."
+   },
+   "real_simulation_modale_from": {
+      "message": "શરૂઆતથી"
+   },
+   "real_simulation_modale_h1": {
+      "message": "સિમ્યુલેટરમાં ડિઝાઇન કરો, વાસ્તવિક પરિસ્થિતિઓમાં પૂર્ણ કરો"
+   },
+   "real_simulation_modale_h2": {
+      "message": "સિમ્યુલેટર તમામ સ્ક્રીન ફોર્મેટ્સ પર ઝડપી ડિઝાઇન અને ઇટરેશન માટે આદર્શ સાધન છે.\u003Cbr>માન્ય કરવા માટે, Live device ક્લાઉડમાં હોસ્ટ કરાયેલ iOS અથવા Android ડિવાઇસ સાથે સીધા તમારા ટૅબમાંથી નિયંત્રિત કરી શકે છે."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "પ્રત્યક્ષ"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "પ્રવેશ કરો"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "પહેલેથી જ સબસ્ક્રાઇબ કર્યું છે?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "અન્ય યોજનાઓ જુઓ"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ મહિનો"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 મિનિટ\u003C/strong> / મહિનો તમારી \u003Cstrong>$2\u003C/strong> યોજનામાં સમાવેશ થાય છે"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "યોજનાઓ જુઓ"
+   },
+   "real_simulation_more_minutes": {
+      "message": "વધુ મિનિટની જરૂર છે?"
+   },
+   "real_simulation_or": {
+      "message": "અથવા"
+   },
+   "real_simulation_os_version": {
+      "message": "આવૃત્તિ $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "ચુકવણી અપડેટ કરો"
+   },
+   "real_simulation_past_due_note": {
+      "message": "તમારા સબ્સ્ક્રિપ્શનની છેલ્લી ચુકવણી નિષ્ફળ ગઈ છે. તમારા વાસ્તવિક ઉપકરણ સિમ્યુલેશન મિનિટ્સ પુનઃપ્રાપ્ત કરવા માટે તમારો ચુકવણી માધ્યમ અપડેટ કરો."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "તમારી ટીમના સબ્સ્ક્રિપ્શનની છેલ્લી ચુકવણી નિષ્ફળ ગઈ છે. તમારું વાસ્તવિક ઉપકરણ સિમ્યુલેશન મિનિટ્સ તેના એડમિનિસ્ટ્રેટર દ્વારા નિયમિત થયા પછી પાછું આવશે."
+   },
+   "real_simulation_past_due_title": {
+      "message": "બાકી ચુકવણી"
+   },
+   "real_simulation_pro_only": {
+      "message": "વાસ્તવિક ઉપકરણ પર સિમ્યુલેશન અમારી ચૂકવણીની યોજનાઓ માટે અનન્ય છે."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "તમે ઉપલબ્ધ $1 મિનિટ વાપરી છે"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "આ મહિને તમે વાસ્તવિક ઉપકરણ પર તમારી બધી મિનિટો વાપરી લીધી છે. સ્થાનિક સિમ્યુલેશન ઉપલબ્ધ છે."
+   },
+   "real_simulation_quota_reset": {
+      "message": "ઉપયોગ મર્યાદાઓનું પુનઃસેટ \u003Cstrong>$1\u003C/strong> પર"
+   },
+   "real_simulation_remaining": {
+      "message": "આ મહિને બાકી $1 મિનિટ"
+   },
+   "real_simulation_retry": {
+      "message": "ફરી પ્રયાસ કરો"
+   },
+   "real_simulation_session_ended": {
+      "message": "નિષ્ક્રિયતાની અવધિ પછી વાસ્તવિક ઉપકરણ પર સત્ર સમાપ્ત થયું."
+   },
+   "real_simulation_session_revoked": {
+      "message": "વાસ્તવિક ઉપકરણ પર સત્ર રદ કરવામાં આવ્યું કારણ કે તે એક સાથે ઘણા સ્થળોએ ખોલવામાં આવ્યું હતું."
+   },
+   "real_simulation_start": {
+      "message": "ક્લાઉડ સિમ્યુલેટર શરૂ કરો"
+   },
+   "real_simulation_starting": {
+      "message": "વાસ્તવિક ઉપકરણ સાથે કનેક્ટ થઈ રહ્યું છે…"
+   },
+   "real_simulation_title": {
+      "message": "Live device સિમ્યુલેશન"
+   },
+   "real_simulation_trial_note": {
+      "message": "વાસ્તવિક ઉપકરણ પર સિમ્યુલેશન ટ્રાયલ સમયગાળા દરમિયાન ઉપલબ્ધ નથી. તમારી મિનિટો તમારી સબ્સ્ક્રિપ્શનના પ્રારંભથી ઉપલબ્ધ થશે."
+   },
+   "real_simulation_trial_title": {
+      "message": "ટ્રાયલ દરમિયાન સમાવેશ કરેલ નથી"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "કૉપિ કરો"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare દસ્તાવેજીકરણ"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "મને સમજાયું"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "ડાઉનલોડ્સ"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare ના ક્વિક ટનલ્સ કોઈ નોંધણીની માંગ નથી. સરનામું દરેક લૉન્ચ પર બદલાય છે અને તે પરીક્ષણ માટે છે, ઉત્પાદન માટે નહીં."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "મફત અને ખાતા વિના."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Debian / Ubuntu (x86_64) માટે કમાન્ડ. અન્ય વિતરણો:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "વાસ્તવિક ઉપકરણ ક્લાઉડમાં ચાલે છે: તે તમારી મશીનને જોઈ શકતું નથી. ટનલ તમારા સ્થાનિક સર્વરને તમારા પરીક્ષણો દરમિયાન તાત્કાલિક જાહેર સરનામું આપે છે."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "સ્થાનિક સાઇટને વાસ્તવિક ઉપકરણ પર પરીક્ષણ કરો"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "જો પેજ બ્લોક થાય છે, તો ટનલ સરનામું મંજૂર કરો"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "વિકાસ સર્વરો અજાણ્યા હોસ્ટ નામોને નકારી કાઢે છે. Vite સાથે, vite.config માં ઉમેરો; webpack-dev-server સાથે, allowedHosts: 'all' નો ઉપયોગ કરો."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "cloudflared ઇન્સ્ટોલ કરો"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "ટર્મિનલમાં ટનલ સરનામું કૉપિ કરો"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "થોડા સેકંડ પછી, એક ફ્રેમ « \u003Cem>Your quick Tunnel has been created!\u003C/em> » દેખાશે. તેમાં સમાવાયેલ સરનામું કૉપિ કરો, \u003Cstrong>https://…trycloudflare.com\u003C/strong> માં, અને ઉપકરણના ક્ષેત્રમાં પેસ્ટ કરો."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "તમારા સ્થાનિક સર્વર માટે ટનલ શરૂ કરો"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "સરનામું બનાવ્યા પછી પ્રતિસાદ આપવા માટે એક મિનિટ સુધીનો સમય લાગી શકે છે: જો ઉપકરણમાં ભૂલ દેખાય, તો રાહ જુઓ અને પછી ફરી પ્રયાસ કરો."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "આસપાસની ઘણી \u003Ccode>INF\u003C/code> લાઇન્સ સામાન્ય છે: તે ટેકનિકલ માહિતી છે, તમે તેને અવગણવા શકો છો."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "તમારા પરીક્ષણો દરમિયાન ટર્મિનલ ખોલેલું રાખો: જ્યારે તમે તેને બંધ કરો છો અથવા \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code> દબાવો છો ત્યારે ટનલ બંધ થાય છે. દરેક લૉન્ચ પર નવું સરનામું જનરેટ થાય છે."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "ઉન્નત યોજના પર જાઓ"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$2 ના બદલે $1 મિનિટ"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /મહિનો"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 મિનિટ/મહિનો"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "મિનિટો દર મહિને નવીકરણ થાય છે"
+   },
+   "real_simulation_usage": {
+      "message": "ઉપયોગ"
+   },
+   "real_simulation_usage_detail": {
+      "message": "તમે $3 યોજનાની $2 મિનિટમાંથી $1 મિનિટ વાપરી છે"
+   },
+   "real_simulation_usage_error": {
+      "message": "તમારો ઉપયોગ મેળવવામાં અસમર્થ."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "તમે આ એક્સ્ટેન્શનને કેવી રીતે રેટ કરશો?"
+   },
+   "review_note_feedback": {
+      "message": "તમારા પ્રતિસાદ માટે આભાર, કૃપા કરીને અમને સંદેશ મોકલવા માટે સંકોચશો નહીં જેથી અમે આ એક્સ્ટેન્શનને સુધારી શકીએ."
+   },
+   "review_note_store": {
+      "message": "તમારા પ્રતિસાદ માટે આભાર, કૃપા કરીને એક્સ્ટેન્શન પેજ પર નોંધ ઉમેરવાનું વિસરો નહીં. હું તમારો ખૂબ આભારી રહીશ 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "કૅમેરા ઍક્સેસ માટેની પરવાનગી નકારી."
+   },
+   "screencast_camera_resize": {
+      "message": "પુનઃમાપન માટે ખેંચો"
+   },
+   "screencast_error": {
+      "message": "રેકોર્ડિંગ દરમિયાન એક ભૂલ આવી. {અહીં ક્લિક કરો} માટે એક વળાંક ઉકેલ."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "તમારા Chrome ની આવૃત્તિ આ ફીચર માટે ખૂબ જૂની છે. Chrome ને 94.0 થી ઉપરની આવૃત્તિમાં અપડેટ કરો."
+   },
+   "screencast_firefox_select_tab": {
+      "message": "કૃપા કરીને વિન્ડો (અને સમગ્ર સ્ક્રીન નહીં) શેર કરો જેથી રેકોર્ડિંગ યોગ્ય રીતે ફ્રેમમાં આવે."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "તમે દિનપ્રતિદિન {n} વિડિઓઝની મર્યાદા સુધી પહોંચી ગયા છો."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "માઇક્રોફોન ઍક્સેસ માટેની પરવાનગી નકારી."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "મફત વર્ઝનમાં વિડિઓ રેકોર્ડિંગ્સ 5 મિનિટ સુધી મર્યાદિત છે."
+   },
+   "screencast_modale_converting": {
+      "message": "રૂપાંતર… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "સર્વત્ર સુસંગત, પરંતુ નીચી ગુણવત્તા (પારદર્શકતા સાથે જો વિકલ્પ સક્રિય છે)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "PowerPoint સાથે શ્રેષ્ઠ સુસંગતતા, પરંતુ પારદર્શકતા નથી"
+   },
+   "screencast_modale_download_webm": {
+      "message": "ડિફોલ્ટ WEBM ફોર્મેટમાં ડાઉનલોડ કરો (પારદર્શકતા સાથે જો વિકલ્પ સક્રિય છે)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "GIF ની મહત્તમ અવધિ 60 સેકન્ડ છે. તેનાથી વધુ ફાઇલ ખૂબ મોટી થશે."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "સૂચન: MP4 માં વધુ ઝડપથી રૂપાંતર કરવા માટે, રેકોર્ડિંગ કરતા પહેલા \"પારદર્શક પૃષ્ઠભૂમિ\" વિકલ્પ બંધ કરો."
+   },
+   "screencast_modale_resolution": {
+      "message": "વિનિર્દેશ"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "કસ્ટમાઇઝ્ડ (પહોળાઈ પિક્સેલમાં)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "મૂળ"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "આ વિડિઓ શેર કરવા માટે ખૂબ મોટી છે (મહત્તમ 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "ગ્રાહક અથવા તમારી ટીમ માટે આ વિડિઓનો લિંક બનાવો"
+   },
+   "screencast_modale_share_login": {
+      "message": "ગ્રાહક અથવા તમારી ટીમ માટે આ વિડિઓનો લિંક બનાવો. મફત Mobile FIRST ખાતું પૂરતું છે."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "શેર કરવા માટે તેને સંપાદિત બટન સાથે ટૂંકી કરો."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "અપલોડ કરી રહ્યું છે… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "લાગુ કરો"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "રદ કરો"
+   },
+   "screencast_modale_trim_help": {
+      "message": "વિડિઓને નિકાસ કરતા પહેલા તેની શરૂઆત અથવા અંત કાપો"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "કાપવું… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "વિડિઓ ગુણવત્તા બિટરેટ, fps અને રેકોર્ડિંગ રિઝોલ્યુશનને અસર કરે છે. ગુણવત્તા વધુ ઊંચી હોય છે, ફાઇલ વધુ મોટી થાય છે."
+   },
+   "screencast_start_recording": {
+      "message": "રેકોર્ડિંગ શરૂ કરો"
+   },
+   "screencast_tooltip_device": {
+      "message": "ફક્ત ઉપકરણની વિડિયો કૅપ્ચર"
+   },
+   "screencast_tooltip_tab": {
+      "message": "ઉપકરણ સાથે ટૅબની વિડિયો કૅપ્ચર"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "કૅપ્ચર જનરેટ કરો"
+   },
+   "screenshot_editor_arrow": {
+      "message": "તીર દોરો"
+   },
+   "screenshot_editor_blur": {
+      "message": "વિસ્તાર ધૂંધળો કરો"
+   },
+   "screenshot_editor_bold": {
+      "message": "મોટું"
+   },
+   "screenshot_editor_clear": {
+      "message": "બધું સાફ કરો"
+   },
+   "screenshot_editor_close": {
+      "message": "સંપાદક બંધ કરો"
+   },
+   "screenshot_editor_color": {
+      "message": "રેખાની રંગ"
+   },
+   "screenshot_editor_crop": {
+      "message": "કાપો"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "લાગુ કરો"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "કાપવાનું રદ કરો"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "ફ્રેમ ફરીથી સેટ કરો"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "કસ્ટમ રંગ"
+   },
+   "screenshot_editor_delete": {
+      "message": "દૂર કરો"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "નકલ કરો"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "વૃત દોરો"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "કોઈ ભરાવ નથી"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "હળવો ભરાવ"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "ઘન ભરાવ"
+   },
+   "screenshot_editor_font_size": {
+      "message": "લખાણનું કદ"
+   },
+   "screenshot_editor_hide": {
+      "message": "છુપાવો"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "હાઇલાઇટર"
+   },
+   "screenshot_editor_intensity": {
+      "message": "ધૂંધળાપણાની તીવ્રતા"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "તીર"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "ધૂંધળો વિસ્તાર"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "અંડાકાર"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "હાઇલાઇટિંગ"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "રેખા"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "મુક્ત હાથે દોરવું"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "ચોરસ"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "પેસ્ટિલ"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "લખાણ"
+   },
+   "screenshot_editor_layers": {
+      "message": "સ્તરો"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "હાલમાં કોઈ સ્તરો નથી. ઉમેરવા માટે છબી પર દોરો."
+   },
+   "screenshot_editor_line": {
+      "message": "રેખા દોરો"
+   },
+   "screenshot_editor_lock": {
+      "message": "લૉક કરો"
+   },
+   "screenshot_editor_pen": {
+      "message": "મુક્ત હસ્ત દોરણ"
+   },
+   "screenshot_editor_rect": {
+      "message": "ચોરસ દોરો"
+   },
+   "screenshot_editor_redo": {
+      "message": "ફરી કરો"
+   },
+   "screenshot_editor_select": {
+      "message": "પસંદ કરો અને ખસેડો"
+   },
+   "screenshot_editor_shadow": {
+      "message": "છાયાવાળી"
+   },
+   "screenshot_editor_show": {
+      "message": "બતાવો"
+   },
+   "screenshot_editor_size": {
+      "message": "કદ"
+   },
+   "screenshot_editor_step": {
+      "message": "નંબરવાળી પેસ્ટિલ"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "રેખાની જાડાઈ"
+   },
+   "screenshot_editor_text": {
+      "message": "લખાણ ઉમેરો"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "પૃષ્ઠભૂમિ પર લખાણ"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "આઉટલાઇન સાથેનું લખાણ"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "સરળ લખાણ"
+   },
+   "screenshot_editor_undo": {
+      "message": "છેલ્લી ક્રિયા રદ કરો"
+   },
+   "screenshot_editor_unlock": {
+      "message": "અનલૉક કરો"
+   },
+   "screenshot_menu_1": {
+      "message": "ઉપકરણ સાથે કૅપ્ચર"
+   },
+   "screenshot_menu_2": {
+      "message": "માત્ર સાઇટનું કૅપ્ચર"
+   },
+   "screenshot_menu_3": {
+      "message": "સંપૂર્ણ પેજનું કૅપ્ચર"
+   },
+   "screenshot_menu_4": {
+      "message": "સંપૂર્ણ ટેબનું કૅપ્ચર"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "તમે દરરોજ {n} સ્ક્રીનશોટ્સની મર્યાદા પહોંચી ગયા છો."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "પેજના અંત પહેલા બંધ કરો"
+   },
+   "screenshot_modale_annotate": {
+      "message": "ટિપ્પણી કરો"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "નિકાસ કરતા પહેલા તીર, લખાણ અને આકાર ઉમેરો"
+   },
+   "screenshot_modale_copy": {
+      "message": "છબીને ક્લિપબોર્ડમાં કૉપિ કરો"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "છબી નકલ કરો"
+   },
+   "screenshot_modale_download": {
+      "message": "{format} ડાઉનલોડ કરો"
+   },
+   "screenshot_modale_download_png": {
+      "message": "PNG ફોર્મેટમાં ડાઉનલોડ કરો (કોઈ સંકોચન નથી)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "WEBP ફોર્મેટમાં ડાઉનલોડ કરો, લગભગ સર્વત્ર સુસંગત અને સંકોચન ઑપ્ટિમાઇઝ્ડ (ભલામણ કરેલ)"
+   },
+   "screenshot_modale_edit": {
+      "message": "કૅપ્ચર સંપાદિત કરો"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "સંપાદિત કરો"
+   },
+   "screenshot_modale_export": {
+      "message": "નિકાસ કરો"
+   },
+   "screenshot_modale_format": {
+      "message": "ફોર્મેટ"
+   },
+   "screenshot_modale_help": {
+      "message": "છબીને મોટા ફોર્મેટમાં સાચવવા માટે, તેના પર રાઇટ-ક્લિક કરો અને પછી \"છબી કૉપિ કરો\" અથવા \"સાચવો\" પસંદ કરો."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "સંપાદક ખોલો"
+   },
+   "screenshot_modale_share": {
+      "message": "શેર કરો"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "તમારું પહેલેથી જ એક ખાતું છે?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "લિંક નકલ કરો"
+   },
+   "screenshot_modale_share_create": {
+      "message": "શેર લિંક બનાવો"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 દિવસ"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} દિવસ"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "આ સ્ક્રીનશોટ શેર કરવા માટે ખૂબ મોટું છે (મહત્તમ 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "તમારા Mobile FIRST ખાતામાં લોગિન કરો અને તમારા સ્ક્રીનશોટ્સ શેર કરો."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "આ વિકલ્પ PRO સબસ્ક્રાઇબર્સ માટે અનામત છે."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "તમે મફત સંસ્કરણની 50 સક્રિય લિંક્સની મર્યાદા પહોંચી ગયા છો. લિંક સમાપ્ત થવા માટે રાહ જુઓ અથવા PRO પર અપગ્રેડ કરો."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "સમાપ્તિ"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "આ લિંક {date} પર સમાપ્ત થાય છે."
+   },
+   "screenshot_modale_share_help": {
+      "message": "ગ્રાહક અથવા તમારી ટીમ માટે આ સ્ક્રીનશોટનો લિંક જનરેટ કરો"
+   },
+   "screenshot_modale_share_login": {
+      "message": "ગ્રાહક અથવા તમારી ટીમ માટે આ સ્ક્રીનશોટનો લિંક જનરેટ કરો. એક મફત Mobile FIRST ખાતું પૂરતું છે."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "મારા શેર કરેલા લિંક્સ જુઓ"
+   },
+   "screenshot_modale_share_never": {
+      "message": "ક્યારેય નહીં"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "આ લિંક ક્યારેય સમાપ્ત થતી નથી."
+   },
+   "screenshot_modale_share_new": {
+      "message": "બીજી લિંક બનાવો"
+   },
+   "screenshot_modale_share_password": {
+      "message": "પાસવર્ડથી સુરક્ષિત કરો"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "પાસવર્ડ"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "આ લિંક દૂર કરો"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "માત્ર ટીમ {team} દ્વારા જ જોવાય તેવું"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "માત્ર તમારી ટીમ દ્વારા જ જોવાય તેવું"
+   },
+   "screenshot_modale_title": {
+      "message": "સ્ક્રીનશોટ"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "સ્ક્રીનશોટ ડાઉનલોડ થયું"
+   },
+   "screenshot_toast_open": {
+      "message": "ખોલો"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "સંદર્ભ"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "કેટલાક તકનીકી મર્યાદાઓને કારણે, સ્ક્રીનશૉટ લેતી વખતે, તમને આ ભૂલ સંદેશ મળી શકે છે."
+   },
+   "screenshot_workaround_solution": {
+      "message": "વળાંક ઉકેલ"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "આ કિસ્સામાં કૅપ્ચર શરૂ કરવા માટે, પેજ પર ક્યાંય પણ રાઇટ-ક્લિક કરો, \"મોબાઇલ સિમ્યુલેટર\" એન્ટ્રી પસંદ કરો, પછી \"📷 સ્ક્રીનશૉટ લો\" પસંદ કરો"
+   },
+   "screenshot_workaround_title": {
+      "message": "સ્ક્રીનશૉટ માટે વળાંક ઉકેલ"
+   },
+   "see_less": {
+      "message": "ઓછું જુઓ"
+   },
+   "see_more": {
+      "message": "વધુ જુઓ"
+   },
+   "select": {
+      "message": "પસંદ કરો..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "PRO વર્ઝન અનલૉક કરવા માટે સાઇન અપ કરો, અથવા જો તમારું પહેલેથી જ ખાતું હોય તો લૉગિન કરો."
+   },
+   "settings_account_cta_title": {
+      "message": "તમારા ખાતામાં પ્રવેશ કરો"
+   },
+   "settings_account_greeting": {
+      "message": "હેલો $1,"
+   },
+   "settings_background_image": {
+      "message": "પૃષ્ઠભૂમિ છબી"
+   },
+   "settings_background_image_choose": {
+      "message": "છબી પસંદ કરો"
+   },
+   "settings_background_image_empty": {
+      "message": "કોઈ છબી નથી"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "આ છબી લોડ થઈ શકી નહીં"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "આ છબી ખૂબ મોટી છે"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "આ ફાઇલ છબી નથી"
+   },
+   "settings_background_image_layout": {
+      "message": "લેઆઉટ"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "નીચે ડાબે"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "નીચે જમણે"
+   },
+   "settings_background_image_layout_center": {
+      "message": "મધ્યમાં"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "ફિટ કરો"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "ભરો"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "ટાઇલ"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "ખેંચો"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "ઉપર ડાબે"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "ઉપર જમણે"
+   },
+   "settings_background_image_remove": {
+      "message": "દૂર કરો"
+   },
+   "settings_background_image_replace": {
+      "message": "બદલો"
+   },
+   "settings_background_image_size": {
+      "message": "કદ"
+   },
+   "settings_batterie_level": {
+      "message": "ઉપકરણના હેડરમાં બેટરીનું સ્તર (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "સિમ્યુલેટરમાં Service Workers અક્ષમ કરો"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker સિમ્યુલેટરમાંથી પસાર થયા વિના તેની કેશમાંથી પૃષ્ઠો પ્રદર્શિત કરી શકે છે: આ સ્થિતિમાં સાઇટ ડેસ્કટોપ સંસ્કરણમાં, ખોટી ભાષામાં દેખાઈ શકે છે, અથવા બિલકુલ દેખાઈ શકશે નહીં. જો તમારી સાઇટને કાર્ય કરવા માટે તેના Service Workerની જરૂર હોય તો જ અનચેક કરો."
+   },
+   "settings_camera": {
+      "message": "કૅમેરા"
+   },
+   "settings_change_analytics": {
+      "message": "100% અનામ અને ગેરવ્યક્તિગત ઉપયોગ ડેટા શેર કરીને ડેવલપરને એક્સ્ટેન્શન સુધારવામાં મદદ કરો."
+   },
+   "settings_change_background": {
+      "message": "પૃષ્ઠભૂમિનો રંગ બદલો"
+   },
+   "settings_change_cursor": {
+      "message": "ટચ સ્ક્રોલ અને મોબાઇલ કર્સર પ્રદર્શન"
+   },
+   "settings_countdown": {
+      "message": "ઉલટાઉંટી (સેકન્ડ)"
+   },
+   "settings_default_device": {
+      "message": "દરેક સક્રિયતા પર ડિફોલ્ટ ટર્મિનલ"
+   },
+   "settings_default_device_placeholder": {
+      "message": "એક ઉપકરણ પસંદ કરો"
+   },
+   "settings_device_default_url": {
+      "message": "ઉપકરણમાં દર્શાવેલી URL બદલો"
+   },
+   "settings_device_forced_time": {
+      "message": "સાધનામાં દર્શાવેલ સમયને મજબૂત બનાવો"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "વર્તમાન સમયમાં પાછા જાઓ"
+   },
+   "settings_device_hide": {
+      "message": "ડિવાઇસ ફ્રેમ બતાવો"
+   },
+   "settings_device_language": {
+      "message": "ડિવાઇસની ભાષા"
+   },
+   "settings_device_language_default": {
+      "message": "બ્રાઉઝરની ભાષા"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Live device સેશન દરમિયાન ડિસ્પ્લે કસ્ટમાઇઝેશન સેટિંગ્સ સક્રિય નથી."
+   },
+   "settings_fullscreen": {
+      "message": "ઉપકરણમાં સાઇટ સંપૂર્ણ સ્ક્રીન પર"
+   },
+   "settings_h2_advanced": {
+      "message": "અદ્યતન સેટિંગ્સ"
+   },
+   "settings_h2_customization": {
+      "message": "કસ્ટમાઇઝેશન"
+   },
+   "settings_h2_device": {
+      "message": "સાધન"
+   },
+   "settings_h2_display": {
+      "message": "વૈશ્વિક ડિસ્પ્લે"
+   },
+   "settings_h2_global": {
+      "message": "સામાન્ય"
+   },
+   "settings_h2_multiwindow": {
+      "message": "મલ્ટી-વિન્ડો મોડ"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "ડિવાઇસ બ્રાઉઝર ઇન્ટરફેસ (એડ્રેસ બાર, વગેરે) છુપાવો"
+   },
+   "settings_hide_keyboard": {
+      "message": "ટાઇપ કરતી વખતે કીબોર્ડ દેખાવાનું અનુકરણ કરો"
+   },
+   "settings_login_button": {
+      "message": "લૉગિન કરો"
+   },
+   "settings_microphone": {
+      "message": "માઇક્રોફોન"
+   },
+   "settings_nav_account": {
+      "message": "ખાતું"
+   },
+   "settings_nav_advanced": {
+      "message": "અદ્યતન"
+   },
+   "settings_nav_appearance": {
+      "message": "દેખાવ"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "ડિવાઇસ"
+   },
+   "settings_nav_screencasts": {
+      "message": "વિડિઓ રેકોર્ડિંગ્સ"
+   },
+   "settings_nav_screenshots": {
+      "message": "સ્ક્રીનશોટ્સ"
+   },
+   "settings_network_name": {
+      "message": "મોબાઇલ નેટવર્ક નામ"
+   },
+   "settings_network_name_disabled": {
+      "message": "મહેરબાની કરીને પ્રથમ \"નેટવર્ક + નેટવર્ક નામ + બેટરી\" પ્રદર્શનને સ્થિતિ બાર ચિહ્નોમાં પસંદ કરો."
+   },
+   "settings_os_display": {
+      "message": "ઓએસ ડિસ્પ્લે"
+   },
+   "settings_os_display_full_desc": {
+      "message": "ઓએસ સ્ટેટસ બાર અને બ્રાઉઝર (એડ્રેસ બાર) દર્શાવે છે."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "બ્રાઉઝરને છુપાવે છે પરંતુ ઓએસ સ્ટેટસ બાર રાખે છે."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "ઓએસ સ્ટેટસ બાર અને બ્રાઉઝરને છુપાવે છે."
+   },
+   "settings_presenter_mode": {
+      "message": "પ્રસ્તુતિ મોડ (માત્ર હૉવર પર જમણી બાજુનું મેનુ દેખાય છે)"
+   },
+   "settings_pro_account": {
+      "message": "મારું સબ્સ્ક્રિપ્શન મેનેજ કરો"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "તમારું સબ્સ્ક્રિપ્શન સમાપ્ત થશે"
+   },
+   "settings_pro_account_past_due": {
+      "message": "તમારી સબ્સ્ક્રિપ્શનનું નવીનીકરણ નિષ્ફળ ગયું છે. PRO વર્ઝન જાળવવા માટે કૃપા કરીને તમારી ચુકવણીની માહિતી અપડેટ કરો."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "મારું સબ્સ્ક્રિપ્શન ફરીથી સક્રિય કરો"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "PWA ને આપમેળે શોધો અને મોબાઇલ એપ્લિકેશન તરીકે બતાવો."
+   },
+   "settings_recording_click_animation": {
+      "message": "રેકોર્ડિંગ દરમિયાન દરેક ક્લિક પર એનિમેશન બતાવો"
+   },
+   "settings_recording_tab_audio": {
+      "message": "વિડિયોમાં સાઇટનો અવાજ શામેલ કરો"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "સ્ક્રીનશોટ્સને આપમેળે કમ્પ્યુટરમાં ડાઉનલોડ કરો"
+   },
+   "settings_screenshot_default_format": {
+      "message": "મૂળભૂત ફોર્મેટ"
+   },
+   "settings_scrollbar_show": {
+      "message": "ઉપકરણમાં મૂળ સ્ક્રોલબાર બતાવો"
+   },
+   "settings_shortcuts": {
+      "message": "કીસબોર્ડ શૉર્ટકટ્સ સેટ કરો"
+   },
+   "settings_signup_button": {
+      "message": "સાઇન અપ કરો"
+   },
+   "settings_status_bar": {
+      "message": "સ્થિતિ બાર ચિહ્નો"
+   },
+   "settings_status_bar_airplane": {
+      "message": "વિમાન મોડ અને બેટરી"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "મોબાઇલ નેટવર્ક, 5G અને બેટરી"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "મોબાઇલ નેટવર્ક, વાઇ-ફાઇ અને બેટરી"
+   },
+   "settings_status_bar_wifi": {
+      "message": "વાઇ-ફાઇ અને બેટરી"
+   },
+   "settings_subscribe": {
+      "message": "PRO વર્ઝન અનલૉક કરો"
+   },
+   "settings_subscribe_button": {
+      "message": "સબસ્ક્રાઇબ કરો"
+   },
+   "settings_sync_events": {
+      "message": "વિન્ડોઝ વચ્ચે ઘટનાઓને સમન્વયિત કરો (ક્લિક, સ્ક્રોલ, વગેરે)"
+   },
+   "settings_theme": {
+      "message": "થીમ"
+   },
+   "settings_theme_auto": {
+      "message": "ઓટો"
+   },
+   "settings_theme_dark": {
+      "message": "અંધારું"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "પૃષ્ઠભૂમિ સક્રિય હોય ત્યારે થીમ આપમેળે તેના રંગો મુજબ ગોઠવાય છે."
+   },
+   "settings_theme_light": {
+      "message": "પ્રકાશ"
+   },
+   "settings_title": {
+      "message": "સેટિંગ્સ"
+   },
+   "settings_transparent_background": {
+      "message": "પારદર્શક પૃષ્ઠભૂમિ"
+   },
+   "settings_transparent_background_info": {
+      "message": "આ વિકલ્પ વધુ ગણતરીઓનો સમાવેશ કરે છે અને તેથી તમારા કમ્પ્યુટર પર આધાર રાખીને પ્રદર્શનને ધીમું કરી શકે છે (માત્ર WEBM અને GIF ફોર્મેટ્સ સાથે સુસંગત)"
+   },
+   "settings_video_quality": {
+      "message": "વિડિઓ ગુણવત્તા"
+   },
+   "settings_video_quality_high": {
+      "message": "ઉત્તમ"
+   },
+   "settings_video_quality_low": {
+      "message": "મધ્યમ"
+   },
+   "settings_video_quality_medium": {
+      "message": "સારી"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "આ મોબાઇલ સિમ્યુલેટર તમને ઉપયોગી છે?"
+   },
+   "sharing_h2": {
+      "message": "તો પછી તેને તમારા સહકર્મીઓ અથવા મિત્રો સાથે શેર કરો"
+   },
+   "sharing_review_1": {
+      "message": "અને જો તમારી પાસે એક મિનિટ છે"
+   },
+   "sharing_review_2": {
+      "message": "સમીક્ષા ઉમેરવા માટે"
+   },
+   "sharing_review_3": {
+      "message": "તો પછી તે કેક પર ચેરી છે! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "હું સમીક્ષા ઉમેરું છું"
+   },
+   "sharing_txt": {
+      "message": "મોબાઇલ અને ટેબ્લેટ પર તમારી સાઇટને પરીક્ષણ કરવા માટે સિમ્યુલેટર"
+   },
+   "shortcut_real_simulation": {
+      "message": "વાસ્તવિક ઉપકરણ પર સિમ્યુલેશન શરૂ / બંધ કરો"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "આ માત્ર એક છબી છે. તમારું પોતાનું કીસબોર્ડ વાપરો."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 તેની પૃષ્ઠોને અન્ય પૃષ્ઠની અંદર દર્શાવવા માટે મંજૂરી આપતું નથી: સાઇટને Firefox પર અનુરૂપિત કરી શકાતી નથી."
+   },
+   "simulator_header_info": {
+      "message": "આ માત્ર એક છબી છે. URL બદલવા માટે ઉપર Chrome ફીલ્ડનો ઉપયોગ કરો."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> ટેબ્લેટ્સ"
+   },
+   "try_it": {
+      "message": "હવે પ્રયાસ કરો"
+   },
+   "update_4_14_5_description": {
+      "message": "સ્ક્રીનશૉટની રિઝોલ્યુશન અને ગુણવત્તામાં નોંધપાત્ર સુધારો."
+   },
+   "update_4_14_5_title": {
+      "message": "વધુ સ્પષ્ટ કૅપ્ચર"
+   },
+   "update_4_15_0_description": {
+      "message": "સ્માર્ટફોન અને ટેબ્લેટ પર ટચ સ્ક્રોલિંગ સક્રિય કરવું."
+   },
+   "update_4_15_0_title": {
+      "message": "ટચ સ્ક્રોલિંગ"
+   },
+   "update_4_15_5_description": {
+      "message": "સ્થાનિક ફાઇલો પર સંપૂર્ણ પૃષ્ઠ કૅપ્ચર અને iOS 26 પર ડિસ્પ્લે યુનિટ્સના સુધારા (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "સુધારા"
+   },
+   "update_4_16_0_description": {
+      "message": "હવે તમે ચોક્કસ પરિમાણો સાથે તમારા પોતાના ઉપકરણો ઉમેરી શકો છો."
+   },
+   "update_4_16_0_title": {
+      "message": "કસ્ટમ ઉપકરણો"
+   },
+   "update_4_17_0_description": {
+      "message": "એક સાથે બાજુ બાજુમાં અનેક ઉપકરણોની સરખામણી કરો. ક્લિક્સ, સ્ક્રોલ્સ અને કીબોર્ડ સુમેળમાં છે."
+   },
+   "update_4_17_0_title": {
+      "message": "ઉપકરણોની સરખામણી"
+   },
+   "update_4_19_0_description": {
+      "message": "Google Pixel 10 ના 3 મોડલ, Motorola Razr 70 Ultra, Infinix Hot 70 અને Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 નવા Android ઉપકરણો"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max અને ફોલ્ડેબલ iPhone Duo, ફોલ્ડ અને અનફોલ્ડ વર્ઝનમાં."
+   },
+   "update_4_21_0_title": {
+      "message": "4 નવા iPhones"
+   },
+   "update_4_22_0_description": {
+      "message": "તમારી સાઇટને ક્લાઉડમાં હોસ્ટ કરાયેલા iOS અથવા Android ઉપકરણ પર ચલાવો અને તમારા ટૅબમાંથી સીધા નિયંત્રિત કરો."
+   },
+   "update_4_22_0_title": {
+      "message": "Live device શોધો"
+   },
+   "update_4_23_0_description": {
+      "message": "સેટિંગ્સમાંથી તમારી પસંદગીની છબી વડે સિમ્યુલેટરની પૃષ્ઠભૂમિ કસ્ટમાઇઝ કરો."
+   },
+   "update_4_23_0_title": {
+      "message": "પૃષ્ઠભૂમિ છબી"
+   },
+   "update_4_24_0_description": {
+      "message": "નવા: Google Pixel 11 Pro અને Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (મોડેલ અને ખુલ્લું), HP OmniBook 5 14\", ડેલ સ્ક્રીન E2222H 22\" અને TV Samsung The Frame 65\".\n\nહવે મફત: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 અને S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 નવા ઉપકરણો અને 8 મફત"
+   },
+   "update_4_25_0_description": {
+      "message": "સ્ક્રીનશોટ સંપાદક હવે મફત છે: નિકાસ કરતા પહેલા તમારા સ્ક્રીનશોટ્સમાં તીર, લખાણ અને આકારો ઉમેરો. હવે તમે તમારા સ્ક્રીનશોટ્સને એક ક્લિકમાં શેર કરી શકો છો."
+   },
+   "update_4_25_0_title": {
+      "message": "નવો સ્ક્રીનશોટ સંપાદક અને શેર લિંક્સ"
+   },
+   "update_4_26_0_description": {
+      "message": "તમારા સ્ક્રીનશોટ્સને સીધા સંપાદકમાં કાપો. કમ્પ્યુટર્સ હવે તેમની પોતાની શ્રેણી ધરાવે છે અને મેકસ હવે મેકઓએસ 27 ની સફારી બાર દર્શાવે છે.\n\nનવા: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" અને iPad A16 11\".\n\nહવે મફત: Dell Latitude 3420 14\" અને Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "સ્ક્રીનશોટ્સને ક્રોપ કરવું અને 9 નવા ઉપકરણો"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 થી 18 iOS 27 દર્શાવે છે અને 17 Android ઉપકરણો Android 17 દર્શાવે છે, તેમની નવી સ્ટેટસ બાર સાથે. બધા iPad હવે iPadOS 27 ની Safari બાર દર્શાવે છે.\n\nસેટિંગ્સ > ઉપકરણ > કસ્ટમાઇઝેશન (PRO) માં સ્ટેટસ બાર આઇકોન અને મોબાઇલ નેટવર્ક નામ (5G, LTE, 4G…) પસંદ કરો."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 અને સ્ટેટસ બાર કસ્ટમાઇઝેશન"
+   },
+   "update_4_28_0_description": {
+      "message": "ડિવાઇસ મેનુમાં નવા શોધ ક્ષેત્ર અને OS, બ્રાન્ડ, વર્ષ અને સ્ક્રીન સાઇઝ દ્વારા ફિલ્ટર્સ.\n\niOS 27 કીબોર્ડ ફીલ્ડના પ્રકાર (ઇમેઇલ, નંબર, URL…) માટે અનુકૂળ છે. વિડિઓ રેકોર્ડિંગમાં હવે સાઇટનો અવાજ શામેલ છે.\n\nઅને Apple HomeView ઉમેર્યું."
+   },
+   "update_4_28_0_title": {
+      "message": "ડિવાઇસ ફિલ્ટર્સ, iOS 27 કીબોર્ડ અને નવું HomeView ડિવાઇસ"
+   },
+   "update_4_29_0_description": {
+      "message": "સિમ્યુલેટેડ ડિવાઇસની ભાષા પસંદ કરો: પરીક્ષણ કરેલી સાઇટ તેને પ્રાપ્ત કરે છે, અને ઇન્ટરફેસ અરબી અથવા હિબ્રુ માટે જમણેથી ડાબે તરફ જાય છે.\n\nપોર્ટ્રેટથી લેન્ડસ્કેપમાં પાનું ફરી લોડ કર્યા વિના સ્વિચ કરો.\n\nનવા ઉપકરણો: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a અને ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "ડિવાઇસ ભાષા અને તાત્કાલિક રોટેશન"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27 પર, ડિસ્પ્લે હવે વાસ્તવિક iPhone મુજબ ગોઠવાયેલ છે: viewport, vh એકમો, safe-area અને Liquid Glass માં Safari બાર. PWA હવે iPhone ની જેમ જ ખુલે છે (black-translucent, fullscreen, minimal-ui).\n\nપરીક્ષણ કરાયેલી સાઇટ્સની લાઇટ અથવા ડાર્ક થીમ હવે એક્સ્ટેન્શનની થીમને અનુસરે છે."
+   },
+   "update_4_30_0_title": {
+      "message": "વધુ સચોટ Safari iOS 26/27 અને અન્ય સુધારાઓ"
+   },
+   "update_tag_feature": {
+      "message": "વિશેષતા"
+   },
+   "update_tag_fix": {
+      "message": "સુધારો"
+   },
+   "update_tag_improvement": {
+      "message": "સુધારણા"
+   },
+   "update_tag_new": {
+      "message": "નવું"
+   },
+   "windows_taskbar_search": {
+      "message": "શોધો"
+   }
+}

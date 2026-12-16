@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> هواتف أندرويد"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> هواتف آبل"
+   },
+   "button_feedback": {
+      "message": "أضف تقييمًا"
+   },
+   "button_message": {
+      "message": "أرسل لنا رسالة"
+   },
+   "close": {
+      "message": "إغلاق"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> أجهزة كمبيوتر"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "اسم الجهاز"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra، iPhone 17 Pro Max، إلخ."
+   },
+   "contact_title": {
+      "message": "الجهاز الذي تبحث عنه غير موجود في القائمة؟ أخبرنا!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "تفعيل العرض المتجاوب على هذه الصفحة"
+   },
+   "copied": {
+      "message": "تم النسخ"
+   },
+   "custom_device_add": {
+      "message": "إضافة جهاز مخصص"
+   },
+   "custom_device_dpr": {
+      "message": "نسبة بكسل الجهاز"
+   },
+   "custom_device_error_name": {
+      "message": "اسم الجهاز مطلوب."
+   },
+   "custom_device_error_os": {
+      "message": "نظام التشغيل مطلوب."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent مطلوب."
+   },
+   "custom_device_error_viewport": {
+      "message": "يجب أن يكون عرض وارتفاع viewport بين 10 و 4096."
+   },
+   "custom_device_height": {
+      "message": "ارتفاع viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "أقل من الإعدادات"
+   },
+   "custom_device_more": {
+      "message": "المزيد من الإعدادات"
+   },
+   "custom_device_name": {
+      "message": "اسم الجهاز"
+   },
+   "custom_device_network": {
+      "message": "الشبكة"
+   },
+   "custom_device_os_name": {
+      "message": "نظام التشغيل"
+   },
+   "custom_device_os_version": {
+      "message": "إصدار نظام التشغيل"
+   },
+   "custom_device_submit": {
+      "message": "إضافة"
+   },
+   "custom_device_title": {
+      "message": "إضافة جهاز مخصص"
+   },
+   "custom_device_ua": {
+      "message": "سلسلة user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "User agent مخصص"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "عرض viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "تعذر تحميل صورة الجهاز. قد يكون السبب مانع الإعلانات أو سياسة الأمان الخاصة بشركتك. يظل المحاكي قابلاً للاستخدام بالكامل، فقط النموذج غير معروض."
+   },
+   "device_mockup_blocked_title": {
+      "message": "نموذج الجهاز غير متاح"
+   },
+   "device_variant_folded": {
+      "message": "مطوي"
+   },
+   "device_variant_unfolded": {
+      "message": "مفتوح"
+   },
+   "dimensions": {
+      "message": "الأبعاد"
+   },
+   "error": {
+      "message": "خطأ"
+   },
+   "error_contact": {
+      "message": "{يرجى الاتصال بنا} إذا استمرت المشكلة."
+   },
+   "extDescription": {
+      "message": "محاكي الهاتف - إضافة Chrome مجانية لاختبار ومعاينة مواقعك على أكثر من 100 جهازًا"
+   },
+   "extName": {
+      "message": "محاكي الهاتف المحمول - اختبار الموقع المتجاوب"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "عدم الرد"
+   },
+   "feedback_company_type": {
+      "message": "ما هو نوع شركتك؟"
+   },
+   "feedback_company_type_agency": {
+      "message": "شركة صغيرة (10-49 موظفًا)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "مستقل"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "شركة كبيرة جدًا / مجموعة (5000+ موظف)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "شركة صغيرة (1-9 موظفين)"
+   },
+   "feedback_company_type_pme": {
+      "message": "شركة كبيرة (250-4999 موظفًا)"
+   },
+   "feedback_company_type_startup": {
+      "message": "شركة متوسطة (50-249 موظفًا)"
+   },
+   "feedback_error_required": {
+      "message": "جميع الحقول فارغة 🤔"
+   },
+   "feedback_frequency": {
+      "message": "كم مرة تستخدم هذه الإضافة؟"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "أحيانًا"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "عدة مرات في الأسبوع"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "يوميًا"
+   },
+   "feedback_frequency_rare": {
+      "message": "نادرًا"
+   },
+   "feedback_improvements": {
+      "message": "ما التحسينات التي تود رؤيتها؟"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "فكرة، احتكاك، نقص..."
+   },
+   "feedback_profession": {
+      "message": "ما هو قسمك المهني؟"
+   },
+   "feedback_profession_designer": {
+      "message": "تصميم"
+   },
+   "feedback_profession_developer": {
+      "message": "تطوير"
+   },
+   "feedback_profession_marketing": {
+      "message": "تسويق"
+   },
+   "feedback_profession_other": {
+      "message": "آخر"
+   },
+   "feedback_profession_product": {
+      "message": "إدارة المنتج"
+   },
+   "feedback_profession_qa": {
+      "message": "اختبار / ضمان الجودة"
+   },
+   "feedback_profession_sales": {
+      "message": "مبيعات"
+   },
+   "feedback_submit": {
+      "message": "إرسال"
+   },
+   "feedback_submitted": {
+      "message": "شكرًا جزيلاً لتعليقاتك 🤗"
+   },
+   "feedback_title": {
+      "message": "ساعدنا في جعل Mobile FIRST أكثر فائدة لك 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "اختبار موقعي، تقديم عروض للعملاء..."
+   },
+   "feedback_use_cases": {
+      "message": "لماذا تستخدم Mobile FIRST؟"
+   },
+   "get_pro": {
+      "message": "احصل على النسخة PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "آخر التحديثات"
+   },
+   "link": {
+      "message": "رابط"
+   },
+   "logout_modale_button": {
+      "message": "تسجيل الدخول"
+   },
+   "logout_modale_message": {
+      "message": "لم يعد هذا الجهاز جزءًا من أجهزتك المصرح بها. إذا قمت بإزالة هذا الوصول يدويًا، يلزم تسجيل الدخول مرة أخرى."
+   },
+   "logout_modale_message2": {
+      "message": "كإجراء أمني، تم تسجيل خروجك تلقائيًا من حسابك. ولكن يمكنك إعادة تسجيل الدخول بالنقر على الزر أدناه."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ هل ترغب في مشاركة اشتراكك؟ للسماح لأشخاص آخرين، أضفهم ببساطة من قسم \"المستخدمون\" في حسابك."
+   },
+   "logout_modale_title": {
+      "message": "لقد تم تسجيل خروجك تلقائيًا من هذا الجهاز"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "الأجهزة المرئية في علامة التبويب"
+   },
+   "menu_add_window": {
+      "message": "إضافة نافذة"
+   },
+   "menu_change_device": {
+      "message": "تغيير الجهاز أو المقارنة"
+   },
+   "menu_close_alone": {
+      "message": "تعطيل المحاكي"
+   },
+   "menu_close_window": {
+      "message": "إغلاق هذه النافذة"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> الجهاز الذي تبحث عنه غير موجود في القائمة؟ أخبرنا!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;أجهزتي المخصصة"
+   },
+   "menu_custom_devices_banner": {
+      "message": "أضف أجهزتك المخصصة!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "تعطيل وضع المقارنة"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "تفعيل وضع المقارنة"
+   },
+   "menu_extensions": {
+      "message": "اكتشف إضافات Chrome الأخرى الخاصة بنا"
+   },
+   "menu_faq_all": {
+      "message": "عرض جميع الأسئلة الشائعة"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "كيف يمكنني اكتشاف أن موقعي معروض في المحاكي؟"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "كيف يمكن تفعيل المحاكي في وضع التصفح الخاص؟"
+   },
+   "menu_faq_integrate_image": {
+      "message": "كيف يمكن إدراج صورة في إطار الجهاز؟"
+   },
+   "menu_faq_scroll": {
+      "message": "لا يمكن التمرير في المحاكي"
+   },
+   "menu_faq_shortcut": {
+      "message": "كيف يمكن إعداد اختصارات لوحة المفاتيح؟"
+   },
+   "menu_faq_subscription": {
+      "message": "لماذا لا يعمل اشتراكي؟"
+   },
+   "menu_faq_title": {
+      "message": "أسئلة شائعة"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> المفضلة"
+   },
+   "menu_filter_brand": {
+      "message": "العلامة التجارية"
+   },
+   "menu_filter_clear": {
+      "message": "مسح"
+   },
+   "menu_filter_no_result": {
+      "message": "لا يوجد جهاز يطابق هذه الفلاتر."
+   },
+   "menu_filter_os": {
+      "message": "نظام التشغيل"
+   },
+   "menu_filter_reset": {
+      "message": "إعادة تعيين"
+   },
+   "menu_filter_screen": {
+      "message": "الشاشة"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "كمبيوتر"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "جوال"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "جهاز لوحي"
+   },
+   "menu_filter_selected": {
+      "message": "$1 مُختار"
+   },
+   "menu_filter_year": {
+      "message": "السنة"
+   },
+   "menu_info_device": {
+      "message": "خصائص ونموذج الجهاز"
+   },
+   "menu_info_device_features": {
+      "message": "المواصفات (دقة العرض، إلخ.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "صورة مجانية بصيغة PNG شفافة"
+   },
+   "menu_real_simulation_off": {
+      "message": "العودة إلى المحاكاة المحلية"
+   },
+   "menu_real_simulation_on": {
+      "message": "تشغيل على جهاز حقيقي"
+   },
+   "menu_report": {
+      "message": "الإبلاغ عن خطأ"
+   },
+   "menu_rotate": {
+      "message": "تغيير الاتجاه"
+   },
+   "menu_screencast": {
+      "message": "تسجيل فيديو للشاشة"
+   },
+   "menu_screenshot": {
+      "message": "التقاط لقطة شاشة"
+   },
+   "menu_search_placeholder": {
+      "message": "الاسم، الدقة، نظام التشغيل…"
+   },
+   "menu_search_title": {
+      "message": "بحث"
+   },
+   "menu_send_improvement": {
+      "message": "اقتراح تحسين"
+   },
+   "menu_send_message": {
+      "message": "مركز المساعدة"
+   },
+   "menu_settings": {
+      "message": "الإعدادات"
+   },
+   "menu_share": {
+      "message": "مشاركة مع زميل، صديق،..."
+   },
+   "menu_vote_feature": {
+      "message": "صوت للميزات التي ترغب فيها"
+   },
+   "menu_zoom": {
+      "message": "تكبير داخل الجهاز"
+   },
+   "modale_bug_contact": {
+      "message": "هل لديك خطأ أو فكرة لتحسين؟ {تواصل معنا}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "المزيد من الإعدادات"
+   },
+   "new_comparison_feature_h1": {
+      "message": "اكتشف الآن ميزة المقارنة الجديدة بين عدة أجهزة!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "قارن العرض المتزامن لعدة أجهزة في نفس النافذة. التمرير، النقرات، لوحة المفاتيح متزامنة."
+   },
+   "new_video_feature_h1": {
+      "message": "اكتشف الآن ميزة تسجيل الفيديو الجديدة!"
+   },
+   "new_video_feature_h2": {
+      "message": "سجل بجودة أفضل، مع خيارات جديدة وخلفية شفافة"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>تحديث v4.14.5\u003C/strong>زيادة كبيرة في \u003Cstrong>دقة وجودة\u003C/strong> لقطات الشاشة \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>تحديث v4.15.0\u003C/strong>تفعيل \u003Cstrong>التمرير باللمس\u003C/strong> للهواتف الذكية والأجهزة اللوحية \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>تحديث v4.15.0\u003C/strong>تفعيل \u003Cstrong>التمرير باللمس\u003C/strong> للهواتف الذكية والأجهزة اللوحية."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>تحديث v4.15.5\u003C/strong>\u003Cul>\u003Cli>تصحيح يتعلق بلقطات الشاشة للصفحة الكاملة على \u003Cstrong>الملفات المحلية\u003C/strong>.\u003C/li>\u003Cli>تصحيح يتعلق بوحدات vh، dhv، lvh، svh على \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>تحديث v4.16.0\u003C/strong>إضافة إمكانية إنشاء أجهزة مخصصة \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>تحديث v4.17.0\u003C/strong>إضافة ميزة مقارنة عدة أجهزة في وقت واحد! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>مرحبًا بك في Mobile FIRST 👋\u003C/strong>حاكي الهواتف، الأجهزة اللوحية وأجهزة الكمبيوتر بنقرة واحدة لاختبار وعرض مواقعك بسهولة.\u003Cbr>\u003Cbr>\u003Cstrong>القائمة موجودة على اليمين ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "اختياري"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "تثبيت"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "تتيح لك هذه الإضافة التقاط أي لون على الشاشة."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "منتقي الألوان"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "حدد بنقرة واحدة الخط المستخدم على أي نص في صفحة ويب."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "مكتشف الخطوط"
+   },
+   "other_extensions_h1": {
+      "message": "اكتشف إضافاتنا المجانية الجديدة"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> خاصة"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "تفعيل الخيار"
+   },
+   "popup_activate_local_files_info": {
+      "message": "لا يمكن تفعيل هذا المحاكي افتراضيًا على الملفات المحلية (file:///) ولكن يمكنك تفعيل الخيار يدويًا في إعدادات Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "لا يمكن تفعيل هذا المحاكي افتراضيًا على الملفات المحلية (file:///) ولكن يمكنك السماح بالوصول إلى الملفات المحلية في إعدادات الامتداد على Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "المحاكي غير قابل للتفعيل على هذه الصفحة الأصلية لمتصفحك. حاول في علامة تبويب أخرى أو تصفح موقعًا ثم أعد المحاولة."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "جميع إعدادات الفيديو"
+   },
+   "pro_modale_avantage_2": {
+      "message": "مقارنة متعددة الأجهزة"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "يتم الفوترة سنويًا"
+   },
+   "pro_modale_button": {
+      "message": "أشترك"
+   },
+   "pro_modale_from": {
+      "message": "ابتداءً من"
+   },
+   "pro_modale_h1": {
+      "message": "كن محترفًا"
+   },
+   "pro_modale_h1_ads": {
+      "message": "إزالة الإعلانات"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "حوّل لقطات الفيديو الخاصة بك إلى صيغ GIF وMP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "حاكي جميع الأجهزة"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "حرر لقطاتك"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "قارن بين أكثر من جهازين في وقت واحد"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "اختبر موقعك على جهاز حقيقي، من السحابة"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "افتح جميع إعدادات تسجيل الفيديو"
+   },
+   "pro_modale_h1_settings": {
+      "message": "افتح جميع الإعدادات"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "سجل فيديوهات بلا حدود"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "التقط لقطات شاشة بلا حدود"
+   },
+   "pro_modale_h2": {
+      "message": "كن محترفًا وساهم بنشاط في تطوير هذه الإضافة بدعم مطورها."
+   },
+   "pro_modale_link_1": {
+      "message": "أو"
+   },
+   "pro_modale_link_2": {
+      "message": "أقوم بتسجيل الدخول"
+   },
+   "pro_modale_link_3": {
+      "message": "إلى حسابي المشترك"
+   },
+   "pro_modale_recurring_month": {
+      "message": "شهر"
+   },
+   "pro_modale_savings": {
+      "message": "وفر"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "سنوي"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "شهري"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "بعد 7 أيام من التجربة المجانية"
+   },
+   "pro_modale_trial_button": {
+      "message": "ابدأ تجربتي المجانية لمدة 7 أيام"
+   },
+   "pro_modale_trial_h1": {
+      "message": "جرب النسخة PRO مجانًا لمدة 7 أيام"
+   },
+   "pro_modale_trial_note": {
+      "message": "لا شيء للدفع اليوم · بدون التزام، يمكن الإلغاء في أي وقت"
+   },
+   "pro_modale_trial_then": {
+      "message": "ثم"
+   },
+   "pro_modale_trial_today": {
+      "message": "اليوم"
+   },
+   "real_simulation_baseline": {
+      "message": "صمم على المحاكي، وأنهِ على Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "إضافة بطاقة"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "لم يكتمل التحقق من الدفع. لم يتم خصم أي مبلغ."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "إلغاء"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "تم إلغاء الدفع. لم يتم خصم أي مبلغ."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "بطاقة بنكية"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "تعديل"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "إغلاق"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "شراء الدقائق غير متاح بعملة حسابك. اتصل بنا."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "تم رفض الدفع من قبل البنك الخاص بك. لم يتم خصم أي مبلغ."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "تم رفض الدفع من قبل PayPal. لم يتم خصم أي مبلغ."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "لم يتمكن من إتمام الدفع. حاول مرة أخرى بعد قليل."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "هناك دفعة قيد التحقق بالفعل. أكملها أو انتظر بضع دقائق."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "عرض الفاتورة"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "يتم إصدار فاتورة لكل عملية شراء."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "لا توجد بطاقة مسجلة على حسابك."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "شراء الدقائق متاح فقط للاشتراكات النشطة."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "ادفع $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "ادفع $1 باستخدام PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "وسيلة الدفع"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "دفعتك قيد المعالجة: سيتم إضافة الدقائق بمجرد تأكيدها."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "إعادة المحاولة"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "قد تطلب منك البنك التحقق من الدفع في علامة تبويب جديدة."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "المجموع الفرعي (بدون ضريبة)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "تمت إضافة $1 دقيقة إلى حسابك."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "الضريبة ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "الدقائق في حسابك تُدار بواسطة المسؤول. اتصل به لإعادة الشحن:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "الدقائق في حسابك تُدار بواسطة المسؤول. اتصل به لإعادة الشحن."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "شراء $1 دقيقة"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "الإجمالي (شامل الضريبة)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 للدقيقة"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "تعديل بطاقة الدفع الخاصة بي"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "بدون اشتراك، صالحة لمدة $1 شهر"
+   },
+   "real_simulation_contact": {
+      "message": "اتصال"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "اتصل بمسؤول فريقك للحصول على المزيد من الدقائق."
+   },
+   "real_simulation_contact_us": {
+      "message": "اتصل بنا"
+   },
+   "real_simulation_continue_tests": {
+      "message": "تابع اختباراتك"
+   },
+   "real_simulation_device_compatible": {
+      "message": "متوافق مع Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "هذا الجهاز غير متاح في المحاكاة الحقيقية."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "عرض الأجهزة المتوافقة"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 أجهزة من المحاكي يمكن تشغيلها في المحاكاة الحقيقية. تبقى الأجهزة الأخرى متاحة في المحاكاة المحلية."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "الأجهزة المتوافقة"
+   },
+   "real_simulation_disabled": {
+      "message": "تم تعطيل المحاكاة على الجهاز الحقيقي مؤقتًا. نحن نعمل على استعادتها في أقرب وقت ممكن، يرجى المحاولة لاحقًا."
+   },
+   "real_simulation_error": {
+      "message": "الجهاز الحقيقي غير قابل للوصول. تحقق من اتصالك وحاول مرة أخرى."
+   },
+   "real_simulation_geolocation": {
+      "message": "الموقع"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "تم إيقاف الجلسة على الجهاز الحقيقي بعد $1 من عدم النشاط."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "إيقاف تلقائي بعد عدم النشاط"
+   },
+   "real_simulation_language": {
+      "message": "اللغة"
+   },
+   "real_simulation_learn_more": {
+      "message": "تعرف على المزيد"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "خطتك المدفوعة القديمة لا تشمل المحاكاة على الجهاز الحقيقي. للاستفادة من هذه الميزة، انتقل إلى إحدى خططنا الجديدة."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "الانتقال إلى الخطط الجديدة"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "ترقية اشتراكي"
+   },
+   "real_simulation_local_help": {
+      "message": "كيف تنشئ نفقًا؟"
+   },
+   "real_simulation_local_invalid": {
+      "message": "أدخل عنوانًا عامًا، وليس عنوانًا محليًا."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "هذا الموقع يعمل على خادم محلي: عند التشغيل، ستتم دعوتك لعرضه على الإنترنت عبر نفق (cloudflared، ngrok...)."
+   },
+   "real_simulation_local_start": {
+      "message": "تشغيل عبر هذا النفق"
+   },
+   "real_simulation_local_text": {
+      "message": "قم بتعريضه عبر نفق، على سبيل المثال باستخدام الأمر أدناه، ثم الصق العنوان العام الذي تم الحصول عليه."
+   },
+   "real_simulation_local_title": {
+      "message": "هذا الموقع يعمل على خادم محلي، لا يمكن للجهاز الحقيقي الوصول إليه."
+   },
+   "real_simulation_local_url": {
+      "message": "المحاكاة الحقيقية تتطلب صفحة ويب على http(s). لا تعمل على الملفات المحلية."
+   },
+   "real_simulation_location_apply": {
+      "message": "تطبيق الموقع"
+   },
+   "real_simulation_location_cancel": {
+      "message": "إلغاء"
+   },
+   "real_simulation_location_change": {
+      "message": "تغيير الموقع الجغرافي"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "الذهاب إلى الإحداثيات"
+   },
+   "real_simulation_location_custom": {
+      "message": "موقع مخصص"
+   },
+   "real_simulation_location_default": {
+      "message": "باريس"
+   },
+   "real_simulation_location_hint": {
+      "message": "انقر أو اسحب الدبوس"
+   },
+   "real_simulation_location_latitude": {
+      "message": "خط العرض"
+   },
+   "real_simulation_location_longitude": {
+      "message": "خط الطول"
+   },
+   "real_simulation_location_no_result": {
+      "message": "لم يتم العثور على أي مكان."
+   },
+   "real_simulation_location_recenter": {
+      "message": "إعادة التركيز على النقطة"
+   },
+   "real_simulation_location_recents": {
+      "message": "الأخيرة"
+   },
+   "real_simulation_location_resolving": {
+      "message": "تحديد الموقع…"
+   },
+   "real_simulation_location_results": {
+      "message": "النتائج"
+   },
+   "real_simulation_location_search": {
+      "message": "العنوان، المدينة أو الإحداثيات"
+   },
+   "real_simulation_location_search_error": {
+      "message": "البحث غير متاح حاليًا. يمكنك وضع الدبوس على الخريطة."
+   },
+   "real_simulation_location_selected": {
+      "message": "النقطة المحددة"
+   },
+   "real_simulation_location_title": {
+      "message": "الموقع الجغرافي"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "تكبير"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "تصغير"
+   },
+   "real_simulation_login_required": {
+      "message": "قم بتسجيل الدخول إلى حساب Mobile FIRST لتشغيل موقعك على جهاز حقيقي."
+   },
+   "real_simulation_max_duration": {
+      "message": "وصلت الجلسة على الجهاز الحقيقي إلى أقصى مدة لها. أعد تشغيل واحدة لمتابعة اختباراتك."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 دقائق Live Device / شهر"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "مشمولة من Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ جميع الميزات PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(الأجهزة، الإعدادات،..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "عرض القائمة"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "من أحدث أجهزة iPhone إلى أجهزة Android الأكثر شيوعًا."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 أجهزة جاهزة في غضون ثوانٍ."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "حقول النموذج الأصلية، لوحة المفاتيح النظامية وموقع GPS مخصص."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "جميع ميزات نظام تشغيل الهاتف المحمول الحقيقي"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit وChrome Android الأصليين، لتحديد أي مشكلة عرض."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "محرك العرض الحقيقي."
+   },
+   "real_simulation_modale_from": {
+      "message": "ابتداءً من"
+   },
+   "real_simulation_modale_h1": {
+      "message": "صمّم على المحاكي، وأنهِ في ظروف حقيقية"
+   },
+   "real_simulation_modale_h2": {
+      "message": "يبقى المحاكي الأداة المثالية للتصميم والتكرار بسرعة على جميع تنسيقات الشاشات.\u003Cbr>عند التحقق، يمكن لـ Live device أن يتولى المهمة باستخدام جهاز iOS أو Android مستضاف في السحابة ويتم التحكم فيه مباشرة من علامة التبويب الخاصة بك."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "مباشر"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "تسجيل الدخول"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "مشترك بالفعل؟"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "عرض الخطط الأخرى"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ شهر"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 دقيقة\u003C/strong> / شهر مشمولة في خطتك \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "عرض الخطط"
+   },
+   "real_simulation_more_minutes": {
+      "message": "تحتاج إلى المزيد من الدقائق؟"
+   },
+   "real_simulation_or": {
+      "message": "أو"
+   },
+   "real_simulation_os_version": {
+      "message": "الإصدار $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "تحديث الدفع"
+   },
+   "real_simulation_past_due_note": {
+      "message": "فشل الدفع الأخير لاشتراكك. قم بتحديث وسيلة الدفع لاستعادة دقائق المحاكاة على الجهاز الحقيقي."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "فشل الدفع الأخير لاشتراك فريقك. ستعود دقائق المحاكاة على الجهاز الحقيقي بمجرد أن يقوم المسؤول بتسوية الأمر."
+   },
+   "real_simulation_past_due_title": {
+      "message": "الدفع معلق"
+   },
+   "real_simulation_pro_only": {
+      "message": "المحاكاة على الجهاز الحقيقي مخصصة لخططنا المدفوعة."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "لقد استهلكت $1 دقيقة المتاحة"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "لقد استخدمت كل دقائقك على الجهاز الحقيقي لهذا الشهر. تظل المحاكاة المحلية متاحة."
+   },
+   "real_simulation_quota_reset": {
+      "message": "إعادة تعيين حدود الاستخدام في \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 دقيقة متبقية هذا الشهر"
+   },
+   "real_simulation_retry": {
+      "message": "إعادة المحاولة"
+   },
+   "real_simulation_session_ended": {
+      "message": "انتهت الجلسة على الجهاز الحقيقي بعد فترة من عدم النشاط."
+   },
+   "real_simulation_session_revoked": {
+      "message": "تم قطع الجلسة على الجهاز الحقيقي لأنها كانت مفتوحة في عدة أماكن في نفس الوقت."
+   },
+   "real_simulation_start": {
+      "message": "تشغيل المحاكي السحابي"
+   },
+   "real_simulation_starting": {
+      "message": "الاتصال بجهاز حقيقي…"
+   },
+   "real_simulation_title": {
+      "message": "محاكاة Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "المحاكاة على الجهاز الحقيقي غير متاحة خلال فترة التجربة. ستكون دقائقك متاحة عند بدء اشتراكك."
+   },
+   "real_simulation_trial_title": {
+      "message": "غير مشمولة خلال التجربة"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "نسخ"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "وثائق Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "فهمت"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "التنزيلات"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "لا تتطلب الأنفاق السريعة من Cloudflare أي تسجيل. يتغير العنوان في كل مرة يتم تشغيله وهي مخصصة للاختبارات، وليس للإنتاج."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "مجاني وبدون حساب."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "الأمر لـ Debian / Ubuntu (x86_64). توزيعات أخرى:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "الجهاز الحقيقي يعمل في السحابة: لا يرى جهازك. يمنح النفق خادمك المحلي عنوانًا عامًا مؤقتًا، لوقت اختباراتك."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "اختبار موقع محلي على جهاز حقيقي"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "إذا كانت الصفحة محظورة، اسمح بعنوان النفق"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "ترفض الخوادم التطويرية أسماء المضيفين غير المعروفة. مع Vite، أضف في vite.config؛ مع webpack-dev-server، استخدم allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "قم بتثبيت cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "انسخ عنوان النفق في الطرفية"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "بعد بضع ثوانٍ، يظهر إطار «\u003Cem>Your quick Tunnel has been created!\u003C/em>». انسخ العنوان الذي يحتوي عليه، في \u003Cstrong>https://…trycloudflare.com\u003C/strong>، والصقه في حقل الجهاز."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "قم بتشغيل النفق إلى خادمك المحلي"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "قد يستغرق العنوان دقيقة للرد بعد إنشائه: إذا عرض الجهاز خطأ، انتظر ثم حاول مرة أخرى."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "العديد من الأسطر \u003Ccode>INF\u003C/code> المحيطة طبيعية: إنها معلومات تقنية، يمكنك تجاهلها."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "اترك الطرفية مفتوحة أثناء اختباراتك: يتوقف النفق عندما تغلقه أو تضغط على \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. يتم إنشاء عنوان جديد في كل مرة يتم تشغيله."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "الترقية إلى الخطة الأعلى"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 للدقيقة بدلاً من $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /شهر"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 دقيقة/شهر"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "تجديد الدقائق كل شهر"
+   },
+   "real_simulation_usage": {
+      "message": "الاستخدام"
+   },
+   "real_simulation_usage_detail": {
+      "message": "لقد استهلكت $1 دقيقة من $2 دقيقة من الخطة $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "تعذر استرداد استهلاكك."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "كيف تقيم هذه الإضافة؟"
+   },
+   "review_note_feedback": {
+      "message": "شكرًا لتعليقاتك، لا تتردد في إرسال رسالة لنا حتى نتمكن من تحسين هذه الإضافة."
+   },
+   "review_note_store": {
+      "message": "شكرًا لك على ملاحظاتك، لا تتردد في إضافة تقييم على صفحة الامتداد. سأكون ممتنًا جدًا 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "تم رفض إذن الوصول إلى الكاميرا."
+   },
+   "screencast_camera_resize": {
+      "message": "اسحب لتغيير الحجم"
+   },
+   "screencast_error": {
+      "message": "حدث خطأ أثناء التسجيل. {انقر هنا} للحصول على حل بديل."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "إصدار Chrome الخاص بك قديم جدًا لهذه الميزة. يرجى تحديث Chrome إلى إصدار أعلى من 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "يرجى مشاركة النافذة الحالية (وليس الشاشة بأكملها) حتى يتم تسجيل الإطار بشكل صحيح."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "لقد وصلت إلى الحد الأقصى {n} من الفيديوهات في اليوم."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "تم رفض إذن الوصول إلى الميكروفون."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "تسجيلات الفيديو محدودة بـ 5 دقائق في النسخة المجانية."
+   },
+   "screencast_modale_converting": {
+      "message": "جاري التحويل… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "متوافق في كل مكان، لكن بجودة أقل (مع شفافية إذا تم تفعيل الخيار)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "أفضل توافق مع PowerPoint، لكن بدون شفافية"
+   },
+   "screencast_modale_download_webm": {
+      "message": "تنزيل بصيغة WEBM الافتراضية (مع شفافية إذا تم تفعيل الخيار)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "الحد الأقصى لمدة GIF هو 60 ثانية. بعد ذلك سيكون الملف كبيرًا جدًا."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "نصيحة: لتحويل إلى MP4 بشكل أسرع بكثير، قم بتعطيل خيار «خلفية شفافة» قبل التسجيل."
+   },
+   "screencast_modale_resolution": {
+      "message": "الدقة"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "مخصصة (العرض بالبكسل)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "أصلية"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "هذا الفيديو كبير جدًا للمشاركة (الحد الأقصى 200 ميغابايت)."
+   },
+   "screencast_modale_share_help": {
+      "message": "قم بإنشاء رابط لهذا الفيديو لعميل أو لفريقك"
+   },
+   "screencast_modale_share_login": {
+      "message": "قم بإنشاء رابط لهذا الفيديو لعميل أو لفريقك. حساب Mobile FIRST مجاني يكفي."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "قصّرها باستخدام زر التعديل لتتمكن من مشاركتها."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "جاري الإرسال… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "تطبيق"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "إلغاء"
+   },
+   "screencast_modale_trim_help": {
+      "message": "قم بقص بداية أو نهاية الفيديو قبل تصديره"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "جاري القص… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "تؤثر جودة الفيديو على معدل البت، fps ودقة التسجيل. كلما كانت الجودة أعلى، كان الملف أكبر."
+   },
+   "screencast_start_recording": {
+      "message": "بدء التسجيل"
+   },
+   "screencast_tooltip_device": {
+      "message": "تسجيل فيديو للجهاز فقط"
+   },
+   "screencast_tooltip_tab": {
+      "message": "تسجيل فيديو للعلامة مع الجهاز"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "إنشاء لقطة"
+   },
+   "screenshot_editor_arrow": {
+      "message": "رسم سهم"
+   },
+   "screenshot_editor_blur": {
+      "message": "تمويه منطقة"
+   },
+   "screenshot_editor_bold": {
+      "message": "عريض"
+   },
+   "screenshot_editor_clear": {
+      "message": "مسح الكل"
+   },
+   "screenshot_editor_close": {
+      "message": "إغلاق المحرر"
+   },
+   "screenshot_editor_color": {
+      "message": "لون الخط"
+   },
+   "screenshot_editor_crop": {
+      "message": "اقتصاص"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "تطبيق"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "إلغاء الاقتصاص"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "إعادة تعيين الإطار"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "لون مخصص"
+   },
+   "screenshot_editor_delete": {
+      "message": "حذف"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "تكرار"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "رسم دائرة"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "بدون تعبئة"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "تعبئة خفيفة"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "تعبئة كاملة"
+   },
+   "screenshot_editor_font_size": {
+      "message": "حجم النص"
+   },
+   "screenshot_editor_hide": {
+      "message": "إخفاء"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "محدد"
+   },
+   "screenshot_editor_intensity": {
+      "message": "شدة التمويه"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "سهم"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "منطقة مموهة"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "إهليلج"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "تحديد"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "خط"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "رسم حر"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "مستطيل"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "رقم"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "نص"
+   },
+   "screenshot_editor_layers": {
+      "message": "طبقات"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "لا توجد طبقات حاليًا. ارسم على الصورة لإضافة."
+   },
+   "screenshot_editor_line": {
+      "message": "رسم خط"
+   },
+   "screenshot_editor_lock": {
+      "message": "قفل"
+   },
+   "screenshot_editor_pen": {
+      "message": "رسم حر"
+   },
+   "screenshot_editor_rect": {
+      "message": "رسم مستطيل"
+   },
+   "screenshot_editor_redo": {
+      "message": "إعادة"
+   },
+   "screenshot_editor_select": {
+      "message": "تحديد وتحريك"
+   },
+   "screenshot_editor_shadow": {
+      "message": "ظل"
+   },
+   "screenshot_editor_show": {
+      "message": "إظهار"
+   },
+   "screenshot_editor_size": {
+      "message": "الحجم"
+   },
+   "screenshot_editor_step": {
+      "message": "رقم"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "سمك الخط"
+   },
+   "screenshot_editor_text": {
+      "message": "إضافة نص"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "نص بخلفية"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "نص بخط خارجي"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "نص بسيط"
+   },
+   "screenshot_editor_undo": {
+      "message": "إلغاء آخر إجراء"
+   },
+   "screenshot_editor_unlock": {
+      "message": "فتح القفل"
+   },
+   "screenshot_menu_1": {
+      "message": "التقاط مع الجهاز"
+   },
+   "screenshot_menu_2": {
+      "message": "التقاط الموقع فقط"
+   },
+   "screenshot_menu_3": {
+      "message": "التقاط الصفحة بالكامل"
+   },
+   "screenshot_menu_4": {
+      "message": "التقاط كل العلامة"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "لقد وصلت إلى الحد الأقصى {n} من اللقطات في اليوم."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "إيقاف قبل نهاية الصفحة"
+   },
+   "screenshot_modale_annotate": {
+      "message": "تعليق"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "أضف أسهمًا، نصوصًا وأشكالًا قبل التصدير"
+   },
+   "screenshot_modale_copy": {
+      "message": "نسخ الصورة إلى الحافظة"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "نسخ الصورة"
+   },
+   "screenshot_modale_download": {
+      "message": "تنزيل {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "تنزيل بصيغة PNG (بدون ضغط)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "تنزيل بصيغة WEBP، متوافق تقريبًا في كل مكان وضغط محسن (موصى به)"
+   },
+   "screenshot_modale_edit": {
+      "message": "تحرير اللقطة"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "تحرير"
+   },
+   "screenshot_modale_export": {
+      "message": "تصدير"
+   },
+   "screenshot_modale_format": {
+      "message": "تنسيق"
+   },
+   "screenshot_modale_help": {
+      "message": "لحفظ الصورة بحجم كبير، يكفي النقر بزر الماوس الأيمن عليها ثم \"نسخ الصورة\" أو \"حفظ\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "فتح المحرر"
+   },
+   "screenshot_modale_share": {
+      "message": "مشاركة"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "هل لديك حساب بالفعل؟"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "نسخ الرابط"
+   },
+   "screenshot_modale_share_create": {
+      "message": "إنشاء رابط مشاركة"
+   },
+   "screenshot_modale_share_day": {
+      "message": "يوم واحد"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} أيام"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "هذه اللقطة كبيرة جدًا للمشاركة (الحد الأقصى 15 ميجابايت)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "قم بتسجيل الدخول إلى حساب Mobile FIRST الخاص بك لمشاركة لقطاتك."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "هذا الخيار مخصص للمشتركين في خطة PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "لقد وصلت إلى الحد الأقصى من 50 رابط نشط في النسخة المجانية. انتظر حتى ينتهي رابط أو قم بالترقية إلى النسخة PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "انتهاء الصلاحية"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "هذا الرابط ينتهي في {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "إنشاء رابط لهذه اللقطة لعميل أو لفريقك"
+   },
+   "screenshot_modale_share_login": {
+      "message": "إنشاء رابط لهذه اللقطة لعميل أو لفريقك. حساب Mobile FIRST مجاني يكفي."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "عرض روابط المشاركة الخاصة بي"
+   },
+   "screenshot_modale_share_never": {
+      "message": "أبدًا"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "هذا الرابط لا ينتهي أبدًا."
+   },
+   "screenshot_modale_share_new": {
+      "message": "إنشاء رابط آخر"
+   },
+   "screenshot_modale_share_password": {
+      "message": "حماية بكلمة مرور"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "كلمة المرور"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "حذف هذا الرابط"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "مرئي فقط لفريق {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "مرئي فقط لفريقك"
+   },
+   "screenshot_modale_title": {
+      "message": "لقطة شاشة"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "تم تنزيل اللقطة"
+   },
+   "screenshot_toast_open": {
+      "message": "فتح"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "السياق"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "بسبب بعض القيود التقنية، قد تتلقى رسالة خطأ عند التقاط الشاشة."
+   },
+   "screenshot_workaround_solution": {
+      "message": "حل بديل"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "في هذه الحالة، لبدء الالتقاط، يكفي النقر بزر الماوس الأيمن في أي مكان على الصفحة، واختيار الإدخال «محاكي الجوال»، ثم «📷 التقاط لقطة شاشة»"
+   },
+   "screenshot_workaround_title": {
+      "message": "حل بديل لالتقاط الشاشة"
+   },
+   "see_less": {
+      "message": "عرض أقل"
+   },
+   "see_more": {
+      "message": "عرض المزيد"
+   },
+   "select": {
+      "message": "اختر..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "اشترك لفتح النسخة PRO، أو قم بتسجيل الدخول إذا كان لديك حساب بالفعل."
+   },
+   "settings_account_cta_title": {
+      "message": "الوصول إلى حسابك"
+   },
+   "settings_account_greeting": {
+      "message": "مرحبًا $1،"
+   },
+   "settings_background_image": {
+      "message": "صورة الخلفية"
+   },
+   "settings_background_image_choose": {
+      "message": "اختيار صورة"
+   },
+   "settings_background_image_empty": {
+      "message": "لا توجد صورة"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "تعذّر تحميل هذه الصورة"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "هذه الصورة كبيرة جدًا"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "هذا الملف ليس صورة"
+   },
+   "settings_background_image_layout": {
+      "message": "التخطيط"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "أسفل اليسار"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "أسفل اليمين"
+   },
+   "settings_background_image_layout_center": {
+      "message": "توسيط"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "احتواء"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "ملء"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "تجانب"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "تمديد"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "أعلى اليسار"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "أعلى اليمين"
+   },
+   "settings_background_image_remove": {
+      "message": "إزالة"
+   },
+   "settings_background_image_replace": {
+      "message": "استبدال"
+   },
+   "settings_background_image_size": {
+      "message": "الحجم"
+   },
+   "settings_batterie_level": {
+      "message": "مستوى البطارية في رأس الجهاز (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "تعطيل Service Workers في المحاكي"
+   },
+   "settings_block_service_workers_info": {
+      "message": "يمكن لـ Service Worker تقديم الصفحات من ذاكرته المؤقتة دون المرور عبر المحاكي: قد يُعرض الموقع حينها بنسخة الحاسوب، أو بلغة خاطئة، أو قد لا يُعرض إطلاقًا. لا تُلغِ تحديد هذا الخيار إلا إذا كان موقعك يحتاج إلى Service Worker الخاص به ليعمل."
+   },
+   "settings_camera": {
+      "message": "كاميرا"
+   },
+   "settings_change_analytics": {
+      "message": "مساعدة المطور في تحسين الامتداد من خلال مشاركة بيانات الاستخدام المجهولة تمامًا وغير الشخصية."
+   },
+   "settings_change_background": {
+      "message": "تغيير لون الخلفية"
+   },
+   "settings_change_cursor": {
+      "message": "التمرير باللمس وعرض مؤشر الهاتف المحمول"
+   },
+   "settings_countdown": {
+      "message": "العد التنازلي (ثواني)"
+   },
+   "settings_default_device": {
+      "message": "الجهاز الافتراضي عند كل تفعيل"
+   },
+   "settings_default_device_placeholder": {
+      "message": "اختر جهازًا"
+   },
+   "settings_device_default_url": {
+      "message": "تعديل عنوان URL المعروض في الجهاز"
+   },
+   "settings_device_forced_time": {
+      "message": "فرض الوقت المعروض في الجهاز"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "العودة إلى الوقت الحالي"
+   },
+   "settings_device_hide": {
+      "message": "إظهار إطار الجهاز"
+   },
+   "settings_device_language": {
+      "message": "لغة الجهاز"
+   },
+   "settings_device_language_default": {
+      "message": "لغة المتصفح"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "إعدادات تخصيص العرض غير نشطة أثناء جلسة Live device."
+   },
+   "settings_fullscreen": {
+      "message": "الموقع في وضع ملء الشاشة في الجهاز"
+   },
+   "settings_h2_advanced": {
+      "message": "إعدادات متقدمة"
+   },
+   "settings_h2_customization": {
+      "message": "التخصيص"
+   },
+   "settings_h2_device": {
+      "message": "جهاز"
+   },
+   "settings_h2_display": {
+      "message": "العرض العام"
+   },
+   "settings_h2_global": {
+      "message": "عام"
+   },
+   "settings_h2_multiwindow": {
+      "message": "وضع النوافذ المتعددة"
+   },
+   "settings_h2_pwa": {
+      "message": "تطبيقات الويب التقدمية"
+   },
+   "settings_hide_header_footer": {
+      "message": "إخفاء واجهة متصفح الجهاز (شريط العنوان، إلخ)"
+   },
+   "settings_hide_keyboard": {
+      "message": "محاكاة ظهور لوحة المفاتيح أثناء الكتابة"
+   },
+   "settings_login_button": {
+      "message": "تسجيل الدخول"
+   },
+   "settings_microphone": {
+      "message": "ميكروفون"
+   },
+   "settings_nav_account": {
+      "message": "الحساب"
+   },
+   "settings_nav_advanced": {
+      "message": "متقدم"
+   },
+   "settings_nav_appearance": {
+      "message": "المظهر"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "الجهاز"
+   },
+   "settings_nav_screencasts": {
+      "message": "تسجيلات الفيديو"
+   },
+   "settings_nav_screenshots": {
+      "message": "لقطات الشاشة"
+   },
+   "settings_network_name": {
+      "message": "اسم الشبكة المحمولة"
+   },
+   "settings_network_name_disabled": {
+      "message": "اختر أولاً العرض « الشبكة + اسم الشبكة + البطارية » في رموز شريط الحالة."
+   },
+   "settings_os_display": {
+      "message": "عرض نظام التشغيل"
+   },
+   "settings_os_display_full_desc": {
+      "message": "يعرض شريط حالة نظام التشغيل والمتصفح (شريط العنوان)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "يخفي المتصفح ولكن يحتفظ بشريط حالة نظام التشغيل."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "يخفي شريط حالة نظام التشغيل والمتصفح."
+   },
+   "settings_presenter_mode": {
+      "message": "وضع العرض (القائمة اليمنى مرئية فقط عند التمرير)"
+   },
+   "settings_pro_account": {
+      "message": "إدارة اشتراكي"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "ستنتهي اشتراكك في"
+   },
+   "settings_pro_account_past_due": {
+      "message": "فشل تجديد اشتراكك. يرجى تحديث معلومات الدفع الخاصة بك للحفاظ على النسخة PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "إعادة تفعيل اشتراكي"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "اكتشاف وعرض تطبيقات الويب التقدمية تلقائيًا كتطبيقات جوال."
+   },
+   "settings_recording_click_animation": {
+      "message": "عرض رسم متحرك عند كل نقرة أثناء التسجيل"
+   },
+   "settings_recording_tab_audio": {
+      "message": "تضمين صوت الموقع في الفيديو"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "تنزيل اللقطات تلقائيًا على الكمبيوتر"
+   },
+   "settings_screenshot_default_format": {
+      "message": "التنسيق الافتراضي"
+   },
+   "settings_scrollbar_show": {
+      "message": "عرض شريط التمرير الأصلي في الجهاز"
+   },
+   "settings_shortcuts": {
+      "message": "تحديد اختصارات لوحة المفاتيح"
+   },
+   "settings_signup_button": {
+      "message": "اشترك"
+   },
+   "settings_status_bar": {
+      "message": "رموز شريط الحالة"
+   },
+   "settings_status_bar_airplane": {
+      "message": "وضع الطيران والبطارية"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "الشبكة المحمولة، 5G والبطارية"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "الشبكة المحمولة، الواي فاي والبطارية"
+   },
+   "settings_status_bar_wifi": {
+      "message": "الواي فاي والبطارية"
+   },
+   "settings_subscribe": {
+      "message": "افتح النسخة PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "اشترك"
+   },
+   "settings_sync_events": {
+      "message": "مزامنة الأحداث بين النوافذ (النقر، التمرير، إلخ.)"
+   },
+   "settings_theme": {
+      "message": "الثيم"
+   },
+   "settings_theme_auto": {
+      "message": "تلقائي"
+   },
+   "settings_theme_dark": {
+      "message": "داكن"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "عند تفعيل الخلفية، يتكيّف المظهر تلقائيًا مع ألوانها."
+   },
+   "settings_theme_light": {
+      "message": "فاتح"
+   },
+   "settings_title": {
+      "message": "الإعدادات"
+   },
+   "settings_transparent_background": {
+      "message": "خلفية شفافة"
+   },
+   "settings_transparent_background_info": {
+      "message": "يتطلب هذا الخيار حسابات أكثر وبالتالي احتمال تباطؤ العرض بناءً على جهاز الكمبيوتر الخاص بك (متوافق فقط مع صيغ WEBM وGIF)"
+   },
+   "settings_video_quality": {
+      "message": "جودة الفيديو"
+   },
+   "settings_video_quality_high": {
+      "message": "ممتازة"
+   },
+   "settings_video_quality_low": {
+      "message": "متوسطة"
+   },
+   "settings_video_quality_medium": {
+      "message": "جيدة"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "هل هذا المحاكي المحمول مفيد لك؟"
+   },
+   "sharing_h2": {
+      "message": "إذاً شاركه مع زملائك أو أصدقائك"
+   },
+   "sharing_review_1": {
+      "message": "وإذا كان لديك دقيقة ل"
+   },
+   "sharing_review_2": {
+      "message": "إضافة مراجعة"
+   },
+   "sharing_review_3": {
+      "message": "فهذا هو الكرز على الكعكة! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "أضيف مراجعة"
+   },
+   "sharing_txt": {
+      "message": "محاكي لاختبار موقعك على الجوال والجهاز اللوحي"
+   },
+   "shortcut_real_simulation": {
+      "message": "بدء / إيقاف المحاكاة على جهاز حقيقي"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "هذه مجرد صورة. استخدم لوحة المفاتيح الخاصة بك."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 لا يسمح بعرض صفحاته داخل صفحة أخرى: لا يمكن محاكاة الموقع على Firefox."
+   },
+   "simulator_header_info": {
+      "message": "هذه مجرد صورة. لتغيير URL استخدم الحقل في Chrome أعلاه."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> أجهزة لوحية"
+   },
+   "try_it": {
+      "message": "جرب الآن"
+   },
+   "update_4_14_5_description": {
+      "message": "تحسين كبير في دقة وجودة لقطات الشاشة."
+   },
+   "update_4_14_5_title": {
+      "message": "لقطات أوضح"
+   },
+   "update_4_15_0_description": {
+      "message": "تمكين التمرير باللمس على الهواتف الذكية والأجهزة اللوحية."
+   },
+   "update_4_15_0_title": {
+      "message": "التمرير باللمس"
+   },
+   "update_4_15_5_description": {
+      "message": "لقطات الصفحة الكاملة على الملفات المحلية وتصحيحات وحدات العرض على iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "تصحيحات"
+   },
+   "update_4_16_0_description": {
+      "message": "يمكنك الآن إضافة أجهزتك الخاصة بأبعاد محددة."
+   },
+   "update_4_16_0_title": {
+      "message": "أجهزة مخصصة"
+   },
+   "update_4_17_0_description": {
+      "message": "قارن بين عدة أجهزة جنبًا إلى جنب في نفس الوقت. النقرات، التمرير ولوحة المفاتيح متزامنة."
+   },
+   "update_4_17_0_title": {
+      "message": "مقارنة الأجهزة"
+   },
+   "update_4_19_0_description": {
+      "message": "3 نماذج من Google Pixel 10، Motorola Razr 70 Ultra، Infinix Hot 70 وSamsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 أجهزة أندرويد جديدة"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro، iPhone 18 Pro Max و iPhone Duo القابل للطي، في نسختيه المطوية والمفتوحة."
+   },
+   "update_4_21_0_title": {
+      "message": "4 أجهزة iPhone جديدة"
+   },
+   "update_4_22_0_description": {
+      "message": "قم بتشغيل موقعك على جهاز iOS أو Android مستضاف في السحابة ويتم التحكم فيه مباشرة من علامة التبويب الخاصة بك."
+   },
+   "update_4_22_0_title": {
+      "message": "اكتشف Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "خصّص خلفية المحاكي بالصورة التي تختارها، من الإعدادات."
+   },
+   "update_4_23_0_title": {
+      "message": "صورة الخلفية"
+   },
+   "update_4_24_0_description": {
+      "message": "جديد: Google Pixel 11 Pro وPro XL، Motorola Moto G87، Samsung Galaxy Z Fold8 (مطوي ومفتوح)، HP OmniBook 5 14\"، شاشة Dell E2222H 22\" وتلفزيون Samsung The Frame 65\".\n\nالآن مجانًا: iPhone 15، 15 Plus، 15 Pro، 15 Pro Max، Pixel 8، Galaxy S22 Ultra، S24 وS24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 أجهزة جديدة و8 مجانًا"
+   },
+   "update_4_25_0_description": {
+      "message": "محرر لقطات الشاشة أصبح مجانيًا الآن: قم بتعليق لقطاتك بأسهم ونصوص وأشكال قبل التصدير. يمكنك أيضًا الآن مشاركة لقطاتك بنقرة واحدة."
+   },
+   "update_4_25_0_title": {
+      "message": "محرر لقطات جديد وروابط مشاركة"
+   },
+   "update_4_26_0_description": {
+      "message": "قم بقص لقطاتك مباشرة في المحرر. أصبح للأجهزة الكمبيوتر الآن فئة خاصة بها وتعرض أجهزة Mac شريط Safari لنظام macOS 27.\n\nجديد: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" و iPad A16 11\".\n\nالآن مجانًا: Dell Latitude 3420 14\" و Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "اقتصاص اللقطات و9 أجهزة جديدة"
+   },
+   "update_4_27_0_description": {
+      "message": "تظهر أجهزة iPhone 15 إلى 18 نظام iOS 27 و17 جهاز Android يظهرون نظام Android 17، مع شريط الحالة الجديد. جميع أجهزة iPad تعرض الآن شريط Safari الخاص بـ iPadOS 27.\n\nاختر أيقونات شريط الحالة واسم الشبكة المحمولة (5G، LTE، 4G...) في الإعدادات > الجهاز > التخصيص (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27، Android 17 وتخصيص شريط الحالة"
+   },
+   "update_4_28_0_description": {
+      "message": "حقل بحث جديد وفلاتر حسب نظام التشغيل، العلامة التجارية، السنة وحجم الشاشة في قائمة الأجهزة.\n\nتتكيف لوحات مفاتيح iOS 27 مع نوع الحقل (البريد الإلكتروني، الرقم، URL…). تتضمن تسجيلات الفيديو الآن صوت الموقع.\n\nوإضافة Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "فلاتر الأجهزة، لوحات مفاتيح iOS 27 وجهاز HomeView الجديد"
+   },
+   "update_4_29_0_description": {
+      "message": "اختر لغة الجهاز المحاكى: يتلقى الموقع المختبر اللغة، وتتحول الواجهة من اليمين إلى اليسار للعربية أو العبرية.\n\nانتقل من الوضع الرأسي إلى الأفقي دون إعادة تحميل الصفحة.\n\nأجهزة جديدة: iPad Pro 13\" (2026)، Honor 600 Pro، Galaxy Tab Active5 Pro 5G، HP Chromebook 14a وThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "لغة الجهاز والدوران الفوري"
+   },
+   "update_4_30_0_description": {
+      "message": "على iOS 26/27، أصبح العرض الآن مضبوطًا وفقًا لجهاز iPhone حقيقي: منفذ العرض (viewport)، ووحدات vh، والمنطقة الآمنة (safe-area)، وشريط Safari بتصميم Liquid Glass. تُفتح تطبيقات PWA كما على iPhone (black-translucent، fullscreen، minimal-ui).\n\nأصبح المظهر الفاتح أو الداكن للمواقع المُختبَرة يتبع الآن مظهر الإضافة."
+   },
+   "update_4_30_0_title": {
+      "message": "Safari على iOS 26/27 أكثر دقة وإصلاحات أخرى"
+   },
+   "update_tag_feature": {
+      "message": "ميزة"
+   },
+   "update_tag_fix": {
+      "message": "تصحيح"
+   },
+   "update_tag_improvement": {
+      "message": "تحسين"
+   },
+   "update_tag_new": {
+      "message": "جديد"
+   },
+   "windows_taskbar_search": {
+      "message": "بحث"
+   }
+}

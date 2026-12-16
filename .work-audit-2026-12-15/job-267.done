@@ -1,0 +1,1 @@
+{"action": "query", "selector": "[role=dialog] input,[role=dialog] [role=combobox],[role=dialog] [role=radio],[role=dialog] button"}

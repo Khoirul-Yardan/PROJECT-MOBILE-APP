@@ -1,0 +1,6 @@
+import{L as e,st as t}from"./events-NgjbXS3Y.js";import{o as n,r}from"./chrome.tabs-Br8s_ltg.js";import{Y as i,ut as a}from"./react-dom-B7NWXIar.js";var o={[e]:{title:`Network error downloading file`,body:`You might be experiencing a bug that was introduced to the Chrome browser in v68. In the meantime, you can try either of the following.
+
+1. right-click and “Save image as” or just click and drag the image to your desktop (if you are not using auto-download)
+
+2. disable “Allow in incognito” from the ${i.name} settings page for this extension (you can return to this capture from the history view within this extension):`,buttons:()=>{let e=a(i),o=document.createElement(`a`);return o.href=`#`,o.innerText=e,Object.assign(o.style,{display:`block`,fontWeight:`bold`,margin:`1em 0`}),t.on(o,`click`,t=>{t.preventDefault(),r().then(t=>n(t,[e]))}),[o]},getButtonsProps:()=>{let e=a(i);return[{href:`#`,children:e,click:t=>{t.preventDefault(),r().then(t=>n(t,[e]))}}]}}};export{o as t};
+//# sourceMappingURL=errors-D-5_Eu--.js.map

@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android-telefoner"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple-telefoner"
+   },
+   "button_feedback": {
+      "message": "Lägg till ett betyg"
+   },
+   "button_message": {
+      "message": "Skicka oss ett meddelande"
+   },
+   "close": {
+      "message": "Stäng"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Datorer"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Enhetens namn"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, etc."
+   },
+   "contact_title": {
+      "message": "Enheten du söker finns inte med i listan? Berätta för oss!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Aktivera mobilvy på denna flik"
+   },
+   "copied": {
+      "message": "Kopierad"
+   },
+   "custom_device_add": {
+      "message": "Lägg till en anpassad enhet"
+   },
+   "custom_device_dpr": {
+      "message": "Enhetens pixel ratio"
+   },
+   "custom_device_error_name": {
+      "message": "Enhetens namn är obligatoriskt."
+   },
+   "custom_device_error_os": {
+      "message": "Operativsystemet är obligatoriskt."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent är obligatoriskt."
+   },
+   "custom_device_error_viewport": {
+      "message": "Viewport-bredd och -höjd måste vara mellan 10 och 4096."
+   },
+   "custom_device_height": {
+      "message": "Viewport-höjd (px)"
+   },
+   "custom_device_less": {
+      "message": "Färre inställningar"
+   },
+   "custom_device_more": {
+      "message": "Fler inställningar"
+   },
+   "custom_device_name": {
+      "message": "Enhetens namn"
+   },
+   "custom_device_network": {
+      "message": "Nätverk"
+   },
+   "custom_device_os_name": {
+      "message": "Operativsystem"
+   },
+   "custom_device_os_version": {
+      "message": "OS-version"
+   },
+   "custom_device_submit": {
+      "message": "Lägg till"
+   },
+   "custom_device_title": {
+      "message": "Lägg till en anpassad enhet"
+   },
+   "custom_device_ua": {
+      "message": "User agent-sträng"
+   },
+   "custom_device_ua_custom": {
+      "message": "Anpassad user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Viewport-bredd (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Enhetens visuella utseende kunde inte laddas. Detta kan bero på en annonsblockerare eller din företags säkerhetspolicy. Simulatorn är fortfarande fullt användbar, endast mockupen visas inte."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Enhetsmockup otillgänglig"
+   },
+   "device_variant_folded": {
+      "message": "Vikta"
+   },
+   "device_variant_unfolded": {
+      "message": "Utfälld"
+   },
+   "dimensions": {
+      "message": "Dimensioner"
+   },
+   "error": {
+      "message": "Fel"
+   },
+   "error_contact": {
+      "message": "{Kontakta oss} om problemet kvarstår."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Gratis Chrome-tillägg för att testa och förhandsgranska dina webbplatser på mer än 100 enheter"
+   },
+   "extName": {
+      "message": "Mobiltelefonsimulator - testa responsiv webbplats"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Svara inte"
+   },
+   "feedback_company_type": {
+      "message": "Vilken typ av företag har du?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Litet företag (10-49 anställda)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Frilans"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Mycket stort företag / koncern (5000+ anställda)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikroföretag (1-9 anställda)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Stort företag (250-4999 anställda)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Medelstort företag (50-249 anställda)"
+   },
+   "feedback_error_required": {
+      "message": "Alla fält är tomma 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Hur ofta använder du detta tillägg?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Tillfälligt"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Flera gånger i veckan"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Dagligen"
+   },
+   "feedback_frequency_rare": {
+      "message": "Sällan"
+   },
+   "feedback_improvements": {
+      "message": "Vilka förbättringar skulle du vilja se?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "En idé, en friktion, en brist..."
+   },
+   "feedback_profession": {
+      "message": "Vilken är din yrkesavdelning?"
+   },
+   "feedback_profession_designer": {
+      "message": "Design"
+   },
+   "feedback_profession_developer": {
+      "message": "Utveckling"
+   },
+   "feedback_profession_marketing": {
+      "message": "Marknadsföring"
+   },
+   "feedback_profession_other": {
+      "message": "Annat"
+   },
+   "feedback_profession_product": {
+      "message": "Produktledning"
+   },
+   "feedback_profession_qa": {
+      "message": "Test / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Försäljning"
+   },
+   "feedback_submit": {
+      "message": "Skicka"
+   },
+   "feedback_submitted": {
+      "message": "Tack så mycket för din feedback 🤗"
+   },
+   "feedback_title": {
+      "message": "Hjälp oss att göra Mobile FIRST ännu mer användbart för dig 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Testa min webbplats, göra kundpresentationer..."
+   },
+   "feedback_use_cases": {
+      "message": "Varför använder du Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Skaffa PRO-versionen"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Senaste uppdateringarna"
+   },
+   "link": {
+      "message": "Länk"
+   },
+   "logout_modale_button": {
+      "message": "Logga in"
+   },
+   "logout_modale_message": {
+      "message": "Den här enheten är inte längre en av dina auktoriserade enheter. Om du har tagit bort åtkomsten manuellt, behöver du logga in igen."
+   },
+   "logout_modale_message2": {
+      "message": "Av säkerhetsskäl har du automatiskt loggats ut från ditt konto. Men du kan logga in igen genom att klicka på knappen nedan."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Vill du dela ditt abonnemang? För att ge andra personer tillåtelse, lägg bara till dem från avsnittet \"Användare\" på ditt konto."
+   },
+   "logout_modale_title": {
+      "message": "Du har automatiskt loggats ut på den här enheten"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Enheter synliga i fliken"
+   },
+   "menu_add_window": {
+      "message": "Lägg till fönster"
+   },
+   "menu_change_device": {
+      "message": "Byt enhet eller jämför"
+   },
+   "menu_close_alone": {
+      "message": "Inaktivera simulatorn"
+   },
+   "menu_close_window": {
+      "message": "Stäng detta fönster"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Enheten du söker finns inte med i listan? Berätta för oss!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Mina anpassade enheter"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Lägg till dina egna anpassade enheter!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Inaktivera jämförelseläge"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Aktivera jämförelseläge"
+   },
+   "menu_extensions": {
+      "message": "Upptäck våra andra Chrome-tillägg"
+   },
+   "menu_faq_all": {
+      "message": "Visa alla vanliga frågor"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Hur kan jag upptäcka att min webbplats visas i simulatorn?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Hur aktiverar jag simulatorn i inkognitoläge?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Hur man integrerar en bild i enhetens ram?"
+   },
+   "menu_faq_scroll": {
+      "message": "Kan inte scrolla i simulatorn"
+   },
+   "menu_faq_shortcut": {
+      "message": "Hur ställer jag in kortkommandon?"
+   },
+   "menu_faq_subscription": {
+      "message": "Varför fungerar inte mitt abonnemang?"
+   },
+   "menu_faq_title": {
+      "message": "Vanliga frågor"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Favoriter"
+   },
+   "menu_filter_brand": {
+      "message": "Märke"
+   },
+   "menu_filter_clear": {
+      "message": "Rensa"
+   },
+   "menu_filter_no_result": {
+      "message": "Inga enheter matchar dessa filter."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Återställ"
+   },
+   "menu_filter_screen": {
+      "message": "Skärm"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Dator"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobil"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Surfplatta"
+   },
+   "menu_filter_selected": {
+      "message": "$1 vald(a)"
+   },
+   "menu_filter_year": {
+      "message": "År"
+   },
+   "menu_info_device": {
+      "message": "Egenskaper och mockup för denna enhet"
+   },
+   "menu_info_device_features": {
+      "message": "Specifikationer (viewport-upplösning, etc.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Gratis mockup i transparent PNG"
+   },
+   "menu_real_simulation_off": {
+      "message": "Återgå till lokal simulering"
+   },
+   "menu_real_simulation_on": {
+      "message": "Starta på en riktig enhet"
+   },
+   "menu_report": {
+      "message": "Rapportera ett fel"
+   },
+   "menu_rotate": {
+      "message": "Ändra orientering"
+   },
+   "menu_screencast": {
+      "message": "Spela in en skärmvideo"
+   },
+   "menu_screenshot": {
+      "message": "Ta en skärmdump"
+   },
+   "menu_search_placeholder": {
+      "message": "Namn, upplösning, OS…"
+   },
+   "menu_search_title": {
+      "message": "Sök"
+   },
+   "menu_send_improvement": {
+      "message": "Föreslå en förbättring"
+   },
+   "menu_send_message": {
+      "message": "Hjälpcenter"
+   },
+   "menu_settings": {
+      "message": "Konfiguration"
+   },
+   "menu_share": {
+      "message": "Dela med en kollega, vän,..."
+   },
+   "menu_vote_feature": {
+      "message": "Rösta på de funktioner du vill ha"
+   },
+   "menu_zoom": {
+      "message": "Zooma in i enheten"
+   },
+   "modale_bug_contact": {
+      "message": "Har du en bugg eller en förbättringsidé? {Kontakta oss}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Fler inställningar"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Upptäck nu den nya funktionen för jämförelse av flera enheter!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Jämför samtidig visning av flera enheter i samma fönster. Rullning, klick, tangentbord synkroniserade."
+   },
+   "new_video_feature_h1": {
+      "message": "Upptäck nu den nya videoinspelningsfunktionen!"
+   },
+   "new_video_feature_h2": {
+      "message": "Spela in med bättre kvalitet, med nya alternativ och med transparent bakgrund"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uppdatering v4.14.5\u003C/strong>Betydande ökning av \u003Cstrong>upplösning och kvalitet\u003C/strong> på skärmdumpar \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uppdatering v4.15.0\u003C/strong>Aktivering av \u003Cstrong>touch scroll\u003C/strong> för smartphones och surfplattor \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uppdatering v4.15.0\u003C/strong>Aktivering av \u003Cstrong>touch scroll\u003C/strong> för smartphones och surfplattor."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uppdatering v4.15.5\u003C/strong>\u003Cul>\u003Cli>Fix för helsides skärmdumpar på \u003Cstrong>lokala filer\u003C/strong>.\u003C/li>\u003Cli>Fix för vh, dhv, lvh, svh enheter på \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uppdatering v4.16.0\u003C/strong>Lade till möjligheten att skapa anpassade enheter \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Uppdatering v4.17.0\u003C/strong>Lägg till funktionen för att jämföra flera enheter samtidigt! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Välkommen till Mobile FIRST 👋\u003C/strong>Simulera med ett klick telefoner, surfplattor och datorer för att enkelt testa och visualisera dina webbplatser.\u003Cbr>\u003Cbr>\u003Cstrong>Menyn finns till höger ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Valfritt"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Installera"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Detta tillägg låter dig fånga vilken färg som helst på skärmen."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Färgväljare"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identifiera med ett klick vilket typsnitt som används på vilken text som helst på en webbsida."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Font Finder"
+   },
+   "other_extensions_h1": {
+      "message": "Upptäck våra helt nya gratis tillägg"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Speciella"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Aktivera alternativet"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Denna simulator kan inte aktiveras som standard på lokala filer (file:///) men du kan aktivera alternativet manuellt i Chrome-inställningarna."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Den här simulatorn kan inte aktiveras som standard för lokala filer (file:///) men du kan tillåta åtkomst till lokala filer i tilläggsinställningarna på Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulatorn kan inte aktiveras på denna inbyggda sida i din webbläsare. Försök på en annan flik eller navigera till en webbplats och försök igen."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Alla videoinställningar"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Jämförelse av flera enheter"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Faktureras årligen"
+   },
+   "pro_modale_button": {
+      "message": "Jag prenumererar"
+   },
+   "pro_modale_from": {
+      "message": "Från"
+   },
+   "pro_modale_h1": {
+      "message": "Bli en PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Ta bort annonser"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Konvertera dina videoinspelningar till GIF- och MP4-format"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simulera alla enheter"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Redigera dina skärmdumpar"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Jämför fler än två enheter samtidigt"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Testa din webbplats på en riktig enhet, från molnet"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Lås upp alla videoinspelningsinställningar"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Lås upp alla inställningar"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Spela in videor utan gräns"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Ta obegränsade skärmdumpar"
+   },
+   "pro_modale_h2": {
+      "message": "Bli en PRO och bidra aktivt till utvecklingen av detta tillägg genom att stödja dess utvecklare."
+   },
+   "pro_modale_link_1": {
+      "message": "Eller"
+   },
+   "pro_modale_link_2": {
+      "message": "jag loggar in"
+   },
+   "pro_modale_link_3": {
+      "message": "på mitt abonnentkonto"
+   },
+   "pro_modale_recurring_month": {
+      "message": "månad"
+   },
+   "pro_modale_savings": {
+      "message": "Spara"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Årlig"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Månadsvis"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "efter dina 7 dagars gratis provperiod"
+   },
+   "pro_modale_trial_button": {
+      "message": "Starta min 7-dagars gratis provperiod"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Prova PRO-versionen gratis i 7 dagar"
+   },
+   "pro_modale_trial_note": {
+      "message": "Inget att betala idag · Ingen bindningstid, kan avbrytas när som helst"
+   },
+   "pro_modale_trial_then": {
+      "message": "sedan"
+   },
+   "pro_modale_trial_today": {
+      "message": "idag"
+   },
+   "real_simulation_baseline": {
+      "message": "Designa på simulatorn, avsluta på en Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Lägg till ett kort"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Betalningsverifieringen misslyckades. Inga belopp har debiterats."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Avbryt"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Betalning avbruten. Inga belopp har debiterats."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Bankkort"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Ändra"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Stäng"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Köp av minuter är inte tillgängligt i ditt kontos valuta. Kontakta oss."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Betalningen avslogs av din bank. Inga belopp har debiterats."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Betalningen avslogs av PayPal. Inget belopp har debiterats."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Betalningen kunde inte genomföras. Försök igen om en stund."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "En betalning håller redan på att behandlas. Slutför den eller vänta några minuter."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Visa faktura"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "En faktura utfärdas för varje köp."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Inget kreditkort är registrerat på ditt konto."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Köp av minuter är endast tillgängligt för aktiva prenumerationer."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Betala $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Betala $1 med PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Betalningsmetod"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Din betalning behandlas: minuterna läggs till när den bekräftas."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Försök igen"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Din bank kan be dig att bekräfta betalningen i en ny flik."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Delsumma (exkl. moms)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minuter har lagts till på ditt konto."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "Moms ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Minuterna på ditt konto hanteras av administratören. Kontakta dem för att fylla på:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Minuterna på ditt konto hanteras av administratören. Kontakta dem för att fylla på."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Köp $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Totalt (inkl. moms)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 per minut"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Ändra mitt betalningskort"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Utan prenumeration, giltiga i $1 månader"
+   },
+   "real_simulation_contact": {
+      "message": "Kontakt"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Kontakta din teamadministratör för fler minuter."
+   },
+   "real_simulation_contact_us": {
+      "message": "Kontakta oss"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Fortsätt dina tester"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Kompatibel Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Denna enhet är inte tillgänglig i riktig simulering."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Se kompatibla enheter"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 enheter från simulatorn kan startas i riktig simulering. De andra är fortfarande tillgängliga i lokal simulering."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Kompatibla enheter"
+   },
+   "real_simulation_disabled": {
+      "message": "Simulering på riktig enhet är tillfälligt inaktiverad. Vi arbetar för att återställa den så snart som möjligt, försök igen senare."
+   },
+   "real_simulation_error": {
+      "message": "Den riktiga enheten är oåtkomlig. Kontrollera din anslutning och försök igen."
+   },
+   "real_simulation_geolocation": {
+      "message": "Geolokalisering"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Sessionen på riktig enhet har avslutats efter $1 av inaktivitet."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Automatisk avstängning efter inaktivitet"
+   },
+   "real_simulation_language": {
+      "message": "Språk"
+   },
+   "real_simulation_learn_more": {
+      "message": "Läs mer"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Din gamla betalplan inkluderar inte simulering på riktig enhet. För att dra nytta av denna funktion, byt till en av våra nya planer."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Byt till nya planer"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Uppgradera min prenumeration"
+   },
+   "real_simulation_local_help": {
+      "message": "Hur skapar man en tunnel?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Ange en offentlig adress, inte en lokal adress."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exempel.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Denna webbplats körs på en lokal server: vid start kommer du att bli ombedd att exponera den på Internet via en tunnel (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Starta via denna tunnel"
+   },
+   "real_simulation_local_text": {
+      "message": "Exponera den med en tunnel, till exempel med kommandot nedan, och klistra sedan in den erhållna offentliga adressen."
+   },
+   "real_simulation_local_title": {
+      "message": "Denna webbplats körs på en lokal server som den riktiga enheten inte kan nå."
+   },
+   "real_simulation_local_url": {
+      "message": "Riktig simulering kräver en webbsida på http(s). Den fungerar inte på lokala filer."
+   },
+   "real_simulation_location_apply": {
+      "message": "Tillämpa position"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Avbryt"
+   },
+   "real_simulation_location_change": {
+      "message": "Ändra GPS-position"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Gå till koordinater"
+   },
+   "real_simulation_location_custom": {
+      "message": "Anpassad position"
+   },
+   "real_simulation_location_default": {
+      "message": "Paris"
+   },
+   "real_simulation_location_hint": {
+      "message": "Klicka eller dra nålen"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Lat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Long."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Inga platser hittades."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Centrera på punkten"
+   },
+   "real_simulation_location_recents": {
+      "message": "Nyligen"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Identifierar plats…"
+   },
+   "real_simulation_location_results": {
+      "message": "Resultat"
+   },
+   "real_simulation_location_search": {
+      "message": "Adress, stad eller koordinater"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Sökning är för närvarande otillgänglig. Du kan placera nålen på kartan."
+   },
+   "real_simulation_location_selected": {
+      "message": "Vald punkt"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS-plats"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Zooma in"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Zooma ut"
+   },
+   "real_simulation_login_required": {
+      "message": "Logga in på ditt Mobile FIRST-konto för att starta din webbplats på en riktig enhet."
+   },
+   "real_simulation_max_duration": {
+      "message": "Sessionen på riktig enhet har nått sin maximala varaktighet. Starta en ny för att fortsätta dina tester."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minuter Live Device / månad"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "ingår från Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ alla PRO-funktioner"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(enheter, inställningar,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Se listan"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Från de senaste iPhone till de mest populära Android-enheterna."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 enheter redo på några sekunder."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Inbyggda formulärfält, systemtangentbord och anpassad GPS-position."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Alla funktioner i ett riktigt mobilt OS"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit och Chrome Android inbyggda, för att identifiera minsta visningsproblem."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Den verkliga renderingsmotorn."
+   },
+   "real_simulation_modale_from": {
+      "message": "från"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Designa i simulatorn, slutför under verkliga förhållanden"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simulatorn är fortfarande det perfekta verktyget för att designa och iterera snabbt på alla skärmstorlekar.\u003Cbr>När det är dags för validering kan Live device ta över med en iOS- eller Android-enhet som är värd i molnet och styrs direkt från din flik."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Live"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Logga in"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Redan prenumerant?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Se andra planer"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ månad"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minuter\u003C/strong> / månad ingår i din plan \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Se planerna"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Behöver du fler minuter?"
+   },
+   "real_simulation_or": {
+      "message": "eller"
+   },
+   "real_simulation_os_version": {
+      "message": "Version $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Uppdatera betalning"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Den senaste betalningen för ditt abonnemang misslyckades. Uppdatera din betalningsmetod för att återfå dina simuleringsminuter på verklig enhet."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Den senaste betalningen för ditt teams abonnemang misslyckades. Dina simuleringsminuter på verklig enhet kommer tillbaka så snart administratören har åtgärdat det."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Betalning väntar"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simulering på riktig enhet är reserverad för våra betalplaner."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Du har använt de $1 tillgängliga minuterna"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Du har använt alla dina minuter på riktig enhet för denna månad. Lokal simulering är fortfarande tillgänglig."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Återställning av användningsgränser den \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 min kvar denna månad"
+   },
+   "real_simulation_retry": {
+      "message": "Försök igen"
+   },
+   "real_simulation_session_ended": {
+      "message": "Sessionen på riktig enhet avslutades efter en period av inaktivitet."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Sessionen på riktig enhet avbröts eftersom den var öppen på flera ställen samtidigt."
+   },
+   "real_simulation_start": {
+      "message": "Starta molnsimulatorn"
+   },
+   "real_simulation_starting": {
+      "message": "Ansluter till en riktig enhet…"
+   },
+   "real_simulation_title": {
+      "message": "Live device-simulering"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simulering på riktig enhet är inte tillgänglig under provperioden. Dina minuter blir tillgängliga i början av din prenumeration."
+   },
+   "real_simulation_trial_title": {
+      "message": "Inte inkluderad under provperioden"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Kopiera"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare-dokumentation"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Jag förstår"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "nedladdningar"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflares Quick Tunnels kräver ingen registrering. Adressen ändras vid varje start och de är reserverade för tester, inte för produktion."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Gratis och utan konto."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Kommando för Debian / Ubuntu (x86_64). Andra distributioner:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Den riktiga enheten körs i molnet: den kan inte se din maskin. En tunnel ger din lokala server en tillfällig offentlig adress under dina tester."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Testa en lokal webbplats på en riktig enhet"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Om sidan blockeras, tillåt tunneladressen"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Utvecklingsservrar vägrar okända värdnamn. Med Vite, lägg till i vite.config; med webpack-dev-server, använd allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Installera cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Kopiera tunneladressen i terminalen"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Efter några sekunder visas en ruta « \u003Cem>Your quick Tunnel has been created!\u003C/em> ». Kopiera adressen den innehåller, i \u003Cstrong>https://…trycloudflare.com\u003C/strong>, och klistra in den i enhetens fält."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Starta tunneln till din lokala server"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Adressen kan ta upp till en minut att svara efter skapandet: om enheten visar ett fel, vänta och försök igen."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "De många \u003Ccode>INF\u003C/code>-raderna runt omkring är normala: det är teknisk information, du kan ignorera dem."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Låt terminalen vara öppen under dina tester: tunneln stängs när du stänger den eller trycker på \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. En ny adress genereras vid varje start."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Uppgradera"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 per minut istället för $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /månad"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/månad"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minuter förnyas varje månad"
+   },
+   "real_simulation_usage": {
+      "message": "Användning"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Du har använt $1 minuter av de $2 minuterna i plan $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Det gick inte att hämta din användning."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Hur skulle du betygsätta detta tillägg?"
+   },
+   "review_note_feedback": {
+      "message": "Tack för din feedback, tveka inte att skicka oss ett meddelande så att vi kan förbättra detta tillägg."
+   },
+   "review_note_store": {
+      "message": "Tack för din feedback, tveka inte att lämna ett betyg på tilläggets sida. Jag skulle vara mycket tacksam 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Kameratillgång nekad."
+   },
+   "screencast_camera_resize": {
+      "message": "Dra för att ändra storlek"
+   },
+   "screencast_error": {
+      "message": "Ett fel uppstod vid inspelningen. {Klicka här} för en lösning."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Din version av Chrome är för gammal för denna funktion. Uppdatera Chrome till en version över 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Vänligen dela det aktuella fönstret (och inte hela skärmen) så att inspelningen är korrekt inramad."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Du har nått gränsen på {n} videor per dag."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Mikrofonåtkomst nekad."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Videoinspelningar är begränsade till 5 minuter i gratisversionen."
+   },
+   "screencast_modale_converting": {
+      "message": "Konverterar… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Kompatibel överallt, men lägre kvalitet (med transparens om alternativet är aktiverat)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Bättre kompatibilitet med PowerPoint, men ingen transparens"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Ladda ner i standardformatet WEBM (med transparens om alternativet är aktiverat)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Den maximala längden för en GIF är 60 sekunder. Utöver det skulle filen bli för stor."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Tips: för att konvertera till MP4 mycket snabbare, inaktivera alternativet \"Transparent bakgrund\" innan du spelar in."
+   },
+   "screencast_modale_resolution": {
+      "message": "Upplösning"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Anpassad (bredd i px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Original"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Denna video är för stor för att delas (max 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Generera en länk till denna video för en kund eller ditt team"
+   },
+   "screencast_modale_share_login": {
+      "message": "Generera en länk till denna video för en kund eller ditt team. Ett gratis Mobile FIRST-konto räcker."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Förkorta den med knappen Redigera för att kunna dela den."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Laddar upp… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Tillämpa"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Avbryt"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Klipp början eller slutet av videon innan du exporterar den"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Klipper… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Videokvaliteten påverkar bitrate, fps och upplösning av inspelningen. Ju högre kvalitet, desto större fil."
+   },
+   "screencast_start_recording": {
+      "message": "Starta inspelning"
+   },
+   "screencast_tooltip_device": {
+      "message": "Endast videoinspelning av enheten"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Videoinspelning av fliken med enheten"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Generera en skärmdump"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Rita en pil"
+   },
+   "screenshot_editor_blur": {
+      "message": "Blurra ett område"
+   },
+   "screenshot_editor_bold": {
+      "message": "Fet"
+   },
+   "screenshot_editor_clear": {
+      "message": "Rensa allt"
+   },
+   "screenshot_editor_close": {
+      "message": "Stäng redigeraren"
+   },
+   "screenshot_editor_color": {
+      "message": "Linje färg"
+   },
+   "screenshot_editor_crop": {
+      "message": "Beskär"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Tillämpa"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Avbryt beskärning"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Återställ ram"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Anpassad färg"
+   },
+   "screenshot_editor_delete": {
+      "message": "Ta bort"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Duplicera"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Rita en cirkel"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Ingen fyllning"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Mjuk fyllning"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Solid fyllning"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Textstorlek"
+   },
+   "screenshot_editor_hide": {
+      "message": "Dölj"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Överstrykningspenna"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Blurrintensitet"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Pil"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Blurrat område"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Ellips"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Överstrykning"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Linje"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Frihandsteckning"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Rektangel"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Etikett"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Text"
+   },
+   "screenshot_editor_layers": {
+      "message": "Lager"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Inga lager för tillfället. Rita på bilden för att lägga till."
+   },
+   "screenshot_editor_line": {
+      "message": "Rita en linje"
+   },
+   "screenshot_editor_lock": {
+      "message": "Lås"
+   },
+   "screenshot_editor_pen": {
+      "message": "Frihandsteckning"
+   },
+   "screenshot_editor_rect": {
+      "message": "Rita en rektangel"
+   },
+   "screenshot_editor_redo": {
+      "message": "Gör om"
+   },
+   "screenshot_editor_select": {
+      "message": "Välj och flytta"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Skugga"
+   },
+   "screenshot_editor_show": {
+      "message": "Visa"
+   },
+   "screenshot_editor_size": {
+      "message": "Storlek"
+   },
+   "screenshot_editor_step": {
+      "message": "Numrerad etikett"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Linje tjocklek"
+   },
+   "screenshot_editor_text": {
+      "message": "Lägg till text"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Text på bakgrund"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Text med kontur"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Enkel text"
+   },
+   "screenshot_editor_undo": {
+      "message": "Ångra senaste åtgärd"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Lås upp"
+   },
+   "screenshot_menu_1": {
+      "message": "Skärmdump med enheten"
+   },
+   "screenshot_menu_2": {
+      "message": "Endast skärmdump av webbplatsen"
+   },
+   "screenshot_menu_3": {
+      "message": "Skärmdump av hela sidan"
+   },
+   "screenshot_menu_4": {
+      "message": "Skärmdump av hela fliken"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Du har nått gränsen på {n} skärmdumpar per dag."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Stoppa innan sidan är slut"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Kommentera"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Lägg till pilar, text och former innan export"
+   },
+   "screenshot_modale_copy": {
+      "message": "Kopiera bilden till urklipp"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Kopiera bilden"
+   },
+   "screenshot_modale_download": {
+      "message": "Ladda ner {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Ladda ner i PNG-format (ingen kompression)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Ladda ner i WEBP-format, kompatibelt nästan överallt och optimerad kompression (rekommenderas)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Redigera skärmdumpen"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Redigera"
+   },
+   "screenshot_modale_export": {
+      "message": "Exportera"
+   },
+   "screenshot_modale_format": {
+      "message": "Format"
+   },
+   "screenshot_modale_help": {
+      "message": "För att spara bilden i stort format, högerklicka på den och välj \"Kopiera bild\" eller \"Spara\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Öppna redigeraren"
+   },
+   "screenshot_modale_share": {
+      "message": "Dela"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Har du redan ett konto?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Kopiera länken"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Skapa en delningslänk"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 dag"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} dagar"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Denna skärmdump är för stor för att delas (max 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Logga in på ditt Mobile FIRST-konto för att dela dina skärmdumpar."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Detta alternativ är endast tillgängligt för PRO-abonnenter."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Du har nått gränsen på 50 aktiva länkar i gratisversionen. Vänta tills en länk går ut eller uppgradera till PRO-versionen."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Utgång"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Denna länk går ut den {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Skapa en länk till denna skärmdump för en kund eller ditt team"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Skapa en länk till denna skärmdump för en kund eller ditt team. Ett gratis Mobile FIRST-konto räcker."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Visa mina delade länkar"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Aldrig"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Denna länk går aldrig ut."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Skapa en annan länk"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Skydda med lösenord"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Lösenord"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Ta bort denna länk"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Endast synlig för teamet {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Endast synlig för ditt team"
+   },
+   "screenshot_modale_title": {
+      "message": "Skärmdump"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Skärmdump nedladdad"
+   },
+   "screenshot_toast_open": {
+      "message": "Öppna"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Sammanhang"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "På grund av vissa tekniska begränsningar kan det hända att du får detta felmeddelande vid skärmdump."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Lösning"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "I detta fall, för att starta skärmdumpen, högerklicka var som helst på sidan, välj \"Mobil simulator\", och sedan \"📷 Ta en skärmdump\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Lösning för skärmdump"
+   },
+   "see_less": {
+      "message": "Visa mindre"
+   },
+   "see_more": {
+      "message": "Visa mer"
+   },
+   "select": {
+      "message": "Välj..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Registrera dig för att låsa upp PRO-versionen, eller logga in om du redan har ett konto."
+   },
+   "settings_account_cta_title": {
+      "message": "Åtkomst till ditt konto"
+   },
+   "settings_account_greeting": {
+      "message": "Hej $1,"
+   },
+   "settings_background_image": {
+      "message": "Bakgrundsbild"
+   },
+   "settings_background_image_choose": {
+      "message": "Välj en bild"
+   },
+   "settings_background_image_empty": {
+      "message": "Ingen bild"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Bilden kunde inte läsas in"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Bilden är för stor"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Filen är ingen bild"
+   },
+   "settings_background_image_layout": {
+      "message": "Layout"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Nere till vänster"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Nere till höger"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Centrera"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Anpassa"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Fyll"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Sida vid sida"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Sträck ut"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Uppe till vänster"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Uppe till höger"
+   },
+   "settings_background_image_remove": {
+      "message": "Ta bort"
+   },
+   "settings_background_image_replace": {
+      "message": "Ersätt"
+   },
+   "settings_background_image_size": {
+      "message": "Storlek"
+   },
+   "settings_batterie_level": {
+      "message": "Batterinivå i enhetens header (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Inaktivera Service Workers i simulatorn"
+   },
+   "settings_block_service_workers_info": {
+      "message": "En Service Worker kan leverera sidor från sin cache utan att gå via simulatorn: webbplatsen kan då visas i datorversion, på fel språk eller inte visas alls. Avmarkera endast om din webbplats behöver sin Service Worker för att fungera."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Hjälp utvecklaren att förbättra tillägget genom att dela 100 % anonyma och icke-personliga användningsdata."
+   },
+   "settings_change_background": {
+      "message": "Ändra bakgrundsfärg"
+   },
+   "settings_change_cursor": {
+      "message": "Touch scroll & mobilmarkörvisning"
+   },
+   "settings_countdown": {
+      "message": "Nedräkning (sekunder)"
+   },
+   "settings_default_device": {
+      "message": "Standardterminal vid varje aktivering"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Välj en enhet"
+   },
+   "settings_device_default_url": {
+      "message": "Ändra URL som visas i enheten"
+   },
+   "settings_device_forced_time": {
+      "message": "Tvinga tiden som visas på enheten"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Återgå till aktuell tid"
+   },
+   "settings_device_hide": {
+      "message": "Visa enhetens ram"
+   },
+   "settings_device_language": {
+      "message": "Enhetens språk"
+   },
+   "settings_device_language_default": {
+      "message": "Webbläsarens"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Visningsanpassningsinställningar är inte aktiva under en Live device-session."
+   },
+   "settings_fullscreen": {
+      "message": "Webbplats i helskärm på enheten"
+   },
+   "settings_h2_advanced": {
+      "message": "Avancerade inställningar"
+   },
+   "settings_h2_customization": {
+      "message": "Anpassning"
+   },
+   "settings_h2_device": {
+      "message": "Enhet"
+   },
+   "settings_h2_display": {
+      "message": "Global visning"
+   },
+   "settings_h2_global": {
+      "message": "Allmänt"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Flerfönsterläge"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Dölj webbläsargränssnittet på enheten (adressfält, etc.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simulera tangentbordets uppkomst vid inmatning"
+   },
+   "settings_login_button": {
+      "message": "Logga in"
+   },
+   "settings_microphone": {
+      "message": "Mikrofon"
+   },
+   "settings_nav_account": {
+      "message": "Konto"
+   },
+   "settings_nav_advanced": {
+      "message": "Avancerat"
+   },
+   "settings_nav_appearance": {
+      "message": "Utseende"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Enhet"
+   },
+   "settings_nav_screencasts": {
+      "message": "Videoinspelningar"
+   },
+   "settings_nav_screenshots": {
+      "message": "Skärmdumpar"
+   },
+   "settings_network_name": {
+      "message": "Mobilnätets namn"
+   },
+   "settings_network_name_disabled": {
+      "message": "Välj först visningen \"nätverk + nätverksnamn + batteri\" i statusfältets ikoner."
+   },
+   "settings_os_display": {
+      "message": "OS-visning"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Visar OS-statusfältet och webbläsaren (adressfältet)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Döljer webbläsaren men behåller OS-statusfältet."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Döljer OS-statusfältet och webbläsaren."
+   },
+   "settings_presenter_mode": {
+      "message": "Presentationsläge (menyn till höger synlig endast vid hovring)"
+   },
+   "settings_pro_account": {
+      "message": "Hantera mitt abonnemang"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Ditt abonnemang upphör den"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Förnyelsen av ditt abonnemang misslyckades. Vänligen uppdatera din betalningsinformation för att behålla PRO-versionen."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Återaktivera mitt abonnemang"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Upptäck och visa automatiskt PWA som en mobilapp."
+   },
+   "settings_recording_click_animation": {
+      "message": "Visa en animation vid varje klick under inspelning"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Inkludera webbplatsens ljud i videon"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Ladda automatiskt ner skärmdumpar till datorn"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Standardformat"
+   },
+   "settings_scrollbar_show": {
+      "message": "Visa den inbyggda rullningslisten i enheten"
+   },
+   "settings_shortcuts": {
+      "message": "Definiera kortkommandon"
+   },
+   "settings_signup_button": {
+      "message": "Registrera dig"
+   },
+   "settings_status_bar": {
+      "message": "Statusfältets ikoner"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Flygplansläge och batteri"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobilnät, 5G och batteri"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobilnät, Wi-Fi och batteri"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi och batteri"
+   },
+   "settings_subscribe": {
+      "message": "Lås upp PRO-versionen"
+   },
+   "settings_subscribe_button": {
+      "message": "Prenumerera"
+   },
+   "settings_sync_events": {
+      "message": "Synkronisera händelser mellan fönster (klick, rullning, etc.)"
+   },
+   "settings_theme": {
+      "message": "Tema"
+   },
+   "settings_theme_auto": {
+      "message": "Auto"
+   },
+   "settings_theme_dark": {
+      "message": "Mörk"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "När en bakgrund är aktiv anpassas temat automatiskt efter dess färger."
+   },
+   "settings_theme_light": {
+      "message": "Ljus"
+   },
+   "settings_title": {
+      "message": "Inställningar"
+   },
+   "settings_transparent_background": {
+      "message": "Transparent bakgrund"
+   },
+   "settings_transparent_background_info": {
+      "message": "Detta alternativ innebär fler beräkningar och därmed en potentiell avmattning av visningen beroende på din dator (endast kompatibel med WEBM- och GIF-format)"
+   },
+   "settings_video_quality": {
+      "message": "Videokvalitet"
+   },
+   "settings_video_quality_high": {
+      "message": "Utmärkt"
+   },
+   "settings_video_quality_low": {
+      "message": "Medel"
+   },
+   "settings_video_quality_medium": {
+      "message": "Bra"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Är denna mobilsimulator användbar för dig?"
+   },
+   "sharing_h2": {
+      "message": "Dela den då med dina kollegor eller vänner"
+   },
+   "sharing_review_1": {
+      "message": "Och om du har en minut för att"
+   },
+   "sharing_review_2": {
+      "message": "lägga till en recension"
+   },
+   "sharing_review_3": {
+      "message": "så är det pricken över i:et! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Jag lägger till en recension"
+   },
+   "sharing_txt": {
+      "message": "Simulator för att testa sin webbplats på mobil & surfplatta"
+   },
+   "shortcut_real_simulation": {
+      "message": "Starta / stoppa simuleringen på en riktig enhet"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Detta är bara en bild. Använd ditt eget tangentbord."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 tillåter inte att dess sidor visas inuti en annan sida: webbplatsen kan inte simuleras på Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Detta är bara en bild. För att ändra URL, använd Chrome-fältet ovan."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Surfplattor"
+   },
+   "try_it": {
+      "message": "Prova nu"
+   },
+   "update_4_14_5_description": {
+      "message": "Betydande förbättring av upplösning och kvalitet på skärmdumpar."
+   },
+   "update_4_14_5_title": {
+      "message": "Skarpare bilder"
+   },
+   "update_4_15_0_description": {
+      "message": "Aktivering av pekrullning på smartphones och surfplattor."
+   },
+   "update_4_15_0_title": {
+      "message": "Pekrullning"
+   },
+   "update_4_15_5_description": {
+      "message": "Helskärmsbilder på lokala filer och fixar för visningsenheter på iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Fixar"
+   },
+   "update_4_16_0_description": {
+      "message": "Du kan nu lägga till dina egna enheter med specifika dimensioner."
+   },
+   "update_4_16_0_title": {
+      "message": "Anpassade enheter"
+   },
+   "update_4_17_0_description": {
+      "message": "Jämför flera enheter sida vid sida samtidigt. Klick, rullning och tangentbord är synkroniserade."
+   },
+   "update_4_17_0_title": {
+      "message": "Enhetsjämförelse"
+   },
+   "update_4_19_0_description": {
+      "message": "3 modeller av Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 och Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 nya Android-enheter"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max och den vikbara iPhone Duo, i både vikt och ovikt version."
+   },
+   "update_4_21_0_title": {
+      "message": "4 nya iPhones"
+   },
+   "update_4_22_0_description": {
+      "message": "Kör din webbplats på en iOS- eller Android-enhet som är värd i molnet och styrs direkt från din flik."
+   },
+   "update_4_22_0_title": {
+      "message": "Upptäck Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Anpassa simulatorns bakgrund med valfri bild i inställningarna."
+   },
+   "update_4_23_0_title": {
+      "message": "Bakgrundsbild"
+   },
+   "update_4_24_0_description": {
+      "message": "Nya: Google Pixel 11 Pro och Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (vikt och ovikt), HP OmniBook 5 14\", Dell E2222H 22\" skärm och Samsung The Frame 65\" TV.\n\nNu gratis: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 och S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 nya enheter och 8 gratis"
+   },
+   "update_4_25_0_description": {
+      "message": "Skärmdumpsredigeraren är nu gratis: kommentera dina skärmdumpar med pilar, text och former innan du exporterar dem. Du kan nu också dela dina skärmdumpar med ett klick."
+   },
+   "update_4_25_0_title": {
+      "message": "Ny skärmdumpsredigerare och delningslänkar"
+   },
+   "update_4_26_0_description": {
+      "message": "Beskär dina skärmdumpar direkt i redigeraren. Datorer har nu sin egen kategori och Mac visar Safari-fältet i macOS 27.\n\nNya: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" och iPad A16 11\".\n\nNu gratis: Dell Latitude 3420 14\" och Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Beskärning av skärmdumpar och 9 nya enheter"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 till 18 visar iOS 27 och 17 Android-enheter visar Android 17, med deras nya statusfält. Alla iPads visar nu Safari-fältet i iPadOS 27.\n\nVälj ikoner för statusfältet och namnet på mobilnätet (5G, LTE, 4G…) i Inställningar > Enhet > Anpassning (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 och anpassning av statusfältet"
+   },
+   "update_4_28_0_description": {
+      "message": "Nytt sökfält och filter efter OS, märke, år och skärmstorlek i enhetsmenyn.\n\niOS 27-tangentbord anpassar sig efter fälttyp (e-post, nummer, URL…). Videoinspelningar inkluderar nu webbplatsens ljud.\n\nOch tillägg av Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Enhetsfilter, iOS 27-tangentbord och ny enhet HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Välj språket för den simulerade enheten: den testade webbplatsen tar emot det, och gränssnittet växlar från höger till vänster för arabiska eller hebreiska.\n\nVäxla från porträtt till landskap utan att ladda om sidan.\n\nNya enheter: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a och ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Enhetsspråk och omedelbar rotation"
+   },
+   "update_4_30_0_description": {
+      "message": "På iOS 26/27 är visningen nu kalibrerad mot en riktig iPhone: viewport, vh-enheter, safe-area och Safari-fältet i Liquid Glass. PWA:er öppnas som på iPhone (black-translucent, fullscreen, minimal-ui).\n\nDet ljusa eller mörka temat på testade webbplatser följer nu tilläggets tema."
+   },
+   "update_4_30_0_title": {
+      "message": "Mer verklighetstroget Safari iOS 26/27 och andra korrigeringar"
+   },
+   "update_tag_feature": {
+      "message": "FUNKTION"
+   },
+   "update_tag_fix": {
+      "message": "FIX"
+   },
+   "update_tag_improvement": {
+      "message": "FÖRBÄTTRING"
+   },
+   "update_tag_new": {
+      "message": "NY"
+   },
+   "windows_taskbar_search": {
+      "message": "Sök"
+   }
+}

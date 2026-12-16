@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Simu za Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Simu za Apple"
+   },
+   "button_feedback": {
+      "message": "Ongeza alama"
+   },
+   "button_message": {
+      "message": "Tutumie ujumbe"
+   },
+   "close": {
+      "message": "Funga"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Kompyuta"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Jina la kifaa"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, nk."
+   },
+   "contact_title": {
+      "message": "Kifaa unachotafuta hakipo kwenye orodha? Tuambie!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Washa mtazamo wa simu kwenye kichupo hiki"
+   },
+   "copied": {
+      "message": "Imenakiliwa"
+   },
+   "custom_device_add": {
+      "message": "Ongeza kifaa maalum"
+   },
+   "custom_device_dpr": {
+      "message": "Uwiano wa pikseli za kifaa"
+   },
+   "custom_device_error_name": {
+      "message": "Jina la kifaa linahitajika."
+   },
+   "custom_device_error_os": {
+      "message": "Mfumo wa uendeshaji unahitajika."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent inahitajika."
+   },
+   "custom_device_error_viewport": {
+      "message": "Upana na urefu wa viewport lazima uwe kati ya 10 na 4096."
+   },
+   "custom_device_height": {
+      "message": "Urefu wa viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "Mipangilio kidogo"
+   },
+   "custom_device_more": {
+      "message": "Mipangilio zaidi"
+   },
+   "custom_device_name": {
+      "message": "Jina la kifaa"
+   },
+   "custom_device_network": {
+      "message": "Mtandao"
+   },
+   "custom_device_os_name": {
+      "message": "Mfumo wa uendeshaji"
+   },
+   "custom_device_os_version": {
+      "message": "Toleo la OS"
+   },
+   "custom_device_submit": {
+      "message": "Ongeza"
+   },
+   "custom_device_title": {
+      "message": "Ongeza kifaa maalum"
+   },
+   "custom_device_ua": {
+      "message": "Mstari wa user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "User agent maalum"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Upana wa viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Picha ya kifaa haikuweza kupakiwa. Hii inaweza kutokana na kizuizi cha matangazo au sera ya usalama ya kampuni yako. Kisimulizi bado kinaweza kutumika kikamilifu, ni mockup tu ambayo haijaonyeshwa."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Mockup ya kifaa haipatikani"
+   },
+   "device_variant_folded": {
+      "message": "Imefungwa"
+   },
+   "device_variant_unfolded": {
+      "message": "Imegawanyika"
+   },
+   "dimensions": {
+      "message": "Vipimo"
+   },
+   "error": {
+      "message": "Hitilafu"
+   },
+   "error_contact": {
+      "message": "{Tafadhali wasiliana nasi} ikiwa tatizo litaendelea."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Kiendelezi cha Chrome cha bure cha kujaribu na kutazama tovuti zako kwenye vifaa zaidi ya 100"
+   },
+   "extName": {
+      "message": "Simulatore ya Simu ya Mkononi - jaribu tovuti inayojibadilisha"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Usijibu"
+   },
+   "feedback_company_type": {
+      "message": "Aina yako ya kampuni ni ipi?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Biashara ndogo (10-49 wafanyakazi)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Huru"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Biashara kubwa sana / kundi (5000+ wafanyakazi)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Biashara ndogo (1-9 wafanyakazi)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Biashara kubwa (250-4999 wafanyakazi)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Biashara ya kati (50-249 wafanyakazi)"
+   },
+   "feedback_error_required": {
+      "message": "Sehemu zote ziko wazi 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Unatumia kiendelezi hiki mara ngapi?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Mara kwa mara"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Mara kadhaa kwa wiki"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Kila siku"
+   },
+   "feedback_frequency_rare": {
+      "message": "Nadrare"
+   },
+   "feedback_improvements": {
+      "message": "Ni maboresho gani ungependa kuona?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Wazo, msuguano, upungufu..."
+   },
+   "feedback_profession": {
+      "message": "Idara yako ya kitaaluma ni ipi?"
+   },
+   "feedback_profession_designer": {
+      "message": "Ubunifu"
+   },
+   "feedback_profession_developer": {
+      "message": "Maendeleo"
+   },
+   "feedback_profession_marketing": {
+      "message": "Masoko"
+   },
+   "feedback_profession_other": {
+      "message": "Nyingine"
+   },
+   "feedback_profession_product": {
+      "message": "Usimamizi wa bidhaa"
+   },
+   "feedback_profession_qa": {
+      "message": "Jaribio / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Mauzo"
+   },
+   "feedback_submit": {
+      "message": "Tuma"
+   },
+   "feedback_submitted": {
+      "message": "Asante sana kwa maoni yako 🤗"
+   },
+   "feedback_title": {
+      "message": "Tusaidie kufanya Mobile FIRST kuwa na manufaa zaidi kwako 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Jaribu tovuti yangu, fanya maonyesho ya wateja..."
+   },
+   "feedback_use_cases": {
+      "message": "Kwa nini unatumia Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Pata toleo la PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Sasisho za Hivi Karibuni"
+   },
+   "link": {
+      "message": "Kiungo"
+   },
+   "logout_modale_button": {
+      "message": "Ingia"
+   },
+   "logout_modale_message": {
+      "message": "Kifaa hiki si sehemu ya vifaa vyako vilivyoidhinishwa tena. Ikiwa umeondoa ufikiaji huu mwenyewe, unahitaji kuingia tena."
+   },
+   "logout_modale_message2": {
+      "message": "Kwa sababu za usalama, umeondolewa kiotomatiki kutoka kwenye akaunti yako. Lakini unaweza kuingia tena kwa kubofya kitufe hapa chini."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Unataka kushiriki usajili wako? Ili kuruhusu watu wengine, waongeze tu kutoka sehemu ya \"Watumiaji\" ya akaunti yako."
+   },
+   "logout_modale_title": {
+      "message": "Umetolewa kiotomatiki kwenye kifaa hiki"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Vifaa vinavyoonekana kwenye kichupo"
+   },
+   "menu_add_window": {
+      "message": "Ongeza dirisha"
+   },
+   "menu_change_device": {
+      "message": "Badilisha kifaa au linganisha"
+   },
+   "menu_close_alone": {
+      "message": "Zima simulatore"
+   },
+   "menu_close_window": {
+      "message": "Funga dirisha hili"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Kifaa unachotafuta hakipo kwenye orodha? Tuambie!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Vifaa Vyangu Maalum"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Ongeza vifaa vyako maalum!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Zima hali ya kulinganisha"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Washa hali ya kulinganisha"
+   },
+   "menu_extensions": {
+      "message": "Gundua viendelezi vingine vya Chrome"
+   },
+   "menu_faq_all": {
+      "message": "Tazama maswali yote yanayoulizwa mara kwa mara"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Jinsi ya kugundua kuwa tovuti yangu inaonyeshwa kwenye simulator?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Jinsi ya kuwasha simulatore katika kuvinjari kwa faragha?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Jinsi ya kuingiza picha kwenye fremu ya kifaa?"
+   },
+   "menu_faq_scroll": {
+      "message": "Haiwezekani kusogeza katika simulatore"
+   },
+   "menu_faq_shortcut": {
+      "message": "Jinsi ya kuweka njia za mkato za kibodi?"
+   },
+   "menu_faq_subscription": {
+      "message": "Kwa nini usajili wangu haufanyi kazi?"
+   },
+   "menu_faq_title": {
+      "message": "Maswali yanayoulizwa mara kwa mara"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Vipendwa"
+   },
+   "menu_filter_brand": {
+      "message": "Chapa"
+   },
+   "menu_filter_clear": {
+      "message": "Futa"
+   },
+   "menu_filter_no_result": {
+      "message": "Hakuna kifaa kinacholingana na vichujio hivi."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Weka upya"
+   },
+   "menu_filter_screen": {
+      "message": "Skrini"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Kompyuta"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Simu"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Kibao"
+   },
+   "menu_filter_selected": {
+      "message": "$1 imechaguliwa"
+   },
+   "menu_filter_year": {
+      "message": "Mwaka"
+   },
+   "menu_info_device": {
+      "message": "Vipengele na mockup ya kifaa hiki"
+   },
+   "menu_info_device_features": {
+      "message": "Vipengele (azimio la viewport, nk.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Mockup ya bure katika PNG yenye uwazi"
+   },
+   "menu_real_simulation_off": {
+      "message": "Rudi kwenye simulizi ya ndani"
+   },
+   "menu_real_simulation_on": {
+      "message": "Anzisha kwenye kifaa halisi"
+   },
+   "menu_report": {
+      "message": "Ripoti hitilafu"
+   },
+   "menu_rotate": {
+      "message": "Badilisha mwelekeo"
+   },
+   "menu_screencast": {
+      "message": "Rekodi video ya skrini"
+   },
+   "menu_screenshot": {
+      "message": "Piga picha ya skrini"
+   },
+   "menu_search_placeholder": {
+      "message": "Jina, azimio, OS…"
+   },
+   "menu_search_title": {
+      "message": "Tafuta"
+   },
+   "menu_send_improvement": {
+      "message": "Pendekeza uboreshaji"
+   },
+   "menu_send_message": {
+      "message": "Kituo cha msaada"
+   },
+   "menu_settings": {
+      "message": "Usanidi"
+   },
+   "menu_share": {
+      "message": "Shiriki na mwenzako, rafiki,..."
+   },
+   "menu_vote_feature": {
+      "message": "Piga kura kwa vipengele unavyotaka"
+   },
+   "menu_zoom": {
+      "message": "Kuza ndani ya kifaa"
+   },
+   "modale_bug_contact": {
+      "message": "Una hitilafu au wazo la kuboresha? {Wasiliana nasi}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Mipangilio zaidi"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Gundua sasa kipengele kipya cha kulinganisha vifaa vingi!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Linganisha maonyesho ya vifaa vingi kwa wakati mmoja katika dirisha moja. Skrini, mibofyo, kibodi vimesawazishwa."
+   },
+   "new_video_feature_h1": {
+      "message": "Gundua sasa kipengele kipya cha kurekodi video!"
+   },
+   "new_video_feature_h2": {
+      "message": "Rekodi kwa ubora bora, na chaguo mpya na mandharinyuma yenye uwazi"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Sasisho v4.14.5\u003C/strong>Kuongezeka kwa kiasi kikubwa kwa \u003Cstrong>azimio na ubora\u003C/strong> wa picha za skrini \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Sasisho v4.15.0\u003C/strong>Uwezeshaji wa \u003Cstrong>touch scroll\u003C/strong> kwa simu za mkononi na vidonge \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Sasisho v4.15.0\u003C/strong>Uwezeshaji wa \u003Cstrong>touch scroll\u003C/strong> kwa simu za mkononi na vidonge."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Sasisho v4.15.5\u003C/strong>\u003Cul>\u003Cli>Marekebisho kuhusu picha za skrini za ukurasa mzima kwenye \u003Cstrong>faili za ndani\u003C/strong>.\u003C/li>\u003Cli>Marekebisho kuhusu vitengo vya vh, dhv, lvh, svh kwenye \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Sasisho v4.16.0\u003C/strong>Imeongezwa uwezo wa kuunda vifaa maalum \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Sasisho v4.17.0\u003C/strong>Imeongezwa kipengele cha kulinganisha vifaa vingi kwa wakati mmoja! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Karibu kwenye Mobile FIRST 👋\u003C/strong>Simulizi kwa kubofya simu, vidonge na kompyuta ili kujaribu na kuona kwa urahisi tovuti zako.\u003Cbr>\u003Cbr>\u003Cstrong>Menyu iko upande wa kulia ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Hiari"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Sakinisha"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Kiendelezi hiki kinakuruhusu kunasa rangi yoyote kwenye skrini."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Kichagua rangi"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Tambua kwa kubofya fonti inayotumika kwenye maandishi yoyote ya ukurasa wa wavuti."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Kipata fonti"
+   },
+   "other_extensions_h1": {
+      "message": "Gundua viendelezi vyetu vipya vya bure"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Maalum"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Washa chaguo"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Simulatore hii haiwezi kuwashwa kwa chaguo-msingi kwenye faili za ndani (file:///) lakini unaweza kuwasha chaguo hilo kwa mikono kwenye mipangilio ya Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Kisimulizi hiki hakiwezi kuanzishwa kwa chaguo-msingi kwenye faili za ndani (file:///) lakini unaweza kuruhusu ufikiaji wa faili za ndani katika mipangilio ya kiendelezi kwenye Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulatore haiwezi kuwashwa kwenye ukurasa huu wa asili wa kivinjari chako. Jaribu kwenye kichupo kingine au tembelea tovuti kisha uanzishe tena."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Mipangilio yote ya video"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Ulinganisho wa vifaa vingi"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Inatozwa kila mwaka"
+   },
+   "pro_modale_button": {
+      "message": "Najiandikisha"
+   },
+   "pro_modale_from": {
+      "message": "Kuanzia"
+   },
+   "pro_modale_h1": {
+      "message": "Kuwa PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Ondoa matangazo"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Badilisha picha zako za video kuwa GIF na MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simulizi vifaa vyote"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Hariri picha zako"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Linganisheni vifaa zaidi ya viwili kwa wakati mmoja"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Jaribu tovuti yako kwenye kifaa halisi, kutoka kwenye wingu"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Fungua mipangilio yote ya kurekodi video"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Fungua mipangilio yote"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Rekodi video bila kikomo"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Piga picha za skrini bila kikomo"
+   },
+   "pro_modale_h2": {
+      "message": "Kuwa PRO na changia kikamilifu katika maendeleo ya kiendelezi hiki kwa kumsaidia msanidi wake."
+   },
+   "pro_modale_link_1": {
+      "message": "Au"
+   },
+   "pro_modale_link_2": {
+      "message": "naingia"
+   },
+   "pro_modale_link_3": {
+      "message": "katika akaunti yangu ya usajili"
+   },
+   "pro_modale_recurring_month": {
+      "message": "mwezi"
+   },
+   "pro_modale_savings": {
+      "message": "Okoa"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Mwaka"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Mwezi"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "baada ya siku zako 7 za majaribio ya bure"
+   },
+   "pro_modale_trial_button": {
+      "message": "Anza majaribio yangu ya bure ya siku 7"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Jaribu toleo la PRO bure kwa siku 7"
+   },
+   "pro_modale_trial_note": {
+      "message": "Hakuna cha kulipa leo · Bila kujitolea, inaweza kufutwa wakati wowote"
+   },
+   "pro_modale_trial_then": {
+      "message": "kisha"
+   },
+   "pro_modale_trial_today": {
+      "message": "leo"
+   },
+   "real_simulation_baseline": {
+      "message": "Buni kwenye simulator, kamilisha kwenye Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Ongeza kadi"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Uthibitishaji wa malipo haukufaulu. Hakuna kiasi kilichokatwa."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Ghairi"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Malipo yameghairiwa. Hakuna kiasi kilichokatwa."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Kadi ya benki"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Badilisha"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Funga"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Ununuzi wa dakika haupatikani katika sarafu ya akaunti yako. Wasiliana nasi."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Malipo yamekataliwa na benki yako. Hakuna kiasi kilichokatwa."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Malipo yamekataliwa na PayPal. Hakuna kiasi kilichokatwa."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Malipo hayakuweza kufanyika. Jaribu tena baada ya muda mfupi."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Malipo tayari yanaendelea kuthibitishwa. Maliza au subiri dakika chache."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Tazama ankara"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Ankara inatolewa kwa kila ununuzi."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Hakuna kadi ya benki iliyohifadhiwa kwenye akaunti yako."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Ununuzi wa dakika unapatikana tu kwa usajili hai."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Lipa $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Lipa $1 na PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Njia ya malipo"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Malipo yako yanaendelea kushughulikiwa: dakika zitaongezwa mara tu itakapothibitishwa."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Jaribu tena"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Benki yako inaweza kukuomba uthibitishe malipo katika kichupo kipya."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Jumla ndogo (bila kodi)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "Dakika $1 zimeongezwa kwenye akaunti yako."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "Kodi ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Dakika za akaunti yako zinasimamiwa na msimamizi wake. Wasiliana naye ili kuzirejesha:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Dakika za akaunti yako zinasimamiwa na msimamizi wake. Wasiliana naye ili kuzirejesha."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Nunua $1 dk"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Jumla (pamoja na kodi)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 kwa dakika"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Badilisha kadi yangu ya malipo"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Bila usajili, zinapatikana kwa $1 miezi"
+   },
+   "real_simulation_contact": {
+      "message": "Mawasiliano"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Wasiliana na msimamizi wa timu yako kupata dakika zaidi."
+   },
+   "real_simulation_contact_us": {
+      "message": "Wasiliana nasi"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Endelea na majaribio yako"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Inaoana na Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Kifaa hiki hakipatikani katika simulation halisi."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Tazama vifaa vinavyooana"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 vifaa vya simulatori vinaweza kuzinduliwa katika simulation halisi. Vingine vinabaki kupatikana katika simulation ya ndani."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Vifaa vinavyooana"
+   },
+   "real_simulation_disabled": {
+      "message": "Simulizi kwenye kifaa halisi imezimwa kwa muda. Tunafanya kazi kuirejesha haraka iwezekanavyo, tafadhali jaribu tena baadaye."
+   },
+   "real_simulation_error": {
+      "message": "Kifaa halisi hakifikiwi. Angalia muunganisho wako na ujaribu tena."
+   },
+   "real_simulation_geolocation": {
+      "message": "Mahali"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Kipindi kwenye kifaa halisi kimezimwa baada ya $1 ya kutotumika."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Kuzima kiotomatiki baada ya kutotumika"
+   },
+   "real_simulation_language": {
+      "message": "Lugha"
+   },
+   "real_simulation_learn_more": {
+      "message": "Jifunze zaidi"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Mpango wako wa zamani wa kulipia haujumuishi simulation kwenye kifaa halisi. Ili kufurahia kipengele hiki, badilisha kwenda moja ya mipango yetu mipya."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Badilisha kwenda mipango mipya"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Boresha usajili wangu"
+   },
+   "real_simulation_local_help": {
+      "message": "Jinsi ya kuunda handaki?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Weka anwani ya umma, si anwani ya ndani."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://mfano.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Tovuti hii inaendesha kwenye seva ya ndani: wakati wa uzinduzi, utaombwa kuifungua kwenye Intaneti kupitia handaki (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Anzisha kupitia handaki hili"
+   },
+   "real_simulation_local_text": {
+      "message": "Iweke wazi kwa kutumia handaki, kwa mfano kwa kutumia amri iliyo hapa chini, kisha bandika anwani ya umma iliyopatikana."
+   },
+   "real_simulation_local_title": {
+      "message": "Tovuti hii inaendeshwa kwenye seva ya ndani, ambayo kifaa halisi hakiwezi kuifikia."
+   },
+   "real_simulation_local_url": {
+      "message": "Simulation halisi inahitaji ukurasa wa wavuti katika http(s). Haifanyi kazi kwenye faili za ndani."
+   },
+   "real_simulation_location_apply": {
+      "message": "Tumia nafasi"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Ghairi"
+   },
+   "real_simulation_location_change": {
+      "message": "Badilisha nafasi ya GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Nenda kwa kuratibu"
+   },
+   "real_simulation_location_custom": {
+      "message": "Nafasi maalum"
+   },
+   "real_simulation_location_default": {
+      "message": "Paris"
+   },
+   "real_simulation_location_hint": {
+      "message": "Bonyeza au buruta pini"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Lat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Long."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Hakuna mahali palipopatikana."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Rekebisha kwenye nukta"
+   },
+   "real_simulation_location_recents": {
+      "message": "Hivi karibuni"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Kutambua eneo…"
+   },
+   "real_simulation_location_results": {
+      "message": "Matokeo"
+   },
+   "real_simulation_location_search": {
+      "message": "Anwani, mji au kuratibu"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Utafutaji haupatikani kwa sasa. Unaweza kuweka pini kwenye ramani."
+   },
+   "real_simulation_location_selected": {
+      "message": "Nukta iliyochaguliwa"
+   },
+   "real_simulation_location_title": {
+      "message": "Mahali pa GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Kuza"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Kutoa"
+   },
+   "real_simulation_login_required": {
+      "message": "Ingia kwenye akaunti yako ya Mobile FIRST ili kuanzisha tovuti yako kwenye kifaa halisi."
+   },
+   "real_simulation_max_duration": {
+      "message": "Kikao kwenye kifaa halisi kimefikia muda wake wa juu. Anzisha kingine ili kuendelea na majaribio yako."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "Dakika 10 za Live Device / mwezi"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "zimejumuishwa tangu Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ vipengele vyote vya PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(vifaa, mipangilio,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Tazama orodha"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Kutoka iPhone za hivi karibuni hadi Android zinazotumika zaidi."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 vifaa tayari kwa sekunde chache."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Fomu za asili, kibodi ya mfumo na nafasi ya GPS iliyobinafsishwa."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Vipengele vyote vya OS halisi ya simu"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit na Chrome Android asili, kwa kutambua tatizo lolote la uonyeshaji."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Injini halisi ya uonyeshaji."
+   },
+   "real_simulation_modale_from": {
+      "message": "kuanzia"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Buni kwenye simulator, kamilisha katika mazingira halisi"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Kisimulizi kinabaki kuwa chombo bora kwa kubuni na kurudia haraka kwenye miundo yote ya skrini.\u003Cbr>Wakati wa kuthibitisha, Live device inaweza kuchukua nafasi na kifaa cha iOS au Android kilichohifadhiwa kwenye wingu na kuendeshwa moja kwa moja kutoka kwenye kichupo chako."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Moja kwa moja"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Ingia"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Tayari umejiunga?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Tazama mipango mingine"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ mwezi"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 dakika\u003C/strong> / mwezi zimejumuishwa katika mpango wako \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Tazama mipango"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Unahitaji dakika zaidi?"
+   },
+   "real_simulation_or": {
+      "message": "au"
+   },
+   "real_simulation_os_version": {
+      "message": "Toleo $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Sasisha malipo"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Malipo ya mwisho ya usajili wako yameshindwa. Tafadhali sasisha njia yako ya malipo ili kurejesha dakika zako za simulizi kwenye kifaa halisi."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Malipo ya mwisho ya usajili wa timu yako yameshindwa. Dakika zako za simulizi kwenye kifaa halisi zitarudi mara tu msimamizi wake atakapoyarekebisha."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Malipo yanayosubiri"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simulation kwenye kifaa halisi inapatikana tu kwa mipango yetu ya kulipia."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Umetumia dakika $1 zinazopatikana"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Umetumia dakika zako zote kwenye kifaa halisi kwa mwezi huu. Simulizi ya ndani inabaki kupatikana."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Upya wa mipaka ya matumizi tarehe \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 dk zilizobaki mwezi huu"
+   },
+   "real_simulation_retry": {
+      "message": "Jaribu tena"
+   },
+   "real_simulation_session_ended": {
+      "message": "Kikao kwenye kifaa halisi kimeisha baada ya kipindi cha kutotumika."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Kikao kwenye kifaa halisi kimekatishwa kwa sababu kilikuwa wazi katika maeneo mengi kwa wakati mmoja."
+   },
+   "real_simulation_start": {
+      "message": "Anzisha simulatori ya wingu"
+   },
+   "real_simulation_starting": {
+      "message": "Kuunganisha na kifaa halisi…"
+   },
+   "real_simulation_title": {
+      "message": "Live device simulation"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simulation kwenye kifaa halisi haipatikani wakati wa kipindi cha majaribio. Dakika zako zitapatikana mwanzoni mwa usajili wako."
+   },
+   "real_simulation_trial_title": {
+      "message": "Haijajumuishwa wakati wa majaribio"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Nakili"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Nyaraka za Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Nimeelewa"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "upakuaji"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Quick Tunnels za Cloudflare hazihitaji usajili wowote. Anwani hubadilika kila uzinduzi na zimehifadhiwa kwa majaribio, si kwa uzalishaji."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Bure na bila akaunti."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Amri kwa Debian / Ubuntu (x86_64). Usambazaji mwingine:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Kifaa halisi kinaendeshwa kwenye wingu: hakiwezi kuona mashine yako. Handaki linatoa seva yako ya ndani anwani ya umma ya muda, kwa muda wa majaribio yako."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Jaribu tovuti ya ndani kwenye kifaa halisi"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Ikiwa ukurasa umefungwa, ruhusu anwani ya handaki"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Seva za maendeleo zinakataa majina ya mwenyeji yasiyojulikana. Na Vite, ongeza kwenye vite.config; na webpack-dev-server, tumia allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Sakinisha cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Nakili anwani ya handaki kwenye terminali"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Baada ya sekunde chache, fremu « \u003Cem>Your quick Tunnel has been created!\u003C/em> » itaonekana. Nakili anwani iliyo ndani yake, katika \u003Cstrong>https://…trycloudflare.com\u003C/strong>, na ibandike kwenye uwanja wa kifaa."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Anzisha handaki kuelekea kwenye seva yako ya ndani"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Anwani inaweza kuchukua hadi dakika moja kujibu baada ya kuundwa: ikiwa kifaa kinaonyesha hitilafu, subiri kisha jaribu tena."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Mistari mingi ya \u003Ccode>INF\u003C/code> inayozunguka ni ya kawaida: ni taarifa za kiufundi, unaweza kuzipuuza."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Acha terminali wazi wakati wa majaribio yako: handaki linaacha wakati unalifunga au unapobonyeza \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Anwani mpya inazalishwa kila wakati wa uzinduzi."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Boresha hadi mpango wa juu"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 kwa dakika badala ya $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /mwezi"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/mwezi"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Dakika zinahuishwa kila mwezi"
+   },
+   "real_simulation_usage": {
+      "message": "Matumizi"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Umetumia $1 dakika kati ya $2 dakika za mpango $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Imeshindikana kupata matumizi yako."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Ungeipaje alama kiendelezi hiki?"
+   },
+   "review_note_feedback": {
+      "message": "Asante kwa maoni yako, usisite kututumia ujumbe ili tuweze kuboresha kiendelezi hiki."
+   },
+   "review_note_store": {
+      "message": "Asante kwa maoni yako, usisite kuongeza alama kwenye ukurasa wa kiendelezi. Nitashukuru sana 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Ruhusa ya kufikia kamera imekataliwa."
+   },
+   "screencast_camera_resize": {
+      "message": "Buruta ili kubadilisha ukubwa"
+   },
+   "screencast_error": {
+      "message": "Hitilafu ilitokea wakati wa kurekodi. {Bonyeza hapa} kwa suluhisho la muda."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Toleo lako la Chrome ni la zamani sana kwa kipengele hiki. Tafadhali sasisha Chrome ili kuboresha hadi toleo zaidi ya 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Tafadhali shiriki dirisha la sasa (na si skrini nzima) ili kurekodi kuwe na muafaka sahihi."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Umefikia kikomo cha {n} video kwa siku."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Ruhusa ya kufikia kipaza sauti imekataliwa."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Rekodi za video zimepunguzwa hadi dakika 5 katika toleo la bure."
+   },
+   "screencast_modale_converting": {
+      "message": "Inabadilisha… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Inalingana kila mahali, lakini ubora wa chini (na uwazi ikiwa chaguo limewashwa)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Ulinganifu bora na PowerPoint, lakini hakuna uwazi"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Pakua katika fomati ya chaguo-msingi WEBM (na uwazi ikiwa chaguo limewashwa)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Muda wa juu wa GIF ni sekunde 60. Zaidi ya hapo faili itakuwa kubwa sana."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Kidokezo: ili kubadilisha kwa MP4 haraka zaidi, zima chaguo la \"Mandharinyuma isiyoonekana\" kabla ya kurekodi."
+   },
+   "screencast_modale_resolution": {
+      "message": "Azimio"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Imebinafsishwa (upana kwa px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Asili"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Video hii ni kubwa sana kushirikiwa (200 MB kwa kiwango cha juu)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Tengeneza kiungo kwa video hii kwa mteja au timu yako"
+   },
+   "screencast_modale_share_login": {
+      "message": "Tengeneza kiungo kwa video hii kwa mteja au timu yako. Akaunti ya bure ya Mobile FIRST inatosha."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Ipunguze kwa kutumia kitufe cha Hariri ili uweze kuishiriki."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Inapakia… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Tumia"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Ghairi"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Kata mwanzo au mwisho wa video kabla ya kuihamisha"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Inakata… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Ubora wa video huathiri bitrate, fps & azimio la kurekodi. Kadri ubora unavyokuwa juu zaidi, faili itakuwa kubwa zaidi."
+   },
+   "screencast_start_recording": {
+      "message": "Anza kurekodi"
+   },
+   "screencast_tooltip_device": {
+      "message": "Rekodi video ya kifaa pekee"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Rekodi video ya kichupo na kifaa"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Tengeneza picha"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Chora mshale"
+   },
+   "screenshot_editor_blur": {
+      "message": "Fanya eneo lisiloeleweka"
+   },
+   "screenshot_editor_bold": {
+      "message": "Nene"
+   },
+   "screenshot_editor_clear": {
+      "message": "Futa yote"
+   },
+   "screenshot_editor_close": {
+      "message": "Funga mhariri"
+   },
+   "screenshot_editor_color": {
+      "message": "Rangi ya mstari"
+   },
+   "screenshot_editor_crop": {
+      "message": "Punguza"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Tumia"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Ghairi upunguzaji"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Weka upya fremu"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Rangi maalum"
+   },
+   "screenshot_editor_delete": {
+      "message": "Futa"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Rudia"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Chora duara"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Bila kujaza"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Jaza laini"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Jaza kamili"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Ukubwa wa maandishi"
+   },
+   "screenshot_editor_hide": {
+      "message": "Ficha"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Kionyesha"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Ukali wa ukungu"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Mshale"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Eneo lisiloeleweka"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Mviringo"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Kionyesha"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Mstari"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Mchoro huru"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Mstatili"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Kidonge"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Maandishi"
+   },
+   "screenshot_editor_layers": {
+      "message": "Tabaka"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Hakuna tabaka kwa sasa. Chora kwenye picha kuongeza."
+   },
+   "screenshot_editor_line": {
+      "message": "Chora mstari"
+   },
+   "screenshot_editor_lock": {
+      "message": "Funga"
+   },
+   "screenshot_editor_pen": {
+      "message": "Mchoro huru"
+   },
+   "screenshot_editor_rect": {
+      "message": "Chora mstatili"
+   },
+   "screenshot_editor_redo": {
+      "message": "Rudia"
+   },
+   "screenshot_editor_select": {
+      "message": "Chagua na songesha"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Kivuli"
+   },
+   "screenshot_editor_show": {
+      "message": "Onyesha"
+   },
+   "screenshot_editor_size": {
+      "message": "Ukubwa"
+   },
+   "screenshot_editor_step": {
+      "message": "Kidonge chenye namba"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Unene wa mstari"
+   },
+   "screenshot_editor_text": {
+      "message": "Ongeza maandishi"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Maandishi kwenye mandharinyuma"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Maandishi yenye mstari wa nje"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Maandishi ya kawaida"
+   },
+   "screenshot_editor_undo": {
+      "message": "Ghairi hatua ya mwisho"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Fungua"
+   },
+   "screenshot_menu_1": {
+      "message": "Piga picha na kifaa"
+   },
+   "screenshot_menu_2": {
+      "message": "Picha ya tovuti pekee"
+   },
+   "screenshot_menu_3": {
+      "message": "Picha ya ukurasa mzima"
+   },
+   "screenshot_menu_4": {
+      "message": "Picha ya kichupo kizima"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Umefikia kikomo cha {n} picha kwa siku."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Acha kabla ya mwisho wa ukurasa"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Andika maelezo"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Ongeza mishale, maandishi na maumbo kabla ya kuhamisha"
+   },
+   "screenshot_modale_copy": {
+      "message": "Nakili picha kwenye ubao wa kunakili"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Nakili picha"
+   },
+   "screenshot_modale_download": {
+      "message": "Pakua {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Pakua katika fomati ya PNG (hakuna compression)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Pakua katika fomati ya WEBP, inalingana karibu kila mahali na compression iliyoboreshwa (inapendekezwa)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Hariri picha"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Hariri"
+   },
+   "screenshot_modale_export": {
+      "message": "Hamisha"
+   },
+   "screenshot_modale_format": {
+      "message": "Umbizo"
+   },
+   "screenshot_modale_help": {
+      "message": "Ili kuhifadhi picha katika fomati kubwa, bonyeza kulia juu yake kisha \"Nakili picha\" au \"Hifadhi\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Fungua mhariri"
+   },
+   "screenshot_modale_share": {
+      "message": "Shiriki"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Tayari una akaunti?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Nakili kiungo"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Tengeneza kiungo cha kushiriki"
+   },
+   "screenshot_modale_share_day": {
+      "message": "Siku 1"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} siku"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Picha hii ni kubwa sana kushiriki (15 MB maksima)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Ingia kwenye akaunti yako ya Mobile FIRST kushiriki picha zako."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Chaguo hili linapatikana kwa wanachama wa PRO pekee."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Umefikia kikomo cha viungo 50 hai vya toleo la bure. Subiri kiungo kimalizike au boresha hadi PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Muda wa kumalizika"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Kiungo hiki kitamalizika tarehe {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Tengeneza kiungo kwa picha hii kwa mteja au timu yako"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Tengeneza kiungo kwa picha hii kwa mteja au timu yako. Akaunti ya bure ya Mobile FIRST inatosha."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Tazama viungo vyangu vilivyoshirikiwa"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Kamwe"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Kiungo hiki hakitamalizika kamwe."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Tengeneza kiungo kingine"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Linda kwa nenosiri"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Nenosiri"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Ondoa kiungo hiki"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Inaonekana kwa timu ya {team} pekee"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Inaonekana kwa timu yako pekee"
+   },
+   "screenshot_modale_title": {
+      "message": "Picha ya skrini"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Picha imepakuliwa"
+   },
+   "screenshot_toast_open": {
+      "message": "Fungua"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Muktadha"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Kwa sababu ya baadhi ya vikwazo vya kiufundi, inawezekana kwamba, wakati wa kuchukua picha ya skrini, utapokea ujumbe huu wa hitilafu."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Suluhisho la muda"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Katika kesi hii ili kuanzisha picha, bonyeza kulia popote kwenye ukurasa, chagua kipengele \"Simulatore ya simu\", kisha \"📷 Piga picha ya skrini\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Suluhisho la muda kwa picha ya skrini"
+   },
+   "see_less": {
+      "message": "Tazama kidogo"
+   },
+   "see_more": {
+      "message": "Tazama zaidi"
+   },
+   "select": {
+      "message": "Chagua..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Jisajili ili kufungua toleo la PRO, au ingia ikiwa tayari una akaunti."
+   },
+   "settings_account_cta_title": {
+      "message": "Fikia akaunti yako"
+   },
+   "settings_account_greeting": {
+      "message": "Habari $1,"
+   },
+   "settings_background_image": {
+      "message": "Picha ya mandharinyuma"
+   },
+   "settings_background_image_choose": {
+      "message": "Chagua picha"
+   },
+   "settings_background_image_empty": {
+      "message": "Hakuna picha"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Imeshindwa kupakia picha hii"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Picha hii ni kubwa mno"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Faili hii si picha"
+   },
+   "settings_background_image_layout": {
+      "message": "Mpangilio"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Chini kushoto"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Chini kulia"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Katikati"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Tosheleza"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Jaza"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Vigae"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Nyoosha"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Juu kushoto"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Juu kulia"
+   },
+   "settings_background_image_remove": {
+      "message": "Ondoa"
+   },
+   "settings_background_image_replace": {
+      "message": "Badilisha"
+   },
+   "settings_background_image_size": {
+      "message": "Ukubwa"
+   },
+   "settings_batterie_level": {
+      "message": "Kiwango cha betri kwenye kichwa cha kifaa (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Zima Service Workers kwenye kiigaji"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker inaweza kutoa kurasa kutoka kwenye akiba yake bila kupitia kiigaji: hivyo tovuti inaweza kuonekana katika toleo la kompyuta, katika lugha isiyo sahihi, au isionekane kabisa. Ondoa alama tu ikiwa tovuti yako inahitaji Service Worker yake ili kufanya kazi."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Saidia msanidi kuboresha kiendelezi kwa kushiriki data za matumizi ambazo ni 100% bila majina na zisizo za kibinafsi."
+   },
+   "settings_change_background": {
+      "message": "Badilisha rangi ya mandharinyuma"
+   },
+   "settings_change_cursor": {
+      "message": "Kugusa skrini & onyesho la kishale cha simu"
+   },
+   "settings_countdown": {
+      "message": "Hesabu ya kurudi nyuma (sekunde)"
+   },
+   "settings_default_device": {
+      "message": "Kifaa cha chaguo-msingi kila uanzishaji"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Chagua kifaa"
+   },
+   "settings_device_default_url": {
+      "message": "Badilisha URL inayoonyeshwa kwenye kifaa"
+   },
+   "settings_device_forced_time": {
+      "message": "Lazimisha saa inayoonyeshwa kwenye kifaa"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Rudi kwenye saa ya sasa"
+   },
+   "settings_device_hide": {
+      "message": "Onyesha fremu ya kifaa"
+   },
+   "settings_device_language": {
+      "message": "Lugha ya kifaa"
+   },
+   "settings_device_language_default": {
+      "message": "Ile ya kivinjari"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Mipangilio ya ubinafsishaji wa onyesho hayafanyi kazi wakati wa kikao cha Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Tovuti katika skrini nzima kwenye kifaa"
+   },
+   "settings_h2_advanced": {
+      "message": "Mipangilio ya juu"
+   },
+   "settings_h2_customization": {
+      "message": "Ubinafsishaji"
+   },
+   "settings_h2_device": {
+      "message": "Kifaa"
+   },
+   "settings_h2_display": {
+      "message": "Mwonekano wa jumla"
+   },
+   "settings_h2_global": {
+      "message": "Jumla"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Hali ya dirisha nyingi"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Ficha kiolesura cha kivinjari cha kifaa (mwambaa wa anwani, n.k.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simulate kuonekana kwa kibodi wakati wa kuandika"
+   },
+   "settings_login_button": {
+      "message": "Ingia"
+   },
+   "settings_microphone": {
+      "message": "Mikrofon"
+   },
+   "settings_nav_account": {
+      "message": "Akaunti"
+   },
+   "settings_nav_advanced": {
+      "message": "Ya juu"
+   },
+   "settings_nav_appearance": {
+      "message": "Mwonekano"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Kifaa"
+   },
+   "settings_nav_screencasts": {
+      "message": "Rekodi za video"
+   },
+   "settings_nav_screenshots": {
+      "message": "Picha za skrini"
+   },
+   "settings_network_name": {
+      "message": "Jina la mtandao wa simu"
+   },
+   "settings_network_name_disabled": {
+      "message": "Chagua kwanza onyesho « mtandao + jina la mtandao + betri » katika ikoni za upau wa hali."
+   },
+   "settings_os_display": {
+      "message": "Mwonekano wa OS"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Onyesha upau wa hali wa OS na kivinjari (upau wa anwani)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Ficha kivinjari lakini weka upau wa hali wa OS."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Ficha upau wa hali wa OS na kivinjari."
+   },
+   "settings_presenter_mode": {
+      "message": "Hali ya uwasilishaji (menyu ya kulia inayoonekana tu wakati wa kusogeza)"
+   },
+   "settings_pro_account": {
+      "message": "Dhibiti usajili wangu"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Usajili wako utaisha tarehe"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Upyaji wa usajili wako umeshindikana. Tafadhali sasisha maelezo yako ya malipo ili kuhifadhi toleo la PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Rejesha usajili wangu"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Tambua na kuonyesha moja kwa moja PWA kama programu ya simu."
+   },
+   "settings_recording_click_animation": {
+      "message": "Onyesha uhuishaji kila unapobofya wakati wa kurekodi"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Jumuisha sauti ya tovuti kwenye video"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Pakua picha kiotomatiki kwenye kompyuta"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Umbizo chaguo-msingi"
+   },
+   "settings_scrollbar_show": {
+      "message": "Onyesha upau wa kusogeza asilia kwenye kifaa"
+   },
+   "settings_shortcuts": {
+      "message": "Weka njia za mkato za kibodi"
+   },
+   "settings_signup_button": {
+      "message": "Jisajili"
+   },
+   "settings_status_bar": {
+      "message": "Ikoni za upau wa hali"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Hali ya ndege na betri"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mtandao wa simu, 5G na betri"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mtandao wa simu, Wi-Fi na betri"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi na betri"
+   },
+   "settings_subscribe": {
+      "message": "Fungua toleo la PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "Jiandikishe"
+   },
+   "settings_sync_events": {
+      "message": "Synchroniser les événements entre les fenêtres (click, scroll, etc.)"
+   },
+   "settings_theme": {
+      "message": "Mandhari"
+   },
+   "settings_theme_auto": {
+      "message": "Otomatiki"
+   },
+   "settings_theme_dark": {
+      "message": "Giza"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Mandharinyuma yanapowashwa, mandhari hujirekebisha kiotomatiki kulingana na rangi zake."
+   },
+   "settings_theme_light": {
+      "message": "Nuru"
+   },
+   "settings_title": {
+      "message": "Mipangilio"
+   },
+   "settings_transparent_background": {
+      "message": "Mandharinyuma yenye uwazi"
+   },
+   "settings_transparent_background_info": {
+      "message": "Chaguo hili linahusisha mahesabu zaidi na hivyo uwezekano wa kupunguza kasi ya onyesho kulingana na kompyuta yako (inayolingana tu na fomati za WEBM na GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Ubora wa video"
+   },
+   "settings_video_quality_high": {
+      "message": "Bora"
+   },
+   "settings_video_quality_low": {
+      "message": "Wastani"
+   },
+   "settings_video_quality_medium": {
+      "message": "Nzuri"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Simulatore hii ya simu ni muhimu kwako?"
+   },
+   "sharing_h2": {
+      "message": "Basi shiriki na wenzako au marafiki"
+   },
+   "sharing_review_1": {
+      "message": "Na ikiwa una dakika moja kwa"
+   },
+   "sharing_review_2": {
+      "message": "kuongeza maoni"
+   },
+   "sharing_review_3": {
+      "message": "basi ni kama cherry juu ya keki! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Ninaongeza maoni"
+   },
+   "sharing_txt": {
+      "message": "Simulatore ya kujaribu tovuti yako kwenye simu na vidonge"
+   },
+   "shortcut_real_simulation": {
+      "message": "Anzisha / simamisha uigaji kwenye kifaa halisi"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Hii ni picha tu. Tumia kibodi yako mwenyewe."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 hairuhusu kuonyesha kurasa zake ndani ya ukurasa mwingine: tovuti haiwezi kusimuliwa kwenye Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Hii ni picha tu. Ili kubadilisha URL tumia uwanja wa Chrome hapo juu."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Vidonge"
+   },
+   "try_it": {
+      "message": "Jaribu sasa"
+   },
+   "update_4_14_5_description": {
+      "message": "Uboreshaji mkubwa wa azimio na ubora wa picha za skrini."
+   },
+   "update_4_14_5_title": {
+      "message": "Picha za wazi zaidi"
+   },
+   "update_4_15_0_description": {
+      "message": "Uwezeshaji wa kuteleza kwa kugusa kwenye simu za mkononi na vidonge."
+   },
+   "update_4_15_0_title": {
+      "message": "Kuteleza kwa kugusa"
+   },
+   "update_4_15_5_description": {
+      "message": "Picha za ukurasa mzima kwenye faili za ndani na marekebisho ya vitengo vya kuonyesha kwenye iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Marekebisho"
+   },
+   "update_4_16_0_description": {
+      "message": "Sasa unaweza kuongeza vifaa vyako mwenyewe na vipimo maalum."
+   },
+   "update_4_16_0_title": {
+      "message": "Vifaa vilivyobinafsishwa"
+   },
+   "update_4_17_0_description": {
+      "message": "Linganisha vifaa kadhaa kwa wakati mmoja. Mibonyezo, skrini na kibodi zinasawazishwa."
+   },
+   "update_4_17_0_title": {
+      "message": "Ulinganisho wa vifaa"
+   },
+   "update_4_19_0_description": {
+      "message": "Miundo 3 ya Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 na Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "Vifaa 6 vipya vya Android"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max na iPhone Duo inayokunjwa, katika matoleo yaliyokunjwa na yasiyokunjwa."
+   },
+   "update_4_21_0_title": {
+      "message": "iPhones 4 mpya"
+   },
+   "update_4_22_0_description": {
+      "message": "Endesha tovuti yako kwenye kifaa cha iOS au Android kilichohifadhiwa kwenye wingu na kinachoendeshwa moja kwa moja kutoka kwenye kichupo chako."
+   },
+   "update_4_22_0_title": {
+      "message": "Gundua Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Badilisha mandharinyuma ya kiigaji kwa picha unayopenda, kutoka kwenye mipangilio."
+   },
+   "update_4_23_0_title": {
+      "message": "Picha ya mandharinyuma"
+   },
+   "update_4_24_0_description": {
+      "message": "Vipya: Google Pixel 11 Pro na Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (imekunjwa na imekunjuliwa), HP OmniBook 5 14\", skrini ya Dell E2222H 22\" na TV ya Samsung The Frame 65\".\n\nSasa vya bure: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 na S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "Vifaa 8 vipya na 8 vya bure"
+   },
+   "update_4_25_0_description": {
+      "message": "Mhariri wa picha za skrini sasa ni bure: andika maelezo kwenye picha zako kwa mishale, maandishi na maumbo kabla ya kuhamisha. Unaweza pia kushiriki picha zako kwa kubofya mara moja."
+   },
+   "update_4_25_0_title": {
+      "message": "Mhariri mpya wa picha na viungo vya kushiriki"
+   },
+   "update_4_26_0_description": {
+      "message": "Punguza picha zako moja kwa moja kwenye mhariri. Kompyuta sasa zina kitengo chao wenyewe na Mac zinaonyesha upau wa Safari wa macOS 27.\n\nMpya: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" na iPad A16 11\".\n\nSasa bure: Dell Latitude 3420 14\" na Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Kupunguza picha na vifaa vipya 9"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 hadi 18 zinaonyesha iOS 27 na vifaa 17 vya Android vinaonyesha Android 17, na upau wao mpya wa hali. iPad zote sasa zinaonyesha upau wa Safari wa iPadOS 27.\n\nChagua ikoni za upau wa hali na jina la mtandao wa simu (5G, LTE, 4G…) katika Mipangilio > Kifaa > Ubinafsishaji (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 na ubinafsishaji wa upau wa hali"
+   },
+   "update_4_28_0_description": {
+      "message": "Uwanja mpya wa utafutaji na vichujio kwa OS, chapa, mwaka na ukubwa wa skrini katika menyu ya vifaa.\n\nKibodi za iOS 27 zinabadilika kulingana na aina ya uwanja (barua pepe, nambari, URL…). Kurekodi video sasa kunajumuisha sauti ya tovuti.\n\nNa kuongeza kwa Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Vichujio vya vifaa, kibodi za iOS 27 na kifaa kipya cha HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Chagua lugha ya kifaa kilichosimuliwa: tovuti inayojaribiwa inapokea, na kiolesura kinabadilika kutoka kulia kwenda kushoto kwa Kiarabu au Kiebrania.\n\nBadilisha kutoka picha wima hadi mandhari bila kupakia upya ukurasa.\n\nVifaa vipya: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a na ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Lugha ya kifaa na mzunguko wa papo hapo"
+   },
+   "update_4_30_0_description": {
+      "message": "Kwenye iOS 26/27, onyesho sasa limerekebishwa kulingana na iPhone halisi: viewport, vipimo vya vh, safe-area na upau wa Safari wa Liquid Glass. PWA sasa zinafunguka kama kwenye iPhone (black-translucent, fullscreen, minimal-ui).\n\nMandhari meupe au meusi ya tovuti zinazojaribiwa sasa yanafuata mandhari ya kiendelezi."
+   },
+   "update_4_30_0_title": {
+      "message": "Safari iOS 26/27 sahihi zaidi na marekebisho mengine"
+   },
+   "update_tag_feature": {
+      "message": "KIPENGELE"
+   },
+   "update_tag_fix": {
+      "message": "MAREKEBISHO"
+   },
+   "update_tag_improvement": {
+      "message": "UBORESHAJI"
+   },
+   "update_tag_new": {
+      "message": "MPYA"
+   },
+   "windows_taskbar_search": {
+      "message": "Tafuta"
+   }
+}

@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android telefóny"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple telefóny"
+   },
+   "button_feedback": {
+      "message": "Pridať hodnotenie"
+   },
+   "button_message": {
+      "message": "Pošlite nám správu"
+   },
+   "close": {
+      "message": "Zatvoriť"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Počítače"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Názov zariadenia"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, atď."
+   },
+   "contact_title": {
+      "message": "Zariadenie, ktoré hľadáte, nie je v zozname? Dajte nám vedieť!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Aktivovať mobilné zobrazenie na tejto karte"
+   },
+   "copied": {
+      "message": "Skopírované"
+   },
+   "custom_device_add": {
+      "message": "Pridať vlastné zariadenie"
+   },
+   "custom_device_dpr": {
+      "message": "Poměr pixelov zariadenia"
+   },
+   "custom_device_error_name": {
+      "message": "Názov zariadenia je povinný."
+   },
+   "custom_device_error_os": {
+      "message": "Operačný systém je povinný."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent je povinný."
+   },
+   "custom_device_error_viewport": {
+      "message": "Šírka a výška viewportu musia byť medzi 10 a 4096."
+   },
+   "custom_device_height": {
+      "message": "Výška viewportu (px)"
+   },
+   "custom_device_less": {
+      "message": "Menej nastavení"
+   },
+   "custom_device_more": {
+      "message": "Viac nastavení"
+   },
+   "custom_device_name": {
+      "message": "Názov zariadenia"
+   },
+   "custom_device_network": {
+      "message": "Sieť"
+   },
+   "custom_device_os_name": {
+      "message": "Operačný systém"
+   },
+   "custom_device_os_version": {
+      "message": "Verzia OS"
+   },
+   "custom_device_submit": {
+      "message": "Pridať"
+   },
+   "custom_device_title": {
+      "message": "Pridať vlastné zariadenie"
+   },
+   "custom_device_ua": {
+      "message": "Reťazec user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "Vlastný user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Šírka viewportu (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Vizualizáciu zariadenia sa nepodarilo načítať. Môže to byť spôsobené blokovačom reklám alebo bezpečnostnou politikou vašej spoločnosti. Simulátor zostáva plne použiteľný, iba maketa nie je zobrazená."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Maketa zariadenia nie je k dispozícii"
+   },
+   "device_variant_folded": {
+      "message": "Zložený"
+   },
+   "device_variant_unfolded": {
+      "message": "Rozložený"
+   },
+   "dimensions": {
+      "message": "Rozmery"
+   },
+   "error": {
+      "message": "Chyba"
+   },
+   "error_contact": {
+      "message": "{Kontaktujte nás} ak problém pretrváva."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - bezplatné rozšírenie pre Chrome na testovanie a náhľad vašich stránok na viac ako 100 zariadeniach"
+   },
+   "extName": {
+      "message": "Simulátor mobilného telefónu - test responzívneho webu"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Neodpovedať"
+   },
+   "feedback_company_type": {
+      "message": "Aký je typ vašej spoločnosti?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Malý podnik (10-49 zamestnancov)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Na voľnej nohe"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Veľmi veľký podnik / skupina (5000+ zamestnancov)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikropodnik (1-9 zamestnancov)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Veľký podnik (250-4999 zamestnancov)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Stredný podnik (50-249 zamestnancov)"
+   },
+   "feedback_error_required": {
+      "message": "Všetky polia sú prázdne 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Ako často používate toto rozšírenie?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Príležitostne"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Niekoľkokrát týždenne"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Denne"
+   },
+   "feedback_frequency_rare": {
+      "message": "Zriedka"
+   },
+   "feedback_improvements": {
+      "message": "Aké vylepšenia by ste chceli vidieť?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Nápad, problém, nedostatok..."
+   },
+   "feedback_profession": {
+      "message": "Aké je vaše pracovné oddelenie?"
+   },
+   "feedback_profession_designer": {
+      "message": "Dizajn"
+   },
+   "feedback_profession_developer": {
+      "message": "Vývoj"
+   },
+   "feedback_profession_marketing": {
+      "message": "Marketing"
+   },
+   "feedback_profession_other": {
+      "message": "Iné"
+   },
+   "feedback_profession_product": {
+      "message": "Product management"
+   },
+   "feedback_profession_qa": {
+      "message": "Testovanie / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Predaj"
+   },
+   "feedback_submit": {
+      "message": "Odoslať"
+   },
+   "feedback_submitted": {
+      "message": "Ďakujeme veľmi pekne za vašu spätnú väzbu 🤗"
+   },
+   "feedback_title": {
+      "message": "Pomôžte nám urobiť Mobile FIRST ešte užitočnejším pre vás 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Testovanie môjho webu, prezentácie klientom..."
+   },
+   "feedback_use_cases": {
+      "message": "Prečo používate Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Získať verziu PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Najnovšie aktualizácie"
+   },
+   "link": {
+      "message": "Odkaz"
+   },
+   "logout_modale_button": {
+      "message": "Prihlásiť sa"
+   },
+   "logout_modale_message": {
+      "message": "Toto zariadenie už nie je súčasťou vašich autorizovaných terminálov. Ak ste tento prístup odstránili manuálne, je potrebné nové prihlásenie."
+   },
+   "logout_modale_message2": {
+      "message": "Z bezpečnostných dôvodov ste boli automaticky odhlásený zo svojho účtu. Môžete sa však znova prihlásiť kliknutím na tlačidlo nižšie."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Chcete zdieľať svoje predplatné? Ak chcete povoliť prístup iným osobám, jednoducho ich pridajte v sekcii \"Používatelia\" vo vašom účte."
+   },
+   "logout_modale_title": {
+      "message": "Boli ste automaticky odhlásení z tohto zariadenia"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Zariadenia viditeľné na karte"
+   },
+   "menu_add_window": {
+      "message": "Pridať okno"
+   },
+   "menu_change_device": {
+      "message": "Zmeniť zariadenie alebo porovnať"
+   },
+   "menu_close_alone": {
+      "message": "Deaktivovať simulátor"
+   },
+   "menu_close_window": {
+      "message": "Zatvoriť toto okno"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Zariadenie, ktoré hľadáte, nie je v zozname? Dajte nám vedieť!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Moje vlastné zariadenia"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Pridajte si vlastné zariadenia!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Deaktivovať režim porovnania"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Aktivovať režim porovnania"
+   },
+   "menu_extensions": {
+      "message": "Objavte naše ďalšie rozšírenia pre Chrome"
+   },
+   "menu_faq_all": {
+      "message": "Zobraziť všetky často kladené otázky"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Ako zistiť, že moja stránka je zobrazená v simulátore?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Ako aktivovať simulátor v režime inkognito?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Ako integrovať obrázok do rámu zariadenia?"
+   },
+   "menu_faq_scroll": {
+      "message": "Nie je možné posúvať v simulátore"
+   },
+   "menu_faq_shortcut": {
+      "message": "Ako nastaviť klávesové skratky?"
+   },
+   "menu_faq_subscription": {
+      "message": "Prečo moje predplatné nefunguje?"
+   },
+   "menu_faq_title": {
+      "message": "Často kladené otázky"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Obľúbené"
+   },
+   "menu_filter_brand": {
+      "message": "Značka"
+   },
+   "menu_filter_clear": {
+      "message": "Vymazať"
+   },
+   "menu_filter_no_result": {
+      "message": "Žiadne zariadenie nezodpovedá týmto filtrom."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Obnoviť"
+   },
+   "menu_filter_screen": {
+      "message": "Obrazovka"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Počítač"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobil"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tablet"
+   },
+   "menu_filter_selected": {
+      "message": "$1 vybrané"
+   },
+   "menu_filter_year": {
+      "message": "Rok"
+   },
+   "menu_info_device": {
+      "message": "Vlastnosti a maketa tohto zariadenia"
+   },
+   "menu_info_device_features": {
+      "message": "Vlastnosti (rozlíšenie viewportu, atď.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Bezplatný mockup v priehľadnom PNG"
+   },
+   "menu_real_simulation_off": {
+      "message": "Vrátiť sa k lokálnej simulácii"
+   },
+   "menu_real_simulation_on": {
+      "message": "Spustiť na skutočnom zariadení"
+   },
+   "menu_report": {
+      "message": "Nahlásiť chybu"
+   },
+   "menu_rotate": {
+      "message": "Zmeniť orientáciu"
+   },
+   "menu_screencast": {
+      "message": "Nahrať video obrazovky"
+   },
+   "menu_screenshot": {
+      "message": "Urobiť snímku obrazovky"
+   },
+   "menu_search_placeholder": {
+      "message": "Názov, rozlíšenie, OS…"
+   },
+   "menu_search_title": {
+      "message": "Hľadať"
+   },
+   "menu_send_improvement": {
+      "message": "Navrhnúť vylepšenie"
+   },
+   "menu_send_message": {
+      "message": "Centrum pomoci"
+   },
+   "menu_settings": {
+      "message": "Konfigurácia"
+   },
+   "menu_share": {
+      "message": "Zdieľať s kolegom, priateľom,..."
+   },
+   "menu_vote_feature": {
+      "message": "Hlasujte za funkcie, ktoré chcete"
+   },
+   "menu_zoom": {
+      "message": "Priblížiť v zariadení"
+   },
+   "modale_bug_contact": {
+      "message": "Máte chybu alebo nápad na vylepšenie? {Kontaktujte nás}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Viac nastavení"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Objavte teraz novú funkciu porovnania viacerých zariadení!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Porovnajte zobrazenie viacerých zariadení súčasne v tom istom okne. Posúvanie, kliknutia, klávesnica synchronizované."
+   },
+   "new_video_feature_h1": {
+      "message": "Objavte teraz novú funkciu záznamu videa!"
+   },
+   "new_video_feature_h2": {
+      "message": "Nahrávajte s lepšou kvalitou, s novými možnosťami a s priehľadným pozadím"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Aktualizácia v4.14.5\u003C/strong>Výrazné zvýšenie \u003Cstrong>rozlíšenia a kvality\u003C/strong> snímok obrazovky \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Aktualizácia v4.15.0\u003C/strong>Aktivácia \u003Cstrong>touch scroll\u003C/strong> pre smartfóny a tablety \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Aktualizácia v4.15.0\u003C/strong>Aktivácia \u003Cstrong>dotykového posúvania\u003C/strong> pre smartfóny a tablety."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Aktualizácia v4.15.5\u003C/strong>\u003Cul>\u003Cli>Oprava týkajúca sa snímok celej stránky na \u003Cstrong>lokálnych súboroch\u003C/strong>.\u003C/li>\u003Cli>Oprava týkajúca sa jednotiek vh, dhv, lvh, svh na \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Aktualizácia v4.16.0\u003C/strong>Pridaná možnosť vytvárať vlastné zariadenia \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Aktualizácia v4.17.0\u003C/strong>Pridaná funkcia porovnania viacerých zariadení súčasne! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Vitajte v Mobile FIRST 👋\u003C/strong>Simulujte jedným kliknutím telefóny, tablety a počítače na jednoduché testovanie a vizualizáciu vašich webov.\u003Cbr>\u003Cbr>\u003Cstrong>Menu sa nachádza vpravo ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Voliteľné"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Inštalovať"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Toto rozšírenie vám umožňuje zachytiť akúkoľvek farbu na obrazovke."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Výber farieb"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identifikujte jedným kliknutím font použitý na akomkoľvek texte na webovej stránke."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Vyhľadávač fontov"
+   },
+   "other_extensions_h1": {
+      "message": "Objavte naše úplne nové bezplatné rozšírenia"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Špeciálne"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Aktivovať možnosť"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Tento simulátor nemožno predvolene aktivovať na lokálnych súboroch (file:///), ale môžete manuálne aktivovať túto možnosť v nastaveniach Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Tento simulátor nemôže byť predvolene aktivovaný pre lokálne súbory (file:///) ale môžete povoliť prístup k lokálnym súborom v nastaveniach rozšírenia na Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulátor nie je možné aktivovať na tejto natívnej stránke vášho prehliadača. Skúste na inej karte alebo prejdite na web a znova spustite."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Všetky video nastavenia"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Porovnanie viacerých zariadení"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Fakturované ročne"
+   },
+   "pro_modale_button": {
+      "message": "Predplatiť"
+   },
+   "pro_modale_from": {
+      "message": "Od"
+   },
+   "pro_modale_h1": {
+      "message": "Staňte sa PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Odstráňte reklamy"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Konvertujte svoje video snímky do formátov GIF a MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simulujte všetky zariadenia"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Upravujte svoje snímky"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Porovnajte viac ako dve zariadenia súčasne"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Otestujte svoj web na skutočnom zariadení z cloudu"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Odomknite všetky nastavenia video nahrávania"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Odomknite všetky nastavenia"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Nahrávajte videá bez obmedzení"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Vytvárajte snímky obrazovky bez obmedzenia"
+   },
+   "pro_modale_h2": {
+      "message": "Staňte sa PRO a aktívne prispievajte k vývoju tohto rozšírenia podporou jeho vývojára."
+   },
+   "pro_modale_link_1": {
+      "message": "Alebo"
+   },
+   "pro_modale_link_2": {
+      "message": "prihlásiť sa"
+   },
+   "pro_modale_link_3": {
+      "message": "do môjho účtu predplatiteľa"
+   },
+   "pro_modale_recurring_month": {
+      "message": "mesiac"
+   },
+   "pro_modale_savings": {
+      "message": "Ušetrite"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Ročný"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Mesačný"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "po vašich 7 dňoch bezplatnej skúšobnej verzie"
+   },
+   "pro_modale_trial_button": {
+      "message": "Začať moju 7-dňovú bezplatnú skúšobnú verziu"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Vyskúšajte PRO verziu zadarmo na 7 dní"
+   },
+   "pro_modale_trial_note": {
+      "message": "Dnes nič neplatíte · Bez záväzkov, možnosť zrušiť kedykoľvek"
+   },
+   "pro_modale_trial_then": {
+      "message": "potom"
+   },
+   "pro_modale_trial_today": {
+      "message": "dnes"
+   },
+   "real_simulation_baseline": {
+      "message": "Navrhujte na simulátore, dokončujte na Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Pridať kartu"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Overenie platby nebolo úspešné. Žiadna suma nebola stiahnutá."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Zrušiť"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Platba bola zrušená. Žiadna suma nebola stiahnutá."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Platobná karta"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Zmeniť"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Zatvoriť"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Nákup minút nie je dostupný vo vašej mene. Kontaktujte nás."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Platba bola odmietnutá vašou bankou. Žiadna suma nebola stiahnutá."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Platba bola zamietnutá službou PayPal. Nebola stiahnutá žiadna suma."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Platbu sa nepodarilo uskutočniť. Skúste to znova o chvíľu."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Platba je už vo fáze overovania. Dokončite ju alebo počkajte niekoľko minút."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Zobraziť faktúru"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Faktúra je vystavená pre každý nákup."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Na vašom účte nie je uložená žiadna platobná karta."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Nákup minút je dostupný len pre aktívne predplatné."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Zaplaťte $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Zaplaťte $1 cez PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Spôsob platby"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Vaša platba sa spracováva: minúty budú pridané po jej potvrdení."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Skúsiť znova"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Vaša banka môže požadovať overenie platby v novom okne."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Medzisúčet (bez DPH)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minút bolo pridaných na váš účet."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "DPH ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Minúty na vašom účte spravuje jeho administrátor. Kontaktujte ho pre dobitie:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Minúty na vašom účte spravuje jeho administrátor. Kontaktujte ho pre dobitie."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Kúpiť $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Spolu (s DPH)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 za minútu"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Zmeniť moju platobnú kartu"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Bez predplatného, platné $1 mesiacov"
+   },
+   "real_simulation_contact": {
+      "message": "Kontakt"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Kontaktujte administrátora vášho tímu pre získanie ďalších minút."
+   },
+   "real_simulation_contact_us": {
+      "message": "Kontaktujte nás"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Pokračujte v testoch"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Kompatibilné Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Toto zariadenie nie je dostupné v skutočnej simulácii."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Zobraziť kompatibilné zariadenia"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 zariadení zo simulátora môže byť spustených v skutočnej simulácii. Ostatné zostávajú dostupné v lokálnej simulácii."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Kompatibilné zariadenia"
+   },
+   "real_simulation_disabled": {
+      "message": "Simulácia na skutočnom zariadení je dočasne deaktivovaná. Pracujeme na jej obnovení čo najskôr, skúste to prosím neskôr."
+   },
+   "real_simulation_error": {
+      "message": "Skutočné zariadenie je nedostupné. Skontrolujte svoje pripojenie a skúste znova."
+   },
+   "real_simulation_geolocation": {
+      "message": "Geolokácia"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Relácia na skutočnom zariadení bola zastavená po $1 nečinnosti."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Automatické vypnutie po nečinnosti"
+   },
+   "real_simulation_language": {
+      "message": "Jazyk"
+   },
+   "real_simulation_learn_more": {
+      "message": "Zistiť viac"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Váš starý platený plán nezahŕňa simuláciu na skutočnom zariadení. Ak chcete využiť túto funkciu, prejdite na jeden z našich nových plánov."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Prejdite na nové plány"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Aktualizovať moje predplatné"
+   },
+   "real_simulation_local_help": {
+      "message": "Ako vytvoriť tunel?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Zadajte verejnú adresu, nie lokálnu adresu."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Táto stránka beží na lokálnom serveri: pri spustení budete vyzvaní, aby ste ju vystavili na internete cez tunel (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Spustiť cez tento tunel"
+   },
+   "real_simulation_local_text": {
+      "message": "Zverejnite ho pomocou tunela, napríklad pomocou príkazu nižšie, a potom vložte získanú verejnú adresu."
+   },
+   "real_simulation_local_title": {
+      "message": "Tento web beží na lokálnom serveri, ktorý skutočné zariadenie nemôže dosiahnuť."
+   },
+   "real_simulation_local_url": {
+      "message": "Skutočná simulácia vyžaduje webovú stránku na http(s). Nepracuje s lokálnymi súbormi."
+   },
+   "real_simulation_location_apply": {
+      "message": "Použiť polohu"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Zrušiť"
+   },
+   "real_simulation_location_change": {
+      "message": "Zmeniť polohu GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Prejsť na súradnice"
+   },
+   "real_simulation_location_custom": {
+      "message": "Vlastná poloha"
+   },
+   "real_simulation_location_default": {
+      "message": "Paríž"
+   },
+   "real_simulation_location_hint": {
+      "message": "Kliknite alebo presuňte špendlík"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Šírka"
+   },
+   "real_simulation_location_longitude": {
+      "message": "Dĺžka"
+   },
+   "real_simulation_location_no_result": {
+      "message": "Nebolo nájdené žiadne miesto."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Znovu zamerať na bod"
+   },
+   "real_simulation_location_recents": {
+      "message": "Nedávne"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Identifikácia miesta…"
+   },
+   "real_simulation_location_results": {
+      "message": "Výsledky"
+   },
+   "real_simulation_location_search": {
+      "message": "Adresa, mesto alebo súradnice"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Vyhľadávanie je momentálne nedostupné. Môžete umiestniť špendlík na mapu."
+   },
+   "real_simulation_location_selected": {
+      "message": "Vybraný bod"
+   },
+   "real_simulation_location_title": {
+      "message": "Poloha GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Priblížiť"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Oddialiť"
+   },
+   "real_simulation_login_required": {
+      "message": "Prihláste sa do svojho účtu Mobile FIRST, aby ste spustili svoj web na skutočnom zariadení."
+   },
+   "real_simulation_max_duration": {
+      "message": "Relácia na skutočnom zariadení dosiahla maximálnu dĺžku. Spustite novú, aby ste pokračovali v testovaní."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minút Live Device / mesiac"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "zahrnuté od Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ všetky PRO funkcie"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(zariadenia, nastavenia,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Zobraziť zoznam"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Od najnovších iPhone po najrozšírenejšie Androidy."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 zariadení pripravených za pár sekúnd."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Natívne formulárové polia, systémová klávesnica a prispôsobená GPS poloha."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Všetky funkcie skutočného mobilného OS"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Natívne Safari WebKit a Chrome Android, na identifikáciu akéhokoľvek problému so zobrazením."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Skutočný renderovací motor."
+   },
+   "real_simulation_modale_from": {
+      "message": "od"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Navrhujte na simulátore, dokončite v reálnych podmienkach"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simulátor zostáva ideálnym nástrojom na rýchle navrhovanie a iteráciu na všetkých formátoch obrazovky.\u003Cbr>Pri overovaní môže Live device prevziať vedenie s iOS alebo Android zariadením hostovaným v cloude a riadeným priamo z vašej karty."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Naživo"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Prihlásiť sa"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Už ste predplatiteľ?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Zobraziť ďalšie plány"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ mesiac"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minút\u003C/strong> / mesiac zahrnutých vo vašom pláne \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Zobraziť plány"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Potrebujete viac minút?"
+   },
+   "real_simulation_or": {
+      "message": "alebo"
+   },
+   "real_simulation_os_version": {
+      "message": "Verzia $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Aktualizovať platbu"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Posledná platba za vaše predplatné zlyhala. Aktualizujte svoj spôsob platby, aby ste získali späť svoje minúty simulácie na skutočnom zariadení."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Posledná platba za predplatné vášho tímu zlyhala. Vaše minúty simulácie na skutočnom zariadení sa vrátia, keď to administrátor vyrieši."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Čakajúca platba"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simulácia na skutočnom zariadení je vyhradená pre naše platené plány."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Spotrebovali ste dostupných $1 minút"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Využili ste všetky svoje minúty na skutočnom zariadení pre tento mesiac. Lokálna simulácia zostáva dostupná."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Obnovenie limitov používania \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 min zostáva tento mesiac"
+   },
+   "real_simulation_retry": {
+      "message": "Skúsiť znova"
+   },
+   "real_simulation_session_ended": {
+      "message": "Relácia na skutočnom zariadení sa skončila po období nečinnosti."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Relácia na skutočnom zariadení bola prerušená, pretože bola otvorená na viacerých miestach súčasne."
+   },
+   "real_simulation_start": {
+      "message": "Spustiť cloudový simulátor"
+   },
+   "real_simulation_starting": {
+      "message": "Pripájanie k skutočnému zariadeniu…"
+   },
+   "real_simulation_title": {
+      "message": "Simulácia Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simulácia na skutočnom zariadení nie je dostupná počas skúšobnej doby. Vaše minúty budú prístupné od začiatku vášho predplatného."
+   },
+   "real_simulation_trial_title": {
+      "message": "Nie je zahrnuté počas skúšobnej doby"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Kopírovať"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Dokumentácia Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Rozumiem"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "stiahnutia"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Rýchle tunely Cloudflare nevyžadujú žiadnu registráciu. Adresa sa mení pri každom spustení a sú určené na testovanie, nie na produkciu."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Bezplatné a bez účtu."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Príkaz pre Debian / Ubuntu (x86_64). Iné distribúcie:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Skutočné zariadenie beží v cloude: nevidí vašu mašinu. Tunel dáva vášmu lokálnemu serveru dočasnú verejnú adresu na čas vašich testov."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Testovanie lokálneho webu na skutočnom zariadení"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Ak je stránka blokovaná, povoľte adresu tunela"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Vývojové servery odmietajú neznáme názvy hostiteľov. S Vite pridajte do vite.config; s webpack-dev-server použite allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Nainštalujte cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Skopírujte adresu tunela do terminálu"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Po niekoľkých sekundách sa objaví rámec „\u003Cem>Your quick Tunnel has been created!\u003C/em>“. Skopírujte adresu, ktorú obsahuje, v \u003Cstrong>https://…trycloudflare.com\u003C/strong>, a vložte ju do poľa zariadenia."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Spustite tunel na váš lokálny server"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Adresa môže trvať až minútu, kým odpovie po jej vytvorení: ak zariadenie zobrazí chybu, počkajte a skúste znova."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Množstvo riadkov \u003Ccode>INF\u003C/code> okolo je normálne: sú to technické informácie, môžete ich ignorovať."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Nechajte terminál otvorený počas vašich testov: tunel sa zastaví, keď ho zatvoríte alebo stlačíte \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Nová adresa sa generuje pri každom spustení."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Prejsť na vyšší plán"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 za minútu namiesto $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /mesiac"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/mesiac"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minúty obnovované každý mesiac"
+   },
+   "real_simulation_usage": {
+      "message": "Použitie"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Spotrebovali ste $1 minút z $2 minút plánu $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Nemožno načítať vašu spotrebu."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Ako by ste ohodnotili toto rozšírenie?"
+   },
+   "review_note_feedback": {
+      "message": "Ďakujeme za vašu spätnú väzbu, neváhajte nám poslať správu, aby sme mohli toto rozšírenie vylepšiť."
+   },
+   "review_note_store": {
+      "message": "Ďakujeme za vašu spätnú väzbu, neváhajte pridať hodnotenie na stránke rozšírenia. Bol by som vám veľmi vďačný 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Prístup k kamere bol odmietnutý."
+   },
+   "screencast_camera_resize": {
+      "message": "Presuňte pre zmenu veľkosti"
+   },
+   "screencast_error": {
+      "message": "Pri nahrávaní došlo k chybe. {Kliknite sem} pre riešenie."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Vaša verzia Chrome je príliš stará pre túto funkciu. Aktualizujte Chrome na verziu vyššiu ako 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Zdieľajte aktuálne okno (a nie celú obrazovku), aby bolo nahrávanie správne orámované."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Dosiahli ste limit {n} videí za deň."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Prístup k mikrofónu bol odmietnutý."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Video nahrávky sú obmedzené na 5 minút v bezplatnej verzii."
+   },
+   "screencast_modale_converting": {
+      "message": "Konverzia… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Kompatibilné všade, ale nižšia kvalita (s priehľadnosťou, ak je možnosť aktivovaná)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Lepšia kompatibilita s PowerPoint, ale bez priehľadnosti"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Stiahnuť vo formáte WEBM (s priehľadnosťou, ak je možnosť aktivovaná)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Maximálna dĺžka GIF je 60 sekúnd. Nad tento limit by bol súbor príliš veľký."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Tip: pre rýchlejšiu konverziu do formátu MP4 vypnite možnosť „Priehľadné pozadie“ pred nahrávaním."
+   },
+   "screencast_modale_resolution": {
+      "message": "Rozlíšenie"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Vlastná (šírka v px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Pôvodná"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Toto video je príliš veľké na zdieľanie (maximálne 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Vytvorte odkaz na toto video pre klienta alebo váš tím"
+   },
+   "screencast_modale_share_login": {
+      "message": "Vytvorte odkaz na toto video pre klienta alebo váš tím. Stačí bezplatný účet Mobile FIRST."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Skráťte ju pomocou tlačidla Upraviť, aby ste ju mohli zdieľať."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Nahrávanie… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Použiť"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Zrušiť"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Orežte začiatok alebo koniec videa pred exportom"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Orezávanie… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Kvalita videa ovplyvňuje bitrate, fps a rozlíšenie nahrávania. Čím vyššia kvalita, tým väčší súbor."
+   },
+   "screencast_start_recording": {
+      "message": "Spustiť nahrávanie"
+   },
+   "screencast_tooltip_device": {
+      "message": "Záznam videa iba zo zariadenia"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Záznam videa z karty so zariadením"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Vytvoriť snímku"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Nakresliť šípku"
+   },
+   "screenshot_editor_blur": {
+      "message": "Rozmazať oblasť"
+   },
+   "screenshot_editor_bold": {
+      "message": "Tučné"
+   },
+   "screenshot_editor_clear": {
+      "message": "Vymazať všetko"
+   },
+   "screenshot_editor_close": {
+      "message": "Zatvoriť editor"
+   },
+   "screenshot_editor_color": {
+      "message": "Farba čiary"
+   },
+   "screenshot_editor_crop": {
+      "message": "Orezať"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Použiť"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Zrušiť orezanie"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Obnoviť rám"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Vlastná farba"
+   },
+   "screenshot_editor_delete": {
+      "message": "Odstrániť"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Duplikovať"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Nakresliť kruh"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Bez výplne"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Jemná výplň"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Plná výplň"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Veľkosť textu"
+   },
+   "screenshot_editor_hide": {
+      "message": "Skryť"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Zvýrazňovač"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Intenzita rozmazania"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Šípka"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Rozmazaná oblasť"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Elipsa"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Zvýraznenie"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Čiara"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Voľná kresba"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Obdĺžnik"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Bodka"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Text"
+   },
+   "screenshot_editor_layers": {
+      "message": "Vrstvy"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Zatiaľ žiadne vrstvy. Kreslite na obrázok, aby ste pridali."
+   },
+   "screenshot_editor_line": {
+      "message": "Nakresliť čiaru"
+   },
+   "screenshot_editor_lock": {
+      "message": "Zamknúť"
+   },
+   "screenshot_editor_pen": {
+      "message": "Voľné kreslenie"
+   },
+   "screenshot_editor_rect": {
+      "message": "Nakresliť obdĺžnik"
+   },
+   "screenshot_editor_redo": {
+      "message": "Obnoviť"
+   },
+   "screenshot_editor_select": {
+      "message": "Vybrať a presunúť"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Tieň"
+   },
+   "screenshot_editor_show": {
+      "message": "Zobraziť"
+   },
+   "screenshot_editor_size": {
+      "message": "Veľkosť"
+   },
+   "screenshot_editor_step": {
+      "message": "Číslovaná bodka"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Hrúbka čiary"
+   },
+   "screenshot_editor_text": {
+      "message": "Pridať text"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Text na pozadí"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Text s obrysom"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Jednoduchý text"
+   },
+   "screenshot_editor_undo": {
+      "message": "Zrušiť poslednú akciu"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Odomknúť"
+   },
+   "screenshot_menu_1": {
+      "message": "Snímka so zariadením"
+   },
+   "screenshot_menu_2": {
+      "message": "Snímka iba webu"
+   },
+   "screenshot_menu_3": {
+      "message": "Snímka celej stránky"
+   },
+   "screenshot_menu_4": {
+      "message": "Snímka celej karty"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Dosiahli ste limit {n} snímok za deň."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Zastaviť pred koncom stránky"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Poznámkovať"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Pridajte šípky, text a tvary pred exportom"
+   },
+   "screenshot_modale_copy": {
+      "message": "Kopírovať obrázok do schránky"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Kopírovať obrázok"
+   },
+   "screenshot_modale_download": {
+      "message": "Stiahnuť {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Stiahnuť vo formáte PNG (bez kompresie)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Stiahnuť vo formáte WEBP, kompatibilné takmer všade a optimalizovaná kompresia (odporúčané)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Upraviť snímku"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Upraviť"
+   },
+   "screenshot_modale_export": {
+      "message": "Exportovať"
+   },
+   "screenshot_modale_format": {
+      "message": "Formát"
+   },
+   "screenshot_modale_help": {
+      "message": "Ak chcete uložiť obrázok vo veľkom formáte, stačí naň kliknúť pravým tlačidlom myši a vybrať \"Kopírovať obrázok\" alebo \"Uložiť\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Otvoriť editor"
+   },
+   "screenshot_modale_share": {
+      "message": "Zdieľať"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Už máte účet?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Kopírovať odkaz"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Vytvoriť zdieľací odkaz"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 deň"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} dní"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Táto snímka je príliš veľká na zdieľanie (maximálne 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Prihláste sa do svojho účtu Mobile FIRST, aby ste mohli zdieľať svoje snímky."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Táto možnosť je vyhradená pre predplatiteľov PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Dosiahli ste limit 50 aktívnych odkazov vo verzii zdarma. Počkajte, kým odkaz vyprší, alebo prejdite na verziu PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Expirácia"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Tento odkaz vyprší {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Vytvorte odkaz na túto snímku pre klienta alebo váš tím"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Vytvorte odkaz na túto snímku pre klienta alebo váš tím. Stačí bezplatný účet Mobile FIRST."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Zobraziť moje zdieľané odkazy"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Nikdy"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Tento odkaz nikdy nevyprší."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Vytvoriť ďalší odkaz"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Chrániť heslom"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Heslo"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Odstrániť tento odkaz"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Viditeľné iba pre tím {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Viditeľné iba pre váš tím"
+   },
+   "screenshot_modale_title": {
+      "message": "Snímka obrazovky"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Snímka stiahnutá"
+   },
+   "screenshot_toast_open": {
+      "message": "Otvoriť"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Kontext"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Kvôli niektorým technickým obmedzeniam sa môže stať, že pri snímke obrazovky dostanete túto chybovú správu."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Riešenie"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "V tomto prípade stačí kliknúť pravým tlačidlom myši kdekoľvek na stránke, vybrať položku „Mobilný simulátor“ a potom „📷 Urobiť snímku obrazovky“"
+   },
+   "screenshot_workaround_title": {
+      "message": "Riešenie pre snímku obrazovky"
+   },
+   "see_less": {
+      "message": "Zobraziť menej"
+   },
+   "see_more": {
+      "message": "Zobraziť viac"
+   },
+   "select": {
+      "message": "Vybrať..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Zaregistrujte sa, aby ste odomkli verziu PRO, alebo sa prihláste, ak už máte účet."
+   },
+   "settings_account_cta_title": {
+      "message": "Prístup k vášmu účtu"
+   },
+   "settings_account_greeting": {
+      "message": "Dobrý deň $1,"
+   },
+   "settings_background_image": {
+      "message": "Obrázok na pozadí"
+   },
+   "settings_background_image_choose": {
+      "message": "Vybrať obrázok"
+   },
+   "settings_background_image_empty": {
+      "message": "Žiadny obrázok"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Obrázok sa nepodarilo načítať"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Tento obrázok je príliš veľký"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Tento súbor nie je obrázok"
+   },
+   "settings_background_image_layout": {
+      "message": "Rozloženie"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Vľavo dole"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Vpravo dole"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Na stred"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Prispôsobiť"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Vyplniť"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Dlaždice"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Roztiahnuť"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Vľavo hore"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Vpravo hore"
+   },
+   "settings_background_image_remove": {
+      "message": "Odstrániť"
+   },
+   "settings_background_image_replace": {
+      "message": "Nahradiť"
+   },
+   "settings_background_image_size": {
+      "message": "Veľkosť"
+   },
+   "settings_batterie_level": {
+      "message": "Úroveň batérie v hlavičke zariadenia (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Zakázať Service Workers v simulátore"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker môže poskytovať stránky zo svojej vyrovnávacej pamäte bez toho, aby prešli cez simulátor: stránka sa potom môže zobraziť v počítačovej verzii, v nesprávnom jazyku alebo sa nemusí zobraziť vôbec. Začiarknutie zrušte iba vtedy, ak vaša stránka potrebuje na fungovanie svoj Service Worker."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Pomôžte vývojárovi zlepšiť rozšírenie zdieľaním 100 % anonymných a neosobných údajov o používaní."
+   },
+   "settings_change_background": {
+      "message": "Zmeniť farbu pozadia"
+   },
+   "settings_change_cursor": {
+      "message": "Dotykové rolovanie a zobrazenie mobilného kurzora"
+   },
+   "settings_countdown": {
+      "message": "Odpočítavanie (sekundy)"
+   },
+   "settings_default_device": {
+      "message": "Predvolené zariadenie pri každej aktivácii"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Vybrať zariadenie"
+   },
+   "settings_device_default_url": {
+      "message": "Zmeniť URL zobrazenú v zariadení"
+   },
+   "settings_device_forced_time": {
+      "message": "Vynútiť zobrazený čas v zariadení"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Vrátiť sa k aktuálnemu času"
+   },
+   "settings_device_hide": {
+      "message": "Zobraziť rám zariadenia"
+   },
+   "settings_device_language": {
+      "message": "Jazyk zariadenia"
+   },
+   "settings_device_language_default": {
+      "message": "Jazyk prehliadača"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Nastavenia prispôsobenia zobrazenia nie sú aktívne počas relácie Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Stránka na celú obrazovku v zariadení"
+   },
+   "settings_h2_advanced": {
+      "message": "Rozšírené nastavenia"
+   },
+   "settings_h2_customization": {
+      "message": "Prispôsobenie"
+   },
+   "settings_h2_device": {
+      "message": "Zariadenie"
+   },
+   "settings_h2_display": {
+      "message": "Globálne zobrazenie"
+   },
+   "settings_h2_global": {
+      "message": "Všeobecné"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Režim viacerých okien"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Skryť rozhranie prehliadača zariadenia (adresný riadok, atď.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simulovať zobrazenie klávesnice pri písaní"
+   },
+   "settings_login_button": {
+      "message": "Prihlásiť sa"
+   },
+   "settings_microphone": {
+      "message": "Mikrofón"
+   },
+   "settings_nav_account": {
+      "message": "Účet"
+   },
+   "settings_nav_advanced": {
+      "message": "Rozšírené"
+   },
+   "settings_nav_appearance": {
+      "message": "Vzhľad"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Zariadenie"
+   },
+   "settings_nav_screencasts": {
+      "message": "Videozáznamy"
+   },
+   "settings_nav_screenshots": {
+      "message": "Snímky obrazovky"
+   },
+   "settings_network_name": {
+      "message": "Názov mobilnej siete"
+   },
+   "settings_network_name_disabled": {
+      "message": "Najprv vyberte zobrazenie „sieť + názov siete + batéria“ v ikonách stavového riadku."
+   },
+   "settings_os_display": {
+      "message": "Zobrazenie OS"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Zobrazuje stavový riadok OS a prehliadača (adresný riadok)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Skryje prehliadač, ale ponechá stavový riadok OS."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Skryje stavový riadok OS a prehliadač."
+   },
+   "settings_presenter_mode": {
+      "message": "Prezentačný režim (menu vpravo viditeľné iba pri prechode myšou)"
+   },
+   "settings_pro_account": {
+      "message": "Spravovať moje predplatné"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Vaše predplatné skončí dňa"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Obnovenie vášho predplatného zlyhalo. Aktualizujte svoje platobné údaje, aby ste si zachovali verziu PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Znova aktivovať moje predplatné"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Automaticky detegovať a zobraziť PWA ako mobilnú aplikáciu."
+   },
+   "settings_recording_click_animation": {
+      "message": "Zobraziť animáciu pri každom kliknutí počas nahrávania"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Zahrnúť zvuk stránky do videa"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Automaticky sťahovať snímky do počítača"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Predvolený formát"
+   },
+   "settings_scrollbar_show": {
+      "message": "Zobraziť natívny posuvník v zariadení"
+   },
+   "settings_shortcuts": {
+      "message": "Nastaviť klávesové skratky"
+   },
+   "settings_signup_button": {
+      "message": "Zaregistrovať sa"
+   },
+   "settings_status_bar": {
+      "message": "Ikony stavového riadku"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Režim lietadlo a batéria"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobilná sieť, 5G a batéria"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobilná sieť, Wi-Fi a batéria"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi a batéria"
+   },
+   "settings_subscribe": {
+      "message": "Odomknúť verziu PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "Predplatiť"
+   },
+   "settings_sync_events": {
+      "message": "Synchronizovať udalosti medzi oknami (kliknutie, posúvanie, atď.)"
+   },
+   "settings_theme": {
+      "message": "Téma"
+   },
+   "settings_theme_auto": {
+      "message": "Automatická"
+   },
+   "settings_theme_dark": {
+      "message": "Tmavá"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Keď je pozadie aktívne, motív sa automaticky prispôsobí jeho farbám."
+   },
+   "settings_theme_light": {
+      "message": "Svetlá"
+   },
+   "settings_title": {
+      "message": "Nastavenia"
+   },
+   "settings_transparent_background": {
+      "message": "Priehľadné pozadie"
+   },
+   "settings_transparent_background_info": {
+      "message": "Táto možnosť vyžaduje viac výpočtov a môže spôsobiť spomalenie zobrazenia v závislosti od vášho počítača (kompatibilné iba s formátmi WEBM a GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Kvalita videa"
+   },
+   "settings_video_quality_high": {
+      "message": "Vynikajúca"
+   },
+   "settings_video_quality_low": {
+      "message": "Stredná"
+   },
+   "settings_video_quality_medium": {
+      "message": "Dobrá"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Je tento mobilný simulátor pre teba užitočný?"
+   },
+   "sharing_h2": {
+      "message": "Tak ho zdieľaj so svojimi kolegami alebo priateľmi"
+   },
+   "sharing_review_1": {
+      "message": "A ak máš minútu na"
+   },
+   "sharing_review_2": {
+      "message": "pridanie recenzie"
+   },
+   "sharing_review_3": {
+      "message": "tak to je čerešnička na torte! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Pridať recenziu"
+   },
+   "sharing_txt": {
+      "message": "Simulátor na testovanie webu na mobiloch a tabletoch"
+   },
+   "shortcut_real_simulation": {
+      "message": "Spustiť / zastaviť simuláciu na skutočnom zariadení"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Toto je len obrázok. Použite svoju vlastnú klávesnicu."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 nepovoľuje zobrazenie svojich stránok v rámci inej stránky: stránka nemôže byť simulovaná na Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Toto je len obrázok. Na zmenu URL použite pole Chrome vyššie."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tablety"
+   },
+   "try_it": {
+      "message": "Vyskúšať teraz"
+   },
+   "update_4_14_5_description": {
+      "message": "Výrazné zlepšenie rozlíšenia a kvality snímok obrazovky."
+   },
+   "update_4_14_5_title": {
+      "message": "Ostrejšie snímky"
+   },
+   "update_4_15_0_description": {
+      "message": "Aktivácia dotykového posúvania na smartfónoch a tabletoch."
+   },
+   "update_4_15_0_title": {
+      "message": "Dotykové posúvanie"
+   },
+   "update_4_15_5_description": {
+      "message": "Celostránkové snímky na miestnych súboroch a opravy zobrazovacích jednotiek na iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Opravy"
+   },
+   "update_4_16_0_description": {
+      "message": "Teraz môžete pridať vlastné zariadenia so špecifickými rozmermi."
+   },
+   "update_4_16_0_title": {
+      "message": "Vlastné zariadenia"
+   },
+   "update_4_17_0_description": {
+      "message": "Porovnajte viacero zariadení vedľa seba súčasne. Kliknutia, posúvanie a klávesnica sú synchronizované."
+   },
+   "update_4_17_0_title": {
+      "message": "Porovnanie zariadení"
+   },
+   "update_4_19_0_description": {
+      "message": "3 modely Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 a Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 nových zariadení Android"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max a skladací iPhone Duo, v zložených a rozložených verziách."
+   },
+   "update_4_21_0_title": {
+      "message": "4 nové iPhony"
+   },
+   "update_4_22_0_description": {
+      "message": "Spustite svoj web na zariadení iOS alebo Android hostenom v cloude a ovládanom priamo z vášho tabu."
+   },
+   "update_4_22_0_title": {
+      "message": "Objavte Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Prispôsobte si pozadie simulátora vlastným obrázkom v nastaveniach."
+   },
+   "update_4_23_0_title": {
+      "message": "Obrázok na pozadí"
+   },
+   "update_4_24_0_description": {
+      "message": "Nové: Google Pixel 11 Pro a Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (zložený a rozložený), HP OmniBook 5 14\", monitor Dell E2222H 22\" a TV Samsung The Frame 65\".\n\nTeraz zadarmo: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 a S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 nové zariadenia a 8 zadarmo"
+   },
+   "update_4_25_0_description": {
+      "message": "Editor snímok obrazovky je teraz zdarma: poznámkujte svoje snímky so šípkami, textom a tvarmi pred exportom. Teraz môžete tiež zdieľať svoje snímky jedným kliknutím."
+   },
+   "update_4_25_0_title": {
+      "message": "Nový editor snímok a zdieľacie odkazy"
+   },
+   "update_4_26_0_description": {
+      "message": "Orežte svoje snímky obrazovky priamo v editore. Počítače majú teraz svoju vlastnú kategóriu a Macy zobrazujú panel Safari macOS 27.\n\nNové: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" a iPad A16 11\".\n\nTeraz zadarmo: Dell Latitude 3420 14\" a Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Orezávanie snímok a 9 nových zariadení"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 až 18 zobrazujú iOS 27 a 17 zariadení s Androidom zobrazuje Android 17, s ich novým stavovým riadkom. Všetky iPady teraz zobrazujú Safari panel iPadOS 27.\n\nVyberte ikony stavového riadku a názov mobilnej siete (5G, LTE, 4G…) v Nastavenia > Zariadenie > Prispôsobenie (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 a prispôsobenie stavového riadku"
+   },
+   "update_4_28_0_description": {
+      "message": "Nové vyhľadávacie pole a filtre podľa OS, značky, roku a veľkosti obrazovky v menu zariadení.\n\nKlávesnice iOS 27 sa prispôsobujú typu poľa (e-mail, číslo, URL…). Videozáznamy teraz zahŕňajú zvuk stránky.\n\nA pridané Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Filtre zariadení, klávesnice iOS 27 a nové zariadenie HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Vyberte jazyk simulovaného zariadenia: testovaná stránka ho prijme a rozhranie sa prepne zľava doprava pre arabčinu alebo hebrejčinu.\n\nPrepnite z portrétu na krajinu bez opätovného načítania stránky.\n\nNové zariadenia: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a a ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Jazyk zariadenia a okamžitá rotácia"
+   },
+   "update_4_30_0_description": {
+      "message": "Na iOS 26/27 je zobrazenie teraz nastavené podľa skutočného iPhonu: viewport, jednotky vh, safe-area a lišta Safari v dizajne Liquid Glass. PWA sa otvárajú ako na iPhone (black-translucent, fullscreen, minimal-ui).\n\nSvetlá alebo tmavá téma testovaných stránok teraz zodpovedá téme rozšírenia."
+   },
+   "update_4_30_0_title": {
+      "message": "Vernejší Safari na iOS 26/27 a ďalšie opravy"
+   },
+   "update_tag_feature": {
+      "message": "FUNKCIA"
+   },
+   "update_tag_fix": {
+      "message": "OPRAVA"
+   },
+   "update_tag_improvement": {
+      "message": "ZLEPŠENIE"
+   },
+   "update_tag_new": {
+      "message": "NOVÉ"
+   },
+   "windows_taskbar_search": {
+      "message": "Hľadať"
+   }
+}

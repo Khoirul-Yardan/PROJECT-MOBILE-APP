@@ -8,9 +8,9 @@ const TILES = [
   { icon: 'spark', title: 'Basis Pengetahuan (RAG)', subtitle: 'Lihat dan pilih rujukan Chat sesuai ruang kerja.', go: '/settings/rag' },
   { icon: 'lock', title: 'API &amp; Agent', subtitle: 'Kelola asisten yang terhubung.', go: '/settings/apikeys' },
   { icon: 'layers', title: 'Server MCP', subtitle: 'Hubungkan tool eksternal via Model Context Protocol.', go: '/settings/mcp' },
-  { icon: 'shield', title: 'VPN', subtitle: 'Kelola koneksi dan akses aman.', go: '/vpn' },
-  { icon: 'layers', title: 'Terminal', subtitle: 'Akses server lewat SSH setelah VPN tersambung.', go: '/terminal' },
+  { icon: 'shield', title: 'VPN &amp; SSH', subtitle: 'Hubungkan VPN atau buka terminal server dari satu tempat.', go: '/vpn' },
   { icon: 'document', title: 'Log Aktivitas', subtitle: 'Lihat aktivitas terbaru.', go: '/settings/activity' },
+  { icon: 'help', title: 'Panduan Beranda', subtitle: 'Putar ulang tur pemandu awal NAWALA.', go: '/home?tutorial=1' },
   { icon: 'users', title: 'Akun', subtitle: 'Informasi akun dan akses masuk.', go: '/settings/profile' },
 ];
 

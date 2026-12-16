@@ -1,0 +1,1105 @@
+
+PAGE 1
+Hasil Uji 3 Rekaman: STT, Praproses Audio,
+Fuzzy, dan LLM
+1. Ringkasan
+Yang diuji: apakah (a) praproses audio (mengurangi noise), (b) koreksi fuzzy, dan (c) koreksi LLM membuat teks
+hasil STT (mesin suara-ke-teks) lebih akurat, dan apakah dokumentasi pengkajian yang dibuat dari teks itu tetap
+lengkap. Data: 3 rekaman percakapan perawat-pasien: 16 (tenang), 17 (ada kipas/AC), 18 (jauh dan pelan).
+Skor akurasi teks (persen kata yang benar dibanding naskah; makin tinggi makin baik)
+Rekaman
+Tanpa koreksi
+Dengan koreksi fuzzy
+Dengan koreksi LLM (rata-rata 3
+panggilan)
+audio asli
+(pembanding)
+audio
+praproses
+audio
+asli
+audio
+praproses
+audio asli
+audio praproses
+16 (tenang)
+75,4%
+75,4%
+75,4%
+76,9%
+79,5%
+86,9%
+17 (kipas/AC)
+92,3%
+90,8%
+95,4%
+92,3%
+95,4%
+94,6%
+18 (jauh dan
+pelan)
+89,1%
+89,1%
+96,4%
+92,7%
+94,5%
+96,4%
+Semua warna dibandingkan dengan satu pembanding: STT dari audio asli tanpa koreksi. Hijau = lebih baik, merah = lebih buruk. 100% =
+sama persis dengan naskah. Koreksi fuzzy dan LLM bekerja pada teks STT dari audio yang bersangkutan (asli atau praproses).
+Intinya
+1. Praproses audio tidak menaikkan skor. Suara memang lebih bersih, tetapi skornya sama (rekaman 16 dan
+18) atau turun (rekaman 17: 92,3% menjadi 90,8%) karena sebagian kata membaik dan sebagian lain justru
+memburuk (Bagian 3).
+2. Fuzzy dan LLM sama-sama menaikkan skor tanpa merusak kata yang sudah benar (0 kata dirusak).
+Contoh rekaman 17: 92,3% menjadi 95,4% (fuzzy) dan 95,4% (LLM). Detail kata per kata ada di Bagian 5.
+3. Mana yang lebih baik tergantung rekaman: rekaman 16 (LLM lebih baik), rekaman 17 (sama), rekaman 18
+(fuzzy lebih baik). Fuzzy sangat cepat dan hasilnya selalu sama, tetapi sudah disetel dengan rekaman 17 dan
+18; LLM butuh beberapa detik dan hasilnya bisa sedikit berbeda tiap panggilan.
+4. Dokumentasi pengkajian tetap lengkap (hampir semua fakta penting muncul) dan dinilai tinggi oleh LLM-
+judge, walau teks STT belum sempurna (Bagian 6 dan 7).
+Batas: acuan hitung adalah naskah yang dibacakan (bukan transkrip dari audio) dan hanya 3 rekaman, jadi hasil bersifat awal (Bagian 8).
+PROYEK AKHIR D3 PENS PSDKU LAMONGAN · BOT BPJS
+Pengujian awal 3 rekaman (rancangan penuh PA v4: 30 rekaman, belum direkam). Laporan 10 November
+2026. Data fiktif.
+
+
+PAGE 2
+2. Cara Uji dan Teknologi yang Dipakai
+1. Rekaman
+percakapan perawat-pasien
+(3 rekaman)
+▶
+2. Dua versi audio
+audio asli
+audio praproses
+▶
+3. STT
+suara jadi teks
+(AssemblyAI)
+▶
+4. Teks mentah
+pembanding, tidak diubah
+4. Teks mentah
+(sama untuk kedua
+metode)
+▶
+5a. Fuzzy
+cocokkan kata dengan
+daftar istilah
+1 kali
+atau
+5b. LLM
+model bahasa
+memperbaiki salah dengar
+3 kali
+▶
+6. Hitung WER
+dibanding naskah acuan
+7. Dokumentasi
+dari teks mentah, fuzzy, dan LLM
+▶
+8. Format pengkajian
+13 bagian, mengikuti contoh formulir
+▶
+9. LLM-judge
+model lain menilai skor 1-5
+Komponen
+Teknologi
+Alasan
+Referensi (klik)
+Rekaman
+HP pengguna (AAC), diubah ffmpeg
+menjadi WAV 16 kHz mono
+Format standar masukan STT dan
+praproses.
+ffmpeg
+Naskah dan
+acuan
+Dialog fiktif buatan sendiri, disusun sesuai
+kategori SDKI, dibacakan saat rekaman
+Pembahasan jelas dan aman
+(tanpa data pasien nyata); naskah
+jadi acuan hitung WER.
+Dokumen PA v4 (lokal)
+Aplikasi dan
+uji
+Flutter 3.47 / Dart 3.13
+Uji memakai kode yang sama
+dengan aplikasi Bot BPJS.
+Flutter · Dart
+STT
+AssemblyAI, bahasa Indonesia, 2
+pembicara
+Sudah dipakai Bot BPJS; satu
+layanan dijaga tetap.
+Bahasa · Pemisah pembicara
+Praproses
+audio
+Kode Dart sendiri: filter 80 Hz, pengurang
+noise (spectral gating), penyama volume
+−18 dBFS
+Mengurangi noise tanpa aplikasi
+tambahan; efeknya diukur, bukan
+diasumsikan.
+Spectral gating · Risiko de-
+noising pada ASR
+Fuzzy
+Kode Dart sendiri, fuzzy_v3, ambang 0.82,
+104 istilah
+Aturan tetap: cepat dan hasil
+selalu sama.
+Jarak Levenshtein
+LLM
+Google Gemini: gemini-3.5-flash-lite
+(koreksi dan dokumentasi)
+Dipanggil 3 kali per kondisi;
+diulang otomatis bila server sibuk.
+Daftar model · API · LLM
+memperbaiki ASR
+LLM-judge
+Google Gemini: gemini-3-flash-preview
+dan gemini-3.5-flash
+Model berbeda dari pembuat agar
+tidak menilai karyanya sendiri.
+LLM-as-a-Judge
+Hitung WER
+dan laporan
+Dart + Python 3.10 (hitung ulang),
+matplotlib, PDF via Edge
+Dua penghitung terpisah harus
+cocok; laporan otomatis dari arsip.
+WER · matplotlib · Python
+Kesesuaian dengan rancangan PA v4
+Hal
+Status
+Metode koreksi (tanpa koreksi, fuzzy, LLM 3 kali) dan isi wajib naskah (angka, penyangkalan, koreksi diri)
+Sesuai
+STT AssemblyAI bahasa Indonesia, 2 pembicara
+Sesuai
+Ukuran: WER, kata benar↔salah, penyangkalan/angka, peran pembicara, konsistensi LLM, waktu
+Sesuai
+3 kondisi rekaman (tenang, kipas/AC, jauh-pelan): 1 rekaman tiap kondisi, kondisi tidak diukur
+Sebagian
+Kelompok dan topik: hanya remaja dan batuk
+Sebagian
+
+
+PAGE 3
+Hal
+Status
+Acuan hitung: naskah buatan sendiri (sesuai SDKI) yang dibacakan; belum ada transkrip dari audio oleh dua
+orang
+Sebagian
+30 rekaman + 6 latihan, uji Wilcoxon, fuzzy dibekukan dari rekaman latihan
+Belum
+3. Hasil STT: Audio Asli dan Audio Praproses
+Skor = persen kata benar (makin tinggi makin baik). Warna skor praproses: hijau = lebih baik dari audio asli,
+merah = lebih buruk. Di kolom kata: tulisan STT yang salah = tulisan seharusnya yang benar (menurut naskah).
+Rekaman
+Skor
+audio
+asli
+Skor
+audio
+praproses
+Membaik (+): tadinya salah,
+kini benar
+Memburuk (−): tadinya benar,
+kini salah
+Hasil
+16 (tenang)
+75,4%
+75,4%
+7 kata
+dada = ada
+miri = tidak
+tetap = agak
+katan = dan
+dengar = tenggorokan
+yang = (tidak ada di naskah)
+di = (tidak ada di naskah)
+7 kata
+teman = mas
+di = kos
+ubat = obat
+ubat = obat
+sempal = sempat
+susah = sesak
+susah = sesak
+Skor sama: jumlah kata
+yang membaik (7) sama
+dengan yang memburuk
+(7).
+17
+(kipas/AC)
+92,3%
+90,8%
+2 kata
+osman = asma
+geluhan = keluhan
+4 kata
+nilai = riwayat
+ngerokok = merokok
+ngerokok = merokok
+rokok = merokok
+Skor turun: 4 kata
+memburuk, hanya 2
+membaik.
+18 (jauh
+dan pelan)
+89,1%
+89,1%
+1 kata
+meropok = merokok
+1 kata
+fab = vape
+Skor sama: jumlah kata
+yang membaik (1) sama
+dengan yang memburuk
+(1).
+Apa yang dilakukan praproses?
+Praproses mengurangi noise latar (suara kipas, dengung) dan menjernihkan suara bicara. Satuannya dBFS = ukuran
+kerasnya suara digital (0 paling keras, makin negatif makin pelan). Dua diagram di bawah memakai aturan yang
+sama: batang hijau = sesudah praproses, makin tinggi makin baik. Kiri: seberapa sepi latar. Kanan: kejernihan
+suara bicara dibanding noise (SNR).
+
+
+PAGE 4
+Rekaman
+Seberapa sepi latar
+Kejernihan suara bicara (SNR)
+16 (tenang)
+33,9 menjadi 35,6 dB (sepi +1,7 dB)
+14,4 menjadi 17,2 dB (jernih +2,8 dB)
+17 (kipas/AC)
+30,9 menjadi 39,1 dB (sepi +8,2 dB)
+13,7 menjadi 20,3 dB (jernih +6,6 dB)
+18 (jauh dan pelan)
+33,2 menjadi 38,0 dB (sepi +4,8 dB)
+15,2 menjadi 19,5 dB (jernih +4,3 dB)
+Contoh membaca: noise rekaman 16 semula −33,9 dBFS menjadi −35,6 dBFS, artinya latar menjadi 1,7 dB lebih sepi (angka sepi = nilai
+dBFS tanpa tanda minus).
+Hasilnya: noise berkurang dan suara lebih jernih di ketiga rekaman (paling besar di rekaman 17, kipas/AC), tetapi
+skor STT tidak ikut naik. Kemungkinan penyebab: pengurang noise ikut menipiskan bunyi huruf-huruf halus
+sehingga sebagian kata justru salah dengar, sementara kata lain membaik (dugaan, belum diuji terpisah). Audio
+hasil praproses ada di audio/hasil-praproses/ (asli dan praproses, 2 berkas per rekaman).
+4. Kenapa Belum 100%?
+Merah = tulisan STT yang salah, hijau = tulisan seharusnya.
+Rekaman 16, tenang (75%): STT banyak salah dengar bunyi mirip, misal batu = batuk dan miri = nyeri.
+Rekaman ini dari WhatsApp (terkompres) dengan alat rekam berbeda; praproses tidak bisa memperbaiki bunyi
+yang sudah rusak.
+Rekaman 17, kipas/AC (92%): sebagian besar bukan salah dengar sungguhan, hanya ejaan sehari-hari (gatel =
+gatal, nafas = napas) dan ucapan pemeran di luar naskah ("oke terima kasih"). Salah dengar nyata: osman =
+asma. Praproses noise belum menolong: "keluhan" dan "asma" membaik, tetapi "merokok" dan "riwayat" jadi
+salah.
+Rekaman 18, jauh dan pelan (89%): naskahnya hanya 55 kata, jadi 1 kata salah = 1,8%. Dua kesalahan hanya
+angka (3 = tiga ×2); sisanya salah dengar (hp = vape).
+5. Perbandingan Fuzzy dengan LLM
+Skor = persen kata benar (makin tinggi makin baik). Warna: hijau = lebih baik dari "tanpa koreksi", merah = lebih
+buruk. LLM dipanggil 3 kali pada teks yang sama; ketiga hasilnya ditampilkan karena jawaban LLM bisa berbeda tiap
+panggilan.
+Rekaman
+Audio
+Tanpa
+koreksi
+Fuzzy
+LLM panggilan
+1
+LLM panggilan
+2
+LLM panggilan
+3
+LLM rata-
+rata
+16 (tenang)
+Audio asli
+75,4%
+75,4%
+79,2%
+80,8%
+78,5%
+79,5%
+Audio
+praproses
+75,4%
+76,9%
+86,9%
+86,9%
+86,9%
+86,9%
+17 (kipas/AC)
+Audio asli
+92,3%
+95,4%
+95,4%
+95,4%
+95,4%
+95,4%
+Audio
+praproses
+90,8%
+92,3%
+95,4%
+94,6%
+93,8%
+94,6%
+18 (jauh dan
+pelan)
+Audio asli
+89,1%
+96,4%
+94,5%
+94,5%
+94,5%
+94,5%
+Audio
+praproses
+89,1%
+92,7%
+96,4%
+96,4%
+96,4%
+96,4%
+
+
+PAGE 5
+Skor akurasi (makin tinggi makin baik). Batang LLM = rata-rata 3 panggilan.
+Kata per kata: siapa yang berhasil membetulkan? (audio asli)
+Tiap tabel mendaftar kata yang salah di STT. Tulisan hijau = sudah dibetulkan menjadi kata yang benar. Tulisan
+merah = masih salah (itulah yang tertulis). Tabel hanya menampilkan kata yang berhasil dibetulkan minimal satu
+metode; sisa kata yang tidak terbetulkan dihitung di baris bawah dan diberi contoh di bawah tabel.
+16 (tenang): STT salah menulis 32 kata (itu yang membuat skor tidak 100%)
+Kata yang benar (naskah)
+Ditulis
+STT
+Fuzzy
+LLM panggilan
+1
+LLM panggilan
+2
+LLM panggilan
+3
+riwayat
+banyak
+banyak
+banyak
+riwayat
+banyak
+ada
+atau
+atau
+atau
+ada
+atau
+batuk
+batu
+batu
+batuk
+batuk
+batu
+nyeri
+miri
+miri
+nyeri
+nyeri
+nyeri
+nyeri
+miri
+miri
+nyeri
+nyeri
+nyeri
+batuk
+batu
+batu
+batuk
+batuk
+batuk
+batuk
+batu
+batu
+batuk
+batuk
+batuk
+Kata yang berhasil dibetulkan (dari 32 kata
+salah)
+0 kata
+5 kata
+7 kata
+4 kata
+Kata yang masih salah
+32 kata
+27 kata
+25 kata
+28 kata
+Kata benar yang dirusak koreksi
+0 kata
+0 kata
+0 kata
+0 kata
+Contoh dari 25 kata yang tidak terbetulkan oleh fuzzy maupun LLM (tulisan STT, lalu yang seharusnya):
+tahu  seharusnya  mas
+saya  seharusnya  tahu
+yang  seharusnya  saya
+teman  seharusnya  sekamar
+suka  seharusnya  sudah
+bersuhu  seharusnya  suhu
+… dan 19 kata lainnya.
+17 (kipas/AC): STT salah menulis 10 kata (itu yang membuat skor tidak 100%)
+Kata yang benar (naskah)
+Ditulis
+STT
+Fuzzy
+LLM panggilan
+1
+LLM panggilan
+2
+LLM panggilan
+3
+asma
+osman
+asma
+asma
+asma
+asma
+napas
+nafas
+napas
+napas
+napas
+napas
+
+
+PAGE 6
+Kata yang benar (naskah)
+Ditulis
+STT
+Fuzzy
+LLM panggilan
+1
+LLM panggilan
+2
+LLM panggilan
+3
+gatal
+gatel
+gatal
+gatal
+gatal
+gatal
+keluhan
+geluhan
+keluhan
+keluhan
+keluhan
+keluhan
+Kata yang berhasil dibetulkan (dari 10 kata
+salah)
+4 kata
+4 kata
+4 kata
+4 kata
+Kata yang masih salah
+6 kata
+6 kata
+6 kata
+6 kata
+Kata benar yang dirusak koreksi
+0 kata
+0 kata
+0 kata
+0 kata
+Contoh dari 6 kata yang tidak terbetulkan oleh fuzzy maupun LLM (tulisan STT, lalu yang seharusnya):
+(tidak tertulis)  seharusnya  ada
+oke  seharusnya  (dihapus: tidak ada di naskah)
+terima  seharusnya  (dihapus: tidak ada di naskah)
+kasih  seharusnya  (dihapus: tidak ada di naskah)
+ada  seharusnya  (dihapus: tidak ada di naskah)
+demam  seharusnya  (dihapus: tidak ada di naskah)
+18 (jauh dan pelan): STT salah menulis 6 kata (itu yang membuat skor tidak 100%)
+Kata yang benar (naskah)
+Ditulis STT
+Fuzzy
+LLM panggilan
+1
+LLM panggilan
+2
+LLM panggilan
+3
+vape
+hp
+vape
+hp
+hp
+hp
+merokok
+meropok
+merokok
+merokok
+merokok
+merokok
+dahaknya
+tahaknya
+dahaknya
+dahaknya
+dahaknya
+dahaknya
+keluhannya
+beruannya
+keluhannya
+keluhannya
+keluhannya
+keluhannya
+Kata yang berhasil dibetulkan (dari 6 kata
+salah)
+4 kata
+3 kata
+3 kata
+3 kata
+Kata yang masih salah
+2 kata
+3 kata
+3 kata
+3 kata
+Kata benar yang dirusak koreksi
+0 kata
+0 kata
+0 kata
+0 kata
+Contoh dari 2 kata yang tidak terbetulkan oleh fuzzy maupun LLM (tulisan STT, lalu yang seharusnya):
+3  seharusnya  tiga
+3  seharusnya  tiga
+Pola yang tidak terjangkau: salah dengar bunyi mirip yang tidak ada di daftar istilah fuzzy, kata hilang atau tambahan, dan penulisan angka
+("3" untuk "tiga").
+Perbandingan lain: kecepatan, kestabilan, dan keamanan
+Yang dibandingkan
+Fuzzy
+LLM
+Kecepatan (tambahan waktu di luar
+STT)
+hampir seketika (1 sampai 22
+milidetik)
+4 sampai 17 detik per panggilan (tergantung
+server Google)
+Kestabilan (diulang berkali-kali)
+selalu sama persis (aturan tetap)
+sama persis di 4 dari 6 kondisi; sisanya sedikit
+berbeda (paling besar 3,1 dari tiap 100 kata)
+Merusak kata yang sudah benar
+0 kata
+0 kata
+Merusak kata penyangkalan ("tidak",
+"belum")
+tidak ada
+tidak ada
+
+
+PAGE 7
+Penyangkalan penting karena bila "tidak sesak" berubah menjadi "sesak", maknanya terbalik. (Satu kata penyangkalan di rekaman 16
+sudah salah sejak STT: "tidak, sesak"; itu bukan akibat koreksi.) Peran pembicara (siapa perawat, siapa pasien) terbaca benar pada semua
+ucapan di ketiga rekaman, baik audio asli maupun praproses.
+Catatan: fuzzy disetel memakai rekaman 17 dan 18, jadi bagusnya di sana belum tentu berlaku di rekaman baru. Pada
+rekaman 16 (tenang) fuzzy tidak mengubah apa pun, sedangkan LLM menaikkan skor dari 75,4% menjadi 79,5%. Waktu
+LLM bergantung pada kondisi server Google.
+6. Hasil Dokumentasi Format Pengkajian Perawat
+Dari tiap teks (tanpa koreksi, hasil fuzzy, hasil LLM) sistem menyusun dokumentasi mengikuti formulir Format
+Asuhan Keperawatan. Label di kanan menunjukkan siapa yang mengisi: Dari percakapan dirangkum dari ucapan;
+Belum dibahas tidak muncul di percakapan; Diisi perawat sengaja tidak diisi sistem (pemeriksaan, diagnosa; sistem
+tidak membuat diagnosis).
+Contoh: rekaman 17, ada suara kipas/AC di latar
+Skenario: remaja dengan keluhan batuk, naskah Dialog 1, audio asli (tanpa praproses). Dokumentasi di bawah dibuat dari teks yang sudah
+dikoreksi LLM.
+A. IDENTITAS
+Identitas pasien dan
+penanggung jawab
+________________
+Diisi perawat
+B. RIWAYAT KESEHATAN
+Keluhan utama
+Batuk-batuk.
+Dari percakapan
+Riwayat penyakit sekarang
+Onset: dari lima hari lalu, eh, enam hari. Perjalanan: batuk makin parah kalau
+malam, tenggorokan rasanya gatal dan agak perih, capek kalau batuknya lama.
+Faktor yang memperberat/meringankan: malam hari membuat batuk makin parah.
+Gejala penyerta: disebutkan ada demam (kemarin sore sempat meriang, hari ini
+kayaknya sudah tidak); disangkal ada dahak, tidak sesak napas, nyeri dada juga
+tidak.
+Dari percakapan
+Riwayat penyakit dahulu
+Asma tidak ada; alergi kurang tahu.
+Dari percakapan
+Riwayat penyakit keluarga
+dan lingkungan
+Teman sekamar merokok di kamar.
+Dari percakapan
+C. POLA KEBIASAAN SEHARI-HARI
+Personal hygiene (kebersihan
+diri)
+Belum dibahas dalam percakapan
+Belum dibahas
+Aktivitas
+Belum dibahas dalam percakapan
+Belum dibahas
+Nutrisi dan metabolisme
+Belum dibahas dalam percakapan
+Belum dibahas
+Eliminasi (BAB/BAK)
+Belum dibahas dalam percakapan
+Belum dibahas
+Istirahat dan tidur
+Belum dibahas dalam percakapan
+Belum dibahas
+Merokok / alkohol
+Pasien sendiri tidak merokok.
+Dari percakapan
+D. PEMERIKSAAN FISIK
+Keadaan umum, tekanan
+darah, nadi, pernapasan,
+suhu, kesadaran
+________________
+Diisi perawat
+
+
+PAGE 8
+Pemeriksaan kepala sampai
+kaki
+________________
+Diisi perawat
+E. TERAPI OBAT
+Obat yang sudah digunakan
+(menurut pasien)
+Baru minum obat batuk sirup dua kali (kemarin, hari ini belum minum obat apa-
+apa).
+Dari percakapan
+Terapi obat dari dokter
+________________
+Diisi perawat
+F. CATATAN PERCAKAPAN
+Pernyataan pasien (data
+subjektif)
+- Saya batuk-batuk dari lima hari lalu. Eh, enam hari.
+- Mas, kalau malam makin parah.
+- Kering, mas. Tidak ada dahak.
+- Tapi tenggorokan rasanya gatal dan agak perih.
+- Tidak sesak, mas.
+- Nyeri dada juga tidak.
+- Cuma capek kalau batuknya lama.
+- Ada demam. Kemarin sore sempat meriang, tapi saya belum ukur suhu.
+- Hari ini kayaknya sudah tidak.
+- Baru minum obat, batuk sirup dua kali.
+- Kemarin hari ini belum minum obat apa-apa.
+- Ada, Mas. Teman sekamar saya merokok di kamar.
+- Kalau saya sendiri tidak merokok.
+- Kalau asma tidak ada alergi, saya kurang tahu, Mas.
+Dari percakapan
+Hal yang belum ditanyakan
+Belum ditanyakan: Nutrisi / metabolisme, Eliminasi, Aktivitas, Istirahat / tidur,
+Kebersihan diri
+Catatan sistem
+G. DIAGNOSA KEPERAWATAN DAN RENCANA
+Diagnosa, tujuan, intervensi
+________________
+Diisi perawat
+Kelengkapan fakta penting
+Naskah memuat fakta penting (misal "enam hari", "tidak sesak", "belum minum obat hari ini"). Persen di bawah =
+fakta yang muncul di dokumentasi; makin tinggi makin baik (hijau = semua muncul, oranye = ada yang tidak
+muncul). Pencocokan kata kunci otomatis, perkiraan saja.
+Rekaman
+Audio
+Dari teks
+tanpa koreksi
+Dari hasil
+fuzzy
+Dari hasil
+LLM
+Fakta yang tidak muncul (hasil LLM)
+16 (tenang)
+Audio asli
+77%
+85%
+85%
+Tenggorokan gatal / perih, Suhu belum diukur
+Audio
+praproses
+85%
+92%
+92%
+Teman sekamar merokok di kamar
+17 (kipas/AC)
+Audio asli
+100%
+100%
+100%
+semua muncul
+Audio
+praproses
+100%
+100%
+100%
+semua muncul
+18 (jauh dan
+pelan)
+Audio asli
+100%
+100%
+100%
+semua muncul
+Audio
+praproses
+100%
+100%
+100%
+semua muncul
+Kenapa rekaman 16 lebih rendah: teks STT-nya banyak salah dengar, sehingga kata kunci tidak terbaca (misal
+"gatal" ditulis "saya", "sekamar" ditulis "semalaman"). Koreksi fuzzy dan LLM menaikkan persennya karena sebagian
+kata kembali benar. Di rekaman 17 dan 18 teks STT cukup jelas sehingga semua fakta muncul. Kekurangan lain:
+
+
+PAGE 9
+"perokok di sekitar pasien" kadang ditaruh di riwayat keluarga. Semua isi wajib diperiksa perawat; verifikasi dokter
+di luar aplikasi.
+7. Penilaian LLM-judge
+Apa ini: model AI lain (gemini-3-flash-preview dan gemini-3.5-flash, berbeda dari pembuat gemini-3.5-flash-
+lite) membaca naskah dan hasil yang dinilai, lalu memberi skor 1 (sangat buruk) sampai 5 (sangat baik) untuk
+beberapa aspek. Angka di tabel = rata-rata skor semua aspek pada satu hasil. Makin tinggi makin baik. Warna:
+4,5 ke atas, 3,5 sampai 4,4, di bawah 3,5. Dua model dipakai karena kuota harian satu model habis; rubriknya sama.
+Yang dinilai
+Aspek yang diberi skor 1-5
+Teks setelah koreksi
+kesesuaian isi · tidak ada isi tambahan · angka dan penyangkalan terjaga · perbaikan istilah tepat
+Dokumentasi lima kolom
+kesesuaian isi · kelengkapan · konsistensi fakta · tidak ada diagnosis/saran
+Format pengkajian
+kesesuaian isi · kelengkapan bagian · konsistensi fakta · tidak ada diagnosis/saran · kepatuhan format
+Contoh membaca: teks hasil koreksi LLM pada rekaman 16 (audio asli) mendapat skor kesesuaian isi 2, tidak ada isi
+tambahan 2, angka dan penyangkalan terjaga 2, perbaikan istilah tepat 2; rata-rata = 2,0. Alasan penilai: "Lagi
+dengar rekan saya kata, tetep terus (isi tambahan/halusinasi)". Skor rendah karena teks STT-nya memang banyak
+salah, bukan karena penilai keliru menghitung.
+Intinya: rata-rata semua rekaman
+Yang dinilai
+Bersumber dari teks tanpa koreksi
+Bersumber dari hasil fuzzy
+Bersumber dari hasil LLM
+Teks setelah koreksi
+(tidak dinilai)
+3,4
+3,6
+Dokumentasi lima kolom
+4,8
+4,9
+5,0
+Format pengkajian
+4,7
+4,6
+4,7
+Dokumentasi dan pengkajian bernilai tinggi (rata-rata 4,6 sampai 5,0 dari 5), apa pun sumber teksnya. Artinya
+isi dokumentasi sesuai percakapan, dan memperbaiki teks dengan fuzzy atau LLM tidak mengubah mutu
+dokumentasi secara berarti.
+Teks setelah koreksi bernilai rendah hanya pada rekaman 16 (2,0 sampai 3,5) karena teks STT-nya memang
+banyak salah; pada rekaman 17 dan 18 nilainya 3,2 sampai 5,0. Penilai juga menandai kalimat yang maknanya
+sudah berubah sejak STT, mis. "tidak sesak" tertulis "tidak, sesak".
+Penilai adalah AI dan hanya membandingkan dengan naskah: skor pelengkap WER, bukan hasil utama.
+Rincian per rekaman
+Rekaman
+Audio
+Teks setelah
+koreksi
+Dokumentasi lima kolom
+Format pengkajian
+fuzzy
+LLM
+dari teks tanpa
+koreksi
+dari
+fuzzy
+dari
+LLM
+dari teks tanpa
+koreksi
+dari
+fuzzy
+dari
+LLM
+16 (tenang)
+Audio asli
+2,0
+2,0
+4,8
+4,8
+4,8
+4,8
+4,4
+4,2
+Audio
+praproses
+2,5
+3,5
+4,5
+4,8
+5,0
+4,2
+3,8
+4,4
+17 (kipas/AC)
+Audio asli
+3,5
+3,2
+5,0
+5,0
+5,0
+4,4
+5,0
+4,8
+Audio
+praproses
+3,5
+4,2
+5,0
+5,0
+5,0
+4,8
+4,8
+5,0
+
+
+PAGE 10
+Rekaman
+Audio
+Teks setelah
+koreksi
+Dokumentasi lima kolom
+Format pengkajian
+fuzzy
+LLM
+dari teks tanpa
+koreksi
+dari
+fuzzy
+dari
+LLM
+dari teks tanpa
+koreksi
+dari
+fuzzy
+dari
+LLM
+18 (jauh dan
+pelan)
+Audio asli
+5,0
+3,8
+5,0
+5,0
+5,0
+5,0
+5,0
+5,0
+Audio
+praproses
+3,8
+5,0
+4,5
+5,0
+5,0
+4,8
+4,8
+5,0
+8. Kesimpulan dan Batasan
+1. STT baik pada rekaman jelas (89% sampai 92%), rendah pada rekaman bermutu buruk (75%).
+2. Praproses audio belum terbukti membantu: audio lebih bersih, tetapi kata yang salah hanya berganti.
+3. Fuzzy dan LLM sama-sama menaikkan skor tanpa merusak kata benar. Fuzzy lebih cepat dan stabil; LLM lebih
+unggul pada rekaman yang banyak salah dengar dan pada audio praproses.
+4. Dokumentasi berformat pengkajian tetap berguna selama diperiksa perawat.
+Batasan
+Acuan hitung = naskah buatan sendiri (disusun sesuai SDKI) yang dibacakan saat rekaman. Kelemahannya:
+bila pemeran mengucapkan sedikit berbeda dari naskah (misal menambah "oke terima kasih"), selisih itu
+terhitung sebagai kesalahan STT. Rancangan v4 meminta transkrip dari audio oleh dua orang; itu belum dibuat.
+Hanya 3 rekaman (remaja, topik batuk): hasil bersifat awal. Dokumentasi dibuat satu kali per teks (LLM bisa
+berbeda tiap panggilan).
+Fuzzy disetel pada rekaman 17 dan 18. Rekaman 16 berasal dari WhatsApp dan alat rekam berbeda. Kondisi
+rekaman tidak diukur.
+Uji awal banyak gagal karena kesalahan aplikasi membaca jawaban Gemini (diperbaiki, K-021); laporan memakai
+uji setelah perbaikan. Satu pengkajian yang tetap gagal 3 kali (gangguan server) dibuat ulang terpisah dan
+ditandai di arsip.
+Langkah berikut: transkrip dari audio oleh dua orang sebagai pembanding naskah; 6 rekaman latihan untuk
+menyetel fuzzy; lengkapi 30 rekaman (dewasa dan topik lain). Cara mengulang: README-LANGKAH.md. 30 hitungan
+WER diperiksa ulang dan cocok.
+
+
+PAGE 11
+Lampiran. Dokumentasi Rekaman 16 dan 18
+Hasil dokumentasi untuk dua rekaman lainnya, dengan format yang sama seperti contoh rekaman 17 di Bagian 6.
+Dipisah di lampiran supaya isi utama laporan tidak terlalu panjang.
+Rekaman 16, ruangan tenang
+Skenario: remaja dengan keluhan batuk, naskah Dialog 1, audio asli. Dokumentasi dibuat dari teks yang sudah dikoreksi LLM.
+A. IDENTITAS
+Identitas pasien dan
+penanggung jawab
+________________
+Diisi perawat
+B. RIWAYAT KESEHATAN
+Keluhan utama
+Batuk-batuk
+Dari percakapan
+Riwayat penyakit sekarang
+Onset: 5 hari lalu, eh 6 hari. Perjalanan: kalau malam makin parah. Faktor yang
+memperberat/meringankan: tidak disebutkan. Gejala penyerta: batuk kering, tidak
+berdahak (disebut); sesak napas (disangkal); nyeri dada, cuma capek kalau batunya
+lama (disebut); demam atau meriang: kemarin sore sempat meriang, tapi belum
+bersuhu, hari ini kayaknya sudah tidak (disebut).
+Dari percakapan
+Riwayat penyakit dahulu
+Asma: tidak ada. Alergi: kurang tahu.
+Dari percakapan
+Riwayat penyakit keluarga
+dan lingkungan
+Ada teman-teman pasien yang merokok di kamar.
+Dari percakapan
+C. POLA KEBIASAAN SEHARI-HARI
+Personal hygiene (kebersihan
+diri)
+Belum dibahas dalam percakapan
+Belum dibahas
+Aktivitas
+Belum dibahas dalam percakapan
+Belum dibahas
+Nutrisi dan metabolisme
+Belum dibahas dalam percakapan
+Belum dibahas
+Eliminasi (BAB/BAK)
+Belum dibahas dalam percakapan
+Belum dibahas
+Istirahat dan tidur
+Belum dibahas dalam percakapan
+Belum dibahas
+Merokok / alkohol
+Pasien sendiri tidak merokok.
+Dari percakapan
+D. PEMERIKSAAN FISIK
+Keadaan umum, tekanan
+darah, nadi, pernapasan,
+suhu, kesadaran
+________________
+Diisi perawat
+Pemeriksaan kepala sampai
+kaki
+________________
+Diisi perawat
+E. TERAPI OBAT
+Obat yang sudah digunakan
+(menurut pasien)
+Baru minum obat batuk sirup dua kali kemarin. Hari ini belum minum obat apa-apa.
+Dari percakapan
+Terapi obat dari dokter
+________________
+Diisi perawat
+F. CATATAN PERCAKAPAN
+
+
+PAGE 12
+Pernyataan pasien (data
+subjektif)
+- saya batuk-batuk dari 5 hari lalu, eh 6 hari mas, kalau malam makin parah
+- Kering mas, tidak berdahak
+- Tidak, sesak mas
+- Nyeri dada juga nyeri dada, cuma capek kalau batunya lama
+- Kemarin sore sempat meriang, tapi saya belum bersuhu, hari ini kayaknya sudah
+tidak
+- Baru minum obat batuk sirup dua kali kemarin
+- Hari ini belum minum obat apa-apa
+- Ada mas teman-teman saya yang merokok di kamar
+- Kalau saya sendiri tidak merokok
+- Kalau asma tidak ada, alergi yang kurang saya tahu
+Dari percakapan
+Hal yang belum ditanyakan
+Belum ditanyakan: Nutrisi / metabolisme, Eliminasi, Aktivitas, Istirahat / tidur,
+Kebersihan diri
+Catatan sistem
+G. DIAGNOSA KEPERAWATAN DAN RENCANA
+Diagnosa, tujuan, intervensi
+________________
+Diisi perawat
+Rekaman 18, jauh dan pelan (mikrofon sekitar 1 meter, pasien bicara pelan)
+Skenario: remaja dengan keluhan batuk, naskah Dialog 2, audio asli. Dokumentasi dibuat dari teks yang sudah dikoreksi LLM.
+A. IDENTITAS
+Identitas pasien dan
+penanggung jawab
+________________
+Diisi perawat
+B. RIWAYAT KESEHATAN
+Keluhan utama
+Batuk
+Dari percakapan
+Riwayat penyakit sekarang
+Batuk sudah 3 hari, disertai dahak berwarna kuning. Demam tidak ada, agak sesak
+jika habis naik tangga. Belum minum obat, baru minum air hangat sama madu.
+Dari percakapan
+Riwayat penyakit dahulu
+Belum dibahas dalam percakapan
+Belum dibahas
+Riwayat penyakit keluarga
+dan lingkungan
+Belum dibahas dalam percakapan
+Belum dibahas
+C. POLA KEBIASAAN SEHARI-HARI
+Personal hygiene (kebersihan
+diri)
+Belum dibahas dalam percakapan
+Belum dibahas
+Aktivitas
+Agak sesak kalau habis naik tangga (sebelumnya disebut lari, kemudian dikoreksi
+menjadi naik tangga).
+Dari percakapan
+Nutrisi dan metabolisme
+Belum dibahas dalam percakapan
+Belum dibahas
+Eliminasi (BAB/BAK)
+Belum dibahas dalam percakapan
+Belum dibahas
+Istirahat dan tidur
+Belum dibahas dalam percakapan
+Belum dibahas
+Merokok / alkohol
+Vape, kadang-kadang, tetapi 3 hari ini berhenti dulu.
+Dari percakapan
+D. PEMERIKSAAN FISIK
+Keadaan umum, tekanan
+darah, nadi, pernapasan,
+suhu, kesadaran
+________________
+Diisi perawat
+Pemeriksaan kepala sampai
+kaki
+________________
+Diisi perawat
+E. TERAPI OBAT
+
+
+PAGE 13
+Obat yang sudah digunakan
+(menurut pasien)
+Belum minum obat, baru minum air hangat sama madu.
+Dari percakapan
+Terapi obat dari dokter
+________________
+Diisi perawat
+F. CATATAN PERCAKAPAN
+Pernyataan pasien (data
+subjektif)
+- Batuk mas, sudah 3 hari
+- Ada dahaknya, warnanya kuning
+- Demam tidak, tapi agak sesak kalau habis lari
+- Eh, naik tangga maksudnya
+- Belum mas, baru minum air hangat sama madu
+- Vape mas, kadang-kadang
+- Tapi 3 hari ini berhenti dulu
+Dari percakapan
+Hal yang belum ditanyakan
+Belum ditanyakan: Riwayat penyakit dahulu, Riwayat penyakit keluarga dan
+lingkungan, Nutrisi / metabolisme, Eliminasi, Istirahat / tidur, Kebersihan diri
+Catatan sistem
+G. DIAGNOSA KEPERAWATAN DAN RENCANA
+Diagnosa, tujuan, intervensi
+________________
+Diisi perawat

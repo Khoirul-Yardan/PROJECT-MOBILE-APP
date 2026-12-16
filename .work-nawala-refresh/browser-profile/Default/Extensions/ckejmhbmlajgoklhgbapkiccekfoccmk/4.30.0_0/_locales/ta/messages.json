@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> ஆண்ட்ராய்டு போன்கள்"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> ஆப்பிள் போன்கள்"
+   },
+   "button_feedback": {
+      "message": "ஒரு மதிப்பீட்டைச் சேர்க்கவும்"
+   },
+   "button_message": {
+      "message": "எங்களுக்கு ஒரு செய்தியை அனுப்பவும்"
+   },
+   "close": {
+      "message": "மூடு"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> கணினிகள்"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "சாதனத்தின் பெயர்"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, etc."
+   },
+   "contact_title": {
+      "message": "நீங்கள் தேடும் சாதனம் பட்டியலில் இல்லை? எங்களுக்கு தெரிவிக்கவும்!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "இந்த தாவலில் மொபைல் காட்சியை செயல்படுத்தவும்"
+   },
+   "copied": {
+      "message": "நகலெடுக்கப்பட்டது"
+   },
+   "custom_device_add": {
+      "message": "தனிப்பயன் சாதனத்தைச் சேர்க்கவும்"
+   },
+   "custom_device_dpr": {
+      "message": "சாதன பிக்சல் விகிதம்"
+   },
+   "custom_device_error_name": {
+      "message": "சாதனத்தின் பெயர் தேவை."
+   },
+   "custom_device_error_os": {
+      "message": "இயங்கு தளம் தேவை."
+   },
+   "custom_device_error_ua": {
+      "message": "பயனர் முகவர் தேவை."
+   },
+   "custom_device_error_viewport": {
+      "message": "வியூப்போர்ட் அகலம் மற்றும் உயரம் 10 மற்றும் 4096 இடையே இருக்க வேண்டும்."
+   },
+   "custom_device_height": {
+      "message": "வியூப்போர்ட் உயரம் (px)"
+   },
+   "custom_device_less": {
+      "message": "குறைந்த அமைப்புகள்"
+   },
+   "custom_device_more": {
+      "message": "மேலும் அமைப்புகள்"
+   },
+   "custom_device_name": {
+      "message": "சாதனத்தின் பெயர்"
+   },
+   "custom_device_network": {
+      "message": "பிணையம்"
+   },
+   "custom_device_os_name": {
+      "message": "இயங்கு தளம்"
+   },
+   "custom_device_os_version": {
+      "message": "OS பதிப்பு"
+   },
+   "custom_device_submit": {
+      "message": "சேர்க்கவும்"
+   },
+   "custom_device_title": {
+      "message": "தனிப்பயன் சாதனத்தைச் சேர்க்கவும்"
+   },
+   "custom_device_ua": {
+      "message": "பயனர் முகவர் சரம்"
+   },
+   "custom_device_ua_custom": {
+      "message": "தனிப்பயன் பயனர் முகவர்"
+   },
+   "custom_device_ua_preset": {
+      "message": "பயனர் முகவர்"
+   },
+   "custom_device_width": {
+      "message": "வியூப்போர்ட் அகலம் (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "சாதனத்தின் காட்சி ஏற்ற முடியவில்லை. இது விளம்பரத் தடுப்பி அல்லது உங்கள் நிறுவனத்தின் பாதுகாப்பு கொள்கையால் ஏற்படலாம். சிமுலேட்டர் முழுமையாக பயன்படுத்தக்கூடியதாகவே இருக்கும், மொக்கப் மட்டும் காட்டப்படாது."
+   },
+   "device_mockup_blocked_title": {
+      "message": "சாதனத்தின் மொக்கப் கிடைக்கவில்லை"
+   },
+   "device_variant_folded": {
+      "message": "மடிக்கப்பட்டது"
+   },
+   "device_variant_unfolded": {
+      "message": "விரிக்கப்பட்டது"
+   },
+   "dimensions": {
+      "message": "அளவுகள்"
+   },
+   "error": {
+      "message": "பிழை"
+   },
+   "error_contact": {
+      "message": "{பிரச்சனை தொடர்ந்தால் எங்களை தொடர்பு கொள்ளவும்}."
+   },
+   "extDescription": {
+      "message": "போன் சிமுலேட்டர் - 100 க்கும் மேற்பட்ட சாதனங்களில் உங்கள் தளங்களை சோதிக்க மற்றும் முன்னோட்டம் பார்க்க இலவச Chrome நீட்டிப்பு"
+   },
+   "extName": {
+      "message": "மொபைல் போன் சிமுலேட்டர் - பதிலளிக்கக்கூடிய தளத்தை சோதிக்கவும்"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "பதில் அளிக்க வேண்டாம்"
+   },
+   "feedback_company_type": {
+      "message": "உங்கள் நிறுவனத்தின் வகை என்ன?"
+   },
+   "feedback_company_type_agency": {
+      "message": "சிறிய நிறுவனம் (10-49 ஊழியர்கள்)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "சுய தொழிலாளர்"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "மிகப் பெரிய நிறுவனம் / குழு (5000+ ஊழியர்கள்)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "மைக்ரோ-நிறுவனம் (1-9 ஊழியர்கள்)"
+   },
+   "feedback_company_type_pme": {
+      "message": "பெரிய நிறுவனம் (250-4999 ஊழியர்கள்)"
+   },
+   "feedback_company_type_startup": {
+      "message": "நடுத்தர நிறுவனம் (50-249 ஊழியர்கள்)"
+   },
+   "feedback_error_required": {
+      "message": "அனைத்து புலங்களும் காலியாக உள்ளன 🤔"
+   },
+   "feedback_frequency": {
+      "message": "இந்த நீட்சியை நீங்கள் எவ்வளவு அடிக்கடி பயன்படுத்துகிறீர்கள்?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "விருப்பம்"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "வாரத்திற்கு பல முறை"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "தினசரி"
+   },
+   "feedback_frequency_rare": {
+      "message": "அரிதாக"
+   },
+   "feedback_improvements": {
+      "message": "நீங்கள் எந்த மேம்பாடுகளை விரும்புகிறீர்கள்?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "ஒரு யோசனை, ஒரு தடுமாற்றம், ஒரு குறைவு..."
+   },
+   "feedback_profession": {
+      "message": "உங்கள் தொழில்நுட்ப துறை என்ன?"
+   },
+   "feedback_profession_designer": {
+      "message": "டிசைன்"
+   },
+   "feedback_profession_developer": {
+      "message": "டெவலப்மெண்ட்"
+   },
+   "feedback_profession_marketing": {
+      "message": "மார்க்கெட்டிங்"
+   },
+   "feedback_profession_other": {
+      "message": "மற்றவை"
+   },
+   "feedback_profession_product": {
+      "message": "தயாரிப்பு மேலாண்மை"
+   },
+   "feedback_profession_qa": {
+      "message": "சோதனை / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "விற்பனை"
+   },
+   "feedback_submit": {
+      "message": "அனுப்பு"
+   },
+   "feedback_submitted": {
+      "message": "உங்கள் கருத்துக்கு மிகுந்த நன்றி 🤗"
+   },
+   "feedback_title": {
+      "message": "Mobile FIRST ஐ உங்களுக்கு மேலும் பயனுள்ளதாக மாற்ற எங்களுக்கு உதவுங்கள் 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "என் தளத்தை சோதிக்க, வாடிக்கையாளர் டெமோக்களை செய்ய..."
+   },
+   "feedback_use_cases": {
+      "message": "நீங்கள் Mobile FIRST ஐ ஏன் பயன்படுத்துகிறீர்கள்?"
+   },
+   "get_pro": {
+      "message": "PRO பதிப்பைப் பெறுங்கள்"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "சமீபத்திய புதுப்பிப்புகள்"
+   },
+   "link": {
+      "message": "இணைப்பு"
+   },
+   "logout_modale_button": {
+      "message": "உள்நுழையவும்"
+   },
+   "logout_modale_message": {
+      "message": "இந்த சாதனம் உங்கள் அனுமதிக்கப்பட்ட டெர்மினல்களில் enää இல்லை. நீங்கள் இந்த அணுகலை கைமுறையாக நீக்கியிருந்தால், புதிய உள்நுழைவு தேவை."
+   },
+   "logout_modale_message2": {
+      "message": "பாதுகாப்பு கருதிய, நீங்கள் உங்கள் கணக்கிலிருந்து தானாகவே வெளியேற்றப்பட்டுள்ளீர்கள். ஆனால் கீழே உள்ள பொத்தானை கிளிக் செய்வதன் மூலம் நீங்கள் மீண்டும் உள்நுழையலாம்."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ உங்கள் சந்தாவை பகிர விரும்புகிறீர்களா? பிறவர்களை அனுமதிக்க, உங்கள் கணக்கின் \"பயனர்கள்\" பிரிவில் அவர்களைச் சேர்க்கவும்."
+   },
+   "logout_modale_title": {
+      "message": "இந்த சாதனத்தில் நீங்கள் தானாகவே வெளியேறிவிட்டீர்கள்"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "தாவலில் காணப்படும் சாதனங்கள்"
+   },
+   "menu_add_window": {
+      "message": "சாளரம் சேர்"
+   },
+   "menu_change_device": {
+      "message": "சாதனத்தை மாற்றவும் அல்லது ஒப்பிடவும்"
+   },
+   "menu_close_alone": {
+      "message": "சிமுலேட்டரை முடக்கு"
+   },
+   "menu_close_window": {
+      "message": "இந்த சாளரத்தை மூடு"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> நீங்கள் தேடும் சாதனம் பட்டியலில் இல்லை? எங்களுக்கு தெரிவிக்கவும்!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;எனது தனிப்பயன் சாதனங்கள்"
+   },
+   "menu_custom_devices_banner": {
+      "message": "உங்கள் சொந்த தனிப்பயன் சாதனங்களைச் சேர்க்கவும்!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "ஒப்பீட்டு முறையை முடக்கு"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "ஒப்பீட்டு முறையை இயக்கவும்"
+   },
+   "menu_extensions": {
+      "message": "எங்கள் பிற Chrome நீட்சிகளை கண்டறியவும்"
+   },
+   "menu_faq_all": {
+      "message": "அனைத்து அடிக்கடி கேட்கப்படும் கேள்விகளைப் பார்க்கவும்"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "என் தளம் சிமுலேட்டரில் காண்பிக்கப்படுவதை எப்படி கண்டறிவது?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "தனியுரிமை உலாவலில் சிமுலேட்டரை எப்படி செயல்படுத்துவது?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "ஒரு சாதனத்தின் சாளரத்தில் படத்தை எவ்வாறு ஒருங்கிணைப்பது?"
+   },
+   "menu_faq_scroll": {
+      "message": "சிமுலேட்டரில் ஸ்க்ரோல் செய்ய முடியவில்லை"
+   },
+   "menu_faq_shortcut": {
+      "message": "விசைப்பலகை குறுக்குவழிகளை எப்படி அமைப்பது?"
+   },
+   "menu_faq_subscription": {
+      "message": "என் சந்தா ஏன் வேலை செய்யவில்லை?"
+   },
+   "menu_faq_title": {
+      "message": "அடிக்கடி கேட்கப்படும் கேள்விகள்"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> பிடித்தவை"
+   },
+   "menu_filter_brand": {
+      "message": "பிராண்ட்"
+   },
+   "menu_filter_clear": {
+      "message": "அழி"
+   },
+   "menu_filter_no_result": {
+      "message": "இந்த வடிகட்டிகளுக்கு ஏற்ற சாதனங்கள் எதுவும் இல்லை."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "மீட்டமை"
+   },
+   "menu_filter_screen": {
+      "message": "திரை"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "கணினி"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "மொபைல்"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "டேப்லெட்"
+   },
+   "menu_filter_selected": {
+      "message": "$1 தேர்ந்தெடுக்கப்பட்டது"
+   },
+   "menu_filter_year": {
+      "message": "ஆண்டு"
+   },
+   "menu_info_device": {
+      "message": "இந்த சாதனத்தின் அம்சங்கள் மற்றும் mockup"
+   },
+   "menu_info_device_features": {
+      "message": "அம்சங்கள் (வியூப்போர்ட் தீர்மானம், முதலியன)"
+   },
+   "menu_info_device_mockup": {
+      "message": "PNG தெளிவான மாக்அப் இலவசம்"
+   },
+   "menu_real_simulation_off": {
+      "message": "உள்ளூர் சிமுலேஷனுக்கு திரும்பவும்"
+   },
+   "menu_real_simulation_on": {
+      "message": "உண்மையான சாதனத்தில் தொடங்கவும்"
+   },
+   "menu_report": {
+      "message": "பிழையை அறிவிக்கவும்"
+   },
+   "menu_rotate": {
+      "message": "திசையை மாற்று"
+   },
+   "menu_screencast": {
+      "message": "திரை வீடியோவை பதிவு செய்யவும்"
+   },
+   "menu_screenshot": {
+      "message": "திரைபிடிப்பை எடுக்கவும்"
+   },
+   "menu_search_placeholder": {
+      "message": "பெயர், தீர்மானம், OS…"
+   },
+   "menu_search_title": {
+      "message": "தேடு"
+   },
+   "menu_send_improvement": {
+      "message": "மேம்படுத்தல் முன்மொழியவும்"
+   },
+   "menu_send_message": {
+      "message": "உதவி மையம்"
+   },
+   "menu_settings": {
+      "message": "அமைப்பு"
+   },
+   "menu_share": {
+      "message": "ஒரு சகோதரர், நண்பர்,... உடன் பகிரவும்"
+   },
+   "menu_vote_feature": {
+      "message": "நீங்கள் விரும்பும் அம்சங்களுக்கு வாக்களிக்கவும்"
+   },
+   "menu_zoom": {
+      "message": "சாதனத்தில் பூட்டவும்"
+   },
+   "modale_bug_contact": {
+      "message": "உங்களுக்கு பிழை அல்லது மேம்பாட்டு யோசனை உள்ளதா? {எங்களைத் தொடர்பு கொள்ளுங்கள்}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "மேலும் அமைப்புகள்"
+   },
+   "new_comparison_feature_h1": {
+      "message": "பல சாதனங்களை ஒப்பிடும் புதிய அம்சத்தை இப்போது கண்டறியுங்கள்!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "ஒரே சாளரத்தில் பல சாதனங்களின் ஒரே நேரத்தில் காட்சியை ஒப்பிடுங்கள். ஸ்க்ரோல், கிளிக்குகள், விசைப்பலகை ஒத்திசைக்கப்பட்டுள்ளன."
+   },
+   "new_video_feature_h1": {
+      "message": "புதிய வீடியோ பிடிப்பு அம்சத்தை இப்போது கண்டறியவும்!"
+   },
+   "new_video_feature_h2": {
+      "message": "மேலும் சிறந்த தரத்தில் பதிவு செய்யவும், புதிய விருப்பங்களுடன் மற்றும் தெளிவான பின்புலத்துடன்"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>புதுப்பிப்பு v4.14.5\u003C/strong>திரைபிடிப்புகளின் \u003Cstrong>தீர்மானம் மற்றும் தரம்\u003C/strong> இல் குறிப்பிடத்தக்க அதிகரிப்பு \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>புதுப்பிப்பு v4.15.0\u003C/strong>ஸ்மார்ட்போன்கள் மற்றும் டேப்லெட்களுக்கான \u003Cstrong>டச் ஸ்க்ரோல்\u003C/strong> செயல்படுத்தப்பட்டது \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>புதுப்பிப்பு v4.15.0\u003C/strong>ஸ்மார்ட்போன்கள் மற்றும் டேப்லெட்களுக்கான \u003Cstrong>தொட்டு ஸ்க்ரோல்\u003C/strong> செயல்படுத்தப்பட்டது."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>புதுப்பிப்பு v4.15.5\u003C/strong>\u003Cul>\u003Cli>\u003Cstrong>உள்ளூர் கோப்புகள்\u003C/strong> மீது முழு பக்க ஸ்கிரீன்ஷாட் திருத்தம்.\u003C/li>\u003Cli>\u003Cstrong>iOS&nbsp;26\u003C/strong> மீது vh, dhv, lvh, svh அலகுகளின் திருத்தம்.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>புதுப்பிப்பு v4.16.0\u003C/strong>தனிப்பயன் சாதனங்களை உருவாக்கும் திறன் சேர்க்கப்பட்டது \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>புதுப்பிப்பு v4.17.0\u003C/strong>ஒரே நேரத்தில் பல சாதனங்களை ஒப்பிடும் வசதி சேர்க்கப்பட்டது! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Mobile FIRST இல் வரவேற்கிறோம் 👋\u003C/strong>உங்கள் தளங்களை சோதிக்க மற்றும் எளிதாக காண்பிக்க, ஒரு கிளிக்கில் போன்கள், டேப்லெட்கள் மற்றும் கணினிகளை சிமுலேட் செய்யவும்.\u003Cbr>\u003Cbr>\u003Cstrong>மெனு வலது பக்கம் உள்ளது ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "விருப்பத்தேர்வு"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "நிறுவவும்"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "இந்த நீட்சி உங்கள் திரையில் எந்த நிறத்தையும் பிடிக்க அனுமதிக்கிறது."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "நிற தேர்வாளர்"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "ஒரு வலைப்பக்கத்தின் எந்த உரையிலும் பயன்படுத்தப்படும் எழுத்துருவை ஒரு கிளிக்கில் கண்டறியவும்."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "எழுத்துரு கண்டுபிடிப்பாளர்"
+   },
+   "other_extensions_h1": {
+      "message": "எங்கள் புதிய இலவச நீட்சிகளை கண்டறியவும்"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> சிறப்பு"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "விருப்பத்தை செயல்படுத்தவும்"
+   },
+   "popup_activate_local_files_info": {
+      "message": "இந்த சிமுலேட்டர் உள்ளூர் கோப்புகளில் (file:///) இயல்பாக செயல்படுத்த முடியாது, ஆனால் நீங்கள் Chrome அமைப்புகளில் விருப்பத்தை கையேடு மூலம் செயல்படுத்தலாம்."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "இந்த ஒத்திசைவு கருவி இயல்பாக உள்ளூர் கோப்புகளில் (file:///) இயக்கப்பட முடியாது, ஆனால் நீங்கள் Firefox இல் நீட்சியின் அமைப்புகளில் உள்ளூர் கோப்புகளுக்கான அணுகலை அனுமதிக்கலாம்."
+   },
+   "popup_site_incompatible": {
+      "message": "இந்த பக்கத்தில் சிமுலேட்டரை செயல்படுத்த முடியாது. வேறு ஒரு தாவலில் முயற்சிக்கவும் அல்லது ஒரு தளத்தில் உலாவி மீண்டும் முயற்சிக்கவும்."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "அனைத்து வீடியோ அமைப்புகள்"
+   },
+   "pro_modale_avantage_2": {
+      "message": "பல சாதனங்களை ஒப்பிடுதல்"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "வருடாந்திரமாக கட்டணம் வசூலிக்கப்படுகிறது"
+   },
+   "pro_modale_button": {
+      "message": "நான் சந்தா செய்கிறேன்"
+   },
+   "pro_modale_from": {
+      "message": "இருந்து"
+   },
+   "pro_modale_h1": {
+      "message": "PRO ஆகுங்கள்"
+   },
+   "pro_modale_h1_ads": {
+      "message": "விளம்பரங்களை அகற்றவும்"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "உங்கள் வீடியோ பிடிப்புகளை GIF மற்றும் MP4 வடிவங்களுக்கு மாற்றவும்"
+   },
+   "pro_modale_h1_devices": {
+      "message": "அனைத்து சாதனங்களையும் சிமுலேட் செய்யவும்"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "உங்கள் பிடிப்புகளைத் திருத்தவும்"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "ஒரே நேரத்தில் இரண்டு அல்லது அதற்கு மேற்பட்ட சாதனங்களை ஒப்பிடுங்கள்"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "உங்கள் தளத்தை ஒரு உண்மையான சாதனத்தில், மேகத்திலிருந்து சோதிக்கவும்"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "அனைத்து வீடியோ பதிவு அமைப்புகளைத் திறக்கவும்"
+   },
+   "pro_modale_h1_settings": {
+      "message": "அனைத்து அமைப்புகளைத் திறக்கவும்"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "வரம்பற்ற வீடியோக்களை பதிவு செய்யவும்"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "வரம்பற்ற திரைபிடிப்புகளை எடுக்கவும்"
+   },
+   "pro_modale_h2": {
+      "message": "PRO ஆகி, இந்த நீட்சியின் மேம்பாட்டிற்கு செயலில் பங்களிக்கவும், அதன் டெவலப்பரை ஆதரிக்கவும்."
+   },
+   "pro_modale_link_1": {
+      "message": "அல்லது"
+   },
+   "pro_modale_link_2": {
+      "message": "நான் உள்நுழைகிறேன்"
+   },
+   "pro_modale_link_3": {
+      "message": "என் சந்தா கணக்கில்"
+   },
+   "pro_modale_recurring_month": {
+      "message": "மாதம்"
+   },
+   "pro_modale_savings": {
+      "message": "சேமிக்கவும்"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "வருடாந்திர"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "மாதாந்திர"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "உங்கள் 7 நாட்கள் இலவச சோதனைக்குப் பிறகு"
+   },
+   "pro_modale_trial_button": {
+      "message": "என் 7 நாட்கள் இலவச சோதனையைத் தொடங்கவும்"
+   },
+   "pro_modale_trial_h1": {
+      "message": "PRO பதிப்பை 7 நாட்கள் இலவசமாக முயற்சிக்கவும்"
+   },
+   "pro_modale_trial_note": {
+      "message": "இன்று எதையும் செலுத்த வேண்டாம் · எந்தவிதப் பிணைப்பும் இல்லை, எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்"
+   },
+   "pro_modale_trial_then": {
+      "message": "பிறகு"
+   },
+   "pro_modale_trial_today": {
+      "message": "இன்று"
+   },
+   "real_simulation_baseline": {
+      "message": "சிமுலேட்டரில் வடிவமைக்கவும், Live device இல் இறுதிசெய்க"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "ஒரு அட்டையைச் சேர்க்கவும்"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "கட்டண சரிபார்ப்பு வெற்றியளிக்கவில்லை. எந்த தொகையும் பிடிக்கப்படவில்லை."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "ரத்து செய்"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "கட்டணம் ரத்து செய்யப்பட்டது. எந்த தொகையும் பிடிக்கப்படவில்லை."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "வங்கி அட்டை"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "மாற்று"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "மூடு"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "உங்கள் கணக்கின் நாணயத்தில் நிமிடங்களை வாங்க முடியாது. எங்களை தொடர்பு கொள்ளவும்."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "உங்கள் வங்கி கட்டணத்தை நிராகரித்தது. எந்த தொகையும் பிடிக்கப்படவில்லை."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "PayPal மூலம் கட்டணம் நிராகரிக்கப்பட்டது. எந்த தொகையும் பிடிக்கப்படவில்லை."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "கட்டணம் செய்ய முடியவில்லை. ஒரு கணம் கழித்து மீண்டும் முயற்சிக்கவும்."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "ஒரு கட்டணம் ஏற்கனவே சரிபார்ப்பில் உள்ளது. அதை முடிக்கவும் அல்லது சில நிமிடங்கள் காத்திருக்கவும்."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "விலைப்பட்டியலைப் பார்க்கவும்"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "ஒவ்வொரு கொள்முதலுக்கும் ஒரு விலைப்பட்டியல் வெளியிடப்படுகிறது."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "உங்கள் கணக்கில் எந்தவொரு கடன் அட்டையும் பதிவு செய்யப்படவில்லை."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "நிமிடங்களை வாங்குவது செயலில் உள்ள சந்தாக்களுக்கு மட்டுமே."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "$1 செலுத்தவும்"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "PayPal மூலம் $1 செலுத்தவும்"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "கொடுப்பனவு முறை"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "உங்கள் கட்டணம் செயலாக்கத்தில் உள்ளது: அதன் உறுதிப்படுத்தலுக்குப் பிறகு நிமிடங்கள் சேர்க்கப்படும்."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "மீண்டும் முயற்சிக்கவும்"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "உங்கள் வங்கி புதிய தாவலில் கட்டணத்தை சரிபார்க்கக் கோரலாம்."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "துணைத் தொகை (வரி தவிர்த்து)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 நிமிடங்கள் உங்கள் கணக்கில் சேர்க்கப்பட்டுள்ளன."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "வரி ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "உங்கள் கணக்கின் நிமிடங்களை அதன் நிர்வாகி நிர்வகிக்கிறார். அவற்றை மீண்டும் நிரப்ப அவரை தொடர்பு கொள்ளவும்:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "உங்கள் கணக்கின் நிமிடங்களை அதன் நிர்வாகி நிர்வகிக்கிறார். அவற்றை மீண்டும் நிரப்ப அவரை தொடர்பு கொள்ளவும்."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "$1 நிமிடங்களை வாங்கவும்"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "மொத்தம் (வரி உட்பட)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "நிமிடத்திற்கு $1"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "என் கட்டண அட்டை மாற்று"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "சந்தா இல்லாமல், $1 மாதங்களுக்கு செல்லுபடியாகும்"
+   },
+   "real_simulation_contact": {
+      "message": "தொடர்பு"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "மேலும் நிமிடங்களைப் பெற உங்கள் குழு நிர்வாகியை தொடர்பு கொள்ளவும்."
+   },
+   "real_simulation_contact_us": {
+      "message": "எங்களை தொடர்பு கொள்ளவும்"
+   },
+   "real_simulation_continue_tests": {
+      "message": "உங்கள் சோதனைகளைத் தொடரவும்"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Live Device உடன் இணக்கமானது"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "இந்த சாதனம் உண்மையான சிமுலேஷனில் கிடைக்கவில்லை."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "உட்பொருத்தமான சாதனங்களைப் பார்க்கவும்"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "சிமுலேட்டரின் $1 சாதனங்கள் உண்மையான சிமுலேஷனில் தொடங்கப்படலாம். மற்றவை உள்ளூர் சிமுலேஷனில் கிடைக்கின்றன."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "உட்பொருத்தமான சாதனங்கள்"
+   },
+   "real_simulation_disabled": {
+      "message": "உண்மையான சாதன சிமுலேஷன் தற்காலிகமாக முடக்கப்பட்டுள்ளது. அதை விரைவில் மீண்டும் செயல்படுத்த நாங்கள் பணிபுரிகிறோம், தயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்."
+   },
+   "real_simulation_error": {
+      "message": "உண்மையான சாதனம் அணுக முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."
+   },
+   "real_simulation_geolocation": {
+      "message": "இருப்பிடம்"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "$1 செயலற்றதின் பின் உண்மையான சாதன அமர்வு நிறுத்தப்பட்டது."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "செயலற்றதின் பின் தானாக நிறுத்தம்"
+   },
+   "real_simulation_language": {
+      "message": "மொழி"
+   },
+   "real_simulation_learn_more": {
+      "message": "மேலும் அறிய"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "உங்கள் பழைய கட்டண திட்டம் உண்மையான சாதன சிமுலேஷனை சேர்க்கவில்லை. இந்த அம்சத்தை அனுபவிக்க, எங்கள் புதிய திட்டங்களில் ஒன்றுக்கு மாற்றவும்."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "புதிய திட்டங்களுக்கு மாற்றவும்"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "என் சந்தாவை மேம்படுத்தவும்"
+   },
+   "real_simulation_local_help": {
+      "message": "சுரங்கத்தை எப்படி உருவாக்குவது?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "உள்ளூர் முகவரியை அல்ல, பொது முகவரியை உள்ளிடவும்."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "இந்த தளம் உள்ளூர் சேவையகத்தில் இயங்குகிறது: தொடங்கும்போது, நீங்கள் அதை இணையத்தில் ஒரு சுரங்கம் (cloudflared, ngrok…) மூலம் வெளிப்படுத்த அழைக்கப்படுவீர்கள்."
+   },
+   "real_simulation_local_start": {
+      "message": "இந்த சுரங்கத்தின் மூலம் தொடங்கவும்"
+   },
+   "real_simulation_local_text": {
+      "message": "கீழே உள்ள கட்டளையைப் பயன்படுத்தி ஒரு சுரங்கத்துடன் அதை வெளிப்படுத்தவும், பின்னர் பெறப்பட்ட பொது முகவரியை ஒட்டவும்."
+   },
+   "real_simulation_local_title": {
+      "message": "இந்த தளம் உள்ளூர் சேவையகத்தில் இயங்குகிறது, உண்மையான சாதனம் அதை அணுக முடியாது."
+   },
+   "real_simulation_local_url": {
+      "message": "உண்மையான சிமுலேஷன் ஒரு http(s) இணையப் பக்கத்தை தேவைப்படுகிறது. இது உள்ளூர் கோப்புகளில் செயல்படாது."
+   },
+   "real_simulation_location_apply": {
+      "message": "இடத்தைப் பயன்படுத்தவும்"
+   },
+   "real_simulation_location_cancel": {
+      "message": "ரத்து செய்"
+   },
+   "real_simulation_location_change": {
+      "message": "GPS இடத்தை மாற்றவும்"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "இணைக்கோற்றங்களுக்கு செல்லவும்"
+   },
+   "real_simulation_location_custom": {
+      "message": "தனிப்பயன் இடம்"
+   },
+   "real_simulation_location_default": {
+      "message": "பாரிஸ்"
+   },
+   "real_simulation_location_hint": {
+      "message": "முள் கிளிக் செய்யவும் அல்லது இழுக்கவும்"
+   },
+   "real_simulation_location_latitude": {
+      "message": "அக."
+   },
+   "real_simulation_location_longitude": {
+      "message": "நீ."
+   },
+   "real_simulation_location_no_result": {
+      "message": "எந்த இடமும் கிடைக்கவில்லை."
+   },
+   "real_simulation_location_recenter": {
+      "message": "புள்ளியில் மறு மையமாக்கவும்"
+   },
+   "real_simulation_location_recents": {
+      "message": "சமீபத்தியவை"
+   },
+   "real_simulation_location_resolving": {
+      "message": "இடத்தை அடையாளம் காண்கிறது…"
+   },
+   "real_simulation_location_results": {
+      "message": "முடிவுகள்"
+   },
+   "real_simulation_location_search": {
+      "message": "முகவரி, நகரம் அல்லது இணைக்கோற்றங்கள்"
+   },
+   "real_simulation_location_search_error": {
+      "message": "தேடல் தற்போது கிடைக்கவில்லை. நீங்கள் வரைபடத்தில் முள் வைக்கலாம்."
+   },
+   "real_simulation_location_selected": {
+      "message": "தேர்ந்தெடுக்கப்பட்ட புள்ளி"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS இடம்"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "பெரிதாக்கு"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "சிறிதாக்கு"
+   },
+   "real_simulation_login_required": {
+      "message": "உங்கள் தளத்தை உண்மையான சாதனத்தில் தொடங்க Mobile FIRST கணக்கில் உள்நுழைக."
+   },
+   "real_simulation_max_duration": {
+      "message": "உண்மையான சாதன அமர்வு அதிகபட்ச காலத்தை அடைந்தது. உங்கள் சோதனைகளை தொடர புதிய ஒன்றைத் தொடங்கவும்."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "மாதத்திற்கு 10 நிமிடங்கள் Live Device"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "Starter இல் இருந்து சேர்க்கப்பட்டுள்ளது"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ அனைத்து PRO அம்சங்கள்"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(சாதனங்கள், அமைப்புகள்,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "பட்டியலைப் பார்க்கவும்"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "சமீபத்திய iPhone களிலிருந்து மிகவும் பரவலாக உள்ள Android களுக்கு."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 சாதனங்கள் சில வினாடிகளில் தயாராக உள்ளன."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "இயற்கை படிவ புலங்கள், அமைப்பு விசைப்பலகை மற்றும் தனிப்பயன் GPS நிலை."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "ஒரு உண்மையான மொபைல் OS இன் அனைத்து அம்சங்களும்"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "சிறிய காட்சி பிரச்சினைகளை கண்டறிய Safari WebKit மற்றும் Chrome Android இயற்கை."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "உண்மையான ரெண்டரிங் இயந்திரம்."
+   },
+   "real_simulation_modale_from": {
+      "message": "இருந்து"
+   },
+   "real_simulation_modale_h1": {
+      "message": "சிமுலேட்டரில் வடிவமைக்கவும், உண்மையான சூழலில் இறுதிசெய்யவும்"
+   },
+   "real_simulation_modale_h2": {
+      "message": "ஒத்திகை கருவி அனைத்து திரை வடிவங்களிலும் விரைவாக வடிவமைக்கவும் மற்றும் மீண்டும் செய்யவும் சிறந்த கருவியாக உள்ளது.\u003Cbr>சரிபார்க்கும் போது, Live device உங்கள் தாவலில் இருந்து நேரடியாக இயக்கப்படும் மேகத்தில் உள்ள iOS அல்லது Android சாதனத்துடன் தொடரலாம்."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "நேரலை"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "உள்நுழைக"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "ஏற்கனவே சந்தாதாரரா?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "மற்ற திட்டங்களைப் பார்க்கவும்"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ மாதம்"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 நிமிடங்கள்\u003C/strong> / மாதம் உங்கள் \u003Cstrong>$2\u003C/strong> திட்டத்தில் சேர்க்கப்பட்டுள்ளது"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "திட்டங்களைப் பார்க்கவும்"
+   },
+   "real_simulation_more_minutes": {
+      "message": "மேலும் நிமிடங்கள் தேவைதா?"
+   },
+   "real_simulation_or": {
+      "message": "அல்லது"
+   },
+   "real_simulation_os_version": {
+      "message": "பதிப்பு $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "கட்டணத்தை புதுப்பிக்கவும்"
+   },
+   "real_simulation_past_due_note": {
+      "message": "உங்கள் சந்தாவின் கடைசி கட்டணம் தோல்வியடைந்தது. உங்கள் உண்மையான சாதன ஒத்திசைவு நிமிடங்களை மீண்டும் பெற உங்கள் கட்டண முறையை புதுப்பிக்கவும்."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "உங்கள் குழுவின் சந்தா கடைசி கட்டணம் தோல்வியடைந்தது. அதன் நிர்வாகி அதை சரிசெய்தவுடன் உங்கள் உண்மையான சாதன ஒத்திசைவு நிமிடங்கள் திரும்ப வரும்."
+   },
+   "real_simulation_past_due_title": {
+      "message": "கட்டணம் நிலுவையில் உள்ளது"
+   },
+   "real_simulation_pro_only": {
+      "message": "உண்மையான சாதன சிமுலேஷன் எங்கள் கட்டண திட்டங்களுக்கு மட்டுமே."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "உங்கள் $1 கிடைக்கக்கூடிய நிமிடங்களை நீங்கள் பயன்படுத்தியுள்ளீர்கள்"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "இந்த மாதத்திற்கான உங்கள் உண்மையான சாதன நிமிடங்களை நீங்கள் பயன்படுத்திவிட்டீர்கள். உள்ளூர் சிமுலேஷன் இன்னும் கிடைக்கிறது."
+   },
+   "real_simulation_quota_reset": {
+      "message": "பயன்பாட்டு வரம்புகள் \u003Cstrong>$1\u003C/strong> அன்று மீட்டமைக்கப்படும்"
+   },
+   "real_simulation_remaining": {
+      "message": "இந்த மாதத்தில் $1 நிமிடங்கள் மீதமுள்ளது"
+   },
+   "real_simulation_retry": {
+      "message": "மீண்டும் முயற்சிக்கவும்"
+   },
+   "real_simulation_session_ended": {
+      "message": "செயல்பாடின்றி இருந்ததால் உண்மையான சாதன அமர்வு முடிந்தது."
+   },
+   "real_simulation_session_revoked": {
+      "message": "அது ஒரே நேரத்தில் பல இடங்களில் திறந்திருந்ததால் உண்மையான சாதன அமர்வு நிறுத்தப்பட்டது."
+   },
+   "real_simulation_start": {
+      "message": "மேக சிமுலேட்டரை தொடங்கு"
+   },
+   "real_simulation_starting": {
+      "message": "உண்மையான சாதனத்துடன் இணைக்கப்படுகிறது…"
+   },
+   "real_simulation_title": {
+      "message": "Live device ஒத்திகை"
+   },
+   "real_simulation_trial_note": {
+      "message": "உண்மையான சாதன சிமுலேஷன் சோதனை காலத்தில் கிடைக்காது. உங்கள் நிமிடங்கள் உங்கள் சந்தா தொடங்கியவுடன் கிடைக்கும்."
+   },
+   "real_simulation_trial_title": {
+      "message": "சோதனைக்காலத்தில் சேர்க்கப்படவில்லை"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "நகலெடுக்கவும்"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare ஆவணங்கள்"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "நான் புரிந்துகொண்டேன்"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "பதிவிறக்கங்கள்"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare இன் Quick Tunnels எந்த பதிவு தேவையில்லை. முகவரி ஒவ்வொரு தொடக்கத்திலும் மாறுகிறது மற்றும் அவை சோதனைகளுக்கு மட்டுமே, உற்பத்திக்கு அல்ல."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "இலவசம் மற்றும் கணக்கின்றி."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Debian / Ubuntu (x86_64) க்கான கட்டளை. பிற விநியோகங்கள்:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "உண்மையான சாதனம் மேகத்தில் இயங்குகிறது: அது உங்கள் இயந்திரத்தை காணவில்லை. சுரங்கம் உங்கள் உள்ளூர் சேவையகத்திற்கு தற்காலிக பொது முகவரியை வழங்குகிறது, உங்கள் சோதனைகளின் போது."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "உண்மையான சாதனத்தில் உள்ளூர் தளத்தை சோதிக்கவும்"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "பக்கம் தடுக்கப்பட்டால், சுரங்க முகவரியை அனுமதிக்கவும்"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "வளர்ச்சி சேவையகங்கள் அறியாத ஹோஸ்ட் பெயர்களை நிராகரிக்கின்றன. Vite உடன், vite.config இல் சேர்க்கவும்; webpack-dev-server உடன், allowedHosts: 'all' ஐப் பயன்படுத்தவும்."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "cloudflared ஐ நிறுவவும்"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "சுரங்கத்தின் முகவரியை டெர்மினலில் நகலெடுக்கவும்"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "சில வினாடிகளில், ஒரு « \u003Cem>Your quick Tunnel has been created!\u003C/em> » கட்டம் தோன்றும். அதில் உள்ள முகவரியை, \u003Cstrong>https://…trycloudflare.com\u003C/strong> என்ற முகவரியை நகலெடுத்து, சாதனத்தின் புலத்தில் ஒட்டவும்."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "உங்கள் உள்ளூர் சேவையகத்திற்கு சுரங்கத்தை இயக்கவும்"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "முகவரி உருவாக்கப்பட்ட பிறகு பதிலளிக்க ஒரு நிமிடம் வரை ஆகலாம்: சாதனம் பிழையை காட்டினால், காத்திருந்து மீண்டும் முயற்சிக்கவும்."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "சுற்றியுள்ள \u003Ccode>INF\u003C/code> வரிசைகள் சாதாரணம்: அவை தொழில்நுட்ப தகவல்கள், நீங்கள் அவற்றை புறக்கணிக்கலாம்."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "உங்கள் சோதனைகளின் போது டெர்மினலை திறந்துவிடவும்: நீங்கள் அதை மூடும்போது அல்லது \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code> அழுத்தும்போது சுரங்கம் நிறுத்தப்படும். ஒவ்வொரு தொடக்கத்திலும் புதிய முகவரி உருவாக்கப்படும்."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "மேல்நிலை திட்டத்திற்கு மாற்றவும்"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "நிமிடத்திற்கு $1, $2 இற்கு பதிலாக"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /மாதம்"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 நிமிடங்கள்/மாதம்"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "நிமிடங்கள் ஒவ்வொரு மாதமும் புதுப்பிக்கப்படும்"
+   },
+   "real_simulation_usage": {
+      "message": "பயன்பாடு"
+   },
+   "real_simulation_usage_detail": {
+      "message": "$3 திட்டத்தின் $2 நிமிடங்களில் $1 நிமிடங்களை நீங்கள் பயன்படுத்தியுள்ளீர்கள்"
+   },
+   "real_simulation_usage_error": {
+      "message": "உங்கள் பயன்பாட்டை பெற முடியவில்லை."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "இந்த நீட்சியை நீங்கள் எப்படி மதிப்பீடு செய்வீர்கள்?"
+   },
+   "review_note_feedback": {
+      "message": "உங்கள் கருத்துக்கு நன்றி, இந்த நீட்சியை மேம்படுத்த நாங்கள் ஒரு செய்தியை அனுப்ப தயங்க வேண்டாம்."
+   },
+   "review_note_store": {
+      "message": "உங்கள் கருத்துக்கு நன்றி, நீங்களும் கூடுதலாக ஒரு குறிப்பை நீட்டிப்பு பக்கத்தில் சேர்க்க தயங்க வேண்டாம். நான் மிகவும் நன்றியுடன் இருப்பேன் 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "கேமரா அணுகல் அனுமதி மறுக்கப்பட்டது."
+   },
+   "screencast_camera_resize": {
+      "message": "மாற்றளவை மாற்ற இழுக்கவும்"
+   },
+   "screencast_error": {
+      "message": "பதிவின் போது பிழை ஏற்பட்டது. {மாற்று வழி}க்கு இங்கே கிளிக் செய்யவும்."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "இந்த அம்சத்திற்கு உங்கள் Chrome பதிப்பு மிகவும் பழமையானது. Chrome ஐ 94.0 க்கு மேல் புதுப்பிக்கவும்"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "சரியான முறையில் பதிவு செய்ய, தற்போதைய சாளரத்தை (முழு திரையையும் அல்ல) பகிரவும்."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "நீங்கள் ஒரு நாளுக்கு {n} வீடியோக்களின் வரம்பை எட்டியுள்ளீர்கள்."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "மைக்ரோஃபோன் அணுகல் அனுமதி மறுக்கப்பட்டது."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "இலவச பதிப்பில் வீடியோ பதிவுகள் 5 நிமிடங்களுக்கு மட்டுப்படுத்தப்பட்டுள்ளன."
+   },
+   "screencast_modale_converting": {
+      "message": "மாற்றுகிறது… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "எங்கும் இணக்கமானது, ஆனால் குறைந்த தரம் (விருப்பம் செயல்படுத்தப்பட்டால் தெளிவுடன்)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "PowerPoint உடன் சிறந்த இணக்கத்தன்மை, ஆனால் தெளிவில்லை"
+   },
+   "screencast_modale_download_webm": {
+      "message": "இயல்புநிலை WEBM வடிவத்தில் பதிவிறக்கவும் (விருப்பம் செயல்படுத்தப்பட்டால் தெளிவுடன்)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "GIF இன் அதிகபட்ச காலம் 60 விநாடிகள். அதற்கு மேல் கோப்பு மிகவும் பெரியதாக இருக்கும்."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "குறிப்பு: MP4 ஆக வேகமாக மாற்ற, பதிவு செய்யும் முன் \"தெளிந்த பின்னணி\" விருப்பத்தை முடக்கு."
+   },
+   "screencast_modale_resolution": {
+      "message": "திரைப்படம்"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "தனிப்பயன் (அகலம் px-ல்)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "மூல"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "இந்த வீடியோ பகிர்வதற்கு மிகவும் பெரியதாக உள்ளது (அதிகபட்சம் 200 எம்பி)."
+   },
+   "screencast_modale_share_help": {
+      "message": "இந்த வீடியோவுக்கான ஒரு இணைப்பை ஒரு வாடிக்கையாளர் அல்லது உங்கள் குழுவிற்கு உருவாக்கவும்"
+   },
+   "screencast_modale_share_login": {
+      "message": "இந்த வீடியோவுக்கான ஒரு இணைப்பை ஒரு வாடிக்கையாளர் அல்லது உங்கள் குழுவிற்கு உருவாக்கவும். ஒரு இலவச Mobile FIRST கணக்கு போதுமானது."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "பகிர்வதற்காக அதை திருத்து பொத்தானுடன் சுருக்கவும்."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "பதிவேற்றுகிறது… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "விண்ணப்பிக்கவும்"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "ரத்துசெய்"
+   },
+   "screencast_modale_trim_help": {
+      "message": "வீடியோவை ஏற்றுமதி செய்யும் முன் அதன் தொடக்கம் அல்லது முடிவை வெட்டவும்"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "வெட்டுகிறது… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "வீடியோ தரம் பிட்ரேட், fps & பதிவின் தீர்மானத்தை பாதிக்கிறது. தரம் அதிகமாக இருக்கும் போது கோப்பு பெரியதாக இருக்கும்."
+   },
+   "screencast_start_recording": {
+      "message": "பதிவைத் தொடங்கவும்"
+   },
+   "screencast_tooltip_device": {
+      "message": "சாதனத்தின் வீடியோ பதிவு மட்டும்"
+   },
+   "screencast_tooltip_tab": {
+      "message": "சாதனத்துடன் கூகுள் கீற்று வீடியோ பதிவு"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "பிடிப்பை உருவாக்கவும்"
+   },
+   "screenshot_editor_arrow": {
+      "message": "அம்பு வரை"
+   },
+   "screenshot_editor_blur": {
+      "message": "பகுதியை மங்கலாக்கவும்"
+   },
+   "screenshot_editor_bold": {
+      "message": "தடித்த"
+   },
+   "screenshot_editor_clear": {
+      "message": "அனைத்தையும் அழிக்கவும்"
+   },
+   "screenshot_editor_close": {
+      "message": "திருத்தியை மூடு"
+   },
+   "screenshot_editor_color": {
+      "message": "கோடு நிறம்"
+   },
+   "screenshot_editor_crop": {
+      "message": "துணுக்கம்"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "விண்ணப்பிக்க"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "துணுக்கத்தை ரத்து செய்"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "சட்டையை மீட்டமை"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "தனிப்பயன் நிறம்"
+   },
+   "screenshot_editor_delete": {
+      "message": "அழிக்கவும்"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "நகலெடுக்கவும்"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "வட்டம் வரை"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "நிரப்பு இல்லை"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "மென்மையான நிரப்பு"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "திட நிரப்பு"
+   },
+   "screenshot_editor_font_size": {
+      "message": "உரையின் அளவு"
+   },
+   "screenshot_editor_hide": {
+      "message": "மறைக்கவும்"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "விளக்கி"
+   },
+   "screenshot_editor_intensity": {
+      "message": "மங்கலாக்கத்தின் தீவிரம்"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "அம்பு"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "மங்கலாக்கப்பட்ட பகுதி"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "வட்டம்"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "விளக்கப்படுத்தல்"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "கோடு"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "சுதந்திர வரைவியல்"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "சதுரம்"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "குறியீடு"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "உரை"
+   },
+   "screenshot_editor_layers": {
+      "message": "அடுக்குகள்"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "தற்சமயம் அடுக்குகள் இல்லை. படத்தில் வரைந்து ஒன்றைச் சேர்க்கவும்."
+   },
+   "screenshot_editor_line": {
+      "message": "கோடு வரை"
+   },
+   "screenshot_editor_lock": {
+      "message": "பூட்டவும்"
+   },
+   "screenshot_editor_pen": {
+      "message": "சுதந்திர வரைதல்"
+   },
+   "screenshot_editor_rect": {
+      "message": "சதுரம் வரை"
+   },
+   "screenshot_editor_redo": {
+      "message": "மீண்டும் செய்க"
+   },
+   "screenshot_editor_select": {
+      "message": "தேர்ந்தெடுத்து நகர்த்தவும்"
+   },
+   "screenshot_editor_shadow": {
+      "message": "நிழல்"
+   },
+   "screenshot_editor_show": {
+      "message": "காண்பிக்கவும்"
+   },
+   "screenshot_editor_size": {
+      "message": "அளவு"
+   },
+   "screenshot_editor_step": {
+      "message": "எண் குறியீடு"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "கோடு அகலம்"
+   },
+   "screenshot_editor_text": {
+      "message": "உரையைச் சேர்க்கவும்"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "பின்புலத்தில் உரை"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "அவுட்லைன் உரை"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "எளிய உரை"
+   },
+   "screenshot_editor_undo": {
+      "message": "கடைசி செயலியை ரத்து செய்"
+   },
+   "screenshot_editor_unlock": {
+      "message": "திறக்கவும்"
+   },
+   "screenshot_menu_1": {
+      "message": "சாதனத்துடன் படம் பிடிக்கவும்"
+   },
+   "screenshot_menu_2": {
+      "message": "தளத்தின் மட்டும் பிடிப்பு"
+   },
+   "screenshot_menu_3": {
+      "message": "முழு பக்கத்தின் பிடிப்பு"
+   },
+   "screenshot_menu_4": {
+      "message": "முழு தாவலின் பிடிப்பு"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "நீங்கள் ஒரு நாளில் {n} படங்களை எடுக்கும் வரம்பை அடைந்துவிட்டீர்கள்."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "பக்கத்தின் முடிவுக்கு முன் நிறுத்தவும்"
+   },
+   "screenshot_modale_annotate": {
+      "message": "குறிப்பிடவும்"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "ஏற்றுமதி செய்வதற்கு முன் அம்புகள், உரை மற்றும் வடிவங்களைச் சேர்க்கவும்"
+   },
+   "screenshot_modale_copy": {
+      "message": "படத்தை கிளிப்போர்டில் நகலெடுக்கவும்"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "படத்தை நகலெடுக்கவும்"
+   },
+   "screenshot_modale_download": {
+      "message": "{format} பதிவிறக்கவும்"
+   },
+   "screenshot_modale_download_png": {
+      "message": "PNG வடிவத்தில் பதிவிறக்கவும் (சுருக்கம் இல்லை)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "WEBP வடிவத்தில் பதிவிறக்கவும், பெரும்பாலும் எங்கும் இணக்கமானது மற்றும் சுருக்கம் மேம்படுத்தப்பட்டது (பரிந்துரைக்கப்படுகிறது)"
+   },
+   "screenshot_modale_edit": {
+      "message": "பிடிப்பை திருத்தவும்"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "தொகு"
+   },
+   "screenshot_modale_export": {
+      "message": "ஏற்றுமதி"
+   },
+   "screenshot_modale_format": {
+      "message": "வடிவம்"
+   },
+   "screenshot_modale_help": {
+      "message": "படத்தை பெரிய வடிவத்தில் சேமிக்க, அதற்கு வலது கிளிக் செய்து \"படத்தை நகலெடுக்கவும்\" அல்லது \"சேமிக்கவும்\" என்பதைத் தேர்ந்தெடுக்கவும்."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "தொகுப்பியைத் திறக்கவும்"
+   },
+   "screenshot_modale_share": {
+      "message": "பகிரவும்"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "உங்களிடம் ஏற்கனவே ஒரு கணக்கு உள்ளதா?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "இணைப்பை நகலெடுக்கவும்"
+   },
+   "screenshot_modale_share_create": {
+      "message": "பகிரும் இணைப்பை உருவாக்கவும்"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 நாள்"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} நாட்கள்"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "இந்த படம் பகிர்வதற்கு மிகவும் பெரியது (அதிகபட்சம் 15 எம்பி)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "உங்கள் Mobile FIRST கணக்கில் உள்நுழைந்து உங்கள் படங்களைப் பகிரவும்."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "இந்த விருப்பம் PRO சந்தாதாரர்களுக்கே."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "இலவச பதிப்பின் 50 செயலில் உள்ள இணைப்புகளின் வரம்பை அடைந்துவிட்டீர்கள். ஒரு இணைப்பு காலாவதியாகும் வரை காத்திருக்கவும் அல்லது PRO பதிப்புக்கு மாற்றவும்."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "காலாவதி"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "இந்த இணைப்பு {date} அன்று காலாவதியாகும்."
+   },
+   "screenshot_modale_share_help": {
+      "message": "ஒரு வாடிக்கையாளர் அல்லது உங்கள் குழுவிற்கு இந்த படத்திற்கான ஒரு இணைப்பை உருவாக்கவும்"
+   },
+   "screenshot_modale_share_login": {
+      "message": "ஒரு வாடிக்கையாளர் அல்லது உங்கள் குழுவிற்கு இந்த படத்திற்கான ஒரு இணைப்பை உருவாக்கவும். இலவச Mobile FIRST கணக்கு போதுமானது."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "என் பகிரப்பட்ட இணைப்புகளைப் பார்க்கவும்"
+   },
+   "screenshot_modale_share_never": {
+      "message": "எப்போதும் இல்லை"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "இந்த இணைப்பு எப்போதும் காலாவதியாகாது."
+   },
+   "screenshot_modale_share_new": {
+      "message": "மற்றொரு இணைப்பை உருவாக்கவும்"
+   },
+   "screenshot_modale_share_password": {
+      "message": "கடவுச்சொல்லால் பாதுகாக்கவும்"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "கடவுச்சொல்"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "இந்த இணைப்பை நீக்கு"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "{team} குழுவால் மட்டுமே காணக்கூடியது"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "உங்கள் குழுவால் மட்டுமே காணக்கூடியது"
+   },
+   "screenshot_modale_title": {
+      "message": "ஸ்கிரீன் ஷாட்"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "படம் பதிவிறக்கப்பட்டது"
+   },
+   "screenshot_toast_open": {
+      "message": "திறக்கவும்"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "சூழல்"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "சில தொழில்நுட்ப வரம்புகளின் காரணமாக, திரைபிடிப்பு செய்யும்போது, இந்த பிழை செய்தியைப் பெறலாம்."
+   },
+   "screenshot_workaround_solution": {
+      "message": "மாற்று வழி"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "இந்த நிலையில், திரைபிடிப்பை தொடங்க, பக்கத்தில் எங்கும் வலது கிளிக் செய்து, \"மொபைல் சிமுலேட்டர்\" என்பதைத் தேர்ந்தெடுத்து, பின்னர் \"📷 திரைபிடிப்பு எடுக்கவும்\" என்பதைத் தேர்ந்தெடுக்கவும்"
+   },
+   "screenshot_workaround_title": {
+      "message": "திரைபிடிப்பு மாற்று வழி"
+   },
+   "see_less": {
+      "message": "குறைவாகக் காண்க"
+   },
+   "see_more": {
+      "message": "மேலும் காண்க"
+   },
+   "select": {
+      "message": "தேர்ந்தெடுக்கவும்..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "PRO பதிப்பை திறக்க பதிவு செய்யவும், அல்லது ஏற்கனவே ஒரு கணக்கு இருந்தால் உள்நுழைக."
+   },
+   "settings_account_cta_title": {
+      "message": "உங்கள் கணக்கிற்கு அணுகவும்"
+   },
+   "settings_account_greeting": {
+      "message": "வணக்கம் $1,"
+   },
+   "settings_background_image": {
+      "message": "பின்னணிப் படம்"
+   },
+   "settings_background_image_choose": {
+      "message": "படத்தைத் தேர்வுசெய்"
+   },
+   "settings_background_image_empty": {
+      "message": "படம் இல்லை"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "இந்தப் படத்தை ஏற்ற முடியவில்லை"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "இந்தப் படம் மிகப் பெரியது"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "இந்தக் கோப்பு படம் அல்ல"
+   },
+   "settings_background_image_layout": {
+      "message": "தளவமைப்பு"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "கீழ் இடது"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "கீழ் வலது"
+   },
+   "settings_background_image_layout_center": {
+      "message": "மையத்தில்"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "பொருத்து"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "நிரப்பு"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "ஓடு"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "நீட்டு"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "மேல் இடது"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "மேல் வலது"
+   },
+   "settings_background_image_remove": {
+      "message": "அகற்று"
+   },
+   "settings_background_image_replace": {
+      "message": "மாற்று"
+   },
+   "settings_background_image_size": {
+      "message": "அளவு"
+   },
+   "settings_batterie_level": {
+      "message": "சாதனத்தின் தலைப்பில் பேட்டரி நிலை (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "சிமுலேட்டரில் Service Workers-ஐ முடக்கு"
+   },
+   "settings_block_service_workers_info": {
+      "message": "ஒரு Service Worker சிமுலேட்டரைக் கடந்து செல்லாமல், தனது கேஷிலிருந்து நேரடியாகப் பக்கங்களை வழங்கக்கூடும்: அப்போது தளம் கணினி பதிப்பில், தவறான மொழியில் காட்டப்படலாம் அல்லது காட்டப்படாமலேயே போகலாம். உங்கள் தளம் செயல்பட அதன் Service Worker தேவைப்பட்டால் மட்டுமே இதைத் தேர்வுநீக்கவும்."
+   },
+   "settings_camera": {
+      "message": "கேமரா"
+   },
+   "settings_change_analytics": {
+      "message": "100% அநாமதேய மற்றும் தனிப்பட்ட அல்லாத பயன்பாட்டு தரவுகளை பகிர்ந்து நீட்சியை மேம்படுத்த டெவலப்பருக்கு உதவுங்கள்."
+   },
+   "settings_change_background": {
+      "message": "பின்புல நிறத்தை மாற்றவும்"
+   },
+   "settings_change_cursor": {
+      "message": "தொட்டு ஸ்க்ரோல் & மொபைல் கர்சர் காட்சி"
+   },
+   "settings_countdown": {
+      "message": "கவுண்ட்டவுன் (விநாடிகள்)"
+   },
+   "settings_default_device": {
+      "message": "ஒவ்வொரு செயல்பாட்டிலும் இயல்புநிலை டெர்மினல்"
+   },
+   "settings_default_device_placeholder": {
+      "message": "ஒரு சாதனத்தைத் தேர்ந்தெடுக்கவும்"
+   },
+   "settings_device_default_url": {
+      "message": "சாதனத்தில் காட்டப்படும் URL ஐ மாற்றவும்"
+   },
+   "settings_device_forced_time": {
+      "message": "சாதனத்தில் காட்டப்படும் நேரத்தை கட்டாயமாக்கவும்"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "தற்போதைய நேரத்திற்கு திரும்பவும்"
+   },
+   "settings_device_hide": {
+      "message": "சாதனத்தின் சுருக்கத்தை காட்டு"
+   },
+   "settings_device_language": {
+      "message": "சாதனத்தின் மொழி"
+   },
+   "settings_device_language_default": {
+      "message": "உலாவியின் மொழி"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Live device அமர்வின் போது காட்சியின் தனிப்பயன் அமைப்புகள் செயல்பாட்டில் இல்லை."
+   },
+   "settings_fullscreen": {
+      "message": "சாதனத்தில் முழுத்திரை முறை"
+   },
+   "settings_h2_advanced": {
+      "message": "மேம்பட்ட அமைப்புகள்"
+   },
+   "settings_h2_customization": {
+      "message": "தனிப்பயனாக்கல்"
+   },
+   "settings_h2_device": {
+      "message": "சாதனம்"
+   },
+   "settings_h2_display": {
+      "message": "மொத்த காட்சி"
+   },
+   "settings_h2_global": {
+      "message": "பொது"
+   },
+   "settings_h2_multiwindow": {
+      "message": "பல சாளர முறை"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "சாதனத்தின் உலாவி இடைமுகத்தை மறைக்கவும் (முகவரி பட்டை, முதலியன)"
+   },
+   "settings_hide_keyboard": {
+      "message": "உள்ளீட்டின் போது விசைப்பலகையின் தோற்றத்தை ஒப்பிடு"
+   },
+   "settings_login_button": {
+      "message": "உள்நுழையவும்"
+   },
+   "settings_microphone": {
+      "message": "மைக்ரோஃபோன்"
+   },
+   "settings_nav_account": {
+      "message": "கணக்கு"
+   },
+   "settings_nav_advanced": {
+      "message": "மேம்பட்டவை"
+   },
+   "settings_nav_appearance": {
+      "message": "வெளிப்புறம்"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "சாதனம்"
+   },
+   "settings_nav_screencasts": {
+      "message": "வீடியோ பதிவுகள்"
+   },
+   "settings_nav_screenshots": {
+      "message": "படங்கள்"
+   },
+   "settings_network_name": {
+      "message": "மொபைல் நெட்வொர்க் பெயர்"
+   },
+   "settings_network_name_disabled": {
+      "message": "முதலில் நிலை பட்டை ஐகான்களில் « நெட்வொர்க் + நெட்வொர்க் பெயர் + மின்கலம் » காட்சியைத் தேர்ந்தெடுக்கவும்."
+   },
+   "settings_os_display": {
+      "message": "OS காட்சி"
+   },
+   "settings_os_display_full_desc": {
+      "message": "OS நிலைப்பட்டை மற்றும் உலாவியை (முகவரி பட்டை) காட்டு."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "உலாவியை மறைக்கிறது ஆனால் OS நிலைப்பட்டையை வைத்திருக்கிறது."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "OS நிலைப்பட்டை மற்றும் உலாவியை மறைக்கிறது."
+   },
+   "settings_presenter_mode": {
+      "message": "வழங்குபவர் முறை (வலது பக்கம் மெனு மட்டும் மிதக்கும் போது காண்பிக்கப்படும்)"
+   },
+   "settings_pro_account": {
+      "message": "என் சந்தாவை நிர்வகிக்கவும்"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "உங்கள் சந்தா முடிவடையும் தேதி"
+   },
+   "settings_pro_account_past_due": {
+      "message": "உங்கள் சந்தா புதுப்பிப்பு தோல்வியடைந்தது. PRO பதிப்பைத் தக்கவைத்துக்கொள்ள உங்கள் கட்டணத் தகவல்களைப் புதுப்பிக்கவும்."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "என் சந்தாவை மீண்டும் செயல்படுத்தவும்"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "தானாகவே PWAகளை கண்டறிந்து மொபைல் பயன்பாடாகக் காட்டு."
+   },
+   "settings_recording_click_animation": {
+      "message": "பதிவேற்றத்தின் போது ஒவ்வொரு கிளிக்கிலும் அனிமேஷனை காட்டு"
+   },
+   "settings_recording_tab_audio": {
+      "message": "வீடியோவில் தளத்தின் ஒலியைச் சேர்க்கவும்"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "படங்களை தானாகவே கணினியில் பதிவிறக்கவும்"
+   },
+   "settings_screenshot_default_format": {
+      "message": "இயல்புநிலை வடிவம்"
+   },
+   "settings_scrollbar_show": {
+      "message": "சாதனத்தில் இயல்புநிலை ஸ்க்ரோல் பட்டியை காட்டு"
+   },
+   "settings_shortcuts": {
+      "message": "விசைப்பலகை குறுக்குவழிகளை அமைக்கவும்"
+   },
+   "settings_signup_button": {
+      "message": "பதிவு செய்யவும்"
+   },
+   "settings_status_bar": {
+      "message": "நிலை பட்டை ஐகான்கள்"
+   },
+   "settings_status_bar_airplane": {
+      "message": "விமான முறை மற்றும் மின்கலம்"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "மொபைல் நெட்வொர்க், 5G மற்றும் மின்கலம்"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "மொபைல் நெட்வொர்க், வைஃபை மற்றும் மின்கலம்"
+   },
+   "settings_status_bar_wifi": {
+      "message": "வைஃபை மற்றும் மின்கலம்"
+   },
+   "settings_subscribe": {
+      "message": "PRO பதிப்பை திறக்கவும்"
+   },
+   "settings_subscribe_button": {
+      "message": "சந்தா பெறுக"
+   },
+   "settings_sync_events": {
+      "message": "சாளரங்களுக்கு இடையில் நிகழ்வுகளை ஒத்திசைக்கவும் (கிளிக், ஸ்க்ரோல், முதலியன)"
+   },
+   "settings_theme": {
+      "message": "தீம்"
+   },
+   "settings_theme_auto": {
+      "message": "தானியங்கி"
+   },
+   "settings_theme_dark": {
+      "message": "இருள்"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "பின்னணி செயலில் இருக்கும்போது, தீம் அதன் நிறங்களுக்கு ஏற்ப தானாகவே மாறும்."
+   },
+   "settings_theme_light": {
+      "message": "ஒளி"
+   },
+   "settings_title": {
+      "message": "அமைப்புகள்"
+   },
+   "settings_transparent_background": {
+      "message": "தெளிவான பின்புலம்"
+   },
+   "settings_transparent_background_info": {
+      "message": "இந்த விருப்பம் அதிக கணக்கீடுகளை உள்ளடக்குகிறது, எனவே உங்கள் கணினியின் செயல்திறனைப் பொறுத்து காட்சி மெதுவாக இருக்கக்கூடும் (WEBM மற்றும் GIF வடிவங்களுடன் மட்டுமே இணக்கமானது)"
+   },
+   "settings_video_quality": {
+      "message": "வீடியோ தரம்"
+   },
+   "settings_video_quality_high": {
+      "message": "சிறந்த"
+   },
+   "settings_video_quality_low": {
+      "message": "மிதமான"
+   },
+   "settings_video_quality_medium": {
+      "message": "நல்ல"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "இந்த மொபைல் சிமுலேட்டர் உங்களுக்கு பயனுள்ளதா?"
+   },
+   "sharing_h2": {
+      "message": "அப்படியானால் அதை உங்கள் சகோதரர்கள் அல்லது நண்பர்களுடன் பகிரவும்"
+   },
+   "sharing_review_1": {
+      "message": "உங்களுக்கு ஒரு நிமிடம் இருந்தால்"
+   },
+   "sharing_review_2": {
+      "message": "ஒரு மதிப்பீட்டைச் சேர்க்கவும்"
+   },
+   "sharing_review_3": {
+      "message": "அப்படியானால் அது கேக் மீது சாக்லேட்! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "நான் ஒரு மதிப்பீட்டைச் சேர்க்கிறேன்"
+   },
+   "sharing_txt": {
+      "message": "மொபைல் மற்றும் டேப்லெட்டில் உங்கள் தளத்தை சோதிக்க சிமுலேட்டர்"
+   },
+   "shortcut_real_simulation": {
+      "message": "உண்மையான சாதனத்தில் சிமுலேஷனை தொடங்க / நிறுத்த"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "இது வெறும் படம். உங்கள் சொந்த விசைப்பலகையைப் பயன்படுத்தவும்."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 தனது பக்கங்களை மற்றொரு பக்கத்தின் உள்ளே காட்சிப்படுத்த அனுமதிக்கவில்லை: இந்த தளம் Firefox இல் ஒத்திகை செய்ய முடியாது."
+   },
+   "simulator_header_info": {
+      "message": "இது வெறும் படம். URL ஐ மாற்ற, மேலே உள்ள Chrome புலத்தைப் பயன்படுத்தவும்."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> டேப்லெட்கள்"
+   },
+   "try_it": {
+      "message": "இப்போது முயற்சிக்கவும்"
+   },
+   "update_4_14_5_description": {
+      "message": "திரைப்படங்களின் தீர்மானம் மற்றும் தரத்தை குறிப்பிடத்தக்க முறையில் மேம்படுத்தல்."
+   },
+   "update_4_14_5_title": {
+      "message": "கூர்மையான பிடிப்புகள்"
+   },
+   "update_4_15_0_description": {
+      "message": "ஸ்மார்ட்போன்கள் மற்றும் டேப்லெட்களில் தொட்டு ஸ்க்ரோல் இயக்கம்."
+   },
+   "update_4_15_0_title": {
+      "message": "தொட்டு ஸ்க்ரோல்"
+   },
+   "update_4_15_5_description": {
+      "message": "உள்ளூர் கோப்புகளில் முழு பக்கம் பிடிப்புகள் மற்றும் iOS 26 (vh, dhv, lvh, svh) காட்சிப் பிரிவுகளின் சரி செய்தல்கள்."
+   },
+   "update_4_15_5_title": {
+      "message": "சரி செய்தல்கள்"
+   },
+   "update_4_16_0_description": {
+      "message": "நீங்கள் இப்போது குறிப்பிட்ட பரிமாணங்களுடன் உங்கள் சொந்த சாதனங்களைச் சேர்க்கலாம்."
+   },
+   "update_4_16_0_title": {
+      "message": "தனிப்பயன் சாதனங்கள்"
+   },
+   "update_4_17_0_description": {
+      "message": "பல சாதனங்களை ஒரே நேரத்தில் பக்கம்தோறும் ஒப்பிடுக. கிளிக்குகள், ஸ்க்ரோல்கள் மற்றும் விசைப்பலகை ஒத்திசைக்கப்பட்டுள்ளன."
+   },
+   "update_4_17_0_title": {
+      "message": "சாதனங்களை ஒப்பிடுக"
+   },
+   "update_4_19_0_description": {
+      "message": "3 Google Pixel 10 மாதிரிகள், Motorola Razr 70 Ultra, Infinix Hot 70 மற்றும் Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 புதிய Android சாதனங்கள்"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max மற்றும் மடிக்கக்கூடிய iPhone Duo, மடிக்கப்பட்ட மற்றும் மடிக்காத பதிப்புகளில்."
+   },
+   "update_4_21_0_title": {
+      "message": "4 புதிய iPhones"
+   },
+   "update_4_22_0_description": {
+      "message": "உங்கள் தளத்தை மேகத்தில் உள்ள iOS அல்லது Android சாதனத்தில் இயக்கி, உங்கள் தாவலில் இருந்து நேரடியாக இயக்கவும்."
+   },
+   "update_4_22_0_title": {
+      "message": "Live device ஐ கண்டறியவும்"
+   },
+   "update_4_23_0_description": {
+      "message": "அமைப்புகளில் உங்கள் விருப்பப் படத்தைக் கொண்டு சிமுலேட்டரின் பின்னணியைத் தனிப்பயனாக்குங்கள்."
+   },
+   "update_4_23_0_title": {
+      "message": "பின்னணிப் படம்"
+   },
+   "update_4_24_0_description": {
+      "message": "புதியவை: Google Pixel 11 Pro மற்றும் Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (மடக்கப்பட்ட மற்றும் விரிக்கப்பட்ட), HP OmniBook 5 14\", Dell E2222H 22\" திரை மற்றும் Samsung The Frame 65\" தொலைக்காட்சி.\n\nஇலவசமாக: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 மற்றும் S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 புதிய சாதனங்கள் மற்றும் 8 இலவசம்"
+   },
+   "update_4_25_0_description": {
+      "message": "பட தொகுப்பி இப்போது இலவசம்: ஏற்றுமதி செய்வதற்கு முன் உங்கள் படங்களை அம்புகள், உரை மற்றும் வடிவங்களுடன் குறிக்கவும். நீங்கள் இப்போது உங்கள் படங்களை ஒரு கிளிக்கில் பகிரவும் முடியும்."
+   },
+   "update_4_25_0_title": {
+      "message": "புதிய பட தொகுப்பி மற்றும் பகிரும் இணைப்புகள்"
+   },
+   "update_4_26_0_description": {
+      "message": "உங்கள் படங்களை நேரடியாக திருத்தியில் மறு வடிவமைக்கவும். கணினிகள் இப்போது தங்களுக்கே ஒரு பிரிவை கொண்டுள்ளன மற்றும் Macகள் macOS 27 இன் Safari பட்டியை காட்சிப்படுத்துகின்றன.\n\nபுதியவை: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" மற்றும் iPad A16 11\".\n\nஇப்போது இலவசம்: Dell Latitude 3420 14\" மற்றும் Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "படங்களை வெட்டுதல் மற்றும் 9 புதிய சாதனங்கள்"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 முதல் 18 வரை iOS 27 ஐக் காட்டுகின்றன மற்றும் 17 Android சாதனங்கள் Android 17 ஐக் காட்டுகின்றன, அவற்றின் புதிய நிலைப்பட்டியுடன். அனைத்து iPadகளும் இப்போது iPadOS 27 இன் Safari பட்டியைக் காட்டுகின்றன.\n\nஅமைப்புகள் > சாதனம் > தனிப்பயனாக்கம் (PRO) இல் நிலைப்பட்டி ஐகான்கள் மற்றும் மொபைல் நெட்வொர்க் பெயரை (5G, LTE, 4G…) தேர்ந்தெடுக்கவும்."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 மற்றும் நிலைப்பட்டி தனிப்பயனாக்கம்"
+   },
+   "update_4_28_0_description": {
+      "message": "சாதன மெனுவில் OS, பிராண்ட், ஆண்டு மற்றும் திரை அளவின் அடிப்படையில் புதிய தேடல் புலம் மற்றும் வடிகட்டிகள்.\n\niOS 27 விசைப்பலகைகள் புல வகைக்கு (மின்னஞ்சல், எண், URL…) ஏற்ப ஒத்துப்போகின்றன. வீடியோ பதிவுகளில் இப்போது தளத்தின் ஒலியும் சேர்க்கப்பட்டுள்ளது.\n\nமேலும் Apple HomeView சேர்க்கப்பட்டுள்ளது."
+   },
+   "update_4_28_0_title": {
+      "message": "சாதன வடிகட்டிகள், iOS 27 விசைப்பலகைகள் மற்றும் புதிய சாதனம் HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "சிமுலேட்டட் சாதனத்தின் மொழியைத் தேர்ந்தெடுக்கவும்: சோதனை செய்யப்பட்ட தளம் அதை பெறுகிறது, மற்றும் அரபு அல்லது எபிரேயத்திற்கு இடது முதல் வலது நோக்கி இடைமுகம் மாறுகிறது.\n\nபக்கத்தை மீண்டும் ஏற்றாமல் பொர்ட்ரெயிட் முதல் லேண்ட்ஸ்கேப் வரை மாறவும்.\n\nபுதிய சாதனங்கள்: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a மற்றும் ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "சாதனத்தின் மொழி மற்றும் உடனடி சுழற்சி"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27 இல், காட்சி இப்போது உண்மையான iPhone-ஐ அடிப்படையாகக் கொண்டு அமைக்கப்பட்டுள்ளது: viewport, vh அலகுகள், safe-area மற்றும் Liquid Glass வடிவிலான Safari பட்டி. PWA-கள் iPhone-இல் திறப்பது போலவே திறக்கின்றன (black-translucent, fullscreen, minimal-ui).\n\nசோதிக்கப்படும் தளங்களின் ஒளி அல்லது இருண்ட தீம் இப்போது நீட்டிப்பின் தீமைப் பின்பற்றுகிறது."
+   },
+   "update_4_30_0_title": {
+      "message": "மேலும் துல்லியமான Safari iOS 26/27 மற்றும் பிற திருத்தங்கள்"
+   },
+   "update_tag_feature": {
+      "message": "அம்சம்"
+   },
+   "update_tag_fix": {
+      "message": "சரி செய்தல்"
+   },
+   "update_tag_improvement": {
+      "message": "மேம்பாடு"
+   },
+   "update_tag_new": {
+      "message": "புதியது"
+   },
+   "windows_taskbar_search": {
+      "message": "தேடு"
+   }
+}

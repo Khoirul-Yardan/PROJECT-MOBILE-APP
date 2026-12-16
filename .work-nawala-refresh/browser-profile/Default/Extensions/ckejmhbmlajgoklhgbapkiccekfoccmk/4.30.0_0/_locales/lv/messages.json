@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android tālruņi"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple tālruņi"
+   },
+   "button_feedback": {
+      "message": "Pievienot vērtējumu"
+   },
+   "button_message": {
+      "message": "Nosūtiet mums ziņu"
+   },
+   "close": {
+      "message": "Aizvērt"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Datori"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Ierīces nosaukums"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, utt."
+   },
+   "contact_title": {
+      "message": "Ierīce, kuru meklējat, nav sarakstā? Paziņojiet mums!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Aktivizēt mobilo skatu šajā cilnē"
+   },
+   "copied": {
+      "message": "Kopēts"
+   },
+   "custom_device_add": {
+      "message": "Pievienot pielāgotu ierīci"
+   },
+   "custom_device_dpr": {
+      "message": "Ierīces pikseļu attiecība"
+   },
+   "custom_device_error_name": {
+      "message": "Ierīces nosaukums ir obligāts."
+   },
+   "custom_device_error_os": {
+      "message": "Operētājsistēma ir obligāta."
+   },
+   "custom_device_error_ua": {
+      "message": "Lietotāja aģents ir obligāts."
+   },
+   "custom_device_error_viewport": {
+      "message": "Skata loga platumam un augstumam jābūt no 10 līdz 4096."
+   },
+   "custom_device_height": {
+      "message": "Skata loga augstums (px)"
+   },
+   "custom_device_less": {
+      "message": "Mazāk iestatījumu"
+   },
+   "custom_device_more": {
+      "message": "Vairāk iestatījumu"
+   },
+   "custom_device_name": {
+      "message": "Ierīces nosaukums"
+   },
+   "custom_device_network": {
+      "message": "Tīkls"
+   },
+   "custom_device_os_name": {
+      "message": "Operētājsistēma"
+   },
+   "custom_device_os_version": {
+      "message": "OS versija"
+   },
+   "custom_device_submit": {
+      "message": "Pievienot"
+   },
+   "custom_device_title": {
+      "message": "Pievienot pielāgotu ierīci"
+   },
+   "custom_device_ua": {
+      "message": "Lietotāja aģenta ķēde"
+   },
+   "custom_device_ua_custom": {
+      "message": "Pielāgots lietotāja aģents"
+   },
+   "custom_device_ua_preset": {
+      "message": "Lietotāja aģents"
+   },
+   "custom_device_width": {
+      "message": "Skata loga platums (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Ierīces vizuālo attēlu nevarēja ielādēt. Tas var būt saistīts ar reklāmu bloķētāju vai jūsu uzņēmuma drošības politiku. Simulators joprojām ir pilnībā izmantojams, tikai makets netiek parādīts."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Ierīces makets nav pieejams"
+   },
+   "device_variant_folded": {
+      "message": "Salocīts"
+   },
+   "device_variant_unfolded": {
+      "message": "Izlocīts"
+   },
+   "dimensions": {
+      "message": "Izmēri"
+   },
+   "error": {
+      "message": "Kļūda"
+   },
+   "error_contact": {
+      "message": "{Lūdzu, sazinieties ar mums}, ja problēma saglabājas."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - bezmaksas Chrome paplašinājums, lai pārbaudītu un priekšskatītu jūsu vietnes vairāk nekā 100 ierīcēs"
+   },
+   "extName": {
+      "message": "Mobilā tālruņa simulators - pārbaudiet atsaucīgu vietni"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Neatbildēt"
+   },
+   "feedback_company_type": {
+      "message": "Kāda ir jūsu uzņēmuma veids?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Mazs uzņēmums (10-49 darbinieki)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Neatkarīgais"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Ļoti liels uzņēmums / grupa (5000+ darbinieki)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikrouzņēmums (1-9 darbinieki)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Liels uzņēmums (250-4999 darbinieki)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Vidējs uzņēmums (50-249 darbinieki)"
+   },
+   "feedback_error_required": {
+      "message": "Visi lauki ir tukši 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Cik bieži jūs izmantojat šo paplašinājumu?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Gadījuma"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Vairākas reizes nedēļā"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Ikdienas"
+   },
+   "feedback_frequency_rare": {
+      "message": "Reti"
+   },
+   "feedback_improvements": {
+      "message": "Kādus uzlabojumus jūs vēlētos redzēt?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Ideja, berze, trūkums..."
+   },
+   "feedback_profession": {
+      "message": "Kāda ir jūsu profesionālā nodaļa?"
+   },
+   "feedback_profession_designer": {
+      "message": "Dizains"
+   },
+   "feedback_profession_developer": {
+      "message": "Izstrāde"
+   },
+   "feedback_profession_marketing": {
+      "message": "Mārketings"
+   },
+   "feedback_profession_other": {
+      "message": "Cits"
+   },
+   "feedback_profession_product": {
+      "message": "Produktu vadība"
+   },
+   "feedback_profession_qa": {
+      "message": "Testēšana / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Pārdošana"
+   },
+   "feedback_submit": {
+      "message": "Nosūtīt"
+   },
+   "feedback_submitted": {
+      "message": "Liels paldies par jūsu atsauksmi 🤗"
+   },
+   "feedback_title": {
+      "message": "Palīdziet mums padarīt Mobile FIRST vēl noderīgāku jums 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Pārbaudīt manu vietni, veikt klientu demonstrācijas..."
+   },
+   "feedback_use_cases": {
+      "message": "Kāpēc jūs izmantojat Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Iegūt PRO versiju"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Jaunākie atjauninājumi"
+   },
+   "link": {
+      "message": "Saite"
+   },
+   "logout_modale_button": {
+      "message": "Pieteikties"
+   },
+   "logout_modale_message": {
+      "message": "Šī ierīce vairs nav jūsu atļauto ierīču sarakstā. Ja jūs manuāli noņēmāt šo piekļuvi, nepieciešama jauna pieteikšanās."
+   },
+   "logout_modale_message2": {
+      "message": "Drošības nolūkos jūs automātiski tika izrakstīts no sava konta. Bet jūs varat atkārtoti pieteikties, noklikšķinot uz pogas zemāk."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Vai vēlaties dalīties ar savu abonementu? Lai atļautu citiem cilvēkiem, vienkārši pievienojiet tos no sava konta sadaļas \"Lietotāji\"."
+   },
+   "logout_modale_title": {
+      "message": "Jūs esat automātiski atvienots no šīs ierīces"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Ierīces redzamas cilnē"
+   },
+   "menu_add_window": {
+      "message": "Pievienot logu"
+   },
+   "menu_change_device": {
+      "message": "Mainīt ierīci vai salīdzināt"
+   },
+   "menu_close_alone": {
+      "message": "Atspējot simulatoru"
+   },
+   "menu_close_window": {
+      "message": "Aizvērt šo logu"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Ierīce, kuru meklējat, nav sarakstā? Paziņojiet mums!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Manas pielāgotās ierīces"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Pievienojiet savas pielāgotās ierīces!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Atspējot salīdzināšanas režīmu"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Iespējot salīdzināšanas režīmu"
+   },
+   "menu_extensions": {
+      "message": "Atklājiet mūsu citas Chrome paplašinājumus"
+   },
+   "menu_faq_all": {
+      "message": "Skatīt visus biežāk uzdotos jautājumus"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Kā noteikt, ka mana vietne tiek rādīta simulatorā?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Kā aktivizēt simulatoru privātajā pārlūkošanā?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Kā integrēt attēlu ierīces rāmī?"
+   },
+   "menu_faq_scroll": {
+      "message": "Nevar ritināt simulatorā"
+   },
+   "menu_faq_shortcut": {
+      "message": "Kā iestatīt tastatūras īsceļus?"
+   },
+   "menu_faq_subscription": {
+      "message": "Kāpēc mans abonements nedarbojas?"
+   },
+   "menu_faq_title": {
+      "message": "Biežāk uzdotie jautājumi"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Izlase"
+   },
+   "menu_filter_brand": {
+      "message": "Zīmols"
+   },
+   "menu_filter_clear": {
+      "message": "Notīrīt"
+   },
+   "menu_filter_no_result": {
+      "message": "Neviena ierīce neatbilst šiem filtriem."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Atiestatīt"
+   },
+   "menu_filter_screen": {
+      "message": "Ekrāns"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Dators"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobilais"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Planšetdators"
+   },
+   "menu_filter_selected": {
+      "message": "$1 atlasīts(-i)"
+   },
+   "menu_filter_year": {
+      "message": "Gads"
+   },
+   "menu_info_device": {
+      "message": "Šīs ierīces īpašības un makets"
+   },
+   "menu_info_device_features": {
+      "message": "Īpašības (skatloga izšķirtspēja utt.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Bezmaksas makets caurspīdīgā PNG formātā"
+   },
+   "menu_real_simulation_off": {
+      "message": "Atgriezties pie vietējās simulācijas"
+   },
+   "menu_real_simulation_on": {
+      "message": "Palaist uz īstas ierīces"
+   },
+   "menu_report": {
+      "message": "Ziņot par kļūdu"
+   },
+   "menu_rotate": {
+      "message": "Mainīt orientāciju"
+   },
+   "menu_screencast": {
+      "message": "Ierakstīt ekrāna video"
+   },
+   "menu_screenshot": {
+      "message": "Veikt ekrānuzņēmumu"
+   },
+   "menu_search_placeholder": {
+      "message": "Nosaukums, izšķirtspēja, OS…"
+   },
+   "menu_search_title": {
+      "message": "Meklēt"
+   },
+   "menu_send_improvement": {
+      "message": "Ieteikt uzlabojumu"
+   },
+   "menu_send_message": {
+      "message": "Palīdzības centrs"
+   },
+   "menu_settings": {
+      "message": "Konfigurācija"
+   },
+   "menu_share": {
+      "message": "Dalīties ar kolēģi, draugu,..."
+   },
+   "menu_vote_feature": {
+      "message": "Balsot par funkcijām, kuras vēlaties"
+   },
+   "menu_zoom": {
+      "message": "Pietuvināt ierīcē"
+   },
+   "modale_bug_contact": {
+      "message": "Vai jums ir kļūda vai uzlabojuma ideja? {Sazinieties ar mums}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Vairāk iestatījumu"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Atklājiet jauno vairāku ierīču salīdzināšanas funkciju jau tagad!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Salīdziniet vairāku ierīču vienlaicīgu attēlojumu vienā logā. Ritināšana, klikšķi, tastatūra sinhronizēti."
+   },
+   "new_video_feature_h1": {
+      "message": "Atklājiet jauno video ierakstīšanas funkciju!"
+   },
+   "new_video_feature_h2": {
+      "message": "Ierakstiet ar labāku kvalitāti, ar jaunām opcijām un ar caurspīdīgu fonu"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atjauninājums v4.14.5\u003C/strong>Nozīmīgs \u003Cstrong>izšķirtspējas un kvalitātes\u003C/strong> uzlabojums ekrānuzņēmumiem \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atjauninājums v4.15.0\u003C/strong>Pieskārienu ritināšanas aktivizēšana viedtālruņiem un planšetdatoriem \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atjauninājums v4.15.0\u003C/strong>Aktivizēts \u003Cstrong>pieskāriena ritināšana\u003C/strong> viedtālruņiem un planšetdatoriem."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atjauninājums v4.15.5\u003C/strong>\u003Cul>\u003Cli>Labošana attiecībā uz pilnas lapas ekrānuzņēmumiem \u003Cstrong>vietējos failos\u003C/strong>.\u003C/li>\u003Cli>Labošana attiecībā uz vh, dhv, lvh, svh vienībām \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atjauninājums v4.16.0\u003C/strong>Pievienota iespēja izveidot pielāgotas ierīces \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atjauninājums v4.17.0\u003C/strong>Pievienota vairāku ierīču vienlaicīgas salīdzināšanas funkcija! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Laipni lūdzam Mobile FIRST 👋\u003C/strong>Simulējiet ar vienu klikšķi tālruņus, planšetdatorus un datorus, lai vienkārši pārbaudītu un vizualizētu savas vietnes.\u003Cbr>\u003Cbr>\u003Cstrong>Izvēlne atrodas pa labi ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Neobligāti"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Instalēt"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Šis paplašinājums ļauj jums uztvert jebkuru krāsu ekrānā."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Krāsu izvēlētājs"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identificējiet ar vienu klikšķi fontu, kas izmantots jebkurā tīmekļa lapas tekstā."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Fontu meklētājs"
+   },
+   "other_extensions_h1": {
+      "message": "Atklājiet mūsu pavisam jaunos bezmaksas paplašinājumus"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Īpašie"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Aktivizēt opciju"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Šo simulatoru pēc noklusējuma nevar aktivizēt vietējiem failiem (file:///), bet jūs varat manuāli aktivizēt opciju Chrome iestatījumos."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Šo simulatoru nevar aktivizēt pēc noklusējuma vietējiem failiem (file:///), bet jūs varat atļaut piekļuvi vietējiem failiem Firefox paplašinājuma iestatījumos."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulators nav aktivizējams šajā jūsu pārlūkprogrammas vietējā lapā. Mēģiniet citā cilnē vai pārlūkojiet vietni un pēc tam atkārtoti palaidiet."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Visi video iestatījumi"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Vairāku ierīču salīdzināšana"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Rēķins tiek izrakstīts katru gadu"
+   },
+   "pro_modale_button": {
+      "message": "Es abonēju"
+   },
+   "pro_modale_from": {
+      "message": "No"
+   },
+   "pro_modale_h1": {
+      "message": "Kļūstiet par PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Noņemiet reklāmas"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Konvertējiet savus video ierakstus uz GIF un MP4 formātiem"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simulējiet visas ierīces"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Rediģējiet savus ekrānuzņēmumus"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Salīdziniet vairāk nekā divas ierīces vienlaicīgi"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Pārbaudiet savu vietni uz īstas ierīces, izmantojot mākoņpakalpojumu"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Atbloķēt visus video ierakstīšanas iestatījumus"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Atbloķēt visus iestatījumus"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Ierakstiet video bez ierobežojumiem"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Veiciet neierobežotus ekrānuzņēmumus"
+   },
+   "pro_modale_h2": {
+      "message": "Kļūstiet par PRO un aktīvi veiciniet šī paplašinājuma attīstību, atbalstot tā izstrādātāju."
+   },
+   "pro_modale_link_1": {
+      "message": "Vai"
+   },
+   "pro_modale_link_2": {
+      "message": "es piesakos"
+   },
+   "pro_modale_link_3": {
+      "message": "savā abonenta kontā"
+   },
+   "pro_modale_recurring_month": {
+      "message": "mēnesis"
+   },
+   "pro_modale_savings": {
+      "message": "Ietaupiet"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Gada"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Mēneša"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "pēc jūsu 7 dienu bezmaksas izmēģinājuma"
+   },
+   "pro_modale_trial_button": {
+      "message": "Sākt manu 7 dienu bezmaksas izmēģinājumu"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Izmēģiniet PRO versiju bez maksas 7 dienas"
+   },
+   "pro_modale_trial_note": {
+      "message": "Šodien nav jāmaksā · Bez saistībām, var atcelt jebkurā laikā"
+   },
+   "pro_modale_trial_then": {
+      "message": "pēc tam"
+   },
+   "pro_modale_trial_today": {
+      "message": "šodien"
+   },
+   "real_simulation_baseline": {
+      "message": "Veidojiet uz simulatora, pabeidziet uz Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Pievienot karti"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Maksājuma apstiprināšana neizdevās. Nekāda summa nav iekasēta."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Atcelt"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Maksājums atcelts. Nekāda summa nav iekasēta."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Bankas karte"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Mainīt"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Aizvērt"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Minūšu pirkšana nav pieejama jūsu konta valūtā. Sazinieties ar mums."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Maksājumu jūsu banka ir noraidījusi. Nekāda summa nav iekasēta."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Maksājumu atteica PayPal. Nekāda summa netika iekasēta."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Maksājumu nevarēja veikt. Mēģiniet vēlreiz pēc brīža."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Maksājums jau tiek apstiprināts. Pabeidziet to vai pagaidiet dažas minūtes."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Skatīt rēķinu"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Rēķins tiek izsniegts par katru pirkumu."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Jūsu kontā nav saglabāta neviena bankas karte."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Minūšu pirkšana ir pieejama tikai aktīviem abonementiem."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Maksāt $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Maksāt $1 ar PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Maksājuma veids"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Jūsu maksājums tiek apstrādāts: minūtes tiks pievienotas pēc tā apstiprināšanas."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Mēģināt vēlreiz"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Jūsu banka var lūgt apstiprināt maksājumu jaunā cilnē."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Starpsumma (bez PVN)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minūtes ir pievienotas jūsu kontam."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "PVN ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Jūsu konta minūtes pārvalda administrators. Sazinieties ar viņu, lai tās papildinātu:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Jūsu konta minūtes pārvalda administrators. Sazinieties ar viņu, lai tās papildinātu."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Pirkt $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Kopā (ar PVN)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 par minūti"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Mainīt manu maksājumu karti"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Bez abonementa, derīgas $1 mēnešus"
+   },
+   "real_simulation_contact": {
+      "message": "Kontakts"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Sazinieties ar savas komandas administratoru, lai iegūtu vairāk minūšu."
+   },
+   "real_simulation_contact_us": {
+      "message": "Sazinieties ar mums"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Turpiniet savus testus"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Saderīgs ar Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Šī ierīce nav pieejama reālai simulācijai."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Skatīt saderīgās ierīces"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 simulatora ierīces var tikt palaistas reālai simulācijai. Pārējās paliek pieejamas vietējai simulācijai."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Saderīgās ierīces"
+   },
+   "real_simulation_disabled": {
+      "message": "Simulācija uz īstas ierīces ir īslaicīgi atspējota. Mēs strādājam, lai to atjaunotu pēc iespējas ātrāk, lūdzu, mēģiniet vēlāk."
+   },
+   "real_simulation_error": {
+      "message": "Īstā ierīce nav sasniedzama. Pārbaudiet savu savienojumu un mēģiniet vēlreiz."
+   },
+   "real_simulation_geolocation": {
+      "message": "Atrašanās vieta"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Sesija uz reālas ierīces tika pārtraukta pēc $1 neaktivitātes."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Automātiska izslēgšana pēc neaktivitātes"
+   },
+   "real_simulation_language": {
+      "message": "Valoda"
+   },
+   "real_simulation_learn_more": {
+      "message": "Uzzināt vairāk"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Jūsu vecais maksas plāns neietver simulāciju uz reālas ierīces. Lai izmantotu šo funkciju, pārejiet uz kādu no mūsu jaunajiem plāniem."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Pārejiet uz jaunajiem plāniem"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Atjaunināt manu abonementu"
+   },
+   "real_simulation_local_help": {
+      "message": "Kā izveidot tuneli?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Ievadiet publisku adresi, nevis vietējo adresi."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://piemers.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Šī vietne darbojas uz vietējā servera: palaižot, jums tiks piedāvāts to padarīt pieejamu internetā, izmantojot tuneli (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Palaist caur šo tuneli"
+   },
+   "real_simulation_local_text": {
+      "message": "Izmantojiet tuneli, piemēram, ar zemāk esošo komandu, un pēc tam ielīmējiet iegūto publisko adresi."
+   },
+   "real_simulation_local_title": {
+      "message": "Šī vietne darbojas uz vietējā servera, ko īstā ierīce nevar sasniegt."
+   },
+   "real_simulation_local_url": {
+      "message": "Reālai simulācijai nepieciešama tīmekļa lapa http(s). Tā nedarbojas uz vietējiem failiem."
+   },
+   "real_simulation_location_apply": {
+      "message": "Pielietot pozīciju"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Atcelt"
+   },
+   "real_simulation_location_change": {
+      "message": "Mainīt GPS atrašanās vietu"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Doties uz koordinātām"
+   },
+   "real_simulation_location_custom": {
+      "message": "Pielāgota pozīcija"
+   },
+   "real_simulation_location_default": {
+      "message": "Parīze"
+   },
+   "real_simulation_location_hint": {
+      "message": "Klikšķiniet vai velciet adatu"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Plat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Gar."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Nav atrasta neviena vieta."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Pārvietot uz centru"
+   },
+   "real_simulation_location_recents": {
+      "message": "Nesenie"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Atrašanās vietas noteikšana…"
+   },
+   "real_simulation_location_results": {
+      "message": "Rezultāti"
+   },
+   "real_simulation_location_search": {
+      "message": "Adrese, pilsēta vai koordinātas"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Meklēšana pašlaik nav pieejama. Jūs varat novietot adatu kartē."
+   },
+   "real_simulation_location_selected": {
+      "message": "Izvēlētais punkts"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS atrašanās vieta"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Pietuvināt"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Attālināt"
+   },
+   "real_simulation_login_required": {
+      "message": "Piesakieties savā Mobile FIRST kontā, lai palaistu savu vietni uz īstas ierīces."
+   },
+   "real_simulation_max_duration": {
+      "message": "Sesija uz īstas ierīces sasniedza maksimālo ilgumu. Palaidiet jaunu, lai turpinātu testēšanu."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minūtes Live Device / mēnesī"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "iekļautas jau no Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ visas PRO funkcijas"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(ierīces, iestatījumi,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Skatīt sarakstu"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "No jaunākajiem iPhone līdz visizplatītākajiem Android."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 ierīces gatavas dažu sekunžu laikā."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Dzimtie veidlapu lauki, sistēmas tastatūra un pielāgota GPS atrašanās vieta."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Visas īsta mobilā OS funkcijas"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Dzimtie Safari WebKit un Chrome Android, lai identificētu jebkuru attēlošanas problēmu."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Īsts renderēšanas dzinējs."
+   },
+   "real_simulation_modale_from": {
+      "message": "no"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Veidojiet simulatorā, pabeidziet reālos apstākļos"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simulators joprojām ir ideāls rīks, lai ātri izstrādātu un iterētu visos ekrāna formātos.\u003Cbr>Apstiprināšanas brīdī Live device var pārņemt ar iOS vai Android ierīci, kas tiek mitināta mākonī un vadīta tieši no jūsu cilnes."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Tiešraidē"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Pieslēgties"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Jau abonējat?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Skatīt citus plānus"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ mēnesī"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minūtes\u003C/strong> / mēnesī iekļautas jūsu plānā \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Skatīt plānus"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Nepieciešamas vairāk minūtes?"
+   },
+   "real_simulation_or": {
+      "message": "vai"
+   },
+   "real_simulation_os_version": {
+      "message": "Versija $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Atjaunināt maksājumu"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Jūsu abonementa pēdējais maksājums neizdevās. Atjauniniet savu maksājuma veidu, lai atgūtu savas simulācijas minūtes uz reālas ierīces."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Jūsu komandas abonementa pēdējais maksājums neizdevās. Jūsu simulācijas minūtes uz reālas ierīces atgriezīsies, tiklīdz tās administrators to būs nokārtojis."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Maksājums gaida"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simulācija uz reālas ierīces ir pieejama tikai mūsu maksas plānos."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Jūs esat iztērējis $1 pieejamās minūtes"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Jūs esat izmantojis visas savas minūtes uz īstas ierīces šomēnes. Vietējā simulācija joprojām ir pieejama."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Lietojuma ierobežojumu atiestatīšana \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 minūtes atlikušas šomēnes"
+   },
+   "real_simulation_retry": {
+      "message": "Mēģināt vēlreiz"
+   },
+   "real_simulation_session_ended": {
+      "message": "Sesija uz īstas ierīces beidzās pēc neaktivitātes perioda."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Sesija uz īstas ierīces tika pārtraukta, jo tā bija atvērta vairākās vietās vienlaikus."
+   },
+   "real_simulation_start": {
+      "message": "Palaist mākoņa simulatoru"
+   },
+   "real_simulation_starting": {
+      "message": "Savienojums ar īstu ierīci…"
+   },
+   "real_simulation_title": {
+      "message": "Live device simulācija"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simulācija uz reālas ierīces nav pieejama izmēģinājuma periodā. Jūsu minūtes būs pieejamas, sākot no jūsu abonementa sākuma."
+   },
+   "real_simulation_trial_title": {
+      "message": "Nav iekļauta izmēģinājuma laikā"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Kopēt"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare dokumentācija"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Es sapratu"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "lejupielādes"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare Quick Tunnels neprasa reģistrāciju. Adrese mainās katru reizi, kad to palaižat, un tās ir paredzētas tikai testēšanai, nevis ražošanai."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Bezmaksas un bez konta."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Komanda Debian / Ubuntu (x86_64). Citas distribūcijas:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Īstā ierīce darbojas mākoņpakalpojumā: tā neredz jūsu datoru. Tunelis piešķir jūsu vietējam serverim pagaidu publisko adresi testēšanas laikā."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Pārbaudīt vietējo vietni uz īstas ierīces"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Ja lapa ir bloķēta, atļaujiet tuneļa adresi"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Izstrādes serveri atsakās no nezināmiem resursdatoru nosaukumiem. Ar Vite, pievienojiet vite.config; ar webpack-dev-server, izmantojiet allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Instalējiet cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Kopējiet tuneļa adresi terminālī"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Pēc dažām sekundēm parādīsies logs «\u003Cem>Your quick Tunnel has been created!\u003C/em>». Kopējiet tajā esošo adresi, \u003Cstrong>https://…trycloudflare.com\u003C/strong>, un ielīmējiet to ierīces laukā."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Palaidiet tuneli uz savu vietējo serveri"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Adrese var aizņemt līdz minūtei, lai atbildētu pēc izveides: ja ierīce parāda kļūdu, pagaidiet un mēģiniet vēlreiz."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Daudzas \u003Ccode>INF\u003C/code> rindas apkārt ir normālas: tās ir tehniskas informācijas, kuras varat ignorēt."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Atstājiet termināli atvērtu testēšanas laikā: tunelis apstājas, kad to aizverat vai nospiežat \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Jauna adrese tiek ģenerēta katru reizi, kad to palaižat."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Pāriet uz augstāku plānu"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 minūte, nevis $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /mēnesī"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/mēnesī"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minūtes tiek atjaunotas katru mēnesi"
+   },
+   "real_simulation_usage": {
+      "message": "Lietošana"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Jūs esat iztērējis $1 minūtes no $2 minūtēm plānā $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Nevar iegūt jūsu patēriņu."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Kā jūs vērtētu šo paplašinājumu?"
+   },
+   "review_note_feedback": {
+      "message": "Paldies par jūsu atsauksmi, nevilcinieties nosūtīt mums ziņu, lai mēs varētu uzlabot šo paplašinājumu."
+   },
+   "review_note_store": {
+      "message": "Paldies par jūsu atsauksmēm, nevilcinieties pievienot vērtējumu paplašinājuma lapā. Es būtu ļoti pateicīgs 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Kameras piekļuves atļauja liegta."
+   },
+   "screencast_camera_resize": {
+      "message": "Velciet, lai mainītu izmēru"
+   },
+   "screencast_error": {
+      "message": "Radās kļūda ierakstīšanas laikā. {Noklikšķiniet šeit} risinājumam."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Jūsu Chrome versija ir pārāk veca šai funkcijai. Lūdzu, atjauniniet Chrome uz versiju, kas ir augstāka par 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Lūdzu, kopīgojiet pašreizējo logu (nevis visu ekrānu), lai ieraksts būtu pareizi ierāmēts."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Jūs esat sasniedzis {n} video dienas limitu."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Mikrofona piekļuves atļauja liegta."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Video ieraksti ir ierobežoti līdz 5 minūtēm bezmaksas versijā."
+   },
+   "screencast_modale_converting": {
+      "message": "Konvertēšana… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Saderīgs visur, bet zemāka kvalitāte (ar caurspīdīgumu, ja opcija aktivizēta)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Labāka saderība ar PowerPoint, bet bez caurspīdīguma"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Lejupielādēt noklusējuma WEBM formātā (ar caurspīdīgumu, ja opcija aktivizēta)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Maksimālais GIF ilgums ir 60 sekundes. Pārsniedzot šo laiku, fails būtu pārāk liels."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Padoms: lai daudz ātrāk konvertētu uz MP4, pirms ierakstīšanas atspējojiet opciju \"Caurspīdīgs fons\"."
+   },
+   "screencast_modale_resolution": {
+      "message": "Izšķirtspēja"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Pielāgots (platums pikseļos)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Oriģināls"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Šis video ir pārāk liels, lai to kopīgotu (maksimums 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Izveidojiet saiti uz šo video klientam vai savai komandai"
+   },
+   "screencast_modale_share_login": {
+      "message": "Izveidojiet saiti uz šo video klientam vai savai komandai. Pietiek ar bezmaksas Mobile FIRST kontu."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Saīsiniet to ar pogu Rediģēt, lai varētu kopīgot."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Augšupielādē… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Piemērot"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Atcelt"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Apgrieziet video sākumu vai beigas pirms eksportēšanas"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Apgriešana… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Video kvalitāte ietekmē bitu pārraides ātrumu, fps un ieraksta izšķirtspēju. Jo augstāka kvalitāte, jo lielāks būs fails."
+   },
+   "screencast_start_recording": {
+      "message": "Sākt ierakstīšanu"
+   },
+   "screencast_tooltip_device": {
+      "message": "Tikai ierīces video ieraksts"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Cilnes video ieraksts ar ierīci"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Ģenerēt ekrānuzņēmumu"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Zīmēt bultiņu"
+   },
+   "screenshot_editor_blur": {
+      "message": "Izpludināt zonu"
+   },
+   "screenshot_editor_bold": {
+      "message": "Treknraksts"
+   },
+   "screenshot_editor_clear": {
+      "message": "Notīrīt visu"
+   },
+   "screenshot_editor_close": {
+      "message": "Aizvērt redaktoru"
+   },
+   "screenshot_editor_color": {
+      "message": "Līnijas krāsa"
+   },
+   "screenshot_editor_crop": {
+      "message": "Apgriezt"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Lietot"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Atcelt apgriešanu"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Atiestatīt rāmi"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Pielāgota krāsa"
+   },
+   "screenshot_editor_delete": {
+      "message": "Dzēst"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Dublēt"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Zīmēt apli"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Bez aizpildījuma"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Viegls aizpildījums"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Pilns aizpildījums"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Teksta izmērs"
+   },
+   "screenshot_editor_hide": {
+      "message": "Paslēpt"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Izcēlums"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Izpludinājuma intensitāte"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Bulta"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Izpludināta zona"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Elipse"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Izcēlums"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Līnija"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Brīvrokas zīmējums"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Taisnstūris"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Poga"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Teksts"
+   },
+   "screenshot_editor_layers": {
+      "message": "Slāņi"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Pašlaik nav neviena slāņa. Zīmējiet uz attēla, lai pievienotu."
+   },
+   "screenshot_editor_line": {
+      "message": "Zīmēt līniju"
+   },
+   "screenshot_editor_lock": {
+      "message": "Bloķēt"
+   },
+   "screenshot_editor_pen": {
+      "message": "Brīvā zīmēšana"
+   },
+   "screenshot_editor_rect": {
+      "message": "Zīmēt taisnstūri"
+   },
+   "screenshot_editor_redo": {
+      "message": "Atcelt atsaukšanu"
+   },
+   "screenshot_editor_select": {
+      "message": "Atlasīt un pārvietot"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Ēna"
+   },
+   "screenshot_editor_show": {
+      "message": "Parādīt"
+   },
+   "screenshot_editor_size": {
+      "message": "Izmērs"
+   },
+   "screenshot_editor_step": {
+      "message": "Numurēta poga"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Līnijas platums"
+   },
+   "screenshot_editor_text": {
+      "message": "Pievienot tekstu"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Teksts uz fona"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Teksts ar kontūru"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Vienkāršs teksts"
+   },
+   "screenshot_editor_undo": {
+      "message": "Atsaukt pēdējo darbību"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Atbloķēt"
+   },
+   "screenshot_menu_1": {
+      "message": "Ekrānuzņēmums ar ierīci"
+   },
+   "screenshot_menu_2": {
+      "message": "Tikai vietnes ekrānuzņēmums"
+   },
+   "screenshot_menu_3": {
+      "message": "Visas lapas ekrānuzņēmums"
+   },
+   "screenshot_menu_4": {
+      "message": "Visas cilnes ekrānuzņēmums"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Jūs esat sasniedzis {n} ekrānuzņēmumu dienas limitu."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Apturēt pirms lapas beigām"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Anotēt"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Pievienojiet bultas, tekstu un formas pirms eksportēšanas"
+   },
+   "screenshot_modale_copy": {
+      "message": "Kopēt attēlu starpliktuvē"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Kopēt attēlu"
+   },
+   "screenshot_modale_download": {
+      "message": "Lejupielādēt {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Lejupielādēt PNG formātā (bez saspiešanas)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Lejupielādēt WEBP formātā, saderīgs gandrīz visur un optimizēta saspiešana (ieteicams)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Rediģēt ekrānuzņēmumu"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Rediģēt"
+   },
+   "screenshot_modale_export": {
+      "message": "Eksportēt"
+   },
+   "screenshot_modale_format": {
+      "message": "Formāts"
+   },
+   "screenshot_modale_help": {
+      "message": "Lai saglabātu attēlu lielā formātā, vienkārši noklikšķiniet ar peles labo pogu uz tā un izvēlieties \"Kopēt attēlu\" vai \"Saglabāt\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Atvērt redaktoru"
+   },
+   "screenshot_modale_share": {
+      "message": "Kopīgot"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Jums jau ir konts?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Kopēt saiti"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Izveidot kopīgošanas saiti"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 diena"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} dienas"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Šis ekrānuzņēmums ir pārāk liels, lai to kopīgotu (maksimums 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Piesakieties savā Mobile FIRST kontā, lai kopīgotu savus ekrānuzņēmumus."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Šī opcija ir pieejama tikai PRO abonentiem."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Jūs esat sasniedzis bezmaksas versijas 50 aktīvo saišu limitu. Pagaidiet, līdz kāda saite beidzas, vai pārejiet uz PRO versiju."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Derīguma termiņš"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Šī saite beidzas {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Ģenerējiet saiti uz šo ekrānuzņēmumu klientam vai savai komandai"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Ģenerējiet saiti uz šo ekrānuzņēmumu klientam vai savai komandai. Pietiek ar bezmaksas Mobile FIRST kontu."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Skatīt manas kopīgotās saites"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Nekad"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Šī saite nekad nebeidzas."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Izveidot citu saiti"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Aizsargāt ar paroli"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Parole"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Dzēst šo saiti"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Redzams tikai komandai {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Redzams tikai jūsu komandai"
+   },
+   "screenshot_modale_title": {
+      "message": "Ekrānuzņēmums"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Ekrānuzņēmums lejupielādēts"
+   },
+   "screenshot_toast_open": {
+      "message": "Atvērt"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Konteksts"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Dažu tehnisko ierobežojumu dēļ, iespējams, ka, veicot ekrānuzņēmumu, jūs saņemsiet šo kļūdas ziņojumu."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Risinājums"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Šajā gadījumā, lai sāktu uzņemšanu, vienkārši noklikšķiniet ar peles labo pogu jebkurā vietā lapā, izvēlieties \"Mobilais simulators\" un pēc tam \"📷 Veikt ekrānuzņēmumu\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Ekrānuzņēmuma risinājums"
+   },
+   "see_less": {
+      "message": "Skatīt mazāk"
+   },
+   "see_more": {
+      "message": "Skatīt vairāk"
+   },
+   "select": {
+      "message": "Izvēlēties..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Reģistrējieties, lai atbloķētu PRO versiju, vai piesakieties, ja jums jau ir konts."
+   },
+   "settings_account_cta_title": {
+      "message": "Piekļūstiet savam kontam"
+   },
+   "settings_account_greeting": {
+      "message": "Sveiki $1,"
+   },
+   "settings_background_image": {
+      "message": "Fona attēls"
+   },
+   "settings_background_image_choose": {
+      "message": "Izvēlēties attēlu"
+   },
+   "settings_background_image_empty": {
+      "message": "Nav attēla"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Attēlu neizdevās ielādēt"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Attēls ir pārāk liels"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Šis fails nav attēls"
+   },
+   "settings_background_image_layout": {
+      "message": "Izkārtojums"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Apakšā pa kreisi"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Apakšā pa labi"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Centrēt"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Ietilpināt"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Aizpildīt"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Flīzēt"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Izstiept"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Augšā pa kreisi"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Augšā pa labi"
+   },
+   "settings_background_image_remove": {
+      "message": "Noņemt"
+   },
+   "settings_background_image_replace": {
+      "message": "Aizstāt"
+   },
+   "settings_background_image_size": {
+      "message": "Izmērs"
+   },
+   "settings_batterie_level": {
+      "message": "Baterijas līmenis ierīces galvenē (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Atspējot Service Workers simulatorā"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker var nodrošināt lapas no savas kešatmiņas, apejot simulatoru: tādā gadījumā vietne var tikt parādīta datora versijā, nepareizā valodā vai netikt parādīta vispār. Noņemiet atzīmi tikai tad, ja jūsu vietnes darbībai ir nepieciešams tās Service Worker."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Palīdzēt izstrādātājam uzlabot paplašinājumu, daloties ar 100 % anonīmiem un nepersoniskiem lietošanas datiem."
+   },
+   "settings_change_background": {
+      "message": "Mainīt fona krāsu"
+   },
+   "settings_change_cursor": {
+      "message": "Pieskaršanās ritināšana un mobilā kursora attēlojums"
+   },
+   "settings_countdown": {
+      "message": "Atpakaļskaitīšana (sekundes)"
+   },
+   "settings_default_device": {
+      "message": "Noklusējuma terminālis katrai aktivizācijai"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Izvēlēties ierīci"
+   },
+   "settings_device_default_url": {
+      "message": "Mainīt URL, kas tiek rādīts ierīcē"
+   },
+   "settings_device_forced_time": {
+      "message": "Piespiest ierīcē rādīto laiku"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Atgriezties pie pašreizējā laika"
+   },
+   "settings_device_hide": {
+      "message": "Rādīt ierīces rāmi"
+   },
+   "settings_device_language": {
+      "message": "Ierīces valoda"
+   },
+   "settings_device_language_default": {
+      "message": "Pārlūkprogrammas valoda"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Displeja pielāgošanas iestatījumi nav aktīvi Live device sesijas laikā."
+   },
+   "settings_fullscreen": {
+      "message": "Vietne pilnekrāna režīmā ierīcē"
+   },
+   "settings_h2_advanced": {
+      "message": "Papildu iestatījumi"
+   },
+   "settings_h2_customization": {
+      "message": "Pielāgošana"
+   },
+   "settings_h2_device": {
+      "message": "Ierīce"
+   },
+   "settings_h2_display": {
+      "message": "Globālais displejs"
+   },
+   "settings_h2_global": {
+      "message": "Vispārīgi"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Vairāku logu režīms"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Paslēpt ierīces pārlūka saskarni (adreses joslu utt.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simulēt tastatūras parādīšanos rakstīšanas laikā"
+   },
+   "settings_login_button": {
+      "message": "Pieteikties"
+   },
+   "settings_microphone": {
+      "message": "Mikrofons"
+   },
+   "settings_nav_account": {
+      "message": "Konts"
+   },
+   "settings_nav_advanced": {
+      "message": "Papildu"
+   },
+   "settings_nav_appearance": {
+      "message": "Izskats"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Ierīce"
+   },
+   "settings_nav_screencasts": {
+      "message": "Video ieraksti"
+   },
+   "settings_nav_screenshots": {
+      "message": "Ekrānuzņēmumi"
+   },
+   "settings_network_name": {
+      "message": "Mobilā tīkla nosaukums"
+   },
+   "settings_network_name_disabled": {
+      "message": "Vispirms izvēlieties \"tīkls + tīkla nosaukums + akumulators\" statusa joslas ikonās."
+   },
+   "settings_os_display": {
+      "message": "OS displejs"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Rāda OS statusa joslu un pārlūkprogrammu (adreses joslu)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Slēpj pārlūkprogrammu, bet saglabā OS statusa joslu."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Slēpj OS statusa joslu un pārlūkprogrammu."
+   },
+   "settings_presenter_mode": {
+      "message": "Prezentācijas režīms (labās puses izvēlne redzama tikai, kad tiek pārbraukts pāri)"
+   },
+   "settings_pro_account": {
+      "message": "Pārvaldīt manu abonementu"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Jūsu abonements beigsies"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Jūsu abonementa atjaunošana neizdevās. Lūdzu, atjauniniet savu maksājumu informāciju, lai saglabātu PRO versiju."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Atkārtoti aktivizēt manu abonementu"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Automātiski noteikt un parādīt PWA kā mobilo lietotni."
+   },
+   "settings_recording_click_animation": {
+      "message": "Rādīt animāciju katram klikšķim ierakstīšanas laikā"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Iekļaut vietnes skaņu video"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Automātiski lejupielādēt ekrānuzņēmumus datorā"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Noklusējuma formāts"
+   },
+   "settings_scrollbar_show": {
+      "message": "Rādīt vietējo ritjoslu ierīcē"
+   },
+   "settings_shortcuts": {
+      "message": "Definēt tastatūras īsceļus"
+   },
+   "settings_signup_button": {
+      "message": "Reģistrēties"
+   },
+   "settings_status_bar": {
+      "message": "Statusa joslas ikonas"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Lidmašīnas režīms un akumulators"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobilais tīkls, 5G un akumulators"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobilais tīkls, Wi-Fi un akumulators"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi un akumulators"
+   },
+   "settings_subscribe": {
+      "message": "Atbloķēt PRO versiju"
+   },
+   "settings_subscribe_button": {
+      "message": "Abonēt"
+   },
+   "settings_sync_events": {
+      "message": "Sinhronizēt notikumus starp logiem (klikšķis, ritināšana utt.)"
+   },
+   "settings_theme": {
+      "message": "Tēma"
+   },
+   "settings_theme_auto": {
+      "message": "Automātiska"
+   },
+   "settings_theme_dark": {
+      "message": "Tumša"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Kad fons ir aktīvs, motīvs automātiski pielāgojas tā krāsām."
+   },
+   "settings_theme_light": {
+      "message": "Gaiša"
+   },
+   "settings_title": {
+      "message": "Iestatījumi"
+   },
+   "settings_transparent_background": {
+      "message": "Caurspīdīgs fons"
+   },
+   "settings_transparent_background_info": {
+      "message": "Šī opcija ietver vairāk aprēķinu un tādējādi potenciālu attēlojuma palēnināšanos atkarībā no jūsu datora (saderīga tikai ar WEBM un GIF formātiem)"
+   },
+   "settings_video_quality": {
+      "message": "Video kvalitāte"
+   },
+   "settings_video_quality_high": {
+      "message": "Lieliska"
+   },
+   "settings_video_quality_low": {
+      "message": "Vidēja"
+   },
+   "settings_video_quality_medium": {
+      "message": "Laba"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Vai šis mobilais simulators jums ir noderīgs?"
+   },
+   "sharing_h2": {
+      "message": "Tad dalieties ar to ar saviem kolēģiem vai draugiem"
+   },
+   "sharing_review_1": {
+      "message": "Un, ja jums ir minūte, lai"
+   },
+   "sharing_review_2": {
+      "message": "pievienotu atsauksmi"
+   },
+   "sharing_review_3": {
+      "message": "tad tas ir ķirsis uz kūkas! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Es pievienoju atsauksmi"
+   },
+   "sharing_txt": {
+      "message": "Simulators, lai pārbaudītu savu vietni mobilajā un planšetdatorā"
+   },
+   "shortcut_real_simulation": {
+      "message": "Palaist / apturēt simulāciju uz īstas ierīces"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Šis ir tikai attēls. Izmantojiet savu tastatūru."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 neatļauj savu lapu attēlošanu citas lapas ietvaros: vietni nevar simulēt pārlūkā Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Šis ir tikai attēls. Lai mainītu URL, izmantojiet Chrome lauku augstāk."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Planšetdatori"
+   },
+   "try_it": {
+      "message": "Izmēģiniet tagad"
+   },
+   "update_4_14_5_description": {
+      "message": "Ievērojams ekrānuzņēmumu izšķirtspējas un kvalitātes uzlabojums."
+   },
+   "update_4_14_5_title": {
+      "message": "Asāki ekrānuzņēmumi"
+   },
+   "update_4_15_0_description": {
+      "message": "Pieskārienu ritināšanas iespējošana viedtālruņos un planšetdatoros."
+   },
+   "update_4_15_0_title": {
+      "message": "Pieskārienu ritināšana"
+   },
+   "update_4_15_5_description": {
+      "message": "Pilnas lapas ekrānuzņēmumi vietējos failos un iOS 26 displeja vienību labojumi (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Labojumi"
+   },
+   "update_4_16_0_description": {
+      "message": "Tagad varat pievienot savas ierīces ar specifiskiem izmēriem."
+   },
+   "update_4_16_0_title": {
+      "message": "Pielāgotas ierīces"
+   },
+   "update_4_17_0_description": {
+      "message": "Salīdziniet vairākas ierīces vienlaicīgi blakus. Klikšķi, ritināšana un tastatūra ir sinhronizēti."
+   },
+   "update_4_17_0_title": {
+      "message": "Ierīču salīdzināšana"
+   },
+   "update_4_19_0_description": {
+      "message": "3 Google Pixel 10 modeļi, Motorola Razr 70 Ultra, Infinix Hot 70 un Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 jaunas Android ierīces"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max un salokāmais iPhone Duo, salocītā un atlocītā versijā."
+   },
+   "update_4_21_0_title": {
+      "message": "4 jauni iPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "Palaidiet savu vietni uz iOS vai Android ierīces, kas tiek mitināta mākoņpakalpojumā un vadīta tieši no jūsu cilnes."
+   },
+   "update_4_22_0_title": {
+      "message": "Atklājiet Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Pielāgojiet simulatora fonu ar sev tīkamu attēlu iestatījumos."
+   },
+   "update_4_23_0_title": {
+      "message": "Fona attēls"
+   },
+   "update_4_24_0_description": {
+      "message": "Jaunas: Google Pixel 11 Pro un Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (salocīts un atlocīts), HP OmniBook 5 14\", Dell E2222H 22\" ekrāns un Samsung The Frame 65\" TV.\n\nTagad bezmaksas: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 un S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 jaunas ierīces un 8 bezmaksas"
+   },
+   "update_4_25_0_description": {
+      "message": "Ekrānuzņēmumu redaktors tagad ir bezmaksas: anotējiet savus ekrānuzņēmumus ar bultām, tekstu un formām pirms eksportēšanas. Tagad varat arī kopīgot savus ekrānuzņēmumus ar vienu klikšķi."
+   },
+   "update_4_25_0_title": {
+      "message": "Jauns ekrānuzņēmumu redaktors un kopīgošanas saites"
+   },
+   "update_4_26_0_description": {
+      "message": "Apgrieziet savus ekrānuzņēmumus tieši redaktorā. Datoriem tagad ir sava kategorija, un Mac parāda macOS 27 Safari joslu.\n\nJauni: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" un iPad A16 11\".\n\nTagad bez maksas: Dell Latitude 3420 14\" un Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Ekrānuzņēmumu apgriešana un 9 jaunas ierīces"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 līdz 18 rāda iOS 27 un 17 Android ierīces rāda Android 17 ar jauno statusa joslu. Visi iPad tagad rāda iPadOS 27 Safari joslu.\n\nIzvēlieties statusa joslas ikonas un mobilā tīkla nosaukumu (5G, LTE, 4G…) sadaļā Iestatījumi > Ierīce > Pielāgošana (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 un statusa joslas pielāgošana"
+   },
+   "update_4_28_0_description": {
+      "message": "Jauns meklēšanas lauks un filtri pēc OS, zīmola, gada un ekrāna izmēra ierīču izvēlnē.\n\niOS 27 tastatūras pielāgojas lauka tipam (e-pasts, numurs, URL…). Video ieraksti tagad ietver vietnes skaņu.\n\nUn pievienota Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Ierīču filtri, iOS 27 tastatūras un jauna ierīce HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Izvēlieties simulētās ierīces valodu: testētā vietne to saņem, un saskarne mainās no labās uz kreiso pusi arābu vai ebreju valodai.\n\nPārslēdzieties no portreta uz ainavu, nepārlādējot lapu.\n\nJaunas ierīces: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a un ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Ierīces valoda un tūlītēja rotācija"
+   },
+   "update_4_30_0_description": {
+      "message": "Operētājsistēmā iOS 26/27 attēlojums tagad ir pielāgots pēc īsta iPhone: viewport, vh vienības, safe-area un Safari josla Liquid Glass stilā. PWA lietotnes atveras tāpat kā iPhone tālrunī (black-translucent, fullscreen, minimal-ui).\n\nTestēto vietņu gaišā vai tumšā tēma tagad atbilst paplašinājuma tēmai."
+   },
+   "update_4_30_0_title": {
+      "message": "Precīzāks Safari iOS 26/27 un citi labojumi"
+   },
+   "update_tag_feature": {
+      "message": "FUNKCIJA"
+   },
+   "update_tag_fix": {
+      "message": "LABOJUMS"
+   },
+   "update_tag_improvement": {
+      "message": "UZLABOJUMS"
+   },
+   "update_tag_new": {
+      "message": "JAUNS"
+   },
+   "windows_taskbar_search": {
+      "message": "Meklēt"
+   }
+}

@@ -1,0 +1,35 @@
+{
+  "rows": 20,
+  "mismatches": [],
+  "source_hashes": {
+    "manifest.json": "96154f467b6c8c3e2ff38cb72721695d2d54b05993f6d7578d1fd057bfd295ae",
+    "stt.json": "eac7f08c3f189e54ec60dda5c0ba1824837ef6cddda51b9cdc14bb5e18a65aa0",
+    "metode.json": "ac1022e3496c70b3fb967fe907497dfd295fe07b51aa9dc14972d237a4b05c0c",
+    "analisis.json": "fcd5da7e4d8ad8ae61a143fdade426f71f92f4906a7dd6f66f0b7c477376b404"
+  },
+  "versions": {
+    "jiwer": "4.0.0",
+    "numpy": "2.0.2",
+    "scipy": "1.15.3"
+  },
+  "groups": {
+    "semua": {
+      "n": 20,
+      "stt": 7.745900910722574,
+      "llm": 6.041758103707309,
+      "pooled_stt": 7.5504322766570615
+    },
+    "rekaman": {
+      "n": 8,
+      "stt": 12.42863690990109,
+      "llm": 11.75642717847057,
+      "pooled_stt": 12.646370023419204
+    },
+    "sintetis": {
+      "n": 12,
+      "stt": 4.62407691127023,
+      "llm": 2.231978720531801,
+      "pooled_stt": 4.568296025582458
+    }
+  }
+}

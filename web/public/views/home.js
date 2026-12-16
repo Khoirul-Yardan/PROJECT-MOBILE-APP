@@ -4,6 +4,7 @@ import { listConversations } from '../chat-history.js';
 import { Native } from '../bridge.js';
 import { navigate } from '../router.js';
 import { getWorkspaceMode } from '../workspace-mode.js';
+import { startHomeTutorial, shouldStartHomeTutorial } from '../home-tutorial.js';
 
 const STATUS_LABEL = {
   recording: 'Merekam',
@@ -28,8 +29,9 @@ export default async function render(root) {
       <div class="topbar">
         <h1 class="home-brand">${logoSvg(48)}<span><span class="wordmark">NAWALA</span><span class="home-brand-sub">${mode === 'umum' ? 'Mode Umum' : 'Mode Medis / RS'}</span></span></h1>
         <div class="row" style="gap:6px;">
-          <button class="icon-button" data-go="/settings/activity" aria-label="Lihat aktivitas">${icon('bell')}</button>
-          <button class="avatar" data-go="/settings/profile" aria-label="Buka profil">${escapeHtml(initial(name))}</button>
+          <button type="button" class="icon-button" id="home-tutorial-btn" aria-label="Panduan beranda" title="Panduan beranda">${icon('help')}</button>
+          <button type="button" class="icon-button" data-go="/settings/activity" aria-label="Lihat aktivitas">${icon('bell')}</button>
+          <button type="button" class="avatar" data-go="/settings/profile" aria-label="Buka profil">${escapeHtml(initial(name))}</button>
         </div>
       </div>
       <section class="home-greeting">
@@ -57,7 +59,30 @@ export default async function render(root) {
   const overviewEl = el.querySelector('#home-overview');
   const actionsEl = el.querySelector('#home-actions');
   const recentEl = el.querySelector('#home-recent');
+  const tutorialBtn = el.querySelector('#home-tutorial-btn');
   let disposed = false;
+  let tutorialCtrl = null;
+
+  function openTutorial() {
+    if (disposed) return;
+    tutorialCtrl?.dispose?.();
+    tutorialCtrl = startHomeTutorial({ mode, user });
+  }
+
+  function maybeAutoStartTutorial() {
+    if (disposed) return;
+    const query = location.hash.split('?')[1] || '';
+    const requested = new URLSearchParams(query).get('tutorial') === '1';
+    if (!requested && !shouldStartHomeTutorial(user)) return;
+    if (requested) {
+      try { history.replaceState(null, '', '#/home'); } catch { /* ignore */ }
+    }
+    requestAnimationFrame(() => {
+      if (!disposed) openTutorial();
+    });
+  }
+
+  tutorialBtn.onclick = openTutorial;
 
   if (mode === 'umum') {
     const startChat = h(`
@@ -102,6 +127,7 @@ export default async function render(root) {
         recentEl.appendChild(item);
       }
     }
+    maybeAutoStartTutorial();
     return { dispose() { disposed = true; } };
   }
 
@@ -170,5 +196,6 @@ export default async function render(root) {
 
   await refreshMedis();
   const unwatch = watchBpjsSessions(() => refreshMedis());
+  maybeAutoStartTutorial();
   return { dispose() { disposed = true; unwatch(); } };
 }

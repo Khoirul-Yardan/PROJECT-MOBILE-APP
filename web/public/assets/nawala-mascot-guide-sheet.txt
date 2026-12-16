@@ -1,0 +1,7 @@
+NAWALA mascot guide animation spritesheet
+Source: LOGO/Gemini_Generated_Image_ouvfpouvfpouvfpo.jpeg (user-supplied spritesheet).
+Extracted and cleaned to transparent RGBA PNG (12 columns x 4 rows, 144x168 px per cell, 1728x672 total).
+Row 0: Menyapa (Welcoming greeting, 12 frames)
+Row 1: Menunjuk & memandu (Guiding & pointing, 12 frames)
+Row 2: Berhasil (Celebration & success, 12 frames)
+Row 3: Berpikir & interaksi (Idle thinking & tablet interaction, 12 frames)

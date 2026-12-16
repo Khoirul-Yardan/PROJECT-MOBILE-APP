@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android telefonai"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple telefonai"
+   },
+   "button_feedback": {
+      "message": "Pridėti įvertinimą"
+   },
+   "button_message": {
+      "message": "Atsiųskite mums žinutę"
+   },
+   "close": {
+      "message": "Uždaryti"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Kompiuteriai"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Įrenginio pavadinimas"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max ir kt."
+   },
+   "contact_title": {
+      "message": "Ar jūsų ieškomas įrenginys nėra sąraše? Praneškite mums!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Aktyvuoti mobilųjį vaizdą šiame skirtuke"
+   },
+   "copied": {
+      "message": "Nukopijuota"
+   },
+   "custom_device_add": {
+      "message": "Pridėti pritaikytą įrenginį"
+   },
+   "custom_device_dpr": {
+      "message": "Įrenginio pikselių santykis"
+   },
+   "custom_device_error_name": {
+      "message": "Įrenginio pavadinimas yra privalomas."
+   },
+   "custom_device_error_os": {
+      "message": "Operacinė sistema yra privaloma."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent yra privalomas."
+   },
+   "custom_device_error_viewport": {
+      "message": "Viewport plotis ir aukštis turi būti tarp 10 ir 4096."
+   },
+   "custom_device_height": {
+      "message": "Viewport aukštis (px)"
+   },
+   "custom_device_less": {
+      "message": "Mažiau nustatymų"
+   },
+   "custom_device_more": {
+      "message": "Daugiau nustatymų"
+   },
+   "custom_device_name": {
+      "message": "Įrenginio pavadinimas"
+   },
+   "custom_device_network": {
+      "message": "Tinklas"
+   },
+   "custom_device_os_name": {
+      "message": "Operacinė sistema"
+   },
+   "custom_device_os_version": {
+      "message": "OS versija"
+   },
+   "custom_device_submit": {
+      "message": "Pridėti"
+   },
+   "custom_device_title": {
+      "message": "Pridėti pritaikytą įrenginį"
+   },
+   "custom_device_ua": {
+      "message": "User agent eilutė"
+   },
+   "custom_device_ua_custom": {
+      "message": "Pritaikytas user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Viewport plotis (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Įrenginio vaizdas negalėjo būti įkeltas. Tai gali būti dėl reklamos blokavimo priemonės arba jūsų įmonės saugumo politikos. Simuliatorius lieka visiškai naudojamas, tik maketas nėra rodomas."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Įrenginio maketas nepasiekiamas"
+   },
+   "device_variant_folded": {
+      "message": "Sulankstytas"
+   },
+   "device_variant_unfolded": {
+      "message": "Išskleistas"
+   },
+   "dimensions": {
+      "message": "Matmenys"
+   },
+   "error": {
+      "message": "Klaida"
+   },
+   "error_contact": {
+      "message": "{Susisiekite su mumis} jei problema išlieka."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - nemokamas „Chrome“ plėtinys, skirtas išbandyti ir peržiūrėti jūsų svetaines daugiau nei 100 įrenginių"
+   },
+   "extName": {
+      "message": "Mobiliojo telefono simuliatorius - testuokite jautrų svetainės dizainą"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Neatsakyti"
+   },
+   "feedback_company_type": {
+      "message": "Koks jūsų įmonės tipas?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Maža įmonė (10-49 darbuotojai)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Laisvai samdomas"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Labai didelė įmonė / grupė (5000+ darbuotojai)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikro įmonė (1-9 darbuotojai)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Didelė įmonė (250-4999 darbuotojai)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Vidutinė įmonė (50-249 darbuotojai)"
+   },
+   "feedback_error_required": {
+      "message": "Visi laukai yra tušti 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Kaip dažnai naudojate šį plėtinį?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Kartais"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Keliskart per savaitę"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Kasdien"
+   },
+   "feedback_frequency_rare": {
+      "message": "Retai"
+   },
+   "feedback_improvements": {
+      "message": "Kokius patobulinimus norėtumėte matyti?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Idėja, trūkumas, trūkumas..."
+   },
+   "feedback_profession": {
+      "message": "Koks jūsų profesinis skyrius?"
+   },
+   "feedback_profession_designer": {
+      "message": "Dizainas"
+   },
+   "feedback_profession_developer": {
+      "message": "Kūrimas"
+   },
+   "feedback_profession_marketing": {
+      "message": "Marketingas"
+   },
+   "feedback_profession_other": {
+      "message": "Kita"
+   },
+   "feedback_profession_product": {
+      "message": "Produkto valdymas"
+   },
+   "feedback_profession_qa": {
+      "message": "Testavimas / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Pardavimai"
+   },
+   "feedback_submit": {
+      "message": "Siųsti"
+   },
+   "feedback_submitted": {
+      "message": "Labai ačiū už jūsų atsiliepimą 🤗"
+   },
+   "feedback_title": {
+      "message": "Padėkite mums padaryti Mobile FIRST dar naudingesnį jums 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Testuoti savo svetainę, daryti klientų demonstracijas..."
+   },
+   "feedback_use_cases": {
+      "message": "Kodėl naudojate Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Gauti PRO versiją"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Naujausi atnaujinimai"
+   },
+   "link": {
+      "message": "Nuoroda"
+   },
+   "logout_modale_button": {
+      "message": "Prisijungti"
+   },
+   "logout_modale_message": {
+      "message": "Šis įrenginys nebėra jūsų įgaliotų terminalų dalis. Jei pašalinote šią prieigą rankiniu būdu, reikalingas naujas prisijungimas."
+   },
+   "logout_modale_message2": {
+      "message": "Dėl saugumo priežasčių jūs automatiškai atsijungėte nuo savo paskyros. Tačiau galite vėl prisijungti spustelėję mygtuką žemiau."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Norite pasidalinti savo prenumerata? Norėdami leisti kitiems žmonėms, tiesiog pridėkite juos iš savo paskyros skyriaus \"Vartotojai\"."
+   },
+   "logout_modale_title": {
+      "message": "Jūs buvote automatiškai atsijungę šiame įrenginyje"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Įrenginiai, matomi skirtuke"
+   },
+   "menu_add_window": {
+      "message": "Pridėti langą"
+   },
+   "menu_change_device": {
+      "message": "Keisti įrenginį arba palyginti"
+   },
+   "menu_close_alone": {
+      "message": "Išjungti simuliatorių"
+   },
+   "menu_close_window": {
+      "message": "Fermer cette fenêtre"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Ar jūsų ieškomas įrenginys nėra sąraše? Praneškite mums!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Mano pritaikyti įrenginiai"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Pridėkite savo pritaikytus įrenginius!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Išjungti palyginimo režimą"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Įjungti palyginimo režimą"
+   },
+   "menu_extensions": {
+      "message": "Atraskite mūsų kitas Chrome plėtinius"
+   },
+   "menu_faq_all": {
+      "message": "Peržiūrėti visus dažniausiai užduodamus klausimus"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Kaip aptikti, kad mano svetainė rodoma simuliatoriuje?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Kaip aktyvuoti simuliatorių privačioje naršymo sesijoje?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Kaip integruoti vaizdą į įrenginio rėmelį?"
+   },
+   "menu_faq_scroll": {
+      "message": "Negaliu slinkti simuliatoriuje"
+   },
+   "menu_faq_shortcut": {
+      "message": "Kaip nustatyti klaviatūros nuorodas?"
+   },
+   "menu_faq_subscription": {
+      "message": "Kodėl mano prenumerata neveikia?"
+   },
+   "menu_faq_title": {
+      "message": "Dažniausiai užduodami klausimai"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Mėgstamiausi"
+   },
+   "menu_filter_brand": {
+      "message": "Prekės ženklas"
+   },
+   "menu_filter_clear": {
+      "message": "Išvalyti"
+   },
+   "menu_filter_no_result": {
+      "message": "Nėra įrenginių, atitinkančių šiuos filtrus."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Atstatyti"
+   },
+   "menu_filter_screen": {
+      "message": "Ekranas"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Kompiuteris"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobilusis"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Planšetė"
+   },
+   "menu_filter_selected": {
+      "message": "$1 pasirinkta(s)"
+   },
+   "menu_filter_year": {
+      "message": "Metai"
+   },
+   "menu_info_device": {
+      "message": "Šio įrenginio savybės ir maketas"
+   },
+   "menu_info_device_features": {
+      "message": "Charakteristikos (peržiūros lango raiška ir kt.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Nemokamas PNG skaidrus maketas"
+   },
+   "menu_real_simulation_off": {
+      "message": "Grįžti prie vietinės simuliacijos"
+   },
+   "menu_real_simulation_on": {
+      "message": "Paleisti tikrame įrenginyje"
+   },
+   "menu_report": {
+      "message": "Pranešti apie klaidą"
+   },
+   "menu_rotate": {
+      "message": "Keisti orientaciją"
+   },
+   "menu_screencast": {
+      "message": "Įrašyti ekrano vaizdo įrašą"
+   },
+   "menu_screenshot": {
+      "message": "Padaryti ekrano kopiją"
+   },
+   "menu_search_placeholder": {
+      "message": "Pavadinimas, raiška, OS…"
+   },
+   "menu_search_title": {
+      "message": "Ieškoti"
+   },
+   "menu_send_improvement": {
+      "message": "Pasiūlyti patobulinimą"
+   },
+   "menu_send_message": {
+      "message": "Pagalbos centras"
+   },
+   "menu_settings": {
+      "message": "Konfigūracija"
+   },
+   "menu_share": {
+      "message": "Dalintis su kolega, draugu,..."
+   },
+   "menu_vote_feature": {
+      "message": "Balsuokite už norimas funkcijas"
+   },
+   "menu_zoom": {
+      "message": "Priartinti įrenginyje"
+   },
+   "modale_bug_contact": {
+      "message": "Ar turite klaidą ar tobulinimo idėją? {Susisiekite su mumis}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Daugiau nustatymų"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Atraskite naują kelių įrenginių palyginimo funkciją jau dabar!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Palyginkite kelių įrenginių rodymą vienu metu tame pačiame lange. Sinchronizuotas slinkimas, paspaudimai, klaviatūra."
+   },
+   "new_video_feature_h1": {
+      "message": "Atraskite naują vaizdo įrašymo funkciją!"
+   },
+   "new_video_feature_h2": {
+      "message": "Įrašykite su geresne kokybe, naujomis parinktimis ir skaidriu fonu"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atnaujinimas v4.14.5\u003C/strong>Žymiai padidinta \u003Cstrong>ekrano kopijų raiška ir kokybė\u003C/strong> \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atnaujinimas v4.15.0\u003C/strong>Prisilietimo slinkimo aktyvavimas išmaniesiems telefonams ir planšetiniams kompiuteriams \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atnaujinimas v4.15.0\u003C/strong>Įjungtas \u003Cstrong>lietimo slinkimas\u003C/strong> išmaniesiems telefonams ir planšetiniams kompiuteriams."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atnaujinimas v4.15.5\u003C/strong>\u003Cul>\u003Cli>Pataisymas dėl viso puslapio ekrano kopijų \u003Cstrong>vietiniuose failuose\u003C/strong>.\u003C/li>\u003Cli>Pataisymas dėl vh, dhv, lvh, svh vienetų \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atnaujinimas v4.16.0\u003C/strong>Pridėta galimybė kurti pritaikytus įrenginius \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Atnaujinimas v4.17.0\u003C/strong>Pridėta kelių įrenginių vienu metu palyginimo funkcija! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Sveiki atvykę į Mobile FIRST 👋\u003C/strong>Simuliuokite vienu paspaudimu telefonus, planšetes ir kompiuterius, kad paprastai išbandytumėte ir peržiūrėtumėte savo svetaines.\u003Cbr>\u003Cbr>\u003Cstrong>Meniu yra dešinėje ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Neprivaloma"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Įdiegti"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Šis plėtinys leidžia jums užfiksuoti bet kokią spalvą ekrane."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Spalvų rinkiklis"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identifikuokite vienu paspaudimu šriftą, naudojamą bet kuriame tinklalapio tekste."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Šrifto ieškiklis"
+   },
+   "other_extensions_h1": {
+      "message": "Atraskite mūsų visiškai naujus nemokamus plėtinius"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Specialūs"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Aktyvuoti parinktį"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Šis simuliatorius negali būti aktyvuotas pagal numatytuosius nustatymus vietiniuose failuose (file:///) bet galite rankiniu būdu aktyvuoti parinktį Chrome nustatymuose."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Šis simuliatorius negali būti aktyvuotas pagal numatytuosius nustatymus vietiniuose failuose (file:///) tačiau galite leisti prieigą prie vietinių failų „Firefox“ plėtinio nustatymuose."
+   },
+   "popup_site_incompatible": {
+      "message": "Simuliatoriaus negalima aktyvuoti šioje naršyklės gimtojoje puslapyje. Pabandykite kitame skirtuke arba naršykite svetainėje ir paleiskite iš naujo."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Visi vaizdo nustatymai"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Kelių įrenginių palyginimas"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Sąskaitos išrašomos kasmet"
+   },
+   "pro_modale_button": {
+      "message": "Prenumeruoju"
+   },
+   "pro_modale_from": {
+      "message": "Nuo"
+   },
+   "pro_modale_h1": {
+      "message": "Tapkite PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Pašalinkite reklamas"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Konvertuokite savo vaizdo įrašus į GIF ir MP4 formatus"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simuliuokite visus įrenginius"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Redaguokite savo ekrano kopijas"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Palyginkite daugiau nei du įrenginius vienu metu"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Išbandykite savo svetainę tikrame įrenginyje, iš debesies"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Atrakinkite visus vaizdo įrašymo nustatymus"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Atrakinkite visus nustatymus"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Įrašykite vaizdo įrašus be apribojimų"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Darykite ekrano kopijas be apribojimų"
+   },
+   "pro_modale_h2": {
+      "message": "Tapkite PRO ir aktyviai prisidėkite prie šios plėtinio kūrimo, palaikydami jo kūrėją."
+   },
+   "pro_modale_link_1": {
+      "message": "Arba"
+   },
+   "pro_modale_link_2": {
+      "message": "prisijungiu"
+   },
+   "pro_modale_link_3": {
+      "message": "prie savo abonento paskyros"
+   },
+   "pro_modale_recurring_month": {
+      "message": "mėnuo"
+   },
+   "pro_modale_savings": {
+      "message": "Sutaupykite"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Metinis"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Mėnesinis"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "po jūsų 7 dienų nemokamo bandomojo laikotarpio"
+   },
+   "pro_modale_trial_button": {
+      "message": "Pradėti mano 7 dienų nemokamą bandomąjį laikotarpį"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Išbandykite PRO versiją nemokamai 7 dienas"
+   },
+   "pro_modale_trial_note": {
+      "message": "Šiandien nieko mokėti nereikia · Jokių įsipareigojimų, galima atšaukti bet kada"
+   },
+   "pro_modale_trial_then": {
+      "message": "tada"
+   },
+   "pro_modale_trial_today": {
+      "message": "šiandien"
+   },
+   "real_simulation_baseline": {
+      "message": "Kurkite simuliatoriuje, užbaikite Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Pridėti kortelę"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Mokėjimo patvirtinimas nepavyko. Jokia suma nebuvo nuskaičiuota."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Atšaukti"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Mokėjimas atšauktas. Jokia suma nebuvo nuskaičiuota."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Banko kortelė"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Keisti"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Uždaryti"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Minučių pirkimas jūsų paskyros valiuta negalimas. Susisiekite su mumis."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Mokėjimą atmetė jūsų bankas. Jokia suma nebuvo nuskaičiuota."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Mokėjimas buvo atmestas PayPal. Jokia suma nebuvo nurašyta."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Mokėjimo atlikti nepavyko. Bandykite dar kartą po akimirkos."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Mokėjimas jau vykdomas. Užbaikite jį arba palaukite kelias minutes."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Peržiūrėti sąskaitą"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Sąskaita išrašoma už kiekvieną pirkimą."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Jūsų paskyroje nėra išsaugotos jokios kortelės."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Minutės gali būti perkamos tik su aktyviomis prenumeratomis."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Mokėti $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Mokėti $1 su PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Mokėjimo būdas"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Jūsų mokėjimas apdorojamas: minutės bus pridėtos, kai jis bus patvirtintas."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Bandyti dar kartą"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Jūsų bankas gali paprašyti patvirtinti mokėjimą naujame skirtuke."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Tarpinė suma (be PVM)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minutės buvo pridėtos prie jūsų paskyros."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "PVM ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Jūsų paskyros minutėmis rūpinasi jos administratorius. Susisiekite su juo, kad jas papildytumėte:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Jūsų paskyros minutėmis rūpinasi jos administratorius. Susisiekite su juo, kad jas papildytumėte."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Pirkti $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Iš viso (su PVM)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 už minutę"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Keisti mano mokėjimo kortelę"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Be prenumeratos, galioja $1 mėn."
+   },
+   "real_simulation_contact": {
+      "message": "Kontaktas"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Susisiekite su savo komandos administratoriumi, kad gautumėte daugiau minučių."
+   },
+   "real_simulation_contact_us": {
+      "message": "Susisiekite su mumis"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Tęskite savo testus"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Suderinama su Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Šis įrenginys nėra prieinamas tikroje simuliacijoje."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Peržiūrėti suderinamus įrenginius"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 simuliatoriaus įrenginiai gali būti paleisti tikroje simuliacijoje. Kiti lieka prieinami vietinėje simuliacijoje."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Suderinami įrenginiai"
+   },
+   "real_simulation_disabled": {
+      "message": "Simuliacija tikrame įrenginyje laikinai išjungta. Mes dirbame, kad ją kuo greičiau atkurtume, prašome bandyti vėliau."
+   },
+   "real_simulation_error": {
+      "message": "Tikras įrenginys nepasiekiamas. Patikrinkite savo ryšį ir bandykite dar kartą."
+   },
+   "real_simulation_geolocation": {
+      "message": "Vietovė"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Sesija tikrame įrenginyje buvo sustabdyta po $1 neveiklumo."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Automatinis išjungimas po neveiklumo"
+   },
+   "real_simulation_language": {
+      "message": "Kalba"
+   },
+   "real_simulation_learn_more": {
+      "message": "Sužinoti daugiau"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Jūsų senasis mokamas planas neapima simuliacijos tikrame įrenginyje. Norėdami naudotis šia funkcija, pereikite prie vieno iš mūsų naujų planų."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Pereikite prie naujų planų"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Atnaujinti mano prenumeratą"
+   },
+   "real_simulation_local_help": {
+      "message": "Kaip sukurti tunelį?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Įveskite viešą adresą, o ne vietinį adresą."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Ši svetainė veikia vietiniame serveryje: paleidžiant būsite paprašyti ją atverti internete per tunelį (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Paleisti per šį tunelį"
+   },
+   "real_simulation_local_text": {
+      "message": "Atverkite jį su tuneliu, pavyzdžiui, naudodami žemiau esančią komandą, tada įklijuokite gautą viešą adresą."
+   },
+   "real_simulation_local_title": {
+      "message": "Ši svetainė veikia vietiniame serveryje, kurio tikras įrenginys negali pasiekti."
+   },
+   "real_simulation_local_url": {
+      "message": "Tikra simuliacija reikalauja tinklalapio http(s). Ji neveikia su vietiniais failais."
+   },
+   "real_simulation_location_apply": {
+      "message": "Taikyti vietą"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Atšaukti"
+   },
+   "real_simulation_location_change": {
+      "message": "Keisti GPS vietą"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Eiti į koordinates"
+   },
+   "real_simulation_location_custom": {
+      "message": "Pasirinktinė vieta"
+   },
+   "real_simulation_location_default": {
+      "message": "Paryžius"
+   },
+   "real_simulation_location_hint": {
+      "message": "Spustelėkite arba vilkite smeigtuką"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Plat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Ilg."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Vieta nerasta."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Perkelti į centrą"
+   },
+   "real_simulation_location_recents": {
+      "message": "Naujausi"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Vietos nustatymas…"
+   },
+   "real_simulation_location_results": {
+      "message": "Rezultatai"
+   },
+   "real_simulation_location_search": {
+      "message": "Adresas, miestas arba koordinatės"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Paieška šiuo metu negalima. Galite padėti smeigtuką ant žemėlapio."
+   },
+   "real_simulation_location_selected": {
+      "message": "Pasirinktas taškas"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS vieta"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Didinti"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Mažinti"
+   },
+   "real_simulation_login_required": {
+      "message": "Prisijunkite prie savo Mobile FIRST paskyros, kad paleistumėte savo svetainę tikrame įrenginyje."
+   },
+   "real_simulation_max_duration": {
+      "message": "Sesija tikrame įrenginyje pasiekė maksimalų trukmės laiką. Paleiskite naują, kad tęstumėte testus."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minučių Live Device / mėn."
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "įtrauktos nuo Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ visos PRO funkcijos"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(įrenginiai, nustatymai,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Peržiūrėti sąrašą"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Nuo naujausių iPhone iki labiausiai paplitusių Android."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 įrenginiai paruošti per kelias sekundes."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Natūralūs formų laukai, sistemos klaviatūra ir pritaikyta GPS vieta."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Visos tikrosios mobiliosios OS funkcijos"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit ir Chrome Android natūralūs, kad būtų galima nustatyti bet kokias atvaizdavimo problemas."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Tikrasis atvaizdavimo variklis."
+   },
+   "real_simulation_modale_from": {
+      "message": "nuo"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Kurkite simuliatoriuje, užbaikite realiomis sąlygomis"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simuliatorius išlieka idealiu įrankiu greitai kurti ir iteruoti visus ekrano formatus.\u003Cbr>Patvirtinimo metu Live device gali perimti valdymą su iOS arba Android įrenginiu, esančiu debesyje ir valdomu tiesiogiai iš jūsų skirtuko."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Tiesiogiai"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Prisijungti"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Jau prenumeruojate?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Peržiūrėti kitus planus"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ mėn."
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minutės\u003C/strong> / mėn. įtrauktos į jūsų planą \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Peržiūrėti planus"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Reikia daugiau minučių?"
+   },
+   "real_simulation_or": {
+      "message": "arba"
+   },
+   "real_simulation_os_version": {
+      "message": "Versija $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Atnaujinti mokėjimą"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Paskutinis jūsų prenumeratos mokėjimas nepavyko. Atnaujinkite mokėjimo būdą, kad atkurtumėte savo realaus įrenginio simuliacijos minutes."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Paskutinis jūsų komandos prenumeratos mokėjimas nepavyko. Jūsų realaus įrenginio simuliacijos minutės bus atkurtos, kai jos administratorius atliks mokėjimą."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Laukiama mokėjimo"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simuliacija tikrame įrenginyje yra prieinama tik mūsų mokamuose planuose."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Jūs sunaudojote $1 prieinamas minutes"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Jūs išnaudojote visas savo minutes tikram įrenginiui šį mėnesį. Vietinė simuliacija vis dar prieinama."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Naudojimo ribų atstatymas \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 min liko šį mėnesį"
+   },
+   "real_simulation_retry": {
+      "message": "Bandyti dar kartą"
+   },
+   "real_simulation_session_ended": {
+      "message": "Sesija tikrame įrenginyje baigėsi po neveiklumo laikotarpio."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Sesija tikrame įrenginyje buvo nutraukta, nes ji buvo atidaryta keliose vietose vienu metu."
+   },
+   "real_simulation_start": {
+      "message": "Paleisti debesų simuliatorių"
+   },
+   "real_simulation_starting": {
+      "message": "Jungiamasi prie tikro įrenginio…"
+   },
+   "real_simulation_title": {
+      "message": "Live device simuliacija"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simuliacija tikrame įrenginyje nėra prieinama bandomuoju laikotarpiu. Jūsų minutės bus prieinamos nuo jūsų prenumeratos pradžios."
+   },
+   "real_simulation_trial_title": {
+      "message": "Neįtraukta bandomuoju laikotarpiu"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Kopijuoti"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare dokumentacija"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Supratau"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "parsisiuntimai"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflare Quick Tunnels nereikalauja jokios registracijos. Adresas keičiasi kiekvieną kartą paleidus ir jie skirti tik testavimui, ne gamybai."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Nemokama ir be paskyros."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Komanda Debian / Ubuntu (x86_64). Kitos distribucijos:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Tikras įrenginys veikia debesyje: jis nemato jūsų mašinos. Tunelis suteikia jūsų vietiniam serveriui laikiną viešą adresą, kol atliekate testus."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Išbandyti vietinę svetainę tikrame įrenginyje"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Jei puslapis užblokuotas, leiskite tunelio adresą"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Kūrimo serveriai atmeta nežinomus hosto vardus. Su Vite, pridėkite į vite.config; su webpack-dev-server, naudokite allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Įdiekite cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Nukopijuokite tunelio adresą į terminalą"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Po kelių sekundžių pasirodys rėmelis „\u003Cem>Your quick Tunnel has been created!\u003C/em>“. Nukopijuokite jame esantį adresą, \u003Cstrong>https://…trycloudflare.com\u003C/strong>, ir įklijuokite jį į įrenginio lauką."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Paleiskite tunelį į savo vietinį serverį"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Adresas gali užtrukti iki minutės, kol atsakys po sukūrimo: jei įrenginys rodo klaidą, palaukite ir bandykite dar kartą."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Daugybė \u003Ccode>INF\u003C/code> eilučių aplink yra normalios: tai techninė informacija, kurią galite ignoruoti."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Palikite terminalą atidarytą testavimo metu: tunelis sustoja, kai jį uždarote arba paspaudžiate \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Kiekvieną kartą paleidus sukuriamas naujas adresas."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Atnaujinti planą"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 už minutę vietoj $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /mėn."
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/mėn."
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minutės atnaujinamos kas mėnesį"
+   },
+   "real_simulation_usage": {
+      "message": "Naudojimas"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Jūs sunaudojote $1 minutes iš $2 minučių plano $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Nepavyko gauti jūsų naudojimo duomenų."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Kaip vertintumėte šį plėtinį?"
+   },
+   "review_note_feedback": {
+      "message": "Dėkojame už jūsų atsiliepimą, nedvejodami atsiųskite mums žinutę, kad galėtume patobulinti šį plėtinį."
+   },
+   "review_note_store": {
+      "message": "Merci pour votre retour, n'hésitez pas à ajouter une note sur la page de l'extension. Je vous en serais très reconnaissant 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Prieiga prie kameros buvo atmesta."
+   },
+   "screencast_camera_resize": {
+      "message": "Vilkite, kad pakeistumėte dydį"
+   },
+   "screencast_error": {
+      "message": "Įvyko klaida įrašant. {Spustelėkite čia} norėdami gauti sprendimą."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Jūsų Chrome versija yra per sena šiai funkcijai. Prašome atnaujinti Chrome į versiją aukštesnę nei 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Prašome bendrinti esamą langą (o ne visą ekraną), kad įrašas būtų tinkamai įrėmintas."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Pasiekėte {n} vaizdo įrašų per dieną limitą."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Prieiga prie mikrofono buvo atmesta."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Vaizdo įrašai yra ribojami iki 5 minučių nemokamoje versijoje."
+   },
+   "screencast_modale_converting": {
+      "message": "Konvertavimas… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Suderinama visur, bet žemesnė kokybė (su skaidrumu, jei parinktis aktyvuota)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Geriausias suderinamumas su PowerPoint, bet be skaidrumo"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Atsisiųsti numatytuoju WEBM formatu (su skaidrumu, jei parinktis aktyvuota)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Maksimali GIF trukmė yra 60 sekundžių. Viršijus šį laiką, failas būtų per didelis."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Patarimas: norėdami daug greičiau konvertuoti į MP4, prieš įrašydami išjunkite parinktį „Permatomas fonas“."
+   },
+   "screencast_modale_resolution": {
+      "message": "Rezoliucija"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Tinkinta (plotis pikseliais)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Originali"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Šis vaizdo įrašas per didelis dalinimuisi (maksimalus dydis 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Sukurkite nuorodą į šį vaizdo įrašą klientui arba jūsų komandai"
+   },
+   "screencast_modale_share_login": {
+      "message": "Sukurkite nuorodą į šį vaizdo įrašą klientui arba jūsų komandai. Pakanka nemokamos Mobile FIRST paskyros."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Raccourcissez-la avec le bouton Modifier pour pouvoir la partager."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Įkeliama… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Taikyti"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Atšaukti"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Apkarpykite vaizdo įrašo pradžią arba pabaigą prieš eksportuodami"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Karpymas… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Vaizdo kokybė veikia įrašo bitų srautą, fps ir raišką. Kuo aukštesnė kokybė, tuo didesnis failas."
+   },
+   "screencast_start_recording": {
+      "message": "Pradėti įrašymą"
+   },
+   "screencast_tooltip_device": {
+      "message": "Tik įrenginio vaizdo įrašymas"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Skirtuko su įrenginiu vaizdo įrašymas"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Generuoti ekrano kopiją"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Piešti rodyklę"
+   },
+   "screenshot_editor_blur": {
+      "message": "Užblukinti sritį"
+   },
+   "screenshot_editor_bold": {
+      "message": "Paryškintas"
+   },
+   "screenshot_editor_clear": {
+      "message": "Išvalyti viską"
+   },
+   "screenshot_editor_close": {
+      "message": "Uždaryti redaktorių"
+   },
+   "screenshot_editor_color": {
+      "message": "Linijos spalva"
+   },
+   "screenshot_editor_crop": {
+      "message": "Apkarpyti"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Taikyti"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Atšaukti apkarpymą"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Atstatyti rėmelį"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Pasirinktinė spalva"
+   },
+   "screenshot_editor_delete": {
+      "message": "Ištrinti"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Dubliuoti"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Piešti apskritimą"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Be užpildo"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Lengvas užpildas"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Pilnas užpildas"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Teksto dydis"
+   },
+   "screenshot_editor_hide": {
+      "message": "Paslėpti"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Žymeklis"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Neryškumo intensyvumas"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Rodyklė"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Neryški sritis"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Elipsė"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Žymėjimas"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Linija"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Laisvas piešimas"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Stačiakampis"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Žingsnis"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Tekstas"
+   },
+   "screenshot_editor_layers": {
+      "message": "Sluoksniai"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Kol kas nėra sluoksnių. Pieškite ant vaizdo, kad pridėtumėte."
+   },
+   "screenshot_editor_line": {
+      "message": "Piešti liniją"
+   },
+   "screenshot_editor_lock": {
+      "message": "Užrakinti"
+   },
+   "screenshot_editor_pen": {
+      "message": "Laisvas piešimas"
+   },
+   "screenshot_editor_rect": {
+      "message": "Piešti stačiakampį"
+   },
+   "screenshot_editor_redo": {
+      "message": "Atstatyti"
+   },
+   "screenshot_editor_select": {
+      "message": "Pasirinkti ir perkelti"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Šešėlis"
+   },
+   "screenshot_editor_show": {
+      "message": "Rodyti"
+   },
+   "screenshot_editor_size": {
+      "message": "Dydis"
+   },
+   "screenshot_editor_step": {
+      "message": "Numeruotas žingsnis"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Linijos storis"
+   },
+   "screenshot_editor_text": {
+      "message": "Pridėti tekstą"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Tekstas su fonu"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Tekstas su kontūru"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Paprastas tekstas"
+   },
+   "screenshot_editor_undo": {
+      "message": "Atšaukti paskutinį veiksmą"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Atrakinti"
+   },
+   "screenshot_menu_1": {
+      "message": "Ekrano kopija su įrenginiu"
+   },
+   "screenshot_menu_2": {
+      "message": "Tik svetainės ekrano kopija"
+   },
+   "screenshot_menu_3": {
+      "message": "Viso puslapio ekrano kopija"
+   },
+   "screenshot_menu_4": {
+      "message": "Viso skirtuko ekrano kopija"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Jūs pasiekėte {n} ekrano kopijų per dieną limitą."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Sustabdyti prieš puslapio pabaigą"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Anotuoti"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Pridėkite rodykles, tekstą ir formas prieš eksportuodami"
+   },
+   "screenshot_modale_copy": {
+      "message": "Kopijuoti vaizdą į mainų sritį"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Kopijuoti vaizdą"
+   },
+   "screenshot_modale_download": {
+      "message": "Atsisiųsti {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Atsisiųsti PNG formatu (be suspaudimo)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Atsisiųsti WEBP formatu, beveik visur suderinama ir optimizuota suspaudimas (rekomenduojama)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Redaguoti ekrano kopiją"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Redaguoti"
+   },
+   "screenshot_modale_export": {
+      "message": "Eksportuoti"
+   },
+   "screenshot_modale_format": {
+      "message": "Formatas"
+   },
+   "screenshot_modale_help": {
+      "message": "Norėdami išsaugoti vaizdą dideliu formatu, tiesiog spustelėkite dešiniuoju pelės mygtuku ant jo ir pasirinkite \"Kopijuoti vaizdą\" arba \"Išsaugoti\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Atidaryti redaktorių"
+   },
+   "screenshot_modale_share": {
+      "message": "Dalintis"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Jau turite paskyrą?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Kopijuoti nuorodą"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Sukurti bendrinimo nuorodą"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 diena"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} dienos"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Ši ekrano kopija yra per didelė dalinimuisi (maksimalus dydis 15 MB)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Prisijunkite prie savo Mobile FIRST paskyros, kad galėtumėte dalintis ekrano kopijomis."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Ši parinktis skirta tik PRO prenumeratoriams."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Pasiekėte nemokamos versijos 50 aktyvių nuorodų limitą. Palaukite, kol nuoroda nustos galioti, arba pereikite prie PRO versijos."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Galiojimo laikas"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Ši nuoroda nustos galioti {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Sukurkite nuorodą į šią ekrano kopiją klientui ar savo komandai"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Sukurkite nuorodą į šią ekrano kopiją klientui ar savo komandai. Pakanka nemokamos Mobile FIRST paskyros."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Peržiūrėti mano bendrinamas nuorodas"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Niekada"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Ši nuoroda niekada nenustos galioti."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Sukurti kitą nuorodą"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Apsaugoti slaptažodžiu"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Slaptažodis"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Pašalinti šią nuorodą"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Matoma tik komandai {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Matoma tik jūsų komandai"
+   },
+   "screenshot_modale_title": {
+      "message": "Ekrano kopija"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Ekrano kopija atsisiųsta"
+   },
+   "screenshot_toast_open": {
+      "message": "Atidaryti"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Kontekstas"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Dėl tam tikrų techninių apribojimų, gali būti, kad gausite šią klaidos žinutę bandydami padaryti ekrano kopiją."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Sprendimas"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Tokiu atveju, norėdami pradėti ekrano kopiją, tiesiog spustelėkite dešiniuoju pelės mygtuku bet kurioje puslapio vietoje, pasirinkite įrašą „Mobilusis simuliatorius“, tada „📷 Padaryti ekrano kopiją“"
+   },
+   "screenshot_workaround_title": {
+      "message": "Ekrano kopijos sprendimas"
+   },
+   "see_less": {
+      "message": "Rodyti mažiau"
+   },
+   "see_more": {
+      "message": "Rodyti daugiau"
+   },
+   "select": {
+      "message": "Pasirinkti..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Užsiregistruokite, kad atrakintumėte PRO versiją, arba prisijunkite, jei jau turite paskyrą."
+   },
+   "settings_account_cta_title": {
+      "message": "Pasiekite savo paskyrą"
+   },
+   "settings_account_greeting": {
+      "message": "Sveiki $1,"
+   },
+   "settings_background_image": {
+      "message": "Fono paveikslėlis"
+   },
+   "settings_background_image_choose": {
+      "message": "Pasirinkti paveikslėlį"
+   },
+   "settings_background_image_empty": {
+      "message": "Nėra paveikslėlio"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Nepavyko įkelti paveikslėlio"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Paveikslėlis per didelis"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Šis failas nėra paveikslėlis"
+   },
+   "settings_background_image_layout": {
+      "message": "Išdėstymas"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Apačioje kairėje"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Apačioje dešinėje"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Centruoti"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Pritaikyti"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Užpildyti"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Išklotinė"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Ištempti"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Viršuje kairėje"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Viršuje dešinėje"
+   },
+   "settings_background_image_remove": {
+      "message": "Pašalinti"
+   },
+   "settings_background_image_replace": {
+      "message": "Pakeisti"
+   },
+   "settings_background_image_size": {
+      "message": "Dydis"
+   },
+   "settings_batterie_level": {
+      "message": "Baterijos lygis įrenginio antraštėje (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Išjungti Service Workers simuliatoriuje"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker gali pateikti puslapius iš savo talpyklos, apeidamas simuliatorių: tada svetainė gali būti rodoma kompiuterio versija, netinkama kalba arba visai nerodoma. Panaikinkite žymėjimą tik tuo atveju, jei jūsų svetainei veikti reikia jos Service Worker."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Padėkite kūrėjui patobulinti plėtinį dalindamiesi 100 % anoniminiais ir neasmeniniais naudojimo duomenimis."
+   },
+   "settings_change_background": {
+      "message": "Keisti fono spalvą"
+   },
+   "settings_change_cursor": {
+      "message": "Lietimo slinkimas ir mobiliojo žymeklio rodymas"
+   },
+   "settings_countdown": {
+      "message": "Atgalinis skaičiavimas (sekundės)"
+   },
+   "settings_default_device": {
+      "message": "Numatytasis terminalas kiekvienam aktyvavimui"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Pasirinkti įrenginį"
+   },
+   "settings_device_default_url": {
+      "message": "Keisti URL, rodomą įrenginyje"
+   },
+   "settings_device_forced_time": {
+      "message": "Priverstinai rodomą laiką įrenginyje"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Grįžti į dabartinį laiką"
+   },
+   "settings_device_hide": {
+      "message": "Rodyti įrenginio rėmelį"
+   },
+   "settings_device_language": {
+      "message": "Apparato kalba"
+   },
+   "settings_device_language_default": {
+      "message": "Naršyklės kalba"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Ekrano tinkinimo nustatymai nėra aktyvūs Live device sesijos metu."
+   },
+   "settings_fullscreen": {
+      "message": "Svetainė visu ekranu įrenginyje"
+   },
+   "settings_h2_advanced": {
+      "message": "Išplėstiniai nustatymai"
+   },
+   "settings_h2_customization": {
+      "message": "Pritaikymas"
+   },
+   "settings_h2_device": {
+      "message": "Įrenginys"
+   },
+   "settings_h2_display": {
+      "message": "Bendras rodymas"
+   },
+   "settings_h2_global": {
+      "message": "Bendras"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Daugelio langų režimas"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Slėpti įrenginio naršyklės sąsają (adreso juostą ir kt.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simuliuoti klaviatūros pasirodymą rašant"
+   },
+   "settings_login_button": {
+      "message": "Prisijungti"
+   },
+   "settings_microphone": {
+      "message": "Mikrofonas"
+   },
+   "settings_nav_account": {
+      "message": "Paskyra"
+   },
+   "settings_nav_advanced": {
+      "message": "Išplėstiniai"
+   },
+   "settings_nav_appearance": {
+      "message": "Išvaizda"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Įrenginys"
+   },
+   "settings_nav_screencasts": {
+      "message": "Vaizdo įrašų įrašai"
+   },
+   "settings_nav_screenshots": {
+      "message": "Ekrano kopijos"
+   },
+   "settings_network_name": {
+      "message": "Mobiliojo tinklo pavadinimas"
+   },
+   "settings_network_name_disabled": {
+      "message": "Pirmiausia pasirinkite „tinklas + tinklo pavadinimas + baterija“ rodymą būsenos juostos piktogramose."
+   },
+   "settings_os_display": {
+      "message": "OS rodymas"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Rodo OS būsenos juostą ir naršyklę (adreso juostą)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Paslepia naršyklę, bet išlaiko OS būsenos juostą."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Paslepia OS būsenos juostą ir naršyklę."
+   },
+   "settings_presenter_mode": {
+      "message": "Pristatymo režimas (dešinysis meniu matomas tik užvedus pelę)"
+   },
+   "settings_pro_account": {
+      "message": "Tvarkyti savo prenumeratą"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Jūsų prenumerata baigsis"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Jūsų prenumeratos atnaujinimas nepavyko. Atnaujinkite savo mokėjimo informaciją, kad išlaikytumėte PRO versiją."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Atnaujinti mano prenumeratą"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Automatiškai aptikti ir rodyti PWA kaip mobiliąją programą."
+   },
+   "settings_recording_click_animation": {
+      "message": "Rodyti animaciją kiekvieną kartą spustelėjus įrašymo metu"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Įtraukti svetainės garsą į vaizdo įrašą"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Automatiškai atsisiųsti ekrano kopijas į kompiuterį"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Numatytasis formatas"
+   },
+   "settings_scrollbar_show": {
+      "message": "Rodyti natūralų slinkties juostą įrenginyje"
+   },
+   "settings_shortcuts": {
+      "message": "Nustatyti klaviatūros nuorodas"
+   },
+   "settings_signup_button": {
+      "message": "Registruotis"
+   },
+   "settings_status_bar": {
+      "message": "Būsenos juostos piktogramos"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Lėktuvo režimas ir baterija"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobilusis tinklas, 5G ir baterija"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobilusis tinklas, „Wi-Fi“ ir baterija"
+   },
+   "settings_status_bar_wifi": {
+      "message": "„Wi-Fi“ ir baterija"
+   },
+   "settings_subscribe": {
+      "message": "Atrakinti PRO versiją"
+   },
+   "settings_subscribe_button": {
+      "message": "Prenumeruoti"
+   },
+   "settings_sync_events": {
+      "message": "Sinchronizuoti įvykius tarp langų (spustelėjimas, slinkimas ir kt.)"
+   },
+   "settings_theme": {
+      "message": "Tema"
+   },
+   "settings_theme_auto": {
+      "message": "Automatinė"
+   },
+   "settings_theme_dark": {
+      "message": "Tamsi"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Kai fonas įjungtas, tema automatiškai prisitaiko prie jo spalvų."
+   },
+   "settings_theme_light": {
+      "message": "Šviesi"
+   },
+   "settings_title": {
+      "message": "Nustatymai"
+   },
+   "settings_transparent_background": {
+      "message": "Skaidrus fonas"
+   },
+   "settings_transparent_background_info": {
+      "message": "Ši parinktis reikalauja daugiau skaičiavimų ir gali sulėtinti rodymą priklausomai nuo jūsų kompiuterio (suderinama tik su WEBM ir GIF formatais)"
+   },
+   "settings_video_quality": {
+      "message": "Vaizdo kokybė"
+   },
+   "settings_video_quality_high": {
+      "message": "Puiki"
+   },
+   "settings_video_quality_low": {
+      "message": "Vidutinė"
+   },
+   "settings_video_quality_medium": {
+      "message": "Gera"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Ar šis mobilusis simuliatorius jums naudingas?"
+   },
+   "sharing_h2": {
+      "message": "Tada pasidalinkite juo su savo kolegomis ar draugais"
+   },
+   "sharing_review_1": {
+      "message": "Ir jei turite minutę"
+   },
+   "sharing_review_2": {
+      "message": "pridėti atsiliepimą"
+   },
+   "sharing_review_3": {
+      "message": "tai būtų vyšnia ant torto! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Pridedu atsiliepimą"
+   },
+   "sharing_txt": {
+      "message": "Simuliatorius, skirtas išbandyti savo svetainę mobiliajame ir planšetėje"
+   },
+   "shortcut_real_simulation": {
+      "message": "Paleisti / sustabdyti tikrąją įrenginio simuliaciją"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Tai tik vaizdas. Naudokite savo klaviatūrą."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 neleidžia rodyti savo puslapių kito puslapio viduje: svetainės negalima imituoti naudojant Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Tai tik vaizdas. Norėdami pakeisti URL, naudokite aukščiau esantį Chrome lauką."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Planšetės"
+   },
+   "try_it": {
+      "message": "Išbandykite dabar"
+   },
+   "update_4_14_5_description": {
+      "message": "Žymiai pagerinta ekrano kopijų raiška ir kokybė."
+   },
+   "update_4_14_5_title": {
+      "message": "Ryškesnės ekrano kopijos"
+   },
+   "update_4_15_0_description": {
+      "message": "Lytėjimo slinkimo įjungimas išmaniuosiuose telefonuose ir planšetėse."
+   },
+   "update_4_15_0_title": {
+      "message": "Lytėjimo slinkimas"
+   },
+   "update_4_15_5_description": {
+      "message": "Viso puslapio ekrano kopijos vietiniuose failuose ir iOS 26 rodymo vienetų taisymai (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Taisymai"
+   },
+   "update_4_16_0_description": {
+      "message": "Dabar galite pridėti savo įrenginius su konkrečiais matmenimis."
+   },
+   "update_4_16_0_title": {
+      "message": "Individualūs įrenginiai"
+   },
+   "update_4_17_0_description": {
+      "message": "Palyginkite kelis įrenginius vienu metu. Paspaudimai, slinkimai ir klaviatūra sinchronizuojami."
+   },
+   "update_4_17_0_title": {
+      "message": "Įrenginių palyginimas"
+   },
+   "update_4_19_0_description": {
+      "message": "3 Google Pixel 10 modeliai, Motorola Razr 70 Ultra, Infinix Hot 70 ir Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 nauji Android įrenginiai"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max ir sulankstomas iPhone Duo, sulankstytas ir išskleistas versijos."
+   },
+   "update_4_21_0_title": {
+      "message": "4 nauji iPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "Paleiskite savo svetainę iOS arba Android įrenginyje, kuris yra talpinamas debesyje ir valdomas tiesiogiai iš jūsų skirtuko."
+   },
+   "update_4_22_0_title": {
+      "message": "Atraskite Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Nustatymuose pritaikykite simuliatoriaus foną pasirinktu paveikslėliu."
+   },
+   "update_4_23_0_title": {
+      "message": "Fono paveikslėlis"
+   },
+   "update_4_24_0_description": {
+      "message": "Nauji: Google Pixel 11 Pro ir Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (sulankstytas ir išskleistas), HP OmniBook 5 14\", ekranas Dell E2222H 22\" ir TV Samsung The Frame 65\".\n\nDabar nemokami: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 ir S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 nauji įrenginiai ir 8 nemokami"
+   },
+   "update_4_25_0_description": {
+      "message": "Ekrano kopijų redaktorius dabar nemokamas: anotuokite savo ekrano kopijas su rodyklėmis, tekstu ir formomis prieš eksportuodami. Taip pat dabar galite dalintis savo ekrano kopijomis vienu paspaudimu."
+   },
+   "update_4_25_0_title": {
+      "message": "Naujas ekrano kopijų redaktorius ir bendrinimo nuorodos"
+   },
+   "update_4_26_0_description": {
+      "message": "Apkirpkite savo ekrano kopijas tiesiogiai redaktoriuje. Kompiuteriai dabar turi savo kategoriją, o Mac rodo macOS 27 Safari juostą.\n\nNauji: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" ir iPad A16 11\".\n\nDabar nemokami: Dell Latitude 3420 14\" ir Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Apkarpų ekrano kopijas ir 9 nauji įrenginiai"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15-18 rodo iOS 27, o 17 Android įrenginių rodo Android 17 su nauja būsenos juosta. Visi iPad dabar rodo iPadOS 27 Safari juostą.\n\nPasirinkite būsenos juostos piktogramas ir mobiliojo tinklo pavadinimą (5G, LTE, 4G…) Nustatymai > Įrenginys > Pritaikymas (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 ir būsenos juostos pritaikymas"
+   },
+   "update_4_28_0_description": {
+      "message": "Naujas paieškos laukas ir filtrai pagal OS, prekės ženklą, metus ir ekrano dydį įrenginių meniu.\n\niOS 27 klaviatūros prisitaiko prie lauko tipo (el. paštas, numeris, URL…). Vaizdo įrašai dabar apima svetainės garsą.\n\nIr pridėtas Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Įrenginių filtrai, iOS 27 klaviatūros ir naujas įrenginys HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Pasirinkite imituojamo įrenginio kalbą: testuojama svetainė ją gauna, o sąsaja pereina iš dešinės į kairę arabų arba hebrajų kalboms.\n\nPereikite iš portreto į kraštovaizdį neperkraunant puslapio.\n\nNauji įrenginiai: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a ir ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Įrenginio kalba ir momentinė rotacija"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27 rodinys dabar sukalibruotas pagal tikrą iPhone: viewport, vh vienetai, safe-area ir Safari juosta Liquid Glass stiliumi. PWA atsidaro taip pat kaip iPhone (black-translucent, fullscreen, minimal-ui).\n\nTestuojamų svetainių šviesi arba tamsi tema dabar atitinka plėtinio temą."
+   },
+   "update_4_30_0_title": {
+      "message": "Tikslesnis Safari iOS 26/27 ir kiti pataisymai"
+   },
+   "update_tag_feature": {
+      "message": "FUNKCIJA"
+   },
+   "update_tag_fix": {
+      "message": "TAISYMAS"
+   },
+   "update_tag_improvement": {
+      "message": "PATOBULINIMAS"
+   },
+   "update_tag_new": {
+      "message": "NAUJA"
+   },
+   "windows_taskbar_search": {
+      "message": "Ieškoti"
+   }
+}

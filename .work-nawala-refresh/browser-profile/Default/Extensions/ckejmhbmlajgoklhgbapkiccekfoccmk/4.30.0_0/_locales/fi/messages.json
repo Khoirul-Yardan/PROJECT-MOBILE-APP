@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Android-puhelimet"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Apple-puhelimet"
+   },
+   "button_feedback": {
+      "message": "Lisää arvostelu"
+   },
+   "button_message": {
+      "message": "Lähetä meille viesti"
+   },
+   "close": {
+      "message": "Sulje"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Tietokoneet"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Laitteen nimi"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, jne."
+   },
+   "contact_title": {
+      "message": "Eikö etsimääsi laitetta löydy listalta? Kerro meille!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Aktivoi mobiilinäkymä tässä välilehdessä"
+   },
+   "copied": {
+      "message": "Kopioitu"
+   },
+   "custom_device_add": {
+      "message": "Lisää mukautettu laite"
+   },
+   "custom_device_dpr": {
+      "message": "Laitteen pikselisuhde"
+   },
+   "custom_device_error_name": {
+      "message": "Laitteen nimi on pakollinen."
+   },
+   "custom_device_error_os": {
+      "message": "Käyttöjärjestelmä on pakollinen."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent on pakollinen."
+   },
+   "custom_device_error_viewport": {
+      "message": "Viewport leveys ja korkeus on oltava välillä 10 ja 4096."
+   },
+   "custom_device_height": {
+      "message": "Viewport korkeus (px)"
+   },
+   "custom_device_less": {
+      "message": "Vähemmän asetuksia"
+   },
+   "custom_device_more": {
+      "message": "Lisää asetuksia"
+   },
+   "custom_device_name": {
+      "message": "Laitteen nimi"
+   },
+   "custom_device_network": {
+      "message": "Verkko"
+   },
+   "custom_device_os_name": {
+      "message": "Käyttöjärjestelmä"
+   },
+   "custom_device_os_version": {
+      "message": "Käyttöjärjestelmän versio"
+   },
+   "custom_device_submit": {
+      "message": "Lisää"
+   },
+   "custom_device_title": {
+      "message": "Lisää mukautettu laite"
+   },
+   "custom_device_ua": {
+      "message": "User agent -merkkijono"
+   },
+   "custom_device_ua_custom": {
+      "message": "Mukautettu user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Viewport leveys (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Laitteen visuaalista mallinnusta ei voitu ladata. Tämä voi johtua mainosten estäjästä tai yrityksesi tietoturvakäytännöistä. Simulaattori on täysin käytettävissä, vain mallinnus ei ole näkyvissä."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Laitteen mallinnus ei saatavilla"
+   },
+   "device_variant_folded": {
+      "message": "Taitettu"
+   },
+   "device_variant_unfolded": {
+      "message": "Avattu"
+   },
+   "dimensions": {
+      "message": "Mitat"
+   },
+   "error": {
+      "message": "Virhe"
+   },
+   "error_contact": {
+      "message": "{Ota meihin yhteyttä} jos ongelma jatkuu."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Ilmainen Chrome-laajennus, jolla voit testata ja esikatsella sivustojasi yli 100 laitteella"
+   },
+   "extName": {
+      "message": "Mobiilipuhelinsimulaattori - responsiivisen sivuston testaus"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Älä vastaa"
+   },
+   "feedback_company_type": {
+      "message": "Mikä on yrityksesi tyyppi?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Pieni yritys (10-49 työntekijää)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Freelancer"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Erittäin suuri yritys / konserni (5000+ työntekijää)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Mikroyritys (1-9 työntekijää)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Suuri yritys (250-4999 työntekijää)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Keskisuuri yritys (50-249 työntekijää)"
+   },
+   "feedback_error_required": {
+      "message": "Kaikki kentät ovat tyhjiä 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Kuinka usein käytät tätä laajennusta?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Satunnaisesti"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Useita kertoja viikossa"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Päivittäin"
+   },
+   "feedback_frequency_rare": {
+      "message": "Harvoin"
+   },
+   "feedback_improvements": {
+      "message": "Mitä parannuksia haluaisit nähdä?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Idea, kitka, puute..."
+   },
+   "feedback_profession": {
+      "message": "Mikä on ammattiosastosi?"
+   },
+   "feedback_profession_designer": {
+      "message": "Suunnittelu"
+   },
+   "feedback_profession_developer": {
+      "message": "Kehitys"
+   },
+   "feedback_profession_marketing": {
+      "message": "Markkinointi"
+   },
+   "feedback_profession_other": {
+      "message": "Muu"
+   },
+   "feedback_profession_product": {
+      "message": "Tuotepäällikkö"
+   },
+   "feedback_profession_qa": {
+      "message": "Testaus / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Myynti"
+   },
+   "feedback_submit": {
+      "message": "Lähetä"
+   },
+   "feedback_submitted": {
+      "message": "Kiitos paljon palautteestasi 🤗"
+   },
+   "feedback_title": {
+      "message": "Auta meitä tekemään Mobile FIRSTistä vielä hyödyllisempi sinulle 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Testaa sivustoni, tee asiakasdemoja..."
+   },
+   "feedback_use_cases": {
+      "message": "Miksi käytät Mobile FIRSTiä?"
+   },
+   "get_pro": {
+      "message": "Hanki PRO-versio"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Viimeisimmät päivitykset"
+   },
+   "link": {
+      "message": "Linkki"
+   },
+   "logout_modale_button": {
+      "message": "Kirjaudu sisään"
+   },
+   "logout_modale_message": {
+      "message": "Tämä laite ei enää kuulu sallittuihin laitteisiisi. Jos poistit tämän pääsyn manuaalisesti, uusi kirjautuminen on tarpeen."
+   },
+   "logout_modale_message2": {
+      "message": "Turvallisuussyistä sinut on automaattisesti kirjattu ulos tililtäsi. Mutta voit kirjautua uudelleen sisään napsauttamalla alla olevaa painiketta."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Haluatko jakaa tilauksesi? Lisätäksesi muita henkilöitä, lisää heidät yksinkertaisesti \"Käyttäjät\"-osiossa tililläsi."
+   },
+   "logout_modale_title": {
+      "message": "Sinut on kirjattu automaattisesti ulos tästä laitteesta"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Laitteet näkyvissä välilehdessä"
+   },
+   "menu_add_window": {
+      "message": "Lisää ikkuna"
+   },
+   "menu_change_device": {
+      "message": "Vaihda laitetta tai vertaa"
+   },
+   "menu_close_alone": {
+      "message": "Poista simulaattori käytöstä"
+   },
+   "menu_close_window": {
+      "message": "Sulje tämä ikkuna"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Eikö etsimääsi laitetta löydy listalta? Kerro meille!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Omat mukautetut laitteet"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Lisää omat mukautetut laitteesi!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Poista vertailutila käytöstä"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Ota vertailutila käyttöön"
+   },
+   "menu_extensions": {
+      "message": "Tutustu muihin Chrome-laajennuksiimme"
+   },
+   "menu_faq_all": {
+      "message": "Näytä kaikki usein kysytyt kysymykset"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Kuinka havaita, että sivustoni näytetään simulaattorissa?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Kuinka aktivoida simulaattori yksityisessä selaustilassa?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Kuinka lisätä kuva laitteen kehykseen?"
+   },
+   "menu_faq_scroll": {
+      "message": "Simulaattorissa ei voi vierittää"
+   },
+   "menu_faq_shortcut": {
+      "message": "Kuinka määrittää pikanäppäimet?"
+   },
+   "menu_faq_subscription": {
+      "message": "Miksi tilaukseni ei toimi?"
+   },
+   "menu_faq_title": {
+      "message": "Usein kysytyt kysymykset"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Suosikit"
+   },
+   "menu_filter_brand": {
+      "message": "Merkki"
+   },
+   "menu_filter_clear": {
+      "message": "Tyhjennä"
+   },
+   "menu_filter_no_result": {
+      "message": "Yksikään laite ei vastaa näitä suodattimia."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Nollaa"
+   },
+   "menu_filter_screen": {
+      "message": "Näyttö"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Tietokone"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mobiili"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tabletti"
+   },
+   "menu_filter_selected": {
+      "message": "$1 valittu(a)"
+   },
+   "menu_filter_year": {
+      "message": "Vuosi"
+   },
+   "menu_info_device": {
+      "message": "Tämän laitteen ominaisuudet ja mockup"
+   },
+   "menu_info_device_features": {
+      "message": "Ominaisuudet (näkymäresoluutio, jne.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Ilmainen mockup läpinäkyvänä PNG:nä"
+   },
+   "menu_real_simulation_off": {
+      "message": "Palaa paikalliseen simulointiin"
+   },
+   "menu_real_simulation_on": {
+      "message": "Käynnistä oikealla laitteella"
+   },
+   "menu_report": {
+      "message": "Ilmoita bugista"
+   },
+   "menu_rotate": {
+      "message": "Vaihda suuntaa"
+   },
+   "menu_screencast": {
+      "message": "Tallenna näyttövideo"
+   },
+   "menu_screenshot": {
+      "message": "Ota kuvakaappaus"
+   },
+   "menu_search_placeholder": {
+      "message": "Nimi, resoluutio, OS…"
+   },
+   "menu_search_title": {
+      "message": "Hae"
+   },
+   "menu_send_improvement": {
+      "message": "Ehdota parannusta"
+   },
+   "menu_send_message": {
+      "message": "Ohjekeskus"
+   },
+   "menu_settings": {
+      "message": "Asetukset"
+   },
+   "menu_share": {
+      "message": "Jaa kollegalle, ystävälle,..."
+   },
+   "menu_vote_feature": {
+      "message": "Äänestä haluamistasi ominaisuuksista"
+   },
+   "menu_zoom": {
+      "message": "Zoomaa laitteeseen"
+   },
+   "modale_bug_contact": {
+      "message": "Onko sinulla virhe tai parannusehdotus? {Ota meihin yhteyttä}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Lisää asetuksia"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Tutustu nyt uuteen useiden laitteiden vertailutoimintoon!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Vertaa useiden laitteiden näyttöä samanaikaisesti samassa ikkunassa. Vieritys, klikkaukset, näppäimistö synkronoitu."
+   },
+   "new_video_feature_h1": {
+      "message": "Tutustu nyt uuteen videotallennusominaisuuteen!"
+   },
+   "new_video_feature_h2": {
+      "message": "Tallenna paremmalla laadulla, uusilla vaihtoehdoilla ja läpinäkyvällä taustalla"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Päivitys v4.14.5\u003C/strong>Merkittävä parannus \u003Cstrong>kuvakaappausten resoluutioon ja laatuun\u003C/strong> \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Päivitys v4.15.0\u003C/strong>Kosketusvierityksen aktivointi älypuhelimille ja tableteille \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Päivitys v4.15.0\u003C/strong>Aktivointi \u003Cstrong>kosketusvieritys\u003C/strong> älypuhelimille ja tableteille."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Päivitys v4.15.5\u003C/strong>\u003Cul>\u003Cli>Korjaus koko sivun kuvakaappauksiin \u003Cstrong>paikallisissa tiedostoissa\u003C/strong>.\u003C/li>\u003Cli>Korjaus vh-, dhv-, lvh-, svh-yksiköihin \u003Cstrong>iOS&nbsp;26:ssa\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Päivitys v4.16.0\u003C/strong>Lisätty mahdollisuus luoda mukautettuja laitteita \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Päivitys v4.17.0\u003C/strong>Lisätty useiden laitteiden samanaikainen vertailutoiminto! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Tervetuloa Mobile FIRSTiin 👋\u003C/strong>Simuloi yhdellä napsautuksella puhelimia, tabletteja ja tietokoneita testataksesi ja visualisoidaksesi sivustojasi helposti.\u003Cbr>\u003Cbr>\u003Cstrong>Valikko on oikealla ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Valinnainen"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Asenna"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Tämä laajennus antaa sinun kaapata minkä tahansa värin näytöltä."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Värinvalitsin"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Tunnista yhdellä napsautuksella, mitä fonttia käytetään verkkosivun tekstissä."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Fontin tunnistin"
+   },
+   "other_extensions_h1": {
+      "message": "Tutustu uusiin ilmaislaajennuksiimme"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Erikoismallit"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Aktivoi asetus"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Tätä simulaattoria ei voi oletuksena aktivoida paikallisille tiedostoille (file:///), mutta voit aktivoida asetuksen manuaalisesti Chromen asetuksista."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Tätä simulaattoria ei voida aktivoida oletuksena paikallisille tiedostoille (file:///) mutta voit sallia pääsyn paikallisiin tiedostoihin Firefoxin laajennuksen asetuksista."
+   },
+   "popup_site_incompatible": {
+      "message": "Simulaattoria ei voi aktivoida selaimesi natiivisivulla. Kokeile toisessa välilehdessä tai selaa sivustoa ja yritä uudelleen."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Kaikki videoasetukset"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Monilaitteiden vertailu"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Laskutetaan vuosittain"
+   },
+   "pro_modale_button": {
+      "message": "Tilaa"
+   },
+   "pro_modale_from": {
+      "message": "Alkaen"
+   },
+   "pro_modale_h1": {
+      "message": "Tule PRO-käyttäjäksi"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Poista mainokset"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Muunna videotallenteesi GIF- ja MP4-muotoihin"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simuloi kaikki laitteet"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Muokkaa kuvakaappauksiasi"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Vertaa useampaa kuin kahta laitetta samanaikaisesti"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Testaa sivustoasi oikealla laitteella pilvestä käsin"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Avaa kaikki videotallennusasetukset"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Avaa kaikki asetukset"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Tallenna videoita ilman rajoituksia"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Ota rajattomasti kuvakaappauksia"
+   },
+   "pro_modale_h2": {
+      "message": "Tule PRO-käyttäjäksi ja tue aktiivisesti tämän laajennuksen kehitystä tukemalla sen kehittäjää."
+   },
+   "pro_modale_link_1": {
+      "message": "Tai"
+   },
+   "pro_modale_link_2": {
+      "message": "kirjaudu sisään"
+   },
+   "pro_modale_link_3": {
+      "message": "tilaajatiliini"
+   },
+   "pro_modale_recurring_month": {
+      "message": "kuukausi"
+   },
+   "pro_modale_savings": {
+      "message": "Säästä"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Vuosittain"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Kuukausittain"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "7 päivän ilmaisen kokeilujakson jälkeen"
+   },
+   "pro_modale_trial_button": {
+      "message": "Aloita 7 päivän ilmainen kokeilu"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Kokeile PRO-versiota ilmaiseksi 7 päivän ajan"
+   },
+   "pro_modale_trial_note": {
+      "message": "Ei maksettavaa tänään · Ei sitoumuksia, peruutettavissa milloin tahansa"
+   },
+   "pro_modale_trial_then": {
+      "message": "sitten"
+   },
+   "pro_modale_trial_today": {
+      "message": "tänään"
+   },
+   "real_simulation_baseline": {
+      "message": "Suunnittele simulaattorilla, viimeistele Live devicella"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Lisää kortti"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Maksun vahvistaminen epäonnistui. Summaa ei ole veloitettu."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Peruuta"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Maksu peruutettu. Summaa ei ole veloitettu."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Pankkikortti"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Muokkaa"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Sulje"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Minuuttien ostaminen ei ole saatavilla tilisi valuutassa. Ota meihin yhteyttä."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Pankkisi hylkäsi maksun. Summaa ei ole veloitettu."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "PayPal hylkäsi maksun. Summaa ei veloitettu."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Maksua ei voitu suorittaa. Yritä uudelleen hetken kuluttua."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Maksu on jo vahvistettavana. Viimeistele se tai odota muutama minuutti."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Näytä lasku"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Lasku annetaan jokaisesta ostosta."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "Tilillesi ei ole tallennettu maksukorttia."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Minuuttien ostaminen on varattu aktiivisille tilauksille."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Maksa $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Maksa $1 PayPalilla"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Maksutapa"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Maksusi käsitellään: minuutit lisätään heti, kun se on vahvistettu."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Yritä uudelleen"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Pankkisi saattaa pyytää sinua vahvistamaan maksun uudessa välilehdessä."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Välisumma (veroton)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minuuttia on lisätty tilillesi."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "ALV ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Tilisi minuutteja hallinnoi ylläpitäjä. Ota häneen yhteyttä lisätäksesi niitä:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Tilisi minuutteja hallinnoi ylläpitäjä. Ota häneen yhteyttä lisätäksesi niitä."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Osta $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Yhteensä (sis. ALV)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 per minuutti"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Muokkaa maksukorttiani"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Ilman tilausta, voimassa $1 kuukautta"
+   },
+   "real_simulation_contact": {
+      "message": "Yhteystiedot"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Ota yhteyttä tiimisi ylläpitäjään saadaksesi lisää minuutteja."
+   },
+   "real_simulation_contact_us": {
+      "message": "Ota meihin yhteyttä"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Jatka testejäsi"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Yhteensopiva Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Tämä laite ei ole saatavilla todellisessa simuloinnissa."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Katso yhteensopivat laitteet"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 simulaattorin laitetta voidaan käynnistää todellisessa simuloinnissa. Muut ovat edelleen käytettävissä paikallisessa simuloinnissa."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Yhteensopivat laitteet"
+   },
+   "real_simulation_disabled": {
+      "message": "Simulointi oikealla laitteella on väliaikaisesti pois käytöstä. Työskentelemme sen palauttamiseksi mahdollisimman pian, yritä myöhemmin uudelleen."
+   },
+   "real_simulation_error": {
+      "message": "Oikea laite ei ole tavoitettavissa. Tarkista yhteytesi ja yritä uudelleen."
+   },
+   "real_simulation_geolocation": {
+      "message": "Sijainti"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Istunto todellisella laitteella on lopetettu $1 toimettomuuden jälkeen."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Automaattinen sammutus toimettomuuden jälkeen"
+   },
+   "real_simulation_language": {
+      "message": "Kieli"
+   },
+   "real_simulation_learn_more": {
+      "message": "Lue lisää"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Vanha maksullinen suunnitelmasi ei sisällä simulointia todellisella laitteella. Hyödynnäksesi tätä ominaisuutta, siirry johonkin uuteen suunnitelmaamme."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Siirry uusiin suunnitelmiin"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Päivitä tilaukseni"
+   },
+   "real_simulation_local_help": {
+      "message": "Kuinka luoda tunneli?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Anna julkinen osoite, ei paikallista osoitetta."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Tämä sivusto toimii paikallisella palvelimella: käynnistyksen yhteydessä sinua pyydetään avaamaan se Internetiin tunnelin kautta (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Käynnistä tämän tunnelin kautta"
+   },
+   "real_simulation_local_text": {
+      "message": "Avaa se tunnelilla, esimerkiksi alla olevan komennon avulla, ja liitä sitten saatu julkinen osoite."
+   },
+   "real_simulation_local_title": {
+      "message": "Tämä sivusto toimii paikallisella palvelimella, jota oikea laite ei voi tavoittaa."
+   },
+   "real_simulation_local_url": {
+      "message": "Todellinen simulointi vaatii verkkosivun http(s)-muodossa. Se ei toimi paikallisilla tiedostoilla."
+   },
+   "real_simulation_location_apply": {
+      "message": "Käytä sijaintia"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Peruuta"
+   },
+   "real_simulation_location_change": {
+      "message": "Muuta GPS-sijaintia"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Siirry koordinaatteihin"
+   },
+   "real_simulation_location_custom": {
+      "message": "Mukautettu sijainti"
+   },
+   "real_simulation_location_default": {
+      "message": "Pariisi"
+   },
+   "real_simulation_location_hint": {
+      "message": "Napsauta tai vedä nasta"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Lat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Pit."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Paikkaa ei löytynyt."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Keskitä pisteeseen"
+   },
+   "real_simulation_location_recents": {
+      "message": "Viimeisimmät"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Paikan tunnistaminen…"
+   },
+   "real_simulation_location_results": {
+      "message": "Tulokset"
+   },
+   "real_simulation_location_search": {
+      "message": "Osoite, kaupunki tai koordinaatit"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Haku ei ole tällä hetkellä käytettävissä. Voit sijoittaa nastan kartalle."
+   },
+   "real_simulation_location_selected": {
+      "message": "Valittu piste"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS-sijainti"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Lähennä"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Loitonna"
+   },
+   "real_simulation_login_required": {
+      "message": "Kirjaudu Mobile FIRST -tilillesi käynnistääksesi sivustosi oikealla laitteella."
+   },
+   "real_simulation_max_duration": {
+      "message": "Oikean laitteen istunto saavutti maksimikeston. Käynnistä uusi jatkaaksesi testejäsi."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minuuttia Live Device / kuukausi"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "sisältyy alkaen Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ kaikki PRO-ominaisuudet"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(laitteet, asetukset,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Katso lista"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Viimeisimmistä iPhoneista yleisimpiin Android-laitteisiin."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 laitetta valmiina muutamassa sekunnissa."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Natiivit lomakekentät, järjestelmän näppäimistö ja mukautettu GPS-sijainti."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Kaikki todellisen mobiilikäyttöjärjestelmän ominaisuudet"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit ja Chrome Android -natiivit, jotta voidaan tunnistaa pienimmätkin näyttöongelmat."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Todellinen renderöintimoottori."
+   },
+   "real_simulation_modale_from": {
+      "message": "alkaen"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Suunnittele simulaattorilla, viimeistele todellisissa olosuhteissa"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Simulaattori on edelleen ihanteellinen työkalu suunnitteluun ja nopeaan iterointiin kaikilla näyttömuodoilla.\u003Cbr>Kun on aika vahvistaa, Live device voi ottaa ohjat iOS- tai Android-laitteella, joka on pilvessä ja jota ohjataan suoraan välilehdeltäsi."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "Suorassa lähetyksessä"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Kirjaudu sisään"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Oletko jo tilaaja?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Katso muut suunnitelmat"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ kuukausi"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minuuttia\u003C/strong> / kuukausi sisältyy suunnitelmaasi \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Katso suunnitelmat"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Tarvitsetko lisää minuutteja?"
+   },
+   "real_simulation_or": {
+      "message": "tai"
+   },
+   "real_simulation_os_version": {
+      "message": "Versio $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Päivitä maksu"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Viimeisin tilausmaksusi epäonnistui. Päivitä maksutapasi saadaksesi takaisin todellisen laitteen simulointiminuutit."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Tiimisi tilauksen viimeisin maksu epäonnistui. Todellisen laitteen simulointiminuutit palautuvat, kun ylläpitäjä on hoitanut maksun."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Maksu odottaa"
+   },
+   "real_simulation_pro_only": {
+      "message": "Simulointi todellisella laitteella on varattu maksullisille suunnitelmillemme."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Olet käyttänyt $1 käytettävissä olevaa minuuttia"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Olet käyttänyt kaikki oikean laitteen minuutit tältä kuukaudelta. Paikallinen simulointi on edelleen käytettävissä."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Käyttörajojen nollaus \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 min jäljellä tässä kuussa"
+   },
+   "real_simulation_retry": {
+      "message": "Yritä uudelleen"
+   },
+   "real_simulation_session_ended": {
+      "message": "Oikean laitteen istunto päättyi toimettomuuden jälkeen."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Oikean laitteen istunto keskeytettiin, koska se oli avoinna useissa paikoissa samanaikaisesti."
+   },
+   "real_simulation_start": {
+      "message": "Käynnistä pilvisimulaattori"
+   },
+   "real_simulation_starting": {
+      "message": "Yhdistetään oikeaan laitteeseen…"
+   },
+   "real_simulation_title": {
+      "message": "Live device -simulaatio"
+   },
+   "real_simulation_trial_note": {
+      "message": "Simulointi todellisella laitteella ei ole saatavilla kokeilujakson aikana. Minuuttisi ovat käytettävissä heti tilauksesi alkaessa."
+   },
+   "real_simulation_trial_title": {
+      "message": "Ei sisälly kokeilujakson aikana"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Kopioi"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Cloudflare-dokumentaatio"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Ymmärsin"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "lataukset"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Cloudflaren Quick Tunnels eivät vaadi rekisteröitymistä. Osoite muuttuu jokaisella käynnistyksellä ja ne on tarkoitettu vain testaukseen, ei tuotantoon."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Ilmainen ja ilman tiliä."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Komento Debian / Ubuntu (x86_64). Muut jakelut:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Oikea laite toimii pilvessä: se ei näe konettasi. Tunneli antaa paikalliselle palvelimellesi väliaikaisen julkisen osoitteen testien ajaksi."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Testaa paikallista sivustoa oikealla laitteella"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Jos sivu on estetty, salli tunnelin osoite"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Kehityspalvelimet hylkäävät tuntemattomat isäntänimet. Viten kanssa lisää vite.config; webpack-dev-serverin kanssa käytä allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Asenna cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Kopioi tunnelin osoite terminaaliin"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Muutaman sekunnin kuluttua ilmestyy kehys « \u003Cem>Your quick Tunnel has been created!\u003C/em> ». Kopioi sen sisältämä osoite, muodossa \u003Cstrong>https://…trycloudflare.com\u003C/strong>, ja liitä se laitteen kenttään."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Käynnistä tunneli paikalliselle palvelimellesi"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Osoitteen vastaaminen voi kestää jopa minuutin sen luomisen jälkeen: jos laite näyttää virheen, odota ja yritä uudelleen."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Monet \u003Ccode>INF\u003C/code>-rivien ympärillä ovat normaaleja: ne ovat teknisiä tietoja, voit ohittaa ne."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Pidä terminaali auki testien aikana: tunneli sulkeutuu, kun suljet sen tai painat \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Uusi osoite luodaan jokaisella käynnistyksellä."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Päivitä suunnitelmaan"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 minuutti $2 sijaan"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /kuukausi"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/kuukausi"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minuutit uusitaan joka kuukausi"
+   },
+   "real_simulation_usage": {
+      "message": "Käyttö"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Olet käyttänyt $1 minuuttia $2 minuutista suunnitelmassa $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Käyttöäsi ei voitu hakea."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Kuinka arvioisit tämän laajennuksen?"
+   },
+   "review_note_feedback": {
+      "message": "Kiitos palautteestasi, älä epäröi lähettää meille viestiä, jotta voimme parantaa tätä laajennusta."
+   },
+   "review_note_store": {
+      "message": "Kiitos palautteestasi, älä epäröi lisätä arviota laajennuksen sivulle. Olisin siitä erittäin kiitollinen 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Kameran käyttöoikeus evätty."
+   },
+   "screencast_camera_resize": {
+      "message": "Vedä muuttaaksesi kokoa"
+   },
+   "screencast_error": {
+      "message": "Tallennuksessa tapahtui virhe. {Klikkaa tästä} saadaksesi kiertotien."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Chrome-versiosi on liian vanha tälle ominaisuudelle. Päivitä Chrome versioon 94.0 tai uudemmaksi"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Jaa nykyinen ikkuna (ei koko näyttö), jotta tallennus rajautuu oikein."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Olet saavuttanut {n} videon päivittäisen rajan."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Mikrofonin käyttöoikeus evätty."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Videotallennukset ovat rajoitettu 5 minuuttiin ilmaisversiossa."
+   },
+   "screencast_modale_converting": {
+      "message": "Muunnetaan… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Yhteensopiva kaikkialla, mutta heikompi laatu (läpinäkyvyys, jos asetus aktivoitu)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Parempi yhteensopivuus PowerPointin kanssa, mutta ei läpinäkyvyyttä"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Lataa oletusmuodossa WEBM (läpinäkyvyys, jos asetus aktivoitu)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "GIF:n maksimikesto on 60 sekuntia. Sen jälkeen tiedosto olisi liian suuri."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Vihje: muuntaa MP4-muotoon paljon nopeammin, poista käytöstä \"Läpinäkyvä tausta\" -vaihtoehto ennen tallennusta."
+   },
+   "screencast_modale_resolution": {
+      "message": "Resoluutio"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Mukautettu (leveys px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Alkuperäinen"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Tämä video on liian suuri jaettavaksi (maksimi 200 Mt)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Luo linkki tähän videoon asiakkaalle tai tiimillesi"
+   },
+   "screencast_modale_share_login": {
+      "message": "Luo linkki tähän videoon asiakkaalle tai tiimillesi. Ilmainen Mobile FIRST -tili riittää."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Lyhennä sitä Muokkaa-painikkeella, jotta voit jakaa sen."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Lähetetään… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Käytä"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Peruuta"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Leikkaa videon alku tai loppu ennen vientiä"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Leikataan… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Videon laatu vaikuttaa bittinopeuteen, fps:ään ja tallennuksen resoluutioon. Mitä korkeampi laatu, sitä suurempi tiedosto."
+   },
+   "screencast_start_recording": {
+      "message": "Aloita tallennus"
+   },
+   "screencast_tooltip_device": {
+      "message": "Vain laitteen videokaappaus"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Välilehden videokaappaus laitteen kanssa"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Luo kuvakaappaus"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Piirrä nuoli"
+   },
+   "screenshot_editor_blur": {
+      "message": "Sumenna alue"
+   },
+   "screenshot_editor_bold": {
+      "message": "Lihavointi"
+   },
+   "screenshot_editor_clear": {
+      "message": "Tyhjennä kaikki"
+   },
+   "screenshot_editor_close": {
+      "message": "Sulje editori"
+   },
+   "screenshot_editor_color": {
+      "message": "Viivan väri"
+   },
+   "screenshot_editor_crop": {
+      "message": "Rajaa"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Käytä"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Peru rajaus"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Palauta kehys"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Mukautettu väri"
+   },
+   "screenshot_editor_delete": {
+      "message": "Poista"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Kaksoiskappale"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Piirrä ympyrä"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Ei täyttöä"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Kevyt täyttö"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Täysi täyttö"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Tekstin koko"
+   },
+   "screenshot_editor_hide": {
+      "message": "Piilota"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Korostuskynä"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Sumennuksen voimakkuus"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Nuoli"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Sumennettu alue"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Ellipsi"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Korostus"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Viiva"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Vapaa piirros"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Suorakulmio"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Merkki"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Teksti"
+   },
+   "screenshot_editor_layers": {
+      "message": "Kerrokset"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Ei kerroksia tällä hetkellä. Piirrä kuvaan lisätäksesi."
+   },
+   "screenshot_editor_line": {
+      "message": "Piirrä viiva"
+   },
+   "screenshot_editor_lock": {
+      "message": "Lukitse"
+   },
+   "screenshot_editor_pen": {
+      "message": "Vapaa piirustus"
+   },
+   "screenshot_editor_rect": {
+      "message": "Piirrä suorakulmio"
+   },
+   "screenshot_editor_redo": {
+      "message": "Tee uudelleen"
+   },
+   "screenshot_editor_select": {
+      "message": "Valitse ja siirrä"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Varjostus"
+   },
+   "screenshot_editor_show": {
+      "message": "Näytä"
+   },
+   "screenshot_editor_size": {
+      "message": "Koko"
+   },
+   "screenshot_editor_step": {
+      "message": "Numeroitu merkki"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Viivan paksuus"
+   },
+   "screenshot_editor_text": {
+      "message": "Lisää teksti"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Teksti taustalla"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Teksti reunuksella"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Yksinkertainen teksti"
+   },
+   "screenshot_editor_undo": {
+      "message": "Kumoa viimeinen toiminto"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Avaa lukitus"
+   },
+   "screenshot_menu_1": {
+      "message": "Kaappaus laitteen kanssa"
+   },
+   "screenshot_menu_2": {
+      "message": "Vain sivuston kuva"
+   },
+   "screenshot_menu_3": {
+      "message": "Koko sivun kuva"
+   },
+   "screenshot_menu_4": {
+      "message": "Koko välilehden kuva"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Olet saavuttanut {n} kuvakaappauksen päivittäisen rajan."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Pysäytä ennen sivun loppua"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Merkitse"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Lisää nuolia, tekstiä ja muotoja ennen vientiä"
+   },
+   "screenshot_modale_copy": {
+      "message": "Kopioi kuva leikepöydälle"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Kopioi kuva"
+   },
+   "screenshot_modale_download": {
+      "message": "Lataa {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Lataa PNG-muodossa (ei pakkausta)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Lataa WEBP-muodossa, lähes kaikkialla yhteensopiva ja optimoitu pakkaus (suositeltu)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Muokkaa kuvakaappausta"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Muokkaa"
+   },
+   "screenshot_modale_export": {
+      "message": "Vie"
+   },
+   "screenshot_modale_format": {
+      "message": "Muoto"
+   },
+   "screenshot_modale_help": {
+      "message": "Tallentaaksesi kuvan suuressa koossa, napsauta sitä hiiren oikealla painikkeella ja valitse \"Kopioi kuva\" tai \"Tallenna\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Avaa editori"
+   },
+   "screenshot_modale_share": {
+      "message": "Jaa"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Onko sinulla jo tili?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Kopioi linkki"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Luo jakolinkki"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 päivä"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} päivää"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Tämä kuvakaappaus on liian suuri jaettavaksi (enintään 15 Mt)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Kirjaudu Mobile FIRST -tilillesi jakaaksesi kuvakaappauksesi."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Tämä vaihtoehto on vain PRO-tilaajille."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Olet saavuttanut ilmaisen version 50 aktiivisen linkin rajan. Odota, että linkki vanhenee tai päivitä PRO-versioon."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Vanhentuminen"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Tämä linkki vanhenee {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Luo linkki tähän kuvakaappaukseen asiakkaalle tai tiimillesi"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Luo linkki tähän kuvakaappaukseen asiakkaalle tai tiimillesi. Ilmainen Mobile FIRST -tili riittää."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Näytä jaetut linkkini"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Ei koskaan"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Tämä linkki ei vanhene koskaan."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Luo toinen linkki"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Suojaa salasanalla"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Salasana"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Poista tämä linkki"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Näkyy vain tiimille {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Näkyy vain tiimillesi"
+   },
+   "screenshot_modale_title": {
+      "message": "Näyttökuva"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Kuvakaappaus ladattu"
+   },
+   "screenshot_toast_open": {
+      "message": "Avaa"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Konteksti"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Joidenkin teknisten rajoitusten vuoksi saatat saada tämän virheilmoituksen kuvakaappausta otettaessa."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Kiertotie"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "Tässä tapauksessa käynnistä kuvakaappaus napsauttamalla hiiren oikealla painikkeella missä tahansa sivulla, valitsemalla \"Mobiilisimulaattori\" ja sitten \"📷 Ota kuvakaappaus\""
+   },
+   "screenshot_workaround_title": {
+      "message": "Kiertotie kuvakaappaukselle"
+   },
+   "see_less": {
+      "message": "Näytä vähemmän"
+   },
+   "see_more": {
+      "message": "Näytä lisää"
+   },
+   "select": {
+      "message": "Valitse..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Rekisteröidy avataksesi PRO-version tai kirjaudu sisään, jos sinulla on jo tili."
+   },
+   "settings_account_cta_title": {
+      "message": "Kirjaudu tilillesi"
+   },
+   "settings_account_greeting": {
+      "message": "Hei $1,"
+   },
+   "settings_background_image": {
+      "message": "Taustakuva"
+   },
+   "settings_background_image_choose": {
+      "message": "Valitse kuva"
+   },
+   "settings_background_image_empty": {
+      "message": "Ei kuvaa"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Kuvaa ei voitu ladata"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Kuva on liian suuri"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Tämä tiedosto ei ole kuva"
+   },
+   "settings_background_image_layout": {
+      "message": "Asettelu"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Alavasen"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Alaoikea"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Keskitä"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Sovita"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Täytä"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Vierekkäin"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Venytä"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Ylävasen"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Yläoikea"
+   },
+   "settings_background_image_remove": {
+      "message": "Poista"
+   },
+   "settings_background_image_replace": {
+      "message": "Korvaa"
+   },
+   "settings_background_image_size": {
+      "message": "Koko"
+   },
+   "settings_batterie_level": {
+      "message": "Akun taso laitteen yläosassa (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Poista Service Workerit käytöstä simulaattorissa"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker voi tarjoilla sivut välimuististaan simulaattorin ohi: tällöin sivusto saattaa näkyä tietokoneversiona, väärällä kielellä tai ei ollenkaan. Poista valinta vain, jos sivustosi tarvitsee Service Workeriaan toimiakseen."
+   },
+   "settings_camera": {
+      "message": "Kamera"
+   },
+   "settings_change_analytics": {
+      "message": "Auta kehittäjää parantamaan laajennusta jakamalla 100 % anonyymejä ja ei-henkilökohtaisia käyttötietoja."
+   },
+   "settings_change_background": {
+      "message": "Muuta taustaväriä"
+   },
+   "settings_change_cursor": {
+      "message": "Kosketusvieritys ja mobiilikohdistimen näyttö"
+   },
+   "settings_countdown": {
+      "message": "Laskuri (sekuntia)"
+   },
+   "settings_default_device": {
+      "message": "Oletuslaite jokaisella aktivoinnilla"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Valitse laite"
+   },
+   "settings_device_default_url": {
+      "message": "Muokkaa laitteen näytettävää URL-osoitetta"
+   },
+   "settings_device_forced_time": {
+      "message": "Pakota laite näyttämään tietty aika"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Palaa nykyiseen aikaan"
+   },
+   "settings_device_hide": {
+      "message": "Näytä laitteen kehys"
+   },
+   "settings_device_language": {
+      "message": "Laitteen kieli"
+   },
+   "settings_device_language_default": {
+      "message": "Selaimen kieli"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Näytön mukautusasetukset eivät ole aktiivisia Live device -istunnon aikana."
+   },
+   "settings_fullscreen": {
+      "message": "Sivusto koko näytöllä laitteessa"
+   },
+   "settings_h2_advanced": {
+      "message": "Lisäasetukset"
+   },
+   "settings_h2_customization": {
+      "message": "Mukauttaminen"
+   },
+   "settings_h2_device": {
+      "message": "Laite"
+   },
+   "settings_h2_display": {
+      "message": "Yleinen näyttö"
+   },
+   "settings_h2_global": {
+      "message": "Yleinen"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Moni-ikkunatila"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Piilota laitteen selaimen käyttöliittymä (osoiterivi jne.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simuloi näppäimistön ilmestyminen kirjoittaessa"
+   },
+   "settings_login_button": {
+      "message": "Kirjaudu sisään"
+   },
+   "settings_microphone": {
+      "message": "Mikrofoni"
+   },
+   "settings_nav_account": {
+      "message": "Tili"
+   },
+   "settings_nav_advanced": {
+      "message": "Edistynyt"
+   },
+   "settings_nav_appearance": {
+      "message": "Ulkonäkö"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Laite"
+   },
+   "settings_nav_screencasts": {
+      "message": "Videotallenteet"
+   },
+   "settings_nav_screenshots": {
+      "message": "Kuvakaappaukset"
+   },
+   "settings_network_name": {
+      "message": "Mobiiliverkon nimi"
+   },
+   "settings_network_name_disabled": {
+      "message": "Valitse ensin \"verkko + verkon nimi + akku\" -näyttö tilan palkin kuvakkeista."
+   },
+   "settings_os_display": {
+      "message": "Käyttöjärjestelmän näyttö"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Näyttää käyttöjärjestelmän tilapalkin ja selaimen (osoitepalkki)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Piilottaa selaimen mutta säilyttää käyttöjärjestelmän tilapalkin."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Piilottaa käyttöjärjestelmän tilapalkin ja selaimen."
+   },
+   "settings_presenter_mode": {
+      "message": "Esitystila (oikeanpuoleinen valikko näkyy vain hiiren ollessa sen päällä)"
+   },
+   "settings_pro_account": {
+      "message": "Hallitse tilaustani"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Tilauksesi päättyy"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Tilauksesi uusiminen epäonnistui. Päivitä maksutietosi säilyttääksesi PRO-version."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Aktivoi tilaukseni uudelleen"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Tunnista ja näytä PWA:t automaattisesti mobiilisovelluksina."
+   },
+   "settings_recording_click_animation": {
+      "message": "Näytä animaatio jokaisella napsautuksella tallennuksen aikana"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Sisällytä sivuston ääni videoon"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Lataa kuvakaappaukset automaattisesti tietokoneelle"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Oletusmuoto"
+   },
+   "settings_scrollbar_show": {
+      "message": "Näytä laitteen natiivi vierityspalkki"
+   },
+   "settings_shortcuts": {
+      "message": "Määritä pikanäppäimet"
+   },
+   "settings_signup_button": {
+      "message": "Rekisteröidy"
+   },
+   "settings_status_bar": {
+      "message": "Tilan palkin kuvakkeet"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Lentotila ja akku"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Mobiiliverkko, 5G ja akku"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Mobiiliverkko, Wi-Fi ja akku"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi ja akku"
+   },
+   "settings_subscribe": {
+      "message": "Avaa PRO-versio"
+   },
+   "settings_subscribe_button": {
+      "message": "Tilaa"
+   },
+   "settings_sync_events": {
+      "message": "Synkronoi tapahtumat ikkunoiden välillä (klikkaus, vieritys, jne.)"
+   },
+   "settings_theme": {
+      "message": "Teema"
+   },
+   "settings_theme_auto": {
+      "message": "Automaattinen"
+   },
+   "settings_theme_dark": {
+      "message": "Tumma"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Kun tausta on käytössä, teema mukautuu automaattisesti sen väreihin."
+   },
+   "settings_theme_light": {
+      "message": "Vaalea"
+   },
+   "settings_title": {
+      "message": "Asetukset"
+   },
+   "settings_transparent_background": {
+      "message": "Läpinäkyvä tausta"
+   },
+   "settings_transparent_background_info": {
+      "message": "Tämä asetus vaatii enemmän laskentaa ja voi hidastaa näyttöä tietokoneesi mukaan (yhteensopiva vain WEBM- ja GIF-muotojen kanssa)"
+   },
+   "settings_video_quality": {
+      "message": "Videon laatu"
+   },
+   "settings_video_quality_high": {
+      "message": "Erinomainen"
+   },
+   "settings_video_quality_low": {
+      "message": "Keskitaso"
+   },
+   "settings_video_quality_medium": {
+      "message": "Hyvä"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Onko tämä mobiilisimulaattori hyödyllinen sinulle?"
+   },
+   "sharing_h2": {
+      "message": "Jaa se sitten kollegoillesi tai ystävillesi"
+   },
+   "sharing_review_1": {
+      "message": "Ja jos sinulla on minuutti aikaa"
+   },
+   "sharing_review_2": {
+      "message": "lisätä arvostelu"
+   },
+   "sharing_review_3": {
+      "message": "se on kuin kirsikka kakun päällä! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Lisää arvostelu"
+   },
+   "sharing_txt": {
+      "message": "Simulaattori mobiili- ja tablettisivuston testaamiseen"
+   },
+   "shortcut_real_simulation": {
+      "message": "Käynnistä / lopeta simulaatio oikealla laitteella"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Tämä on vain kuva. Käytä omaa näppäimistöäsi."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 ei salli sivujensa näyttämistä toisen sivun sisällä: sivustoa ei voi simuloida Firefoxissa."
+   },
+   "simulator_header_info": {
+      "message": "Tämä on vain kuva. Vaihtaaksesi URL-osoitetta käytä yllä olevaa Chromen kenttää."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tabletit"
+   },
+   "try_it": {
+      "message": "Kokeile nyt"
+   },
+   "update_4_14_5_description": {
+      "message": "Näyttökuvien resoluution ja laadun merkittävä parannus."
+   },
+   "update_4_14_5_title": {
+      "message": "Terävämmät kaappaukset"
+   },
+   "update_4_15_0_description": {
+      "message": "Kosketusvierityksen aktivointi älypuhelimilla ja tableteilla."
+   },
+   "update_4_15_0_title": {
+      "message": "Kosketusvieritys"
+   },
+   "update_4_15_5_description": {
+      "message": "Koko sivun kaappaukset paikallisista tiedostoista ja näyttöyksiköiden korjaukset iOS 26:ssa (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Korjaukset"
+   },
+   "update_4_16_0_description": {
+      "message": "Voit nyt lisätä omia laitteitasi tietyillä mitoilla."
+   },
+   "update_4_16_0_title": {
+      "message": "Mukautetut laitteet"
+   },
+   "update_4_17_0_description": {
+      "message": "Vertaa useita laitteita rinnakkain samanaikaisesti. Klikkaukset, vieritykset ja näppäimistö ovat synkronoituja."
+   },
+   "update_4_17_0_title": {
+      "message": "Laitteiden vertailu"
+   },
+   "update_4_19_0_description": {
+      "message": "3 Google Pixel 10 -mallia, Motorola Razr 70 Ultra, Infinix Hot 70 ja Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 uutta Android-laitetta"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max ja taitettava iPhone Duo, taitettuna ja avattuna."
+   },
+   "update_4_21_0_title": {
+      "message": "4 uutta iPhonea"
+   },
+   "update_4_22_0_description": {
+      "message": "Suorita sivustosi pilvessä isännöidyllä iOS- tai Android-laitteella ja ohjaa sitä suoraan välilehdeltäsi."
+   },
+   "update_4_22_0_title": {
+      "message": "Tutustu Live deviceen"
+   },
+   "update_4_23_0_description": {
+      "message": "Mukauta simulaattorin taustaa haluamallasi kuvalla asetuksista."
+   },
+   "update_4_23_0_title": {
+      "message": "Taustakuva"
+   },
+   "update_4_24_0_description": {
+      "message": "Uudet: Google Pixel 11 Pro ja Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (taitettuna ja avattuna), HP OmniBook 5 14\", Dell E2222H 22\" -näyttö ja Samsung The Frame 65\" -TV.\n\nNyt ilmaiset: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 ja S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 uutta laitetta ja 8 ilmaista"
+   },
+   "update_4_25_0_description": {
+      "message": "Kuvakaappauseditori on nyt ilmainen: merkitse kuvakaappauksesi nuolilla, tekstillä ja muodoilla ennen vientiä. Voit myös jakaa kuvakaappauksesi yhdellä napsautuksella."
+   },
+   "update_4_25_0_title": {
+      "message": "Uusi kuvakaappauseditori ja jakolinkit"
+   },
+   "update_4_26_0_description": {
+      "message": "Rajaa kuvasi suoraan editorissa. Tietokoneilla on nyt oma kategoriansa ja Macit näyttävät macOS 27:n Safari-palkin.\n\nUudet: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" ja iPad A16 11\".\n\nNyt ilmaisia: Dell Latitude 3420 14\" ja Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Kuvakaappausten rajaus ja 9 uutta laitetta"
+   },
+   "update_4_27_0_description": {
+      "message": "iPhone 15 - 18 näyttävät iOS 27:n ja 17 Android-laitetta näyttävät Android 17:n, uuden tilapalkkinsa kanssa. Kaikki iPadit näyttävät nyt iPadOS 27:n Safari-palkin.\n\nValitse tilapalkin kuvakkeet ja mobiiliverkon nimi (5G, LTE, 4G…) kohdasta Asetukset > Laite > Mukauttaminen (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 ja tilapalkin mukauttaminen"
+   },
+   "update_4_28_0_description": {
+      "message": "Uusi hakukenttä ja suodattimet käyttöjärjestelmän, merkin, vuoden ja näytön koon mukaan laitevalikossa.\n\niOS 27 -näppäimistöt mukautuvat kenttätyypin mukaan (sähköposti, numero, URL…). Videotallenteet sisältävät nyt sivuston äänen.\n\nJa lisätty Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Laitesuodattimet, iOS 27 -näppäimistöt ja uusi laite HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Valitse simuloidun laitteen kieli: testattava sivusto vastaanottaa sen, ja käyttöliittymä vaihtuu oikealta vasemmalle arabiaksi tai hepreaksi.\n\nVaihda pystysuunnasta vaakasuuntaan lataamatta sivua uudelleen.\n\nUudet laitteet: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a ja ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Laitteen kieli ja välitön kierto"
+   },
+   "update_4_30_0_description": {
+      "message": "iOS 26/27:ssä näkymä on nyt säädetty oikean iPhonen mukaan: viewport, vh-yksiköt, safe-area ja Liquid Glass -tyylinen Safari-palkki. PWA:t avautuvat kuten iPhonessa (black-translucent, fullscreen, minimal-ui).\n\nTestattujen sivustojen vaalea tai tumma teema seuraa nyt laajennuksen teemaa."
+   },
+   "update_4_30_0_title": {
+      "message": "Tarkempi Safari iOS 26/27:lle ja muita korjauksia"
+   },
+   "update_tag_feature": {
+      "message": "TOIMINTO"
+   },
+   "update_tag_fix": {
+      "message": "KORJAUS"
+   },
+   "update_tag_improvement": {
+      "message": "PARANNUS"
+   },
+   "update_tag_new": {
+      "message": "UUSI"
+   },
+   "windows_taskbar_search": {
+      "message": "Hae"
+   }
+}

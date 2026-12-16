@@ -1,0 +1,112 @@
+{
+   "checksum": "b3a3206a9d1d0d1a87500397cfbe09b6",
+   "roots": {
+      "bookmark_bar": {
+         "children": [ {
+            "date_added": "13387638489132533",
+            "date_last_used": "13423672993833695",
+            "guid": "6fe1fcf0-55b6-4551-b5ff-28f2856c3baf",
+            "id": "9",
+            "name": "ETHOL - Politeknik Elektronika Negeri Surabaya",
+            "type": "url",
+            "url": "https://ethol.pens.ac.id/"
+         }, {
+            "date_added": "13390454963292799",
+            "date_last_used": "13441121784407286",
+            "guid": "e97b90c2-0b0f-4e88-bb73-1d2d81b46235",
+            "id": "10",
+            "name": "WhatsApp",
+            "type": "url",
+            "url": "https://web.whatsapp.com/"
+         }, {
+            "date_added": "13397538671343405",
+            "date_last_used": "13440799980508906",
+            "guid": "3c514f9b-476c-41b1-895a-a8981542050b",
+            "id": "11",
+            "name": "ChatGPT",
+            "type": "url",
+            "url": "https://chatgpt.com/"
+         }, {
+            "date_added": "13400115535386226",
+            "date_last_used": "13431020356461066",
+            "guid": "b9d966e2-d96b-4171-99c6-d243a538fe75",
+            "id": "12",
+            "name": "Online.MIS PENS",
+            "type": "url",
+            "url": "https://online.mis.pens.ac.id/index.php?Login=1&halAwal=1"
+         }, {
+            "date_added": "13401187655650097",
+            "date_last_used": "13422386218283730",
+            "guid": "d43d66f2-1e5e-478a-9112-a74eb1a6e3a6",
+            "id": "13",
+            "name": "‎Google Gemini",
+            "type": "url",
+            "url": "https://gemini.google.com/app"
+         }, {
+            "date_added": "13401616816149025",
+            "date_last_used": "13425022332346941",
+            "guid": "a19b2f9c-0b3a-44fc-a151-500fbe12be44",
+            "id": "14",
+            "name": "Beranda",
+            "type": "url",
+            "url": "https://classroom.google.com/"
+         }, {
+            "date_added": "13408513532422223",
+            "date_last_used": "0",
+            "guid": "19993e9c-b79a-4718-b1fd-6cee85d09b30",
+            "id": "15",
+            "name": "DeepSeek - Into the Unknown",
+            "type": "url",
+            "url": "https://chat.deepseek.com/"
+         }, {
+            "date_added": "13411234226220015",
+            "date_last_used": "0",
+            "guid": "ec144939-9229-4f10-a267-f161b97e5a3c",
+            "id": "16",
+            "name": "Teachable Machine",
+            "type": "url",
+            "url": "https://teachablemachine.withgoogle.com/"
+         } ],
+         "date_added": "13441620270640974",
+         "date_last_used": "0",
+         "date_modified": "13411234226220015",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "5",
+         "name": "Bookmarks bar",
+         "type": "folder"
+      },
+      "other": {
+         "children": [ {
+            "date_added": "13386267940845451",
+            "date_last_used": "0",
+            "guid": "021edff4-b501-48ed-b400-869f0529877e",
+            "id": "8",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "Praktikum 3.doc",
+            "type": "url",
+            "url": "https://yunia.lecturer.pens.ac.id/Praktikum%20Sistem%20Operasi/4%20-%20Praktikum%203%20Operasi%20File%20dan%20Struktur%20Direktory.pdf"
+         } ],
+         "date_added": "13441620270640974",
+         "date_last_used": "0",
+         "date_modified": "13386267940845451",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "6",
+         "name": "Other bookmarks",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13441620270640974",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "7",
+         "name": "Mobile bookmarks",
+         "type": "folder"
+      }
+   },
+   "sync_metadata": "CpYCCvUBCIiBAhLuASAAkgHZAQrWAQoOY2hyb21lX3N5bmNfYm0SBTUxIWJtGhIJMFbs0H5iBgARMFbs0H5iBgAiNAmGztHQfmIGABADGUzlNT8FAhw2IAEqHDUxIWJtL2ZkOjkxNjM3MjM1NTk0Njg4OTMxNjEiNAmGztHQfmIGABADGUzlNT8FAhw2IAEqHDUxIWJtL2ZkOjkxNjM3MjM1NTk0Njg4OTMxNjEiNAmGztHQfmIGABADGUzlNT8FAhw2IAEqHDUxIWJtL2ZkOjkxNjM3MjM1NTk0Njg4OTMxNjEpGnfz0H5iBgDqAQwIrpD52AYQ2N3b/gISACoYajFBOGlSOWFDTUJzdWxiUm9JUWtaZz09SAMS7AEIDxLnAQocRjhGdEtURVBKNTNGZHpzell5N0htYVMycmNRPRJmWjpBRHF0QVp4dm9hWWJ2SUhNQWt4SkZ5akpzN2pIVVN6UGxLY3o4b3RMYnZxVU4rM3U4Y28yYUtTSFhrdEdEcHhaMUFGQk1lekNsUG1qMm11NmZBTmIwZVk3cUxDVUJYK2tnZz09GAAgACgAMMrgtKz5kJEDOIb05MerM0CG9OTHqzNKHE1tOGc5TjFVZ2VGa3hqcFBBVVRCS0ZOVUJiOD1aHyId/VdZRlRCenhDV0M2aTVTZU9yeWlndjZucXFTaz1l5ZbHOBKpAQgFEqQBChx5eEovNmZ2a2VjcjdrcDVFUXpCNHRXTHBkYkU9Ek5aOkFEcXRBWnlMakt6c1c5OWE2NUxGUWtIUFNHRk5vVllqYmY0QktVRnY1VkZtR2JQT0ZmN3pPUFh4ZVFmWExNaXZRWVZrdUd5TTl0TmUYACAAKAAwhp3Hhu3PmAM4AEAAShxhUkNXTGdoRjliNUlucUtJRHZ1Si9qdlFrRmM9ZQAAAAASwQEIBhK8AQocWWNTVG9udkVTUHdxQ3M0TDJjclZodjY4TDk4PRJmWjpBRHF0QVp3YjdLT2lPaGtIQU5DMlVUc3VRSUtNbUxUL2tvdVc3OHNkMy9pUHF4RjViVmhDZ3Y1M3M3aXhlU1ZrSFBwWEl4RnBTK3lnT0FCUzFjUitIRHhMeUVZWm9pbmRyUT09GAAgACgAMIadx4btz5gDOABAAEocb1BWa2h3QlJiVjY1S0NXUjIrSU9OSFdvT3U4PWUAAAAAEsEBCAcSvAEKHG5qZ0R1ODhlQ3J2WHA4NnBEN2ZIR2NxRnA4OD0SZlo6QURxdEFaeHgzajhVbmlhV0owU05GWjRIbTFYNlJEZ2pyWU5SUUdEZEJDdUV1NmtpWW8xRHZCcC9xQmFSWFhsVDFlRWZxclRHNGtNSkJTb2I2VVhNL0RaMk5IdTl0TjZKU1E9PRgAIAAoADCGnceG7c+YAzgAQABKHHl6TkIwMWNuNTRBN2NSVTB1VCsvUGdtVHRVbz1lAAAAABLrAQgIEuYBChxvaGJOSE9yeVo0dTBkYkYwT056NG5NS2Vnem89EmZaOkFEcXRBWnh2b2FZYnZJSE1Ba3hKRnlqSnM3akhVOVVyZVRraUVRb1pZUGFqbTExVWMvWEZSUENyWUtqV3pHRThmc1gvTndLa2kvSmJjVi81c29PM0k2aDBHbFd2QlhpQit3PT0YACAAKAAw+I3gyPGEjAM47d+h2NgyQO3fodjYMkocMjdwM3E2UExyelFwSVd6WGFqZTM1Q1FuQkxnPVoeIhxSSXVLRUpPY003azV2cUpaVVBDenFDZWpmWjg9ZQAAAAAS6wEIChLmAQocTmxKZGtjbXNvK0tBQ2RUd1VFVk5aN2tCcXU4PRJmWjpBRHF0QVp4dm9hWWJ2SUhNQWt4SkZ5akpzN2pIa0c3RXhlc1BxWWd4YmVWZnVQQ3BiQW9HS2Z4QlBzWUJFeUYzTXo0ZW9PeTdxd3ZBeUJ2K0NVTHJIbC8zTzBMUGxvOTVnQT09GAAgACgAMPDQ7oeswZgDON+o5aToMkDfqOWk6DJKHHJEOTFOUXhrNXJsMFpLNVNPTkVHdklCZ0M5ST1aHiIcdDg4c3BTTXVUMURUU3BKdUptV2xFWkZEdzBVPWVdPyVSEusBCAkS5gEKHHlEcTFjUnZ4UFdjQ1duM1h4Y1VYL05ReER5az0SZlo6QURxdEFaeHZvYVlidklITUFreEpGeWpKczdqSFo4VnFSaGFXZ0ZPWFZuUDgxRitFVDNRNEpKTTEwcmlmNm1XK2NXZkxEVVhOMGJ5UDdqUVNrNU1qcU1xTEh1cFhjbHJORnc9PRgAIAAoADD3u4Sdlp2YAzi2sOXl3TJAtrDl5d0yShw3bHhWbEVKeWRaRDVjT2RnZzE3UkxDcXdQRVk9Wh4iHGtvVXAzOVdQZVZ6MzNrVTRtR1RCcHRaR0JKVT1lUepWgRLsAQgLEucBChxZc3MvVTcySzJWU1ZyRG5VQWxWalV3Y1ovNGM9EmZaOkFEcXRBWnh2b2FZYnZJSE1Ba3hKRnlqSnM3akhZNUY2N1BicEFtOXk0NnYxcklGYWlwSnp5MGxGZkZ4SlhkL09TZHpNcmJwQVpVT0pFSmR0TkFQK3dBenhtWlk5NVFBM2F3PT0YACAAKAAw8fSVjMTLmAM48cXI1oIzQPHFyNaCM0ocWGlacGRicEZsV2t2MVdrYUZyeE8wSHpNNUI4PVofIh26QTVHdDZqYmRTZ2VZRm1iWktZQXg2cEd2cWE0PWX4kgPVEuwBCA4S5wEKHGt6RG91cDdhYnFrSHpieHJSWHVGZzZTK1BEQT0SZlo6QURxdEFaeHZvYVlidklITUFreEpGeWpKczdqSGtPdXh6V045NnBLeGNTOWE5TDFnZnd5UThMMFh4SnM0Ry9pS1ZlZnh5TjkxeHFBck5OaGZhWjIzUkszSW9UTG1VZE1NVEE9PRgAIAAoADDogLSA5eyUAziV4JbvkTNAleCW75EzShxsRTVZNS8rSjh1VFYzM0Y3QmlVTUlPMHVxSDg9Wh8iHfduWVNDbEJTK0dZS3I1OHp2U3d3dmFUUCtwelk9ZbJ8vhYS7AEIDRLnAQocN0RXa1ZlNkdMR3hUbm1KbjlOako3UXpWb3lFPRJmWjpBRHF0QVp4dm9hWWJ2SUhNQWt4SkZ5akpzN2pIdTlTaENpU2FEYWxMa1BlTHRZNThOajl0V1o1YWJuN3NDSUd1Y2VpeklmelZSVmNjTGs1QS9JVStCMEUwSGFwLzBONWFKZz09GAAgACgAMMmBvMii8JcDOOLvxKKQM0Di78SikDNKHHNRK2FyWnh5dGVYSURmNjlEZG9COFJMZFZ6Yz1aHyId7nl3clRKYlJTYWY5b3JVM1lWM0ZqQkxMaHpqMD1lFpn/7hLsAQgQEucBChxmUlVDYmhBd1M3dzIyNENCSDR1cndNdGZudTQ9EmZaOkFEcXRBWnh2b2FZYnZJSE1Ba3hKRnlqSnM3akhFZlZQMksyQXhlcXJPdEIwQ3BOS2M4QjhTOU1SZUt0RDVpbERyMmZtdC9HMWpVSG1uQ05YcEFyMU95OGl2Y2VWN3J4NmNRPT0YACAAKAAwyPzWnsDbkQM4rfCO2bUzQK3wjtm1M0ocYyttcGVqdXlETktxQU9sbi81RGhNR2xiSHVRPVofIh3+SC9NWDRVVDhXMGt0MElmOVJoZTBoSGpodlpzPWXba6faEuwBCAwS5wEKHDhPbkR4eVRiUkM0UUdZM25pMXk5U1Y2MTh0ST0SZlo6QURxdEFaeHZvYVlidklITUFreEpGeWpKczdqSHR6TWlBYW1QZlRuS0owVmRxa3cwOFZsNjZvby9vNHVaSU5VZERkR0xhNk9oTE10Z3VucEovdFNxWUFsRUwwcXJxN2RVQWc9PRgAIAAoADDtwbr98cWYAzib7KejjDNAm+yno4wzShx5WXRZTE9kclZmNTJaeWhHbVMySGJGOFlpR289Wh8iHd1xWGQrWVJoOWs5NjdxMTM2UWluZXFXRzFmT0k9ZQAAAAAwATgA",
+   "version": 1
+}

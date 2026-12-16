@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Телефоны Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Телефоны Apple"
+   },
+   "button_feedback": {
+      "message": "Добавить оценку"
+   },
+   "button_message": {
+      "message": "Отправьте нам сообщение"
+   },
+   "close": {
+      "message": "Закрыть"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Компьютеры"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Название устройства"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max и т.д."
+   },
+   "contact_title": {
+      "message": "Устройство, которое вы ищете, не в списке? Сообщите нам!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Активировать мобильный вид на этой вкладке"
+   },
+   "copied": {
+      "message": "Скопировано"
+   },
+   "custom_device_add": {
+      "message": "Добавить пользовательское устройство"
+   },
+   "custom_device_dpr": {
+      "message": "Device pixel ratio"
+   },
+   "custom_device_error_name": {
+      "message": "Название устройства обязательно."
+   },
+   "custom_device_error_os": {
+      "message": "Операционная система обязательна."
+   },
+   "custom_device_error_ua": {
+      "message": "User agent обязателен."
+   },
+   "custom_device_error_viewport": {
+      "message": "Ширина и высота viewport должны быть в пределах от 10 до 4096."
+   },
+   "custom_device_height": {
+      "message": "Высота viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "Меньше настроек"
+   },
+   "custom_device_more": {
+      "message": "Больше настроек"
+   },
+   "custom_device_name": {
+      "message": "Название устройства"
+   },
+   "custom_device_network": {
+      "message": "Сеть"
+   },
+   "custom_device_os_name": {
+      "message": "Операционная система"
+   },
+   "custom_device_os_version": {
+      "message": "Версия ОС"
+   },
+   "custom_device_submit": {
+      "message": "Добавить"
+   },
+   "custom_device_title": {
+      "message": "Добавить пользовательское устройство"
+   },
+   "custom_device_ua": {
+      "message": "Строка user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "Пользовательский user agent"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Ширина viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "Визуализация устройства не может быть загружена. Это может быть вызвано блокировщиком рекламы или политикой безопасности вашей компании. Симулятор остается полностью функциональным, только макет не отображается."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Макет устройства недоступен"
+   },
+   "device_variant_folded": {
+      "message": "Сложенный"
+   },
+   "device_variant_unfolded": {
+      "message": "Разложенный"
+   },
+   "dimensions": {
+      "message": "Размеры"
+   },
+   "error": {
+      "message": "Ошибка"
+   },
+   "error_contact": {
+      "message": "{Свяжитесь с нами}, если проблема сохраняется."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - бесплатное расширение Chrome для тестирования и предварительного просмотра ваших сайтов на более чем 100 устройствах"
+   },
+   "extName": {
+      "message": "Мобильный симулятор - тестирование адаптивного сайта"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "Не отвечать"
+   },
+   "feedback_company_type": {
+      "message": "Какой у вас тип компании?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Малый бизнес (10-49 сотрудников)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Фриланс"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Очень крупное предприятие / группа (5000+ сотрудников)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Микропредприятие (1-9 сотрудников)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Крупный бизнес (250-4999 сотрудников)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Средний бизнес (50-249 сотрудников)"
+   },
+   "feedback_error_required": {
+      "message": "Все поля пусты 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Как часто вы используете это расширение?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Иногда"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Несколько раз в неделю"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Ежедневно"
+   },
+   "feedback_frequency_rare": {
+      "message": "Редко"
+   },
+   "feedback_improvements": {
+      "message": "Какие улучшения вы хотели бы видеть?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Идея, трение, недостаток..."
+   },
+   "feedback_profession": {
+      "message": "Какой у вас профессиональный отдел?"
+   },
+   "feedback_profession_designer": {
+      "message": "Дизайн"
+   },
+   "feedback_profession_developer": {
+      "message": "Разработка"
+   },
+   "feedback_profession_marketing": {
+      "message": "Маркетинг"
+   },
+   "feedback_profession_other": {
+      "message": "Другое"
+   },
+   "feedback_profession_product": {
+      "message": "Управление продуктом"
+   },
+   "feedback_profession_qa": {
+      "message": "Тестирование / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Продажи"
+   },
+   "feedback_submit": {
+      "message": "Отправить"
+   },
+   "feedback_submitted": {
+      "message": "Большое спасибо за ваш отзыв 🤗"
+   },
+   "feedback_title": {
+      "message": "Помогите нам сделать Mobile FIRST еще более полезным для вас 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Тестирование моего сайта, проведение клиентских демонстраций..."
+   },
+   "feedback_use_cases": {
+      "message": "Почему вы используете Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Получить версию PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Последние обновления"
+   },
+   "link": {
+      "message": "Ссылка"
+   },
+   "logout_modale_button": {
+      "message": "Войти"
+   },
+   "logout_modale_message": {
+      "message": "Это устройство больше не является частью ваших авторизованных терминалов. Если вы удалили этот доступ вручную, необходимо выполнить новый вход."
+   },
+   "logout_modale_message2": {
+      "message": "В целях безопасности вы были автоматически отключены от своей учетной записи. Но вы можете снова войти, нажав на кнопку ниже."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Хотите поделиться своей подпиской? Чтобы разрешить доступ другим людям, просто добавьте их в разделе \"Пользователи\" вашего аккаунта."
+   },
+   "logout_modale_title": {
+      "message": "Вы были автоматически отключены на этом устройстве"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Устройства, видимые на вкладке"
+   },
+   "menu_add_window": {
+      "message": "Добавить окно"
+   },
+   "menu_change_device": {
+      "message": "Изменить устройство или сравнить"
+   },
+   "menu_close_alone": {
+      "message": "Отключить симулятор"
+   },
+   "menu_close_window": {
+      "message": "Закрыть это окно"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> Устройство, которое вы ищете, не в списке? Сообщите нам!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Мои пользовательские устройства"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Добавьте свои собственные пользовательские устройства!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Отключить режим сравнения"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Включить режим сравнения"
+   },
+   "menu_extensions": {
+      "message": "Ознакомьтесь с нашими другими расширениями для Chrome"
+   },
+   "menu_faq_all": {
+      "message": "Посмотреть все часто задаваемые вопросы"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Как определить, что мой сайт отображается в симуляторе?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Как активировать симулятор в режиме инкогнито?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Как встроить изображение в рамку устройства?"
+   },
+   "menu_faq_scroll": {
+      "message": "Невозможно прокручивать в симуляторе"
+   },
+   "menu_faq_shortcut": {
+      "message": "Как настроить горячие клавиши?"
+   },
+   "menu_faq_subscription": {
+      "message": "Почему моя подписка не работает?"
+   },
+   "menu_faq_title": {
+      "message": "Часто задаваемые вопросы"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Избранное"
+   },
+   "menu_filter_brand": {
+      "message": "Бренд"
+   },
+   "menu_filter_clear": {
+      "message": "Очистить"
+   },
+   "menu_filter_no_result": {
+      "message": "Нет устройств, соответствующих этим фильтрам."
+   },
+   "menu_filter_os": {
+      "message": "ОС"
+   },
+   "menu_filter_reset": {
+      "message": "Сбросить"
+   },
+   "menu_filter_screen": {
+      "message": "Экран"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Компьютер"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Мобильный"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Планшет"
+   },
+   "menu_filter_selected": {
+      "message": "Выбрано $1"
+   },
+   "menu_filter_year": {
+      "message": "Год"
+   },
+   "menu_info_device": {
+      "message": "Характеристики и макет этого устройства"
+   },
+   "menu_info_device_features": {
+      "message": "Характеристики (разрешение экрана и т.д.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Бесплатный макет в прозрачном PNG"
+   },
+   "menu_real_simulation_off": {
+      "message": "Вернуться к локальной симуляции"
+   },
+   "menu_real_simulation_on": {
+      "message": "Запустить на реальном устройстве"
+   },
+   "menu_report": {
+      "message": "Сообщить об ошибке"
+   },
+   "menu_rotate": {
+      "message": "Изменить ориентацию"
+   },
+   "menu_screencast": {
+      "message": "Записать видео с экрана"
+   },
+   "menu_screenshot": {
+      "message": "Сделать снимок экрана"
+   },
+   "menu_search_placeholder": {
+      "message": "Название, разрешение, ОС…"
+   },
+   "menu_search_title": {
+      "message": "Поиск"
+   },
+   "menu_send_improvement": {
+      "message": "Предложить улучшение"
+   },
+   "menu_send_message": {
+      "message": "Центр помощи"
+   },
+   "menu_settings": {
+      "message": "Конфигурация"
+   },
+   "menu_share": {
+      "message": "Поделиться с коллегой, другом,..."
+   },
+   "menu_vote_feature": {
+      "message": "Голосуйте за функции, которые вы хотите"
+   },
+   "menu_zoom": {
+      "message": "Увеличить в устройстве"
+   },
+   "modale_bug_contact": {
+      "message": "У вас есть ошибка или идея для улучшения? {Свяжитесь с нами}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Больше настроек"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Откройте для себя новую функцию сравнения нескольких устройств прямо сейчас!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Сравнивайте одновременное отображение нескольких устройств в одном окне. Прокрутка, клики, клавиатура синхронизированы."
+   },
+   "new_video_feature_h1": {
+      "message": "Откройте для себя новую функцию записи видео прямо сейчас!"
+   },
+   "new_video_feature_h2": {
+      "message": "Записывайте с лучшим качеством, с новыми опциями и прозрачным фоном"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Обновление v4.14.5\u003C/strong>Значительное увеличение \u003Cstrong>разрешения и качества\u003C/strong> скриншотов \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Обновление v4.15.0\u003C/strong>Активация \u003Cstrong>touch scroll\u003C/strong> для смартфонов и планшетов \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Обновление v4.15.0\u003C/strong>Активация \u003Cstrong>прокрутки касанием\u003C/strong> для смартфонов и планшетов."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Обновление v4.15.5\u003C/strong>\u003Cul>\u003Cli>Исправление для полноэкранных снимков на \u003Cstrong>локальных файлах\u003C/strong>.\u003C/li>\u003Cli>Исправление для единиц vh, dhv, lvh, svh на \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Обновление v4.16.0\u003C/strong>Добавлена возможность создавать пользовательские устройства \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Обновление v4.17.0\u003C/strong>Добавлена функция сравнения нескольких устройств одновременно! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Добро пожаловать в Mobile FIRST 👋\u003C/strong>Симулируйте одним кликом телефоны, планшеты и компьютеры для простого тестирования и визуализации ваших сайтов.\u003Cbr>\u003Cbr>\u003Cstrong>Меню находится справа ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Необязательно"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Установить"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Это расширение позволяет вам захватывать любой цвет на экране."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Палитра цветов"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Определите одним кликом шрифт, используемый на любом тексте веб-страницы."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Поиск шрифта"
+   },
+   "other_extensions_h1": {
+      "message": "Ознакомьтесь с нашими новыми бесплатными расширениями"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Специальные"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Активировать опцию"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Этот симулятор не может быть активирован по умолчанию на локальных файлах (file:///), но вы можете вручную включить эту опцию в настройках Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Этот симулятор не может быть активирован по умолчанию для локальных файлов (file:///), но вы можете разрешить доступ к локальным файлам в настройках расширения в Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "Симулятор не может быть активирован на этой родной странице вашего браузера. Попробуйте на другой вкладке или перейдите на сайт, затем перезапустите."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Все видео настройки"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Сравнение нескольких устройств"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Выставляется ежегодно"
+   },
+   "pro_modale_button": {
+      "message": "Подписаться"
+   },
+   "pro_modale_from": {
+      "message": "От"
+   },
+   "pro_modale_h1": {
+      "message": "Станьте PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Удалите рекламу"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Конвертируйте ваши видео в форматы GIF и MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Симулируйте все устройства"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Редактируйте ваши скриншоты"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Сравните более двух устройств одновременно"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Тестируйте ваш сайт на реальном устройстве из облака"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Разблокируйте все параметры записи видео"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Разблокируйте все настройки"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Записывайте видео без ограничений"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Делайте неограниченные скриншоты"
+   },
+   "pro_modale_h2": {
+      "message": "Станьте PRO и активно поддержите разработку этого расширения, поддерживая его разработчика."
+   },
+   "pro_modale_link_1": {
+      "message": "Или"
+   },
+   "pro_modale_link_2": {
+      "message": "войти"
+   },
+   "pro_modale_link_3": {
+      "message": "в мой аккаунт подписчика"
+   },
+   "pro_modale_recurring_month": {
+      "message": "месяц"
+   },
+   "pro_modale_savings": {
+      "message": "Экономьте"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Ежегодно"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Ежемесячно"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "после ваших 7 дней бесплатного пробного периода"
+   },
+   "pro_modale_trial_button": {
+      "message": "Начать мой 7-дневный бесплатный пробный период"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Попробуйте PRO-версию бесплатно в течение 7 дней"
+   },
+   "pro_modale_trial_note": {
+      "message": "Сегодня платить не нужно · Без обязательств, можно отменить в любое время"
+   },
+   "pro_modale_trial_then": {
+      "message": "затем"
+   },
+   "pro_modale_trial_today": {
+      "message": "сегодня"
+   },
+   "real_simulation_baseline": {
+      "message": "Проектируйте в симуляторе, завершайте на Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Добавить карту"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "Подтверждение платежа не удалось. Средства не были списаны."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Отменить"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Платеж отменен. Средства не были списаны."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Банковская карта"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Изменить"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Закрыть"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "Покупка минут недоступна в валюте вашего аккаунта. Свяжитесь с нами."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "Платеж был отклонен вашим банком. Средства не были списаны."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "Платеж был отклонен PayPal. Средства не были списаны."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "Платеж не может быть выполнен. Повторите попытку позже."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Платеж уже находится в процессе подтверждения. Завершите его или подождите несколько минут."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Посмотреть счет"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "Счет выставляется за каждую покупку."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "На вашем аккаунте не сохранено ни одной банковской карты."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "Покупка минут доступна только для активных подписок."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Оплатить $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Оплатить $1 с помощью PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Способ оплаты"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "Ваш платеж обрабатывается: минуты будут добавлены после его подтверждения."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Повторить"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "Ваш банк может попросить вас подтвердить платеж в новой вкладке."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Промежуточный итог (без НДС)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 минут добавлено на ваш счет."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "НДС ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Минуты вашего аккаунта управляются его администратором. Свяжитесь с ним для пополнения:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Минуты вашего аккаунта управляются его администратором. Свяжитесь с ним для пополнения."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Купить $1 мин"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Итого (с НДС)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 за минуту"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Изменить мою платёжную карту"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Без подписки, действительны $1 месяцев"
+   },
+   "real_simulation_contact": {
+      "message": "Контакт"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Свяжитесь с администратором вашей команды, чтобы получить больше минут."
+   },
+   "real_simulation_contact_us": {
+      "message": "Свяжитесь с нами"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Продолжайте тесты"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Совместимо с Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Это устройство недоступно для реальной симуляции."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Посмотреть совместимые устройства"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 устройств из симулятора могут быть запущены в реальной симуляции. Остальные остаются доступными в локальной симуляции."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Совместимые устройства"
+   },
+   "real_simulation_disabled": {
+      "message": "Симуляция на реальном устройстве временно отключена. Мы работаем над ее восстановлением, пожалуйста, попробуйте позже."
+   },
+   "real_simulation_error": {
+      "message": "Реальное устройство недоступно. Проверьте ваше соединение и попробуйте снова."
+   },
+   "real_simulation_geolocation": {
+      "message": "Геолокация"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "Сеанс на реальном устройстве был остановлен после $1 бездействия."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Автоматическое отключение после бездействия"
+   },
+   "real_simulation_language": {
+      "message": "Язык"
+   },
+   "real_simulation_learn_more": {
+      "message": "Узнать больше"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "Ваш старый платный план не включает симуляцию на реальном устройстве. Чтобы воспользоваться этой функцией, перейдите на один из наших новых планов."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Перейдите на новые планы"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Обновить мою подписку"
+   },
+   "real_simulation_local_help": {
+      "message": "Как создать туннель?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Введите публичный адрес, а не локальный адрес."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Этот сайт работает на локальном сервере: при запуске вам будет предложено открыть его в Интернете через туннель (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Запустить через этот туннель"
+   },
+   "real_simulation_local_text": {
+      "message": "Откройте его с помощью туннеля, например, с помощью команды ниже, затем вставьте полученный публичный адрес."
+   },
+   "real_simulation_local_title": {
+      "message": "Этот сайт работает на локальном сервере, который реальное устройство не может достичь."
+   },
+   "real_simulation_local_url": {
+      "message": "Реальная симуляция требует веб-страницу на http(s). Она не работает с локальными файлами."
+   },
+   "real_simulation_location_apply": {
+      "message": "Применить позицию"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Отменить"
+   },
+   "real_simulation_location_change": {
+      "message": "Изменить GPS-позицию"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Перейти к координатам"
+   },
+   "real_simulation_location_custom": {
+      "message": "Пользовательская позиция"
+   },
+   "real_simulation_location_default": {
+      "message": "Париж"
+   },
+   "real_simulation_location_hint": {
+      "message": "Кликните или перетащите метку"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Шир."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Долг."
+   },
+   "real_simulation_location_no_result": {
+      "message": "Мест не найдено."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Центрировать на точке"
+   },
+   "real_simulation_location_recents": {
+      "message": "Недавние"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Определение местоположения…"
+   },
+   "real_simulation_location_results": {
+      "message": "Результаты"
+   },
+   "real_simulation_location_search": {
+      "message": "Адрес, город или координаты"
+   },
+   "real_simulation_location_search_error": {
+      "message": "Поиск временно недоступен. Вы можете разместить метку на карте."
+   },
+   "real_simulation_location_selected": {
+      "message": "Выбранная точка"
+   },
+   "real_simulation_location_title": {
+      "message": "GPS-локация"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Увеличить"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Уменьшить"
+   },
+   "real_simulation_login_required": {
+      "message": "Войдите в ваш аккаунт Mobile FIRST, чтобы запустить ваш сайт на реальном устройстве."
+   },
+   "real_simulation_max_duration": {
+      "message": "Сессия на реальном устройстве достигла максимальной продолжительности. Запустите новую, чтобы продолжить тесты."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 минут Live Device / месяц"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "включены начиная с Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ все функции PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(устройства, настройки,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Посмотреть список"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "От последних iPhone до самых распространенных Android."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 устройств готовы за несколько секунд."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Нативные поля форм, системная клавиатура и настраиваемое местоположение GPS."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Все функции настоящей мобильной ОС"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Нативные Safari WebKit и Chrome Android, чтобы выявить малейшие проблемы отображения."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "Настоящий движок рендеринга."
+   },
+   "real_simulation_modale_from": {
+      "message": "от"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Проектируйте в симуляторе, завершайте в реальных условиях"
+   },
+   "real_simulation_modale_h2": {
+      "message": "Симулятор остается идеальным инструментом для проектирования и быстрого итерационного процесса на всех форматах экранов.\u003Cbr>Когда приходит время для проверки, Live device может взять на себя управление с помощью iOS или Android устройства, размещенного в облаке и управляемого напрямую из вашей вкладки."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "В реальном времени"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Войти"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Уже подписаны?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Посмотреть другие планы"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ месяц"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 минут\u003C/strong> / месяц включены в ваш план \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Посмотреть планы"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Нужно больше минут?"
+   },
+   "real_simulation_or": {
+      "message": "или"
+   },
+   "real_simulation_os_version": {
+      "message": "Версия $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Обновить платеж"
+   },
+   "real_simulation_past_due_note": {
+      "message": "Последний платеж по вашему абонементу не прошел. Обновите способ оплаты, чтобы восстановить минуты симуляции на реальном устройстве."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "Последний платеж по абонементу вашей команды не прошел. Ваши минуты симуляции на реальном устройстве восстановятся, как только администратор уладит вопрос."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Ожидание платежа"
+   },
+   "real_simulation_pro_only": {
+      "message": "Симуляция на реальном устройстве доступна только в наших платных планах."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Вы использовали $1 доступных минут"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Вы использовали все ваши минуты на реальном устройстве в этом месяце. Локальная симуляция остается доступной."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Сброс лимитов использования \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "Осталось $1 мин в этом месяце"
+   },
+   "real_simulation_retry": {
+      "message": "Попробовать снова"
+   },
+   "real_simulation_session_ended": {
+      "message": "Сессия на реальном устройстве завершилась после периода бездействия."
+   },
+   "real_simulation_session_revoked": {
+      "message": "Сессия на реальном устройстве была прервана, так как она была открыта в нескольких местах одновременно."
+   },
+   "real_simulation_start": {
+      "message": "Запустить облачный симулятор"
+   },
+   "real_simulation_starting": {
+      "message": "Подключение к реальному устройству…"
+   },
+   "real_simulation_title": {
+      "message": "Симуляция Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "Симуляция на реальном устройстве недоступна в течение пробного периода. Ваши минуты будут доступны с начала вашей подписки."
+   },
+   "real_simulation_trial_title": {
+      "message": "Не включено во время пробного периода"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Копировать"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Документация Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Понял"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "загрузки"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Быстрые туннели Cloudflare не требуют регистрации. Адрес меняется при каждом запуске и они предназначены только для тестов, не для производства."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Бесплатно и без аккаунта."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Команда для Debian / Ubuntu (x86_64). Другие дистрибуции:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "Реальное устройство работает в облаке: оно не видит вашу машину. Туннель дает вашему локальному серверу временный публичный адрес на время тестов."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Тестирование локального сайта на реальном устройстве"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Если страница заблокирована, разрешите адрес туннеля"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Серверы разработки отказывают неизвестным именам хостов. С Vite добавьте в vite.config; с webpack-dev-server используйте allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Установите cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Скопируйте адрес туннеля в терминал"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Через несколько секунд появится окно «\u003Cem>Your quick Tunnel has been created!\u003C/em>». Скопируйте адрес, который он содержит, в формате \u003Cstrong>https://…trycloudflare.com\u003C/strong>, и вставьте его в поле устройства."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Запустите туннель к вашему локальному серверу"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "Адрес может занять до минуты, чтобы ответить после создания: если устройство показывает ошибку, подождите и попробуйте снова."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Многочисленные строки \u003Ccode>INF\u003C/code> вокруг нормальны: это техническая информация, вы можете ее игнорировать."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Оставьте терминал открытым во время тестов: туннель остановится, когда вы его закроете или нажмете \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Новый адрес генерируется при каждом запуске."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Перейти на более высокий план"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 за минуту вместо $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /месяц"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 мин/месяц"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Минуты обновляются каждый месяц"
+   },
+   "real_simulation_usage": {
+      "message": "Использование"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Вы использовали $1 минут из $2 минут плана $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "Не удалось получить данные о вашем использовании."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Как бы вы оценили это расширение?"
+   },
+   "review_note_feedback": {
+      "message": "Спасибо за ваш отзыв, не стесняйтесь отправить нам сообщение, чтобы мы могли улучшить это расширение."
+   },
+   "review_note_store": {
+      "message": "Спасибо за ваш отзыв, не стесняйтесь оставить оценку на странице расширения. Я буду вам очень признателен 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Доступ к камере запрещен."
+   },
+   "screencast_camera_resize": {
+      "message": "Перетащите, чтобы изменить размер"
+   },
+   "screencast_error": {
+      "message": "Произошла ошибка при записи. {Нажмите здесь} для обходного решения."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "Ваша версия Chrome слишком старая для этой функции. Пожалуйста, обновите Chrome до версии выше 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Пожалуйста, поделитесь текущим окном (а не всем экраном), чтобы запись была правильно кадрирована."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Вы достигли лимита в {n} видео в день."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Доступ к микрофону запрещен."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Записи видео ограничены 5 минутами в бесплатной версии."
+   },
+   "screencast_modale_converting": {
+      "message": "Конвертация… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Совместимо везде, но качество ниже (с прозрачностью, если опция активирована)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Лучшая совместимость с PowerPoint, но без прозрачности"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Скачать в формате по умолчанию WEBM (с прозрачностью, если опция активирована)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "Максимальная продолжительность GIF составляет 60 секунд. В противном случае файл будет слишком большим."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Совет: чтобы конвертировать в MP4 намного быстрее, отключите опцию «Прозрачный фон» перед записью."
+   },
+   "screencast_modale_resolution": {
+      "message": "Разрешение"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Пользовательское (ширина в пикселях)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Оригинальное"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Это видео слишком большое для общего доступа (максимум 200 МБ)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Создайте ссылку на это видео для клиента или вашей команды"
+   },
+   "screencast_modale_share_login": {
+      "message": "Создайте ссылку на это видео для клиента или вашей команды. Достаточно бесплатной учетной записи Mobile FIRST."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Укоротите его с помощью кнопки Редактировать, чтобы можно было поделиться."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Загрузка… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Применить"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Отменить"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Обрежьте начало или конец видео перед экспортом"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Обрезка… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "Качество видео влияет на битрейт, fps и разрешение записи. Чем выше качество, тем больше будет файл."
+   },
+   "screencast_start_recording": {
+      "message": "Начать запись"
+   },
+   "screencast_tooltip_device": {
+      "message": "Запись видео только устройства"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Запись видео вкладки с устройством"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Создать скриншот"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Нарисовать стрелку"
+   },
+   "screenshot_editor_blur": {
+      "message": "Размыть область"
+   },
+   "screenshot_editor_bold": {
+      "message": "Жирный"
+   },
+   "screenshot_editor_clear": {
+      "message": "Очистить все"
+   },
+   "screenshot_editor_close": {
+      "message": "Закрыть редактор"
+   },
+   "screenshot_editor_color": {
+      "message": "Цвет линии"
+   },
+   "screenshot_editor_crop": {
+      "message": "Обрезать"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Применить"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Отменить обрезку"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Сбросить рамку"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Пользовательский цвет"
+   },
+   "screenshot_editor_delete": {
+      "message": "Удалить"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Дублировать"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Нарисовать круг"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Без заливки"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Легкая заливка"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Полная заливка"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Размер текста"
+   },
+   "screenshot_editor_hide": {
+      "message": "Скрыть"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Маркер"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Интенсивность размытия"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Стрелка"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Размытая область"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "Эллипс"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Выделение"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Линия"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Свободный рисунок"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Прямоугольник"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Значок"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Текст"
+   },
+   "screenshot_editor_layers": {
+      "message": "Слои"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Пока нет слоев. Нарисуйте на изображении, чтобы добавить."
+   },
+   "screenshot_editor_line": {
+      "message": "Нарисовать линию"
+   },
+   "screenshot_editor_lock": {
+      "message": "Заблокировать"
+   },
+   "screenshot_editor_pen": {
+      "message": "Свободное рисование"
+   },
+   "screenshot_editor_rect": {
+      "message": "Нарисовать прямоугольник"
+   },
+   "screenshot_editor_redo": {
+      "message": "Повторить"
+   },
+   "screenshot_editor_select": {
+      "message": "Выбрать и переместить"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Тень"
+   },
+   "screenshot_editor_show": {
+      "message": "Показать"
+   },
+   "screenshot_editor_size": {
+      "message": "Размер"
+   },
+   "screenshot_editor_step": {
+      "message": "Нумерованный значок"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Толщина линии"
+   },
+   "screenshot_editor_text": {
+      "message": "Добавить текст"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Текст на фоне"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Текст с контуром"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Простой текст"
+   },
+   "screenshot_editor_undo": {
+      "message": "Отменить последнее действие"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Разблокировать"
+   },
+   "screenshot_menu_1": {
+      "message": "Снимок с устройством"
+   },
+   "screenshot_menu_2": {
+      "message": "Скриншот только сайта"
+   },
+   "screenshot_menu_3": {
+      "message": "Скриншот всей страницы"
+   },
+   "screenshot_menu_4": {
+      "message": "Скриншот всей вкладки"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Вы достигли лимита в {n} снимков в день."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Остановить до конца страницы"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Аннотировать"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Добавьте стрелки, текст и формы перед экспортом"
+   },
+   "screenshot_modale_copy": {
+      "message": "Копировать изображение в буфер обмена"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Копировать изображение"
+   },
+   "screenshot_modale_download": {
+      "message": "Скачать {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Скачать в формате PNG (без сжатия)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Скачать в формате WEBP, совместимо почти везде и оптимизированное сжатие (рекомендуется)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Редактировать скриншот"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Редактировать"
+   },
+   "screenshot_modale_export": {
+      "message": "Экспортировать"
+   },
+   "screenshot_modale_format": {
+      "message": "Формат"
+   },
+   "screenshot_modale_help": {
+      "message": "Чтобы сохранить изображение в большом формате, просто щелкните правой кнопкой мыши на нем, затем выберите \"Копировать изображение\" или \"Сохранить\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Открыть редактор"
+   },
+   "screenshot_modale_share": {
+      "message": "Поделиться"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "У вас уже есть аккаунт?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Копировать ссылку"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Создать ссылку для общего доступа"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 день"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} дней"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Этот снимок слишком велик для общего доступа (максимум 15 МБ)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Войдите в свой аккаунт Mobile FIRST, чтобы делиться своими снимками."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Эта опция доступна только для подписчиков PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Вы достигли лимита в 50 активных ссылок бесплатной версии. Подождите, пока ссылка истечет, или перейдите на версию PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Срок действия"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Эта ссылка истекает {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Создайте ссылку на этот снимок для клиента или вашей команды"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Создайте ссылку на этот снимок для клиента или вашей команды. Достаточно бесплатной учетной записи Mobile FIRST."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Посмотреть мои общие ссылки"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Никогда"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Эта ссылка никогда не истекает."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Создать другую ссылку"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Защитить паролем"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Пароль"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Удалить эту ссылку"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Видно только команде {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Видно только вашей команде"
+   },
+   "screenshot_modale_title": {
+      "message": "Скриншот"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Снимок загружен"
+   },
+   "screenshot_toast_open": {
+      "message": "Открыть"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Контекст"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "Из-за некоторых технических ограничений возможно, что при создании скриншота вы получите это сообщение об ошибке."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Обходное решение"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "В этом случае, чтобы начать захват, просто щелкните правой кнопкой мыши в любом месте страницы, выберите пункт «Мобильный симулятор», затем «📷 Сделать скриншот»"
+   },
+   "screenshot_workaround_title": {
+      "message": "Обходное решение для скриншота"
+   },
+   "see_less": {
+      "message": "Посмотреть меньше"
+   },
+   "see_more": {
+      "message": "Посмотреть больше"
+   },
+   "select": {
+      "message": "Выбрать..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Зарегистрируйтесь, чтобы разблокировать PRO-версию, или войдите, если у вас уже есть аккаунт."
+   },
+   "settings_account_cta_title": {
+      "message": "Доступ к вашему аккаунту"
+   },
+   "settings_account_greeting": {
+      "message": "Здравствуйте $1,"
+   },
+   "settings_background_image": {
+      "message": "Фоновое изображение"
+   },
+   "settings_background_image_choose": {
+      "message": "Выбрать изображение"
+   },
+   "settings_background_image_empty": {
+      "message": "Нет изображения"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "Не удалось загрузить изображение"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Изображение слишком большое"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Этот файл не является изображением"
+   },
+   "settings_background_image_layout": {
+      "message": "Расположение"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "Слева внизу"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "Справа внизу"
+   },
+   "settings_background_image_layout_center": {
+      "message": "По центру"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Вписать"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Заполнить"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Замостить"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Растянуть"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "Слева вверху"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "Справа вверху"
+   },
+   "settings_background_image_remove": {
+      "message": "Удалить"
+   },
+   "settings_background_image_replace": {
+      "message": "Заменить"
+   },
+   "settings_background_image_size": {
+      "message": "Размер"
+   },
+   "settings_batterie_level": {
+      "message": "Уровень заряда батареи в заголовке устройства (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Отключить Service Workers в симуляторе"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Service Worker может отдавать страницы из своего кеша в обход симулятора: в этом случае сайт может отображаться в десктопной версии, на неправильном языке или не отображаться вовсе. Снимайте флажок, только если вашему сайту для работы необходим Service Worker."
+   },
+   "settings_camera": {
+      "message": "Камера"
+   },
+   "settings_change_analytics": {
+      "message": "Помогите разработчику улучшить расширение, делясь 100% анонимными и неперсональными данными об использовании."
+   },
+   "settings_change_background": {
+      "message": "Изменить цвет фона"
+   },
+   "settings_change_cursor": {
+      "message": "Прокрутка касанием и отображение мобильного курсора"
+   },
+   "settings_countdown": {
+      "message": "Обратный отсчет (секунды)"
+   },
+   "settings_default_device": {
+      "message": "Устройство по умолчанию при каждом активации"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Выбрать устройство"
+   },
+   "settings_device_default_url": {
+      "message": "Изменить URL, отображаемый в устройстве"
+   },
+   "settings_device_forced_time": {
+      "message": "Принудительно установить время, отображаемое на устройстве"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Вернуться к текущему времени"
+   },
+   "settings_device_hide": {
+      "message": "Показать рамку устройства"
+   },
+   "settings_device_language": {
+      "message": "Язык устройства"
+   },
+   "settings_device_language_default": {
+      "message": "Язык браузера"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Параметры настройки отображения не активны во время сессии Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Сайт на весь экран в устройстве"
+   },
+   "settings_h2_advanced": {
+      "message": "Дополнительные настройки"
+   },
+   "settings_h2_customization": {
+      "message": "Настройка"
+   },
+   "settings_h2_device": {
+      "message": "Устройство"
+   },
+   "settings_h2_display": {
+      "message": "Общее отображение"
+   },
+   "settings_h2_global": {
+      "message": "Общие"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Мультиоконный режим"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Скрыть интерфейс браузера устройства (адресная строка и т.д.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Симулировать появление клавиатуры при вводе"
+   },
+   "settings_login_button": {
+      "message": "Войти"
+   },
+   "settings_microphone": {
+      "message": "Микрофон"
+   },
+   "settings_nav_account": {
+      "message": "Аккаунт"
+   },
+   "settings_nav_advanced": {
+      "message": "Дополнительно"
+   },
+   "settings_nav_appearance": {
+      "message": "Внешний вид"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Устройство"
+   },
+   "settings_nav_screencasts": {
+      "message": "Записи видео"
+   },
+   "settings_nav_screenshots": {
+      "message": "Снимки экрана"
+   },
+   "settings_network_name": {
+      "message": "Имя мобильной сети"
+   },
+   "settings_network_name_disabled": {
+      "message": "Сначала выберите отображение «сеть + имя сети + батарея» в значках строки состояния."
+   },
+   "settings_os_display": {
+      "message": "Отображение ОС"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Отображает строку состояния ОС и браузера (адресную строку)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Скрывает браузер, но оставляет строку состояния ОС."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Скрывает строку состояния ОС и браузер."
+   },
+   "settings_presenter_mode": {
+      "message": "Режим презентации (меню справа видно только при наведении)"
+   },
+   "settings_pro_account": {
+      "message": "Управление моей подпиской"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "Ваша подписка закончится"
+   },
+   "settings_pro_account_past_due": {
+      "message": "Не удалось продлить вашу подписку. Пожалуйста, обновите информацию о платеже, чтобы сохранить версию PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Возобновить мою подписку"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Автоматически обнаруживать и отображать PWA как мобильное приложение."
+   },
+   "settings_recording_click_animation": {
+      "message": "Показывать анимацию при каждом клике во время записи"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Включить звук сайта в видео"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Автоматически загружать снимки на компьютер"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Формат по умолчанию"
+   },
+   "settings_scrollbar_show": {
+      "message": "Показать родной ползунок прокрутки в устройстве"
+   },
+   "settings_shortcuts": {
+      "message": "Настроить горячие клавиши"
+   },
+   "settings_signup_button": {
+      "message": "Зарегистрироваться"
+   },
+   "settings_status_bar": {
+      "message": "Значки строки состояния"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Режим полета и батарея"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Мобильная сеть, 5G и батарея"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Мобильная сеть, Wi-Fi и батарея"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi и батарея"
+   },
+   "settings_subscribe": {
+      "message": "Разблокировать PRO-версию"
+   },
+   "settings_subscribe_button": {
+      "message": "Подписаться"
+   },
+   "settings_sync_events": {
+      "message": "Синхронизировать события между окнами (клик, прокрутка и т.д.)"
+   },
+   "settings_theme": {
+      "message": "Тема"
+   },
+   "settings_theme_auto": {
+      "message": "Авто"
+   },
+   "settings_theme_dark": {
+      "message": "Темная"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Когда фон включён, тема автоматически подстраивается под его цвета."
+   },
+   "settings_theme_light": {
+      "message": "Светлая"
+   },
+   "settings_title": {
+      "message": "Настройки"
+   },
+   "settings_transparent_background": {
+      "message": "Прозрачный фон"
+   },
+   "settings_transparent_background_info": {
+      "message": "Эта опция требует больше вычислений и может замедлить отображение в зависимости от вашего компьютера (совместимо только с форматами WEBM и GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Качество видео"
+   },
+   "settings_video_quality_high": {
+      "message": "Отличное"
+   },
+   "settings_video_quality_low": {
+      "message": "Среднее"
+   },
+   "settings_video_quality_medium": {
+      "message": "Хорошее"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Этот мобильный симулятор полезен вам?"
+   },
+   "sharing_h2": {
+      "message": "Тогда поделитесь им с вашими коллегами или друзьями"
+   },
+   "sharing_review_1": {
+      "message": "И если у вас есть минута, чтобы"
+   },
+   "sharing_review_2": {
+      "message": "добавить отзыв"
+   },
+   "sharing_review_3": {
+      "message": "тогда это будет вишенка на торте! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Добавить отзыв"
+   },
+   "sharing_txt": {
+      "message": "Симулятор для тестирования вашего сайта на мобильных устройствах и планшетах"
+   },
+   "shortcut_real_simulation": {
+      "message": "Запустить / остановить симуляцию на реальном устройстве"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Это всего лишь изображение. Используйте свою собственную клавиатуру."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 не разрешает отображение своих страниц внутри другой страницы: сайт не может быть смоделирован в Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Это всего лишь изображение. Чтобы изменить URL, используйте поле Chrome выше."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Планшеты"
+   },
+   "try_it": {
+      "message": "Попробовать сейчас"
+   },
+   "update_4_14_5_description": {
+      "message": "Значительное улучшение разрешения и качества снимков экрана."
+   },
+   "update_4_14_5_title": {
+      "message": "Более четкие снимки"
+   },
+   "update_4_15_0_description": {
+      "message": "Включение сенсорной прокрутки на смартфонах и планшетах."
+   },
+   "update_4_15_0_title": {
+      "message": "Сенсорная прокрутка"
+   },
+   "update_4_15_5_description": {
+      "message": "Снимки всей страницы на локальных файлах и исправления единиц отображения на iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Исправления"
+   },
+   "update_4_16_0_description": {
+      "message": "Теперь вы можете добавлять свои собственные устройства с конкретными размерами."
+   },
+   "update_4_16_0_title": {
+      "message": "Пользовательские устройства"
+   },
+   "update_4_17_0_description": {
+      "message": "Сравнивайте несколько устройств одновременно. Клики, прокрутка и клавиатура синхронизированы."
+   },
+   "update_4_17_0_title": {
+      "message": "Сравнение устройств"
+   },
+   "update_4_19_0_description": {
+      "message": "3 модели Google Pixel 10, Motorola Razr 70 Ultra, Infinix Hot 70 и Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 новых устройств Android"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max и складной iPhone Duo, в сложенном и разложенном виде."
+   },
+   "update_4_21_0_title": {
+      "message": "4 новых iPhone"
+   },
+   "update_4_22_0_description": {
+      "message": "Запустите ваш сайт на устройстве iOS или Android, размещенном в облаке и управляемом напрямую из вашей вкладки."
+   },
+   "update_4_22_0_title": {
+      "message": "Откройте для себя Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Настройте фон симулятора с помощью любого изображения в настройках."
+   },
+   "update_4_23_0_title": {
+      "message": "Фоновое изображение"
+   },
+   "update_4_24_0_description": {
+      "message": "Новые: Google Pixel 11 Pro и Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (сложенный и разложенный), HP OmniBook 5 14\", монитор Dell E2222H 22\" и телевизор Samsung The Frame 65\".\n\nТеперь бесплатные: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 и S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 новых устройств и 8 бесплатных"
+   },
+   "update_4_25_0_description": {
+      "message": "Редактор снимков экрана теперь бесплатный: аннотируйте свои снимки стрелками, текстом и формами перед экспортом. Теперь вы также можете делиться своими снимками в один клик."
+   },
+   "update_4_25_0_title": {
+      "message": "Новый редактор снимков и ссылки для общего доступа"
+   },
+   "update_4_26_0_description": {
+      "message": "Обрезайте ваши снимки экрана прямо в редакторе. Компьютеры теперь имеют свою собственную категорию, а на Mac отображается панель Safari macOS 27.\n\nНовые: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" и iPad A16 11\".\n\nТеперь бесплатно: Dell Latitude 3420 14\" и Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Обрезка снимков и 9 новых устройств"
+   },
+   "update_4_27_0_description": {
+      "message": "На iPhone 15-18 отображается iOS 27, а на 17 устройствах Android отображается Android 17 с их новой строкой состояния. Все iPad теперь отображают панель Safari iPadOS 27.\n\nВыберите значки строки состояния и имя мобильной сети (5G, LTE, 4G…) в Настройки > Устройство > Настройка (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 и настройка строки состояния"
+   },
+   "update_4_28_0_description": {
+      "message": "Новое поле поиска и фильтры по ОС, бренду, году и размеру экрана в меню устройств.\n\nКлавиатуры iOS 27 адаптируются к типу поля (электронная почта, номер, URL…). Видеозаписи теперь включают звук сайта.\n\nИ добавлено устройство Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Фильтры устройств, клавиатуры iOS 27 и новое устройство HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Выберите язык симулируемого устройства: тестируемый сайт его получает, а интерфейс переключается на отображение справа налево для арабского или иврита.\n\nПереключайтесь с портретного на ландшафтный режим без перезагрузки страницы.\n\nНовые устройства: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a и ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Язык устройства и мгновенный поворот"
+   },
+   "update_4_30_0_description": {
+      "message": "На iOS 26/27 отображение теперь откалибровано по настоящему iPhone: viewport, единицы vh, safe-area и панель Safari в стиле Liquid Glass. PWA открываются так же, как на iPhone (black-translucent, fullscreen, minimal-ui).\n\nСветлая или тёмная тема тестируемых сайтов теперь следует теме расширения."
+   },
+   "update_4_30_0_title": {
+      "message": "Более точный Safari на iOS 26/27 и другие исправления"
+   },
+   "update_tag_feature": {
+      "message": "ФУНКЦИЯ"
+   },
+   "update_tag_fix": {
+      "message": "ИСПРАВЛЕНИЕ"
+   },
+   "update_tag_improvement": {
+      "message": "УЛУЧШЕНИЕ"
+   },
+   "update_tag_new": {
+      "message": "НОВОЕ"
+   },
+   "windows_taskbar_search": {
+      "message": "Поиск"
+   }
+}

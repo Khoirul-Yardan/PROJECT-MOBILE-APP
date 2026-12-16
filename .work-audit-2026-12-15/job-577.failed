@@ -1,0 +1,1 @@
+{"action": "click", "selector": ".docos-streamdocoview:not(.docos-docoview-resolved)[aria-label^=\"Dialog komentar\"] .docos-replyview-resolve-button"}

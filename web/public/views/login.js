@@ -2,6 +2,7 @@ import { h, toast, logoSvg, icon } from '../ui.js';
 import { signInWithEmail, signUpWithEmail } from '../db.js';
 import { navigate } from '../router.js';
 import { getWorkspaceMode } from '../workspace-mode.js';
+import { markPendingHomeTutorial } from '../home-tutorial.js';
 
 const SLIDES = [
   {
@@ -767,6 +768,7 @@ export default async function render(root) {
       if (!data.session) {
         if (isRegister) {
           try { localStorage.setItem('nawala.pending_welcome', '1'); } catch { /* ignore */ }
+          markPendingHomeTutorial();
         }
         errorEl.textContent = isRegister
           ? 'Akun berhasil dibuat. Cek email Anda untuk konfirmasi, lalu masuk.'
@@ -775,12 +777,14 @@ export default async function render(root) {
         return;
       }
       if (isRegister) {
+        markPendingHomeTutorial();
         navigate('/welcome');
         return;
       }
       let pendingWelcome = false;
       try { pendingWelcome = localStorage.getItem('nawala.pending_welcome') === '1'; } catch { /* ignore */ }
       if (pendingWelcome && !data.user?.user_metadata?.onboarded) {
+        markPendingHomeTutorial();
         navigate('/welcome');
         return;
       }

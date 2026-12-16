@@ -1,0 +1,332 @@
+[
+  {
+    "page": 1,
+    "chars": 572,
+    "first": "1  PROYEK AKHIR      PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI  DOKUMENTASI PERC",
+    "last": "N TEKNIK INFORMATIKA DAN KOMPUTER    POLITEKNIK ELEKTRONIKA NEGERI SURABAYA  2026    "
+  },
+  {
+    "page": 2,
+    "chars": 567,
+    "first": "2  PROYEK AKHIR    PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI  DOKUMENTASI PERCAK",
+    "last": "EMEN TEKNIK INFORMATIKA DAN KOMPUTER  POLITEKNIK ELEKTRONIKA NEGERI SURABAYA 2026    "
+  },
+  {
+    "page": 3,
+    "chars": 962,
+    "first": "3  HALAMAN PENGESAHAN    PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI  DOKUMENTASI ",
+    "last": "Terapan Teknik Informatika PSDKU Lamongan  Politeknik Elektronika Negeri Surabaya    "
+  },
+  {
+    "page": 4,
+    "chars": 70,
+    "first": "4  Mohammad Robihul Mufid, S.ST., M.Tr.Kom.  NIP. 199408222020121002  ",
+    "last": "4  Mohammad Robihul Mufid, S.ST., M.Tr.Kom.  NIP. 199408222020121002  "
+  },
+  {
+    "page": 5,
+    "chars": 744,
+    "first": "5  PERNYATAAN ORISINALITAS    Dengan ini saya menyatakan bahwa bagian atau keseluruha",
+    "last": "baya, [tanggal penandatanganan]    Khoirul Yardan Mauluddin Zhorif  NRP. 3124521022  "
+  },
+  {
+    "page": 6,
+    "chars": 795,
+    "first": "6  PERNYATAAN PENGALIHAN HAK CIPTA    Dengan ini, saya yang bertanda tangan di bawah ",
+    "last": "aan  dari pihak mana pun.    Hormat saya,    [Meterai]    [Nama dan tanda tangan]    "
+  },
+  {
+    "page": 7,
+    "chars": 1484,
+    "first": "7  ABSTRAK    Penelitian ini mengembangkan NAWALA, aplikasi Android untuk membantu  d",
+    "last": "awatan, Speech-to-Text, Large Language Model,  Speaker diarization, Aplikasi mobile  "
+  },
+  {
+    "page": 8,
+    "chars": 5,
+    "first": "8    ",
+    "last": "8    "
+  },
+  {
+    "page": 9,
+    "chars": 1477,
+    "first": "9  ABSTRACT    This study develops NAWALA, an Android application that supports  docu",
+    "last": "n, speech-to-text, large language model, speaker  diarization, mobile application    "
+  },
+  {
+    "page": 10,
+    "chars": 1595,
+    "first": "10  KATA PENGANTAR    Puji syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa se",
+    "last": " aplikasi  pendukung dokumentasi keperawatan pada lingkungan pelayanan kesehatan.    "
+  },
+  {
+    "page": 11,
+    "chars": 3293,
+    "first": "11  DAFTAR ISI  PERNYATAAN ORISINALITAS .............................................",
+    "last": "................................................................................ 31  "
+  },
+  {
+    "page": 12,
+    "chars": 2435,
+    "first": "12  3.2.2 Kebutuhan sistem ..........................................................",
+    "last": "Lampiran B. Format Catatan Evaluasi dan Keluaran Dokumentasi ................. 55    "
+  },
+  {
+    "page": 13,
+    "chars": 56,
+    "first": "13  DAFTAR GAMBAR  No table of contents entries found.  ",
+    "last": "13  DAFTAR GAMBAR  No table of contents entries found.  "
+  },
+  {
+    "page": 14,
+    "chars": 55,
+    "first": "14  DAFTAR TABEL  No table of contents entries found.  ",
+    "last": "14  DAFTAR TABEL  No table of contents entries found.  "
+  },
+  {
+    "page": 15,
+    "chars": 2573,
+    "first": "15  BAB 1  PENDAHULUAN  1.1 Latar belakang  Transformasi digital pada pelayanan keseh",
+    "last": "ngaruh terhadap makna, seperti penyangkalan, angka, durasi, dan  istilah kesehatan.  "
+  },
+  {
+    "page": 16,
+    "chars": 2890,
+    "first": "16  Transkripsi otomatis belum dengan sendirinya menghasilkan dokumentasi yang  ringk",
+    "last": "layanan,  format pengkajian, serta prosedur penyerahan dan telaah dokumentasi perlu  "
+  },
+  {
+    "page": 17,
+    "chars": 2933,
+    "first": "17  dikonfirmasi melalui observasi dan wawancara dengan pihak rumah sakit.  Masukan a",
+    "last": "si.  Selain itu, belum jelas apakah koreksi otomatis dengan LLM lebih baik daripada  "
+  },
+  {
+    "page": 18,
+    "chars": 2518,
+    "first": "18  metode koreksi lain (regex, exact matching, CSC, dan fuzzy) dalam memperbaiki  tr",
+    "last": "an aktual  dicatat dan ditetapkan sebelum pengujian. Agent hanya mengolah informasi  "
+  },
+  {
+    "page": 19,
+    "chars": 2558,
+    "first": "19  percakapan untuk lima bagian pengkajian. Koreksi transkrip dibatasi pada  pembetu",
+    "last": "alinan teks, PDF, atau  DOCX, dengan akses data terbatas pada perawat pemilik sesi.  "
+  },
+  {
+    "page": 20,
+    "chars": 2017,
+    "first": "20  5.  Membandingkan kualitas transkrip dan dokumentasi serta waktu  penyelesaian an",
+    "last": ", keamanan data, rancangan  pengujian, serta rancangan variabel dan  analisis data.  "
+  },
+  {
+    "page": 21,
+    "chars": 536,
+    "first": "21  Bab 1  Pendahuluan  Membahas latar belakang, permasalahan,  batasan masalah, tuju",
+    "last": "jutnya diawali dengan kajian pustaka pada Bab 2 sebagai  landasan rancangan sistem.  "
+  },
+  {
+    "page": 22,
+    "chars": 2520,
+    "first": "22  BAB 2  KAJIAN PUSTAKA  Bab 1 menunjukkan bahwa dokumentasi pengkajian dari percak",
+    "last": "kan hasil  kepada dokter. Aplikasi menyediakan penyuntingan serta ekspor tanpa akun  "
+  },
+  {
+    "page": 23,
+    "chars": 2606,
+    "first": "23  dokter. Proses berbagi tidak membuktikan bahwa dokter telah menerima,  membaca, a",
+    "last": "n syarat  klaim, sehingga prototipe tidak dimaksudkan untuk menjamin klaim dibayar.  "
+  },
+  {
+    "page": 24,
+    "chars": 2579,
+    "first": "24  2.2.2 Speech-to-Text  Speech-to-Text  (STT)  mengubah  sinyal  ucapan  menjadi  t",
+    "last": " Diarization maupun pemetaan peran tersebut bukan  autentikasi identitas biometrik.  "
+  },
+  {
+    "page": 25,
+    "chars": 2671,
+    "first": "25  2.2.4 Large Language Model untuk Dokumentasi Terstruktur  LLM dapat mengolah tran",
+    "last": " I jumlah  penambahan, dan N jumlah kata pada transkrip referensi. WER lebih rendah  "
+  },
+  {
+    "page": 26,
+    "chars": 2688,
+    "first": "26  menunjukkan lebih sedikit kesalahan pengenalan kata dan nilainya dapat melebihi  ",
+    "last": "ersyarat pada kata yang cocok,  bukan diarization error rate berbasis durasi audio.  "
+  },
+  {
+    "page": 27,
+    "chars": 2612,
+    "first": "27  KA = (Wbenar) / (Wsejajar) × 100%  (2.5)  Wbenar adalah jumlah kata cocok dengan ",
+    "last": " tidak membesar. Jumlah peserta yang membaik, tetap, dan memburuk juga  dilaporkan.  "
+  },
+  {
+    "page": 28,
+    "chars": 2663,
+    "first": "28  2.2.7 Basis Pengetahuan RAG dan BM25  Retrieval-Augmented Generation (RAG) mencar",
+    "last": "ford et al. [18]  Model STT multibahasa.  Landasan STT; bukan engine  yang dipakai.  "
+  },
+  {
+    "page": 29,
+    "chars": 790,
+    "first": "29  Pustaka  Cakupan pembanding  Tindak lanjut penelitian  Tran et al. [15]  STT 4 me",
+    "last": "enelitian pada Tabel 2.1 menjadi dasar rancangan solusi yang diuraikan  pada Bab 3.  "
+  },
+  {
+    "page": 30,
+    "chars": 2510,
+    "first": "30  BAB 3  DESAIN SISTEM  Bab ini menjelaskan rancangan NAWALA, alur dokumentasi, pen",
+    "last": "dokumen  ke aplikasi lain, bukan bukti bahwa dokter telah menerima atau membacanya.  "
+  },
+  {
+    "page": 31,
+    "chars": 2532,
+    "first": "31  5.  Koreksi LLM diuji terhadap setiap metode koreksi lain (regex, exact  matching",
+    "last": "sperimen  tidak otomatis membuktikan bahwa langkah yang sama berjalan pada Android.  "
+  },
+  {
+    "page": 32,
+    "chars": 605,
+    "first": "32  Chat umum, RAG, Papan Komunikasi, dan Anamnesis Terpandu merupakan fitur  penduku",
+    "last": "an diagnosis, dan akses sesi dibatasi pada  pemiliknya.    Gambar 3.2 Desain sistem  "
+  },
+  {
+    "page": 33,
+    "chars": 1538,
+    "first": "33  3.2.2 Kebutuhan sistem  Kebutuhan sistem mencakup perekaman, transkripsi, penyusu",
+    "last": "dapat diterima, perawat  memproses ulang audio atau menyusun catatan secara manual.  "
+  },
+  {
+    "page": 34,
+    "chars": 346,
+    "first": "34    Gambar 3.3 Diagram aktivitas pemrosesan  3.2.4 Rancangan basis data  Basis data",
+    "last": "satu sesi memiliki banyak segmen transkrip,  dan setiap sesi memiliki dokumen draf.  "
+  },
+  {
+    "page": 35,
+    "chars": 962,
+    "first": "35    Gambar 3.4 Diagram relasi entitas  Tabel 3.3 Fungsi tabel basis data  Penyimpan",
+    "last": "ah, label tiap tahap,  draf awal, catatan akhir  Versi evaluasi disimpan  terpisah.  "
+  },
+  {
+    "page": 36,
+    "chars": 1175,
+    "first": "36  Penyimpanan  Atribut atau isi utama  Fungsi dan status  Lembar evaluasi CSV  Kode",
+    "last": "disamarkan bila  terlihat.    Gambar 3.5 Landing page NAWALA dan tujuan dokumentasi  "
+  },
+  {
+    "page": 37,
+    "chars": 48,
+    "first": "37    Gambar 3.6 Fitur utama pada landing page  ",
+    "last": "37    Gambar 3.6 Fitur utama pada landing page  "
+  },
+  {
+    "page": 38,
+    "chars": 53,
+    "first": "38    Gambar 3.7 Alur dokumentasi pada landing page  ",
+    "last": "38    Gambar 3.7 Alur dokumentasi pada landing page  "
+  },
+  {
+    "page": 39,
+    "chars": 45,
+    "first": "39    Gambar 3.8 Halaman masuk aplikasi web  ",
+    "last": "39    Gambar 3.8 Halaman masuk aplikasi web  "
+  },
+  {
+    "page": 40,
+    "chars": 69,
+    "first": "40    Gambar 3.9 Beranda aplikasi; identitas dan riwayat disamarkan  ",
+    "last": "40    Gambar 3.9 Beranda aplikasi; identitas dan riwayat disamarkan  "
+  },
+  {
+    "page": 41,
+    "chars": 45,
+    "first": "41    Gambar 3.10 Bot Hub pada aplikasi web  ",
+    "last": "41    Gambar 3.10 Bot Hub pada aplikasi web  "
+  },
+  {
+    "page": 42,
+    "chars": 919,
+    "first": "42    Gambar 3.11 Lembar pertama contoh laporan perawat, data fiktif  Sumber gambar: ",
+    "last": "ngkan Gambar 3.11 memperlihatkan lembar  pertama contoh fiktif pada format terbaru.  "
+  },
+  {
+    "page": 43,
+    "chars": 2482,
+    "first": "43  Tabel 3.4 Skema dokumentasi terstruktur  Kolom atau aturan  Isi  Kriteria pemerik",
+    "last": "eserta  berbeda. Pembagian kelompok dan topik mengikuti arsip terbaru pada Lampiran  "
+  },
+  {
+    "page": 44,
+    "chars": 2449,
+    "first": "44  A. Jumlah pemeran dalam setiap rekaman serta label perannya perlu dipastikan  dar",
+    "last": "ing, ekspor,  akses pemilik.  Penyampaian  catatan yang  diperiksa.  fungsi, akses.  "
+  },
+  {
+    "page": 45,
+    "chars": 1834,
+    "first": "45  No.  Permasalahan  Solusi  Tujuan dan  manfaat  Pengujian  5  Manfaat belum  teru",
+    "last": " metrik, dan prosedur pada bab ini menjadi acuan pelaksanaan  pengujian pada Bab 4.  "
+  },
+  {
+    "page": 46,
+    "chars": 2072,
+    "first": "46  BAB 4  EKSPERIMEN DAN ANALISIS  Bab ini memakai laporan pengujian 2 Desember 2026",
+    "last": "hmad Yani  Surabaya menjadi konteks studi kasus dan belum dinyatakan sebagai lokasi  "
+  },
+  {
+    "page": 47,
+    "chars": 2005,
+    "first": "47  pengumpulan data pelayanan nyata. Tanggal 2 Desember 2026 adalah tanggal  laporan",
+    "last": "ing  10,2  +0,7  CSC sederhana  9,5  0,0  Fuzzy matching  9,6  +0,1  LLM  7,7  -1,8  "
+  },
+  {
+    "page": 48,
+    "chars": 1727,
+    "first": "48  Laporan sumber menyebut nilai p setelah koreksi Holm sebesar 0,006 sampai  0,022 ",
+    "last": "at.    Gambar 4.1 Praproses meningkatkan SNR, tetapi tidak menurunkan kesalahan STT  "
+  },
+  {
+    "page": 49,
+    "chars": 1456,
+    "first": "49    Gambar 4.2 Kesalahan kata rata-rata pada transkrip audio asli  Sumber Gambar 4.",
+    "last": "por juga memerlukan pengujian tersendiri. RAG tidak  termasuk hasil eksperimen ini.  "
+  },
+  {
+    "page": 50,
+    "chars": 2152,
+    "first": "50  BAB 5  PENUTUP  5.1 Kesimpulan  1. NAWALA menyediakan rancangan dokumentasi perca",
+    "last": "i. Pengujian RAG serta integrasi tambahan dilakukan terpisah dari  eksperimen inti.  "
+  },
+  {
+    "page": 51,
+    "chars": 2188,
+    "first": "51  DAFTAR PUSTAKA    [1]  Kementerian Kesehatan Republik Indonesia, Peraturan Menter",
+    "last": "munications Medicine, vol. 6, Art. no. 458, 2026, doi: 10.1038/s43856-026- 01823-z.  "
+  },
+  {
+    "page": 52,
+    "chars": 2459,
+    "first": "52  [9]  A. Zolensky et al., \"Speaker role identification in clinical conversations,\"",
+    "last": "l. 202,  pp. 28492–28518, 2023. https://proceedings.mlr.press/v202/radford23a.html.  "
+  },
+  {
+    "page": 53,
+    "chars": 2041,
+    "first": "53  [19]  S. Chondhekar et al., “When de-noising hurts: A systematic study of  speech",
+    "last": "file/d/1MW7lnPYJaxeUJTCyeVxH9vCnC5mX4XM2/vi ew. Salinan diperiksa 12 Desember 2026.  "
+  },
+  {
+    "page": 54,
+    "chars": 1473,
+    "first": "54  LAMPIRAN  Lampiran berisi informasi yang menunjang bahasan dalam buku proyek akhi",
+    "last": "fiktif. Tabel  lengkap keenam metode disertakan pada berkas data pendamping revisi.  "
+  },
+  {
+    "page": 55,
+    "chars": 1324,
+    "first": "55  Lampiran B. Format Catatan Evaluasi dan Keluaran Dokumentasi  Catatan evaluasi me",
+    "last": "utkan.  Hasil anamnesis  Informasi lain belum disebutkan dan perlu  dikonfirmasi.    "
+  }
+]

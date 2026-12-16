@@ -1,0 +1,1889 @@
+{
+   "android_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xe922;\u003C/i> Telèfons Android"
+   },
+   "apple_smartphone": {
+      "message": "\u003Ci class='mdi'>&#xeabe;\u003C/i> Telèfons Apple"
+   },
+   "button_feedback": {
+      "message": "Afegir una valoració"
+   },
+   "button_message": {
+      "message": "Envia'ns un missatge"
+   },
+   "close": {
+      "message": "Tancar"
+   },
+   "computer": {
+      "message": "\u003Csvg class='mdi' viewBox='0 0 24 24' width='1em' height='1em' fill='currentColor' style='vertical-align:-2px'>\u003Cpath d='M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/>\u003C/svg> Ordinadors"
+   },
+   "contact": {
+      "message": "--------------------------------------------------------"
+   },
+   "contact_message_field_name": {
+      "message": "Nom del dispositiu"
+   },
+   "contact_message_field_placeholder": {
+      "message": "Samsung Galaxy S24 Ultra, iPhone 17 Pro Max, etc."
+   },
+   "contact_title": {
+      "message": "El dispositiu que cerqueu no és a la llista? Digueu-nos-ho!"
+   },
+   "context_menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "context_menu_activate": {
+      "message": "Activar la vista mòbil en aquesta pestanya"
+   },
+   "copied": {
+      "message": "Copiat"
+   },
+   "custom_device_add": {
+      "message": "Afegeix un dispositiu personalitzat"
+   },
+   "custom_device_dpr": {
+      "message": "Device pixel ratio"
+   },
+   "custom_device_error_name": {
+      "message": "El nom del dispositiu és obligatori."
+   },
+   "custom_device_error_os": {
+      "message": "El sistema operatiu és obligatori."
+   },
+   "custom_device_error_ua": {
+      "message": "El user agent és obligatori."
+   },
+   "custom_device_error_viewport": {
+      "message": "L'amplada i l'alçada del viewport han de ser entre 10 i 4096."
+   },
+   "custom_device_height": {
+      "message": "Alçada viewport (px)"
+   },
+   "custom_device_less": {
+      "message": "Menys paràmetres"
+   },
+   "custom_device_more": {
+      "message": "Més paràmetres"
+   },
+   "custom_device_name": {
+      "message": "Nom del dispositiu"
+   },
+   "custom_device_network": {
+      "message": "Xarxa"
+   },
+   "custom_device_os_name": {
+      "message": "Sistema operatiu"
+   },
+   "custom_device_os_version": {
+      "message": "Versió OS"
+   },
+   "custom_device_submit": {
+      "message": "Afegeix"
+   },
+   "custom_device_title": {
+      "message": "Afegeix un dispositiu personalitzat"
+   },
+   "custom_device_ua": {
+      "message": "Cadena user agent"
+   },
+   "custom_device_ua_custom": {
+      "message": "User agent personalitzat"
+   },
+   "custom_device_ua_preset": {
+      "message": "User agent"
+   },
+   "custom_device_width": {
+      "message": "Amplada viewport (px)"
+   },
+   "device_mockup_blocked": {
+      "message": "El visual del dispositiu no s'ha pogut carregar. Això pot ser degut a un bloquejador de publicitat o a la política de seguretat de la vostra empresa. El simulador continua sent plenament utilitzable, només el mockup no es mostra."
+   },
+   "device_mockup_blocked_title": {
+      "message": "Mockup del dispositiu no disponible"
+   },
+   "device_variant_folded": {
+      "message": "Plegat"
+   },
+   "device_variant_unfolded": {
+      "message": "Desplegat"
+   },
+   "dimensions": {
+      "message": "Dimensions"
+   },
+   "error": {
+      "message": "Error"
+   },
+   "error_contact": {
+      "message": "{Contacteu-nos} si el problema persisteix."
+   },
+   "extDescription": {
+      "message": "Phone Simulator - Extensió Chrome gratuïta per provar i previsualitzar els teus llocs en més de 100 dispositius"
+   },
+   "extName": {
+      "message": "Simulador de telèfon mòbil - prova de lloc responsive"
+   },
+   "feedback": {
+      "message": "--------------------------------------------------------"
+   },
+   "feedback_close": {
+      "message": "No respondre"
+   },
+   "feedback_company_type": {
+      "message": "Quin és el vostre tipus d'empresa?"
+   },
+   "feedback_company_type_agency": {
+      "message": "Petita empresa (10-49 empleats)"
+   },
+   "feedback_company_type_freelance": {
+      "message": "Autònom"
+   },
+   "feedback_company_type_grandeentreprise": {
+      "message": "Molt gran empresa / grup (5000+ empleats)"
+   },
+   "feedback_company_type_micro_business": {
+      "message": "Microempresa (1-9 empleats)"
+   },
+   "feedback_company_type_pme": {
+      "message": "Gran empresa (250-4999 empleats)"
+   },
+   "feedback_company_type_startup": {
+      "message": "Mitjana empresa (50-249 empleats)"
+   },
+   "feedback_error_required": {
+      "message": "Tots els camps estan buits 🤔"
+   },
+   "feedback_frequency": {
+      "message": "Amb quina freqüència utilitzeu aquesta extensió?"
+   },
+   "feedback_frequency_occasionnel": {
+      "message": "Ocasional"
+   },
+   "feedback_frequency_plusieursfoisparsemaine": {
+      "message": "Diverses vegades per setmana"
+   },
+   "feedback_frequency_quotidien": {
+      "message": "Diari"
+   },
+   "feedback_frequency_rare": {
+      "message": "Rar"
+   },
+   "feedback_improvements": {
+      "message": "Quines millores us agradaria veure?"
+   },
+   "feedback_improvements_placeholder": {
+      "message": "Una idea, una fricció, una manca..."
+   },
+   "feedback_profession": {
+      "message": "Quin és el vostre departament professional?"
+   },
+   "feedback_profession_designer": {
+      "message": "Disseny"
+   },
+   "feedback_profession_developer": {
+      "message": "Desenvolupament"
+   },
+   "feedback_profession_marketing": {
+      "message": "Màrqueting"
+   },
+   "feedback_profession_other": {
+      "message": "Altres"
+   },
+   "feedback_profession_product": {
+      "message": "Gestió de producte"
+   },
+   "feedback_profession_qa": {
+      "message": "Prova / QA"
+   },
+   "feedback_profession_sales": {
+      "message": "Vendes"
+   },
+   "feedback_submit": {
+      "message": "Enviar"
+   },
+   "feedback_submitted": {
+      "message": "Moltes gràcies pel vostre comentari 🤗"
+   },
+   "feedback_title": {
+      "message": "Ajudeu-nos a fer Mobile FIRST encara més útil per a vosaltres 🚀"
+   },
+   "feedback_useCases_placeholder": {
+      "message": "Provar el meu lloc, fer demos a clients..."
+   },
+   "feedback_use_cases": {
+      "message": "Per què utilitzeu Mobile FIRST?"
+   },
+   "get_pro": {
+      "message": "Obtenir la versió PRO"
+   },
+   "global": {
+      "message": "--------------------------------------------------------"
+   },
+   "latest_updates": {
+      "message": "Últimes actualitzacions"
+   },
+   "link": {
+      "message": "Enllaç"
+   },
+   "logout_modale_button": {
+      "message": "Iniciar sessió"
+   },
+   "logout_modale_message": {
+      "message": "Aquest dispositiu ja no forma part dels teus terminals autoritzats. Si has eliminat aquest accés manualment, caldrà una nova connexió."
+   },
+   "logout_modale_message2": {
+      "message": "Per motius de seguretat, heu estat desconnectat automàticament del vostre compte. Però podeu tornar a iniciar sessió fent clic al botó de sota."
+   },
+   "logout_modale_message_2": {
+      "message": "ℹ️ Vols compartir la teva subscripció? Per autoritzar altres persones, simplement afegeix-les des de la secció \"Usuaris\" del teu compte."
+   },
+   "logout_modale_title": {
+      "message": "Heu estat desconnectat automàticament en aquest dispositiu"
+   },
+   "menu": {
+      "message": "--------------------------------------------------------"
+   },
+   "menu_active_devices": {
+      "message": "Dispositius visibles a la pestanya"
+   },
+   "menu_add_window": {
+      "message": "Afegir finestra"
+   },
+   "menu_change_device": {
+      "message": "Canviar de dispositiu o comparar"
+   },
+   "menu_close_alone": {
+      "message": "Desactivar el simulador"
+   },
+   "menu_close_window": {
+      "message": "Tancar aquesta finestra"
+   },
+   "menu_contact_devices": {
+      "message": "\u003Ci class='mdi'>&#xe900;\u003C/i> El dispositiu que cerqueu no és a la llista? Digueu-nos-ho!"
+   },
+   "menu_custom_devices": {
+      "message": "\u003Ci class='mdi'>&#xe917;\u003C/i>&nbsp;&nbsp;Els meus dispositius personalitzats"
+   },
+   "menu_custom_devices_banner": {
+      "message": "Afegeix els teus propis dispositius personalitzats!"
+   },
+   "menu_disable_comparison_mode": {
+      "message": "Desactivar el mode comparació"
+   },
+   "menu_enable_comparison_mode": {
+      "message": "Activar el mode comparació"
+   },
+   "menu_extensions": {
+      "message": "Descobriu les nostres altres extensions de Chrome"
+   },
+   "menu_faq_all": {
+      "message": "Veure totes les preguntes freqüents"
+   },
+   "menu_faq_detect_simulator": {
+      "message": "Com detectar que el meu lloc es mostra al simulador?"
+   },
+   "menu_faq_ignonito_mode": {
+      "message": "Com activar el simulador en navegació privada?"
+   },
+   "menu_faq_integrate_image": {
+      "message": "Com integrar una imatge en el marc d'un dispositiu?"
+   },
+   "menu_faq_scroll": {
+      "message": "Impossible desplaçar-se en el simulador"
+   },
+   "menu_faq_shortcut": {
+      "message": "Com configurar dreceres de teclat?"
+   },
+   "menu_faq_subscription": {
+      "message": "Per què la meva subscripció no funciona?"
+   },
+   "menu_faq_title": {
+      "message": "Preguntes freqüents"
+   },
+   "menu_favorites": {
+      "message": "\u003Ci class='mdi mdi-star favorites-icon is-size-6'>\u003C/i> Preferits"
+   },
+   "menu_filter_brand": {
+      "message": "Marca"
+   },
+   "menu_filter_clear": {
+      "message": "Esborrar"
+   },
+   "menu_filter_no_result": {
+      "message": "Cap dispositiu coincideix amb aquests filtres."
+   },
+   "menu_filter_os": {
+      "message": "OS"
+   },
+   "menu_filter_reset": {
+      "message": "Restablir"
+   },
+   "menu_filter_screen": {
+      "message": "Pantalla"
+   },
+   "menu_filter_screen_desktop": {
+      "message": "Ordinador"
+   },
+   "menu_filter_screen_mobile": {
+      "message": "Mòbil"
+   },
+   "menu_filter_screen_tablet": {
+      "message": "Tauleta"
+   },
+   "menu_filter_selected": {
+      "message": "$1 seleccionat(s)"
+   },
+   "menu_filter_year": {
+      "message": "Any"
+   },
+   "menu_info_device": {
+      "message": "Característiques i mockup d'aquest dispositiu"
+   },
+   "menu_info_device_features": {
+      "message": "Característiques (resolució del viewport, etc.)"
+   },
+   "menu_info_device_mockup": {
+      "message": "Mockup gratuït en PNG transparent"
+   },
+   "menu_real_simulation_off": {
+      "message": "Tornar a la simulació local"
+   },
+   "menu_real_simulation_on": {
+      "message": "Iniciar en un dispositiu real"
+   },
+   "menu_report": {
+      "message": "Informar d'un error"
+   },
+   "menu_rotate": {
+      "message": "Canviar l'orientació"
+   },
+   "menu_screencast": {
+      "message": "Gravar un vídeo de la pantalla"
+   },
+   "menu_screenshot": {
+      "message": "Fer una captura de pantalla"
+   },
+   "menu_search_placeholder": {
+      "message": "Nom, resolució, OS…"
+   },
+   "menu_search_title": {
+      "message": "Cercar"
+   },
+   "menu_send_improvement": {
+      "message": "Proposar una millora"
+   },
+   "menu_send_message": {
+      "message": "Centre d'ajuda"
+   },
+   "menu_settings": {
+      "message": "Configuració"
+   },
+   "menu_share": {
+      "message": "Compartir amb un/a col·lega, un/a amic/ga,..."
+   },
+   "menu_vote_feature": {
+      "message": "Voteu per les funcionalitats que desitgeu"
+   },
+   "menu_zoom": {
+      "message": "Fer zoom en el dispositiu"
+   },
+   "modale_bug_contact": {
+      "message": "Tens un error o una idea de millora? {Contacta'ns}"
+   },
+   "modales": {
+      "message": "--------------------------------------------------------"
+   },
+   "more_settings": {
+      "message": "Més paràmetres"
+   },
+   "new_comparison_feature_h1": {
+      "message": "Descobriu ara la nova funcionalitat de comparació de diversos dispositius!"
+   },
+   "new_comparison_feature_h2": {
+      "message": "Compareu la visualització simultània de diversos dispositius en la mateixa finestra. Desplaçament, clics, teclat sincronitzats."
+   },
+   "new_video_feature_h1": {
+      "message": "Descobriu ara la nova funcionalitat de captura de vídeo!"
+   },
+   "new_video_feature_h2": {
+      "message": "Graveu amb millor qualitat, amb noves opcions i amb fons transparent"
+   },
+   "notification_update_title_v4_14_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualització v4.14.5\u003C/strong>Augment significatiu de la \u003Cstrong>resolució i qualitat\u003C/strong> de les captures de pantalla \u003Ci class='mdi'>&#xe903;\u003C/i>"
+   },
+   "notification_update_title_v4_15_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualització v4.15.0\u003C/strong>Activació del \u003Cstrong>desplaçament tàctil\u003C/strong> per a telèfons intel·ligents i tauletes \u003Ci class='mdi'>&#xe905;\u003C/i>"
+   },
+   "notification_update_title_v4_15_2": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualització v4.15.0\u003C/strong>Activació del \u003Cstrong>desplaçament tàctil\u003C/strong> per a telèfons intel·ligents i tauletes."
+   },
+   "notification_update_title_v4_15_5": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualització v4.15.5\u003C/strong>\u003Cul>\u003Cli>Correcció pel que fa a les captures de pantalla de pàgina completa en \u003Cstrong>els fitxers locals\u003C/strong>.\u003C/li>\u003Cli>Correcció pel que fa a les unitats vh, dhv, lvh, svh en \u003Cstrong>iOS&nbsp;26\u003C/strong>.\u003C/li>\u003C/ul>"
+   },
+   "notification_update_title_v4_16_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualització v4.16.0\u003C/strong>Afegeix la possibilitat de crear dispositius personalitzats \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_v4_17_0": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Actualització v4.17.0\u003C/strong>Afegeix la funcionalitat de comparació de diversos dispositius simultàniament! \u003Ci class='mdi'>&#xe917;\u003C/i>"
+   },
+   "notification_update_title_vwelcome": {
+      "message": "\u003Cstrong class='mb-2 is-block'>Benvingut a Mobile FIRST 👋\u003C/strong>Simuleu en un clic telèfons, tauletes i ordinadors per provar i visualitzar fàcilment els vostres llocs.\u003Cbr>\u003Cbr>\u003Cstrong>El menú es troba a la dreta ➡️\u003C/strong>"
+   },
+   "notifications": {
+      "message": "--------------------------------------------------------"
+   },
+   "optional": {
+      "message": "Opcional"
+   },
+   "other_extensions": {
+      "message": "--------------------------------------------------------"
+   },
+   "other_extensions_button": {
+      "message": "Instal·lar"
+   },
+   "other_extensions_color_picker_description": {
+      "message": "Aquesta extensió us permet capturar qualsevol color a la pantalla."
+   },
+   "other_extensions_color_picker_title": {
+      "message": "Selector de color"
+   },
+   "other_extensions_font_finder_description": {
+      "message": "Identifiqueu amb un clic la font utilitzada en qualsevol text d'una pàgina web."
+   },
+   "other_extensions_font_finder_title": {
+      "message": "Cercador de fonts"
+   },
+   "other_extensions_h1": {
+      "message": "Descobriu les nostres noves extensions gratuïtes"
+   },
+   "others": {
+      "message": "\u003Ci class='mdi'>&#xe921;\u003C/i> Especials"
+   },
+   "popup": {
+      "message": "--------------------------------------------------------"
+   },
+   "popup_activate_local_files_button": {
+      "message": "Activar l'opció"
+   },
+   "popup_activate_local_files_info": {
+      "message": "Aquest simulador no es pot activar per defecte en els fitxers locals (file:///) però podeu activar l'opció manualment en els paràmetres de Chrome."
+   },
+   "popup_activate_local_files_info_firefox": {
+      "message": "Aquest simulador no es pot activar per defecte en fitxers locals (file:///) però podeu permetre l'accés als fitxers locals en la configuració de l'extensió a Firefox."
+   },
+   "popup_site_incompatible": {
+      "message": "El simulador no es pot activar en aquesta pàgina nativa del vostre navegador. Proveu en una altra pestanya o navegueu a un lloc i torneu a llançar."
+   },
+   "pro": {
+      "message": "--------------------------------------------------------"
+   },
+   "pro_modale_avantage_1": {
+      "message": "Tots els paràmetres de vídeo"
+   },
+   "pro_modale_avantage_2": {
+      "message": "Comparació multi-dispositius"
+   },
+   "pro_modale_billed_annualy": {
+      "message": "Facturat anualment"
+   },
+   "pro_modale_button": {
+      "message": "Em subscric"
+   },
+   "pro_modale_from": {
+      "message": "A partir de"
+   },
+   "pro_modale_h1": {
+      "message": "Converteix-te en PRO"
+   },
+   "pro_modale_h1_ads": {
+      "message": "Elimina els anuncis"
+   },
+   "pro_modale_h1_all_formats": {
+      "message": "Converteix les teves captures de vídeo als formats GIF i MP4"
+   },
+   "pro_modale_h1_devices": {
+      "message": "Simula tots els dispositius"
+   },
+   "pro_modale_h1_image_editor": {
+      "message": "Edita les teves captures"
+   },
+   "pro_modale_h1_multi_devices": {
+      "message": "Compareu més de dos dispositius simultàniament"
+   },
+   "pro_modale_h1_real_simulation": {
+      "message": "Prova el teu lloc en un dispositiu real, des del núvol"
+   },
+   "pro_modale_h1_screencast": {
+      "message": "Desbloqueja tots els paràmetres de gravació de vídeo"
+   },
+   "pro_modale_h1_settings": {
+      "message": "Desbloqueja tots els paràmetres"
+   },
+   "pro_modale_h1_unlimited_recordings": {
+      "message": "Graveu vídeos sense límit"
+   },
+   "pro_modale_h1_unlimited_screenshots": {
+      "message": "Fes captures de pantalla sense límit"
+   },
+   "pro_modale_h2": {
+      "message": "Converteix-te en PRO i contribueix activament al desenvolupament d'aquesta extensió donant suport al seu desenvolupador."
+   },
+   "pro_modale_link_1": {
+      "message": "O"
+   },
+   "pro_modale_link_2": {
+      "message": "em connecto"
+   },
+   "pro_modale_link_3": {
+      "message": "al meu compte de subscriptor"
+   },
+   "pro_modale_recurring_month": {
+      "message": "mes"
+   },
+   "pro_modale_savings": {
+      "message": "Estalvia"
+   },
+   "pro_modale_toggle_annual": {
+      "message": "Anual"
+   },
+   "pro_modale_toggle_monthly": {
+      "message": "Mensual"
+   },
+   "pro_modale_trial_after_days": {
+      "message": "després dels teus 7 dies de prova gratuïta"
+   },
+   "pro_modale_trial_button": {
+      "message": "Inicia la meva prova gratuïta de 7 dies"
+   },
+   "pro_modale_trial_h1": {
+      "message": "Prova la versió PRO gratuïtament durant 7 dies"
+   },
+   "pro_modale_trial_note": {
+      "message": "Res a pagar avui · Sense compromís, cancel·lable en qualsevol moment"
+   },
+   "pro_modale_trial_then": {
+      "message": "després"
+   },
+   "pro_modale_trial_today": {
+      "message": "avui"
+   },
+   "real_simulation_baseline": {
+      "message": "Dissenya en el simulador, finalitza en un Live device"
+   },
+   "real_simulation_buy_minutes_add_card": {
+      "message": "Afegeix una targeta"
+   },
+   "real_simulation_buy_minutes_auth_failed": {
+      "message": "La validació del pagament no ha tingut èxit. No s'ha carregat cap import."
+   },
+   "real_simulation_buy_minutes_cancel": {
+      "message": "Cancel·lar"
+   },
+   "real_simulation_buy_minutes_canceled": {
+      "message": "Pagament cancel·lat. No s'ha carregat cap import."
+   },
+   "real_simulation_buy_minutes_card_generic": {
+      "message": "Targeta bancària"
+   },
+   "real_simulation_buy_minutes_change_card": {
+      "message": "Modificar"
+   },
+   "real_simulation_buy_minutes_close": {
+      "message": "Tancar"
+   },
+   "real_simulation_buy_minutes_currency_unavailable": {
+      "message": "La compra de minuts no està disponible en la divisa del teu compte. Contacta'ns."
+   },
+   "real_simulation_buy_minutes_declined": {
+      "message": "El pagament ha estat rebutjat pel teu banc. No s'ha carregat cap import."
+   },
+   "real_simulation_buy_minutes_declined_paypal": {
+      "message": "El pagament ha estat rebutjat per PayPal. No s'ha carregat cap import."
+   },
+   "real_simulation_buy_minutes_error": {
+      "message": "El pagament no s'ha pogut efectuar. Torna-ho a provar en un moment."
+   },
+   "real_simulation_buy_minutes_in_progress": {
+      "message": "Ja hi ha un pagament en procés de validació. Completa'l o espera uns minuts."
+   },
+   "real_simulation_buy_minutes_invoice": {
+      "message": "Veure la factura"
+   },
+   "real_simulation_buy_minutes_invoice_notice": {
+      "message": "S'emet una factura per a cada compra."
+   },
+   "real_simulation_buy_minutes_no_card": {
+      "message": "No hi ha cap targeta bancària registrada al teu compte."
+   },
+   "real_simulation_buy_minutes_not_eligible": {
+      "message": "La compra de minuts està reservada per a subscripcions actives."
+   },
+   "real_simulation_buy_minutes_pay": {
+      "message": "Pagar $1"
+   },
+   "real_simulation_buy_minutes_pay_paypal": {
+      "message": "Pagar $1 amb PayPal"
+   },
+   "real_simulation_buy_minutes_payment_method": {
+      "message": "Mètode de pagament"
+   },
+   "real_simulation_buy_minutes_processing": {
+      "message": "El teu pagament està en procés: els minuts s'afegiran en confirmar-se."
+   },
+   "real_simulation_buy_minutes_retry": {
+      "message": "Torna-ho a provar"
+   },
+   "real_simulation_buy_minutes_secure": {
+      "message": "El teu banc pot demanar-te validar el pagament en una nova pestanya."
+   },
+   "real_simulation_buy_minutes_subtotal": {
+      "message": "Subtotal (sense IVA)"
+   },
+   "real_simulation_buy_minutes_success": {
+      "message": "$1 minuts han estat afegits al teu compte."
+   },
+   "real_simulation_buy_minutes_tax": {
+      "message": "IVA ($1)"
+   },
+   "real_simulation_buy_minutes_team_member": {
+      "message": "Els minuts del teu compte són gestionats pel seu administrador. Contacta'l per recarregar-los:"
+   },
+   "real_simulation_buy_minutes_team_member_no_email": {
+      "message": "Els minuts del teu compte són gestionats pel seu administrador. Contacta'l per recarregar-los."
+   },
+   "real_simulation_buy_minutes_title": {
+      "message": "Comprar $1 min"
+   },
+   "real_simulation_buy_minutes_total": {
+      "message": "Total (IVA inclòs)"
+   },
+   "real_simulation_buy_minutes_unit": {
+      "message": "$1 per minut"
+   },
+   "real_simulation_buy_minutes_update_card": {
+      "message": "Modificar la meva targeta de pagament"
+   },
+   "real_simulation_buy_minutes_validity": {
+      "message": "Sense subscripció, vàlids $1 mesos"
+   },
+   "real_simulation_contact": {
+      "message": "Contacte"
+   },
+   "real_simulation_contact_team_admin": {
+      "message": "Contacta l'administrador del teu equip per obtenir més minuts."
+   },
+   "real_simulation_contact_us": {
+      "message": "Contacta'ns"
+   },
+   "real_simulation_continue_tests": {
+      "message": "Continueu les vostres proves"
+   },
+   "real_simulation_device_compatible": {
+      "message": "Compatible Live Device"
+   },
+   "real_simulation_device_unavailable": {
+      "message": "Aquest dispositiu no està disponible en simulació real."
+   },
+   "real_simulation_device_unavailable_link": {
+      "message": "Veure els dispositius compatibles"
+   },
+   "real_simulation_devices_modale_baseline": {
+      "message": "$1 dispositius del simulador es poden iniciar en simulació real. Els altres continuen disponibles en simulació local."
+   },
+   "real_simulation_devices_modale_title": {
+      "message": "Dispositius compatibles"
+   },
+   "real_simulation_disabled": {
+      "message": "La simulació en dispositiu real està temporalment desactivada. Estem treballant per restablir-la al més aviat possible, si us plau, torna-ho a intentar més tard."
+   },
+   "real_simulation_error": {
+      "message": "El dispositiu real és inabastable. Comprova la teva connexió i torna-ho a intentar."
+   },
+   "real_simulation_geolocation": {
+      "message": "Localització"
+   },
+   "real_simulation_inactivity_ended": {
+      "message": "La sessió en dispositiu real s'ha aturat després de $1 d'inactivitat."
+   },
+   "real_simulation_inactivity_timeout": {
+      "message": "Aturada automàtica després d'inactivitat"
+   },
+   "real_simulation_language": {
+      "message": "Llengua"
+   },
+   "real_simulation_learn_more": {
+      "message": "Més informació"
+   },
+   "real_simulation_legacy_plan_note": {
+      "message": "El vostre antic pla de pagament no inclou la simulació en dispositiu real. Per gaudir d'aquesta funcionalitat, passeu a un dels nostres nous plans."
+   },
+   "real_simulation_legacy_plan_title": {
+      "message": "Passeu als nous plans"
+   },
+   "real_simulation_legacy_plan_upgrade": {
+      "message": "Actualitzar la meva subscripció"
+   },
+   "real_simulation_local_help": {
+      "message": "Com crear un túnel?"
+   },
+   "real_simulation_local_invalid": {
+      "message": "Introdueix una adreça pública, no una adreça local."
+   },
+   "real_simulation_local_placeholder": {
+      "message": "https://exemple.trycloudflare.com"
+   },
+   "real_simulation_local_server": {
+      "message": "Aquest lloc s'executa en un servidor local: en iniciar, se us demanarà que l'exposeu a Internet mitjançant un túnel (cloudflared, ngrok…)."
+   },
+   "real_simulation_local_start": {
+      "message": "Iniciar a través d'aquest túnel"
+   },
+   "real_simulation_local_text": {
+      "message": "Exposa'l amb un túnel, per exemple amb la comanda a continuació, i després enganxa l'adreça pública obtinguda."
+   },
+   "real_simulation_local_title": {
+      "message": "Aquest lloc s'executa en un servidor local, que el dispositiu real no pot connectar."
+   },
+   "real_simulation_local_url": {
+      "message": "La simulació real requereix una pàgina web en http(s). No funciona en fitxers locals."
+   },
+   "real_simulation_location_apply": {
+      "message": "Aplicar la posició"
+   },
+   "real_simulation_location_cancel": {
+      "message": "Cancel·lar"
+   },
+   "real_simulation_location_change": {
+      "message": "Modificar la posició GPS"
+   },
+   "real_simulation_location_coordinates": {
+      "message": "Anar a les coordenades"
+   },
+   "real_simulation_location_custom": {
+      "message": "Posició personalitzada"
+   },
+   "real_simulation_location_default": {
+      "message": "París"
+   },
+   "real_simulation_location_hint": {
+      "message": "Fes clic o arrossega el pin"
+   },
+   "real_simulation_location_latitude": {
+      "message": "Lat."
+   },
+   "real_simulation_location_longitude": {
+      "message": "Long."
+   },
+   "real_simulation_location_no_result": {
+      "message": "No s'ha trobat cap lloc."
+   },
+   "real_simulation_location_recenter": {
+      "message": "Recentrar al punt"
+   },
+   "real_simulation_location_recents": {
+      "message": "Recents"
+   },
+   "real_simulation_location_resolving": {
+      "message": "Identificació del lloc…"
+   },
+   "real_simulation_location_results": {
+      "message": "Resultats"
+   },
+   "real_simulation_location_search": {
+      "message": "Adreça, ciutat o coordenades"
+   },
+   "real_simulation_location_search_error": {
+      "message": "La cerca no està disponible en aquest moment. Pots col·locar el pin al mapa."
+   },
+   "real_simulation_location_selected": {
+      "message": "Punt seleccionat"
+   },
+   "real_simulation_location_title": {
+      "message": "Localització GPS"
+   },
+   "real_simulation_location_zoom_in": {
+      "message": "Ampliar"
+   },
+   "real_simulation_location_zoom_out": {
+      "message": "Reduir"
+   },
+   "real_simulation_login_required": {
+      "message": "Inicia sessió al teu compte Mobile FIRST per llançar el teu lloc en un dispositiu real."
+   },
+   "real_simulation_max_duration": {
+      "message": "La sessió en dispositiu real ha arribat a la seva durada màxima. Inicia'n una altra per continuar les teves proves."
+   },
+   "real_simulation_modale_benefit_minutes": {
+      "message": "10 minuts Live Device / mes"
+   },
+   "real_simulation_modale_benefit_minutes_rest": {
+      "message": "inclosos des de Starter"
+   },
+   "real_simulation_modale_benefit_pro": {
+      "message": "+ totes les funcionalitats PRO"
+   },
+   "real_simulation_modale_benefit_pro_rest": {
+      "message": "(dispositius, configuracions,..)"
+   },
+   "real_simulation_modale_devices_list": {
+      "message": "Veure la llista"
+   },
+   "real_simulation_modale_feature_devices": {
+      "message": "Des dels últims iPhone fins als Android més comuns."
+   },
+   "real_simulation_modale_feature_devices_title": {
+      "message": "$1 dispositius llestos en pocs segons."
+   },
+   "real_simulation_modale_feature_gestures": {
+      "message": "Camps de formulari natius, teclat del sistema i posició GPS personalitzada."
+   },
+   "real_simulation_modale_feature_gestures_title": {
+      "message": "Totes les característiques d'un veritable OS mòbil"
+   },
+   "real_simulation_modale_feature_os": {
+      "message": "Safari WebKit i Chrome Android natius, per identificar qualsevol problema de visualització."
+   },
+   "real_simulation_modale_feature_os_title": {
+      "message": "El veritable motor de renderització."
+   },
+   "real_simulation_modale_from": {
+      "message": "a partir de"
+   },
+   "real_simulation_modale_h1": {
+      "message": "Dissenya en el simulador, finalitza en condicions reals"
+   },
+   "real_simulation_modale_h2": {
+      "message": "El simulador continua sent l'eina ideal per dissenyar i iterar ràpidament en tots els formats de pantalla.\u003Cbr>En el moment de validar, Live device pot prendre el relleu amb un dispositiu iOS o Android allotjat al núvol i controlat en directe des de la teva pestanya."
+   },
+   "real_simulation_modale_kicker": {
+      "message": "LIVE DEVICE"
+   },
+   "real_simulation_modale_live": {
+      "message": "En directe"
+   },
+   "real_simulation_modale_login_link": {
+      "message": "Iniciar sessió"
+   },
+   "real_simulation_modale_login_question": {
+      "message": "Ja sou subscriptor?"
+   },
+   "real_simulation_modale_other_plans": {
+      "message": "Veure altres plans"
+   },
+   "real_simulation_modale_per_month": {
+      "message": "/ mes"
+   },
+   "real_simulation_modale_quota": {
+      "message": "\u003Cstrong>$1 minuts\u003C/strong> / mes inclosos en el vostre pla \u003Cstrong>$2\u003C/strong>"
+   },
+   "real_simulation_modale_see_plans": {
+      "message": "Veure els plans"
+   },
+   "real_simulation_more_minutes": {
+      "message": "Necessiteu més minuts?"
+   },
+   "real_simulation_or": {
+      "message": "o"
+   },
+   "real_simulation_os_version": {
+      "message": "Versió $1"
+   },
+   "real_simulation_past_due_button": {
+      "message": "Actualitzar el pagament"
+   },
+   "real_simulation_past_due_note": {
+      "message": "L'últim pagament de la vostra subscripció ha fallat. Actualitzeu el vostre mètode de pagament per recuperar els vostres minuts de simulació en dispositiu real."
+   },
+   "real_simulation_past_due_team_note": {
+      "message": "L'últim pagament de la subscripció del vostre equip ha fallat. Els vostres minuts de simulació en dispositiu real tornaran tan aviat com el seu administrador ho regularitzi."
+   },
+   "real_simulation_past_due_title": {
+      "message": "Pagament pendent"
+   },
+   "real_simulation_pro_only": {
+      "message": "La simulació en dispositiu real està reservada per als nostres plans de pagament."
+   },
+   "real_simulation_quota_consumed": {
+      "message": "Heu consumit els $1 minuts disponibles"
+   },
+   "real_simulation_quota_exceeded": {
+      "message": "Has utilitzat tots els teus minuts en dispositiu real per a aquest mes. La simulació local continua disponible."
+   },
+   "real_simulation_quota_reset": {
+      "message": "Reinici de les limitacions d'ús el \u003Cstrong>$1\u003C/strong>"
+   },
+   "real_simulation_remaining": {
+      "message": "$1 min restants aquest mes"
+   },
+   "real_simulation_retry": {
+      "message": "Torna-ho a intentar"
+   },
+   "real_simulation_session_ended": {
+      "message": "La sessió en dispositiu real ha finalitzat després d'un període d'inactivitat."
+   },
+   "real_simulation_session_revoked": {
+      "message": "La sessió en dispositiu real ha estat interrompuda perquè estava oberta en diversos llocs al mateix temps."
+   },
+   "real_simulation_start": {
+      "message": "Iniciar el simulador al núvol"
+   },
+   "real_simulation_starting": {
+      "message": "Connexió a un dispositiu real…"
+   },
+   "real_simulation_title": {
+      "message": "Simulació Live device"
+   },
+   "real_simulation_trial_note": {
+      "message": "La simulació en dispositiu real no està disponible durant el període de prova. Els vostres minuts estaran disponibles des del començament de la vostra subscripció."
+   },
+   "real_simulation_trial_title": {
+      "message": "No inclosa durant la prova"
+   },
+   "real_simulation_tunnel_copy": {
+      "message": "Copiar"
+   },
+   "real_simulation_tunnel_docs": {
+      "message": "Documentació Cloudflare"
+   },
+   "real_simulation_tunnel_done": {
+      "message": "Ho he entès"
+   },
+   "real_simulation_tunnel_downloads": {
+      "message": "descàrregues"
+   },
+   "real_simulation_tunnel_free_text": {
+      "message": "Els Quick Tunnels de Cloudflare no requereixen cap registre. L'adreça canvia a cada llançament i estan reservats per a proves, no per a producció."
+   },
+   "real_simulation_tunnel_free_title": {
+      "message": "Gratuït i sense compte."
+   },
+   "real_simulation_tunnel_linux_note": {
+      "message": "Comanda per a Debian / Ubuntu (x86_64). Altres distribucions:"
+   },
+   "real_simulation_tunnel_modale_baseline": {
+      "message": "El dispositiu real s'executa al núvol: no veu la teva màquina. Un túnel dóna al teu servidor local una adreça pública temporal, durant el temps de les teves proves."
+   },
+   "real_simulation_tunnel_modale_title": {
+      "message": "Prova un lloc local en un dispositiu real"
+   },
+   "real_simulation_tunnel_step_hosts": {
+      "message": "Si la pàgina està bloquejada, autoritza l'adreça del túnel"
+   },
+   "real_simulation_tunnel_step_hosts_note": {
+      "message": "Els servidors de desenvolupament rebutgen els noms d'host desconeguts. Amb Vite, afegeix a vite.config; amb webpack-dev-server, utilitza allowedHosts: 'all'."
+   },
+   "real_simulation_tunnel_step_install": {
+      "message": "Instal·la cloudflared"
+   },
+   "real_simulation_tunnel_step_paste": {
+      "message": "Copia l'adreça del túnel al terminal"
+   },
+   "real_simulation_tunnel_step_paste_note": {
+      "message": "Després d'uns segons, apareix un quadre « \u003Cem>Your quick Tunnel has been created!\u003C/em> ». Copia l'adreça que conté, en \u003Cstrong>https://…trycloudflare.com\u003C/strong>, i enganxa-la al camp del dispositiu."
+   },
+   "real_simulation_tunnel_step_run": {
+      "message": "Inicia el túnel cap al teu servidor local"
+   },
+   "real_simulation_tunnel_tip_delay": {
+      "message": "L'adreça pot trigar fins a un minut a respondre després de la seva creació: si el dispositiu mostra un error, espera i torna-ho a intentar."
+   },
+   "real_simulation_tunnel_tip_logs": {
+      "message": "Les nombroses línies \u003Ccode>INF\u003C/code> al voltant són normals: són informacions tècniques, les pots ignorar."
+   },
+   "real_simulation_tunnel_tip_terminal": {
+      "message": "Deixa el terminal obert durant les teves proves: el túnel s'atura quan el tanques o prems \u003Ccode>Ctrl\u003C/code> + \u003Ccode>C\u003C/code>. Una nova adreça es genera a cada llançament."
+   },
+   "real_simulation_upgrade_cta": {
+      "message": "Actualitza el pla"
+   },
+   "real_simulation_upgrade_extra": {
+      "message": "$1 el minut en lloc de $2"
+   },
+   "real_simulation_upgrade_per_month": {
+      "message": " /mes"
+   },
+   "real_simulation_upgrade_plan": {
+      "message": "$1 · $2 min/mes"
+   },
+   "real_simulation_upgrade_renew": {
+      "message": "Minuts renovats cada mes"
+   },
+   "real_simulation_usage": {
+      "message": "Ús"
+   },
+   "real_simulation_usage_detail": {
+      "message": "Heu consumit $1 minuts dels $2 minuts del pla $3"
+   },
+   "real_simulation_usage_error": {
+      "message": "No es pot recuperar el vostre consum."
+   },
+   "review": {
+      "message": "--------------------------------------------------------"
+   },
+   "review_h1": {
+      "message": "Com valoraries aquesta extensió?"
+   },
+   "review_note_feedback": {
+      "message": "Gràcies pel teu comentari, no dubtis a enviar-nos un missatge perquè puguem millorar aquesta extensió."
+   },
+   "review_note_store": {
+      "message": "Gràcies pel teu comentari, no dubtis a afegir una nota a la pàgina de l'extensió. T'ho agrairia molt 😊"
+   },
+   "screencast": {
+      "message": "--------------------------------------------------------"
+   },
+   "screencast_camera_permission_denied": {
+      "message": "Permís d'accés a la càmera denegat."
+   },
+   "screencast_camera_resize": {
+      "message": "Arrossega per redimensionar"
+   },
+   "screencast_error": {
+      "message": "S'ha produït un error durant la gravació. {Cliqueu aquí} per a una solució alternativa."
+   },
+   "screencast_error_media_stream_track_processor_or_generator": {
+      "message": "La vostra versió de Chrome és massa antiga per a aquesta funcionalitat. Si us plau, actualitzeu Chrome per passar a una versió superior a 94.0"
+   },
+   "screencast_firefox_select_tab": {
+      "message": "Si us plau, compartiu la finestra actual (i no tota la pantalla) perquè la gravació estigui correctament enquadrada."
+   },
+   "screencast_menu_daily_limit": {
+      "message": "Heu arribat al límit de {n} vídeos per dia."
+   },
+   "screencast_microphone_permission_denied": {
+      "message": "Permís d'accés al micròfon denegat."
+   },
+   "screencast_modale_auto_stop_limit_reached": {
+      "message": "Les gravacions de vídeo estan limitades a 5 minuts en la versió gratuïta."
+   },
+   "screencast_modale_converting": {
+      "message": "Convertint… {n} %"
+   },
+   "screencast_modale_download_gif": {
+      "message": "Compatible a tot arreu, però qualitat inferior (amb transparència si l'opció està activada)"
+   },
+   "screencast_modale_download_mp4": {
+      "message": "Millor compatibilitat amb PowerPoint, però sense transparència"
+   },
+   "screencast_modale_download_webm": {
+      "message": "Descarregar en format per defecte WEBM (amb transparència si l'opció està activada)"
+   },
+   "screencast_modale_gif_duration_limit_info": {
+      "message": "La durada màxima d'un GIF és de 60 segons. Més enllà el fitxer seria massa voluminós."
+   },
+   "screencast_modale_mp4_transparent_tip": {
+      "message": "Consell: per convertir a MP4 molt més ràpidament, desactiveu l'opció «Fons transparent» abans de gravar."
+   },
+   "screencast_modale_resolution": {
+      "message": "Resolució"
+   },
+   "screencast_modale_resolution_custom": {
+      "message": "Personalitzada (amplada en px)"
+   },
+   "screencast_modale_resolution_original": {
+      "message": "Original"
+   },
+   "screencast_modale_share_error_file_too_large": {
+      "message": "Aquest vídeo és massa gran per compartir (màxim 200 MB)."
+   },
+   "screencast_modale_share_help": {
+      "message": "Genereu un enllaç a aquest vídeo per a un client o el vostre equip"
+   },
+   "screencast_modale_share_login": {
+      "message": "Genereu un enllaç a aquest vídeo per a un client o el vostre equip. Només cal un compte gratuït de Mobile FIRST."
+   },
+   "screencast_modale_share_too_large_hint": {
+      "message": "Escurça-la amb el botó Edita per poder-la compartir."
+   },
+   "screencast_modale_share_uploading": {
+      "message": "Enviant… {n} %"
+   },
+   "screencast_modale_trim_apply": {
+      "message": "Aplicar"
+   },
+   "screencast_modale_trim_cancel": {
+      "message": "Cancel·lar"
+   },
+   "screencast_modale_trim_help": {
+      "message": "Retalleu l'inici o el final del vídeo abans d'exportar-lo"
+   },
+   "screencast_modale_trim_progress": {
+      "message": "Retallant… {n} %"
+   },
+   "screencast_quality_info_tooltip": {
+      "message": "La qualitat del vídeo influeix en el bitrate, el fps i la resolució de la gravació. Com més alta sigui la qualitat, més gran serà el fitxer."
+   },
+   "screencast_start_recording": {
+      "message": "Iniciar la gravació"
+   },
+   "screencast_tooltip_device": {
+      "message": "Captura de vídeo només del dispositiu"
+   },
+   "screencast_tooltip_tab": {
+      "message": "Captura de vídeo de la pestanya amb el dispositiu"
+   },
+   "screenshot": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_button": {
+      "message": "Generar una captura"
+   },
+   "screenshot_editor_arrow": {
+      "message": "Dibuixar una fletxa"
+   },
+   "screenshot_editor_blur": {
+      "message": "Desenfocar una zona"
+   },
+   "screenshot_editor_bold": {
+      "message": "Negreta"
+   },
+   "screenshot_editor_clear": {
+      "message": "Esborrar tot"
+   },
+   "screenshot_editor_close": {
+      "message": "Tancar l'editor"
+   },
+   "screenshot_editor_color": {
+      "message": "Color del traç"
+   },
+   "screenshot_editor_crop": {
+      "message": "Retallar"
+   },
+   "screenshot_editor_crop_apply": {
+      "message": "Aplicar"
+   },
+   "screenshot_editor_crop_cancel": {
+      "message": "Cancel·lar el retall"
+   },
+   "screenshot_editor_crop_reset": {
+      "message": "Restablir el marc"
+   },
+   "screenshot_editor_custom_color": {
+      "message": "Color personalitzat"
+   },
+   "screenshot_editor_delete": {
+      "message": "Eliminar"
+   },
+   "screenshot_editor_duplicate": {
+      "message": "Duplicar"
+   },
+   "screenshot_editor_ellipse": {
+      "message": "Dibuixar un cercle"
+   },
+   "screenshot_editor_fill_none": {
+      "message": "Sense farciment"
+   },
+   "screenshot_editor_fill_soft": {
+      "message": "Farciment lleuger"
+   },
+   "screenshot_editor_fill_solid": {
+      "message": "Farciment sòlid"
+   },
+   "screenshot_editor_font_size": {
+      "message": "Mida del text"
+   },
+   "screenshot_editor_hide": {
+      "message": "Amagar"
+   },
+   "screenshot_editor_highlighter": {
+      "message": "Ressaltador"
+   },
+   "screenshot_editor_intensity": {
+      "message": "Intensitat del desenfocament"
+   },
+   "screenshot_editor_layer_arrow": {
+      "message": "Fletxa"
+   },
+   "screenshot_editor_layer_blur": {
+      "message": "Zona desenfocada"
+   },
+   "screenshot_editor_layer_ellipse": {
+      "message": "El·lipse"
+   },
+   "screenshot_editor_layer_highlighter": {
+      "message": "Ressaltat"
+   },
+   "screenshot_editor_layer_line": {
+      "message": "Línia"
+   },
+   "screenshot_editor_layer_pen": {
+      "message": "Dibuix lliure"
+   },
+   "screenshot_editor_layer_rect": {
+      "message": "Rectangle"
+   },
+   "screenshot_editor_layer_step": {
+      "message": "Pastilla"
+   },
+   "screenshot_editor_layer_text": {
+      "message": "Text"
+   },
+   "screenshot_editor_layers": {
+      "message": "Capes"
+   },
+   "screenshot_editor_layers_empty": {
+      "message": "Cap capa per ara. Dibuixeu sobre la imatge per afegir-ne."
+   },
+   "screenshot_editor_line": {
+      "message": "Dibuixar una línia"
+   },
+   "screenshot_editor_lock": {
+      "message": "Bloquejar"
+   },
+   "screenshot_editor_pen": {
+      "message": "Dibuix lliure"
+   },
+   "screenshot_editor_rect": {
+      "message": "Dibuixar un rectangle"
+   },
+   "screenshot_editor_redo": {
+      "message": "Refer"
+   },
+   "screenshot_editor_select": {
+      "message": "Seleccionar i moure"
+   },
+   "screenshot_editor_shadow": {
+      "message": "Ombra"
+   },
+   "screenshot_editor_show": {
+      "message": "Mostrar"
+   },
+   "screenshot_editor_size": {
+      "message": "Mida"
+   },
+   "screenshot_editor_step": {
+      "message": "Pastilla numerada"
+   },
+   "screenshot_editor_stroke_width": {
+      "message": "Gruix del traç"
+   },
+   "screenshot_editor_text": {
+      "message": "Afegir text"
+   },
+   "screenshot_editor_text_style_background": {
+      "message": "Text sobre fons"
+   },
+   "screenshot_editor_text_style_outline": {
+      "message": "Text amb contorn"
+   },
+   "screenshot_editor_text_style_plain": {
+      "message": "Text simple"
+   },
+   "screenshot_editor_undo": {
+      "message": "Desfer l'última acció"
+   },
+   "screenshot_editor_unlock": {
+      "message": "Desbloquejar"
+   },
+   "screenshot_menu_1": {
+      "message": "Captura amb el dispositiu"
+   },
+   "screenshot_menu_2": {
+      "message": "Captura només del lloc"
+   },
+   "screenshot_menu_3": {
+      "message": "Captura de tota la pàgina"
+   },
+   "screenshot_menu_4": {
+      "message": "Captura de tota la pestanya"
+   },
+   "screenshot_menu_daily_limit": {
+      "message": "Heu assolit el límit de {n} captures per dia."
+   },
+   "screenshot_menu_stop_fullpage": {
+      "message": "Aturar abans del final de la pàgina"
+   },
+   "screenshot_modale_annotate": {
+      "message": "Anotar"
+   },
+   "screenshot_modale_annotate_help": {
+      "message": "Afegiu fletxes, text i formes abans d'exportar"
+   },
+   "screenshot_modale_copy": {
+      "message": "Copiar la imatge al porta-retalls"
+   },
+   "screenshot_modale_copy_image": {
+      "message": "Copiar la imatge"
+   },
+   "screenshot_modale_download": {
+      "message": "Descarregar {format}"
+   },
+   "screenshot_modale_download_png": {
+      "message": "Descarregar en format PNG (sense compressió)"
+   },
+   "screenshot_modale_download_webp": {
+      "message": "Descarregar en format WEBP, compatible gairebé a tot arreu i compressió optimitzada (recomanat)"
+   },
+   "screenshot_modale_edit": {
+      "message": "Editar la captura"
+   },
+   "screenshot_modale_edit_badge": {
+      "message": "Editar"
+   },
+   "screenshot_modale_export": {
+      "message": "Exportar"
+   },
+   "screenshot_modale_format": {
+      "message": "Format"
+   },
+   "screenshot_modale_help": {
+      "message": "Per desar la imatge en gran format només cal fer clic dret sobre ella i després \"Copiar la imatge\" o \"Desar\"."
+   },
+   "screenshot_modale_open_editor": {
+      "message": "Obrir l'editor"
+   },
+   "screenshot_modale_share": {
+      "message": "Compartir"
+   },
+   "screenshot_modale_share_already_account": {
+      "message": "Ja teniu un compte?"
+   },
+   "screenshot_modale_share_copy": {
+      "message": "Copiar l'enllaç"
+   },
+   "screenshot_modale_share_create": {
+      "message": "Crear un enllaç de compartició"
+   },
+   "screenshot_modale_share_day": {
+      "message": "1 dia"
+   },
+   "screenshot_modale_share_days": {
+      "message": "{n} dies"
+   },
+   "screenshot_modale_share_error_file_too_large": {
+      "message": "Aquesta captura és massa gran per ser compartida (15 MB màxim)."
+   },
+   "screenshot_modale_share_error_not_logged_in": {
+      "message": "Inicieu sessió al vostre compte Mobile FIRST per compartir les vostres captures."
+   },
+   "screenshot_modale_share_error_plan_required": {
+      "message": "Aquesta opció està reservada per a subscriptors PRO."
+   },
+   "screenshot_modale_share_error_quota_reached": {
+      "message": "Heu assolit el límit de 50 enllaços actius de la versió gratuïta. Espereu que un enllaç caduqui o passeu a la versió PRO."
+   },
+   "screenshot_modale_share_expiration": {
+      "message": "Caducitat"
+   },
+   "screenshot_modale_share_expires_on": {
+      "message": "Aquest enllaç caduca el {date}."
+   },
+   "screenshot_modale_share_help": {
+      "message": "Genereu un enllaç a aquesta captura per a un client o el vostre equip"
+   },
+   "screenshot_modale_share_login": {
+      "message": "Genereu un enllaç a aquesta captura per a un client o el vostre equip. Un compte gratuït de Mobile FIRST és suficient."
+   },
+   "screenshot_modale_share_my_links": {
+      "message": "Veure els meus enllaços compartits"
+   },
+   "screenshot_modale_share_never": {
+      "message": "Mai"
+   },
+   "screenshot_modale_share_never_expires": {
+      "message": "Aquest enllaç no caduca mai."
+   },
+   "screenshot_modale_share_new": {
+      "message": "Crear un altre enllaç"
+   },
+   "screenshot_modale_share_password": {
+      "message": "Protegir amb contrasenya"
+   },
+   "screenshot_modale_share_password_placeholder": {
+      "message": "Contrasenya"
+   },
+   "screenshot_modale_share_revoke": {
+      "message": "Eliminar aquest enllaç"
+   },
+   "screenshot_modale_share_team_only": {
+      "message": "Visible només per l'equip {team}"
+   },
+   "screenshot_modale_share_team_only_unnamed": {
+      "message": "Visible només pel vostre equip"
+   },
+   "screenshot_modale_title": {
+      "message": "Captura de pantalla"
+   },
+   "screenshot_toast_downloaded": {
+      "message": "Captura descarregada"
+   },
+   "screenshot_toast_open": {
+      "message": "Obrir"
+   },
+   "screenshot_workaround": {
+      "message": "--------------------------------------------------------"
+   },
+   "screenshot_workaround_context": {
+      "message": "Context"
+   },
+   "screenshot_workaround_context_text": {
+      "message": "A causa d'algunes limitacions tècniques, és possible que, durant la captura de pantalla, rebeu aquest missatge d'error."
+   },
+   "screenshot_workaround_solution": {
+      "message": "Solució alternativa"
+   },
+   "screenshot_workaround_solution_text": {
+      "message": "En aquest cas, per iniciar la captura, només cal fer clic dret en qualsevol lloc de la pàgina, triar l'entrada « Simulador mòbil », i després « 📷 Fer una captura de pantalla »"
+   },
+   "screenshot_workaround_title": {
+      "message": "Solució alternativa per a la captura de pantalla"
+   },
+   "see_less": {
+      "message": "Veure menys"
+   },
+   "see_more": {
+      "message": "Veure més"
+   },
+   "select": {
+      "message": "Seleccionar..."
+   },
+   "settings": {
+      "message": "--------------------------------------------------------"
+   },
+   "settings_account_cta_subtitle": {
+      "message": "Inscriviu-vos per desbloquejar la versió PRO, o inicieu sessió si ja teniu un compte."
+   },
+   "settings_account_cta_title": {
+      "message": "Accediu al vostre compte"
+   },
+   "settings_account_greeting": {
+      "message": "Hola $1,"
+   },
+   "settings_background_image": {
+      "message": "Imatge de fons"
+   },
+   "settings_background_image_choose": {
+      "message": "Tria una imatge"
+   },
+   "settings_background_image_empty": {
+      "message": "Cap imatge"
+   },
+   "settings_background_image_error_image_load_failed": {
+      "message": "No s'ha pogut carregar aquesta imatge"
+   },
+   "settings_background_image_error_image_too_large": {
+      "message": "Aquesta imatge és massa gran"
+   },
+   "settings_background_image_error_invalid_type": {
+      "message": "Aquest fitxer no és una imatge"
+   },
+   "settings_background_image_layout": {
+      "message": "Disposició"
+   },
+   "settings_background_image_layout_bottom_left": {
+      "message": "A baix a l'esquerra"
+   },
+   "settings_background_image_layout_bottom_right": {
+      "message": "A baix a la dreta"
+   },
+   "settings_background_image_layout_center": {
+      "message": "Centra"
+   },
+   "settings_background_image_layout_contain": {
+      "message": "Ajusta"
+   },
+   "settings_background_image_layout_cover": {
+      "message": "Omple"
+   },
+   "settings_background_image_layout_repeat": {
+      "message": "Mosaic"
+   },
+   "settings_background_image_layout_stretch": {
+      "message": "Estira"
+   },
+   "settings_background_image_layout_top_left": {
+      "message": "A dalt a l'esquerra"
+   },
+   "settings_background_image_layout_top_right": {
+      "message": "A dalt a la dreta"
+   },
+   "settings_background_image_remove": {
+      "message": "Elimina"
+   },
+   "settings_background_image_replace": {
+      "message": "Substitueix"
+   },
+   "settings_background_image_size": {
+      "message": "Mida"
+   },
+   "settings_batterie_level": {
+      "message": "Nivell de bateria en la capçalera del dispositiu (%)"
+   },
+   "settings_block_service_workers": {
+      "message": "Desactiva els Service Workers al simulador"
+   },
+   "settings_block_service_workers_info": {
+      "message": "Un Service Worker pot servir les pàgines des de la seva memòria cau, sense passar pel simulador: aleshores és possible que el lloc es mostri en versió d'ordinador, en un idioma incorrecte, o que no es mostri gens. Desmarqueu-ho només si el vostre lloc necessita el seu Service Worker per funcionar."
+   },
+   "settings_camera": {
+      "message": "Càmera"
+   },
+   "settings_change_analytics": {
+      "message": "Ajuda el desenvolupador a millorar l'extensió compartint dades d'ús 100 % anònimes i no personals."
+   },
+   "settings_change_background": {
+      "message": "Modificar el color de fons"
+   },
+   "settings_change_cursor": {
+      "message": "Desplaçament tàctil i visualització del cursor mòbil"
+   },
+   "settings_countdown": {
+      "message": "Compte enrere (segons)"
+   },
+   "settings_default_device": {
+      "message": "Terminal per defecte a cada activació"
+   },
+   "settings_default_device_placeholder": {
+      "message": "Seleccionar un dispositiu"
+   },
+   "settings_device_default_url": {
+      "message": "Modificar l'URL mostrada en el dispositiu"
+   },
+   "settings_device_forced_time": {
+      "message": "Forçar l'hora mostrada en el dispositiu"
+   },
+   "settings_device_forced_time_reset": {
+      "message": "Tornar a l'hora actual"
+   },
+   "settings_device_hide": {
+      "message": "Mostra el marc del dispositiu"
+   },
+   "settings_device_language": {
+      "message": "Idioma del dispositiu"
+   },
+   "settings_device_language_default": {
+      "message": "La del navegador"
+   },
+   "settings_display_real_simulation_info": {
+      "message": "Els paràmetres de personalització de la visualització no estan actius durant una sessió Live device."
+   },
+   "settings_fullscreen": {
+      "message": "Lloc a pantalla completa en el dispositiu"
+   },
+   "settings_h2_advanced": {
+      "message": "Configuració avançada"
+   },
+   "settings_h2_customization": {
+      "message": "Personalització"
+   },
+   "settings_h2_device": {
+      "message": "Dispositiu"
+   },
+   "settings_h2_display": {
+      "message": "Visualització global"
+   },
+   "settings_h2_global": {
+      "message": "General"
+   },
+   "settings_h2_multiwindow": {
+      "message": "Mode multi-finestra"
+   },
+   "settings_h2_pwa": {
+      "message": "PWA"
+   },
+   "settings_hide_header_footer": {
+      "message": "Amaga la interfície del navegador del dispositiu (barra d'adreces, etc.)"
+   },
+   "settings_hide_keyboard": {
+      "message": "Simular l'aparició del teclat durant l'escriptura"
+   },
+   "settings_login_button": {
+      "message": "Iniciar sessió"
+   },
+   "settings_microphone": {
+      "message": "Micròfon"
+   },
+   "settings_nav_account": {
+      "message": "Compte"
+   },
+   "settings_nav_advanced": {
+      "message": "Avançat"
+   },
+   "settings_nav_appearance": {
+      "message": "Aparença"
+   },
+   "settings_nav_cloud_devices": {
+      "message": "Live device"
+   },
+   "settings_nav_device": {
+      "message": "Dispositiu"
+   },
+   "settings_nav_screencasts": {
+      "message": "Gravacions de vídeo"
+   },
+   "settings_nav_screenshots": {
+      "message": "Captures de pantalla"
+   },
+   "settings_network_name": {
+      "message": "Nom de la xarxa mòbil"
+   },
+   "settings_network_name_disabled": {
+      "message": "Trieu primer la visualització « xarxa + nom de la xarxa + bateria » a les icones de la barra d'estat."
+   },
+   "settings_os_display": {
+      "message": "Visualització de l'OS"
+   },
+   "settings_os_display_full_desc": {
+      "message": "Mostra la barra d'estat de l'OS i el navegador (barra d'adreces)."
+   },
+   "settings_os_display_no_browser_desc": {
+      "message": "Amaga el navegador però manté la barra d'estat de l'OS."
+   },
+   "settings_os_display_no_os_desc": {
+      "message": "Amaga la barra d'estat de l'OS i el navegador."
+   },
+   "settings_presenter_mode": {
+      "message": "Mode presentació (menú de la dreta visible només al passar el cursor)"
+   },
+   "settings_pro_account": {
+      "message": "Gestionar la meva subscripció"
+   },
+   "settings_pro_account_cancel_at_period_end": {
+      "message": "La teva subscripció finalitzarà el"
+   },
+   "settings_pro_account_past_due": {
+      "message": "La renovació de la teva subscripció ha fallat. Si us plau, actualitza la teva informació de pagament per conservar la versió PRO."
+   },
+   "settings_pro_account_reactivate": {
+      "message": "Reactivar la meva subscripció"
+   },
+   "settings_pwa_auto_detect": {
+      "message": "Detectar i mostrar automàticament les PWA com a aplicació mòbil."
+   },
+   "settings_recording_click_animation": {
+      "message": "Mostra una animació a cada clic durant la gravació"
+   },
+   "settings_recording_tab_audio": {
+      "message": "Incloure el so del lloc al vídeo"
+   },
+   "settings_screenshot_auto_download": {
+      "message": "Descarregar automàticament les captures a l'ordinador"
+   },
+   "settings_screenshot_default_format": {
+      "message": "Format per defecte"
+   },
+   "settings_scrollbar_show": {
+      "message": "Mostrar la barra de desplaçament nativa en el dispositiu"
+   },
+   "settings_shortcuts": {
+      "message": "Definir les dreceres de teclat"
+   },
+   "settings_signup_button": {
+      "message": "Registrar-se"
+   },
+   "settings_status_bar": {
+      "message": "Icones de la barra d'estat"
+   },
+   "settings_status_bar_airplane": {
+      "message": "Mode avió i bateria"
+   },
+   "settings_status_bar_network_cellular": {
+      "message": "Xarxa mòbil, 5G i bateria"
+   },
+   "settings_status_bar_network_wifi": {
+      "message": "Xarxa mòbil, Wi-Fi i bateria"
+   },
+   "settings_status_bar_wifi": {
+      "message": "Wi-Fi i bateria"
+   },
+   "settings_subscribe": {
+      "message": "Desbloquejar la versió PRO"
+   },
+   "settings_subscribe_button": {
+      "message": "Subscriure's"
+   },
+   "settings_sync_events": {
+      "message": "Sincronitza els esdeveniments entre les finestres (clic, desplaçament, etc.)"
+   },
+   "settings_theme": {
+      "message": "Tema"
+   },
+   "settings_theme_auto": {
+      "message": "Auto"
+   },
+   "settings_theme_dark": {
+      "message": "Fosc"
+   },
+   "settings_theme_driven_by_background": {
+      "message": "Quan el fons està activat, el tema s'adapta automàticament als seus colors."
+   },
+   "settings_theme_light": {
+      "message": "Clar"
+   },
+   "settings_title": {
+      "message": "Configuració"
+   },
+   "settings_transparent_background": {
+      "message": "Fons transparent"
+   },
+   "settings_transparent_background_info": {
+      "message": "Aquesta opció implica més càlculs i, per tant, un potencial alentiment de la visualització en funció del vostre ordinador (només compatible amb els formats WEBM i GIF)"
+   },
+   "settings_video_quality": {
+      "message": "Qualitat de vídeo"
+   },
+   "settings_video_quality_high": {
+      "message": "Excel·lent"
+   },
+   "settings_video_quality_low": {
+      "message": "Mitjana"
+   },
+   "settings_video_quality_medium": {
+      "message": "Bona"
+   },
+   "sharing": {
+      "message": "--------------------------------------------------------"
+   },
+   "sharing_h1": {
+      "message": "Aquest simulador mòbil et resulta útil?"
+   },
+   "sharing_h2": {
+      "message": "Llavors comparteix-lo amb els teus col·legues o amics"
+   },
+   "sharing_review_1": {
+      "message": "I si tens un minut per"
+   },
+   "sharing_review_2": {
+      "message": "afegir una opinió"
+   },
+   "sharing_review_3": {
+      "message": "llavors és la cirera del pastís! 🙂"
+   },
+   "sharing_review_button": {
+      "message": "Afegeixo una opinió"
+   },
+   "sharing_txt": {
+      "message": "Simulador per provar el seu lloc en mòbil i tauleta"
+   },
+   "shortcut_real_simulation": {
+      "message": "Iniciar / aturar la simulació en un dispositiu real"
+   },
+   "simulator": {
+      "message": "--------------------------------------------------------"
+   },
+   "simulator_footer_info": {
+      "message": "Això és només una imatge. Utilitzeu el vostre propi teclat."
+   },
+   "simulator_framing_blocked": {
+      "message": "$1 no permet la visualització de les seves pàgines dins d'una altra pàgina: el lloc no es pot simular a Firefox."
+   },
+   "simulator_header_info": {
+      "message": "Això és només una imatge. Per canviar l'URL utilitzeu el camp de Chrome a dalt."
+   },
+   "tablet": {
+      "message": "\u003Ci class='mdi'>&#xe920;\u003C/i> Tauletes"
+   },
+   "try_it": {
+      "message": "Provar ara"
+   },
+   "update_4_14_5_description": {
+      "message": "Millora significativa de la resolució i la qualitat de les captures de pantalla."
+   },
+   "update_4_14_5_title": {
+      "message": "Captures més nítides"
+   },
+   "update_4_15_0_description": {
+      "message": "Activació del desplaçament tàctil en smartphones i tauletes."
+   },
+   "update_4_15_0_title": {
+      "message": "Desplaçament tàctil"
+   },
+   "update_4_15_5_description": {
+      "message": "Captures de pàgina sencera en fitxers locals i correctius de les unitats de visualització en iOS 26 (vh, dhv, lvh, svh)."
+   },
+   "update_4_15_5_title": {
+      "message": "Correctius"
+   },
+   "update_4_16_0_description": {
+      "message": "Ara podeu afegir els vostres propis dispositius amb dimensions específiques."
+   },
+   "update_4_16_0_title": {
+      "message": "Dispositius personalitzats"
+   },
+   "update_4_17_0_description": {
+      "message": "Compareu diversos dispositius costat a costat simultàniament. Els clics, desplaçaments i teclat estan sincronitzats."
+   },
+   "update_4_17_0_title": {
+      "message": "Comparació de dispositius"
+   },
+   "update_4_19_0_description": {
+      "message": "3 models de Google Pixel 10, Motorola Razr 70 Ultra, l'Infinix Hot 70 i Samsung Galaxy A17."
+   },
+   "update_4_19_0_title": {
+      "message": "6 nous dispositius Android"
+   },
+   "update_4_21_0_description": {
+      "message": "iPhone 18 Pro, iPhone 18 Pro Max i el plegable iPhone Duo, en versions plegada i desplegada."
+   },
+   "update_4_21_0_title": {
+      "message": "4 nous iPhones"
+   },
+   "update_4_22_0_description": {
+      "message": "Executa el teu lloc en un dispositiu iOS o Android allotjat al núvol i controlat en directe des de la teva pestanya."
+   },
+   "update_4_22_0_title": {
+      "message": "Descobreix Live device"
+   },
+   "update_4_23_0_description": {
+      "message": "Personalitza el fons del simulador amb la imatge que vulguis, des de la configuració."
+   },
+   "update_4_23_0_title": {
+      "message": "Imatge de fons"
+   },
+   "update_4_24_0_description": {
+      "message": "Nous: Google Pixel 11 Pro i Pro XL, Motorola Moto G87, Samsung Galaxy Z Fold8 (plegat i desplegat), HP OmniBook 5 14\", pantalla Dell E2222H 22\" i TV Samsung The Frame 65\".\n\nAra gratuïts: iPhone 15, 15 Plus, 15 Pro, 15 Pro Max, Pixel 8, Galaxy S22 Ultra, S24 i S24 Ultra."
+   },
+   "update_4_24_0_title": {
+      "message": "8 nous dispositius i 8 gratuïts"
+   },
+   "update_4_25_0_description": {
+      "message": "L'editor de captures de pantalla ara és gratuït: anoteu les vostres captures amb fletxes, text i formes abans d'exportar-les. També podeu compartir les vostres captures amb un sol clic."
+   },
+   "update_4_25_0_title": {
+      "message": "Nou editor de captures i enllaços de compartició"
+   },
+   "update_4_26_0_description": {
+      "message": "Retalla les teves captures directament a l'editor. Els ordinadors ara tenen la seva pròpia categoria i els Mac mostren la barra Safari de macOS 27.\n\nNous: Xiaomi 17, 17 Ultra, 17T, 17T Pro, Redmi Note 17, MacBook Air M5 13\", MacBook Pro M5 16\", Studio Display 27\" i iPad A16 11\".\n\nAra gratuïts: Dell Latitude 3420 14\" i Samsung Galaxy A17."
+   },
+   "update_4_26_0_title": {
+      "message": "Retallat de captures i 9 nous dispositius"
+   },
+   "update_4_27_0_description": {
+      "message": "Els iPhone 15 a 18 mostren iOS 27 i 17 dispositius Android mostren Android 17, amb la seva nova barra d'estat. Tots els iPad mostren ara la barra Safari d'iPadOS 27.\n\nTrieu les icones de la barra d'estat i el nom de la xarxa mòbil (5G, LTE, 4G…) a Configuració > Dispositiu > Personalització (PRO)."
+   },
+   "update_4_27_0_title": {
+      "message": "iOS 27, Android 17 i personalització de la barra d'estat"
+   },
+   "update_4_28_0_description": {
+      "message": "Nou camp de cerca i filtres per SO, marca, any i mida de pantalla al menú de dispositius.\n\nEls teclats iOS 27 s'adapten al tipus de camp (correu electrònic, número, URL…). Les gravacions de vídeo ara inclouen el so del lloc.\n\nI afegit de l'Apple HomeView."
+   },
+   "update_4_28_0_title": {
+      "message": "Filtres de dispositius, teclats iOS 27 i nou dispositiu HomeView"
+   },
+   "update_4_29_0_description": {
+      "message": "Trieu la llengua del dispositiu simulat: el lloc provat la rep, i la interfície passa de dreta a esquerra per a l'àrab o l'hebreu.\n\nPasseu de retrat a paisatge sense recarregar la pàgina.\n\nNous dispositius: iPad Pro 13\" (2026), Honor 600 Pro, Galaxy Tab Active5 Pro 5G, HP Chromebook 14a i ThinkPad P14s Gen 6."
+   },
+   "update_4_29_0_title": {
+      "message": "Llengua del dispositiu i rotació instantània"
+   },
+   "update_4_30_0_description": {
+      "message": "A iOS 26/27, la visualització ara està ajustada a un iPhone real: viewport, unitats vh, safe-area i barra de Safari en Liquid Glass. Les PWA s'obren com en un iPhone (black-translucent, fullscreen, minimal-ui).\n\nEl tema clar o fosc dels llocs web provats ara segueix el tema de l'extensió."
+   },
+   "update_4_30_0_title": {
+      "message": "Safari iOS 26/27 més fidel i altres correccions"
+   },
+   "update_tag_feature": {
+      "message": "FUNCIONALITAT"
+   },
+   "update_tag_fix": {
+      "message": "CORRECTIU"
+   },
+   "update_tag_improvement": {
+      "message": "MILLORA"
+   },
+   "update_tag_new": {
+      "message": "NOU"
+   },
+   "windows_taskbar_search": {
+      "message": "Cerca"
+   }
+}

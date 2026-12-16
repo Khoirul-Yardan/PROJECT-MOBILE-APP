@@ -1,0 +1,53 @@
+{
+  "pdf_pages": 68,
+  "audit_pdf_pages": 12,
+  "reference_count": 33,
+  "missing_citations": [],
+  "uncited_references": [],
+  "figures_docx": 13,
+  "abstract_word_counts": [
+    311,
+    325
+  ],
+  "chapter_pages": [
+    {
+      "text": "BAB 1 PENDAHULUAN",
+      "physical_page": 15,
+      "label": "1",
+      "level": 0
+    },
+    {
+      "text": "BAB 2 KAJIAN PUSTAKA",
+      "physical_page": 23,
+      "label": "9",
+      "level": 0
+    },
+    {
+      "text": "BAB 3 DESAIN SISTEM",
+      "physical_page": 33,
+      "label": "19",
+      "level": 0
+    },
+    {
+      "text": "BAB 4 EKSPERIMEN DAN ANALISIS",
+      "physical_page": 53,
+      "label": "39",
+      "level": 0
+    },
+    {
+      "text": "BAB 5 PENUTUP",
+      "physical_page": 59,
+      "label": "45",
+      "level": 0
+    }
+  ],
+  "all_chapters_odd": true,
+  "chapter_one_starts_at_1": true,
+  "out_of_page_text": [],
+  "pdf_has_expected_results": true,
+  "pdf_has_wrong_degree": false,
+  "pdf_blank_index_placeholder": false,
+  "arxiv_author_correction": true,
+  "local_data_check": [],
+  "renderer": "PDF mandiri; DOCX field ditandai perlu pembaruan saat dibuka."
+}
