@@ -107,3 +107,69 @@ export function enrichDraft(source, lines, {edited=false}={}) {
   }
   return { data, missing, added, total:Object.keys(topics).length };
 }
+
+// Urutan pertanyaan dapat berubah. Kenali teks TTS, jangan menebak dari posisi.
+export const guidedFields = [
+  ['keluhan_utama','Keluhan utama',/keluhan utama/i],
+  ['durasi_gejala','Durasi gejala',/sejak kapan|durasi gejala/i],
+  ['lokasi_dan_berat','Lokasi dan skala menurut pasien',/bagian tubuh mana|seberapa berat|lokasi dan skala/i],
+  ['riwayat_penyakit','Riwayat penyakit',/riwayat penyakit sebelumnya|riwayat penyakit dahulu/i],
+  ['alergi','Alergi',/alergi/i],
+  ['obat_rutin','Obat rutin',/obat.*rutin|rutin.*obat/i],
+  ['keluhan_lain','Keluhan lain',/keluhan lain/i],
+];
+
+export function reviewGaps(data) {
+  return Object.keys(topics).filter(key=>{
+    const text = data[key] || '';
+    return !available(text) || uncertain.test(text) || /(?:^|\n|Pasien: |Alergi: |Riwayat penyakit: )(?:tidak tahu|kurang tahu|tidak ingat|lupa|belum tahu)[.!\s]*(?:\n|$)/i.test(text);
+  });
+}
+
+export function guidedDraft(source, lines, audit, edited = false) {
+  const accepted = new Map();
+  function capture(question, answer) {
+    const field = guidedFields.find(([, , re])=>re.test(question || ''));
+    if (field) accepted.set(field[0],typeof answer === 'string' ? answer.trim() : '');
+  }
+  lines.forEach((t,i)=>{
+    if (t.speaker==='pasien' && lines[i-1]?.speaker==='perawat') capture(lines[i-1].text,t.text);
+  });
+  if (Array.isArray(audit)) for (const a of audit) {
+    if (a?.pertanyaan) capture(a.pertanyaan,a.via==='dilewati' ? '' : a.final);
+  }
+  const data = {...source};
+  for (const [key] of guidedFields) {
+    if (!accepted.has(key)) continue;
+    if (accepted.get(key)) data[key] = accepted.get(key);
+    else delete data[key];
+  }
+  const join = keys => guidedFields.filter(([key])=>keys.includes(key) && available(data[key]))
+    .map(([key,label])=>label+': '+data[key]).join('\n');
+  const sections = {
+    pk_keluhan_utama:['keluhan_utama'],
+    pk_riwayat_penyakit_sekarang:['durasi_gejala','lokasi_dan_berat','keluhan_lain'],
+    pk_riwayat_penyakit_dahulu:['riwayat_penyakit','alergi'],
+    pk_terapi_obat_digunakan:['obat_rutin'],
+    pk_data_subjektif:guidedFields.map(([k])=>k),
+  };
+  for (const [key,keys] of Object.entries(sections)) {
+    if (!available(data[key]) && !(edited && Object.hasOwn(data,key)) && join(keys)) data[key] = join(keys);
+  }
+  // Jangan mengartikan contoh penyakit dalam pertanyaan TTS sebagai gejala.
+  const answers = guidedFields.map(([key])=>data[key]).filter(available).map(text=>({speaker:'pasien',text}));
+  const draft = enrichDraft(data,[],{edited});
+  const extra = enrichDraft({},answers);
+  for (const key of extra.added) {
+    if (key in sections || available(data[key]) || (edited && Object.hasOwn(data,key))) continue;
+    draft.data[key] = extra.data[key].replace(/\[Baris \d+\]/g,'[Jawaban akhir]');
+    draft.added.push(key);
+  }
+  const gaps = guidedFields.filter(([key])=>!available(data[key]) || uncertain.test(data[key])).map(([,label])=>label);
+  draft.guided = { total:guidedFields.length, missing:gaps };
+  draft.missing = reviewGaps(draft.data).map(k=>k.slice(3).replaceAll('_',' '));
+  const pending = [...new Set([...gaps,...draft.missing])];
+  if (!available(source.pk_belum_tergali)) draft.data.pk_belum_tergali = pending.length
+    ? 'Perlu dikonfirmasi: '+pending.join(', ') : 'Cocokkan jawaban dengan catatan asli.';
+  return draft;
+}

@@ -5,9 +5,13 @@ import { reportSheets, reportHtml, SAMPLE_REPORT } from '../public/laporan-peraw
 const sheets = reportSheets(SAMPLE_REPORT);
 assert.deepEqual(sheets.map((s) => s.title), ['FORMAT ASUHAN KEPERAWATAN', '', '', 'ANALISA DATA', 'DIAGNOSA KEPERAWATAN',
   'PERENCANAAN KEPERAWATAN', 'TINDAKAN KEPERAWATAN', 'EVALUASI KEPERAWATAN', 'LAMPIRAN (di luar formulir)']);
-// Lembar milik perawat tidak boleh terisi apa pun.
-for (const s of sheets.slice(4, 8)) assert.ok(s.blocks.every((b) => b.rows.flat().every((c) => c === '')), s.title);
-assert.deepEqual(sheets[3].blocks[0].rows[0].slice(2), ['', ''], 'etiologi dan masalah kosong');
+// Contoh manual tidak boleh merembes ke sesi yang memakai data wawancara saja.
+const ordinary = reportSheets({...SAMPLE_REPORT, review:{}});
+for (const s of ordinary.slice(4,8)) assert.ok(s.blocks.every(b=>b.rows.flat().every(c=>c==='')),s.title);
+assert.deepEqual(ordinary[3].blocks[0].rows[0].slice(2), ['', ''], 'etiologi dan masalah kosong');
+assert.ok(!reportHtml(ordinary).includes('118/76'));
+assert.ok(reportHtml(sheets).includes('118/76'));
+for (const s of sheets.slice(4,8)) assert.ok(s.blocks[0].rows[0].every(Boolean),s.title);
 // Tanpa format pengkajian: tidak ada isian percakapan.
 const kosong = reportSheets({ structured: { ringkasan: 'R' }, pasienNama: 'X' });
 assert.equal(kosong.length, 9);
@@ -30,3 +34,18 @@ assert.ok(patterns.every(row=>row[2] && row[3] && row[4]));
 assert.ok(!reportHtml(sheets).includes('Tidak disebutkan dalam percakapan.'));
 assert.ok(reportHtml(sheets).includes('SIM-001'));
 assert.ok(reportHtml(sheets).includes('Ny. Contoh'));
+
+import { guidedDraft } from '../public/report-draft.js';
+const audit = ['Apa keluhan utama?', 'Sejak kapan?', 'Di bagian tubuh mana?', 'Riwayat penyakit sebelumnya?', 'Alergi?', 'Obat rutin?', 'Keluhan lain?']
+  .map((pertanyaan,i)=>({pertanyaan,via:'suara',final:['Batuk','Tiga hari','Tenggorokan 4/10','Tidak pernah','Tidak tahu','Tidak ada','Sulit tidur'][i],stt_mentah:'Salah dengar'}));
+const guided = guidedDraft({durasi_gejala:'Satu hari'},[],audit);
+assert.equal(guided.data.durasi_gejala,'Tiga hari');
+assert.match(guided.data.pk_riwayat_penyakit_sekarang,/4\/10/);
+assert.match(guided.data.pk_riwayat_penyakit_dahulu,/Tidak tahu/);
+assert.match(guided.data.pk_terapi_obat_digunakan,/Tidak ada/);
+assert.match(guided.data.pk_pola_istirahat_tidur,/Sulit tidur/);
+assert.deepEqual(guided.guided.missing,['Alergi']);
+assert.ok(!JSON.stringify(guided).includes('Salah dengar'));
+const skipped = guidedDraft({obat_rutin:'Tidak ada'},[],[{pertanyaan:'Obat rutin?',via:'dilewati',final:''}]);
+assert.equal(skipped.data.pk_terapi_obat_digunakan,undefined);
+assert.equal(skipped.guided.missing.length,7);

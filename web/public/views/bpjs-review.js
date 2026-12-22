@@ -12,7 +12,8 @@ import {
 } from '../db.js';
 import { stageDocument } from '../chat-document.js';
 import { navigate } from '../router.js';
-import { enrichDraft } from '../report-draft.js';
+import { bindReport, saveReview } from '../report-review.js';
+import { enrichDraft, guidedDraft, reviewGaps } from '../report-draft.js';
 import { Native } from '../bridge.js';
 import { buildBlocks, toPlainText, comparisonLines, dedupeTranscript, formatDate, SOURCE_MARK, BLANK } from '../dokumen-format.js';
 import { reportSheets, reportHtml, SAMPLE_REPORT, patternPeriods } from '../laporan-perawat.js';
@@ -294,11 +295,11 @@ export default async function render(root) {
 
   const LEGEND = '<p class="muted small no-print"><span class="lap-key"></span> Bagian berwarna diisi otomatis dari percakapan dan wajib diperiksa. '
     + '“Tidak disebutkan” berarti topik tidak ditemukan oleh AI; “belum tersusun” berarti hasil belum tersedia dan harus dicocokkan dengan transkrip. '
-    + 'Keduanya bukan berarti pasien tidak memiliki keluhan. Garis kosong diisi perawat; AI tidak mengisi diagnosa, pemeriksaan fisik, atau perencanaan. Geser tabel ke samping bila terpotong.</p>';
+    + 'Keduanya tidak menunjukkan bahwa keluhan disangkal. Perawat melengkapi kolom pemeriksaan, diagnosis dan rencana berdasarkan catatan yang sah. Geser tabel ke samping bila terpotong.</p>';
 
   function openSample() {
     const detailEl = detailShell('Contoh laporan', null);
-    detailEl.appendChild(h('<p class="card small" role="status"><strong>CONTOH dengan data fiktif.</strong> Contoh ini memuat 11 topik wawancara. Identitas dan data pendaftaran adalah data latihan. Pemeriksaan, diagnosis, dan rencana tetap memerlukan catatan tenaga kesehatan.</p>'));
+    detailEl.appendChild(h('<p class="card small" role="status"><strong>CONTOH dengan data fiktif.</strong> Contoh sembilan lembar dengan 11 topik wawancara. Data administrasi, hasil pengamatan dan tindak lanjut disimulasikan sebagai isian perawat. Tidak ada diagnosis yang ditetapkan.</p>'));
     detailEl.appendChild(h(LEGEND));
     detailEl.appendChild(h(`<div class="lap-report lap-report--sample">${reportHtml(reportSheets(SAMPLE_REPORT))}</div>`));
     el.replaceChildren(detailEl);
@@ -356,12 +357,25 @@ export default async function render(root) {
     const doc = docs.get(session.id) ?? null;
     const { rows: transcript, removed, recovered } = dedupeTranscript(transcripts.get(session.id) ?? [], doc?.alur_percakapan);
     const source = { ...doc?.dokumentasi_terstruktur };
+    const review = structuredClone(source.pk_tinjauan_web && typeof source.pk_tinjauan_web === 'object' ? source.pk_tinjauan_web : {});
+    delete source.pk_tinjauan_web;
     const comparison = doc?.perbandingan ?? null;
+    const guided = kind === 'anamnesis';
+    const audit = comparison?.audit_jawaban;
     const edited = comparison?.disunting_perawat === true;
     if (!edited && !source.ringkasan && doc?.ringkasan) source.ringkasan = doc.ringkasan;
     const lines = transcript.map(t=>({speaker:t.speaker,text:t.text_segment}));
-    const draft = kind === 'bpjs' ? enrichDraft(source,lines,{edited}) : null;
-    const structured = draft?.data ?? source;
+    if (guided && !lines.length && Array.isArray(audit)) {
+      for (const a of audit) {
+        if (a?.via === 'dilewati' || !a?.final || !a.pertanyaan) continue;
+        lines.push({speaker:'perawat',text:a.pertanyaan},{speaker:'pasien',text:a.final});
+      }
+    }
+    const draft = guided ? guidedDraft(source,lines,audit,edited) : enrichDraft(source,lines,{edited});
+    const structured = draft.data;
+    for (const [key,value] of Object.entries(review.corrections || {})) {
+      if (/^pk_[a-z_]+$/.test(key) && typeof value==='string') structured[key] = value;
+    }
     const documentBlocks = () => buildBlocks({
       dokterNama: session.dokter_nama,
       dokterInstansi: session.dokter_instansi,
@@ -399,7 +413,6 @@ export default async function render(root) {
       navigate('/chat?document=selected');
     };
     detailEl.appendChild(ask);
-    const audit = doc?.perbandingan?.audit_jawaban;
     if (kind === 'anamnesis' && Array.isArray(audit) && audit.length > 0) {
       detailEl.appendChild(h(`
         <div class="card no-print" style="margin-bottom:14px;">
@@ -420,30 +433,97 @@ export default async function render(root) {
       <article class="card dok-paper">${documentHtml(blocks)}</article></div>`);
     let reportView = null;
     let tab = 'dokumen';
-    if (kind === 'bpjs') {
-      const sheets = reportSheets({ structured:draft.data, pasienNama:session.pasien_nama, transcript:lines });
+    {
+      const sheets = reportSheets({ structured, pasienNama:session.pasien_nama, transcript:lines, review, guided });
+      let revision = 0;
+      const markDirty = () => {
+        revision++;
+        updateGaps();
+        detailEl.querySelector('[data-export="pdf"]').hidden = true;
+        save.disabled = saving || !doc?.id;
+        status.textContent = 'Perubahan belum disimpan.';
+      };
       reportView = h(`<div hidden>${LEGEND}
         <div class="card no-print small" style="margin-bottom:12px">
-          <strong>${draft.total - draft.missing.length} dari ${draft.total} bagian wawancara memiliki isian awal</strong>
-          <p>${draft.missing.length ? 'Perlu diperiksa: '+escapeHtml(draft.missing.join(', ')) : 'Cocokkan semua isian dengan transkrip.'}</p>
-          Kutipan bernomor dipilih berdasarkan kata kunci. Ketuk isian berwarna untuk mengoreksi sebelum menyalin atau mencetak. Perubahan hanya berlaku selama halaman ini dibuka.
+          ${guided ? '<strong>Anamnesis Terpandu · '+(draft.guided.total-draft.guided.missing.length)+' dari '+draft.guided.total+' jawaban jelas</strong><p>Pertanyaan standar dibacakan aplikasi (TTS). '+(draft.guided.missing.length ? 'Periksa '+escapeHtml(draft.guided.missing.join(', '))+'.' : 'Semua pertanyaan standar terjawab.')+'</p>' : ''}
+          <strong class="review-count" aria-live="polite"></strong>
+          <p></p><div class="review-gaps"></div>
+          Ketuk kolom untuk melengkapi laporan. Salin diagnosis medis hanya dari catatan dokter. Gunakan Salin Laporan atau Cetak untuk menyertakan kolom manual.
+          <p role="status" class="review-status">${doc?.id ? (doc.dokumentasi_terstruktur?.pk_tinjauan_web ? 'Isian tersimpan telah dimuat.' : 'Simpan setelah memeriksa isian.') : 'Penyimpanan tidak tersedia. Salin atau cetak sebelum keluar.'}</p>
+          <button class="btn btn-primary" type="button" id="save-review" disabled>Simpan isian laporan</button>
         </div>
         <div class="lap-report">${reportHtml(sheets)}</div></div>`);
+      const save = reportView.querySelector('#save-review');
+      const status = reportView.querySelector('.review-status');
+      const counter = reportView.querySelector('.review-count');
+      const pending = reportView.querySelector('.review-gaps');
+      function updateGaps() {
+        const keys = reviewGaps(structured);
+        if (!source.pk_belum_tergali && !Object.hasOwn(review.corrections || {},'pk_belum_tergali')) {
+          const topics = keys.map(k=>k.slice(3).replaceAll('_',' '));
+          const text = topics.length ? 'Periksa kembali: '+topics.join(', ') : 'Semua topik memiliki isian. Periksa kembali dengan perawat.';
+          structured.pk_belum_tergali = text;
+          const field = reportView.querySelector('[data-draft-key="pk_belum_tergali"]');
+          if (field && document.activeElement !== field) field.textContent = text;
+        }
+        counter.textContent = 'Pengkajian · '+(draft.total-keys.length)+' dari '+draft.total+' topik terisi';
+        pending.replaceChildren();
+        for (const key of keys) {
+          const button = h('<button type="button" class="btn-text"></button>');
+          button.textContent = key.slice(3).replaceAll('_',' ');
+          button.onclick = () => {
+            const cell = reportView.querySelector('[data-draft-key="'+key+'"]');
+            cell.focus();
+            cell.scrollIntoView({block:'center',inline:'nearest'});
+          };
+          pending.append(button);
+        }
+        pending.previousElementSibling.textContent = keys.length
+          ? 'Pilih topik yang masih perlu dikonfirmasi.' : 'Semua topik memiliki isian. Periksa kesesuaiannya dengan sumber.';
+      }
+      updateGaps();
+      let saving = false;
+      save.onclick = async () => {
+        if (saving) return;
+        saving = save.disabled = true;
+        const current = revision;
+        status.textContent = 'Menyimpan…';
+        try {
+          await saveReview(doc,session,review);
+          if (docs.get(session.id)?.id === doc.id) docs.set(session.id,doc);
+          save.disabled = current === revision;
+          status.textContent = save.disabled ? 'Isian laporan tersimpan.' : 'Ada perubahan baru yang belum disimpan.';
+        } catch (error) {
+          save.disabled = false;
+          status.textContent = 'Belum tersimpan. Periksa koneksi dan buka ulang setelah menyalin laporan.';
+        } finally { saving = false; }
+      };
+      bindReport(reportView,review,markDirty);
       for (const cell of reportView.querySelectorAll('[data-draft-key]')) {
         cell.contentEditable = 'plaintext-only';
         cell.spellcheck = false;
         cell.setAttribute('role','textbox');
         cell.setAttribute('aria-label',cell.dataset.draftKey.slice(3).replaceAll('_',' '));
+        cell.onfocus = () => {
+          if (/^(Belum tersusun|Tidak disebutkan dalam percakapan)/i.test(cell.innerText.trim())) {
+            const range = document.createRange();
+            range.selectNodeContents(cell);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        };
         cell.oninput = () => {
           const value = cell.innerText.trim();
           const row = cell.closest('tr');
           if (row && row.cells.length === 5) {
-            const periods = patternPeriods(value,cell.dataset.draftKey,draft.data);
+            const periods = patternPeriods(value,cell.dataset.draftKey,{...draft.data,...review});
             row.cells[3].textContent = periods[0];
             row.cells[4].textContent = periods[1];
           }
-          draft.data[cell.dataset.draftKey] = cell.dataset.draftKey === 'pk_data_subjektif'
-            ? value.replace(/^DS:\s*/,'').replace(/\s*DO:$/,'') : value;
+          structured[cell.dataset.draftKey] = value;
+          (review.corrections ??= {})[cell.dataset.draftKey] = value;
+          markDirty();
         };
       }
       const tabs = h(`<div class="doc-filters no-print" role="tablist" aria-label="Bentuk hasil">
@@ -462,6 +542,7 @@ export default async function render(root) {
           reportView.hidden = tab !== 'laporan';
           copyBtn.textContent = tab === 'laporan' ? 'Salin Laporan' : 'Salin Dokumen';
           detailEl.querySelector('[data-export="docx"]').hidden = tab === 'laporan';
+          detailEl.querySelector('[data-export="pdf"]').hidden = tab === 'laporan' && (guided || Object.keys(review).length>0);
         };
       });
       detailEl.appendChild(tabs);

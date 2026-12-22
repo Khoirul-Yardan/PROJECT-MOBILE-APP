@@ -639,3 +639,21 @@ button.rag-profile { display:flex; flex-direction:column; gap:6px; align-items:f
   .nw-guide-sprite { background-position-x:36.3636%; }
   .nw-tut-spotlight { transition:none; }
 }
+
+.lap-report--sample .lap-page::before { content:'SIMULASI FIKTIF · '; font-weight:700; }
+.lap-report .lap-table th, .lap-report .lap-table td { white-space:pre-wrap; }
+.lap-report [contenteditable] { white-space:pre-wrap; }
+@media screen {
+  .lap-report [contenteditable]:empty::before { content:'Isi'; color:#5a6575; font:italic 13px/1.5 sans-serif; }
+  .lap-report [contenteditable]:not(.lap-talk) { background:#edf6ff; }
+  .lap-report .lap-value[contenteditable] { display:block; padding:4px; }
+  .lap-report table[data-table]:not([data-table=""]) td[contenteditable] { min-width:125px; }
+  .lap-report .lap-table td[contenteditable] { overflow-wrap:anywhere; }
+}
+
+.review-gaps { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.review-gaps .btn-text { background:var(--accent-tint); color:var(--accent-ink); border-radius:12px; padding:7px 10px; min-height:36px; }
+@media print {
+  .lap-report .lap-table { table-layout:fixed; }
+  .lap-report .lap-table :is(th,td) { overflow-wrap:anywhere; min-width:0; }
+}

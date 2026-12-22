@@ -3,6 +3,7 @@
 // Kembaran PDF: app/lib/services/bpjs_laporan_pdf.dart; ubah bersama.
 // Isian wawancara dan data administrasi yang sudah tersedia ditampilkan terpisah.
 // Modul murni (tanpa DOM) supaya bisa diuji dengan Node.
+import { guidedFields } from './report-draft.js';
 import { speakerLabel } from './dokumen-format.js';
 
 const NOT_EXTRACTED = 'Belum tersusun; periksa transkrip asli.';
@@ -32,6 +33,26 @@ export const SAMPLE_REPORT = {
     pk_terapi_obat_digunakan: 'Obat batuk berdahak dan parasetamol dari apotek, diminum tiga hari lalu dihentikan karena tidak ada perubahan.',
     pk_data_subjektif: '- Batuk berdahak tiga minggu\n- Dahak sulit dikeluarkan\n- Demam kadang-kadang pada malam hari\n- Mengatakan tidak sesak',
     pk_belum_tergali: 'Konfirmasi riwayat alergi obat. Pasien belum mengetahui status alerginya.',
+  },
+  // Isian simulasi terpisah dari data sesi dan hasil ekstraksi.
+  review: {
+    diagnosis_medis:'Belum ada catatan dokter pada contoh ini.',
+    keadaan_umum:'Pasien duduk dan menjawab pertanyaan.', tekanan_darah:'118/76 mmHg',
+    nadi:'82 kali/menit', napas:'18 kali/menit', suhu:'36,8 °C', kesadaran:'Terjaga dan merespons percakapan. Skor GCS belum dicatat.',
+    rambut:'Rambut pendek, tampak bersih.', wajah:'Pasien menatap lawan bicara.',
+    hidung:'Tidak tampak sekret saat pengamatan.', telinga:'Menanggapi pertanyaan lisan.',
+    mulut:'Bibir tampak kering.', leher:'Menoleh saat dipanggil.',
+    jantung:'Auskultasi belum dicatat.', paru:'Terlihat batuk saat wawancara. Auskultasi belum dicatat.',
+    abdomen:'Belum diperiksa pada sesi latihan.', genitalia:'Tidak diperiksa pada sesi latihan.',
+    ekstremitas:'Berjalan dari kursi ke tempat tidur tanpa bantuan.',
+    terapi_ruangan:'Belum ada lembar terapi pada berkas latihan.',
+    penunjang:[['1','Pengukuran berat badan','62','Tidak dicantumkan','kg']],
+    observasi:'Pasien batuk dua kali selama wawancara. Suhu terukur 36,8 °C.',
+    analisa:[['1','','Belum ditetapkan','Pasien melaporkan tidur terganggu saat batuk.']],
+    diagnosis:[['1','21/12/2026','Belum ditetapkan oleh perawat pada simulasi ini.']],
+    rencana:[['1','Belum ditetapkan','Data alergi memiliki sumber yang jelas.','Konfirmasi riwayat alergi dan catat sumbernya.','Pasien belum mengetahui riwayat alergi obat.']],
+    tindakan:[['1','N/A','21/12/2026 09.15','Membacakan kembali ringkasan jawaban pasien.','Pasien menegaskan bahwa dahak lebih banyak pada pagi hari.','Perawat Simulasi']],
+    evaluasi:[['1','N/A','21/12/2026 09.20','S: Pasien belum mengetahui riwayat alergi.\nO: Jawaban sudah dibacakan kembali.\nA: Data alergi masih perlu konfirmasi.\nP: Tandai untuk ditinjau perawat.','Perawat Simulasi']],
   },
   transcript: [
     { speaker: 'perawat', text: 'Keluhannya apa, Pak?' },
@@ -72,12 +93,13 @@ export function patternPeriods(text, key, data) {
 }
 
 /** Daftar lembar: {title, header, blocks}. */
-export function reportSheets({ structured = {}, pasienNama = '', transcript = [] }) {
+export function reportSheets({ structured = {}, pasienNama = '', transcript = [], review = {}, guided = false }) {
   // Tanpa format pengkajian, kolom percakapan dibiarkan kosong, bukan diisi tebakan.
   const filled = hasReportData(structured);
   const v = (k) => (filled ? String(structured[k] ?? '').trim() || NOT_EXTRACTED : '');
   const talk = (label, key) => ({ label, value: v(key), talk: true, key });
-  const blank = (label, value = '') => ({ label, value });
+  const blank = (label, value = '', manual = '') => ({ label, value:manual && typeof review[manual]==='string' ? review[manual] : value, manual });
+  const manualFields = (labels,keys) => labels.map((label,i)=>blank(label,'',keys[i]));
   const head = (text) => ({ type: 'head', text });
   const fields = (items) => ({ type: 'fields', items });
   const table = (headers, rows, minRows = 0) => ({
@@ -85,14 +107,15 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
     headers,
     rows: [...rows, ...Array.from({ length: Math.max(0, minRows - rows.length) }, () => headers.map(() => ''))],
   });
-  const info = key => ['string','number'].includes(typeof structured[key]) ? String(structured[key]) : '';
+  const stored = key => ['string','number'].includes(typeof structured[key]) ? String(structured[key]) : '';
+  const info = key => typeof review[key]==='string' ? review[key] : stored(key);
   const biodata = ['jenis_kelamin','tanggal_lahir','umur','agama','suku_bangsa','alamat'];
   const identity = [['Nama', pasienNama], ['Umur', info('umur')], ['Ruangan', info('ruangan')], ['No. Registrasi', info('no_registrasi')]].map(([l, x]) => blank(l, x));
   const sheet = (title, blocks, header = null) => ({ title, header, blocks });
 
   const sheets = [
     sheet('FORMAT ASUHAN KEPERAWATAN', [
-      fields([blank('No. RM',info('no_rm')), blank('MRS',info('mrs')), blank('Ruang',info('ruangan')), blank('Tgl. Pengkajian',info('tanggal_pengkajian')), blank('Diagnosa Medis')]),
+      fields([blank('No. RM',info('no_rm')), blank('MRS',info('mrs')), blank('Ruang',info('ruangan')), blank('Tgl. Pengkajian',info('tanggal_pengkajian')), blank('Diagnosa Medis','','diagnosis_medis')]),
       head('1). Identitas'),
       head('a. Biodata Pasien'),
       fields([blank('Nama', pasienNama), ...['Jenis Kelamin', 'Tanggal Lahir', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat'].map((l,i) => blank(l,info(biodata[i])))]),
@@ -115,20 +138,20 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
         ['Eliminasi', 'pk_pola_eliminasi'],
         ['Istirahat - Tidur', 'pk_pola_istirahat_tidur'],
         ['Merokok / Alkohol', 'pk_kebiasaan_merokok_alkohol'],
-      ].map(([name, key], i) => [String(i + 1), name, v(key), ...patternPeriods(v(key),key,structured)])),
+      ].map(([name, key], i) => [String(i + 1), name, v(key), ...patternPeriods(v(key),key,{...structured,...review})])),
       head('4). Pemeriksaan Fisik'),
-      fields(['a. Keadaan Umum', 'b. Tekanan Darah', 'c. Frekuensi Nadi', 'd. Frekuensi Napas', 'e. Suhu Tubuh', 'f. Kesadaran & GCS'].map((l) => blank(l))),
+      fields(manualFields(['a. Keadaan Umum', 'b. Tekanan Darah', 'c. Frekuensi Nadi', 'd. Frekuensi Napas', 'e. Suhu Tubuh', 'f. Kesadaran & GCS'],['keadaan_umum','tekanan_darah','nadi','napas','suhu','kesadaran'])),
       head('5). Pemeriksaan Head to Toe'),
-      fields(['a. Kepala: rambut', 'Wajah', 'Hidung', 'Telinga', 'Gigi & mulut', 'b. Leher', 'c. Dada: jantung', 'Paru-paru', 'd. Abdomen', 'e. Genetalia & Rektum', 'f. Ekstremitas'].map((l) => blank(l))),
+      fields(manualFields(['a. Kepala: rambut', 'Wajah', 'Hidung', 'Telinga', 'Gigi & mulut', 'b. Leher', 'c. Dada: jantung', 'Paru-paru', 'd. Abdomen', 'e. Genetalia & Rektum', 'f. Ekstremitas'],['rambut','wajah','hidung','telinga','mulut','leher','jantung','paru','abdomen','genitalia','ekstremitas'])),
     ]),
     sheet('', [
       head('6). Terapi Obat'),
-      fields([talk('Sudah digunakan (menurut pasien)', 'pk_terapi_obat_digunakan'), blank('Terapi ruangan / dokter'), blank(''), blank('')]),
+      fields([talk('Sudah digunakan (menurut pasien)', 'pk_terapi_obat_digunakan'), blank('Terapi ruangan / dokter','','terapi_ruangan')]),
       head('7). Pemeriksaan Penunjang'),
       table(['No', 'Pemeriksaan', 'Hasil', 'Nilai Rujukan', 'Satuan'], [], 12),
     ]),
     sheet('ANALISA DATA', [
-      table(['No', 'Data', 'Etiologi', 'Masalah'], [['1', `DS:\n${v('pk_data_subjektif')}\n\nDO:`, '', '']], 3),
+      table(['No', 'Data subjektif (DS)', 'Etiologi', 'Masalah'], [['1', v('pk_data_subjektif'), '', '']], 3),
     ], identity),
     sheet('DIAGNOSA KEPERAWATAN', [table(['No', 'Tanggal', 'Diagnosa Keperawatan'], [], 8)], identity),
     sheet('PERENCANAAN KEPERAWATAN', [
@@ -141,6 +164,26 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
       table(['No', 'No. Dx', 'Tgl/Jam', 'Evaluasi (S, O, A, P)', 'Nama + Paraf'], [], 8),
     ], identity),
   ];
+  const admin = (block,keys) => block.items.forEach((item,i)=>{ if (keys[i]) item.manual = keys[i]; });
+  admin(sheets[0].blocks[0],['no_rm','mrs','ruangan','tanggal_pengkajian']);
+  admin(sheets[0].blocks[3],[null,...biodata]);
+  admin(sheets[0].blocks[5],['pj_nama','pj_jenis_kelamin','pj_umur','pj_agama','pj_suku_bangsa','pj_alamat','pj_hubungan']);
+  identity[3].manual = 'no_registrasi';
+  const ids = ['penunjang','analisa','diagnosis','rencana','tindakan','evaluasi'];
+  ids.forEach((id,index)=>{
+    const block = sheets[index+2].blocks.find(b=>b.type==='table');
+    block.manual = id;
+    const saved = Array.isArray(review[id]) ? review[id] : [];
+    while (block.rows.length < saved.length) block.rows.push(block.headers.map(()=>''));
+    block.rows = block.rows.map((row,r)=>row.map((value,c)=>
+      value || (typeof saved[r]?.[c]==='string' ? saved[r][c] : '')));
+    while (block.rows.length>1 && block.rows.at(-1).every(v=>!v)) block.rows.pop();
+  });
+  sheets[3].blocks.push(fields([blank('DO (pengamatan perawat)','','observasi')]));
+  if (guided) sheets[0].blocks.push(head('Anamnesis Terpandu · jawaban akhir'),fields(
+    guidedFields.map(([key,label])=>blank(label,stored(key) || 'Belum dijawab'))));
+  identity[1].value = info('umur');
+  identity[2].value = info('ruangan');
   sheets[1].blocks[1].keys = ['pk_pola_kebersihan_diri','pk_pola_aktivitas','pk_pola_nutrisi',
     'pk_pola_eliminasi','pk_pola_istirahat_tidur','pk_kebiasaan_merokok_alkohol'];
   sheets[3].blocks[0].keys = ['pk_data_subjektif'];
@@ -151,8 +194,8 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
   if (summary.length) appendix.push(head('Catatan awal yang tersimpan'),fields(summary));
   if (filled) appendix.push(head('Belum tergali dalam wawancara'), fields([talk('Topik', 'pk_belum_tergali')]));
   if (transcript.length) {
-    appendix.push(head('Transkrip asli (hasil STT per pembicara)'),
-      { type: 'lines', lines: transcript.map((t) => `${speakerLabel(t.speaker)}: ${t.text}`) });
+    appendix.push(head(guided ? 'Tanya-jawab asli (pertanyaan standar via TTS)' : 'Transkrip asli (hasil STT per pembicara)'),
+      { type: 'lines', lines: transcript.map((t) => `${guided && t.speaker==='perawat' ? 'Pertanyaan TTS' : speakerLabel(t.speaker)}: ${t.text}`) });
   }
   if (appendix.length) sheets.push(sheet('LAMPIRAN (di luar formulir)', appendix));
   return sheets;
@@ -163,14 +206,14 @@ const multi = (s) => escape(s).replace(/\n/g, '<br>');
 
 export function reportHtml(sheets) {
   const field = (f) => `<div class="lap-field"><span class="lap-label">${escape(f.label)}</span><span class="lap-colon">:</span>
-    <span ${f.key ? `data-draft-key="${f.key}"` : ''} class="lap-value${f.talk && f.value ? ' lap-talk' : ''}">${multi(f.value)}</span></div>`;
+    <span ${f.manual ? `data-manual="${f.manual}"` : ''} ${f.key ? `data-draft-key="${f.key}"` : ''} class="lap-value${f.talk && f.value ? ' lap-talk' : ''}">${multi(f.value)}</span></div>`;
   const block = (b) => {
     if (b.type === 'head') return `<h4 class="lap-head">${escape(b.text)}</h4>`;
     if (b.type === 'fields') return b.items.map(field).join('');
     if (b.type === 'lines') return b.lines.map((l) => `<p class="lap-line">${escape(l)}</p>`).join('');
     // Kolom yang bersumber dari percakapan diwarnai sama seperti isian garis.
-    const talkCol = b.headers.indexOf('Dari percakapan') >= 0 ? b.headers.indexOf('Dari percakapan') : b.headers.indexOf('Data');
-    return `<div class="lap-table-wrap" tabindex="0"><table class="lap-table lap-table--${b.headers.length}">
+    const talkCol = b.headers.indexOf('Dari percakapan') >= 0 ? b.headers.indexOf('Dari percakapan') : b.headers.indexOf('Data subjektif (DS)');
+    return `<div class="lap-table-wrap" tabindex="0"><table data-table="${b.manual || ''}" class="lap-table lap-table--${b.headers.length}">
       <thead><tr>${b.headers.map((x) => `<th>${escape(x)}</th>`).join('')}</tr></thead>
       <tbody>${b.rows.map((r,row) => `<tr>${r.map((c, i) => `<td${i === talkCol && b.keys?.[row] ? ` data-draft-key="${b.keys[row]}"` : ''}${i === talkCol && c ? ' class="lap-talk"' : ''}>${multi(c)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
