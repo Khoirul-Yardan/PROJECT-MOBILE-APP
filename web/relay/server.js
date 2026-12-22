@@ -168,6 +168,9 @@ const server = http.createServer(async (req, res) => {
   const path = url.pathname;
 
   try {
+    if (path === '/mobile-web' && ['GET','HEAD'].includes(req.method)) {
+      return await shared.mobileWeb(res);
+    }
     if (path === '/shared' || path.startsWith('/shared/')) {
       await shared.handleShared(req, res, path);
       return;

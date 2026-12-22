@@ -240,4 +240,27 @@ async function forward(chosen, body, sameList) {
   return result;
 }
 
-module.exports = { handleShared, assemblyKeys, userOf, withinLimit };
+// Hanya pengaturan publik yang juga dipakai APK. Abaikan tujuan dari pemanggil.
+async function mobileWeb(res) {
+  res.setHeader('Cache-Control','no-store');
+  res.setHeader('Content-Type','text/plain; charset=utf-8');
+  try {
+    const [row] = await db('app_settings?key=eq.mobile_web&is_public=eq.true&select=value&limit=1');
+    const setting = row?.value;
+    if (setting?.enabled !== true) {
+      res.writeHead(503);
+      return res.end('URL aplikasi belum diaktifkan oleh admin.');
+    }
+    const raw = setting.url;
+    if (typeof raw !== 'string' || raw.length > 2048 || !/^https:\/\/[^\\/?#@\s:]+\/?$/.test(raw)) throw new Error();
+    const url = new URL(raw);
+    if (!url.hostname.includes('.') || url.origin !== raw.replace(/\/$/, '')) throw new Error();
+    res.writeHead(302, { Location:url.origin+'/' });
+    res.end();
+  } catch {
+    res.writeHead(503);
+    res.end('Alamat aplikasi belum dapat dimuat. Silakan coba lagi.');
+  }
+}
+
+module.exports = { mobileWeb, handleShared, assemblyKeys, userOf, withinLimit };
