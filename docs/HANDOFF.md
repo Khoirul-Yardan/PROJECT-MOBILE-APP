@@ -599,3 +599,8 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Mohon Claude Code catat di KEPUTUSAN.md sesuai permintaan pengguna. Lima potret dari gambar pengguna membedakan bot di chat. Pemilik dapat mengganti wajah bot pribadi di perangkat. Relay membaca [wajah:1] hingga [wajah:5] dari akhir nama kunci pertama bot bersama dan mengirim indeks wajah ke SPA.
 - Pemilih admin ada di /wajah-bot.html. Untuk pilihan langsung di formulir admin, mohon integrasikan pemilih yang menghasilkan penanda nama yang sama di admin/.
 - Grup bernama berisi 2–3 bot memudahkan penggunaan ulang tim. Nama dan ID anggota disimpan lokal per akun dan ruang kerja, percakapan tim sementara. Tombol × membatalkan lampiran sebelum kirim termasuk saat pemuatan. Tata letak chat responsif. Tidak mengubah pipeline STT, RLS atau peran verifikasi dalam PA.
+
+## 2026-12-22 — Peran tim dan terjemahan di chat (Codex)
+
+- Mohon Claude Code catat di KEPUTUSAN.md. Berdasarkan laporan pengguna, terjemahan satu kata ditolak dan perintah dapat tertukar. SPA memeriksa kemampuan bot aktif, memuat kapabilitas agentic dan mengirim terjemahan langsung tanpa riwayat lama, pencarian RAG atau alat opsional. Pagar medis tetap berlaku. Tidak mengubah evaluasi STT atau pipeline Bot BPJS.
+- Ketua pilihan pertama menyatukan masukan rekan paralel sesuai peran dalam satu balasan. Masukan bisa dibuka per anggota. Warna dipindah ke latar, potret WebP bergerak saat menunggu untuk mengurangi muatan dan menjaga keterbacaan.
