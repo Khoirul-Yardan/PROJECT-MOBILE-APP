@@ -1,7 +1,7 @@
 import { h, header, icon, toast, pageIntro, emptyState, escapeHtml } from '../ui.js';
 import { listRegisteredProviders, removeProvider } from '../ai.js';
 import { listCredentialSlots, removeCredentialSlot } from '../credentials.js';
-import { botFace } from '../bot-face.js';
+import { botFace, faceEditor } from '../bot-face.js';
 import { currentUser, logActivity } from '../db.js';
 import { navigate } from '../router.js';
 import { openModelPicker, modelLabel } from '../model-picker.js';
@@ -43,11 +43,11 @@ export default async function render(root) {
       return;
     }
     providers.forEach((p) => {
-      const face = botFace(uid,p.id);
+      const face = botFace(uid,p);
       const card = h(`
         <article class="card provider-entry">
           <div class="provider-entry-heading">
-            <span class="feature-icon ${p.type === 'agent' ? 'tone-blue' : ''}" aria-hidden="true">${face.emoji}</span>
+            <span class="feature-icon ${p.type === 'agent' ? 'tone-blue' : ''}" aria-hidden="true">${face.image}</span>
             <div class="provider-entry-identity">
               <h2 class="item-title">${face.name ? escapeHtml(face.name)+" · " : ""}${escapeHtml(p.label.replace(/\s*\(bawaan\)$/i, ''))}</h2>
               <p class="muted small">${p.type === 'agent' ? 'Agent' : 'Provider chat'}${p.slotCount > 1 ? ` · ${p.slotCount} kunci` : ''}</p>
@@ -62,6 +62,16 @@ export default async function render(root) {
           </div>
         </article>
       `);
+      if (!p.shared) {
+        const editor = faceEditor(uid,p.id);
+        const save = h('<button type="button" class="btn btn-outline">Simpan karakter</button>');
+        save.onclick = async () => {
+          try { editor.save(); await renderList(); toast('Karakter diperbarui.'); }
+          catch { toast('Karakter belum bisa disimpan di perangkat ini.'); }
+        };
+        editor.box.append(save);
+        card.append(editor.box);
+      }
       const modelButton = card.querySelector('[data-model]');
       if (modelButton) {
         card.querySelector('.current-model').textContent = modelLabel(p);

@@ -8,6 +8,7 @@ import { Native } from '../bridge.js';
 import { cachedWorkspaceMode } from '../workspace-mode.js';
 import { programming, MEDICAL_LIMIT, prepareMessages } from '../chat-policy.js';
 import { botFace } from '../bot-face.js';
+import { groupPicker } from '../chat-groups.js';
 import { chatExtras } from '../chat-extras.js';
 import { skillsFor, providerSkills } from '../skills.js';
 import { showChatProgress } from '../chat-progress.js';
@@ -75,6 +76,7 @@ export default async function render(root) {
       <div class="topbar">
         <h1 id="chat-title">Chat</h1>
         <div class="row" style="gap:8px;flex-shrink:0;">
+          <button class="icon-button" id="team-btn" aria-label="Buat atau pilih tim bot" title="Tim bot">${icon('users')}</button>
           <button class="icon-button" id="new-session" aria-label="Sesi baru">${icon('edit')}</button>
           <button class="icon-button" id="chat-history" aria-label="Riwayat chat">${icon('clock')}</button>
           <button class="icon-button" id="manage-provider" aria-label="Kelola asisten">${icon('layers')}</button>
@@ -90,9 +92,12 @@ export default async function render(root) {
         <select id="rag-profile" aria-label="Profil RAG"></select>
         <button id="rag-manage" class="rag-manage" type="button" aria-label="Lihat isi basis pengetahuan">Lihat isi</button>
       </div>
-      <button type="button" id="chat-context" hidden aria-label="Tinjau lampiran dan tim"></button>
+      <div id="chat-context" hidden>
+        <button type="button" id="review-file" aria-label="Tinjau lampiran"></button>
+        <button type="button" id="clear-file" aria-label="Hapus lampiran">×</button>
+      </div>
       <div class="chat-input-row">
-        <button id="chat-add" class="icon-btn" aria-label="Lampiran, tim dan karakter bot" disabled>+</button>
+        <button id="chat-add" class="icon-btn" aria-label="Tambah lampiran" disabled>+</button>
         <button id="skill-btn" class="icon-btn" aria-label="Skills">/</button>
         <textarea id="input" aria-label="Pesan" rows="1" placeholder="Tulis pesan…" enterkeyhint="enter"></textarea>
         <button id="send" class="send-btn" aria-label="Kirim pesan">&#8594;</button>
@@ -134,8 +139,22 @@ export default async function render(root) {
   const modelEl = el.querySelector('#chat-model');
   const noticeEl = el.querySelector('#model-notice');
   const directSessionEl = el.querySelector('#direct-session-link');
-  const extras = chatExtras({ el, uid, medical, input:inputEl, active:()=>entry, providers:()=>providers,
-    redraw:()=>{ renderPicker(); renderMessages(); } });
+  const extras = chatExtras({ el, uid, medical, input:inputEl, active:()=>entry });
+  const groups = groupPicker({ uid, medical, bots:()=>providers, choose:selectEntry,
+    forget(id) {
+      messagesByEntry.delete(id);
+      sessionIdByEntry.delete(id);
+      if (entry?.id === id) selectEntry(providers[0]);
+      else renderPicker();
+    },
+  });
+  const teamButton = el.querySelector('#team-btn');
+  teamButton.onclick = groups.open;
+  function fitInput() {
+    inputEl.style.height = 'auto';
+    inputEl.style.height = inputEl.scrollHeight + 'px';
+  }
+  inputEl.addEventListener('input',fitInput);
   modelEl.onclick = async () => {
     if (sending || !entry) return;
     if (await openModelPicker(entry)) {
@@ -149,13 +168,14 @@ export default async function render(root) {
   const NO_MODEL_FORMATS = new Set(['openclaw', 'a2a', 'hermes-api']);
 
   function updateModel() {
-    modelEl.hidden = !entry || entry.shared || NO_MODEL_FORMATS.has(entry.format) || ['mastra-agent', 'agentic', 'openclaw-http'].includes(entry.format);
+    modelEl.hidden = !entry || !!entry.members || entry.shared || NO_MODEL_FORMATS.has(entry.format) || ['mastra-agent', 'agentic', 'openclaw-http'].includes(entry.format);
     if (entry) modelEl.querySelector('.current-model').textContent = modelLabel(entry);
     modelEl.disabled = sending;
     sendEl.disabled = !entry;
     ragSelect.disabled = sending;
     el.querySelector('#chat-add').disabled = !entry || sending;
-    el.querySelector('#chat-context').disabled = sending;
+    teamButton.disabled = sending;
+    el.querySelectorAll('#chat-context button').forEach(button => { button.disabled = sending; });
     sendEl.innerHTML = sending ? '&#9632;' : '&#8594;';
     sendEl.setAttribute('aria-label', sending ? 'Hentikan jawaban' : 'Kirim pesan');
     sendEl.title = sending ? 'Hentikan' : 'Kirim';
@@ -290,7 +310,7 @@ export default async function render(root) {
   async function loadPicker(preferredId, preferredSessionId) {
     providers = await listRegisteredProviders();
     if (preferredId) entry = providers.find((p) => p.id === preferredId) || null;
-    if (!entry && shared.lastEntryId) entry = providers.find((p) => p.id === shared.lastEntryId) || null;
+    if (!entry && shared.lastEntryId) entry = [...providers,...groups.list()].find((p) => p.id === shared.lastEntryId) || null;
     if (!entry && providers.length > 0) entry = providers[0];
     renderPicker();
     if (entry) {
@@ -325,24 +345,27 @@ export default async function render(root) {
       return;
     }
 
-    for (const p of providers) {
+    for (const p of [...groups.list(),...providers]) {
       const active = entry?.id === p.id;
-      const face = botFace(uid,p.id);
+      const face = botFace(uid,p);
+      const image = p.members ? '<span class="team-faces">'+p.members.map(t=>botFace(uid,t).image).join('')+'</span>' : face.image;
       const chip = h(`
         <button class="chip ${active ? 'active' : ''}">
-          <span aria-hidden="true">${face.emoji}</span><span>${escapeHtml(face.name || p.label)}</span>
+          ${image}<span>${escapeHtml(face.name || p.label)}</span>
         </button>
       `);
-      chip.onclick = () => selectEntry(p);
+      chip.setAttribute('aria-pressed',String(active));
+      chip.onclick = () => { if (!active) selectEntry(p); };
       pickerEl.appendChild(chip);
     }
 
+    pickerEl.querySelector('[aria-pressed="true"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
     updateModel();
   }
 
   async function selectEntry(next) {
     if (sending) return;
-    extras.reset();
+    if (!next.members) extras.reset();
     entry = next;
     shared.lastEntryId = next.id;
     noticeEl.hidden = true;
@@ -360,6 +383,13 @@ export default async function render(root) {
    * re-fetch). Picks up the most recent session if one exists, or mints a
    * fresh session id for a provider that's never been chatted with yet. */
   async function hydrateMessages(target) {
+    if (target.members) {
+      if (!messagesByEntry.has(target.id)) {
+        const names = target.members.map(t=>botFace(uid,t).name || t.label);
+        messagesByEntry.set(target.id,[{ text:target.label+' · '+names.join(', ')+'\n'+names[0]+' merangkum jawaban tim. Setiap pertanyaan dikirim terpisah.', fromMe:false, local:true }]);
+      }
+      return;
+    }
     prefetchAgentSkills(target);
     if (messagesByEntry.has(target.id)) return;
     let sessionId = sessionIdByEntry.get(target.id);
@@ -466,9 +496,9 @@ export default async function render(root) {
       ? `<details class="rag-refs"><summary>${ragSources.length} rujukan · ${escapeHtml(ragProfile)}</summary>${ragSources.map(r =>
         `<div title="${escapeAttr(r.source ?? '')}">[${escapeHtml(r.label)}] ${escapeHtml(r.title)}</div>`).join('')}</details>`
       : '';
-    const face = botFace(uid,author.id);
+    const face = botFace(uid,author);
     const byline = !fromMe && !isError && (!local || privateTurn)
-      ? `<strong class="tag">${face.emoji} ${escapeHtml(face.name || author.label)}</strong>` : '';
+      ? `<strong class="tag">${face.image} ${escapeHtml(face.name || author.label)}</strong>` : '';
     const note = privateTurn && fromMe ? '<small class="rag-refs">Pesan terpisah · tidak disimpan di riwayat NAWALA</small>' : '';
     const ragNote = ragProfile && !refs ? `<small class="rag-refs">RAG · ${escapeHtml(ragProfile)} · tanpa kutipan yang cocok</small>` : '';
     const node = h(`<div class="bubble ${cls}">${byline}<span>${content}</span>${refs}${ragNote}${note}</div>`);
@@ -660,7 +690,8 @@ export default async function render(root) {
   async function send() {
     let text = inputEl.value.trim();
     if (!text || sending || !entry) return;
-    const { team, attachment } = extras.get();
+    const [leader,...team] = entry.members || [entry];
+    const attachment = extras.get();
     const privateTurn = !!(team.length || attachment);
     if (medical && (programming(text) || programming(attachment) || /^\/mcp\b/i.test(text))) {
       const thread = messagesByEntry.get(entry.id);
@@ -678,6 +709,7 @@ export default async function render(root) {
       text = chosen;
     }
     inputEl.value = '';
+    fitInput();
 
     const promptTemplates = {
       '/ringkas': (a) => `Ringkas teks berikut menjadi poin-poin inti yang jelas:\n\n${a}`,
@@ -715,7 +747,7 @@ export default async function render(root) {
     const requestEntry = entry;
     const sessionId = sessionIdByEntry.get(requestEntry.id);
     messagesByEntry.set(entry.id, list);
-    if (privateTurn && !window.confirm('Kirim pertanyaan' + (attachment ? ' dan teks yang ditinjau' : '') + ' ke ' + [entry,...team].map(t=>t.label).join(', ') + '? Pastikan identitas pasien sudah dihapus. Penyedia dapat menyimpan data.')) {
+    if (privateTurn && !window.confirm('Kirim pertanyaan' + (attachment ? ' dan teks yang ditinjau' : '') + ' ke ' + [leader,...team].map(t=>t.label).join(', ') + '? Pastikan identitas pasien sudah dihapus. Penyedia dapat menyimpan data.')) {
       inputEl.value = text;
       return;
     }
@@ -744,7 +776,7 @@ export default async function render(root) {
       if (rag.warning) toast(rag.warning);
       const messagesFor = (bot, advice) => prepareMessages({
         medical, rag, history, attachment, advice,
-        custom:systemPromptByEntry.get(bot.id), style:botFace(uid,bot.id).style === 'Seimbang' ? '' : 'Gaya jawaban: '+botFace(uid,bot.id).style,
+        custom:systemPromptByEntry.get(bot.id), style:botFace(uid,bot).style === 'Seimbang' ? '' : 'Gaya jawaban: '+botFace(uid,bot).style,
       });
       const advice = [];
       for (const peer of team) {
@@ -761,9 +793,9 @@ export default async function render(root) {
         if (!disposed) renderMessages();
       }
       if (cancelState.cancelled || (await sessionUser()) !== uid) return;
-      const messages = messagesFor(requestEntry,advice.join('\n'));
+      const messages = messagesFor(leader,advice.join('\n'));
       if (!privateTurn) saveMessage(requestEntry.id, requestEntry.label, sessionId, 'user', text);
-      const reply = await sendChat(requestEntry, messages,
+      const reply = await sendChat(leader, messages,
         { tools: privateTurn ? [] : activeTools(requestEntry).filter(t=>!medical || !/code/i.test(t)), onModelChange(result) {
           if (disposed || cancelState.cancelled) return;
           updateModel();
@@ -788,7 +820,7 @@ export default async function render(root) {
         return;
       }
       const action = !privateTurn && requestEntry.format === 'mastra-agent' ? extractAgentAction(reply) : { text: reply, route: null };
-      list.push({ text: action.text, fromMe: false, local:privateTurn, privateTurn, ragSources: rag.sources, ragProfile: rag.profile?.name });
+      list.push({ text: action.text, fromMe: false, author:leader, local:privateTurn, privateTurn, ragSources: rag.sources, ragProfile: rag.profile?.name });
       if (!privateTurn) saveMessage(requestEntry.id, requestEntry.label, sessionId, 'assistant', action.text);
       if (action.route && !disposed && entry?.id === requestEntry.id) {
         navigate(action.route);

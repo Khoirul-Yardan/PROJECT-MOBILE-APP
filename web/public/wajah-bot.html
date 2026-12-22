@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wajah bot bawaan · NAWALA</title>
+<link rel="icon" href="assets/nawala-emblem.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nawala.css">
+<link rel="stylesheet" href="chat-extras.css">
+</head>
+<body>
+<main class="page" style="max-width:580px;margin:auto;padding:32px 16px">
+  <h1>Wajah bot bawaan</h1>
+  <p class="muted">Pilih wajah, lalu salin nama lengkap ke kolom nama AI atau agen di Panel Admin. Simpan koneksi di panel untuk menerapkannya.</p>
+  <form class="card face-editor">
+    <label>Nama bot<input required maxlength="50" placeholder="Misalnya, Asisten Medis"></label>
+    <div class="face-options" role="group" aria-label="Pilih wajah"></div>
+    <label>Nama untuk Panel Admin<input readonly></label>
+    <button class="btn btn-primary">Salin nama</button>
+    <p role="status" class="small"></p>
+  </form>
+  <p class="field-hint">Jika beberapa kunci digabung sebagai satu bot, atur wajah pada kunci pertama. Halaman ini hanya menyiapkan nama.</p>
+</main>
+<script type="module">
+import { faces, portrait } from './bot-face.js';
+const form = document.querySelector('form');
+const [name, output] = form.querySelectorAll('input');
+const list = form.querySelector('.face-options');
+const status = form.querySelector('[role=status]');
+let face = 0;
+function update() {
+  status.textContent = '';
+  output.value = name.value.trim().replace(/\s*\[wajah:[1-5]\]$/i,'') + ' [wajah:' + (face+1) + ']';
+  [...list.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===face)));
+}
+faces.forEach(([label],i)=>{
+  const button = document.createElement('button');
+  button.type='button';
+  button.setAttribute('aria-label',label);
+  button.innerHTML=portrait(i);
+  button.onclick=()=>{face=i;update();};
+  list.append(button);
+});
+name.oninput=update;
+update();
+form.onsubmit=async event=>{
+  event.preventDefault();
+  if (output.value.startsWith(' ')) {
+    status.textContent='Isi nama bot terlebih dahulu.';
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(output.value);
+    status.textContent='Nama disalin. Tempelkan di Panel Admin.';
+  } catch {
+    output.select();
+    status.textContent='Salin teks yang dipilih.';
+  }
+};
+</script>
+</body>
+</html>

@@ -187,7 +187,12 @@ async function handleShared(req, res, path) {
       const first = list[0];
       const local = isLocal(first.endpoint);
       const label = list.length > 1 ? (local ? 'LLM Lokal' : (POOL_NAMES[first.format] || first.label)) : first.label;
-      return { id: first.id, label, format: first.format, model: first.model, poolCount: list.length };
+      // Penanda opsional pada nama koneksi pertama dalam satu kelompok kunci.
+      const marker = /\s*\[wajah:([1-5])\]$/i;
+      const selected = first.label.match(marker);
+      return { id: first.id, label:label.replace(marker, '') || first.format,
+        ...(selected ? { face:Number(selected[1])-1 } : {}),
+        format: first.format, model: first.model, poolCount: list.length };
     });
     return reply(res, 200, { keys: pooled });
   }

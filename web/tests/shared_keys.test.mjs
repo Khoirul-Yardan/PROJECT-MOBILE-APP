@@ -45,6 +45,11 @@ test('kunci tidak keluar ke klien dan hanya untuk pengguna login', async (t) => 
   assert.ok(list.includes('model-admin'));
   assert.ok(!list.includes('sk-asli') && !list.includes(row.encrypted_key));
 
+  row.label = 'GPT [wajah:4]';
+  const tagged = await (await call('/shared', 'token-sah')).json();
+  assert.equal(tagged.keys[0].face, 3);
+  assert.equal(tagged.keys[0].label, 'GPT');
+
   const chat = { model: 'model-mahal', messages: [{ role: 'user', content: 'hai' }], tools: [1] };
   assert.equal((await call(`/shared/${ID}`, 'token-sah', chat)).status, 200);
   assert.deepEqual(seen, { auth: 'Bearer sk-asli', body: { model: 'model-admin', messages: chat.messages } });

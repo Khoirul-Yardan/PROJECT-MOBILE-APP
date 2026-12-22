@@ -1,5 +1,4 @@
 import { h, toast } from './ui.js';
-import { faceEditor, botFace } from './bot-face.js';
 import { takeDocument } from './chat-document.js';
 import { fileText } from './chat-files.js';
 import { currentUser, fetchNurseBpjsSessions, fetchBpjsDocument, fetchBpjsTranscript } from './db.js';
@@ -21,28 +20,36 @@ export async function nurseText(session, reviewed) {
   return text;
 }
 
-export function chatExtras({ el, uid, medical, input, active, providers, redraw }) {
+export function chatExtras({ el, uid, medical, input, active }) {
   const open = el.querySelector('#chat-add');
   const summary = el.querySelector('#chat-context');
-  let current = { team:[], attachment:'' };
-  const reset = () => { current = { team:[], attachment:'' }; summary.hidden = true; };
-  function show() {
-    summary.hidden = !current.team.length && !current.attachment;
-    summary.textContent = [current.attachment && '1 lampiran', ...current.team.map(t => botFace(uid,t.id).emoji+' '+t.label)].filter(Boolean).join(' · ') + '  ✎';
+  const reviewButton = summary.querySelector('#review-file');
+  let attachment = '';
+  let suggested = '';
+  function reset() {
+    attachment = '';
+    summary.hidden = true;
+    if (suggested && input.value === suggested) {
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+    }
+    suggested = '';
   }
+  summary.querySelector('#clear-file').onclick = () => { reset(); input.focus(); };
   async function edit(sessionId) {
     const lead = active();
     const selected = sessionId === 'selected' ? takeDocument(uid) : null;
-    if (sessionId === 'selected') sessionId = selected?.id;
+    if (sessionId === 'selected' && !selected) return;
+    if (selected) sessionId = selected.id;
     if (!lead || open.disabled) return;
-    const dialog = h('<dialog class="chat-sheet" aria-label="Atur pesan"><header><h2>Atur pesan</h2><button class="icon-button" aria-label="Tutup">×</button></header>' +
-      '<div class="sheet-body"><h3>Lampiran</h3><label class="btn btn-outline file-pick">Pilih berkas<input type="file" accept=".pdf,.docx,.txt,.csv,.tsv,.md"></label>' +
+    const dialog = h('<dialog class="chat-sheet" aria-label="Lampiran"><header><h2>Lampiran</h2><button class="icon-button" aria-label="Tutup">×</button></header>' +
+      '<div class="sheet-body"><label class="btn btn-outline file-pick">Pilih berkas<input type="file" accept=".pdf,.docx,.txt,.csv,.tsv,.md"></label>' +
       '<p class="field-hint">PDF teks, DOCX, TXT, Markdown atau CSV hingga 8 MB. Hanya teks yang Anda tinjau akan dikirim.</p>' +
       (medical ? '<label>Dokumentasi saya<select id="nurse-session"><option value="">Pilih sesi perawat</option></select></label>' : '') +
       '<p role="status" class="small"></p><div class="review"><label>Tinjau dan samarkan identitas<textarea rows="6" spellcheck="false"></textarea></label>' +
-      '<div class="row"><button class="btn-text" id="remove-file">Lepas</button><button class="btn-text" id="summarize">Minta ringkasan</button></div></div>' +
-      '<h3>Tim bot</h3><p class="field-hint"></p><div class="team-list"></div><div class="face-host"></div></div>' +
-      '<footer><p class="small recipients"></p><button class="btn btn-primary" id="apply-context">Gunakan untuk satu pesan</button></footer></dialog>');
+      '<div class="row"><button class="btn-text" id="remove-file">× Hapus lampiran</button><button class="btn-text" id="summarize">Minta ringkasan</button></div></div>' +
+      '</div>' +
+      '<footer><p class="small recipients"></p><button class="btn btn-primary" id="apply-context">Lampirkan ke pesan</button></footer></dialog>');
     el.append(dialog);
     dialog.onclose = () => dialog.remove();
     dialog.querySelector('header button').onclick = () => dialog.close();
@@ -50,81 +57,75 @@ export function chatExtras({ el, uid, medical, input, active, providers, redraw 
     const review = dialog.querySelector('.review');
     const status = dialog.querySelector('[role=status]');
     const apply = dialog.querySelector('#apply-context');
-    const list = dialog.querySelector('.team-list');
+    const remove = dialog.querySelector('#remove-file');
     const picker = dialog.querySelector('select');
     const file = dialog.querySelector('input');
-    const editor = faceEditor(uid,lead.id);
-    dialog.querySelector('.face-host').append(editor.box);
-    list.previousElementSibling.textContent = providers().length > 1
-      ? lead.label+' menyusun jawaban akhir. Pilih hingga dua rekan untuk meninjau pertanyaan. Setiap bot memakai kuota sendiri.'
-      : 'Hubungkan AI atau agen lain untuk bekerja bersama.';
-    const team = new Set(current.team);
-    preview.value = current.attachment;
+    preview.value = attachment;
+    let version = 0;
+    let label = reviewButton.textContent;
     let loading = false;
     let prompt = '';
     function update() {
-      review.hidden = !preview.value && document.activeElement !== preview;
+      review.hidden = !loading && !preview.value && !attachment && document.activeElement !== preview;
+      preview.disabled = loading;
+      dialog.querySelector('#summarize').disabled = loading || !preview.value.trim() || preview.value.length > 10000;
       status.textContent = loading ? 'Membaca dokumen…' : preview.value ? preview.value.length+' / 10.000 karakter. Hapus bagian yang tidak dibutuhkan.' : '';
-      apply.disabled = loading || preview.value.length > 10000;
+      apply.disabled = loading || !preview.value.trim() || preview.value.length > 10000;
       file.disabled = loading;
       if (picker) picker.disabled = loading;
-      const names = [lead,...team].map(t=>t.label).join(', ');
-      dialog.querySelector('.recipients').textContent = (team.size || preview.value)
-        ? 'Pertanyaan dan lampiran dikirim ke '+names+'. Tanpa riwayat lama. Penyedia dapat menyimpan data.'
-        : 'Bot aktif · '+lead.label;
+      const names = (lead.members || [lead]).map(t=>t.label).join(', ');
+      dialog.querySelector('.recipients').textContent = 'Penerima: '+names+'. Penyedia dapat menyimpan data.';
     }
-    for (const bot of providers().filter(t=>t.id!==lead.id)) {
-      const row = h('<label><input type="checkbox"><span></span></label>');
-      const face = botFace(uid,bot.id);
-      row.querySelector('span').textContent = face.emoji+' '+(face.name ? face.name+' · ' : '')+bot.label;
-      const check = row.querySelector('input');
-      check.checked = team.has(bot);
-      check.onchange = () => {
-        if (check.checked && team.size >= 2) { check.checked = false; toast('Pilih maksimal dua rekan.'); return; }
-        if (check.checked) team.add(bot); else team.delete(bot);
-        update();
-      };
-      list.append(row);
-    }
-    async function load(read) {
+    async function load(read, title) {
+      const token = ++version;
       loading = true;
+      label = title;
       preview.value = '';
       update();
       let error;
-      try { preview.value = await read(); }
-      catch (e) { error = e.name === 'Error' ? e.message : 'Berkas tidak dapat dibaca. Coba dokumen tanpa sandi.'; }
-      finally { loading = false; update(); }
+      try {
+        const text = await read();
+        if (token !== version || !dialog.open) return;
+        preview.value = text;
+      } catch { error = 'Dokumen tidak terbaca. Pilih berkas lain atau PDF berisi teks tanpa sandi.'; }
+      if (token !== version || !dialog.open) return;
+      loading = false;
+      update();
       if (error) status.textContent = error;
     }
     file.onchange = () => {
       const f = file.files[0];
       if (!f) return;
       if (picker) picker.value = '';
-      load(()=>fileText(f));
+      load(()=>fileText(f), f.name);
       file.value = '';
     };
     preview.oninput = update;
-    dialog.querySelector('#remove-file').onclick = () => {
-      if (picker) picker.value = '';
-      preview.value = prompt = '';
-      update();
+    remove.onclick = () => {
+      version++;
+      reset();
+      dialog.close();
+      input.focus();
     };
     dialog.querySelector('#summarize').onclick = () => {
       prompt = 'Ringkas isi lampiran, pisahkan fakta dari informasi yang masih perlu dikonfirmasi.';
       apply.click();
     };
     apply.onclick = () => {
-      try { editor.save(); } catch { toast('Wajah bot belum dapat disimpan.'); }
-      current = { team:[...team], attachment:preview.value.trim() };
-      if (prompt) input.value = prompt;
-      show();
-      redraw();
+      attachment = preview.value.trim();
+      reviewButton.textContent = label;
+      summary.hidden = false;
+      if (prompt) {
+        input.value = suggested = prompt;
+        input.dispatchEvent(new Event('input'));
+      }
       dialog.close();
       input.focus();
     };
     update();
     dialog.showModal();
     if (picker) {
+      const initialVersion = version;
       try {
         const sessions = (await fetchNurseBpjsSessions()).filter(s => s.perawat_id === uid);
         if (!dialog.open || (await currentUser())?.id !== uid) return;
@@ -132,13 +133,13 @@ export function chatExtras({ el, uid, medical, input, active, providers, redraw 
         if (!sessions.length) picker.options[0].text = 'Belum ada sesi';
         picker.onchange = () => {
           const session = sessions.find(s=>s.id===picker.value);
-          if (session) load(()=>nurseText(session, selected?.id === session.id ? selected.data : null));
+          if (session) load(()=>nurseText(session, selected?.id === session.id ? selected.data : null), 'Dokumentasi perawat');
           else { preview.value = ''; update(); }
         };
-        if (sessionId && sessions.some(s=>s.id===sessionId)) { picker.value = sessionId; picker.onchange(); }
+        if (initialVersion === version && sessionId && sessions.some(s=>s.id===sessionId)) { picker.value = sessionId; picker.onchange(); }
       } catch { status.textContent = 'Dokumentasi belum bisa dimuat.'; }
     }
   }
-  open.onclick = summary.onclick = () => edit();
-  return { edit, reset, get:()=>current };
+  open.onclick = reviewButton.onclick = () => edit();
+  return { edit, reset, get:()=>attachment };
 }
