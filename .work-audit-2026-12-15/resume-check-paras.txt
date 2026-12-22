@@ -1,0 +1,455 @@
+0 [Title] br=0 sec=False before=None keep=False PROYEK AKHIR
+1 [normal] br=0 sec=False before=None keep=None 
+2 [normal] br=0 sec=False before=None keep=None 
+3 [normal] br=0 sec=False before=None keep=None PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN SEBAGAI PENDUKUNG VERIFIKASI DIAGNOSIS PASIEN MENGGUNAKAN SPEECH-TO-TEXT DAN LARGE LANGUAGE MODEL
+4 [normal] br=0 sec=False before=None keep=None Khoirul Yardan Mauluddin Zhorif
+5 [normal] br=0 sec=False before=None keep=None NRP. 3124521022
+6 [normal] br=0 sec=False before=None keep=None 
+7 [normal] br=0 sec=False before=None keep=None 
+8 [normal] br=0 sec=False before=None keep=None 
+9 [normal] br=0 sec=False before=None keep=None 
+10 [normal] br=0 sec=False before=None keep=None DOSEN PEMBIMBING 
+11 [normal] br=0 sec=False before=None keep=None 
+12 [normal] br=0 sec=False before=None keep=None Amma Liesvarastranta Haz, S.Tr.T., M.T.
+13 [normal] br=0 sec=False before=None keep=None NIP. 199804102025061011
+14 [normal] br=0 sec=False before=None keep=None 
+15 [normal] br=0 sec=False before=None keep=None Sritrusta Sukaridhoto, S.T., Ph.D.
+16 [normal] br=0 sec=False before=None keep=None NIP. 197903062002121002
+17 [normal] br=0 sec=False before=None keep=None 
+18 [normal] br=0 sec=False before=None keep=None 
+19 [normal] br=0 sec=False before=None keep=None 
+20 [normal] br=0 sec=False before=None keep=None 
+21 [normal] br=0 sec=False before=None keep=None 
+22 [normal] br=0 sec=False before=None keep=None PROGRAM DIPLOMA TIGA
+23 [normal] br=0 sec=False before=None keep=None TEKNIK INFORMATIKA PSDKU LAMONGAN
+24 [normal] br=0 sec=False before=None keep=None DEPARTEMEN TEKNIK INFORMATIKA DAN KOMPUTER
+25 [normal] br=0 sec=False before=None keep=None 
+26 [normal] br=0 sec=False before=None keep=None POLITEKNIK ELEKTRONIKA NEGERI SURABAYA
+27 [normal] br=0 sec=False before=None keep=None 2026
+28 [normal] br=0 sec=False before=None keep=None 
+29 [normal] br=0 sec=False before=None keep=None 
+30 [normal] br=0 sec=False before=None keep=None 
+31 [normal] br=0 sec=False before=True keep=None PROYEK AKHIR
+32 [normal] br=0 sec=False before=None keep=None 
+33 [normal] br=0 sec=False before=None keep=None 
+34 [normal] br=0 sec=False before=None keep=None 
+35 [normal] br=0 sec=False before=None keep=None 
+36 [normal] br=0 sec=False before=None keep=None PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN SEBAGAI PENDUKUNG VERIFIKASI DIAGNOSIS PASIEN MENGGUNAKAN SPEECH-TO-TEXT DAN LARGE LANGUAGE MODEL
+37 [normal] br=0 sec=False before=None keep=None 
+38 [normal] br=0 sec=False before=None keep=None 
+39 [normal] br=0 sec=False before=None keep=None 
+40 [normal] br=0 sec=False before=None keep=None Khoirul Yardan Mauluddin Zhorif
+41 [normal] br=0 sec=False before=None keep=None NRP. 3124521022
+42 [normal] br=0 sec=False before=None keep=None 
+43 [normal] br=0 sec=False before=None keep=None 
+44 [normal] br=0 sec=False before=None keep=None DOSEN PEMBIMBING
+45 [normal] br=0 sec=False before=None keep=None Amma Liesvarastranta Haz, S.Tr.T., M.T.
+46 [normal] br=0 sec=False before=None keep=None NIP. 199804102025061011
+47 [normal] br=0 sec=False before=None keep=None 
+48 [normal] br=0 sec=False before=None keep=None Sritrusta Sukaridhoto, S.T., Ph.D.
+49 [normal] br=0 sec=False before=None keep=None NIP. 197903062002121002
+50 [normal] br=0 sec=False before=None keep=None 
+51 [normal] br=0 sec=False before=None keep=None 
+52 [normal] br=0 sec=False before=None keep=None 
+53 [normal] br=0 sec=False before=None keep=None 
+54 [normal] br=0 sec=False before=None keep=None 
+55 [normal] br=0 sec=False before=None keep=None 
+56 [normal] br=0 sec=False before=None keep=None PROGRAM DIPLOMA TIGA 
+57 [normal] br=0 sec=False before=None keep=None TEKNIK INFORMATIKA PSDKU LAMONGAN
+58 [normal] br=0 sec=False before=None keep=None DEPARTEMEN TEKNIK INFORMATIKA DAN KOMPUTER
+59 [normal] br=0 sec=False before=None keep=None POLITEKNIK ELEKTRONIKA NEGERI SURABAYA 2026
+60 [normal] br=0 sec=False before=None keep=None 
+61 [normal] br=0 sec=False before=None keep=None 
+62 [normal] br=0 sec=True before=None keep=None 
+63 [normal] br=0 sec=False before=None keep=None 
+64 [normal] br=0 sec=False before=True keep=None HALAMAN PENGESAHAN
+65 [normal] br=0 sec=False before=None keep=None 
+66 [normal] br=0 sec=False before=None keep=None PENGEMBANGAN APLIKASI MOBILE UNTUK OTOMATISASI DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN SEBAGAI PENDUKUNG VERIFIKASI DIAGNOSIS PASIEN MENGGUNAKAN SPEECH-TO-TEXT DAN LARGE LANGUAGE MODEL
+67 [normal] br=0 sec=False before=None keep=None 
+68 [normal] br=0 sec=False before=None keep=None Oleh:
+69 [normal] br=0 sec=False before=None keep=None Khoirul Yardan Mauluddin Zhorif
+70 [normal] br=0 sec=False before=None keep=None NRP. 3124521022
+71 [normal] br=0 sec=False before=None keep=None 
+72 [normal] br=0 sec=False before=None keep=None Proyek Akhir ini digunakan sebagai salah satu syarat untuk 
+73 [normal] br=0 sec=False before=None keep=None menyelesaikan Program Diploma Tiga Teknik Informatika 
+74 [normal] br=0 sec=False before=None keep=None di Politeknik Elektronika Negeri Surabaya
+75 [normal] br=0 sec=False before=None keep=None 2026
+76 [normal] br=0 sec=False before=None keep=None 
+77 [normal] br=0 sec=False before=None keep=None Disetujui oleh:
+78 [normal] br=0 sec=False before=None keep=None 
+79 [normal] br=0 sec=False before=None keep=None Pembimbing 1	: Amma Liesvarastranta Haz, S.Tr.T., M.T.	  (     )
+80 [normal] br=0 sec=False before=None keep=None 			  NIP. 199804102025061011
+81 [normal] br=0 sec=False before=None keep=None Pembimbing 2	: Sritrusta Sukaridhoto, S.T., Ph.D.	            (      )
+82 [normal] br=0 sec=False before=None keep=None 			  NIP. 197903062002121002
+83 [normal] br=0 sec=False before=None keep=None Penguji 1		: Nama Lengkap dan Gelar	                      (      )
+84 [normal] br=0 sec=False before=None keep=None 			  NIP.
+85 [normal] br=0 sec=False before=None keep=None Penguji 2		: Nama Lengkap dan Gelar	                      (      )
+86 [normal] br=0 sec=False before=None keep=None 			  NIP.
+87 [normal] br=0 sec=False before=None keep=None 
+88 [normal] br=0 sec=False before=None keep=None Mengetahui,
+89 [normal] br=0 sec=False before=None keep=None Ketua Program Studi Diploma Tiga Teknik Informatika PSDKU Lamongan
+90 [normal] br=0 sec=False before=None keep=None Politeknik Elektronika Negeri Surabaya
+91 [normal] br=0 sec=False before=None keep=None 
+92 [normal] br=0 sec=False before=None keep=None Mohammad Robihul Mufid, S.ST., M.Tr.Kom.
+93 [normal] br=0 sec=True before=None keep=None NIP. 199408222020121002
+94 [Heading 1] br=0 sec=False before=None keep=None PERNYATAAN ORISINALITAS
+95 [normal] br=0 sec=False before=None keep=None 
+96 [normal] br=0 sec=False before=None keep=None Dengan ini saya menyatakan bahwa bagian atau keseluruhan proyek akhir ini:
+97 [normal] br=0 sec=False before=None keep=None Adalah hasil karya sendiri dan tidak mengandung unsur plagiat dari pihak lain,
+98 [normal] br=0 sec=False before=None keep=None Tidak pernah diajukan untuk mendapatkan gelar akademis pada suatu Perguruan Tinggi,
+99 [normal] br=0 sec=False before=None keep=None Tidak pernah dipublikasikan atau ditulis oleh pihak lain
+100 [normal] br=0 sec=False before=None keep=None Mencantumkan rujukan dan kutipan dengan jujur dan benar terhadap sumber referensi lain yang menunjang pembahasan pada proyek akhir ini.
+101 [normal] br=0 sec=False before=None keep=None Apabila ditemukan bukti bahwa pernyataan saya di atas tidak benar, maka saya bersedia menerima sanksi sesuai dengan ketentuan yang berlaku di Politeknik Elektronika Negeri Surabaya.
+102 [normal] br=0 sec=False before=None keep=None 
+103 [normal] br=0 sec=False before=None keep=None 
+104 [normal] br=0 sec=False before=None keep=None Surabaya,[tanggal penandatanganan]
+105 [normal] br=0 sec=False before=None keep=None 
+106 [normal] br=0 sec=False before=None keep=None 
+107 [normal] br=0 sec=False before=None keep=None 
+108 [normal] br=0 sec=False before=None keep=None Khoirul Yardan Mauluddin Zhorif\nNRP. 3124521022
+109 [Heading 1] br=1 sec=False before=None keep=None PERNYATAAN PENGALIHAN HAK CIPTA
+110 [normal] br=0 sec=False before=None keep=None 
+111 [normal] br=0 sec=False before=None keep=None Dengan ini, saya yang bertanda tangan di bawah ini:
+112 [normal] br=0 sec=False before=None keep=None Nama			: Khoirul Yardan Mauluddin Zhorif
+113 [normal] br=0 sec=False before=None keep=None NRP			: 3124521022
+114 [normal] br=0 sec=False before=None keep=None Judul Proyek Akhir	: “Pengembangan Aplikasi Mobile untuk Otomatisasi     Dokumentasi Percakapan Perawat-Pasien sebagai Pendukung Verifikasi Diagnosis Pasien Menggunakan Speech-to-Text dan Large Language Model”
+115 [normal] br=0 sec=False before=None keep=None Tanggal		: Surabaya, [tanggal penandatanganan]
+116 [normal] br=0 sec=False before=None keep=None 
+117 [normal] br=0 sec=False before=None keep=None menyatakan bahwa saya selaku penulis (dan/atau mewakili seluruh penulis) secara sadar dan sukarela mengalihkan hak cipta (copyright) atas proyek akhir tersebut kepada Politeknik Elektronika Negeri Surabaya.
+118 [normal] br=0 sec=False before=None keep=None Demikian pernyataan ini saya buat dengan sebenar-benarnya dan tanpa paksaan dari pihak mana pun.
+119 [normal] br=0 sec=False before=None keep=None 
+120 [normal] br=0 sec=False before=None keep=None Hormat saya,
+121 [normal] br=0 sec=False before=None keep=None 
+122 [normal] br=0 sec=False before=None keep=None [Meterai]
+123 [normal] br=0 sec=False before=None keep=None 
+124 [normal] br=0 sec=False before=None keep=None [Nama dan tanda tangan]
+125 [normal] br=0 sec=False before=None keep=None 
+126 [normal] br=1 sec=False before=None keep=None 
+127 [Heading 1] br=0 sec=False before=None keep=None ABSTRAK
+128 [normal] br=0 sec=False before=None keep=None Catatan pengkajian berisi data dari percakapan perawat dan pasien yang perlu ditulis secara tepat. Pencatatan manual dapat menyita waktu, sedangkan transkripsi otomatis masih dapat salah mengenali kata, angka, dan negasi. Proyek akhir ini mengembangkan NAWALA, aplikasi Android untuk membantu pembuatan draf catatan percakapan berbahasa Indonesia sebagai bahan telaah dokter. Sistem memadukan Speech-to-Text (STT), pemisahan pembicara, dan Large Language Model (LLM). Audio diproses setelah rekaman usai. Transkrip asli tetap tersedia agar perawat dapat menelusuri sumber, memeriksa label pembicara, serta menyunting draf sebelum dibagikan. Draf memuat ringkasan, keluhan utama, durasi gejala, riwayat kesehatan, dan hasil anamnesis. Sistem tidak menetapkan diagnosis atau memberi saran obat. Uji awal membandingkan STT tanpa koreksi dengan lima metode koreksi, yaitu aturan pola, pencocokan persis, koreksi ejaan kontekstual sederhana, pencocokan fuzzy, dan LLM. Semua metode memakai transkrip masukan serta acuan yang sama. Data uji terdiri atas 20 unit audio, yaitu delapan rekaman manusia dan dua belas audio sintetis dari text-to-speech (TTS). Kondisi derau pada TTS merupakan simulasi, bukan pengukuran bunyi ruang pelayanan. Mutu transkrip dinilai dengan Word Error Rate (WER), sedangkan waktu koreksi dicatat terpisah. Setiap unit diuji dengan tiga panggilan LLM sebagai uji ulang. Rata-rata WER gabungan turun dari 7,75% menjadi 6,04% setelah koreksi LLM. Pada rekaman manusia, WER turun dari 12,43% menjadi 11,76%; pada TTS, nilainya turun dari 4,62% menjadi 2,23%. Empat rekaman manusia membaik, satu tetap, dan tiga memburuk. Praproses hanya menurunkan WER gabungan menjadi 7,56%. Hasil menunjukkan potensi koreksi LLM, tetapi perbaikan tidak merata pada rekaman manusia. Enam transkrip acuan masih berupa draf sehingga hasil bersifat eksploratif. Evaluasi lanjutan perlu menilai kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian catatan oleh perawat. Penurunan WER belum membuktikan manfaat klinis atau mutu seluruh catatan akhir. Temuan ini menjadi dasar tahap lanjutan, dengan fokus pada fakta yang tepat serta kendali perawat atas catatan yang akan dibagikan kepada dokter.
+129 [normal] br=0 sec=False before=None keep=None Kata kunci: dokumentasi keperawatan, STT, LLM, WER.
+130 [Heading 1] br=0 sec=False before=True keep=None ABSTRACT
+131 [normal] br=0 sec=False before=None keep=None Nursing assessment records must accurately reflect information obtained from nurse-patient conversations. Manual documentation can take time, while automatic transcripts may misrecognize words, numbers, and negation. This project develops NAWALA, an Android application that assists documentation of Indonesian nurse-patient conversations for subsequent physician review. The system combines speech-to-text (STT), speaker diarization, and a large language model (LLM). Audio is processed after recording ends. Original transcripts remain available so that nurses can trace information, check speaker roles, and edit drafts before sharing them. Drafts contain a summary, chief complaint, symptom duration, health history, and assessment findings. The system does not establish diagnoses or recommend medication. The initial experiment compares uncorrected STT output with five correction methods: regular expressions, exact matching, simplified contextual spelling correction, fuzzy matching, and an LLM. All methods use the same input transcripts and reference texts. The dataset contains 20 audio units: eight human recordings and twelve synthetic samples generated through text-to-speech (TTS). Noise conditions in the TTS samples are simulated and do not represent measurements of sound levels in a clinical room. Transcript accuracy is assessed using word error rate (WER), while correction time is recorded separately. Three LLM calls are performed for each audio unit as technical repetitions. After LLM correction, combined mean WER decreases from 7.75% to 6.04%. Mean WER decreases from 12.43% to 11.76% for human recordings and from 4.62% to 2.23% for synthetic samples. Four human recordings improve, one remains unchanged, and three deteriorate. Preprocessing reduces combined WER only to 7.56%. These results suggest potential benefits of LLM correction, with uneven improvements in human recordings. Six reference transcripts remain drafts, so the findings are exploratory. Further evaluation must assess completeness, content agreement, factual consistency, and the time nurses need to finish records. Lower WER alone does not establish clinical benefit or overall documentation quality.
+132 [normal] br=0 sec=False before=None keep=None Keywords: nursing documentation, STT, LLM, WER.
+133 [Heading 1] br=0 sec=False before=True keep=None KATA PENGANTAR
+134 [normal] br=0 sec=False before=None keep=None 
+135 [normal] br=0 sec=False before=None keep=None Puji syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa sehingga proyek akhir berjudul “Pengembangan Aplikasi Mobile untuk Otomatisasi Dokumentasi Percakapan Perawat-Pasien sebagai Pendukung Verifikasi Diagnosis Pasien Menggunakan Speech-to-Text dan Large Language Model” dapat diselesaikan. Proyek akhir ini disusun sebagai salah satu syarat untuk menyelesaikan Program Diploma Tiga Teknik Informatika di Politeknik Elektronika Negeri Surabaya.
+136 [normal] br=0 sec=False before=None keep=None Dalam penyusunan proyek akhir ini, penulis menerima bimbingan dan dukungan dari berbagai pihak. Untuk itu, penulis menyampaikan terima kasih kepada: Amma Liesvarastranta Haz, S.Tr.T., M.T., selaku Dosen Pembimbing 1, atas arahan dan masukan selama penyusunan proyek akhir; Sritrusta Sukaridhoto, S.T., Ph.D., selaku Dosen Pembimbing 2, atas bimbingan dan diskusi mengenai arah penelitian; Ketua Program Studi beserta seluruh dosen dan staf Politeknik Elektronika Negeri Surabaya yang telah memberikan ilmu dan fasilitas selama perkuliahan; Para tenaga kesehatan yang telah memberikan masukan awal mengenai alur dokumentasi pengkajian; Orang tua penulis atas doa, dukungan, dan semangat yang tidak pernah putus; dan Rekan Bagus Insan Pradana dan Maulana Chandra Irawan atas bantuan, diskusi, dan kerja sama selama pengerjaan proyek akhir ini. Penulis menyadari bahwa naskah ini masih memiliki kekurangan. Oleh karena itu, kritik dan saran yang membangun sangat penulis harapkan. Semoga proyek akhir ini bermanfaat bagi pengembangan aplikasi pendukung dokumentasi keperawatan pada lingkungan pelayanan kesehatan.
+137 [normal] br=0 sec=False before=None keep=None 
+138 [normal] br=0 sec=True before=None keep=None 	
+139 [Heading 1] br=0 sec=False before=None keep=None DAFTAR ISI
+140 [normal] br=0 sec=False before=None keep=None 
+141 [normal] br=0 sec=False before=None keep=None HALAMAN JUDUL
+142 [normal] br=0 sec=False before=None keep=None HALAMAN PENGESAHAN
+143 [normal] br=0 sec=False before=None keep=None 
+144 [normal] br=0 sec=False before=None keep=None 
+145 [normal] br=0 sec=True before=None keep=None 
+146 [Heading 1] br=0 sec=False before=None keep=None DAFTAR GAMBAR\n
+147 [normal] br=0 sec=False before=None keep=None 
+148 [normal] br=0 sec=False before=None keep=False 
+149 [normal] br=0 sec=False before=None keep=False 
+150 [Heading 1] br=0 sec=False before=True keep=None DAFTAR TABEL\n
+151 [normal] br=0 sec=False before=None keep=None 
+152 [normal] br=0 sec=False before=None keep=None 
+153 [normal] br=0 sec=True before=None keep=False 
+154 [Heading 1] br=0 sec=False before=None keep=True \nPENDAHULUAN
+155 [normal] br=0 sec=False before=False keep=False 
+156 [Heading 2] br=0 sec=True before=None keep=True LATAR BELAKANG
+157 [normal] br=0 sec=False before=None keep=None Dokumentasi pengkajian merekam keluhan, durasi gejala, riwayat kesehatan, dan respons pasien dari percakapan perawat-pasien. Pencatatannya harus menjaga identitas penulis, keutuhan informasi, dan kerahasiaan rekam medis [11]. Perawat bekerja sesuai kompetensinya [9], [12], sedangkan dokter menelaah informasi klinis. Telaah dalam asuhan terintegrasi [4] berbeda dari verifikasi klaim yang melibatkan dokter, koder, dan verifikator [10].
+158 [normal] br=0 sec=False before=None keep=None Pencatatan juga membutuhkan waktu. Jacques et al. menunjukkan beban pengisian dokumentasi pada perawat [8]. Tinjauan Sasseville et al. [23] dan penelitian Lukac et al. [16] memperlihatkan bahwa manfaat aplikasi penyusun catatan berbantuan AI berbeda menurut sistem dan lingkungan pelayanan. Karena itu, manfaatnya pada percakapan keperawatan berbahasa Indonesia perlu dinilai secara khusus.
+159 [normal] br=0 sec=False before=None keep=None Speech-to-Text (STT) menyediakan transkrip, tetapi kesalahan kata, angka, atau negasi dapat mengubah makna klinis [5]. Pemisahan pembicara dan identifikasi peran juga diperlukan agar pertanyaan perawat tidak dianggap sebagai keluhan pasien [27]. Large Language Model (LLM) dapat membantu koreksi berdasarkan konteks [19], [15], tetapi hasilnya tetap memerlukan pemeriksaan terhadap sumber [3].
+160 [normal] br=0 sec=False before=None keep=None Penelitian transkripsi dan ringkasan berbahasa Indonesia [14] memberi landasan pengembangan. Pada proyek ini, kebutuhan yang ditangani adalah penyusunan draf pengkajian yang dapat ditelusuri ke percakapan sumber serta penilaian manfaat tambahan LLM. Kontribusinya terletak pada penerapan alur dokumentasi perawat-pasien dan evaluasi komponen pemrosesannya, bukan pada model diagnosis otomatis.
+161 [normal] br=0 sec=False before=None keep=None NAWALA menghubungkan perekaman Android, transkripsi AssemblyAI, penyusunan draf dengan LLM, dan pemeriksaan perawat. Transkrip asli tetap tersedia sebelum dokumentasi dibagikan kepada dokter. Rumah Sakit Ahmad Yani Surabaya menjadi konteks studi kasus; data uji saat ini berupa percakapan simulasi. Pengambilan data pelayanan nyata memerlukan izin institusi, penilaian etik, dan penyesuaian alur kerja.
+162 [normal] br=0 sec=False before=None keep=None Rancangan evaluasi membandingkan STT saja dengan STT + LLM pada masukan dan format dokumentasi yang sama. WER menilai kesalahan kata, sedangkan kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian menilai dokumentasi akhir. Hasil yang tersedia baru mencakup eksperimen koreksi transkrip. Pemisahan ini diperlukan agar penurunan WER tidak ditafsirkan sebagai bukti manfaat klinis.
+163 [normal] br=0 sec=False before=False keep=False 
+164 [Heading 2] br=0 sec=False before=None keep=True PERMASALAHAN
+165 [normal] br=0 sec=False before=None keep=False Rumusan masalah menghubungkan kebutuhan aplikasi dengan rancangan evaluasi berikut.
+166 [normal] br=0 sec=False before=None keep=False 1. Bagaimana mengintegrasikan perekaman dan penanganan kegagalan pemrosesan audio?
+167 [normal] br=0 sec=False before=None keep=False 2. Bagaimana menghasilkan transkrip dengan label perawat dan pasien yang dapat diperiksa?
+168 [normal] br=0 sec=False before=None keep=False 3. Bagaimana menyusun draf pengkajian dari transkrip tanpa menambah atau mengubah fakta sumber?
+169 [normal] br=0 sec=False before=None keep=False 4. Bagaimana menyediakan penyuntingan dan pembagian dokumentasi dengan akses data terbatas?
+170 [normal] br=0 sec=False before=None keep=False 5. Bagaimana perbedaan mutu dokumentasi dan waktu penyelesaian pada alur STT saja dan STT + LLM?
+171 [normal] br=0 sec=False before=False keep=False 
+172 [Heading 2] br=0 sec=False before=None keep=True BATASAN MASALAH
+173 [normal] br=0 sec=False before=None keep=False Agar pembahasan tetap terfokus pada rumusan masalah tersebut, ruang lingkup proyek akhir ini dibatasi sebagai berikut.
+174 [normal] br=0 sec=False before=None keep=False 1. Aplikasi Android merekam percakapan perawat-pasien dan memproses audio setelah perekaman selesai. TTS digunakan untuk simulasi pengujian.
+175 [normal] br=0 sec=False before=None keep=False 2. Percakapan utama menggunakan bahasa Indonesia antara satu perawat dan satu pasien. Label pembicara ditentukan dari konteks sesi, bukan biometrik suara.
+176 [normal] br=0 sec=False before=None keep=False 3. LLM membantu koreksi transkrip dan penyusunan lima bagian draf pengkajian. Metode pembanding adalah regex, exact matching, CSC sederhana, dan fuzzy matching. Diagnosis serta saran obat tidak menjadi keluaran AI.
+177 [normal] br=0 sec=False before=None keep=False 4. Perawat memeriksa dan membagikan dokumentasi kepada dokter di luar aplikasi. Integrasi rekam medis resmi, autentikasi CPPT, dan fitur komunikasi umum tidak termasuk evaluasi inti.
+178 [normal] br=0 sec=False before=None keep=False 5. Pengujian awal memakai 20 unit audio: delapan rekaman manusia dan dua belas TTS. Hasil kedua sumber dipisahkan. Label D35/D50/D60 menunjukkan kondisi simulasi derau, bukan pengukuran ruang pelayanan.
+179 [normal] br=0 sec=False before=False keep=False 
+180 [Heading 2] br=0 sec=False before=None keep=True TUJUAN
+181 [normal] br=0 sec=False before=None keep=False Penelitian bertujuan mengembangkan draf dokumentasi yang dapat ditelusuri ke transkrip asli serta menilai manfaat tambahan LLM. Ketepatan kata dan mutu dokumentasi dinilai terpisah karena WER tidak mewakili seluruh perubahan makna [5].
+182 [normal] br=0 sec=False before=None keep=False Tujuan khusus mengikuti urutan rumusan masalah.
+183 [normal] br=0 sec=False before=None keep=False 1. Mengintegrasikan perekaman, penyimpanan hasil, dan penanganan kegagalan pemrosesan.
+184 [normal] br=0 sec=False before=None keep=False 2. Mengintegrasikan STT dan pemeriksaan label perawat-pasien serta menilai kesalahannya.
+185 [normal] br=0 sec=False before=None keep=False 3. Mengembangkan penyusunan draf pengkajian yang mempertahankan fakta sumber, dengan koreksi transkrip sebagai komponen pendukung.
+186 [normal] br=0 sec=False before=None keep=False 4. Menyediakan penyuntingan dan pembagian dokumentasi oleh perawat pemilik sesi.
+187 [normal] br=0 sec=False before=None keep=False 5. Membandingkan mutu dokumentasi dan waktu penyelesaian pada alur STT saja dan STT + LLM.
+188 [Heading 2] br=0 sec=False before=None keep=True MANFAAT
+189 [normal] br=0 sec=False before=None keep=False Manfaat yang diharapkan dari penelitian ini adalah sebagai berikut.
+190 [normal] br=0 sec=False before=None keep=False 1. Membantu perawat melanjutkan dokumentasi dari sumber audio atau transkrip yang masih tersedia.
+191 [normal] br=0 sec=False before=None keep=False 2. Memudahkan pemeriksaan atribusi informasi kepada perawat atau pasien.
+192 [normal] br=0 sec=False before=None keep=False 3. Membantu penyusunan catatan pengkajian yang terstruktur dan dapat ditelusuri.
+193 [normal] br=0 sec=False before=None keep=False 4. Memudahkan penyampaian catatan yang telah diperiksa kepada dokter.
+194 [normal] br=0 sec=False before=None keep=False 5. Menyediakan dasar penilaian manfaat tambahan LLM terhadap mutu dan waktu penyelesaian dokumentasi.
+195 [normal] br=0 sec=False before=False keep=False 
+196 [Heading 2] br=0 sec=False before=None keep=True SISTEMATIKA PENULISAN
+197 [normal] br=0 sec=False before=None keep=False Pembahasan disusun dalam lima bab berikut.
+198 [normal] br=0 sec=False before=None keep=False 
+199 [normal] br=0 sec=False before=None keep=False Pembahasan selanjutnya diawali dengan kajian pustaka pada Bab 2 sebagai landasan rancangan sistem.
+200 [Heading 1] br=0 sec=False before=None keep=True \nKAJIAN PUSTAKA
+201 [normal] br=0 sec=False before=None keep=False Bab ini membahas dokumentasi pengkajian, pengenalan suara, identifikasi pembicara, LLM, dan metrik evaluasi sebagai landasan perancangan sistem.
+202 [normal] br=0 sec=False before=False keep=False 
+203 [Heading 2] br=0 sec=False before=None keep=True DESKRIPSI PERMASALAHAN
+204 [normal] br=0 sec=False before=None keep=False Permasalahan prototipe dikelompokkan sesuai rumusan masalah pada Bab 1.
+205 [normal] br=0 sec=False before=None keep=False 1. Kegagalan transkripsi atau penyimpanan dapat menghambat dokumentasi. Audio penelitian perlu diarsipkan terpisah karena prototipe menghapus audio lokal setelah STT berhasil.
+206 [normal] br=0 sec=False before=None keep=False 2. Label pembicara belum selalu menunjukkan peran yang benar. Kesalahan kata, angka, dan penyangkalan juga memerlukan pemeriksaan karena WER tidak sepenuhnya mewakili risiko klinis [5].
+207 [normal] br=0 sec=False before=None keep=False 3. Penyusunan draf harus menjaga fakta, negasi, dan ketidakpastian. Koreksi transkrip merupakan tahap pendukung yang dibandingkan dengan metode sederhana [19].
+208 [normal] br=0 sec=False before=None keep=False 4. Perawat perlu menyunting draf sebelum berbagi. Pembukaan menu berbagi tidak membuktikan bahwa dokter telah menerima atau memverifikasi catatan.
+209 [normal] br=0 sec=False before=None keep=False 5. Kecepatan model tidak sama dengan penghematan waktu kerja perawat. Evaluasi dokumentasi memerlukan tugas, masukan, dan format akhir yang setara.
+210 [normal] br=0 sec=False before=False keep=False 
+211 [Heading 2] br=0 sec=False before=None keep=True TEORI PENUNJANG
+212 [normal] br=0 sec=False before=None keep=False Teori penunjang meliputi dokumentasi pengkajian, ICD-10, STT, identifikasi peran pembicara, LLM, metode koreksi, dan metrik evaluasi.
+213 [Heading 3] br=0 sec=False before=None keep=True 2.2.1 Dokumentasi Pengkajian, ICD-10, dan Batas Klaim
+214 [normal] br=0 sec=False before=None keep=False Dokumentasi keperawatan mencatat pengkajian dan asuhan sesuai lingkup profesi. Identitas serta tanggung jawab penulis tetap dipertahankan dalam pencatatan terintegrasi [11].
+215 [normal] br=0 sec=False before=None keep=False Perawat memeriksa catatannya, sedangkan dokter menelaah informasi klinis. Telaah DPJP pada rawat inap mengacu pada elemen PAP 1.2 dan SOP rumah sakit [4]. Diagnosis keperawatan dan diagnosis medis memiliki lingkup penilaian berbeda [9].
+216 [normal] br=0 sec=False before=None keep=False Prototipe mendukung pemeriksaan draf oleh perawat dan penyiapan informasi untuk dokter. Verifikasi klaim pembiayaan berada di luar cakupannya.
+217 [normal] br=0 sec=False before=None keep=False ICD-10 merupakan klasifikasi penyakit dan masalah kesehatan. Dalam pedoman INA-CBG, diagnosis dikodekan dengan ICD-10 versi 2010. Dokter menetapkan dan mencatat diagnosis; koder menerjemahkannya menjadi kode berdasarkan rekam medis serta meminta klarifikasi bila diperlukan [10, lampiran Bab I bagian C]. NAWALA menyiapkan catatan pengkajian untuk ditelaah dokter. Aplikasi tidak menyimpulkan kode ICD-10 dari keluhan pasien dan tidak melakukan verifikasi klaim [13].
+218 [Heading 3] br=0 sec=False before=None keep=True 2.2.2 Speech-to-Text
+219 [normal] br=0 sec=False before=None keep=False STT mengubah audio menjadi teks. Pada NAWALA, berkas rekaman dikirim ke AssemblyAI setelah perekaman selesai [1].
+220 [normal] br=0 sec=False before=None keep=False Whisper menjadi contoh STT multibahasa [21], sedangkan implementasi menggunakan AssemblyAI dengan bahasa Indonesia dan perkiraan dua pembicara [1]. Identitas model mengikuti konfigurasi pengujian.
+221 [normal] br=0 sec=False before=None keep=False Ketepatan STT dipengaruhi bahasa dan kondisi akustik. Hasil studi berbahasa Inggris [24] tidak langsung mewakili percakapan keperawatan berbahasa Indonesia. WER juga tidak sepenuhnya menggambarkan risiko perubahan makna [5]. Pengurangan derau dapat menurunkan akurasi [2], sementara derau kuat meningkatkan kesalahan pada dialog medis dan bahasa daerah [18], [20].
+222 [Heading 3] br=0 sec=False before=None keep=True 2.2.3 Speaker Diarization dan Identifikasi Peran
+223 [normal] br=0 sec=False before=None keep=False Diarization mengelompokkan audio menurut pembicara; identifikasi peran memetakan kelompok menjadi perawat atau pasien [27]. Perawat memeriksa pemetaan berdasarkan isi dan konteks sesi.
+224 [normal] br=0 sec=False before=None keep=False Pelabelan ulang berbasis LLM menggunakan teks, sehingga evaluasinya dibedakan dari pemisahan pembicara berbasis audio. Label awal, hasil pelabelan ulang, dan koreksi perawat perlu diarsipkan sebagai versi terpisah.
+225 [Heading 3] br=0 sec=False before=None keep=True 2.2.4 Large Language Model untuk Dokumentasi Terstruktur
+226 [normal] br=0 sec=False before=None keep=False LLM mengolah transkrip menjadi ringkasan dan draf terstruktur. Pengawasan manusia tetap diperlukan karena keandalan serta manfaat AI scribe beragam [3], [23].
+227 [normal] br=0 sec=False before=None keep=False Mastra mengelola agen yang menggunakan model LLM [17]. Dalam rancangan ini, tugas agen dibatasi pada ekstraksi dan penyusunan draf dari transkrip; draf kemudian diperiksa perawat.
+228 [Heading 3] br=0 sec=False before=None keep=True 2.2.5 Metode Koreksi Transkrip
+229 [normal] br=0 sec=False before=None keep=None Lima metode koreksi memakai transkrip yang sama. Regex menggunakan aturan pola, exact matching memakai pasangan salah-benar, CSC sederhana mempertimbangkan ejaan dan konteks [25], sedangkan fuzzy matching memakai kemiripan terhadap daftar istilah. Cakupannya bergantung pada aturan dan data pengembangan.
+230 [normal] br=0 sec=False before=None keep=None LLM menggunakan konteks untuk mengoreksi transkrip [19], [15]. Hasil diperiksa agar tidak mengubah fakta, negasi, atau angka. Tiga panggilan per unit menjadi pengulangan teknis. Penilaian dengan model lain hanya melengkapi pemeriksaan manusia [26].
+231 [Heading 3] br=0 sec=False before=None keep=True 2.2.6 Metrik Evaluasi
+232 [normal] br=0 sec=False before=False keep=False Kesalahan transkripsi diukur dengan Word Error Rate (WER), yaitu proporsi substitusi, penghapusan, dan sisipan terhadap jumlah kata acuan. Persamaannya adalah sebagai berikut.
+233 [normal] br=0 sec=False before=False keep=False WER = (S + D + I) / N × 100%  (2.1)
+234 [normal] br=0 sec=False before=False keep=False S, D, dan I adalah jumlah substitusi, penghapusan, serta sisipan; N adalah jumlah kata acuan. WER yang lebih rendah menunjukkan lebih sedikit kesalahan kata. Normalisasi diterapkan sama pada acuan dan keluaran.
+235 [normal] br=0 sec=False before=False keep=False Kelengkapan mengukur proporsi fakta acuan yang tercakup dengan benar, termasuk pembicara, negasi, dan ketidakpastiannya.
+236 [normal] br=0 sec=False before=False keep=False K = (Fbenar) / (Freferensi) × 100%  (2.2)
+237 [normal] br=0 sec=False before=False keep=False Fbenar adalah fakta acuan yang tercakup dengan benar, sedangkan Freferensi adalah seluruh fakta relevan pada audio. Jika tidak ada fakta acuan, nilai tidak dihitung.
+238 [normal] br=0 sec=False before=False keep=False Kesesuaian isi menilai ketepatan fakta, angka, waktu, dan pembicara. Konsistensi faktual mengukur dukungan sumber terhadap pernyataan draf. Pemeriksa mencatat informasi yang bertentangan atau tidak didukung.
+239 [normal] br=0 sec=False before=False keep=False KF = (Cdidukung) / (Ckeluaran) × 100%  (2.3)
+240 [normal] br=0 sec=False before=False keep=False Cdidukung adalah jumlah klaim yang didukung sumber; Ckeluaran adalah seluruh klaim faktual unik dalam draf. Jika tidak ada klaim, KF tidak dihitung. Jumlah klaim tanpa dukungan atau bertentangan tetap dilaporkan agar persentase tidak menutupi kesalahan penting.
+241 [normal] br=0 sec=False before=False keep=False Waktu STT, LLM, dan kerja perawat dicatat terpisah. Waktu kerja dimulai saat transkrip atau draf dibuka hingga dokumentasi siap. Durasi audio dan jumlah kegagalan juga dicatat; tahap yang bersamaan tidak dijumlahkan dua kali.
+242 [normal] br=0 sec=False before=False keep=False Tmesin = Tkeluaran diterima − Tmasukan dikirim  (2.4)
+243 [normal] br=0 sec=False before=False keep=False Ketepatan atribusi menilai label perawat atau pasien pada kata STT yang cocok dengan acuan setelah penyelarasan. Setiap tahap pelabelan dinilai terpisah. Ukuran ini tidak sama dengan kesalahan pemisahan pembicara berbasis durasi audio.
+244 [normal] br=0 sec=False before=False keep=False KA = (Wbenar) / (Wsejajar) × 100%  (2.5)
+245 [normal] br=0 sec=False before=False keep=False Wbenar adalah kata cocok dengan label peran benar; Wsejajar adalah seluruh kata cocok yang dapat diberi label acuan. Substitusi dan sisipan dinilai melalui WER. Jumlah serta proporsi kata yang dapat dinilai dilaporkan; jika tidak ada, KA tidak dihitung. Bagian yang tidak dapat dinilai dicatat alasannya.
+246 [normal] br=0 sec=False before=False keep=False Keberhasilan pemulihan dihitung dari skenario gangguan yang dapat dilanjutkan dengan sumber yang masih tersedia. Kehilangan data dan kegagalan pemulihan tetap dicatat.
+247 [normal] br=0 sec=False before=False keep=False KP = (Nberhasil) / (Nskenario) × 100%  (2.6)
+248 [normal] br=0 sec=False before=False keep=False Nberhasil adalah jumlah skenario gangguan yang berhasil dipulihkan, sedangkan Nskenario adalah seluruh skenario gangguan yang diuji.
+249 [normal] br=0 sec=False before=False keep=False Kesalahan negasi dan angka dilaporkan terpisah karena WER tidak mewakili seluruh risiko perubahan makna [5]. Kestabilan LLM dan waktu koreksi dinilai pada audio yang sama.
+250 [normal] br=0 sec=False before=False keep=False Perhitungan WER menggunakan transkrip acuan dan hasil tiap metode setelah normalisasi yang sama. Identitas 20 unit audio dan status acuannya dicantumkan pada Lampiran A agar hasil dapat ditelusuri.
+251 [normal] br=0 sec=False before=False keep=False Perbandingan dilakukan berpasangan pada unit audio yang sama. Hasil rekaman manusia dan TTS dilaporkan terpisah. Pengulangan LLM merupakan pengulangan teknis; hasil awal tidak digunakan untuk menyimpulkan manfaat klinis.
+252 [Heading 3] br=0 sec=False before=None keep=True 2.2.7	Basis Pengetahuan RAG dan BM25
+253 [normal] br=0 sec=False before=False keep=False RAG mengambil dokumen rujukan sebelum LLM menyusun jawaban [6]. Prototipe memuat pencarian berbasis istilah pada panduan lokal sebagai fitur pendukung. Fitur ini tidak menjadi bagian eksperimen koreksi transkrip.
+254 [normal] br=0 sec=False before=False keep=False 
+255 [Heading 2] br=0 sec=False before=None keep=True PENELITIAN TERKAIT
+256 [normal] br=0 sec=False before=None keep=False Penelitian terkait mencakup dokumentasi berbantuan AI [23], [16], identifikasi peran [27], ketahanan STT [21], [24], [18], dan koreksi transkrip [19], [15], [25]. Studi Khatim et al. [14] memberi konteks penggunaan LLM pada percakapan kesehatan berbahasa Indonesia. Perbedaan tugas dan data menjadi dasar pengujian khusus percakapan perawat-pasien.
+257 [normal] br=1 sec=False before=None keep=None Tabel 2.1 merangkum hubungan pustaka dengan rancangan penelitian ini.
+258 [normal] br=0 sec=False before=None keep=None 
+259 [normal] br=0 sec=False before=None keep=None Tabel 2.1 Posisi penelitian terhadap pustaka terkait
+260 [normal] br=0 sec=False before=None keep=None 
+261 [normal] br=0 sec=True before=False keep=False 
+262 [normal] br=1 sec=False before=None keep=False 
+263 [Heading 1] br=0 sec=False before=None keep=True \nDESAIN SISTEM
+264 [normal] br=0 sec=False before=False keep=False 
+265 [normal] br=0 sec=False before=None keep=False Bab ini menjelaskan arsitektur, alur dokumentasi, antarmuka, penyimpanan data, dan rancangan pengujian NAWALA.
+266 [normal] br=0 sec=False before=False keep=False 
+267 [Heading 2] br=0 sec=False before=None keep=True DESKRIPSI SOLUSI
+268 [normal] br=0 sec=False before=None keep=False Solusi mengintegrasikan perekaman, transkripsi, penyusunan draf, pemeriksaan perawat, dan evaluasi. Diagnosis tetap menjadi kewenangan dokter.
+269 [normal] br=0 sec=False before=None keep=False 1. Android merekam audio lokal untuk dikirim ke STT. Audio penelitian diarsipkan terpisah agar tetap tersedia ketika terjadi kegagalan pemrosesan atau penyimpanan.
+270 [normal] br=0 sec=False before=None keep=False 2. AssemblyAI menghasilkan teks, label pembicara, dan waktu segmen. Perawat memeriksa pemetaan label menjadi perawat atau pasien.
+271 [normal] br=0 sec=False before=None keep=False 3. Transkrip asli menjadi sumber pemeriksaan draf. Mastra dirancang mengelola penyusunan draf dengan LLM; diagnosis dan saran obat tidak dihasilkan oleh model.
+272 [normal] br=0 sec=False before=None keep=False 4. Perawat menyunting dan membagikan catatan dalam bentuk teks atau berkas. Akses sesi dibatasi kepada pemiliknya. Status berbagi tidak menyatakan bahwa dokter telah membaca atau memverifikasi catatan.
+273 [normal] br=0 sec=False before=None keep=False 5. Rancangan evaluasi membandingkan STT saja dengan STT + LLM. Eksperimen koreksi transkrip menilai komponen awal; evaluasi dokumentasi akhir menilai kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian.
+274 [normal] br=0 sec=False before=False keep=False 
+275 [normal] br=1 sec=False before=None keep=None Tabel 3.1 merangkum komponen solusi dan kebutuhan pengujiannya.
+276 [normal] br=0 sec=False before=None keep=None 
+277 [normal] br=0 sec=False before=None keep=None 
+278 [normal] br=0 sec=False before=None keep=None Tabel 3.1 Komponen rancangan dan pengujian
+279 [normal] br=0 sec=False before=False keep=False 
+280 [Heading 2] br=0 sec=False before=None keep=True PERANCANGAN SISTEM
+281 [normal] br=0 sec=False before=None keep=False Perancangan mencakup arsitektur, kebutuhan, alur proses, basis data, antarmuka, dan pengujian.
+282 [Heading 3] br=0 sec=False before=None keep=True Arsitektur Sistem
+283 [normal] br=0 sec=False before=None keep=False Gambar 3.1 menunjukkan hubungan aplikasi Android, layanan STT, pemrosesan LLM, dan Supabase. Perawat memeriksa keluaran sebelum membagikannya kepada dokter.
+284 [normal] br=0 sec=False before=None keep=False Flutter menangani fungsi perangkat, sedangkan WebView menyajikan antarmuka. Pada Anamnesis Terpandu, pertanyaan dibacakan melalui TTS. Telaah dokter dilakukan di luar aplikasi.
+285 [normal] br=0 sec=False before=None keep=True 
+286 [normal] br=0 sec=False before=None keep=False Gambar 3.1 Arsitektur sistem
+287 [normal] br=0 sec=False before=None keep=False Urutan pemrosesan ditunjukkan pada Gambar 3.2. Transkrip asli menjadi sumber pemeriksaan, sedangkan hasil LLM diperlakukan sebagai draf.
+288 [normal] br=0 sec=False before=None keep=True 
+289 [normal] br=0 sec=False before=None keep=False Gambar 3.2 Desain sistem
+290 [Heading 3] br=0 sec=False before=None keep=True Kebutuhan Sistem
+291 [normal] br=1 sec=False before=None keep=False Kebutuhan fungsional meliputi perekaman, transkripsi, penyusunan draf, penyuntingan, dan pembagian catatan. Kebutuhan pendukung meliputi keamanan, keterlacakan, dan penanganan kegagalan (Tabel 3.2).
+292 [normal] br=0 sec=False before=None keep=None 
+293 [normal] br=0 sec=False before=None keep=None Tabel 3.2 Kebutuhan sistem
+294 [normal] br=0 sec=False before=False keep=False 
+295 [Heading 3] br=0 sec=False before=None keep=True Diagram Aktivitas Pemrosesan
+296 [normal] br=0 sec=False before=None keep=False Gambar 3.3 menunjukkan alur dari perekaman sampai pembagian dokumentasi. Jika pemrosesan gagal, perawat menggunakan audio atau transkrip yang masih tersedia.
+297 [normal] br=0 sec=False before=None keep=True 
+298 [normal] br=0 sec=False before=None keep=False Gambar 3.3 Diagram aktivitas pemrosesan
+299 [Heading 3] br=0 sec=False before=None keep=True Rancangan Basis Data
+300 [normal] br=0 sec=False before=None keep=False PostgreSQL pada Supabase menyimpan akun, sesi percakapan, segmen transkrip, dan draf. Seorang perawat dapat memiliki banyak sesi; setiap sesi memuat segmen transkrip dan dokumentasi terkait. Hubungan entitas ditunjukkan pada Gambar 3.4.
+301 [normal] br=0 sec=False before=None keep=True 
+302 [normal] br=0 sec=False before=None keep=False Gambar 3.4 Diagram relasi entitas
+303 [normal] br=0 sec=False before=False keep=False 
+304 [normal] br=1 sec=False before=None keep=False Akses sesi dibatasi berdasarkan identitas perawat melalui row level security. Dokter tujuan dicatat sebagai penerima dokumen, bukan akun dengan akses langsung. Audio dan hasil mentah penelitian diarsipkan terpisah untuk evaluasi.
+305 [normal] br=0 sec=False before=None keep=False 
+306 [Heading 3] br=0 sec=False before=None keep=True Tampilan Prototipe NAWALA
+307 [normal] br=0 sec=False before=None keep=None Tampilan prototipe dari halaman masuk hingga laporan ditunjukkan pada Gambar 3.5–3.9. Seluruh contoh informasi pasien bersifat fiktif.
+308 [normal] br=0 sec=False before=None keep=None 
+309 [normal] br=0 sec=False before=None keep=None Sumber: dokumentasi prototipe NAWALA.
+310 [normal] br=0 sec=False before=None keep=None Gambar 3.10 dan 3.11 menampilkan halaman informasi aplikasi dan panel administrasi.
+311 [normal] br=0 sec=False before=None keep=None 
+312 [normal] br=0 sec=False before=False keep=False 
+313 [Heading 3] br=0 sec=False before=None keep=True Struktur Dokumentasi dan Aturan Pemrosesan
+314 [normal] br=1 sec=False before=None keep=False Draf memuat ringkasan, keluhan utama, durasi gejala, riwayat kesehatan, dan hasil anamnesis (Tabel 3.3). Diagnosis serta kode ICD-10 ditangani pada alur klinis dan pengodean di luar NAWALA, bukan dihasilkan LLM. Contoh laporan pada Gambar 3.9 hanya menunjukkan draf pengkajian.
+315 [normal] br=0 sec=False before=None keep=None 
+316 [normal] br=0 sec=False before=None keep=None Tabel 3.3 Struktur draf pengkajian
+317 [normal] br=0 sec=False before=False keep=False 
+318 [normal] br=0 sec=False before=None keep=False Draf harus mempertahankan fakta dan ketidakpastian. Pertanyaan tentang demam tanpa jawaban tidak boleh menjadi keluhan demam. Riwayat alergi yang belum diketahui tidak boleh diringkas sebagai tidak ada alergi.
+319 [Heading 3] br=0 sec=False before=None keep=True Keamanan dan Privasi Data
+320 [normal] br=0 sec=False before=None keep=False Data kesehatan memerlukan dasar pengolahan yang sah, pembatasan akses, dan pengamanan [22]. Penggunaan layanan STT/LLM eksternal mengikuti ketentuan pemrosesan serta transfer data. Data uji menggunakan skenario fiktif; penggunaan data pelayanan nyata memerlukan izin institusi dan penilaian etik. Penerapan sebagai rekam medis resmi mengikuti ketentuan pencatatan, kerahasiaan, dan integritas rekam medis [11].
+321 [Heading 3] br=0 sec=False before=None keep=True Rancangan Pengujian
+322 [normal] br=0 sec=False before=False keep=False Evaluasi dirancang dalam dua tahap: pengujian komponen transkripsi dan penilaian dokumentasi akhir. Bab 4 melaporkan hasil tahap pertama.
+323 [normal] br=0 sec=False before=False keep=False Pengujian memakai delapan rekaman manusia dan dua belas audio TTS. Identitas unit tercantum pada Lampiran A. Jumlah unit audio tidak disamakan dengan jumlah peserta manusia.
+324 [normal] br=0 sec=False before=False keep=False TTS menggunakan kondisi simulasi D35, D50, dan D60. Rekaman manusia belum memiliki pengukuran tingkat bunyi ruang yang terverifikasi. Estimasi SNR dihitung dari berkas audio dan tidak disamakan dengan dB SPL ruang.
+325 [normal] br=0 sec=False before=False keep=False Arsip pengujian mencatat STT universal-2 dan LLM gemini-3.1-flash-lite. Identitas model mengikuti catatan pemanggilan, dengan dokumentasi layanan sebagai rujukan [7]. Tiga panggilan LLM per unit merupakan pengulangan teknis; hasilnya dirata-rata, bukan dihitung sebagai tambahan unit audio.
+326 [normal] br=0 sec=False before=False keep=False Tahap pertama menilai WER, perubahan per unit, estimasi SNR, dan waktu koreksi. Tahap kedua membandingkan draf dokumentasi dengan masukan serta format akhir yang sama; hasilnya belum tersedia.
+327 [Heading 3] br=0 sec=False before=None keep=True Rancangan Variabel dan Analisis Data
+328 [normal] br=0 sec=False before=None keep=False Pada eksperimen koreksi, variabel bebas adalah metode koreksi; variabel hasil adalah WER, perubahan kata penting, dan waktu proses. Audio, transkrip masukan, acuan, serta aturan penilaian dibuat sama. Evaluasi dokumentasi akhir menggunakan metrik pada Subbab 2.2.6.
+329 [normal] br=1 sec=False before=None keep=False Hubungan masalah, solusi, dan pengujian dirangkum pada Tabel 3.4.
+330 [normal] br=0 sec=False before=None keep=None 
+331 [normal] br=0 sec=False before=None keep=None Tabel 3.4 Pemetaan permasalahan, solusi, tujuan, manfaat, dan pengujian
+332 [normal] br=0 sec=False before=False keep=False 
+333 [Heading 3] br=0 sec=False before=None keep=True 3.2.10	Validitas dan Batas Rancangan
+334 [normal] br=0 sec=False before=False keep=False Interpretasi hasil dibatasi oleh komposisi data, kualitas acuan, dan cakupan pengujian.
+335 [normal] br=0 sec=False before=False keep=False Rekaman manusia dan TTS memiliki karakteristik berbeda. Hasil gabungan tidak digeneralisasi sebagai kinerja pada 20 peserta manusia; label suara sintetis tidak menjadi dasar kesimpulan demografis.
+336 [normal] br=0 sec=False before=False keep=False Enam acuan berstatus draf dan empat belas berasal dari naskah. Seluruh acuan perlu dicocokkan dengan audio sebelum penilaian akhir. CSC yang diuji merupakan pendekatan sederhana.
+337 [normal] br=0 sec=False before=False keep=False Versi model, instruksi, parameter, dan waktu pemanggilan perlu dicatat untuk keterulangan. Pelabelan ulang berbasis teks dievaluasi terpisah dari transkrip dan label awal STT.
+338 [normal] br=0 sec=False before=False keep=False Hasil yang dilaporkan terbatas pada koreksi transkrip. Ketepatan diagnosis, kode ICD-10, kelayakan klaim, dan manfaat klinis tidak dievaluasi. Penerapan pada pelayanan nyata memerlukan evaluasi dan tata kelola institusi.
+339 [normal] br=0 sec=False before=False keep=False Rancangan, metrik, dan prosedur pada bab ini menjadi acuan pelaksanaan pengujian pada Bab 4.
+340 [Heading 1] br=0 sec=False before=True keep=True BAB 4\nEKSPERIMEN DAN ANALISIS
+341 [normal] br=0 sec=False before=None keep=None Bab ini melaporkan eksperimen koreksi transkrip pada 20 unit audio. Hasil rekaman manusia dan TTS disajikan terpisah agar pengaruh komposisi data terlihat. Identitas unit serta status acuan tercantum pada Lampiran A.
+342 [Heading 2] br=0 sec=False before=None keep=True 4.1 PARAMETER EKSPERIMEN
+343 [normal] br=0 sec=False before=None keep=None 
+344 [normal] br=0 sec=False before=None keep=None Tabel 4.1 Parameter eksperimen
+345 [normal] br=0 sec=False before=None keep=None 
+346 [Heading 2] br=0 sec=False before=None keep=True 4.2 KARAKTERISTIK DATA DAN KONDISI AKUSTIK
+347 [normal] br=0 sec=False before=None keep=None Data terdiri atas delapan rekaman manusia dan dua belas TTS. Kondisi derau TTS merupakan simulasi; pengukuran dB SPL pada ruang pelayanan tidak dilakukan dalam pengujian ini.
+348 [normal] br=0 sec=False before=None keep=None Kode unit pada Lampiran A menghubungkan audio, transkrip acuan, dan hasil tiap metode. Kode P menunjukkan audio TTS.
+349 [Heading 2] br=0 sec=False before=None keep=True 4.3 TEMPAT UJI COBA
+350 [normal] br=0 sec=False before=None keep=None Pengujian menggunakan percakapan simulasi dan audio sintetis, bukan data pelayanan pasien di rumah sakit.
+351 [Heading 2] br=0 sec=False before=None keep=True 4.4 WAKTU UJI COBA
+352 [normal] br=0 sec=False before=None keep=None Hasil mengacu pada paket pengujian bertanda 2 Desember 2026. Identitas audio, transkrip acuan, dan keluaran metode dicatat dalam arsip penelitian.
+353 [Heading 2] br=0 sec=False before=None keep=True 4.5 SPESIFIKASI PERALATAN UJI COBA
+354 [normal] br=0 sec=False before=None keep=None 
+355 [normal] br=0 sec=False before=None keep=None Tabel 4.2 Perangkat dan layanan pengujian
+356 [normal] br=0 sec=False before=None keep=None 
+357 [Heading 2] br=1 sec=False before=None keep=False 
+358 [Heading 2] br=0 sec=False before=None keep=True 4.6 HASIL EKSPERIMEN
+359 [Heading 3] br=0 sec=False before=None keep=True 4.6.1 Hasil praproses audio
+360 [normal] br=0 sec=False before=None keep=None Praproses meningkatkan estimasi SNR rata-rata sebesar 7,500 dB, tetapi WER hanya turun 0,1904 poin persentase (Tabel 4.3). Delapan unit membaik, tujuh tetap, dan lima memburuk. Dengan demikian, peningkatan kualitas sinyal belum diikuti perbaikan transkripsi yang konsisten.
+361 [normal] br=0 sec=False before=None keep=None 
+362 [normal] br=0 sec=False before=None keep=None Tabel 4.3 Perbandingan audio asli dan hasil praproses
+363 [normal] br=0 sec=False before=None keep=None 
+364 [Heading 3] br=0 sec=False before=True keep=True 4.6.2 Perbandingan metode koreksi
+365 [normal] br=0 sec=False before=None keep=None Koreksi LLM menurunkan rata-rata WER gabungan dari 7,75% menjadi 6,04% (Tabel 4.4). Perubahan menurut jenis sumber disajikan pada Tabel 4.5 dan Gambar 4.2.
+366 [normal] br=0 sec=False before=None keep=None Rata-rata dihitung per unit audio. Nilai ini dibedakan dari agregasi berbobot jumlah kata dan digunakan secara konsisten dalam perbandingan.
+367 [normal] br=0 sec=False before=None keep=None 
+368 [normal] br=0 sec=False before=None keep=None Tabel 4.4 Kesalahan kata menurut metode koreksi
+369 [normal] br=0 sec=False before=None keep=None 
+370 [normal] br=0 sec=False before=None keep=None LLM menghasilkan WER rata-rata terendah di antara metode yang diuji. Hasil menurut jenis sumber perlu dibaca terpisah karena komposisi data memengaruhi rata-rata gabungan.
+371 [normal] br=0 sec=False before=None keep=None 
+372 [normal] br=0 sec=False before=None keep=None Tabel 4.5 Perubahan hasil LLM menurut jenis sumber
+373 [normal] br=0 sec=False before=None keep=None 
+374 [normal] br=0 sec=False before=None keep=None Pada rekaman manusia, empat unit membaik, satu tetap, dan tiga memburuk. Seluruh dua belas unit TTS membaik. Hasil ini menunjukkan bahwa koreksi LLM tetap memerlukan pemeriksaan terhadap transkrip sumber.
+375 [normal] br=0 sec=False before=None keep=None 
+376 [normal] br=0 sec=False before=None keep=None Tabel 4.6 Perbandingan waktu dan batas interpretasi
+377 [normal] br=0 sec=False before=None keep=None 
+378 [normal] br=0 sec=False before=None keep=None Waktu koreksi adalah waktu komputasi metode, bukan waktu kerja perawat. Penilaian negasi dan angka melengkapi WER, tetapi tidak menggantikan telaah makna klinis.
+379 [normal] br=1 sec=False before=None keep=None 
+380 [normal] br=0 sec=False before=None keep=None 
+381 [normal] br=0 sec=False before=None keep=None 
+382 [normal] br=0 sec=False before=None keep=None Gambar 4.1 WER sebelum dan sesudah praproses
+383 [normal] br=0 sec=False before=None keep=None 
+384 [normal] br=0 sec=False before=None keep=None 
+385 [normal] br=0 sec=False before=None keep=None Gambar 4.2 WER menurut jenis sumber audio
+386 [normal] br=0 sec=False before=None keep=None 
+387 [normal] br=0 sec=False before=None keep=None Sumber: hasil pengujian penulis.
+388 [Heading 2] br=0 sec=False before=True keep=True 4.7 ANALISIS HASIL EKSPERIMEN
+389 [normal] br=0 sec=False before=None keep=None Penurunan WER pada rekaman manusia sebesar 0,67 poin persentase, lebih kecil daripada TTS sebesar 2,39 poin persentase. Tiga rekaman manusia justru memburuk. Rata-rata gabungan juga lebih banyak mewakili TTS karena terdapat 12 unit TTS dan 8 rekaman manusia. Hasil ini mendukung pemeriksaan keluaran per unit, bukan penerimaan koreksi secara otomatis.
+390 [normal] br=0 sec=False before=None keep=None Praproses memperbaiki estimasi SNR, tetapi perubahan WER relatif kecil dan tidak seragam. Pengaruh derau belum dapat dipisahkan dari perbedaan skenario, suara, dan jenis sumber. Oleh sebab itu, hasil tidak digunakan untuk menetapkan ambang kebisingan ruangan atau menyamakan SNR berkas dengan dB SPL.
+391 [normal] br=0 sec=False before=None keep=None Enam transkrip acuan masih berupa draf sehingga hasil bersifat eksploratif. Eksperimen ini menilai koreksi transkrip, bukan seluruh dokumentasi akhir. Untuk menjawab manfaat tambahan LLM pada dokumentasi, evaluasi berikutnya perlu mengukur kelengkapan, kesesuaian isi, konsistensi faktual, serta waktu penyelesaian oleh perawat pada tugas yang setara.
+392 [normal] br=1 sec=False before=None keep=None 
+393 [normal] br=0 sec=False before=None keep=None Halaman ini sengaja dikosongkan
+394 [Heading 1] br=1 sec=False before=None keep=False 
+395 [Heading 1] br=0 sec=False before=None keep=True BAB 5\nPENUTUP
+396 [Heading 2] br=0 sec=False before=None keep=True 5.1 KESIMPULAN
+397 [normal] br=0 sec=False before=None keep=None 1. Rancangan NAWALA menghubungkan perekaman, transkripsi, penyusunan draf, dan pemeriksaan perawat. Hasil empiris yang tersedia baru menilai komponen koreksi transkrip.
+398 [normal] br=0 sec=False before=None keep=None 2. Koreksi LLM menurunkan rata-rata WER gabungan dari 7,75% menjadi 6,04%. Perbaikan lebih besar pada TTS; tiga dari delapan rekaman manusia memburuk.
+399 [normal] br=0 sec=False before=None keep=None 3. Praproses menurunkan WER gabungan dari 7,75% menjadi 7,56%. Peningkatan estimasi SNR belum menjamin peningkatan ketepatan transkrip.
+400 [normal] br=0 sec=False before=None keep=None 4. Hasil bersifat eksploratif karena enam transkrip acuan belum divalidasi. Pemeriksaan sumber dan keluaran tetap diperlukan sebelum penilaian akhir.
+401 [normal] br=0 sec=False before=None keep=None 5. Mutu dokumentasi akhir dan penghematan waktu perawat belum dapat disimpulkan; keduanya memerlukan evaluasi dokumentasi sesuai rancangan Bab 3.
+402 [Heading 2] br=0 sec=False before=None keep=True 5.2 SARAN
+403 [normal] br=0 sec=False before=None keep=None 1. Validasi transkrip acuan terhadap audio dan lengkapi pencatatan konfigurasi serta hasil mentah.
+404 [normal] br=0 sec=False before=None keep=None 2. Nilai kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian dokumentasi.
+405 [normal] br=0 sec=False before=None keep=None 3. Uji alur Android, pemulihan kegagalan, hasil ekspor, dan pembatasan akses antarpengguna.
+406 [normal] br=0 sec=False before=None keep=None 4. Tambah variasi rekaman manusia dengan rancangan yang memisahkan pengaruh pembicara, skenario, dan derau.
+407 [normal] br=0 sec=False before=None keep=None 5. Pertahankan pemeriksaan perawat serta telaah dokter, dan penuhi izin serta penilaian etik sebelum pengujian pelayanan nyata.
+408 [Heading 1] br=1 sec=False before=None keep=False 
+409 [Heading 1] br=0 sec=False before=None keep=True DAFTAR PUSTAKA
+410 [normal] br=0 sec=False before=None keep=None [1] AssemblyAI, “Speaker diarization,” dokumentasi pengembang. [Online]. Available: https://www.assemblyai.com/docs/pre-recorded-audio/label-speakers. Diakses: 12 Desember 2026.
+411 [normal] br=0 sec=False before=None keep=None [2] S. Chondhekar et al., “When de-noising hurts: A systematic study of speech enhancement effects on modern medical ASR systems,” arXiv:2512.17562v1, 2025. https://arxiv.org/abs/2512.17562v1.
+412 [normal] br=0 sec=False before=None keep=None [3] M. Christof, K. Patel, J. Zhou, and A. A. Armoundas, “Evidence, use cases, and implementation safeguards of large language models in primary care,” Communications Medicine, vol. 6, Art. no. 458, 2026, doi: 10.1038/s43856-026-01823-z.
+413 [normal] br=0 sec=False before=None keep=None [4] Direktorat Jenderal Pelayanan Kesehatan, Keputusan Direktur Jenderal Pelayanan Kesehatan Nomor HK.02.02/D/47104/2024 tentang Instrumen Survei Akreditasi Rumah Sakit, PAP 1.2, 2024. [Online]. Available: https://keslan.kemkes.go.id/unduhan/fileunduhan_1737603973_377193.pdf Diakses: 12 Desember 2026.
+414 [normal] br=0 sec=False before=None keep=None [5] Z. Ellis et al., “WER is Unaware: Assessing How ASR Errors Distort Clinical Understanding in Patient Facing Dialogue,” arXiv:2511.16544v3, 19 Januari 2026. https://arxiv.org/abs/2511.16544v3.
+415 [normal] br=0 sec=False before=None keep=None [6] Y. Gao et al., “Retrieval-augmented generation for large language models: A survey,” arXiv:2312.10997v5, 27 Maret 2024. https://arxiv.org/abs/2312.10997v5.
+416 [normal] br=0 sec=False before=None keep=None [7] Google, “Gemini API models,” dokumentasi resmi. https://ai.google.dev/gemini-api/docs/models. Diakses: 12 Desember 2026.
+417 [normal] br=0 sec=False before=None keep=None [8] D. Jacques, J. Will, D. Dauterman, K. E. Zavotsky, B. Delmore, G. R. Doty, K. O'Brien, and L. Groom, “Evaluating nurses’ perceptions of documentation in the electronic health record: Multimethod analysis,” JMIR Nursing, vol. 8, Art. no. e69651, 2025, doi: 10.2196/69651.
+418 [normal] br=0 sec=False before=None keep=None [9] Kementerian Kesehatan Republik Indonesia, Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/425/2020 tentang Standar Profesi Perawat. Jakarta, Indonesia, 2020. [Online]. Available: https://repositori-ditjen-nakes.kemkes.go.id/307/ Diakses: 12 Desember 2026.
+419 [normal] br=0 sec=False before=None keep=None [10] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehatan Nomor 26 Tahun 2021 tentang Pedoman Indonesian Case Base Groups (INA-CBG) dalam Pelaksanaan Jaminan Kesehatan, lampiran bab I bagian C, 2021. [Online]. Available: https://peraturan.bpk.go.id/Details/353186/permenkes-no-26-tahun-2021 Diakses: 12 Desember 2026.
+420 [normal] br=0 sec=False before=None keep=None [11] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehatan Republik Indonesia Nomor 24 Tahun 2022 tentang Rekam Medis. Jakarta, Indonesia, 2022. https://peraturan.bpk.go.id/Details/245544/permenkes-no-24-tahun-2022.
+421 [normal] br=0 sec=False before=None keep=None [12] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehatan Nomor 13 Tahun 2025 tentang Pengelolaan Sumber Daya Manusia Kesehatan, 2025. [Online]. Available: https://peraturan.bpk.go.id/Details/335214/permenkes-no-13-tahun-2025 Diakses: 12 Desember 2026.
+422 [normal] br=0 sec=False before=None keep=None [13] Kementerian Kesehatan Republik Indonesia, “Pembiayaan Kesehatan Klaim BPJS Kesehatan,” SATUSEHAT Platform, versi 2, 24 Agustus 2026. [Online]. Available: https://satusehat.kemkes.go.id/platform/docs/id/interoperability/klaim-bpjs/. Diakses: 12 Desember 2026.
+423 [normal] br=0 sec=False before=None keep=None [14] N. A. Khatim, A. A. Irfan, and M. M. Arief, “Using LLM for Real-Time Transcription and Summarization of Doctor-Patient Interactions into ePuskesmas in Indonesia: A Proof-of-Concept Study,” arXiv:2409.17054v2, 23 Agustus 2025. https://arxiv.org/abs/2409.17054v2.
+424 [normal] br=0 sec=False before=None keep=None [15] S. Li et al., “Investigating ASR error correction with large language model and multilingual 1-best hypotheses,” in Proc. Interspeech 2024, pp. 1315–1319, doi: 10.21437/Interspeech.2024-368.
+425 [normal] br=0 sec=False before=None keep=None [16] P. J. Lukac et al., “Ambient AI scribes in clinical practice: A randomized trial,” NEJM AI, vol. 2, no. 12, 2025, doi: 10.1056/AIoa2501000.
+426 [normal] br=0 sec=False before=None keep=None [17] Mastra, “Agents,” dokumentasi resmi. https://github.com/mastra-ai/mastra/blob/main/docs/src/content/en/docs/agents/overview.mdx. Diakses: 12 Desember 2026.
+427 [normal] br=0 sec=False before=None keep=None [18] D. Moser, N. Stanic, and M. Sariyar, “Benchmarking speech-to-text robustness in noisy emergency medical dialogues: An evaluation of models under realistic acoustic conditions,” JAMIA Open, vol. 8, no. 6, 2025, doi: 10.1093/jamiaopen/ooaf147.
+428 [normal] br=0 sec=False before=None keep=None [19] M. Naderi, E. Hermann, A. Nanchen, S. Hovsepyan, and M. Magimai-Doss, “Towards interfacing large language models with ASR systems using confidence measures and prompting,” in Proc. Interspeech 2024, pp. 2980–2984, doi: 10.21437/Interspeech.2024-989.
+429 [normal] br=0 sec=False before=None keep=None [20] S. Z. Pranida, R. A. Genadi, M. C. Airlangga, and S. Shehata, “ASR under noise: Exploring robustness for Sundanese and Javanese,” in Proc. 9th Widening NLP Workshop, 2025, pp. 87–99, doi: 10.18653/v1/2025.winlp-main.16.
+430 [normal] br=0 sec=False before=None keep=None [21] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, “Robust speech recognition via large-scale weak supervision,” in Proceedings of the 40th International Conference on Machine Learning, vol. 202, pp. 28492–28518, 2023. https://proceedings.mlr.press/v202/radford23a.html.
+431 [normal] br=0 sec=False before=None keep=None [22] Republik Indonesia, Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi. Jakarta, Indonesia, 2022. https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022.
+432 [normal] br=0 sec=False before=None keep=None [23] M. Sasseville et al., “The impact of AI scribes on streamlining clinical documentation: A systematic review,” Healthcare, vol. 13, no. 12, Art. no. 1447, 2025, doi: 10.3390/healthcare13121447.
+433 [normal] br=0 sec=False before=None keep=None [24] B. D. Tran, R. Mangu, M. Tai-Seale, J. E. Lafata, and K. Zheng, “Automatic speech recognition performance for digital scribes: a performance comparison between general-purpose and specialized models tuned for patient-clinician conversations,” AMIA Annual Symposium Proceedings, vol. 2022, pp. 1072–1080, 29 April 2023. PMID: 37128439. https://pubmed.ncbi.nlm.nih.gov/37128439/.
+434 [normal] br=0 sec=False before=None keep=None [25] X. Wang et al., “A light-weight contextual spelling correction model for customizing transducer-based speech recognition systems,” in Proc. Interspeech 2021, pp. 1982–1986, doi: 10.21437/Interspeech.2021-379.
+435 [normal] br=0 sec=False before=None keep=None [26] L. Zheng et al., “Judging LLM-as-a-judge with MT-Bench and Chatbot Arena,” in Adv. Neural Inf. Process. Syst. (NeurIPS), 2023, arXiv:2306.05685v4. https://arxiv.org/abs/2306.05685v4.
+436 [normal] br=0 sec=False before=None keep=None [27] A. Zolensky et al., “Speaker role identification in clinical conversations,” in Pacific Symposium on Biocomputing 2026, vol. 31, pp. 144–157, 2026, doi: 10.1142/9789819824755_0011.
+437 [normal] br=0 sec=False before=None keep=None 
+438 [Heading 1] br=1 sec=False before=None keep=False 
+439 [Heading 1] br=0 sec=False before=None keep=True LAMPIRAN
+440 [normal] br=0 sec=False before=None keep=None Lampiran memuat identitas unit audio, catatan evaluasi, dan contoh draf fiktif.
+441 [Heading 2] br=0 sec=False before=None keep=True LAMPIRAN A. IDENTITAS UNIT PENGUJIAN
+442 [normal] br=1 sec=False before=None keep=None DRAF menunjukkan acuan yang belum disahkan, sedangkan NASKAH perlu dicocokkan dengan ucapan pada audio. Nomor unit bukan jumlah peserta manusia.
+443 [normal] br=0 sec=False before=None keep=None 
+444 [normal] br=0 sec=False before=None keep=None Tabel A.1 Identitas unit uji, status acuan, dan WER
+445 [normal] br=0 sec=False before=None keep=None 
+446 [normal] br=0 sec=False before=None keep=None N01–N06, L01, dan L02 adalah rekaman manusia; kode P adalah TTS. Data sumber disimpan pada paket uji20-aai-20261202, yang memuat manifest, acuan, keluaran STT, hasil koreksi, dan analisis. Paket inilah yang digunakan untuk menghitung angka pada Bab 4.
+447 [Heading 2] br=0 sec=False before=None keep=True LAMPIRAN B. FORMAT CATATAN EVALUASI DAN KELUARAN DOKUMENTASI
+448 [normal] br=0 sec=False before=None keep=None Catatan evaluasi menghubungkan kode audio, kondisi uji, tahap pemrosesan, waktu, dan status hasil.
+449 [normal] br=0 sec=False before=None keep=None 
+450 [normal] br=0 sec=False before=None keep=None Tabel B.1 Kolom catatan evaluasi
+451 [normal] br=0 sec=False before=None keep=None 
+452 [normal] br=0 sec=False before=None keep=None Tabel B.2 memuat contoh draf fiktif. Informasi yang tidak ada pada sumber ditandai belum disebutkan, lalu diperiksa perawat.
+453 [normal] br=0 sec=False before=None keep=None 
+454 [normal] br=0 sec=False before=None keep=None Tabel B.2 Contoh isi draf pengkajian, seluruh data fiktif

@@ -1,0 +1,1 @@
+{"action": "find", "text": "Praproses memperbaiki estimasi SNR, tetapi perubahan WER relatif kecil dan tidak seragam. Pengaruh derau belum dapat dipisahkan dari perbedaan skenario, suara, dan jenis sumber. Oleh sebab itu, hasil tidak digunakan untuk menetapkan ambang kebisingan ruangan atau menyamakan SNR berkas dengan dB SPL.", "exact": true}

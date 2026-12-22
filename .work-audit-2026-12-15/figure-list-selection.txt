@@ -1,0 +1,13 @@
+Gambar 3.1 Arsitektur sistem  …  24
+Gambar 3.2 Desain sistem  …  25
+Gambar 3.3 Diagram aktivitas pemrosesan  …  27
+Gambar 3.4 Diagram relasi entitas  …  28
+Gambar 3.5 Login  …  31
+Gambar 3.6 Beranda  …  31
+Gambar 3.7 Bot Hub  …  31
+Gambar 3.8 Dokumentasi  …  31
+Gambar 3.9 Contoh laporan  …  31
+Gambar 3.10 Landing page  …  32
+Gambar 3.11 Panel admin  …  32
+Gambar 4.1 WER sebelum dan sesudah praproses  …  44
+Gambar 4.2 WER menurut jenis sumber audio  …  44

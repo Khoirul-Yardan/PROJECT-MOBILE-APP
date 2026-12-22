@@ -1,0 +1,1 @@
+{"action": "click", "selector": "[role=dialog]:visible button[aria-label=\"Tutup dialog\"]"}

@@ -1,0 +1,250 @@
+[
+  [
+    "Catatan pengkajian berisi data dari percakapan perawat dan pasien yang perlu ditulis secara tepat. Pencatatan manual dapat menyita waktu, sedangkan transkripsi otomatis masih dapat salah mengenali kata, angka, dan negasi. Proyek akhir ini mengembangkan NAWALA, aplikasi Android untuk membantu pembuatan draf catatan percakapan berbahasa Indonesia sebagai bahan telaah dokter. Sistem memadukan Speech-to-Text (STT), pemisahan pembicara, dan Large Language Model (LLM). Audio diproses setelah rekaman usai. Transkrip asli tetap tersedia agar perawat dapat menelusuri sumber, memeriksa label pembicara, serta menyunting draf sebelum dibagikan. Draf memuat ringkasan, keluhan utama, durasi gejala, riwayat kesehatan, dan hasil anamnesis. Sistem tidak menetapkan diagnosis atau memberi saran obat. Uji awal membandingkan STT tanpa koreksi dengan lima metode koreksi, yaitu aturan pola, pencocokan persis, koreksi ejaan kontekstual sederhana, pencocokan fuzzy, dan LLM. Semua metode memakai transkrip masukan serta acuan yang sama. Data uji terdiri atas 20 unit audio, yaitu delapan rekaman manusia dan dua belas audio sintetis dari text-to-speech (TTS). Kondisi derau pada TTS merupakan simulasi, bukan pengukuran bunyi ruang pelayanan. Mutu transkrip dinilai dengan Word Error Rate (WER), sedangkan waktu koreksi dicatat terpisah. Setiap unit diuji dengan tiga panggilan LLM sebagai uji ulang. Rata-rata WER gabungan turun dari 7,75% menjadi 6,04% setelah koreksi LLM. Pada rekaman manusia, WER turun dari 12,43% menjadi 11,76%; pada TTS, nilainya turun dari 4,62% menjadi 2,23%. Empat rekaman manusia membaik, satu tetap, dan tiga memburuk. Praproses hanya menurunkan WER gabungan menjadi 7,56%. Hasil menunjukkan potensi koreksi LLM, tetapi perbaikan tidak merata pada rekaman manusia. Enam transkrip acuan masih berupa draf sehingga hasil bersifat eksploratif. Evaluasi lanjutan perlu menilai kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian catatan oleh perawat. Penurunan WER belum membuktikan manfaat klinis atau mutu seluruh catatan akhir. Temuan ini menjadi dasar tahap lanjutan, dengan fokus pada fakta yang tepat serta kendali perawat atas catatan yang akan dibagikan kepada dokter.",
+    "Kesalahan kata pada transkrip percakapan perawat-pasien dapat mengubah informasi yang digunakan dalam dokumentasi pengkajian. Penelitian ini mengembangkan NAWALA dan berfokus pada perbandingan Word Error Rate (WER) hasil koreksi Large Language Model (LLM) dengan regex, exact matching, contextual spelling correction (CSC) sederhana, dan fuzzy matching. Semua metode menggunakan transkrip Speech-to-Text (STT), acuan, serta normalisasi yang sama; STT tanpa koreksi menjadi titik acuan. Pengujian memakai 20 unit audio, terdiri atas delapan rekaman manusia dan dua belas audio sintetis text-to-speech (TTS). Tiga keluaran LLM per unit dirata-rata sebagai pengulangan teknis. WER dihitung per unit, kemudian dirata-rata dengan bobot yang sama. Rata-rata WER LLM sebesar 6,04%, lebih rendah daripada fuzzy 7,67%, regex 7,78%, CSC sederhana 7,78%, dan exact matching 8,05%; WER STT tanpa koreksi sebesar 7,75%. Selisih WER antara setiap metode pembanding dan LLM berkisar 1,63–2,01 poin persentase. Dibandingkan STT tanpa koreksi, empat rekaman manusia membaik, satu tetap, dan tiga memburuk setelah koreksi LLM; seluruh audio TTS membaik. Praproses meningkatkan estimasi SNR, tetapi WER hanya turun menjadi 7,56%. Kondisi derau TTS merupakan simulasi, bukan pengukuran dB SPL ruang pelayanan. Hasil mendukung potensi LLM untuk koreksi transkrip pada data uji ini, dengan perbaikan yang tidak merata. Enam transkrip acuan masih berupa draf sehingga temuan bersifat eksploratif. NAWALA tetap menyimpan transkrip asli dan menyediakan pemeriksaan perawat sebelum dokumentasi dibagikan kepada dokter. Penelitian tidak menilai ketepatan diagnosis atau manfaat klinis."
+  ],
+  [
+    "Kata kunci: dokumentasi keperawatan, STT, LLM, WER.",
+    "Kata kunci: koreksi transkrip, WER, LLM, metode pembanding, dokumentasi keperawatan."
+  ],
+  [
+    "Nursing assessment records must accurately reflect information obtained from nurse-patient conversations. Manual documentation can take time, while automatic transcripts may misrecognize words, numbers, and negation. This project develops NAWALA, an Android application that assists documentation of Indonesian nurse-patient conversations for subsequent physician review. The system combines speech-to-text (STT), speaker diarization, and a large language model (LLM). Audio is processed after recording ends. Original transcripts remain available so that nurses can trace information, check speaker roles, and edit drafts before sharing them. Drafts contain a summary, chief complaint, symptom duration, health history, and assessment findings. The system does not establish diagnoses or recommend medication. The initial experiment compares uncorrected STT output with five correction methods: regular expressions, exact matching, simplified contextual spelling correction, fuzzy matching, and an LLM. All methods use the same input transcripts and reference texts. The dataset contains 20 audio units: eight human recordings and twelve synthetic samples generated through text-to-speech (TTS). Noise conditions in the TTS samples are simulated and do not represent measurements of sound levels in a clinical room. Transcript accuracy is assessed using word error rate (WER), while correction time is recorded separately. Three LLM calls are performed for each audio unit as technical repetitions. After LLM correction, combined mean WER decreases from 7.75% to 6.04%. Mean WER decreases from 12.43% to 11.76% for human recordings and from 4.62% to 2.23% for synthetic samples. Four human recordings improve, one remains unchanged, and three deteriorate. Preprocessing reduces combined WER only to 7.56%. These results suggest potential benefits of LLM correction, with uneven improvements in human recordings. Six reference transcripts remain drafts, so the findings are exploratory. Further evaluation must assess completeness, content agreement, factual consistency, and the time nurses need to finish records. Lower WER alone does not establish clinical benefit or overall documentation quality.",
+    "Word errors in nurse-patient transcripts can alter information used in nursing assessment records. This study develops NAWALA and focuses on comparing the word error rate (WER) of large language model (LLM) correction with regular expressions, exact matching, simplified contextual spelling correction (CSC), and fuzzy matching. All methods use the same speech-to-text (STT) transcripts, reference texts, and normalization; uncorrected STT serves as the reference condition. The dataset comprises 20 audio units: eight human recordings and twelve synthetic text-to-speech (TTS) samples. Three LLM outputs per unit are averaged as technical repetitions. WER is calculated for each unit and averaged with equal weights. Mean WER is 6.04% for the LLM, compared with 7.67% for fuzzy matching, 7.78% for regular expressions, 7.78% for simplified CSC, and 8.05% for exact matching; uncorrected STT yields 7.75%. Each comparator exceeds the LLM by 1.63–2.01 percentage points. Relative to uncorrected STT, four human recordings improve after LLM correction, one is unchanged, and three deteriorate; all TTS samples improve. Preprocessing increases estimated signal-to-noise ratio but reduces WER only to 7.56%. TTS noise conditions are simulated rather than measured room sound pressure levels. The findings support the potential of LLM correction on this dataset, with uneven improvements. Six reference transcripts remain drafts, so the results are exploratory. NAWALA retains original transcripts and allows nurse review before records are shared with physicians. Diagnostic accuracy and clinical benefit are outside the evaluation scope."
+  ],
+  [
+    "Keywords: nursing documentation, STT, LLM, WER.",
+    "Keywords: transcript correction, WER, LLM, comparative methods, nursing documentation."
+  ],
+  [
+    "Penelitian transkripsi dan ringkasan berbahasa Indonesia [14] memberi landasan pengembangan. Pada proyek ini, kebutuhan yang ditangani adalah penyusunan draf pengkajian yang dapat ditelusuri ke percakapan sumber serta penilaian manfaat tambahan LLM. Kontribusinya terletak pada penerapan alur dokumentasi perawat-pasien dan evaluasi komponen pemrosesannya, bukan pada model diagnosis otomatis.",
+    "Penelitian transkripsi dan ringkasan berbahasa Indonesia [14] memberi landasan pengembangan NAWALA. Fokus penelitian ini adalah menentukan bagaimana WER hasil koreksi LLM dibandingkan dengan metode koreksi lain pada transkrip percakapan perawat-pasien. Aplikasi menyediakan konteks penerapan, dengan transkrip asli dan draf tetap dapat diperiksa perawat."
+  ],
+  [
+    "Rancangan evaluasi membandingkan STT saja dengan STT + LLM pada masukan dan format dokumentasi yang sama. WER menilai kesalahan kata, sedangkan kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian menilai dokumentasi akhir. Hasil yang tersedia baru mencakup eksperimen koreksi transkrip. Pemisahan ini diperlukan agar penurunan WER tidak ditafsirkan sebagai bukti manfaat klinis.",
+    "Evaluasi membandingkan LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching pada transkrip STT yang sama. STT tanpa koreksi menjadi titik acuan untuk melihat perubahan kesalahan kata. WER merupakan ukuran utama; praproses, jenis sumber audio, dan waktu koreksi membantu menjelaskan hasil. Penurunan WER tidak langsung membuktikan manfaat klinis."
+  ],
+  [
+    "5. Bagaimana perbedaan mutu dokumentasi dan waktu penyelesaian pada alur STT saja dan STT + LLM?",
+    "5. Bagaimana WER hasil koreksi LLM dibandingkan dengan regex, exact matching, CSC sederhana, dan fuzzy matching pada transkrip STT yang sama?"
+  ],
+  [
+    "Penelitian bertujuan mengembangkan draf dokumentasi yang dapat ditelusuri ke transkrip asli serta menilai manfaat tambahan LLM. Ketepatan kata dan mutu dokumentasi dinilai terpisah karena WER tidak mewakili seluruh perubahan makna [5].",
+    "Penelitian bertujuan mengembangkan NAWALA sebagai konteks penerapan dokumentasi dan membandingkan WER koreksi LLM dengan empat metode koreksi lain. Ketepatan kata menjadi fokus evaluasi; WER tidak mewakili seluruh perubahan makna atau mutu dokumentasi [5]."
+  ],
+  [
+    "3. Mengembangkan penyusunan draf pengkajian yang mempertahankan fakta sumber, dengan koreksi transkrip sebagai komponen pendukung.",
+    "3. Mengembangkan penyusunan draf pengkajian yang dapat ditelusuri ke transkrip asli dan diperiksa oleh perawat."
+  ],
+  [
+    "5. Membandingkan mutu dokumentasi dan waktu penyelesaian pada alur STT saja dan STT + LLM.",
+    "5. Membandingkan WER LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching pada masukan serta acuan yang sama."
+  ],
+  [
+    "5. Menyediakan dasar penilaian manfaat tambahan LLM terhadap mutu dan waktu penyelesaian dokumentasi.",
+    "5. Menyediakan dasar pemilihan metode koreksi transkrip berdasarkan perbandingan WER dan waktu pemrosesan."
+  ],
+  [
+    "3. Penyusunan draf harus menjaga fakta, negasi, dan ketidakpastian. Koreksi transkrip merupakan tahap pendukung yang dibandingkan dengan metode sederhana [19].",
+    "3. Penyusunan draf harus menjaga fakta, negasi, dan ketidakpastian. Penelitian menguji koreksi transkrip sebagai komponen yang dapat dibandingkan antar-metode [19]."
+  ],
+  [
+    "5. Kecepatan model tidak sama dengan penghematan waktu kerja perawat. Evaluasi dokumentasi memerlukan tugas, masukan, dan format akhir yang setara.",
+    "5. WER LLM perlu dibandingkan dengan seluruh metode koreksi pada transkrip dan acuan yang sama. Waktu pemrosesan dicatat sebagai informasi pendukung, bukan ukuran penghematan waktu kerja perawat."
+  ],
+  [
+    "Teori penunjang meliputi dokumentasi pengkajian, ICD-10, STT, identifikasi peran pembicara, LLM, metode koreksi, dan metrik evaluasi.",
+    "Teori penunjang meliputi dokumentasi pengkajian, SDKI, ICD-10, STT, identifikasi peran pembicara, LLM, metode koreksi, dan pengukuran WER."
+  ],
+  [
+    "Lima metode koreksi memakai transkrip yang sama. Regex menggunakan aturan pola, exact matching memakai pasangan salah-benar, CSC sederhana mempertimbangkan ejaan dan konteks [25], sedangkan fuzzy matching memakai kemiripan terhadap daftar istilah. Cakupannya bergantung pada aturan dan data pengembangan.",
+    "Lima metode koreksi menerima transkrip STT yang sama. Regex menggunakan aturan pola; exact matching memakai pasangan salah-benar; CSC sederhana menggabungkan ejaan dan konteks sebagai pendekatan terbatas, bukan reproduksi penuh model pada [25]; fuzzy matching memakai kemiripan terhadap daftar istilah. Hasil LLM dibandingkan dengan keempat metode tersebut."
+  ],
+  [
+    "Kelengkapan mengukur proporsi fakta acuan yang tercakup dengan benar, termasuk pembicara, negasi, dan ketidakpastiannya.",
+    "WER makro adalah rata-rata WER seluruh unit audio dengan bobot yang sama. Ukuran ini menjaga agar rekaman panjang tidak otomatis mendominasi hasil gabungan."
+  ],
+  [
+    "K = (Fbenar) / (Freferensi) × 100%  (2.2)",
+    "WERmakro,m = (Σ WERi,m) / n  (2.2)"
+  ],
+  [
+    "Fbenar adalah fakta acuan yang tercakup dengan benar, sedangkan Freferensi adalah seluruh fakta relevan pada audio. Jika tidak ada fakta acuan, nilai tidak dihitung.",
+    "WERi,m adalah WER metode m pada unit i dan n adalah jumlah unit audio. Pada pengujian ini n = 20; analisis menurut sumber memakai n = 8 untuk rekaman manusia dan n = 12 untuk TTS."
+  ],
+  [
+    "Kesesuaian isi menilai ketepatan fakta, angka, waktu, dan pembicara. Konsistensi faktual mengukur dukungan sumber terhadap pernyataan draf. Pemeriksa mencatat informasi yang bertentangan atau tidak didukung.",
+    "Perbandingan utama menghitung selisih WER setiap metode pembanding terhadap LLM pada unit yang sama. Rata-rata selisih dinyatakan dalam poin persentase, bukan persen penurunan relatif."
+  ],
+  [
+    "KF = (Cdidukung) / (Ckeluaran) × 100%  (2.3)",
+    "ΔWERm = (Σ (WERi,m − WERi,LLM)) / n  (2.3)"
+  ],
+  [
+    "Cdidukung adalah jumlah klaim yang didukung sumber; Ckeluaran adalah seluruh klaim faktual unik dalam draf. Jika tidak ada klaim, KF tidak dihitung. Jumlah klaim tanpa dukungan atau bertentangan tetap dilaporkan agar persentase tidak menutupi kesalahan penting.",
+    "Nilai positif berarti WER LLM lebih rendah daripada metode pembanding; nilai negatif berarti lebih tinggi. Selisih terhadap STT tanpa koreksi dilaporkan terpisah sebagai perubahan dari titik acuan."
+  ],
+  [
+    "Waktu STT, LLM, dan kerja perawat dicatat terpisah. Waktu kerja dimulai saat transkrip atau draf dibuka hingga dokumentasi siap. Durasi audio dan jumlah kegagalan juga dicatat; tahap yang bersamaan tidak dijumlahkan dua kali.",
+    "Waktu koreksi dihitung sejak masukan dikirim hingga keluaran diterima. Waktu komputasi lokal dan layanan LLM dijelaskan terpisah karena lingkungan pemrosesannya berbeda."
+  ],
+  [
+    "Ketepatan atribusi menilai label perawat atau pasien pada kata STT yang cocok dengan acuan setelah penyelarasan. Setiap tahap pelabelan dinilai terpisah. Ukuran ini tidak sama dengan kesalahan pemisahan pembicara berbasis durasi audio.",
+    "LLM dijalankan tiga kali pada setiap unit. WER ketiga keluaran dirata-rata sebelum dibandingkan dengan metode lain, sehingga pengulangan tidak menambah jumlah unit audio."
+  ],
+  [
+    "KA = (Wbenar) / (Wsejajar) × 100%  (2.5)",
+    "WERi,LLM = (WERi,1 + WERi,2 + WERi,3) / 3  (2.5)"
+  ],
+  [
+    "Wbenar adalah kata cocok dengan label peran benar; Wsejajar adalah seluruh kata cocok yang dapat diberi label acuan. Substitusi dan sisipan dinilai melalui WER. Jumlah serta proporsi kata yang dapat dinilai dilaporkan; jika tidak ada, KA tidak dihitung. Bagian yang tidak dapat dinilai dicatat alasannya.",
+    "WERi,1 hingga WERi,3 adalah skor tiga keluaran LLM pada unit i. Penilaian memakai acuan dan normalisasi yang sama pada setiap pengulangan."
+  ],
+  [
+    "Keberhasilan pemulihan dihitung dari skenario gangguan yang dapat dilanjutkan dengan sumber yang masih tersedia. Kehilangan data dan kegagalan pemulihan tetap dicatat.",
+    "Selain rata-rata, dihitung jumlah unit dengan WER LLM lebih rendah, sama, atau lebih tinggi daripada setiap metode pembanding. Proporsi membaik dihitung sebagai berikut."
+  ],
+  [
+    "KP = (Nberhasil) / (Nskenario) × 100%  (2.6)",
+    "Pmembaik = (Nmembaik / n) × 100%  (2.6)"
+  ],
+  [
+    "Nberhasil adalah jumlah skenario gangguan yang berhasil dipulihkan, sedangkan Nskenario adalah seluruh skenario gangguan yang diuji.",
+    "Nmembaik adalah jumlah unit dengan WER LLM lebih rendah daripada pembanding yang disebutkan. Hasil yang sama dan memburuk tetap dilaporkan agar rata-rata tidak menutupi variasi antarunit."
+  ],
+  [
+    "Kesalahan negasi dan angka dilaporkan terpisah karena WER tidak mewakili seluruh risiko perubahan makna [5]. Kestabilan LLM dan waktu koreksi dinilai pada audio yang sama.",
+    "Kesalahan negasi dan angka perlu diperiksa karena WER tidak mewakili seluruh risiko perubahan makna [5]. Pemeriksaan tersebut menjadi batas interpretasi; klaim utama penelitian tetap berupa perbandingan WER."
+  ],
+  [
+    "Perbandingan dilakukan berpasangan pada unit audio yang sama. Hasil rekaman manusia dan TTS dilaporkan terpisah. Pengulangan LLM merupakan pengulangan teknis; hasil awal tidak digunakan untuk menyimpulkan manfaat klinis.",
+    "LLM dibandingkan secara berpasangan dengan regex, exact matching, CSC sederhana, dan fuzzy matching. Hasil dilaporkan sebagai rata-rata, selisih WER, dan jumlah unit membaik, sama, atau memburuk. Temuan bersifat deskriptif dan eksploratif; peringkat rata-rata tidak dinyatakan sebagai keunggulan statistik tanpa pengujian yang sesuai."
+  ],
+  [
+    "5. Rancangan evaluasi membandingkan STT saja dengan STT + LLM. Eksperimen koreksi transkrip menilai komponen awal; evaluasi dokumentasi akhir menilai kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian.",
+    "5. Evaluasi utama membandingkan WER LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching. Semua metode memakai transkrip serta acuan yang sama; STT tanpa koreksi menjadi titik acuan."
+  ],
+  [
+    "Tabel 3.1 menghubungkan setiap komponen dengan aspek yang perlu diuji. Perekaman dan transkripsi dinilai dari ketepatan serta waktu, sedangkan penyimpanan dan tinjauan dinilai dari keutuhan data dan akses. Dengan demikian, keberhasilan sistem tidak hanya ditentukan oleh keluaran STT.",
+    "Tabel 3.1 merangkum fungsi aplikasi dan aspek pemeriksaannya. Eksperimen penelitian berfokus pada WER antar-metode koreksi, sedangkan fungsi penyimpanan, penyuntingan, dan pembagian catatan menjadi konteks penerapan hasil."
+  ],
+  [
+    "Gambar 3.2 memperlihatkan perubahan audio menjadi transkrip, draf, lalu catatan yang diperiksa perawat. Transkrip asli tetap menjadi acuan untuk menelusuri fakta. Urutan ini menggambarkan rancangan dokumentasi; eksperimen pada Bab 4 baru menguji praproses dan koreksi transkrip.",
+    "Gambar 3.2 menunjukkan alur aplikasi dari audio menjadi transkrip, draf, dan catatan yang diperiksa perawat. Transkrip asli tetap tersedia untuk penelusuran. Eksperimen Bab 4 mengambil keluaran STT sebagai masukan bersama bagi lima metode koreksi dan membandingkan WER hasilnya."
+  ],
+  [
+    "Evaluasi dirancang dalam dua tahap: pengujian komponen transkripsi dan penilaian dokumentasi akhir. Bab 4 melaporkan hasil tahap pertama.",
+    "Pengujian utama membandingkan koreksi LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching. Setiap metode menerima transkrip STT yang sama dan dinilai terhadap acuan yang sama. STT tanpa koreksi digunakan sebagai titik acuan."
+  ],
+  [
+    "Tahap pertama menilai WER, perubahan per unit, estimasi SNR, dan waktu koreksi. Tahap kedua membandingkan draf dokumentasi dengan masukan serta format akhir yang sama; hasilnya belum tersedia. Dokumen rancangan menggunakan SDKI untuk memilih variasi topik, seperti batuk, nyeri, kebiasaan merokok, interaksi sosial, dan jatuh. Topik tersebut merupakan skenario pengkajian, bukan diagnosis yang ditetapkan aplikasi; cakupan hasil tetap mengikuti 20 unit pada Lampiran A.",
+    "WER menjadi ukuran utama; praproses, estimasi SNR, jenis sumber, dan waktu koreksi menjadi analisis pendukung. Dokumen rancangan memakai SDKI untuk memilih variasi topik, seperti batuk, nyeri, kebiasaan merokok, interaksi sosial, dan jatuh. Topik tersebut adalah skenario pengkajian, bukan diagnosis aplikasi; cakupan data mengikuti Lampiran A."
+  ],
+  [
+    "Pada eksperimen koreksi, variabel bebas adalah metode koreksi; variabel hasil adalah WER, perubahan kata penting, dan waktu proses. Audio, transkrip masukan, acuan, serta aturan penilaian dibuat sama. Evaluasi dokumentasi akhir menggunakan metrik pada Subbab 2.2.6.",
+    "Variabel bebas adalah metode koreksi dan variabel hasil utama adalah WER. Transkrip masukan, acuan, serta normalisasi disamakan. WER LLM dirata-rata dari tiga keluaran per unit, lalu dibandingkan berpasangan dengan setiap metode lain. Analisis praproses dipisahkan agar perubahan audio tidak tercampur dengan pengaruh metode koreksi."
+  ],
+  [
+    "Tabel 3.4 menelusuri hubungan masalah, solusi, dan ukuran keberhasilannya. Kesalahan transkripsi dinilai melalui WER, sedangkan mutu draf memerlukan penilaian isi. Pemetaan ini mencegah hasil satu pengujian digunakan untuk menyimpulkan keberhasilan seluruh sistem.",
+    "Tabel 3.4 menghubungkan kebutuhan aplikasi dengan fokus evaluasi. Perbandingan WER antar-metode menjawab pertanyaan utama penelitian. Fungsi penyusunan draf dan pemeriksaan perawat menjelaskan penerapan hasil, tanpa dijadikan klaim manfaat klinis."
+  ],
+  [
+    "Bab ini melaporkan eksperimen koreksi transkrip pada 20 unit audio. Hasil rekaman manusia dan TTS disajikan terpisah agar pengaruh komposisi data terlihat. Identitas unit serta status acuan tercantum pada Lampiran A.",
+    "Bab ini membandingkan WER LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching pada 20 unit audio. STT tanpa koreksi menjadi titik acuan. Analisis praproses dan jenis sumber digunakan untuk menjelaskan hasil; identitas serta status acuan tercantum pada Lampiran A."
+  ],
+  [
+    "Koreksi LLM menurunkan rata-rata WER gabungan dari 7,75% menjadi 6,04% (Tabel 4.4). Perubahan menurut jenis sumber disajikan pada Tabel 4.5 dan Gambar 4.2.",
+    "Tabel 4.4 dan Gambar 4.2 menyajikan WER seluruh metode pada 20 unit audio. LLM menghasilkan rata-rata terendah, yaitu 6,04%. Tabel 4.5 membandingkan LLM dengan setiap metode koreksi secara berpasangan, bukan hanya terhadap STT tanpa koreksi."
+  ],
+  [
+    "Pada Tabel 4.4, WER dirata-rata per unit audio. Selisih dihitung dari nilai sebelum pembulatan terhadap STT tanpa koreksi; nilai negatif berarti membaik dan positif berarti memburuk. Karena itu, selisih dapat berbeda dari pengurangan angka WER yang ditampilkan.",
+    "WER pada Tabel 4.4 adalah rata-rata per unit. Kolom perubahan dari STT dihitung sebelum pembulatan; nilai negatif berarti WER turun. Adapun Tabel 4.5 memakai selisih pembanding dikurangi LLM, sehingga nilai positif menunjukkan WER LLM lebih rendah."
+  ],
+  [
+    "Tabel 4.4 menunjukkan bahwa LLM menghasilkan WER terendah, sedangkan regex, pencocokan persis, dan CSC sederhana belum memperbaiki rata-rata STT. Fuzzy memberi perbaikan kecil. Temuan ini berlaku pada data uji yang digunakan, bukan jaminan hasil untuk semua percakapan.",
+    "LLM menghasilkan WER 6,04%, diikuti fuzzy 7,67%, CSC sederhana 7,78%, regex 7,78%, dan exact matching 8,05%. Nilai regex dan CSC tampak sama setelah pembulatan. Selisih terhadap LLM berkisar 1,63–2,01 poin persentase; hasil ini menggambarkan data uji, bukan jaminan keunggulan pada seluruh percakapan."
+  ],
+  [
+    "Tabel 4.5 Perubahan hasil LLM menurut jenis sumber",
+    "Tabel 4.5 Perbandingan LLM dengan setiap metode koreksi"
+  ],
+  [
+    "Tabel 4.5 memperlihatkan hasil per unit: membaik berarti WER turun, tetap berarti tidak berubah, dan memburuk berarti naik. Empat rekaman manusia membaik, satu tetap, dan tiga memburuk; seluruh TTS membaik. Oleh sebab itu, rata-rata gabungan perlu dibaca bersama jenis sumbernya.",
+    "Pada Tabel 4.5, LLM menghasilkan WER lebih rendah pada 16 unit dibandingkan regex, 18 dibandingkan exact matching, 16 dibandingkan CSC sederhana, dan 17 dibandingkan fuzzy. LLM tetap dapat memperburuk sebagian unit. Jumlah tersebut dihitung dari 20 pasangan audio yang sama, bukan dari 60 panggilan LLM."
+  ],
+  [
+    "Pada Tabel 4.6, fuzzy memerlukan rata-rata 2,91 milidetik, sedangkan LLM 2,89 detik. Fuzzy berjalan lokal; waktu LLM melibatkan layanan eksternal. Angka ini menunjukkan waktu koreksi pada arsip uji, bukan penghematan waktu kerja perawat atau perbandingan kecepatan pada perangkat yang setara.",
+    "Tabel 4.6 menunjukkan waktu koreksi seluruh metode. Metode lokal memerlukan rata-rata 0,07–2,91 ms, sedangkan LLM sekitar 2.891,03 ms atau 2,89 detik. Waktu LLM mencakup layanan eksternal; angka ini bukan perbandingan kecepatan pada lingkungan komputasi yang setara dan bukan waktu kerja perawat."
+  ],
+  [
+    "Gambar 4.2 WER menurut jenis sumber audio",
+    "Gambar 4.2 Perbandingan WER antar-metode koreksi"
+  ],
+  [
+    "Penurunan WER pada rekaman manusia sebesar 0,67 poin persentase, lebih kecil daripada TTS sebesar 2,39 poin persentase. Tiga rekaman manusia justru memburuk. Rata-rata gabungan juga lebih banyak mewakili TTS karena terdapat 12 unit TTS dan 8 rekaman manusia. Hasil ini mendukung pemeriksaan keluaran per unit, bukan penerimaan koreksi secara otomatis.",
+    "Gambar 4.2 menempatkan LLM bersama keempat metode pembanding; STT tanpa koreksi ditampilkan sebagai titik acuan. Rata-rata WER LLM paling rendah, tetapi variasi antarunit tetap perlu diperhatikan. Terhadap STT tanpa koreksi, WER rekaman manusia turun 0,67 poin dan TTS 2,39 poin; tiga rekaman manusia justru memburuk. Komposisi 12 TTS dan 8 rekaman manusia membatasi generalisasi hasil gabungan."
+  ],
+  [
+    "Enam transkrip acuan masih berupa draf sehingga hasil bersifat eksploratif. Eksperimen ini menilai koreksi transkrip, bukan seluruh dokumentasi akhir. Untuk menjawab manfaat tambahan LLM pada dokumentasi, evaluasi berikutnya perlu mengukur kelengkapan, kesesuaian isi, konsistensi faktual, serta waktu penyelesaian oleh perawat pada tugas yang setara.",
+    "Enam transkrip acuan masih berupa draf sehingga hasil perbandingan WER bersifat eksploratif. Prioritas berikutnya adalah memvalidasi acuan terhadap audio dan mengulang perbandingan pada data independen. Peringkat rata-rata serta jumlah pasangan membaik belum membuktikan keunggulan statistik, mutu dokumentasi akhir, atau manfaat klinis."
+  ],
+  [
+    "1. Rancangan NAWALA menghubungkan perekaman, transkripsi, penyusunan draf, dan pemeriksaan perawat. Hasil empiris yang tersedia baru menilai komponen koreksi transkrip.",
+    "1. NAWALA menyediakan alur dokumentasi percakapan perawat-pasien dengan transkrip asli dan pemeriksaan perawat. Evaluasi penelitian berfokus pada WER lima metode koreksi dengan masukan serta acuan yang sama."
+  ],
+  [
+    "2. Koreksi LLM menurunkan rata-rata WER gabungan dari 7,75% menjadi 6,04%. Perbaikan lebih besar pada TTS; tiga dari delapan rekaman manusia memburuk.",
+    "2. LLM menghasilkan rata-rata WER 6,04%, lebih rendah daripada fuzzy 7,67%, regex 7,78%, CSC sederhana 7,78%, dan exact matching 8,05%. STT tanpa koreksi memiliki WER 7,75%."
+  ],
+  [
+    "3. Praproses menurunkan WER gabungan dari 7,75% menjadi 7,56%. Peningkatan estimasi SNR belum menjamin peningkatan ketepatan transkrip.",
+    "3. Dibandingkan keempat metode koreksi, WER LLM lebih rendah pada 16–18 dari 20 unit. Hasil gabungan tidak menjamin perbaikan pada setiap rekaman; tiga rekaman manusia memburuk terhadap STT tanpa koreksi."
+  ],
+  [
+    "4. Hasil bersifat eksploratif karena enam transkrip acuan belum divalidasi. Pemeriksaan sumber dan keluaran tetap diperlukan sebelum penilaian akhir.",
+    "4. Praproses meningkatkan estimasi SNR, tetapi WER hanya turun dari 7,75% menjadi 7,56%. Pengaruh derau belum dapat dipisahkan dari skenario dan jenis sumber."
+  ],
+  [
+    "5. Mutu dokumentasi akhir dan penghematan waktu perawat belum dapat disimpulkan; keduanya memerlukan evaluasi dokumentasi sesuai rancangan Bab 3.",
+    "5. Hasil bersifat eksploratif karena enam acuan belum divalidasi. Kesimpulan terbatas pada WER data uji dan tidak menyatakan keunggulan statistik atau manfaat klinis."
+  ],
+  [
+    "2. Nilai kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian dokumentasi.",
+    "2. Ulangi perbandingan LLM dengan seluruh metode pada data independen dan laporkan ketidakpastian serta pengujian berpasangan yang sesuai."
+  ],
+  [
+    "3. Uji alur Android, pemulihan kegagalan, hasil ekspor, dan pembatasan akses antarpengguna.",
+    "3. Periksa kesalahan negasi, angka, dan istilah penting bersama WER agar perbaikan jumlah kata tidak menutupi perubahan makna."
+  ],
+  [
+    "5. Manfaat belum terukur",
+    "5. Metode koreksi perlu dibandingkan"
+  ],
+  [
+    "Bandingkan STT saja dan STT + LLM pada tugas dokumentasi yang sama.",
+    "Bandingkan LLM dengan regex, exact matching, CSC sederhana, dan fuzzy pada transkrip yang sama."
+  ],
+  [
+    "Mutu draf dan waktu kerja perawat. Koreksi transkrip menjadi uji pendukung.",
+    "WER, selisih berpasangan, dan waktu koreksi sebagai pendukung."
+  ],
+  [
+    "Catat derau dan kejernihan suara per peserta.",
+    "Catat estimasi SNR dan jenis sumber audio."
+  ],
+  [
+    "Nilai kualitas draf dan beban koreksi.",
+    "Batasi klaim manfaat dokumentasi; uji WER secara khusus."
+  ],
+  [
+    "Uji tugas perawat dengan masukan setara.",
+    "Bedakan evaluasi dokumentasi dari koreksi transkrip."
+  ],
+  [
+    "WER menurut jenis sumber audio",
+    "Perbandingan WER antar-metode koreksi"
+  ],
+  [
+    "Perubahan hasil LLM menurut jenis sumber",
+    "Perbandingan LLM dengan setiap metode koreksi"
+  ]
+]

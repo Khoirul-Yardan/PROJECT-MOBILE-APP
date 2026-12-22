@@ -1,0 +1,1 @@
+{"action": "fill", "selector": ".docos-input-textarea[aria-label=\"Draf komentar\"]:visible", "text": "Angka 20 berarti 20 berkas audio yang diuji: 8 rekaman ucapan manusia dan 12 audio buatan text-to-speech (TTS). Karena sebagian audio dibuat dengan TTS, jumlah ini tidak boleh ditulis sebagai 20 orang peserta. Gunakan istilah “20 unit audio” secara konsisten."}

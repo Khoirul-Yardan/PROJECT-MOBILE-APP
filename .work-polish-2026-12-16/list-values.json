@@ -1,0 +1,141 @@
+{
+  "Gambar": [
+    [
+      "Gambar 3.1",
+      "Arsitektur sistem",
+      "13"
+    ],
+    [
+      "Gambar 3.2",
+      "Desain sistem",
+      "13"
+    ],
+    [
+      "Gambar 3.3",
+      "Diagram aktivitas pemrosesan",
+      "15"
+    ],
+    [
+      "Gambar 3.4",
+      "Diagram relasi entitas",
+      "15"
+    ],
+    [
+      "Gambar 3.5",
+      "Halaman masuk",
+      "16"
+    ],
+    [
+      "Gambar 3.6",
+      "Beranda",
+      "16"
+    ],
+    [
+      "Gambar 3.7",
+      "Bot Hub",
+      "16"
+    ],
+    [
+      "Gambar 3.8",
+      "Dokumentasi",
+      "16"
+    ],
+    [
+      "Gambar 3.9",
+      "Contoh laporan",
+      "16"
+    ],
+    [
+      "Gambar 3.10",
+      "Halaman informasi",
+      "17"
+    ],
+    [
+      "Gambar 3.11",
+      "Panel administrasi",
+      "17"
+    ],
+    [
+      "Gambar 4.1",
+      "SNR dan WER sebelum dan sesudah praproses",
+      "26"
+    ],
+    [
+      "Gambar 4.2",
+      "Perbandingan WER antarmetode koreksi",
+      "27"
+    ]
+  ],
+  "Tabel": [
+    [
+      "Tabel 2.1",
+      "Posisi penelitian terhadap pustaka terkait",
+      "10"
+    ],
+    [
+      "Tabel 3.1",
+      "Komponen rancangan dan pengujian",
+      "12"
+    ],
+    [
+      "Tabel 3.2",
+      "Kebutuhan sistem",
+      "14"
+    ],
+    [
+      "Tabel 3.3",
+      "Struktur draf pengkajian",
+      "18"
+    ],
+    [
+      "Tabel 3.4",
+      "Pemetaan permasalahan, solusi, tujuan, manfaat, dan pengujian",
+      "20"
+    ],
+    [
+      "Tabel 4.1",
+      "Parameter eksperimen",
+      "22"
+    ],
+    [
+      "Tabel 4.2",
+      "Perangkat dan layanan pengujian",
+      "23"
+    ],
+    [
+      "Tabel 4.3",
+      "Perbandingan audio asli dan hasil praproses",
+      "24"
+    ],
+    [
+      "Tabel 4.4",
+      "Kesalahan kata menurut metode koreksi",
+      "25"
+    ],
+    [
+      "Tabel 4.5",
+      "Perbandingan LLM dengan setiap metode koreksi",
+      "25"
+    ],
+    [
+      "Tabel 4.6",
+      "Perbandingan waktu dan batas interpretasi",
+      "26"
+    ],
+    [
+      "Tabel A.1",
+      "Identitas unit uji, status acuan, dan WER",
+      "33"
+    ],
+    [
+      "Tabel B.1",
+      "Kolom catatan evaluasi",
+      "34"
+    ],
+    [
+      "Tabel B.2",
+      "Contoh isi draf pengkajian, seluruh data fiktif",
+      "34"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+Tabel 2.1 Posisi penelitian terhadap pustaka terkait  …  20
+Tabel 3.1 Status implementasi dan kebutuhan penguatan  …  23
+Tabel 3.2 Kebutuhan sistem  …  26
+Tabel 3.3 Fungsi tabel basis data  …  29
+Tabel 3.3 Struktur draf pengkajian  …  33
+Tabel 3.4 Pemetaan permasalahan, solusi, tujuan, manfaat, dan pengujian  …  36
+Tabel 4.1 Parameter eksperimen terbaru  …  39
+Tabel 4.2 Informasi perangkat dan bukti yang masih perlu dilengkapi  …  40
+Tabel 4.3 Perbandingan audio asli dan hasil praproses  …  41
+Tabel 4.4 Kesalahan kata menurut metode koreksi  …  42
+Tabel 4.5 Perubahan hasil LLM menurut jenis sumber  …  42
+Tabel 4.6 Perbandingan waktu dan batas interpretasi  …  43
+Tabel A.1 Identitas unit uji, status acuan, dan WER  …  55
+Tabel B.1 Kolom catatan evaluasi  …  57
+Tabel B.2 Contoh isi draf pengkajian, seluruh data fiktif  …  58
