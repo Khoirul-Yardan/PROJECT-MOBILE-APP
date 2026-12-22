@@ -14,6 +14,7 @@ import 'bpjs_document.dart';
 import 'bpjs_format.dart';
 import 'bpjs_laporan_pdf.dart';
 import 'serial_queue.dart';
+import 'report_references.dart';
 import 'supabase_service.dart';
 import 'web_hub_config.dart';
 
@@ -210,17 +211,44 @@ class BpjsAiService {
   static Future<(BpjsAiCredential, Map<String, dynamic>)?> generateWithFallback(
     List<BpjsAiCredential> credentials,
     String transcriptText, {
+    ReportReferences? references,
     @visibleForTesting
     Future<Map<String, dynamic>?> Function(BpjsAiCredential)? generate,
   }) async {
+    final context =
+        references?.context ??
+        (generate == null
+            ? (await ReportReferences.load(transcriptText)).context
+            : '');
+    if (generate == null && context.isEmpty) return null;
     for (final c in credentials.take(3)) {
       final draft =
           await (generate?.call(c) ??
               generateDocumentation(
                 credential: c,
                 transcriptText: transcriptText,
+                ragContext: context,
+                production: true,
               ));
       if (draft != null) return (c, draft);
+    }
+    return null;
+  }
+
+  static Future<(BpjsAiCredential, Map<String, String>)?>
+  assessmentWithFallback(
+    List<BpjsAiCredential> credentials,
+    String transcript,
+    ReportReferences refs,
+  ) async {
+    if (refs.context.isEmpty) return null;
+    for (final c in credentials.take(3)) {
+      final data = await generatePengkajian(
+        credential: c,
+        transcriptText: transcript,
+        ragContext: refs.context,
+      );
+      if (data != null) return (c, data);
     }
     return null;
   }
@@ -255,11 +283,12 @@ class BpjsAiService {
   static Future<Map<String, String>?> generatePengkajian({
     required BpjsAiCredential credential,
     required String transcriptText,
+    String ragContext = '',
   }) async {
     try {
       final reply = await _callChat(
         credential: credential,
-        systemPrompt: PengkajianFormat.prompt,
+        systemPrompt: PengkajianFormat.prompt + ragContext,
         userText: transcriptText,
       );
       return reply == null ? null : PengkajianFormat.parse(reply);
@@ -473,6 +502,7 @@ class BpjsAiService {
   static Future<Map<String, dynamic>?> generateDocumentation({
     required BpjsAiCredential credential,
     required String transcriptText,
+    bool production = false,
     // K-025: kutipan RAG (BpjsRag.contextFor). Kosong = prompt lama persis.
     String ragContext = '',
   }) async {
@@ -483,6 +513,7 @@ class BpjsAiService {
         userText: transcriptText,
       );
       if (replyText == null) return null;
+      if (production) return parseReport(replyText, transcriptText);
       final jsonStart = replyText.indexOf('{');
       final jsonEnd = replyText.lastIndexOf('}');
       if (jsonStart == -1 || jsonEnd == -1 || jsonEnd <= jsonStart) {
@@ -490,6 +521,39 @@ class BpjsAiService {
       }
       final parsed = jsonDecode(replyText.substring(jsonStart, jsonEnd + 1));
       return parsed is Map<String, dynamic> ? parsed : {'ringkasan': replyText};
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Map<String, dynamic>? parseReport(String reply, String transcript) {
+    try {
+      final data = jsonDecode(
+        reply
+            .trim()
+            .replaceFirst(RegExp(r'^\x60{3}(?:json)?\s*'), '')
+            .replaceFirst(RegExp(r'\s*\x60{3}$'), ''),
+      );
+      const keys = [
+        'ringkasan',
+        'keluhan_utama',
+        'durasi_gejala',
+        'riwayat_kesehatan',
+        'hasil_anamnesis',
+      ];
+      if (data is! Map || keys.any((k) => data[k] is! String)) return null;
+      final summary = (data['ringkasan'] as String).trim();
+      if (summary.isEmpty ||
+          summary.length > 1200 ||
+          summary == transcript.trim() ||
+          RegExp(
+            r'(?:perawat|pasien)\s*:|\?.*\?',
+            caseSensitive: false,
+            dotAll: true,
+          ).hasMatch(summary)) {
+        return null;
+      }
+      return {for (final k in keys) k: data[k]};
     } catch (_) {
       return null;
     }
