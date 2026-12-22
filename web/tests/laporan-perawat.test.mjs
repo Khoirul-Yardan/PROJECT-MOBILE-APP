@@ -10,7 +10,8 @@ for (const s of sheets.slice(4, 8)) assert.ok(s.blocks.every((b) => b.rows.flat(
 assert.deepEqual(sheets[3].blocks[0].rows[0].slice(2), ['', ''], 'etiologi dan masalah kosong');
 // Tanpa format pengkajian: tidak ada isian percakapan.
 const kosong = reportSheets({ structured: { ringkasan: 'R' }, pasienNama: 'X' });
-assert.equal(kosong.length, 8);
+assert.equal(kosong.length, 9);
+assert.equal(kosong.at(-1).blocks[1].items[0].value,'R');
 assert.ok(!reportHtml(kosong).includes('class="lap-value lap-talk"'));
 assert.ok(!reportHtml(reportSheets({ structured: { pk_keluhan_utama: '<img>' } })).includes('<img>'));
 console.log('PASS laporan-perawat');
@@ -23,3 +24,9 @@ assert.ok(partial.includes('Belum tersusun; periksa transkrip asli.'));
 assert.ok(partial.includes('Tidak disebutkan dalam percakapan.'));
 assert.ok(partial.includes('Pasien sulit tidur'));
 assert.ok(partial.includes('Pasien: Saya sulit tidur.'));
+
+const patterns = sheets[1].blocks[1].rows;
+assert.ok(patterns.every(row=>row[2] && row[3] && row[4]));
+assert.ok(!reportHtml(sheets).includes('Tidak disebutkan dalam percakapan.'));
+assert.ok(reportHtml(sheets).includes('SIM-001'));
+assert.ok(reportHtml(sheets).includes('Ny. Contoh'));

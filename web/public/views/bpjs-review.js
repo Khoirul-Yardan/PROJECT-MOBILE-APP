@@ -15,7 +15,7 @@ import { navigate } from '../router.js';
 import { enrichDraft } from '../report-draft.js';
 import { Native } from '../bridge.js';
 import { buildBlocks, toPlainText, comparisonLines, dedupeTranscript, formatDate, SOURCE_MARK, BLANK } from '../dokumen-format.js';
-import { reportSheets, reportHtml, SAMPLE_REPORT } from '../laporan-perawat.js';
+import { reportSheets, reportHtml, SAMPLE_REPORT, patternPeriods } from '../laporan-perawat.js';
 
 const STATUS_LABEL = {
   recording: 'Merekam',
@@ -298,7 +298,7 @@ export default async function render(root) {
 
   function openSample() {
     const detailEl = detailShell('Contoh laporan', null);
-    detailEl.appendChild(h('<p class="card small" role="status"><strong>CONTOH dengan data fiktif.</strong> Beginilah bentuk laporan perawat yang dihasilkan dari rekaman percakapan.</p>'));
+    detailEl.appendChild(h('<p class="card small" role="status"><strong>CONTOH dengan data fiktif.</strong> Contoh ini memuat 11 topik wawancara. Identitas dan data pendaftaran adalah data latihan. Pemeriksaan, diagnosis, dan rencana tetap memerlukan catatan tenaga kesehatan.</p>'));
     detailEl.appendChild(h(LEGEND));
     detailEl.appendChild(h(`<div class="lap-report lap-report--sample">${reportHtml(reportSheets(SAMPLE_REPORT))}</div>`));
     el.replaceChildren(detailEl);
@@ -354,21 +354,26 @@ export default async function render(root) {
     const session = entry.session;
     const kind = entry.kind;
     const doc = docs.get(session.id) ?? null;
-    const { rows: transcript, removed } = dedupeTranscript(transcripts.get(session.id) ?? [], doc?.alur_percakapan);
-    const structured = doc?.dokumentasi_terstruktur ?? {};
+    const { rows: transcript, removed, recovered } = dedupeTranscript(transcripts.get(session.id) ?? [], doc?.alur_percakapan);
+    const source = { ...doc?.dokumentasi_terstruktur };
     const comparison = doc?.perbandingan ?? null;
-    const blocks = buildBlocks({
+    const edited = comparison?.disunting_perawat === true;
+    if (!edited && !source.ringkasan && doc?.ringkasan) source.ringkasan = doc.ringkasan;
+    const lines = transcript.map(t=>({speaker:t.speaker,text:t.text_segment}));
+    const draft = kind === 'bpjs' ? enrichDraft(source,lines,{edited}) : null;
+    const structured = draft?.data ?? source;
+    const documentBlocks = () => buildBlocks({
       dokterNama: session.dokter_nama,
       dokterInstansi: session.dokter_instansi,
       pasienNama: session.pasien_nama,
       tanggal: formatDate(session.created_at),
       structured,
-      transcript: transcript.map((t) => ({ speaker: t.speaker, text: t.text_segment })),
+      transcript: lines,
       processLines: comparisonLines(comparison),
       anamnesis: kind === 'anamnesis',
-      edited: comparison?.disunting_perawat === true,
+      edited: edited && !draft?.added.length,
     });
-    const plainText = toPlainText(blocks);
+    const blocks = documentBlocks();
 
     const detailEl = detailShell(session.pasien_nama, () => confirmDelete(entry, () => { renderList(); showList(); }));
 
@@ -382,13 +387,15 @@ export default async function render(root) {
         <p class="small muted" style="margin:4px 0;">Draf otomatis — perlu diverifikasi sebelum dipakai.</p>
       </div>`));
 
+    if (recovered) detailEl.appendChild(h(`<p class="muted small" role="status">${recovered} baris dilengkapi dari arsip percakapan sesi ini.</p>`));
+    if (draft?.added.length) detailEl.appendChild(h(`<p class="card small" role="status">${draft.added.length} bagian dilengkapi dari catatan atau kutipan sesi ini. Periksa di Pratinjau laporan perawat sebelum dibagikan. Arsip asli tetap tersimpan.</p>`));
     if (removed > 0) {
       detailEl.appendChild(h(`<p class="muted small no-print" role="status">${removed} baris transkrip yang tersimpan ganda tidak ditampilkan dan tidak ikut disalin.</p>`));
     }
 
     const ask = h('<button type="button" class="btn btn-outline no-print" style="margin-bottom:14px">Tinjau dan tanya di Chat</button>');
     ask.onclick = () => {
-      stageDocument(session, tab === 'laporan' ? draft.data : structured);
+      stageDocument(session, structured);
       navigate('/chat?document=selected');
     };
     detailEl.appendChild(ask);
@@ -409,10 +416,8 @@ export default async function render(root) {
     }
 
     // Dua tampilan hasil: dokumen teks dan lembar formulir laporan perawat.
-    const lines = transcript.map((t) => ({ speaker: t.speaker, text: t.text_segment }));
     const docView = h(`<div><p class="muted small no-print">Isi yang disalin, dicetak, dan diekspor sebagai dokumen.</p>
       <article class="card dok-paper">${documentHtml(blocks)}</article></div>`);
-    const draft = enrichDraft(structured, lines);
     let reportView = null;
     let tab = 'dokumen';
     if (kind === 'bpjs') {
@@ -431,6 +436,12 @@ export default async function render(root) {
         cell.setAttribute('aria-label',cell.dataset.draftKey.slice(3).replaceAll('_',' '));
         cell.oninput = () => {
           const value = cell.innerText.trim();
+          const row = cell.closest('tr');
+          if (row && row.cells.length === 5) {
+            const periods = patternPeriods(value,cell.dataset.draftKey,draft.data);
+            row.cells[3].textContent = periods[0];
+            row.cells[4].textContent = periods[1];
+          }
           draft.data[cell.dataset.draftKey] = cell.dataset.draftKey === 'pk_data_subjektif'
             ? value.replace(/^DS:\s*/,'').replace(/\s*DO:$/,'') : value;
         };
@@ -442,6 +453,7 @@ export default async function render(root) {
       tabs.querySelectorAll('[data-tab]').forEach((b) => {
         b.onclick = () => {
           tab = b.dataset.tab;
+          if (tab === 'dokumen') docView.querySelector('.dok-paper').innerHTML = documentHtml(documentBlocks());
           tabs.querySelectorAll('[data-tab]').forEach((x) => {
             x.classList.toggle('on', x === b);
             x.setAttribute('aria-selected', String(x === b));
@@ -467,7 +479,7 @@ export default async function render(root) {
 
     const actionsEl = h('<div class="row no-print" style="gap:10px;flex-wrap:wrap;"></div>');
     const copyBtn = h('<button class="btn btn-primary" style="flex:1;min-width:140px;">Salin Dokumen</button>');
-    copyBtn.onclick = () => copyAction(tab === 'laporan' ? reportView.querySelector('.lap-report').innerText : plainText, markSentOnce);
+    copyBtn.onclick = () => copyAction(tab === 'laporan' ? reportView.querySelector('.lap-report').innerText : toPlainText(documentBlocks()), markSentOnce);
     actionsEl.appendChild(copyBtn);
 
     // "Cetak" needs no native bridge or extra library: every browser's own
@@ -497,9 +509,9 @@ export default async function render(root) {
             dokterInstansi: session.dokter_instansi,
             pasienNama: session.pasien_nama,
             createdAt: session.created_at,
-            structured: tab === 'laporan' ? draft.data : structured,
-            transcript: transcript.map((t) => ({ speaker: t.speaker, text: t.text_segment })),
-            comparison: doc?.perbandingan ?? null,
+            structured,
+            transcript: lines,
+            comparison: draft?.added.length && edited ? {...comparison,disunting_perawat:false} : comparison,
           });
           if (!result || !result.ok) throw new Error(result?.message || 'Jembatan native tidak merespons.');
           toast(`File ${format.toUpperCase()} siap dibagikan.`);
