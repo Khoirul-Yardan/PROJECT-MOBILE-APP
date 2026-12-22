@@ -57,3 +57,24 @@ assert.ok(!source.ringkasan.includes('?') && source.ringkasan.includes('Nyeri'))
 const other = {ringkasan:'Pasien tidak merasa mual.'};
 assert.equal(prepareSummary(other,[]),false);
 assert.equal(other.ringkasan,'Pasien tidak merasa mual.');
+
+import {extendedQuestions} from '../public/report-draft.js';
+const complete = guidedDraft({},[],[...audit,...extendedQuestions.map(([field])=>({field,via:'ketik',final:'Jawaban '+field}))]);
+assert.equal(complete.guided.total,14);
+for (const [field] of extendedQuestions) assert.equal(complete.data[field],'Jawaban '+field);
+assert.match(complete.data.pk_data_subjektif,/Jawaban pk_pola_nutrisi/);
+assert.match(complete.data.riwayat_kesehatan,/Tidak tahu/);
+
+import {sessionDocuments} from '../public/report-draft.js';
+const versions=[
+  {session_id:'a',dokumentasi_terstruktur:{ringkasan:'Baru',pk_pola_nutrisi:''},perbandingan:{disunting_perawat:true}},
+  {session_id:'b',dokumentasi_terstruktur:{pk_pola_aktivitas:'Sesi lain'}},
+  {session_id:'a',dokumentasi_terstruktur:{ringkasan:'Awal',pk_pola_nutrisi:'Lama',pk_pola_eliminasi:'Catatan sesi',pk_tinjauan_web:{ruangan:'A',corrections:{ringkasan:'Lama'}}}},
+];
+const recovered = sessionDocuments(versions).get('a').dokumentasi_terstruktur;
+assert.equal(recovered.pk_pola_aktivitas,undefined);
+assert.equal(recovered.pk_pola_nutrisi,'');
+assert.equal(recovered.pk_pola_eliminasi,'Catatan sesi');
+assert.equal(recovered.pk_tinjauan_web.ruangan,'A');
+assert.equal(recovered.pk_tinjauan_web.corrections.ringkasan,undefined);
+assert.equal(versions[0].dokumentasi_terstruktur.pk_pola_eliminasi,undefined);

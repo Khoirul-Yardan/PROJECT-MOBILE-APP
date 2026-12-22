@@ -12,9 +12,9 @@ import {
 } from '../db.js';
 import { stageDocument } from '../chat-document.js';
 import { navigate } from '../router.js';
-import { bindReport, saveReview } from '../report-review.js';
+import { bindReport, reviewQueue } from '../report-review.js';
 import { proposeReport } from '../report-ai.js';
-import { enrichDraft, guidedDraft, reviewGaps, editableKeys, prefillInterview, prepareSummary } from '../report-draft.js';
+import { sessionDocuments, enrichDraft, guidedDraft, reviewGaps, editableKeys, prefillInterview, prepareSummary } from '../report-draft.js';
 import { Native } from '../bridge.js';
 import { buildBlocks, toPlainText, comparisonLines, dedupeTranscript, formatDate, SOURCE_MARK, BLANK } from '../dokumen-format.js';
 import { reportSheets, reportHtml, SAMPLE_REPORT, patternPeriods } from '../laporan-perawat.js';
@@ -98,8 +98,7 @@ export default async function render(root) {
       fetchKomunikasiEvents(),
     ]);
     sessions = s;
-    docs = new Map();
-    d.forEach((x) => { if (!docs.has(x.session_id)) docs.set(x.session_id, x); });
+    docs = sessionDocuments(d);
     transcripts = new Map();
     t.forEach((x) => {
       if (!transcripts.has(x.session_id)) transcripts.set(x.session_id, []);
@@ -262,7 +261,15 @@ export default async function render(root) {
     }).join('');
   }
 
+  let activeQueue;
+  const flush = () => activeQueue?.flush();
+  function leaveReport() {
+    flush();
+    if (activeQueue) activeQueue.notify = ()=>{};
+    activeQueue = null;
+  }
   function showList() {
+    leaveReport();
     el.replaceChildren(listPage);
     renderList();
   }
@@ -294,9 +301,7 @@ export default async function render(root) {
     }
   }
 
-  const LEGEND = '<p class="muted small no-print"><span class="lap-key"></span> Bagian berwarna diisi otomatis dari percakapan dan wajib diperiksa. '
-    + '“Tidak disebutkan” berarti topik tidak ditemukan oleh AI; “belum tersusun” berarti hasil belum tersedia dan harus dicocokkan dengan transkrip. '
-    + 'Keduanya tidak menunjukkan bahwa keluhan disangkal. Perawat melengkapi kolom pemeriksaan, diagnosis dan rencana berdasarkan catatan yang sah. Geser tabel ke samping bila terpotong.</p>';
+  const LEGEND = '<p class="muted small no-print"><span class="lap-key"></span> Periksa isian dari percakapan. Data yang belum tercatat perlu dikonfirmasi. Lengkapi pemeriksaan, diagnosis dan rencana hanya dari catatan yang sah.</p>';
 
   function openSample() {
     const detailEl = detailShell('Contoh laporan', null);
@@ -355,15 +360,21 @@ export default async function render(root) {
   function openSession(entry) {
     const session = entry.session;
     const kind = entry.kind;
-    const doc = docs.get(session.id) ?? null;
+    const archived = docs.get(session.id);
+    const canCreate = !archived && session.perawat_id && transcripts.get(session.id)?.length && !['recording','processing'].includes(session.status);
+    const queue = activeQueue = reviewQueue(archived || (canCreate ? {isNew:true,session_id:session.id} : null),session);
+    const doc = queue.doc;
+    if (doc) docs.set(session.id,doc);
     const { rows: transcript, removed, recovered } = dedupeTranscript(transcripts.get(session.id) ?? [], doc?.alur_percakapan);
     const source = { ...doc?.dokumentasi_terstruktur };
-    const review = structuredClone(source.pk_tinjauan_web && typeof source.pk_tinjauan_web === 'object' ? source.pk_tinjauan_web : {});
+    const review = queue.review ? structuredClone(queue.review) : structuredClone(source.pk_tinjauan_web && typeof source.pk_tinjauan_web === 'object' ? source.pk_tinjauan_web : {});
     delete source.pk_tinjauan_web;
     const comparison = doc?.perbandingan ?? null;
     const guided = kind === 'anamnesis';
     const audit = comparison?.audit_jawaban;
     const edited = comparison?.disunting_perawat === true;
+    const protectedKeys = new Set(edited ? (Array.isArray(comparison.kolom_disunting) ?
+      comparison.kolom_disunting : Object.keys(source)) : []);
     if (!edited && !source.ringkasan && doc?.ringkasan) source.ringkasan = doc.ringkasan;
     const lines = transcript.map(t=>({speaker:t.speaker,text:t.text_segment}));
     if (guided && !lines.length && Array.isArray(audit)) {
@@ -372,10 +383,18 @@ export default async function render(root) {
         lines.push({speaker:'perawat',text:a.pertanyaan},{speaker:'pasien',text:a.final});
       }
     }
-    const draft = guided ? guidedDraft(source,lines,audit,edited) : enrichDraft(source,lines,{edited});
+    const draft = guided ? guidedDraft(source,lines,audit,edited) : enrichDraft(source,lines);
+    for (const key of protectedKeys) if (Object.hasOwn(source,key)) draft.data[key]=source[key];
     const structured = draft.data;
-    if (!edited && !guided) prefillInterview(structured,lines);
-    const localSummary = !edited && !Object.hasOwn(review.corrections || {},'ringkasan') && prepareSummary(structured,lines);
+    if (!guided) {
+      const filled = {...structured};
+      prefillInterview(filled,lines);
+      for (const [key,value] of Object.entries(filled)) {
+        if (!protectedKeys.has(key)) structured[key]=value;
+      }
+    }
+    if (!structured.tanggal_pengkajian && session.created_at) structured.tanggal_pengkajian = formatDate(session.created_at);
+    const localSummary = !protectedKeys.has('ringkasan') && !Object.hasOwn(review.corrections || {},'ringkasan') && prepareSummary(structured,lines);
     for (const changes of [review.proposed, review.corrections]) {
       for (const [key,value] of Object.entries(changes || {})) {
         if (editableKeys.has(key) && typeof value==='string') structured[key] = value;
@@ -453,27 +472,50 @@ export default async function render(root) {
     let tab = 'dokumen';
     {
       const sheets = reportSheets({ structured, pasienNama:session.pasien_nama, transcript:lines, review, guided });
-      let revision = 0;
+
       const markDirty = () => {
         showSource();
-        revision++;
+        queue.schedule(review);
         updateGaps();
         detailEl.querySelector('[data-export="pdf"]').hidden = true;
-        save.disabled = saving || !doc?.id;
-        status.textContent = 'Perubahan belum disimpan.';
+        save.disabled = !(doc?.id || doc?.isNew);
+        if (doc?.id || doc?.isNew) status.textContent = 'Menunggu simpan otomatis…';
       };
       reportView = h(`<div hidden>${LEGEND}
         <div class="card no-print small" style="margin-bottom:12px">
           ${guided ? '<strong>Anamnesis Terpandu · '+(draft.guided.total-draft.guided.missing.length)+' dari '+draft.guided.total+' jawaban jelas</strong><p>Pertanyaan standar dibacakan aplikasi (TTS). '+(draft.guided.missing.length ? 'Periksa '+escapeHtml(draft.guided.missing.join(', '))+'.' : 'Semua pertanyaan standar terjawab.')+'</p>' : ''}
+          <div class="report-refs small"></div>
           <button type="button" class="btn btn-outline" id="draft-ai">Susun draf dengan AI</button>
           <p class="small">AI dapat menyusun ringkasan dan mengisi bagian wawancara dari jawaban pasien. Periksa saran sebelum menerapkannya.</p>
           <strong class="review-count" aria-live="polite"></strong>
           <p></p><div class="review-gaps"></div>
           Ketuk kolom untuk melengkapi laporan. Salin diagnosis medis hanya dari catatan dokter. Gunakan Salin Laporan atau Cetak untuk menyertakan kolom manual.
-          <p role="status" class="review-status">${doc?.id ? (doc.dokumentasi_terstruktur?.pk_tinjauan_web ? 'Isian tersimpan telah dimuat.' : 'Simpan setelah memeriksa isian.') : 'Penyimpanan tidak tersedia. Salin atau cetak sebelum keluar.'}</p>
+          <p role="status" class="review-status">${doc?.id || doc?.isNew ? (doc.dokumentasi_terstruktur?.pk_tinjauan_web ? 'Isian tersimpan telah dimuat.' : 'Perubahan disimpan otomatis ke akun Anda.') : 'Penyimpanan tidak tersedia. Salin atau cetak sebelum keluar.'}</p>
           <button class="btn btn-primary" type="button" id="save-review" disabled>Simpan isian laporan</button>
         </div>
         <div class="lap-report">${reportHtml(sheets)}</div></div>`);
+      function showReferences() {
+        const sources = review.rag?.sources || comparison?.rag_sources;
+        const roles = review.rag ? review.assistant : [
+          comparison?.llm_provider && 'Ringkasan oleh '+comparison.llm_provider,
+          comparison?.pengkajian_provider && 'Pengkajian oleh '+comparison.pengkajian_provider,
+        ].filter(Boolean).join(' · ');
+        const labels = Array.isArray(sources) ? [...new Set(sources.filter(Boolean).map(s=>[s.title,s.source].filter(Boolean).join(' · ')))] : [];
+        const note = reportView.querySelector('.report-refs');
+        note.textContent = labels.length ? 'RAG Perawat · '+(roles || 'Penyedia belum tercatat') : 'Rujukan AI belum tercatat.';
+        if (labels.length) {
+          const details = h('<details><summary>Lihat rujukan struktur laporan</summary></details>');
+          for (const label of labels) {
+            const line = document.createElement('p');
+            line.textContent = label;
+            details.append(line);
+          }
+          note.append(details);
+          if (review.rag ? review.rag.warning : comparison?.rag_bawaan_saja) note.append(' Panduan admin tidak termuat. Rujukan bawaan digunakan.');
+        }
+        note.append(' Kesesuaian SDKI dan ICD-10 perlu diverifikasi.');
+      }
+      showReferences();
       const save = reportView.querySelector('#save-review');
       const status = reportView.querySelector('.review-status');
       const counter = reportView.querySelector('.review-count');
@@ -503,22 +545,16 @@ export default async function render(root) {
           ? 'Pilih topik yang masih perlu dikonfirmasi.' : 'Semua topik memiliki isian. Periksa kesesuaiannya dengan sumber.';
       }
       updateGaps();
-      let saving = false;
-      save.onclick = async () => {
-        if (saving) return;
-        saving = save.disabled = true;
-        const current = revision;
-        status.textContent = 'Menyimpan…';
-        try {
-          await saveReview(doc,session,review);
-          if (docs.get(session.id)?.id === doc.id) docs.set(session.id,doc);
-          save.disabled = current === revision;
-          status.textContent = save.disabled ? 'Isian laporan tersimpan.' : 'Ada perubahan baru yang belum disimpan.';
-        } catch (error) {
-          save.disabled = false;
-          status.textContent = 'Belum tersimpan. Periksa koneksi dan buka ulang setelah menyalin laporan.';
-        } finally { saving = false; }
+      queue.notify = (message,disabled) => {
+        save.disabled = disabled;
+        status.textContent = message;
+        if (doc && docs.get(session.id)?.id === doc.id) docs.set(session.id,doc);
       };
+      save.onclick = queue.flush;
+      if (queue.review) {
+        queue.notify('Menyinkronkan perubahan…',true);
+        queue.flush();
+      }
       bindReport(reportView,review,markDirty);
       for (const cell of reportView.querySelectorAll('[data-draft-key]')) {
         cell.contentEditable = 'plaintext-only';
@@ -549,9 +585,12 @@ export default async function render(root) {
       }
       reportView.querySelector('#draft-ai').onclick = () => proposeReport({
         session,lines,
-        locked:key=>Object.hasOwn(review.corrections || {},key) || (edited && Object.hasOwn(source,key)),
-        apply(changes,label) {
+        locked:key=>Object.hasOwn(review.corrections || {},key) || protectedKeys.has(key),
+        apply(changes,label,rag) {
           if (!reportView.isConnected) return;
+          review.rag = rag;
+          review.assistant = label;
+          showReferences();
           for (const {key,text} of changes) {
             const cell = reportView.querySelector('[data-draft-key="'+key+'"]');
             if (!cell) continue;
@@ -567,7 +606,7 @@ export default async function render(root) {
             }
           }
           markDirty();
-          status.textContent='Draf AI diterapkan. Periksa isian lalu simpan laporan.';
+          status.textContent='Draf AI diterapkan. Menunggu simpan otomatis…';
         },
       });
       const tabs = h(`<div class="doc-filters no-print" role="tablist" aria-label="Bentuk hasil">
@@ -666,5 +705,11 @@ export default async function render(root) {
   };
   const unwatchA = watchBpjsSessions(refresh);
   const unwatchB = watchKomunikasi(refresh);
-  return { dispose: () => { unwatchA(); unwatchB(); } };
+  const syncEvents = [[window,'online'],[window,'pagehide'],[document,'visibilitychange']];
+  for (const [target,event] of syncEvents) target.addEventListener(event,flush);
+  return { dispose: () => {
+    leaveReport();
+    for (const [target,event] of syncEvents) target.removeEventListener(event,flush);
+    unwatchA(); unwatchB();
+  } };
 }

@@ -85,32 +85,20 @@ export async function fetchActivity() {
 export async function fetchNurseBpjsSessions() {
   const user = await currentUser();
   if (!user) return [];
-  const { data } = await sb
-    .from('bpjs_sessions')
-    .select('*')
-    .eq('perawat_id', user.id)
-    .order('created_at', { ascending: false });
-  return data ?? [];
+  return allPages(() => sb.from('bpjs_sessions').select('*')
+    .eq('perawat_id',user.id).order('created_at',{ascending:false}));
 }
 
 export async function fetchBpjsDocument(sessionId) {
-  const { data } = await sb
-    .from('bpjs_documents')
-    .select('*')
-    .eq('session_id', sessionId)
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  return data ?? null;
+  const {sessionDocuments} = await import('./report-draft.js');
+  const rows = await allPages(() => sb.from('bpjs_documents').select('*')
+    .eq('session_id',sessionId).order('created_at',{ascending:false}));
+  return sessionDocuments(rows).get(sessionId) ?? null;
 }
 
 export async function fetchBpjsTranscript(sessionId) {
-  const { data } = await sb
-    .from('bpjs_transcripts')
-    .select('*')
-    .eq('session_id', sessionId)
-    .order('timestamp_offset_ms');
-  return data ?? [];
+  return allPages(() => sb.from('bpjs_transcripts').select('*')
+    .eq('session_id',sessionId).order('timestamp_offset_ms'));
 }
 
 /** Marks a session as handed off to the doctor (copied/printed/shared) —
@@ -147,27 +135,33 @@ export function watchBpjsSessions(onChange) {
 // Papan Komunikasi (komunikasi_events). RLS keeps every row to its owner.
 // ---------------------------------------------------------------------
 
-/** Every document of the signed-in nurse's sessions in one query — the
- * history page searches these client-side instead of one request per
- * session. */
+// Urutan id menstabilkan batas halaman saat waktu rekaman sama.
+async function allPages(query) {
+  const rows = [];
+  for (;;) {
+    const {data,error} = await query().order('id').range(rows.length,rows.length+499);
+    if (error) throw error;
+    rows.push(...data);
+    if (data.length<500) return rows;
+  }
+}
+
 export async function fetchAllBpjsDocuments() {
   const user = await currentUser();
   if (!user) return [];
-  const { data } = await sb
+  return allPages(() => sb
     .from('bpjs_documents')
     .select('id,updated_at,session_id,ringkasan,dokumentasi_terstruktur,alur_percakapan,perbandingan,generated_by_llm_provider,created_at')
-    .order('created_at', { ascending: false });
-  return data ?? [];
+    .order('created_at', { ascending: false }));
 }
 
 export async function fetchAllBpjsTranscripts() {
   const user = await currentUser();
   if (!user) return [];
-  const { data } = await sb
+  return allPages(() => sb
     .from('bpjs_transcripts')
     .select('session_id,speaker,text_segment,timestamp_offset_ms,created_at')
-    .order('timestamp_offset_ms');
-  return data ?? [];
+    .order('session_id').order('timestamp_offset_ms'));
 }
 
 export async function fetchKomunikasiEvents(limit = 1000) {

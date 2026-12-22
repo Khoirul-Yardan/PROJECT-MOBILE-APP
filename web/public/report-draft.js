@@ -119,6 +119,16 @@ export const guidedFields = [
   ['keluhan_lain','Keluhan lain',/keluhan lain/i],
 ];
 
+export const extendedQuestions = [
+  ['pk_riwayat_penyakit_keluarga','Riwayat keluarga dan lingkungan',/riwayat penyakit keluarga/i],
+  ['pk_pola_nutrisi','Nutrisi',/pola makan dan minum/i],
+  ['pk_pola_eliminasi','Eliminasi',/buang air kecil dan besar/i],
+  ['pk_pola_aktivitas','Aktivitas',/aktivitas sehari/i],
+  ['pk_pola_istirahat_tidur','Tidur',/pola tidur/i],
+  ['pk_pola_kebersihan_diri','Kebersihan diri',/menjaga kebersihan diri/i],
+  ['pk_kebiasaan_merokok_alkohol','Merokok dan alkohol',/kebiasaan merokok/i],
+];
+
 export function reviewGaps(data) {
   return Object.keys(topics).filter(key=>{
     const text = data[key] || '';
@@ -128,30 +138,33 @@ export function reviewGaps(data) {
 
 export function guidedDraft(source, lines, audit, edited = false) {
   const accepted = new Map();
-  function capture(question, answer) {
-    const field = guidedFields.find(([, , re])=>re.test(question || ''));
+  const all = [...guidedFields,...extendedQuestions];
+  function capture(question, answer, id) {
+    const field = all.find(([key])=>key===id) || all.find(([, , re])=>re.test(question || ''));
     if (field) accepted.set(field[0],typeof answer === 'string' ? answer.trim() : '');
   }
   lines.forEach((t,i)=>{
     if (t.speaker==='pasien' && lines[i-1]?.speaker==='perawat') capture(lines[i-1].text,t.text);
   });
   if (Array.isArray(audit)) for (const a of audit) {
-    if (a?.pertanyaan) capture(a.pertanyaan,a.via==='dilewati' ? '' : a.final);
+    if (a?.pertanyaan || a?.field) capture(a.pertanyaan,a.via==='dilewati' ? '' : a.final,a.field);
   }
   const data = {...source};
-  for (const [key] of guidedFields) {
+  for (const [key] of all) {
+    if (edited && Object.hasOwn(source,key)) continue;
     if (!accepted.has(key)) continue;
     if (accepted.get(key)) data[key] = accepted.get(key);
     else delete data[key];
   }
-  const join = keys => guidedFields.filter(([key])=>keys.includes(key) && available(data[key]))
+  const questions = [...guidedFields,...extendedQuestions.filter(([key])=>accepted.has(key))];
+  const join = keys => questions.filter(([key])=>keys.includes(key) && available(data[key]))
     .map(([key,label])=>label+': '+data[key]).join('\n');
   const sections = {
     pk_keluhan_utama:['keluhan_utama'],
     pk_riwayat_penyakit_sekarang:['durasi_gejala','lokasi_dan_berat','keluhan_lain'],
     pk_riwayat_penyakit_dahulu:['riwayat_penyakit','alergi'],
     pk_terapi_obat_digunakan:['obat_rutin'],
-    pk_data_subjektif:guidedFields.map(([k])=>k),
+    pk_data_subjektif:questions.map(([k])=>k),
   };
   for (const [key,keys] of Object.entries(sections)) {
     if (!available(data[key]) && !(edited && Object.hasOwn(data,key)) && join(keys)) data[key] = join(keys);
@@ -165,12 +178,16 @@ export function guidedDraft(source, lines, audit, edited = false) {
     draft.data[key] = extra.data[key].replace(/\[Baris \d+\]/g,'[Jawaban akhir]');
     draft.added.push(key);
   }
-  const gaps = guidedFields.filter(([key])=>!available(data[key]) || uncertain.test(data[key])).map(([,label])=>label);
-  draft.guided = { total:guidedFields.length, missing:gaps };
+  const gaps = questions.filter(([key])=>!available(data[key]) || uncertain.test(data[key])).map(([,label])=>label);
+  draft.guided = { total:questions.length, missing:gaps };
   draft.missing = reviewGaps(draft.data).map(k=>k.slice(3).replaceAll('_',' '));
   const pending = [...new Set([...gaps,...draft.missing])];
   if (!available(source.pk_belum_tergali)) draft.data.pk_belum_tergali = pending.length
     ? 'Perlu dikonfirmasi: '+pending.join(', ') : 'Cocokkan jawaban dengan catatan asli.';
+  if (!edited) {
+    if (!available(draft.data.riwayat_kesehatan)) draft.data.riwayat_kesehatan = join(['riwayat_penyakit','alergi','obat_rutin','pk_riwayat_penyakit_keluarga']);
+    if (!available(draft.data.hasil_anamnesis)) draft.data.hasil_anamnesis = join(['keluhan_utama','durasi_gejala','lokasi_dan_berat','keluhan_lain']);
+  }
   return draft;
 }
 
@@ -237,4 +254,42 @@ export function prepareSummary(data, lines) {
   }
   data.ringkasan = points.length ? points.join('\n') : 'Ringkasan belum dapat dipisahkan dari dialog. Periksa sumber atau susun ulang dengan AI.';
   return true;
+}
+
+// Input diurutkan dari versi terbaru. Jangan mengubah baris asli atau menimpa kolom yang sengaja dikosongkan.
+export function sessionDocuments(rows) {
+  const docs = new Map();
+  for (const row of rows) {
+    const latest = docs.get(row.session_id);
+    if (!latest) {
+      docs.set(row.session_id,{...row,originalFields:row.dokumentasi_terstruktur,dokumentasi_terstruktur:{...row.dokumentasi_terstruktur}});
+      continue;
+    }
+    // Flutter menyimpan versi baru. Pertahankan koreksi, jangan salin saran AI usang.
+    const old = row.dokumentasi_terstruktur?.pk_tinjauan_web;
+    if (old && !latest.dokumentasi_terstruktur?.pk_tinjauan_web) {
+      const previous = structuredClone(old);
+      delete previous.proposed;
+      delete previous.assistant;
+      delete previous.rag;
+      for (const key of Object.keys(previous.corrections || {})) {
+        if (latest.perbandingan?.disunting_perawat && Object.hasOwn(latest.dokumentasi_terstruktur || {},key)
+            && latest.dokumentasi_terstruktur[key] !== row.dokumentasi_terstruktur[key]) delete previous.corrections[key];
+      }
+      latest.dokumentasi_terstruktur = {...latest.dokumentasi_terstruktur,pk_tinjauan_web:previous};
+    }
+    // Koreksi pembicara dapat membalik arti jawaban. Hindari penggabungan transkrip berbeda.
+    if (latest.alur_percakapan?.length && row.alur_percakapan?.length &&
+        JSON.stringify(latest.alur_percakapan)!==JSON.stringify(row.alur_percakapan)) continue;
+    for (const [key,value] of Object.entries(row.dokumentasi_terstruktur || {})) {
+      if (editableKeys.has(key) && !Object.hasOwn(latest.dokumentasi_terstruktur,key) && available(value)) {
+        latest.dokumentasi_terstruktur[key] = value;
+      }
+    }
+    if (!latest.alur_percakapan?.length && row.alur_percakapan?.length) latest.alur_percakapan = row.alur_percakapan;
+    if (!latest.perbandingan?.audit_jawaban && row.perbandingan?.audit_jawaban) {
+      latest.perbandingan = {...latest.perbandingan,sumber:row.perbandingan.sumber,audit_jawaban:row.perbandingan.audit_jawaban};
+    }
+  }
+  return docs;
 }

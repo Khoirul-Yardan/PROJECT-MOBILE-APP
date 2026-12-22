@@ -89,10 +89,10 @@ export const SAMPLE_REPORT = {
 };
 
 export function patternPeriods(text, key, data) {
-  const match = text.match(/\bSebelum MRS:\s*(.+?)\s+Saat MRS:\s*(.+)$/i);
+  const match = text.match(/\bsebelum (?:MRS|masuk rumah sakit|dirawat)[:,]?\s+(.+?)[,.;]?\s+(?:saat MRS|saat dirawat|selama dirawat)[:,]?\s+(.+)$/is);
   return ['sebelum','saat'].map((period,i)=>{
     const saved = data[key+'_'+period+'_mrs'];
-    return typeof saved === 'string' && saved.trim() ? saved : match?.[i+1] || '';
+    return typeof saved === 'string' ? saved : match?.[i+1] || '';
   });
 }
 
