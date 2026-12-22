@@ -615,3 +615,9 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Mohon Claude Code catat di KEPUTUSAN.md. Berdasarkan keluhan pengguna, halaman utama tampil sebelum rincian selesai dimuat, dengan hasil verifikasi akun digunakan ulang paling lama 20 detik untuk navigasi biasa. Rute klinis dan pengiriman chat tetap memeriksa ruang kerja ke server. Perapian tanda pisah pada tampilan jawaban tidak mengubah isi transkrip.
 - Pemilih menyaring model percakapan sesuai layanan API pribadi, termasuk Claude, dengan pencarian untuk daftar panjang. Tidak mengubah pipeline STT.
 - Tombol aplikasi di landing memakai /buka melalui relay. Setiap klik membaca pengaturan publik app_settings.mobile_web milik admin, memvalidasi asal HTTPS dan mengarahkan tanpa cache. Jika dinonaktifkan atau tidak valid, pengunjung menerima pemberitahuan tanpa diarahkan ke tunnel lama. Tidak ada perubahan skema, panel admin, atau APK.
+
+## 2026-12-22 — Pilihan model dan isian wawancara BPJS (Codex)
+
+- Mohon Claude Code catat di KEPUTUSAN.md. Atas permintaan pengguna, katalog pribadi memakai pilihan per penyedia tanpa kolom pencarian. ID manual tetap tersedia untuk koneksi khusus atau jika daftar gagal dimuat.
+- Contoh fiktif mencakup sebelas topik wawancara dan administrasi simulasi. Dokumen serta laporan web BPJS menggunakan draf yang sama, dilengkapi dari catatan lama dan kutipan bernomor setelah pencocokan arsip sesi. Perubahan hanya di memori untuk peninjauan perawat. Arsip, transkrip, STT, prompt native dan hasil evaluasi PA tidak diubah.
+- Mohon selaraskan format administrasi dan kolom waktu eksplisit dengan bpjs_laporan_pdf.dart dan bpjs_format.dart bila diperlukan. Payload ekspor memakai struktur yang sama. Diagnosis, pemeriksaan dan perencanaan tetap tanggung jawab tenaga kesehatan.
