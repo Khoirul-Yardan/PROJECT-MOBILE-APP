@@ -6,9 +6,9 @@ import { navigate } from '../router.js';
 import { openModelPicker, modelLabel } from '../model-picker.js';
 import { Native } from '../bridge.js';
 import { cachedWorkspaceMode } from '../workspace-mode.js';
-import { programming, MEDICAL_LIMIT, prepareMessages } from '../chat-policy.js';
+import { programming, blockedReply, REPLY_STYLE, MEDICAL_LIMIT, prepareMessages } from '../chat-policy.js';
 import { botFace } from '../bot-face.js';
-import { groupPicker, teamRole } from '../chat-groups.js';
+import { groupPicker, teamRole, teamError } from '../chat-groups.js';
 import { chatExtras } from '../chat-extras.js';
 import { skillsFor, providerSkills } from '../skills.js';
 import { showChatProgress } from '../chat-progress.js';
@@ -505,7 +505,7 @@ export default async function render(root) {
     const byline = !fromMe && !isError && (!local || privateTurn)
       ? `<strong class="tag">${face.image} ${escapeHtml(face.name || author.label)}${contributions.length ? ' · Ketua' : ''}</strong>` : '';
     const note = privateTurn && fromMe ? '<small class="rag-refs">Pesan terpisah · tidak disimpan di riwayat NAWALA</small>' : '';
-    const ragNote = ragProfile && !refs ? `<small class="rag-refs">RAG · ${escapeHtml(ragProfile)} · tanpa kutipan yang cocok</small>` : '';
+    const ragNote = ragProfile && !refs ? `<small class="rag-refs">Tidak ada rujukan yang cocok di ${escapeHtml(ragProfile)}.</small>` : '';
     const node = h(`<div class="bubble ${cls}">${byline}<span>${content}</span>${refs}${ragNote}${note}</div>`);
     if (!fromMe && !isError && (!local || privateTurn)) {
       node.style.setProperty('--bot-light',face.light);
@@ -514,14 +514,16 @@ export default async function render(root) {
     if (contributions.length) {
       // Masukan tetap terlihat terpisah dari sintesis dan tidak ikut riwayat.
       const notes = h('<div class="team-notes"></div>');
-      for (const { peer, role, opinion } of contributions) {
+      for (const { peer, role, opinion, reason } of contributions) {
         const avatar = botFace(uid,peer);
-        const item = h('<details><summary>'+avatar.image+'<span></span></summary><p></p></details>');
+        const item = opinion
+          ? h('<details><summary>'+avatar.image+'<span></span></summary><p></p></details>')
+          : h('<div class="team-status"><span></span><p></p></div>');
         item.style.setProperty('--bot-light',avatar.light);
         item.style.setProperty('--bot-dark',avatar.dark);
-        item.querySelector('span').textContent = (avatar.name || peer.label)+' · '+role.title
-          + (opinion ? '' : ' · tidak tersedia');
-        item.querySelector('p').textContent = opinion || 'Masukan tidak disertakan dalam jawaban ketua.';
+        item.querySelector('span').textContent = (avatar.name || peer.label)+' · '+role.title;
+        if (opinion) item.querySelector('p').innerHTML = formatMarkdownLite(opinion, false);
+        else item.querySelector('p').textContent = reason;
         notes.append(item);
       }
       node.append(notes);
@@ -563,12 +565,20 @@ export default async function render(root) {
    * just with a data: URI instead of a link. */
   const IMAGE_URL_RE = /^(?:data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]+|https:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+)$/;
 
-  function formatMarkdownLite(text) {
-    let html = escapeHtml(text);
+  function formatMarkdownLite(text, images = true) {
+    // Rapikan hanya prosa tampilan. Pertahankan rentang, kutipan dan kode.
+    let fenced = false;
+    const readable = text.split('\n').map(line => {
+      if (/^\s*(?:\x60{3}|~~~)/.test(line)) { fenced = !fenced; return line; }
+      if (fenced || /["“”\x60]|^\s*(?:>|pasien:|perawat:)|https?:\/\//i.test(line)) return line;
+      return line.replace(/^—\s+/, '• ').replace(/(\p{L})\s*—\s*(?=\p{L})/gu, '$1, ');
+    }).join('\n');
+    let html = escapeHtml(readable);
+    html = html.replace(/^#{1,6}[ \t]+(.+)$/gm, '<strong class="reply-heading">$1</strong>');
     html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     html = html.replace(/(^|\n)[-*]\s+/g, '$1• ');
     html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (match, alt, url) => {
-      if ((medical && !url.startsWith('data:')) || !IMAGE_URL_RE.test(url)) return match;
+      if (!images || (medical && !url.startsWith('data:')) || !IMAGE_URL_RE.test(url)) return match;
       return `<img src="${url}" alt="${escapeQuotesOnly(alt)}" class="chat-image" loading="lazy" />`;
     });
     // API grounding sources are plain URL lines. Link only whole lines so
@@ -577,7 +587,7 @@ export default async function render(root) {
     return html;
   }
 
-  function renderMessages() {
+  function renderMessages(focusReply = false) {
     clearProgress();
     clearProgress = () => {};
     messagesEl.innerHTML = '';
@@ -605,11 +615,15 @@ export default async function render(root) {
     list.forEach((m) => messagesEl.appendChild(bubble(m.text, m.fromMe, m)));
     if (sending) clearProgress = showChatProgress(messagesEl, {
       provider: entry.label,
-      portrait: botFace(uid,entry.members?.[0] || entry).image,
+      face: botFace(uid,entry.members?.[0] || entry),
       startedAt: shared.startedAt.get(entry.id) ?? Date.now(),
       onStop: () => stopInflight(entry),
     });
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    const last = messagesEl.lastElementChild;
+    // Saat balasan panjang tiba, mulai dari judul agar baris pertama tidak terlewat.
+    if (focusReply && last?.classList.contains('them')) {
+      messagesEl.scrollTop += last.getBoundingClientRect().top - messagesEl.getBoundingClientRect().top - 8;
+    } else messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
   async function runSkill(text) {
@@ -736,6 +750,7 @@ export default async function render(root) {
       inputEl.focus();
       return;
     }
+    const greeting = !attachment && /^(?:halo+|hai+|hi+|hello+|selamat (?:pagi|siang|sore|malam)|assalamualaikum)[\s!,.?]*$/i.test(text);
     const translation = command === '/terjemah' || (!command && /^(?:tolong\s+)?(?:terjemah(?:kan|in)?|translate)\s+\S/i.test(text));
     // Transkrip yang ditempel ke agent Mastra: tanya dulu mau diapakan, supaya
     // pengguna tidak menebak apa yang akan dilakukan agent.
@@ -797,24 +812,29 @@ export default async function render(root) {
       // bersama pertanyaan sebelumnya supaya rujukannya tidak meleset.
       const asked = history.filter((m) => m.role === 'user');
       const ragQuery = text.split(/\s+/).length < 6 && asked.length > 1 ? `${asked[asked.length - 2].text} ${text}` : text;
-      const rag = await ragForMessage(ragQuery + (attachment ? ' ' + attachment.slice(0,1200) : ''), { translation });
+      const rag = await ragForMessage(ragQuery + (attachment ? ' ' + attachment.slice(0,1200) : ''), { skipRetrieval: translation || greeting });
       if ((cachedWorkspaceMode() === 'medis') !== medical || (await sessionUser()) !== uid) throw new Error('Ruang kerja berubah. Buka ulang chat.');
       if (cancelState.cancelled) return;
       if (rag.warning) toast(rag.warning);
       const messagesFor = (bot, role, advice) => prepareMessages({
-        medical, rag, history, attachment, advice, translation, role,
+        medical, rag, history, attachment, advice, translation, role:[role, REPLY_STYLE].filter(Boolean).join(' '),
         custom:systemPromptByEntry.get(bot.id), style:botFace(uid,bot).style === 'Seimbang' ? '' : 'Gaya jawaban: '+botFace(uid,bot).style,
       });
       // Paling banyak dua rekan. Tunggu bersamaan agar latensi tidak dijumlahkan.
       contributions = await Promise.all(team.map(async (peer,i) => {
         const role = teamRole(peer,i+1);
-        const instruction = 'Peran tim: '+role.title+'. '+role.task+' Berikan masukan singkat untuk ketua sesuai permintaan, maksimal 100 kata.';
+        const instruction = greeting
+          ? 'Peran tim: '+role.title+'. Ini hanya sapaan. Beri satu kalimat sambutan singkat tanpa daftar fitur, alat atau batasan.'
+          : 'Peran tim: '+role.title+'. '+role.task+' Berikan masukan singkat untuk ketua sesuai permintaan, maksimal 100 kata.';
         try {
           const result = await sendChat(peer,messagesFor(peer,instruction));
-          const opinion = peer.format === 'mastra-agent' ? extractAgentAction(result).text : result;
-          if (!medical || !programming(opinion)) return { peer, role, opinion };
-        } catch { /* Ketua tetap bisa menjawab bila rekan tidak tersambung. */ }
-        return { peer, role, opinion:'' };
+          const opinion = (peer.format === 'mastra-agent' ? extractAgentAction(result).text : result).trim();
+          if (!opinion) return { peer, role, reason:'Bot tidak mengirim teks jawaban.' };
+          if (medical && blockedReply(opinion)) return { peer, role, reason:'Masukan disaring oleh batas pemrograman mode Medis.' };
+          return { peer, role, opinion };
+        } catch (error) {
+          return { peer, role, reason:teamError(error) };
+        }
       }));
       if (cancelState.cancelled || (await sessionUser()) !== uid) return;
       const advice = contributions.filter(c=>c.opinion)
@@ -841,7 +861,7 @@ export default async function render(root) {
       if (cancelState.cancelled) return;
       // Penanda navigasi agent Mastra dibuang dari teks, lalu halaman dibuka bila rutenya diizinkan.
       if ((await sessionUser()) !== uid || cancelState.cancelled) return;
-      if (medical && programming(reply)) {
+      if (medical && blockedReply(reply)) {
         list.push({ text:MEDICAL_LIMIT, fromMe:false, local:true });
         return;
       }
@@ -898,7 +918,7 @@ export default async function render(root) {
       if (disposed || entry?.id !== target.id || cancelState?.cancelled) return;
       sending = false;
       updateModel();
-      renderMessages();
+      renderMessages(true);
     });
   }
 

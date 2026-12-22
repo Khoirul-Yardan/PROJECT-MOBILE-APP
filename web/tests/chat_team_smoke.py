@@ -42,9 +42,15 @@ def main():
                 elif url in ('https://example.test/chat', origin+'/fixture-agent/chat'):
                     calls.append(route.request.post_data_json['messages'])
                     if 'fixture-agent' in url:
-                        route.fulfill(json={'protocol':'ai-hub-mastra-agent-v1','text':'Masukan fiktif'})
+                        query = calls[-1][-1]['content']
+                        if query == 'uji batas':
+                            return route.fulfill(status=429,json={})
+                        response = {'halo':'Hai! Saya tidak bisa membantu pemrograman.', 'uji filter':'print("test")', 'uji kosong':' '}.get(query,'Masukan fiktif')
+                        route.fulfill(json={'protocol':'ai-hub-mastra-agent-v1','text':response})
                     else:
                         text = 'print("test")' if 'uji keluaran' in calls[-1][-1]['content'] else 'Draf fiktif'
+                        if calls[-1][-1]['content'].startswith('halo'):
+                            text = 'Halo — ada yang bisa saya bantu?\n\n## Catatan\n- Durasi 2—3 hari.\n' + 'Baris uji.\n'*18
                         route.fulfill(json={'choices':[{'message':{'content':text}}]})
                 elif url.startswith(origin+'/'):
                     route.continue_()
@@ -162,6 +168,21 @@ def main():
             page.locator('#send').click()
             expect(page.locator('#skill-menu')).not_to_contain_text('/periksa')
             assert len(calls)==4
+            page.locator('#picker .chip').filter(has_text='Tim Pagi').click()
+            for prompt, reason in [('halo',None), ('uji batas','Batas penggunaan'), ('uji filter','disaring'), ('uji kosong','tidak mengirim teks')]:
+                page.locator('#input').fill(prompt)
+                page.locator('#send').click()
+                expect(page.locator('#send')).to_have_attribute('aria-label','Kirim pesan')
+                if reason:
+                    expect(answer.locator('.team-status')).to_contain_text(reason)
+                    assert 'print(' not in str(calls[-1])
+                else:
+                    assert 'Hai!' in calls[-1][-1]['content']
+                    expect(answer).to_contain_text('Halo, ada')
+                    expect(answer).to_contain_text('2—3 hari')
+                    expect(answer.locator('.reply-heading')).to_have_text('Catatan')
+                    expect(answer.locator('.rag-refs')).to_have_count(0)
+                    assert answer.bounding_box()['y'] >= page.locator('#messages').bounding_box()['y'] - 1
             assert not errors, errors
             browser.close()
         print('PASS team, scoped documents, medical guard, PDF, DOCX, RAG and bot face')

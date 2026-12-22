@@ -2,6 +2,17 @@ import { h, toast, escapeHtml } from './ui.js';
 import { botFace } from './bot-face.js';
 import { navigate } from './router.js';
 
+// Jangan menampilkan pesan galat mentah dari penyedia di percakapan tim.
+export function teamError(error) {
+  if (error?.status === 429) return 'Batas penggunaan tercapai. Coba lagi nanti.';
+  if ([401,403].includes(error?.status)) return 'Akses ditolak. Periksa sesi atau izin bot.';
+  if ([400,413,422].includes(error?.status)) return 'Permintaan ditolak. Periksa format dan panjang pesan.';
+  if (error?.name === 'TimeoutError' || [408,504].includes(error?.status)) return 'Waktu tunggu habis. Coba lagi nanti.';
+  if (error?.status >= 500) return 'Layanan bot gagal merespons. Periksa koneksi bot.';
+  if (error?.name === 'EmptyReply') return 'Bot tidak mengirim teks jawaban.';
+  return 'Permintaan gagal. Coba buka chat bot ini untuk memeriksa koneksinya.';
+}
+
 export function teamRole(bot, position) {
   if (!position) return { title:'Ketua', task:'Susun satu jawaban terpadu langsung kepada pengguna tanpa mengulang pendapat tiap anggota. Untuk sapaan, balas singkat.' };
   if (['agentic','mastra-agent','mastra','a2a'].includes(bot.format)) {

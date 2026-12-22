@@ -86,10 +86,10 @@ export function docsForProfile(profileId) {
  * Untuk satu pesan pengguna: {system, sources, profile}. `system` kosong bila
  * RAG mati. Tidak pernah melempar: kegagalan RAG tidak boleh menghalangi chat.
  */
-export async function ragForMessage(query, { translation = false } = {}) {
+export async function ragForMessage(query, { skipRetrieval = false } = {}) {
   try {
     await refreshWorkspaceMode();
-    if (translation || !(await getPrefs()).enabled) return { system: '', sources: [], profile: null };
+    if (skipRetrieval || !(await getPrefs()).enabled) return { system: '', sources: [], profile: null };
     await loadDocuments();
     const profile = await activeProfile();
     const { text, used } = buildSystemText(profile, search(query, docsForProfile(profile.id)));

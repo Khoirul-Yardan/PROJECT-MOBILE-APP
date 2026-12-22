@@ -78,7 +78,7 @@ export async function sendChat(entry, history, { onModelChange, onSlotChange, to
         const body = await mastraAgentRequest(entry, 'chat', token, {
           messages: history.map(m => ({ role: m.role, content: m.text })),
         });
-        if (typeof body.text !== 'string' || !body.text.trim()) throw new Error('Agent Mastra tidak mengembalikan teks.');
+        if (typeof body.text !== 'string' || !body.text.trim()) throw Object.assign(new Error('Agent Mastra tidak mengembalikan teks.'), { name:'EmptyReply' });
         return body.text;
       }, onSlotChange);
     case 'gemini':
@@ -174,7 +174,10 @@ async function mastraAgentRequest(entry, path, token, payload) {
     res = url.origin === location.origin
       ? await fetch(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(120000) })
       : await selfHostedFetch(url.toString(), options);
-  } catch { throw new Error('Server agent Mastra tidak dapat dihubungi. Periksa koneksi atau hubungi pemilik agent.'); }
+  } catch (error) {
+    if (error?.name === 'TimeoutError') throw httpError(408,'Waktu tunggu agent Mastra habis.');
+    throw new Error('Server agent Mastra tidak dapat dihubungi. Periksa koneksi atau hubungi pemilik agent.');
+  }
   if (!res.ok && entry.shared) {
     const error = await res.json().catch(() => ({}));
     throw httpError(res.status, error.error?.message || 'Agent bawaan gagal merespons. Hubungi admin.');

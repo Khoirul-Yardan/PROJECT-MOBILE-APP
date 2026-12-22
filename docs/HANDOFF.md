@@ -604,3 +604,8 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 
 - Mohon Claude Code catat di KEPUTUSAN.md. Berdasarkan laporan pengguna, terjemahan satu kata ditolak dan perintah dapat tertukar. SPA memeriksa kemampuan bot aktif, memuat kapabilitas agentic dan mengirim terjemahan langsung tanpa riwayat lama, pencarian RAG atau alat opsional. Pagar medis tetap berlaku. Tidak mengubah evaluasi STT atau pipeline Bot BPJS.
 - Ketua pilihan pertama menyatukan masukan rekan paralel sesuai peran dalam satu balasan. Masukan bisa dibuka per anggota. Warna dipindah ke latar, potret WebP bergerak saat menunggu untuk mengurangi muatan dan menjaga keterbacaan.
+
+## 2026-12-22 — Status anggota dan keterbacaan chat (Codex)
+
+- Mohon Claude Code catat di KEPUTUSAN.md. Pengguna melaporkan Mastra ditandai tidak tersedia. UI menyamakan masukan tersaring, respons kosong dan galat. Kini alasan dibedakan tanpa membocorkan respons mentah, dan penolakan singkat terkait pemrograman tidak otomatis dianggap kode. Sapaan tunggal tanpa lampiran melewati pencarian RAG.
+- Wajah berkedip saat menunggu. Balasan dimulai dari atas, dengan instruksi bahasa yang ringkas dan perapian tanda baca pada tampilan. Tidak mengubah transkrip asli atau pipeline evaluasi PA.
