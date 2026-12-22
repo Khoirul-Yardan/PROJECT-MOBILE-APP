@@ -25,7 +25,7 @@ def main():
                     route.fulfill(content_type='text/javascript', body=CREDENTIALS)
                 elif url == origin + '/relay/shared':
                     assert route.request.headers['authorization'] == 'Bearer fixture-user-session'
-                    route.fulfill(json={'keys': [{'id': 'fixture-agent', 'label': 'Mastra Klaim BPJS', 'format': 'agentic', 'model': ''}]})
+                    route.fulfill(json={'keys': [{'id': 'fixture-agent', 'label': 'Mastra Klaim BPJS', 'face': 4, 'format': 'agentic', 'model': ''}]})
                 elif url == origin + '/relay/shared/fixture-agent/chat':
                     calls.append(route.request.post_data_json)
                     route.fulfill(json={'protocol': 'ai-hub-mastra-agent-v1', 'text': 'Koneksi fixture berhasil.'})
@@ -35,6 +35,10 @@ def main():
                     route.fulfill(content_type='text/javascript', body='')
 
             page.route('**/*', intercept)
+            page.goto(origin + '/wajah-bot.html')
+            page.locator('input').first.fill('Mastra Klaim BPJS')
+            page.locator('.face-options button').last.click()
+            expect(page.locator('input').last).to_have_value('Mastra Klaim BPJS [wajah:5]')
             page.goto(origin + '/#/home')
             entries = page.evaluate("async () => (await import('/shared-ai.js')).listShared()")
             assert entries[0]['type'] == 'agent' and entries[0]['shared'] is True
@@ -43,6 +47,8 @@ def main():
             expect(page.get_by_text('Dikelola admin', exact=False)).to_be_visible()
             assert page.locator('.provider-entry [data-remove]').count() == 0
             assert page.locator('.provider-entry [data-model]').count() == 0
+            assert page.locator('.face-editor').count() == 0
+            expect(page.locator('.provider-entry img.bot-portrait')).to_have_attribute('src','assets/bot-face-4.png')
             page.get_by_role('button', name='Buka Chat', exact=False).click()
             page.locator('#input').fill('Halo, uji fiktif.')
             page.locator('#send').click()

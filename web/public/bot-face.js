@@ -1,26 +1,34 @@
 import { h, escapeHtml } from './ui.js';
 
-const faces = [
-  ['🤖','Robot','#16559e','#9ccaff'], ['🦉','Burung hantu','#804300','#ffd18b'],
-  ['🐳','Paus','#006564','#72e4de'], ['🦊','Rubah','#a23522','#ffbba6'],
-  ['🐼','Panda','#4c5067','#ced6f4'], ['🪻','Lavender','#6e3792','#dfb7ff'],
+export const faces = [
+  ['Biru laut','#105692','#91ceff'],
+  ['Bulan','#6842a0','#d9baff'],
+  ['Kacamata','#35467f','#b6c9ff'],
+  ['Bintang','#244dc2','#99baff'],
+  ['Robot','#006368','#78e3e4'],
 ];
+export const portrait = index => `<img class="bot-portrait" src="assets/bot-face-${index}.png" width="36" height="36" alt="">`;
 export const styles = ['Seimbang','Ringkas dalam poin','Ramah dan sederhana','Teliti saat memeriksa kelengkapan'];
 const key = (uid,id) => 'nawala.face.' + JSON.stringify([uid,id]);
-export function botFace(uid, id) {
+export function botFace(uid, bot) {
+  const id = bot?.id ?? bot;
+  const shared = bot?.shared || String(id).startsWith('shared:');
   let data;
-  try { data = JSON.parse(localStorage.getItem(key(uid,id))); } catch { /* gunakan bawaan */ }
-  const index = Number.isInteger(data?.index) && faces[data.index] ? data.index : 0;
-  const [emoji,,light,dark] = faces[index];
-  return { index, emoji, light, dark, name:String(data?.name || '').slice(0,24),
+  try { if (!shared) data = JSON.parse(localStorage.getItem(key(uid,id))); } catch { /* gunakan bawaan */ }
+  const chosen = shared ? bot?.face : data?.index;
+  const fallback = Array.from(String(id)).reduce((n,c) => (n*31+c.codePointAt(0)) % faces.length, 0);
+  const index = Number.isInteger(chosen) && faces[chosen] ? chosen : fallback;
+  const [,light,dark] = faces[index];
+  return { index, image:portrait(index), light, dark, name:String(data?.name || '').slice(0,24),
     style:styles.includes(data?.style) ? data.style : styles[0] };
 }
 
 export function faceEditor(uid, id) {
+  if (String(id).startsWith('shared:')) throw new Error('Wajah bot bawaan dikelola admin.');
   const initial = botFace(uid,id);
   const box = h('<details class="face-editor card"><summary>Wajah dan karakter bot</summary>' +
-    '<div class="face-options">' + faces.map(([emoji,name],i) =>
-      '<button type="button" aria-label="'+name+'" data-face="'+i+'">'+emoji+'</button>').join('') +
+    '<div class="face-options">' + faces.map(([name],i) =>
+      '<button type="button" aria-label="'+name+'" data-face="'+i+'">'+portrait(i)+'</button>').join('') +
     '</div><label>Nama panggilan<input maxlength="24" placeholder="Nama bawaan"></label>' +
     '<label>Gaya jawaban<select>'+styles.map(s=>'<option>'+escapeHtml(s)+'</option>').join('')+
     '</select></label><p class="field-hint">Warna jawaban mengikuti wajah. Disimpan di perangkat ini untuk akun Anda.</p></details>');
@@ -28,7 +36,7 @@ export function faceEditor(uid, id) {
   const style = box.querySelector('select');
   name.value = initial.name;
   style.value = initial.style;
-  let index = initial.index;
+  let index = id ? initial.index : 0;
   let changed = false;
   box.addEventListener('input', () => { changed = true; });
   const buttons = box.querySelectorAll('button');
@@ -39,7 +47,7 @@ export function faceEditor(uid, id) {
   buttons.forEach((b,i) => b.onclick = () => { changed = true; select(i); });
   select(index);
   return { box, save(target = id) {
-    if (!uid || !changed) return;
+    if (!uid || (!changed && (id || !box.open)) || String(target).startsWith('shared:')) return;
     localStorage.setItem(key(uid,target), JSON.stringify({ index, name:name.value.trim(), style:style.value }));
   }};
 }

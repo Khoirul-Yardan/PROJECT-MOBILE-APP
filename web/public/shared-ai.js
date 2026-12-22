@@ -28,6 +28,7 @@ export async function listShared() {
       model: k.model,
       slotCount: k.poolCount || 1,
       shared: true,
+      face:k.face,
     }));
   } catch {
     return [];
