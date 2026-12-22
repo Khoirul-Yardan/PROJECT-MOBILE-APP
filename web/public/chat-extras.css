@@ -26,8 +26,8 @@
 .team-list label { display:flex; align-items:center; border:1px solid var(--line); padding:10px; border-radius:12px; gap:12px; overflow-wrap:anywhere; }
 .team-list label:has(:checked) { background:var(--accent-tint); }
 .team-list input { width:20px; height:20px; min-height:0; flex:none; accent-color:var(--accent); }
-#messages .bubble.them:not(.error) { color:var(--bot-light,var(--ink)); overflow-wrap:anywhere; }
-:root[data-appearance=dark] #messages .bubble.them:not(.error) { color:var(--bot-dark,var(--ink)); }
+#messages .bubble.them:not(.error) { color:var(--ink); background:var(--bot-light,var(--surface)); overflow-wrap:anywhere; }
+:root[data-appearance=dark] #messages .bubble.them:not(.error) { background:var(--bot-dark,var(--surface)); }
 #messages .bubble .tag { color:inherit; font-size:12px; }
 #messages .rag-refs { color:var(--ink-muted); }
 .lap-report [contenteditable] { min-height:24px; cursor:text; }
@@ -113,3 +113,21 @@
 body.keyboard-open .chat-sheet { max-height:calc(var(--viewport-height,100dvh) - 12px); }
 body.keyboard-open #app .chat-input-row { display:flex; gap:4px; }
 body.keyboard-open #app #input { min-width:0; max-height:min(96px,24dvh); width:auto; }
+
+.chat-progress .chat-progress-mark { position:relative; background:none; padding-top:42px; height:52px; }
+.chat-progress-mark .bot-portrait { position:absolute; top:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .chat-progress-mark .bot-portrait { animation:bot-wait 2s ease-in-out infinite; }
+}
+@keyframes bot-wait {
+  0%,100% { transform:translateY(0) rotate(-3deg); }
+  50% { transform:translateY(-4px) rotate(4deg); }
+}
+.team-notes { margin-top:12px; display:grid; gap:6px; font-size:14px; }
+.team-notes details { background:var(--bot-light); border:1px solid var(--line); border-radius:12px; padding:8px 10px; }
+:root[data-appearance=dark] .team-notes details { background:var(--bot-dark); }
+.team-notes summary { display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; }
+.team-notes summary::after { content:'+'; margin-left:auto; }
+.team-notes details[open] summary::after { content:'−'; }
+.team-notes .bot-portrait { width:28px; height:28px; }
+.team-notes p { margin:8px 0 0; white-space:pre-wrap; }

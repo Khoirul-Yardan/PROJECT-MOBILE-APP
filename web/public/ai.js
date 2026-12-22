@@ -137,7 +137,7 @@ async function listOpenAiModels(entry, apiKey) {
 // there's no per-tool command to run from here. Cached per entry by the
 // caller since this doesn't change mid-session.
 export async function getAgentSkills(entry) {
-  if (entry.format === 'mastra-agent') {
+  if (['mastra-agent','agentic'].includes(entry.format)) {
     const body = await mastraAgentRequest(entry, 'capabilities', await getCredentialKey(entry.id));
     return (Array.isArray(body.skills) ? body.skills : []).filter(s => s && typeof s.name === 'string' && /^[\w-]+$/.test(s.name));
   }
