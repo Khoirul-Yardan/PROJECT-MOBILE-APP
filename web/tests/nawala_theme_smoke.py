@@ -38,6 +38,7 @@ def main():
                 for width in [320,390,768,1280]:
                     page.set_viewport_size({'width': width, 'height': 844})
                     for route,selector in [('home','.home-greeting'),('settings','.page-intro'),('chat','.chat-welcome'),('bots','.page-intro')]:
+                        if mode == 'umum' and route == 'bots': continue
                         page.goto(origin + f'/?case={mode}-{width}-{route}#/' + route)
                         page.locator(selector).wait_for()
                         mascot=page.locator(selector+' > .nawala-companion').first
@@ -55,18 +56,18 @@ def main():
                             assert text['x']+text['width']<=art['x'], 'mascot never overlaps user name'
                             action=page.locator('#home-actions > button.card').first
                             assert action.locator(':scope > div').bounding_box()['width'] >= action.bounding_box()['width']-90, 'primary action uses available width'
-                        for theme in ['default','studio','parchment']:
+                        expected = 'medis' if mode == 'medis' else 'nawala'
+                        assert expected in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                        for theme in ['nawala','medis']:
                             page.evaluate('(t)=>window.aiHubTheme.set(t)',theme)
-                            assert not mascot.is_visible(), (theme,route)
-                            assert nav_icon.evaluate('(e)=>getComputedStyle(e).backgroundImage') == 'none'
-                        page.evaluate('window.aiHubTheme.set("nawala")')
-                        assert mascot.is_visible()
+                            assert expected in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                        page.evaluate('(t)=>window.aiHubTheme.set(t)',expected)
                         page.wait_for_load_state('networkidle')
                         if width in [390,1280]:
                             page.screenshot(path=str(output/f'theme-nawala-{mode}-{route}-{width}.png'), full_page=True, animations='disabled')
             page.goto(origin+'/#/settings')
-            page.locator('[data-choice="studio"]').click()
-            assert not page.locator('.page-intro .nawala-companion').is_visible()
+            page.locator('[data-choice="medis"]').click()
+            assert page.locator('.page-intro .nawala-companion').is_visible()
             page.locator('[data-choice="nawala"]').click()
             page.reload()
             assert page.locator('[data-choice="nawala"]').get_attribute('aria-pressed')=='true'
@@ -76,7 +77,7 @@ def main():
                 assert page.locator(f'.web-nav [data-path="/{destination}"]').get_attribute('aria-current')=='page'
             assert not errors,errors
             browser.close()
-        print('PASS: NAWALA companions on 4 routes x 4 widths x 2 workspace modes; no horizontal overflow; other themes hide companions; theme preference persists.')
+        print('PASS: NAWALA companions follow workspace across themes at 4 widths, theme preference persists.')
     finally:
         server.shutdown()
 

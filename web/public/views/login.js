@@ -23,8 +23,9 @@ const SLIDES = [
     tone: 'var(--mint)',
     tag: '02 · CATATAN SUARA',
     title: 'Dari percakapan,\njadi catatan.',
-    greeting: 'Aku bantu merapikan. Kamu tetap meninjau hasilnya.',
+    greeting: 'Aku NAWALA Medis. Aku bantu menyusun draf untuk Anda tinjau.',
     mascot: 'hero',
+    medical: true,
     desc: 'Susun percakapan perawat-pasien menjadi draf dokumentasi, lalu periksa kembali dengan transkrip aslinya.',
     points: [
       'Otomatis menyusun poin penting dan memisahkan pembicara',
@@ -36,9 +37,9 @@ const SLIDES = [
     tone: 'var(--sky)',
     tag: '03 · SESUAI KEBUTUHAN',
     title: 'Satu NAWALA,\ndua ruang untukmu.',
-    greeting: 'Untuk keseharian atau layanan kesehatan? Pilih ruangmu.',
+    greeting: 'Mulai di ruang Umum. Perlu alat perawat? Ajukan akses Medis.',
     mascot: 'laptop',
-    desc: 'Gunakan Mode Umum untuk asisten harian yang ringkas, atau aktifkan Mode Medis untuk pencatatan pasien. Bisa diganti kapan saja.',
+    desc: 'Ruang Umum langsung tersedia. Admin meninjau permintaan akses ke ruang Medis.',
     points: [
       'Tersedia Papan Komunikasi sentuh untuk pasien yang sulit bicara',
       'Riwayat obrolan dan catatan tersimpan aman di akun Anda',
@@ -466,6 +467,12 @@ export default async function render(root) {
         .nw-mascot[data-pose="hero"] { width: 174px; right: -4px; bottom: -6px; }
         .nw-mascot-speech { position: absolute; left: 0; top: 20px; width: 49%; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.6; box-shadow: 0 4px 12px #62462408; z-index: 1; }
         .nw-scene .nw-ob-art { position: absolute; left: -8px; bottom: 12px; width: 51%; max-width: 190px; transform: rotate(-5deg); }
+        .nw-ob .nw-welcome-art { grid-template-columns:1fr 1fr; }
+        .nw-ob .nw-welcome-art img { width:100%; max-width:148px; height:auto; }
+        .nw-ob[data-slide="medis"] { --accent:#075db8; --accent-ink:#064c99; --accent-tint:#d8edff; }
+        .nw-ob[data-slide="medis"] .nw-ob-hero { background:linear-gradient(125deg,var(--surface),var(--info-tint)); }
+        :root[data-appearance="dark"] .nw-ob[data-slide="medis"] { --accent:#176aca; --accent-ink:#8ddaff; --accent-tint:#193f64; }
+        .nw-ob[data-slide="medis"] .nw-ob-brand strong { font-size:15px; }
         .nw-ob-body h1 { white-space: pre-line; }
         .nw-ob-body > .nw-ob-tag { margin-bottom: 12px; padding: 0; background: transparent; border: 0; font-size: 10px; letter-spacing: 1.3px; }
         .nw-ob-points { border: 0; padding-top: 0; }
@@ -511,7 +518,7 @@ export default async function render(root) {
         <span class="nw-welcome-kicker">Ruang untuk setiap percakapan</span>
         <h2>Percakapan bermakna.<br><span>Catatan tertata.</span></h2>
         <p>Tempat untuk bertanya, merapikan ide, dan menyusun dokumentasi percakapan yang bisa Anda tinjau kembali.</p>
-        <div class="nw-welcome-art"><img src="assets/nawala-emblem.png" alt="" /></div>
+        <div class="nw-welcome-art">${logoSvg(110)}${logoSvg(110, 'medis')}</div>
         <div class="nw-welcome-tags"><span>Asisten harian</span><span>Catatan percakapan</span><span>Umum &amp; Medis</span></div>
       </aside>
 
@@ -593,17 +600,22 @@ export default async function render(root) {
   function renderSlide() {
     const s = SLIDES[slideIdx];
     const total = SLIDES.length;
+    const mode = s.medical ? 'medis' : 'umum';
+    el.dataset.slide = mode;
+    el.querySelector('.nw-auth-mascot').src = s.medical ? 'assets/medis-hero.png' : 'assets/nawala-mascot-laptop.png';
+    el.querySelector('.nw-ob-brand img').replaceWith(h(logoSvg(40, mode)));
+    el.querySelector('.nw-ob-brand strong').textContent = s.medical ? 'NAWALA Medis' : 'NAWALA';
     slideBox.innerHTML = `
       <article class="nw-ob-card">
         <div class="nw-ob-hero" style="--slide-tone:${s.tone};">
           <div class="nw-ob-hero-top">
-            <span class="nw-scene-label">KENALAN DENGAN NAWALA</span>
+            <span class="nw-scene-label">${s.medical ? 'NAWALA MEDIS' : 'NAWALA UMUM'}</span>
             <span class="nw-ob-step-count">${slideIdx + 1} dari ${total}</span>
           </div>
           <div class="nw-scene">
             <p class="nw-mascot-speech">${s.greeting}</p>
             <div class="nw-ob-art">${slideIllustration(s.art)}</div>
-            <img class="nw-mascot" data-pose="${s.mascot}" src="assets/nawala-mascot-${s.mascot}.png" alt="Maskot NAWALA bersama robot pendamping" width="205" height="220" />
+            <img class="nw-mascot" data-pose="${s.mascot}" src="assets/${s.medical ? 'medis-hero' : 'nawala-mascot-' + s.mascot}.png" alt="Maskot NAWALA ${s.medical ? 'Medis' : 'Umum'}" width="205" height="220" />
           </div>
         </div>
         <div class="nw-ob-body">

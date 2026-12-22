@@ -30,6 +30,7 @@ const ITEMS = [
   {
     icon: 'bot',
     art: 'bot',
+    image: 'bpjs',
     title: 'Bot BPJS',
     subtitle: 'Dokumentasi percakapan untuk form BPJS',
     available: true,
@@ -38,6 +39,7 @@ const ITEMS = [
   {
     icon: 'chat',
     art: 'providers',
+    image: 'papan',
     title: 'Papan Komunikasi',
     subtitle: 'Pasien memilih ikon keluhan, sistem bersuara dan mencatatnya',
     available: true,
@@ -46,6 +48,7 @@ const ITEMS = [
   {
     icon: 'bot',
     art: 'chat',
+    image: 'anamnesis',
     title: 'Anamnesis Terpandu',
     subtitle: 'Asisten suara menanyakan anamnesis, jawaban jadi draf form',
     available: true,
@@ -78,7 +81,7 @@ export default async function render(root) {
   [...ITEMS, ...remoteItems()].forEach((item) => {
     const card = h(`
       <button type="button" class="card tappable agent-card">
-        ${illustration(item.art)}
+        ${item.image ? `<img class="bot-art" src="assets/medis-${item.image}.png" alt="">` : illustration(item.art)}
         <div class="agent-heading">
           <span class="pill ${item.available ? 'pill--ok' : 'pill--warn'}">${item.available ? 'Aktif' : 'Segera'}</span>
         </div>

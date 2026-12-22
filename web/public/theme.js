@@ -1,38 +1,42 @@
-// Dimuat sebelum stylesheet agar tema tersimpan tampil sejak halaman dibuka.
+// Preferensi warna tidak memberikan akses ruang kerja.
 (() => {
-  const key = 'ai-hub-theme';
+  const data = document.documentElement.dataset;
   const catalog = [
-    { id:'nawala', name:'NAWALA', description:'Arang dan gading, aksen marun, tipografi tenang, serta navigasi ringkas.' },
-    { id:'studio', name:'Studio', description:'Biru elektrik, menu horizontal, dan ruang kerja modern.' },
-    { id:'parchment', name:'Lontar', description:'Lembar krem, daftar bernomor, dan judul bergaya naskah.' },
-    { id:'default', name:'Default', description:'Kartu kertas, garis tinta, dan warna pastel.' },
-    { id:'ocean', name:'Biru Laut', description:'Panel modern, bayangan halus, tombol membulat.' },
-    { id:'lavender', name:'Lavender', description:'Sudut ekstra bulat dan navigasi berbentuk pil.' },
-    { id:'warm', name:'Hangat', description:'Nuansa jurnal, judul serif, dan bingkai hangat.' },
-    { id:'minimal', name:'Minimal', description:'Daftar ringkas tanpa ilustrasi, garis tipis, dan monokrom.' },
-    { id:'forest', name:'Taman', description:'Hijau alami dengan bentuk kartu melengkung.' },
-    { id:'editorial', name:'Editorial', description:'Indeks bernomor, judul serif, dan garis editorial.' },
-    { id:'retro', name:'Retro Pop', description:'Bingkai tebal, bayangan tegas, dan aksen cerah.' },
+    { id:'nawala', name:'NAWALA', description:'Gading dan marun' },
+    { id:'medis', name:'Medis', description:'Biru dan sian' },
   ];
-  const themes = catalog.map((theme) => theme.id);
-  const apply = (value) => {
-    const theme = themes.includes(value) ? value : 'default';
-    document.documentElement.dataset.theme = theme;
-    return theme;
-  };
-  let saved;
-  try { saved = localStorage.getItem(key); } catch { /* Default tetap tersedia. */ }
-  // Preferensi pengguna lama tetap dipakai; perangkat baru memakai identitas NAWALA.
-  apply(saved == null ? 'nawala' : saved);
+  const lightKey = 'nawala.appearance';
+  const themeKey = () => 'nawala.theme.' + data.workspace;
+  function read(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch { return false; }
+  }
+  function apply(value) {
+    const fallback = data.workspace === 'medis' ? 'medis' : 'nawala';
+    data.theme = catalog.some(t => t.id === value) ? value : fallback;
+  }
+  function appearance(value) {
+    data.appearance = value === 'dark' ? 'dark' : 'light';
+  }
+  function workspace(mode) {
+    if (data.workspace === mode) return;
+    data.workspace = mode;
+    apply(read(themeKey()));
+    document.querySelector('link[rel="icon"]').href =
+      mode === 'medis' ? 'assets/medis-emblem.png' : 'assets/nawala-emblem.png?v=2';
+  }
+  workspace(read('nawala.workspace_mode') === 'medis' ? 'medis' : 'umum');
+  appearance(read(lightKey));
   window.aiHubTheme = {
-    catalog,
-    current: () => document.documentElement.dataset.theme,
-    set(value) {
-      const theme = apply(value);
-      try { localStorage.setItem(key, theme); return true; } catch { return false; }
-    },
+    catalog, workspace,
+    current: () => data.theme,
+    set(value) { apply(value); return save(themeKey(), data.theme); },
+    setAppearance(value) { appearance(value); return save(lightKey, data.appearance); },
   };
-  window.addEventListener('storage', (event) => {
-    if (event.key === key || event.key === null) apply(event.newValue);
+  window.addEventListener('storage', ({ key }) => {
+    if (!key || key === themeKey()) apply(read(themeKey()));
+    if (!key || key === lightKey) appearance(read(lightKey));
   });
 })();

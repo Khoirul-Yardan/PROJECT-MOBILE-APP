@@ -48,6 +48,8 @@ def main():
                 page.locator('#ob-next').click()
                 assert page.locator('[aria-current="step"]').get_attribute('data-dot') == '1'
                 page.wait_for_function('document.querySelector(".nw-mascot").complete && document.querySelector(".nw-mascot").naturalWidth > 0')
+                assert 'medis-hero' in page.locator('.nw-mascot').get_attribute('src')
+                assert 'medis-emblem' in page.locator('.nw-ob-brand img').get_attribute('src')
                 page.screenshot(path=str(output/f'welcome-voice-{width}.png'), full_page=True)
                 page.locator('#ob-next').click()
                 assert page.locator('[aria-current="step"]').get_attribute('data-dot') == '2'

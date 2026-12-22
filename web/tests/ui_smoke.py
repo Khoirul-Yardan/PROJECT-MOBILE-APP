@@ -123,17 +123,14 @@ def main():
             }
             page.goto(f'{origin}/#/settings')
             page.locator('.theme-gallery').wait_for()
-            assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'nawala'
-            page.locator('[data-choice="default"]').click()
-            assert page.locator('.theme-panel select').count() == 0
-            default_bg = page.evaluate('getComputedStyle(document.body).backgroundColor')
+            assert page.locator('.theme-option').count() == 2
+            assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'medis'
             designs = set()
-            for theme in ['nawala', 'studio', 'parchment', 'ocean', 'lavender', 'warm', 'minimal', 'forest', 'editorial', 'retro', 'default']:
+            for theme, light in [('nawala','light'), ('nawala','dark'), ('medis','dark'), ('medis','light')]:
                 page.locator(f'[data-choice="{theme}"]').click()
-                assert page.locator(f'[data-choice="{theme}"]').get_attribute('aria-pressed') == 'true'
-                designs.add(page.locator('.theme-panel').evaluate('(el) => { const s = getComputedStyle(el); return s.borderRadius + s.boxShadow; }'))
+                page.locator(f'[data-light="{light}"]').click()
                 background = page.evaluate('getComputedStyle(document.body).backgroundColor')
-                assert (background == default_bg) == (theme == 'default')
+                designs.add(background)
                 page.reload()
                 page.locator('.theme-gallery').wait_for()
                 assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == theme
@@ -143,16 +140,16 @@ def main():
                 assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
                 assert page.title() == 'NAWALA'
                 assert page.locator('img[src*="nawala-crest"]').count() == 0
-                assert page.locator('link[rel="icon"]').get_attribute('href').split('?')[0] == 'assets/nawala-emblem.png'
-                if theme in ['nawala', 'studio', 'parchment']:
+                assert page.locator('link[rel="icon"]').get_attribute('href').split('?')[0] == 'assets/medis-emblem.png'
+                if light == 'dark':
                     for width in [320, 390, 1280]:
                         page.set_viewport_size({'width':width, 'height':844})
                         for path, selector in pages.items():
                             page.goto(f'{origin}/#{path}')
                             page.locator(selector).wait_for()
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width, path)
-                            if path in ['/home', '/login', '/settings'] and width == 390:
-                                page.screenshot(path=str(OUT / f'{theme}-{path[1:]}.png'), full_page=True)
+                            if path in ['/home', '/login', '/settings', '/bots'] and width == 390:
+                                page.screenshot(path=str(OUT / f'{theme}-{light}-{path[1:]}.png'), full_page=True)
                     page.goto(f'{origin}/#/home')
                     page.locator('.home-page').wait_for()
                     assert page.locator('.brand-emblem').first.evaluate('(el) => el.complete && el.naturalWidth > 0')
@@ -161,12 +158,11 @@ def main():
                 for width in [320, 390, 768]:
                     page.set_viewport_size({'width':width, 'height':844})
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width)
-            assert len(designs) == 11, 'Themes must have distinct component shapes/shadows'
-            page.evaluate("localStorage.setItem('ai-hub-theme', 'unknown')")
+            assert len(designs) == 4
+            page.evaluate("localStorage.setItem('nawala.theme.medis', 'unknown')")
             page.reload()
             page.locator('.theme-gallery').wait_for()
-            assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'default'
-            page.evaluate("localStorage.setItem('ai-hub-theme', 'default')")
+            assert page.locator('.theme-option[aria-pressed="true"]').get_attribute('data-choice') == 'medis'
             for width in [320, 390, 768, 1280]:
                 page.set_viewport_size({'width':width, 'height':844})
                 for path, selector in pages.items():
@@ -189,9 +185,19 @@ def main():
                         suffix = '-desktop' if width == 1280 else ''
                         page.screenshot(path=str(OUT / (path.strip('/').replace('/', '-') + suffix + '.png')))
             page.goto(f'{origin}/#/home')
+            page.locator('#home-tutorial-btn').click()
+            sprite = page.locator('#nw-tut-sprite')
+            assert 'medis-frames' in sprite.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'nw-medis-frames'
+            page.locator('#nw-tut-motion').click()
+            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'none'
+            page.locator('#nw-tut-skip').click()
             page.get_by_role('button', name='Bot', exact=True).click()
             page.locator('.bots-page').wait_for()
             assert page.locator('.agent-card').count() == 3
+            assert page.locator('.bot-art').evaluate_all('(imgs) => imgs.map(i => i.getAttribute("src"))') == [
+                f'assets/medis-{name}.png' for name in ['bpjs', 'papan', 'anamnesis']]
+            page.wait_for_function('Array.from(document.querySelectorAll(".bot-art")).every(i => i.naturalWidth > 0)')
             # Bot FAQ/Penerjemah placeholders were replaced by Papan Komunikasi and
             # Anamnesis Terpandu: all three bots are now available.
             assert page.locator('.agent-card .pill--ok').count() == 3
