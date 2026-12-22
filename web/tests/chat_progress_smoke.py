@@ -3,7 +3,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
-from ui_smoke import ROOT, QuietHandler, DB, CREDENTIALS
+from ui_smoke import ROOT, QuietHandler, DB, CREDENTIALS, OUT
 
 AI = """
 export const listRegisteredProviders = async () => [{id:'fixture',label:'Provider Uji',type:'chat',format:'openai',model:'test-model'}];
@@ -55,7 +55,12 @@ def main():
             expect(portrait).to_be_visible()
             expect(portrait).to_have_css('animation-name','none')
             page.emulate_media(reduced_motion='no-preference')
-            expect(portrait).to_have_css('animation-name','bot-wait')
+            expect(page.locator('.waiting-eyes')).to_have_css('animation-name','waiting-blink')
+            expect(portrait).to_have_css('animation-name','none')
+            OUT.mkdir(exist_ok=True)
+            page.locator('.waiting-eyes').evaluate('el=>{ const a=el.getAnimations()[0]; a.pause(); a.currentTime=3700; }')
+            expect(page.locator('.waiting-eyes')).to_have_css('opacity','1')
+            page.screenshot(path=str(OUT/'chat-waiting.png'))
             page.evaluate('window.realNow = Date.now; Date.now = () => window.realNow() + 20000')
             expect(page.locator('.chat-progress strong')).to_have_text('Masih menunggu jawaban…')
             page.evaluate("location.hash='/settings'")

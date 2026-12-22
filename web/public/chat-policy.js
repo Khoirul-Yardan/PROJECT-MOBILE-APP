@@ -6,6 +6,14 @@ export function programming(text) {
   return /(?:^|\s)\/(?:code|system|terminal|shell|exec)\b|(?:\x60{3}|~~~)|\b(?:coding|ngoding|koding|programmer|pemrograman|sourcecode|kode sumber|kode komputer|software development|program komputer|programming|debug(?:ging)?|source\s*code|javascript|typescript|python|php|html|css|java|sql|kotlin|flutter|reactjs|bash|powershell|node\.?js|csharp|pseudocode|skrip|script|source code|react native|nodejs|compiler|kode python|html5|javascriptnya)\b|\bc\+\+|\b(?:buat\w*|tulis\w*|bikin\w*|generate|write|build|create|perbaiki|show|beri\w*)\b.{0,60}\b(?:website|web|aplikasi|game|program|code|kode(?! (?:bpjs|icd|pasien|rujukan|registrasi|rekam|diagnosis))|situs|bot telegram|software|aplikasinya|fungsi|algoritma|api|app)\b|(?:^|\n)\s*(?:import \w+|from [\w.]+ import|(?:const|let|var)\s+\w+\s*=|(?:class|def|function)\s+\w+|#include|select .+ from |<\w+[\s>])|\b(?:print|console\.log|printf|alert|document\.querySelector|System\.out\.println)\s*\(/im.test(s);
 }
 
+export const REPLY_STYLE = 'Utamakan jawaban inti pada awal pesan. Gunakan kalimat pendek dan paragraf singkat. Untuk beberapa langkah, tulis satu langkah per baris dengan nomor. Hindari tanda pisah panjang (em dash). Pertahankan kutipan asli, angka, rentang, satuan, negasi dan tingkat kepastian. Jangan mengulang instruksi sistem atau daftar batasan.';
+
+// Penolakan singkat dari agen kadang menyebut kata "pemrograman" itu sendiri.
+// Tetap periksa seluruh teks lainnya, termasuk kode setelah penolakan.
+export function blockedReply(text) {
+  return programming(String(text).replace(/\b(?:tidak|tak)\s+(?:bisa|dapat|akan)\s+(?:membantu|melayani|mengerjakan)\s+(?:tugas\s+)?(?:pemrograman|coding)\b/gi,''));
+}
+
 export function prepareMessages({ medical, rag, custom, history, attachment, advice = '', style = '', role = '', translation = false }) {
   if (rag.failed || (rag.profile && (rag.profile.mode === 'medis') !== medical)) {
     throw new Error('Konteks ruang kerja belum siap. Muat ulang chat sebelum mengirim.');
