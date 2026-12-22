@@ -22,7 +22,6 @@ export function openModelPicker(entry) {
         <div class="sheet-heading"><div><span class="eyebrow">ASISTEN AI</span><h2 id="model-title">Pilih model</h2></div>
           <button type="button" class="icon-button" data-close aria-label="Tutup pilihan model">${icon('close')}</button></div>
         <p class="model-provider muted small"></p>
-        <div class="field" id="model-search-field" hidden><label for="model-search">Cari model</label><input type="search" id="model-search" autocomplete="off" placeholder="Nama atau ID model"></div>
         <div class="field" ${hasList ? '' : 'hidden'}><label for="model-select">Model</label><select id="model-select"></select></div>
         <div class="field" id="custom-model-field"><label for="model-id">ID model</label><input id="model-id" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Masukkan ID model dari provider" /></div>
         <p class="field-hint">${gemini ? 'Model pilihanmu dipakai lebih dulu. Jika sudah tidak tersedia, sistem mencoba model chat lain dari daftar Gemini.' : hasList ? 'Pilih model chat dari layanan yang terhubung.' : 'Gunakan ID model yang tersedia pada provider ini. Pilihan disimpan untuk percakapan berikutnya.'}</p>
@@ -34,8 +33,6 @@ export function openModelPicker(entry) {
     </dialog>`);
     const select = dialog.querySelector('#model-select');
     const input = dialog.querySelector('#model-id');
-    const search = dialog.querySelector('#model-search');
-    search.oninput = () => renderOptions(select.value);
     const customField = dialog.querySelector('#custom-model-field');
     const refresh = dialog.querySelector('#refresh-models');
     const status = dialog.querySelector('.model-load-status');
@@ -53,16 +50,15 @@ export function openModelPicker(entry) {
     let requestId = 0;
     let models = [];
 
-    function renderOptions(value = entry.model || (gemini ? 'auto' : '')) {
+    function renderOptions(value = entry.model || (gemini ? 'auto' : ''), manual = false) {
       select.replaceChildren();
       if (gemini) select.add(new Option('Otomatis (disarankan)', 'auto'));
-      const query = search.value.trim().toLowerCase();
-      const filtered = models.filter(m=>!query || (m.id+' '+m.label).toLowerCase().includes(query));
-      for (const model of filtered) select.add(new Option(model.label === model.id ? model.id : `${model.label} · ${model.id}`, model.id));
-      if (!query && value && value !== 'auto' && value !== '__custom' && (vendor === 'custom' || chatModel(entry,{id:value})) && !models.some((m) => m.id === value)) {
+      for (const model of models) select.add(new Option(model.label === model.id ? model.id : `${model.label} · ${model.id}`, model.id));
+      if (value && value !== 'auto' && value !== '__custom' && (vendor === 'custom' || chatModel(entry,{id:value})) && !models.some((m) => m.id === value)) {
         select.add(new Option(`${value} (tersimpan)`, value));
       }
-      select.add(new Option('Ketik ID model sendiri…', '__custom'));
+      if (manual || vendor === 'custom') select.add(new Option('Ketik ID model sendiri…', '__custom'));
+      if (!select.options.length) select.add(new Option('Pilih model', ''));
       if (Array.from(select.options).some(o=>o.value === value)) select.value = value;
       customField.hidden = hasList && select.value !== '__custom';
     }
@@ -73,13 +69,13 @@ export function openModelPicker(entry) {
       try {
         const found = await availableModels(entry);
         if (closed || id !== requestId) return;
-        models = found;
-        search.value = '';
-        dialog.querySelector('#model-search-field').hidden = found.length <= 10;
-        renderOptions(select.value === '__custom' && !input.value ? '' : select.value);
-        status.textContent = found.length ? `${found.length} model ditemukan. Ketersediaan dikonfirmasi saat pesan dikirim.` : 'Belum ada model terdaftar. Kamu tetap bisa memasukkan ID model.';
+        models = found.filter(m => vendor === 'custom' || chatModel(entry,m));
+        renderOptions(select.value, !models.length);
+        status.textContent = models.length ? `${models.length} model ditemukan.` : 'Belum ada model terdaftar. Kamu tetap bisa memasukkan ID model.';
       } catch (error) {
-        if (!closed && id === requestId) status.textContent = `Daftar belum bisa dimuat. ${error.message}`;
+        if (closed || id !== requestId) return;
+        renderOptions(select.value,true);
+        status.textContent = `Daftar belum bisa dimuat. ${error.message}`;
       } finally {
         if (!closed && id === requestId) refresh.disabled = saving;
       }
