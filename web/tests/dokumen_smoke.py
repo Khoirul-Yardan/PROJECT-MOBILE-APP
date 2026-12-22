@@ -26,7 +26,21 @@ ROWS = [{'session_id': 's1', 'speaker': s, 'text_segment': t, 'timestamp_offset_
 
 def main():
     db = DB
-    for name, value in (('fetchNurseBpjsSessions', [SESSION]), ('fetchAllBpjsDocuments', [DOC]),
+    guided = {**SESSION, 'id':'guided','pasien_nama':'Simulasi Terpandu','perawat_id':'test'}
+    questions = ['Keluhan utama?', 'Sejak kapan?', 'Di bagian tubuh mana?', 'Riwayat penyakit sebelumnya?', 'Alergi?', 'Obat rutin?', 'Keluhan lain?']
+    answers = ['Batuk', 'Tiga hari', 'Tenggorokan 4/10','Tidak pernah','Tidak tahu','Tidak ada','Sulit tidur']
+    guided_doc = {'id':'guidedDoc','session_id':'guided','updated_at':'v1','dokumentasi_terstruktur':{},
+                  'perbandingan':{'sumber':'anamnesis_terpandu','audit_jawaban':[
+                      dict(pertanyaan=q,final=a,via='suara',stt_mentah='Mentah') for q,a in zip(questions,answers)]}}
+    db = db.replace("from: () => __chain()", '''from: table => {
+      const chain = __chain();
+      if (table==='bpjs_documents') {
+        chain.update = payload=>{window.saved=payload;return chain};
+        chain.maybeSingle = async()=>({data:{updated_at:'v2'}});
+      }
+      return chain;
+    }''')
+    for name, value in (('fetchNurseBpjsSessions', [SESSION,guided]), ('fetchAllBpjsDocuments', [DOC,guided_doc]),
                         ('fetchAllBpjsTranscripts', ROWS)):
         db, n = re.subn(rf'export const {name} = .*;', lambda _: f'export const {name} = async () => {json.dumps(value)};', db)
         assert n == 1, name
@@ -58,7 +72,7 @@ def main():
                 page.set_viewport_size({'width': width, 'height': 844})
                 page.goto(f'{origin}/#/bpjs')
                 page.reload()
-                page.locator('.bpjs-open').click()
+                page.locator('.bpjs-open').filter(has_text='Pasien Uji').click()
                 paper = page.locator('.dok-paper')
                 paper.wait_for()
                 assert page.get_by_text('2 baris transkrip yang tersimpan ganda').count() == 1
@@ -99,7 +113,7 @@ def main():
             page.screenshot(path=str(OUT / 'laporan-contoh.png'), full_page=True)
             page.goto(f'{origin}/#/bpjs')
             page.reload()
-            page.locator('.bpjs-open').click()
+            page.locator('.bpjs-open').filter(has_text='Pasien Uji').click()
             page.get_by_role('button', name='Salin Dokumen').click()
             copied = page.evaluate('navigator.clipboard.readText()').replace('\r\n', '\n')
             assert 'BAGIAN B. FORMAT ASUHAN KEPERAWATAN' in copied
@@ -109,6 +123,35 @@ def main():
             page.emulate_media(media='print')
             assert page.locator('.dok-paper').is_visible()
             assert not page.get_by_text('Asal data').is_visible()
+            page.emulate_media(media='screen')
+            page.reload()
+            page.locator('.bpjs-open').filter(has_text='Simulasi Terpandu').click()
+            page.get_by_role('tab',name='Pratinjau laporan perawat').click()
+            assert page.locator('.lap-sheet').count() == 9
+            text = page.locator('.lap-report').inner_text()
+            assert 'Pertanyaan TTS' in text and 'Tenggorokan 4/10' in text and 'Mentah' not in text
+            assert '118/76' not in text
+            gap = page.locator('.review-gaps button').filter(has_text='pola nutrisi')
+            gap.click()
+            assert page.evaluate("document.activeElement.dataset.draftKey") == 'pk_pola_nutrisi'
+            page.locator('[data-draft-key="pk_pola_nutrisi"]').fill('Makan dua kali sehari')
+            assert gap.count()==0
+            page.locator('[data-manual="tekanan_darah"]').fill('Nilai simulasi')
+            page.locator('[data-table="evaluasi"] tbody tr td').nth(3).fill('Data contoh')
+            page.locator('#save-review').click()
+            page.get_by_text('Isian laporan tersimpan.',exact=True).wait_for()
+            saved = page.evaluate('window.saved')
+            review = saved['dokumentasi_terstruktur']['pk_tinjauan_web']
+            assert review['tekanan_darah']=='Nilai simulasi' and review['evaluasi'][0][3]=='Data contoh'
+            assert 'perbandingan' not in saved and 'alur_percakapan' not in saved
+            page.get_by_role('button',name='Kembali',exact=True).first.click()
+            page.locator('.bpjs-open').filter(has_text='Simulasi Terpandu').click()
+            page.get_by_role('tab',name='Pratinjau laporan perawat').click()
+            assert page.locator('[data-manual="tekanan_darah"]').inner_text()=='Nilai simulasi'
+            assert 'Makan dua kali sehari' in page.locator('.lap-report').inner_text()
+            assert gap.count()==0
+            page.set_viewport_size({'width':390,'height':844})
+            page.screenshot(path=str(OUT / 'laporan-anamnesis.png'),full_page=True)
             browser.close()
     finally:
         server.shutdown()
