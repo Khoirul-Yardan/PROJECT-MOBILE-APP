@@ -41,12 +41,16 @@ export default async function render(root) {
       <div id="tiles" class="settings-menu"></div>
       <section class="card theme-panel" aria-labelledby="theme-title">
         <h3 id="theme-title">Tema tampilan</h3>
-        <p>Ketuk desain pilihanmu. Setiap tema membawa suasana, susunan beranda, dan gaya menu yang berbeda.</p>
+        <p>Warna disimpan untuk ruang kerja ini. Logo dan maskot mengikuti ruang kerja akun.</p>
         <div class="theme-gallery" role="group" aria-label="Pratinjau desain tema">
           ${themes.map((theme) => `<button type="button" class="theme-option" data-choice="${theme.id}" aria-pressed="false">
             <span class="theme-preview" data-theme="${theme.id}" aria-hidden="true"><span class="preview-heading">Aa</span><span class="preview-card"><i></i><i></i></span><span class="preview-button"></span><span class="preview-nav"><i></i><i></i><i></i></span></span>
             <strong>${theme.name}</strong><span class="theme-description">${theme.description}</span><span class="theme-selected" aria-hidden="true">Terpilih</span>
           </button>`).join('')}
+        </div>
+        <div class="appearance" role="group" aria-label="Kecerahan tampilan">
+          <button class="btn" data-light="light">Terang</button>
+          <button class="btn" data-light="dark">Gelap</button>
         </div>
         <p class="field-hint">Tema berlaku pada halaman utama aplikasi. Layar perekaman tetap menggunakan tampilan bawaan.</p>
         <p id="theme-status" class="field-hint" role="status">Pilihan disimpan di perangkat ini.</p>
@@ -61,12 +65,24 @@ export default async function render(root) {
 
   const tilesEl = el.querySelector('#tiles');
   const syncTheme = () => {
+    el.querySelectorAll('[data-light]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.light === document.documentElement.dataset.appearance));
+    });
     const current = window.aiHubTheme.current();
     el.querySelectorAll('[data-choice]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.choice === current));
     });
   };
   syncTheme();
+  el.querySelectorAll('[data-light]').forEach(button => {
+    button.onclick = () => {
+      const saved = window.aiHubTheme.setAppearance(button.dataset.light);
+      syncTheme();
+      el.querySelector('#theme-status').textContent = saved
+        ? `Mode ${button.textContent} disimpan di perangkat ini.`
+        : 'Mode diterapkan sementara.';
+    };
+  });
   const chooseTheme = (value) => {
     const saved = window.aiHubTheme.set(value);
     syncTheme();

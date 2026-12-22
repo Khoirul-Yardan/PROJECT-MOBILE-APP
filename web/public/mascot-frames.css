@@ -30,3 +30,18 @@
 @media(prefers-reduced-motion:reduce) {
   .nw-guide-sprite { animation:none !important; background-position-x:2.059774%; }
 }
+
+:root[data-workspace="medis"] .nw-guide-sprite {
+  background-image:url('assets/medis-frames.png');
+  background-size:400% 400%; background-position:0 100%;
+  height:auto; aspect-ratio:1; animation-name:nw-medis-frames;
+}
+:root[data-workspace="medis"] .nw-guide-sprite[data-anim="menunjuk"] { background-position-y:0%; }
+:root[data-workspace="medis"] .nw-guide-sprite[data-anim="berpikir"] { background-position-y:66.6667%; }
+:root[data-workspace="medis"] .is-motion-paused .nw-guide-sprite { animation:none; }
+@keyframes nw-medis-frames {
+  0% { background-position-x:0% }
+  25% { background-position-x:33.3333% }
+  50% { background-position-x:66.6667% }
+  75%,100% { background-position-x:100% }
+}

@@ -268,7 +268,7 @@ export default async function render(root) {
         <p class="nw-w-sub">Pilih ruang yang sesuai dengan kebutuhan Anda.</p>
         <div class="nw-w-options">
           <button type="button" class="nw-w-opt" data-pick="umum">
-            <span class="nw-w-ico nw-w-ico--butter">${icon('chat')}</span>
+            <span class="nw-w-ico nw-w-ico--butter">${logoSvg(36)}</span>
             <span class="nw-w-copy">
               <strong>Kebutuhan sehari-hari</strong>
               <span class="nw-w-description">Tanya AI, cari ide, dan ringkas bacaan dalam ruang Umum.</span>
@@ -276,7 +276,7 @@ export default async function render(root) {
             <span class="nw-w-arrow" aria-hidden="true">→</span>
           </button>
           <button type="button" class="nw-w-opt" data-pick="medis">
-            <span class="nw-w-ico nw-w-ico--mint">${icon('document')}</span>
+            <span class="nw-w-ico nw-w-ico--mint">${logoSvg(36, 'medis')}</span>
             <span class="nw-w-copy">
               <strong>Layanan kesehatan</strong>
               <span class="nw-w-description">Dokumentasikan percakapan perawat-pasien dan gunakan Papan Komunikasi.</span>
@@ -339,7 +339,7 @@ export default async function render(root) {
     headEl.hidden = true;
     host.innerHTML = `
       <div class="nw-w-card nw-w-stage">
-        <div class="nw-w-logo">${logoSvg(68)}</div>
+        <div class="nw-w-logo">${logoSvg(68, chosenMode)}</div>
         <h1>Selamat datang di NAWALA</h1>
         <p class="nw-w-msg" id="welcome-msg">Menyiapkan ruang kerja untuk Anda…</p>
         <div class="nw-w-meter" aria-hidden="true">

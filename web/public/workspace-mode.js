@@ -29,6 +29,7 @@ export function getWorkspaceMode(user) {
   const next = normalizeMode(user?.app_metadata?.workspace_mode);
   const changed = activeMode !== next;
   activeMode = next;
+  window.aiHubTheme.workspace(next);
   try { localStorage.setItem(KEY, next); } catch { /* hanya cache tampilan */ }
   if (changed) window.dispatchEvent(new CustomEvent('nawala:mode-changed', { detail: { mode: next } }));
   return next;

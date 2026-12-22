@@ -27,7 +27,7 @@ export default async function render(root) {
   const el = h(`
     <div class="page home-page">
       <div class="topbar">
-        <h1 class="home-brand">${logoSvg(48)}<span><span class="wordmark">NAWALA</span><span class="home-brand-sub">${mode === 'umum' ? 'Mode Umum' : 'Mode Medis / RS'}</span></span></h1>
+        <h1 class="home-brand">${logoSvg(48, mode)}<span><span class="wordmark">NAWALA</span><span class="home-brand-sub">${mode === 'umum' ? 'Mode Umum' : 'Mode Medis / RS'}</span></span></h1>
         <div class="row" style="gap:6px;">
           <button type="button" class="icon-button" id="home-tutorial-btn" aria-label="Panduan beranda" title="Panduan beranda">${icon('help')}</button>
           <button type="button" class="icon-button" data-go="/settings/activity" aria-label="Lihat aktivitas">${icon('bell')}</button>
@@ -134,7 +134,7 @@ export default async function render(root) {
   // Mode Tenaga Medis / RS
   const quickBpjs = h(`
     <button type="button" class="card tappable row" style="text-align:left;justify-content:space-between;">
-      <div class="row"><span class="feature-icon tone-blue">${icon('bot')}</span><div><strong>Rekam Percakapan Pasien (Bot BPJS)</strong><p class="muted small" style="margin:2px 0 0;">Rekam obrolan perawat &amp; pasien; sistem otomatis merapikan draf dokumentasi.</p></div></div>
+      <div class="row"><img class="quick-art" src="assets/medis-bpjs.png" alt=""><div><strong>Rekam Percakapan Pasien (Bot BPJS)</strong><p class="muted small" style="margin:2px 0 0;">Rekam obrolan perawat &amp; pasien; sistem otomatis merapikan draf dokumentasi.</p></div></div>
       <span aria-hidden="true">→</span>
     </button>`);
   quickBpjs.onclick = () => Native.openBotBpjs();
@@ -142,11 +142,11 @@ export default async function render(root) {
   const quickRow = h(`
     <div class="row" style="gap:10px;">
       <button type="button" class="card tappable grow" id="quick-anamnesis" style="text-align:left;padding:12px 14px;">
-        <strong>Anamnesis Terpandu</strong>
+        <img class="quick-art" src="assets/medis-anamnesis.png" alt=""><strong>Anamnesis Terpandu</strong>
         <p class="muted small" style="margin:2px 0 0;">Panduan tanya-jawab keluhan lewat suara</p>
       </button>
       <button type="button" class="card tappable grow" id="quick-papan" style="text-align:left;padding:12px 14px;">
-        <strong>Papan Komunikasi Pasien</strong>
+        <img class="quick-art" src="assets/medis-papan.png" alt=""><strong>Papan Komunikasi Pasien</strong>
         <p class="muted small" style="margin:2px 0 0;">Pasien sentuh keluhan jika sulit bicara</p>
       </button>
     </div>`);

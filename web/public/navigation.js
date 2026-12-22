@@ -30,6 +30,8 @@ export function mountNavigation() {
   function renderButtons(mode) {
     if (mode === activeMode) return;
     activeMode = mode;
+    brand.querySelector('img').replaceWith(h(logoSvg(34, mode)));
+    brand.querySelector('span').textContent = mode === 'medis' ? 'Ruang Medis' : 'Ruang Umum';
     nav.querySelectorAll('button').forEach((b) => b.remove());
     const items = mode === 'umum' ? UMUM_ITEMS : MEDIS_ITEMS;
     for (const [path, mark, label] of items) {
