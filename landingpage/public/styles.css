@@ -21,3 +21,13 @@
 /* Perspective projections must not create a horizontal page scrollbar. */
 body{overflow-x:clip}
 html{overflow-x:hidden}
+
+.brand-pair { display:flex; gap:12px 20px; flex-wrap:wrap; margin-top:24px }
+.brand-pair a,.mode-tabs button { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700 }
+.brand-pair img,.mode-tabs img { width:34px; height:34px; object-fit:contain }
+.brand-pair a { color:var(--gold) }
+.brand-pair [data-space="medis"] { color:#8ddaff }
+.brand-pair a:hover { text-decoration:underline }
+#tab-medis[aria-selected=true] { color:#071e38; background:#9addff; border-color:#9addff }
+#mode-panel[aria-labelledby="tab-medis"] { background:linear-gradient(135deg,#132d48,#0b192b); border-color:#366b93; color:#eefaff }
+#mode-panel[aria-labelledby="tab-medis"] :is(h3,.pixel-label,li,p) { color:#cceaff }

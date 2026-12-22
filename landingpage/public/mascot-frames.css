@@ -31,3 +31,26 @@
 @media(prefers-reduced-motion:reduce) {
   .guide .guide-sprite { animation:none !important; }
 }
+
+/* The dock also owns the static mobile preview. */
+:is([data-guide-dock="fitur-rekam"], [data-guide-dock="fitur-komunikasi"],
+    [data-guide-dock="cara-kerja"], #mode:has(#tab-medis[aria-selected="true"]) [data-guide-dock="mode"]) {
+  .guide .guide-sprite {
+    background-image:url('medis-frames.png');
+    background-size:400% 400%; background-position:0 0;
+    aspect-ratio:1; animation-name:medis-frames;
+  }
+  .guide[data-anim="menunjuk"] .guide-sprite { background-position-y:0% !important; }
+  .guide[data-anim="berpikir"] .guide-sprite { background-position-y:66.6667% !important; }
+  .guide[data-anim="menyapa"] .guide-sprite { background-position-y:100% !important; }
+  .guide[data-walking="true"] .guide-sprite { background-position-y:33.3333% !important; }
+  .guide-bubble { background:#102742; color:#e7f6ff; border-color:#5cbdf1; }
+  .guide-bubble::after { background:#102742; border-color:#5cbdf1; }
+  .guide-bubble :is(p,summary,button,span) { color:#cceeff; }
+}
+@keyframes medis-frames {
+  0% { background-position-x:0% }
+  25% { background-position-x:33.3333% }
+  50% { background-position-x:66.6667% }
+  75%,100% { background-position-x:100% }
+}
