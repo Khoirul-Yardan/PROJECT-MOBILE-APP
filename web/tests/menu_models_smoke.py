@@ -45,9 +45,9 @@ with sync_playwright() as p:
         expect(options).to_contain_text(allowed)
         for wrong in (forbidden,'gpt-image','whisper','embedding'):
             expect(options).not_to_contain_text(wrong)
-        if index:
-            page.locator('#model-search').fill('test-2')
-            expect(options).not_to_contain_text('gpt-test-3')
+        expect(page.locator('#model-search')).to_have_count(0)
+        expect(page.locator('#model-id')).not_to_be_visible()
+        expect(options.locator('option[value="__custom"]')).to_have_count(0)
         page.locator('[data-close]').click()
     assert not errors, errors
     print('PASS: four screens rendered before data release, one verification, Claude and OpenAI chat model isolation')

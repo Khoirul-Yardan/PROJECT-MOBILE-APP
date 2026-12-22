@@ -44,7 +44,7 @@ def main():
                         else:
                             route.fulfill(json={'models': [
                                 {'name': f'models/{name}', 'displayName': name, 'supportedGenerationMethods': ['generateContent']}
-                                for name in ['gemini-test-flash', 'gemini-test-pro']
+                                for name in ['gemini-test-flash', 'gemini-test-pro','claude-test','gpt-test','gemma-test']
                             ]})
                     else:
                         calls.append({'url': url, 'body': route.request.post_data_json})
@@ -72,6 +72,8 @@ def main():
             # Manual Gemini choice persists and constructs a NEW generation URL.
             page.locator('#chat-model').click()
             expect(page.locator('.model-load-status')).to_contain_text('2 model ditemukan')
+            expect(page.locator('#model-search')).to_have_count(0)
+            assert page.locator('#model-select option').evaluate_all('opts=>opts.every(o=>o.value==="auto"||o.value.startsWith("gemini-"))')
             page.locator('#model-select').select_option('gemini-test-pro')
             page.screenshot(path=str(OUT / 'model-picker-phone.png'))
             page.locator('#save-model').click()
