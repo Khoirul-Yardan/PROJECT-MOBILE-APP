@@ -173,3 +173,68 @@ export function guidedDraft(source, lines, audit, edited = false) {
     ? 'Perlu dikonfirmasi: '+pending.join(', ') : 'Cocokkan jawaban dengan catatan asli.';
   return draft;
 }
+
+export const interviewKeys = [...Object.keys(topics),'pk_data_subjektif'];
+export const editableKeys = new Set([...interviewKeys,'pk_belum_tergali','ringkasan',
+  'riwayat_kesehatan','hasil_anamnesis',...guidedFields.map(([key])=>key)]);
+
+export function looksLikeDialogue(value, lines = []) {
+  const text = String(value || '').trim();
+  if (!text) return false;
+  const normalize = s=>s.toLowerCase().replace(/(?:pasien|perawat)\s*:/g,'').replace(/\s+/g,' ').trim();
+  const raw = normalize(lines.map(l=>l.text).join(' '));
+  const summary = normalize(text);
+  if (raw.length > 70 && (summary.includes(raw) || (summary.length > raw.length*.8 && raw.includes(summary)))) return true;
+  return (text.match(/(?:perawat|pasien)\s*:/gi)||[]).length >= 2 ||
+    (text.match(/\?/g)||[]).length >= 2 ||
+    (/\b(?:selamat (?:pagi|siang|sore|malam)|silakan duduk)\b/i.test(text) && text.includes('?'));
+}
+
+// Cadangan lokal untuk arsip dengan salinan dialog di kolom ringkasan.
+// Angka dan negasi diambil utuh, tanpa menerka koreksi istilah dari STT.
+export function prefillInterview(data,lines) {
+  const duration = [];
+  const complaint = [];
+  for (const [i,line] of lines.entries()) {
+    if (line.speaker!=='pasien' || !line.text || line.text.includes('?')) continue;
+    const prev = lines[i-1];
+    const question = prev?.speaker==='perawat' ? prev.text || '' : '';
+    if (/(?:sejak kapan|berapa lama)/i.test(question) && !/obat|terapi|rokok/i.test(question) &&
+        /^(?:sudah |sejak )?(?:\d+|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh) (?:hari|jam|minggu|bulan)[.!]?$/i.test(line.text.trim())) duration.push(line.text.trim());
+    const symptom = line.text.match(/\b(?:saya|aku) (?:merasa |mengalami )?(?:batuk|nyeri|sakit|pusing|mual|demam|sesak|muntah|diare|gatal|lemas)\b[^.!?]*(?:[.!]|$)/i);
+    if (symptom && line.text.length<=180 && !/\b(?:bukan|kalau|dulu|andai)\b/i.test(line.text.slice(0,symptom.index))) complaint.push(line.text.trim());
+  }
+  if (!available(data.durasi_gejala) && duration.length===1) data.durasi_gejala=duration[0];
+  if (!available(data.keluhan_utama) && !available(data.pk_keluhan_utama) && complaint.length===1) {
+    data.pk_keluhan_utama=complaint[0];
+    data.keluhan_utama=complaint[0];
+  }
+  for (const [field,key] of [['keluhan_utama','pk_keluhan_utama'],['riwayat_kesehatan','pk_riwayat_penyakit_dahulu'],['hasil_anamnesis','pk_riwayat_penyakit_sekarang']]) {
+    if (!available(data[field]) && available(data[key]) && !looksLikeDialogue(data[key])) data[field] = data[key];
+  }
+}
+
+export function prepareSummary(data, lines) {
+  const original = data.ringkasan;
+  if (available(original) && !looksLikeDialogue(original, lines)) return false;
+  const points = [];
+  const add = (label,value) => {
+    if (!available(value) || value.length>220 || looksLikeDialogue(value) || /Perawat:|\?/.test(value)) return;
+    const text = value.trim();
+    if (!points.some(p=>p.endsWith(text))) points.push(label+' · '+text);
+  };
+  add('Keluhan',data.keluhan_utama || data.pk_keluhan_utama);
+  add('Durasi',data.durasi_gejala);
+  add('Perkembangan',data.pk_riwayat_penyakit_sekarang);
+  add('Obat menurut pasien',data.obat_rutin || data.pk_terapi_obat_digunakan);
+  if (!points.length) {
+    for (const [i,t] of lines.entries()) {
+      if (t.speaker!=='pasien' || !t.text || t.text.includes('?') || t.text.trim().length<12 ||
+          /^(selamat |terima kasih|baik[,. ]|iya[,. ]|halo)/i.test(t.text.trim())) continue;
+      add('Pasien [baris '+(i+1)+']',t.text);
+      if (points.length===3) break;
+    }
+  }
+  data.ringkasan = points.length ? points.join('\n') : 'Ringkasan belum dapat dipisahkan dari dialog. Periksa sumber atau susun ulang dengan AI.';
+  return true;
+}

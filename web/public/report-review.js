@@ -1,5 +1,5 @@
 import { sb } from './db.js';
-import { h } from './ui.js';
+import { h, icon } from './ui.js';
 
 // Hanya koreksi yang dibuat perawat. Jangan mencampur pemeriksaan manual ke prompt AI.
 export function bindReport(view, review, changed) {
@@ -17,36 +17,50 @@ export function bindReport(view, review, changed) {
       for (const other of view.querySelectorAll('[data-manual]')) {
         if (other !== cell && other.dataset.manual === key) other.textContent = value;
       }
-      for (const header of view.querySelectorAll('.lap-identity .lap-field')) {
-        const label = header.querySelector('.lap-label').textContent;
-        if ((key==='umur' && label==='Umur') || (key==='ruangan' && label==='Ruangan')) {
-          header.querySelector('.lap-value').textContent = value;
-        }
-      }
     });
   }
   for (const table of view.querySelectorAll('table[data-table]')) {
     const id = table.dataset.table;
     const body = table.tBodies[0];
     const headers = Array.from(table.tHead.rows[0].cells,c=>c.textContent);
+    function sync() {
+      review[id] = Array.from(body.rows,(row,i)=>Array.from(row.cells,(cell,c)=>
+        c===0 ? String(i+1) : cell.dataset.draftKey ? '' : cell.innerText.trim()));
+      changed();
+    }
     function setup(row) {
       const index = row.sectionRowIndex;
       Array.from(row.cells).forEach((cell,i)=>{
         if (cell.dataset.draftKey || (!id && i<3)) return;
-        if (id && !i) { cell.textContent = String(index+1); return; }
+        if (id && !i) {
+          cell.textContent = String(index+1);
+          if (index) {
+            const del = h('<button type="button" class="remove-report-row no-print">'+icon('trash')+'</button>');
+            del.setAttribute('aria-label','Hapus baris '+(index+1));
+            del.onclick = () => {
+              if (Array.from(row.cells).slice(1).some(c=>c.innerText.trim()) &&
+                  !confirm('Hapus baris '+(row.sectionRowIndex+1)+' beserta isinya?')) return;
+              row.remove();
+              Array.from(body.rows).forEach(setup);
+              sync();
+            };
+            cell.append(del);
+          }
+          return;
+        }
         editable(cell,headers[i]+' · '+(id ? 'baris '+(index+1) : row.cells[1].textContent),value=>{
           if (!id) {
             review[row.cells[2].dataset.draftKey+(i===3?'_sebelum_mrs':'_saat_mrs')] = value;
             return;
           }
           if (!Array.isArray(review[id])) review[id] = [];
-          review[id][index] = Array.from(row.cells,c=>c.dataset.draftKey ? '' : c.innerText.trim());
+          review[id][row.sectionRowIndex] = Array.from(row.cells,(c,n)=>n===0 ? String(row.sectionRowIndex+1) : c.dataset.draftKey ? '' : c.innerText.trim());
         });
       });
     }
     Array.from(body.rows).forEach(setup);
     if (!id) continue;
-    const add = h('<button class="btn-text no-print" type="button">+ Tambah baris</button>');
+    const add = h('<button class="btn-text no-print add-report-row" type="button">+ Tambah baris</button>');
     add.onclick = () => {
       const row = body.insertRow();
       headers.forEach(()=>row.insertCell());

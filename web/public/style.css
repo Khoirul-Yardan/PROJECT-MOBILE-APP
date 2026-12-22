@@ -657,3 +657,15 @@ button.rag-profile { display:flex; flex-direction:column; gap:6px; align-items:f
   .lap-report .lap-table { table-layout:fixed; }
   .lap-report .lap-table :is(th,td) { overflow-wrap:anywhere; min-width:0; }
 }
+
+.remove-report-row { display:block; width:36px; height:36px; margin:5px auto; border:1px solid #ecc2be; color:#93251b; border-radius:10px; background:#fff3f1; }
+.remove-report-row svg { width:17px; height:17px; }
+@media print { .lap-report .no-print { display:none !important; } }
+
+#draft-ai, .review-count { display:block; margin:10px 0; }
+.report-ai .sheet-body textarea { min-height:72px; font-size:16px; }
+.report-ai .proposals section { border-top:1px solid var(--line); margin-top:14px; }
+.report-ai .proposals label { display:flex; align-items:center; gap:8px; }
+.report-ai .proposals input { width:20px; height:20px; min-height:0; }
+.report-ai details { font-size:13px; white-space:pre-line; overflow-wrap:anywhere; }
+.report-ai summary { padding:10px 0; cursor:pointer; }

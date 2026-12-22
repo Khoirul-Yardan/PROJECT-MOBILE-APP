@@ -14,6 +14,10 @@ export const hasReportData = (structured) => Object.keys(structured ?? {}).some(
 export const SAMPLE_REPORT = {
   pasienNama: 'Tn. Contoh (fiktif)',
   structured: {
+    ringkasan:'Pasien melaporkan batuk berdahak tiga minggu. Dahak putih kekuningan lebih banyak pada pagi hari dan sulit dikeluarkan. Pasien tidak merasa sesak dan kadang merasa demam pada malam hari.',
+    durasi_gejala:'Tiga minggu.',
+    riwayat_kesehatan:'Belum pernah dirawat atau menjalani operasi menurut pasien. Alergi obat belum diketahui.',
+    hasil_anamnesis:'Tidur terputus karena batuk. Pasien merasa celana lebih longgar, tetapi belum menimbang berat badan.',
     no_rm:'SIM-001', no_registrasi:'LATIHAN-01', ruangan:'Ruang Simulasi',
     mrs:'20/12/2026', tanggal_pengkajian:'21/12/2026',
     jenis_kelamin:'Laki-laki', tanggal_lahir:'12/03/1986', umur:'40 tahun',
@@ -110,7 +114,8 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
   const stored = key => ['string','number'].includes(typeof structured[key]) ? String(structured[key]) : '';
   const info = key => typeof review[key]==='string' ? review[key] : stored(key);
   const biodata = ['jenis_kelamin','tanggal_lahir','umur','agama','suku_bangsa','alamat'];
-  const identity = [['Nama', pasienNama], ['Umur', info('umur')], ['Ruangan', info('ruangan')], ['No. Registrasi', info('no_registrasi')]].map(([l, x]) => blank(l, x));
+  const patient = typeof review.nama_pasien === 'string' ? review.nama_pasien : pasienNama;
+  const identity = [['Nama', patient], ['Umur', info('umur')], ['Ruangan', info('ruangan')], ['No. Registrasi', info('no_registrasi')]].map(([l, x]) => blank(l, x));
   const sheet = (title, blocks, header = null) => ({ title, header, blocks });
 
   const sheets = [
@@ -118,7 +123,7 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
       fields([blank('No. RM',info('no_rm')), blank('MRS',info('mrs')), blank('Ruang',info('ruangan')), blank('Tgl. Pengkajian',info('tanggal_pengkajian')), blank('Diagnosa Medis','','diagnosis_medis')]),
       head('1). Identitas'),
       head('a. Biodata Pasien'),
-      fields([blank('Nama', pasienNama), ...['Jenis Kelamin', 'Tanggal Lahir', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat'].map((l,i) => blank(l,info(biodata[i])))]),
+      fields([blank('Nama', patient), ...['Jenis Kelamin', 'Tanggal Lahir', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat'].map((l,i) => blank(l,info(biodata[i])))]),
       head('b. Penanggung Jawab'),
       fields(['Nama', 'Jenis Kelamin', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat', 'Hubungan dengan pasien'].map((l,i) => blank(l,info('pj_'+['nama','jenis_kelamin','umur','agama','suku_bangsa','alamat','hubungan'][i])))),
       head('2). Riwayat Kesehatan'),
@@ -166,9 +171,9 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
   ];
   const admin = (block,keys) => block.items.forEach((item,i)=>{ if (keys[i]) item.manual = keys[i]; });
   admin(sheets[0].blocks[0],['no_rm','mrs','ruangan','tanggal_pengkajian']);
-  admin(sheets[0].blocks[3],[null,...biodata]);
+  admin(sheets[0].blocks[3],['nama_pasien',...biodata]);
   admin(sheets[0].blocks[5],['pj_nama','pj_jenis_kelamin','pj_umur','pj_agama','pj_suku_bangsa','pj_alamat','pj_hubungan']);
-  identity[3].manual = 'no_registrasi';
+  identity.forEach((item,i)=>{item.manual=['nama_pasien','umur','ruangan','no_registrasi'][i];});
   const ids = ['penunjang','analisa','diagnosis','rencana','tindakan','evaluasi'];
   ids.forEach((id,index)=>{
     const block = sheets[index+2].blocks.find(b=>b.type==='table');
@@ -181,7 +186,7 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
   });
   sheets[3].blocks.push(fields([blank('DO (pengamatan perawat)','','observasi')]));
   if (guided) sheets[0].blocks.push(head('Anamnesis Terpandu · jawaban akhir'),fields(
-    guidedFields.map(([key,label])=>blank(label,stored(key) || 'Belum dijawab'))));
+    guidedFields.map(([key,label])=>({label,key,value:stored(key)}))));
   identity[1].value = info('umur');
   identity[2].value = info('ruangan');
   sheets[1].blocks[1].keys = ['pk_pola_kebersihan_diri','pk_pola_aktivitas','pk_pola_nutrisi',
@@ -190,8 +195,8 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
   const appendix = [];
   const summary = [['Ringkasan','ringkasan'],['Durasi gejala','durasi_gejala'],
     ['Riwayat kesehatan','riwayat_kesehatan'],['Hasil anamnesis','hasil_anamnesis']]
-    .filter(([,key])=>info(key).trim()).map(([label,key])=>blank(label,info(key)));
-  if (summary.length) appendix.push(head('Catatan awal yang tersimpan'),fields(summary));
+    .filter(([,key])=>!guided || key!=='durasi_gejala').map(([label,key])=>({label,key,value:info(key)}));
+  if (summary.length) appendix.push(head('Ringkasan dan catatan wawancara'),fields(summary));
   if (filled) appendix.push(head('Belum tergali dalam wawancara'), fields([talk('Topik', 'pk_belum_tergali')]));
   if (transcript.length) {
     appendix.push(head(guided ? 'Tanya-jawab asli (pertanyaan standar via TTS)' : 'Transkrip asli (hasil STT per pembicara)'),

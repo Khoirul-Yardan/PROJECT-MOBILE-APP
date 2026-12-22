@@ -13,7 +13,8 @@ import {
 import { stageDocument } from '../chat-document.js';
 import { navigate } from '../router.js';
 import { bindReport, saveReview } from '../report-review.js';
-import { enrichDraft, guidedDraft, reviewGaps } from '../report-draft.js';
+import { proposeReport } from '../report-ai.js';
+import { enrichDraft, guidedDraft, reviewGaps, editableKeys, prefillInterview, prepareSummary } from '../report-draft.js';
 import { Native } from '../bridge.js';
 import { buildBlocks, toPlainText, comparisonLines, dedupeTranscript, formatDate, SOURCE_MARK, BLANK } from '../dokumen-format.js';
 import { reportSheets, reportHtml, SAMPLE_REPORT, patternPeriods } from '../laporan-perawat.js';
@@ -373,13 +374,18 @@ export default async function render(root) {
     }
     const draft = guided ? guidedDraft(source,lines,audit,edited) : enrichDraft(source,lines,{edited});
     const structured = draft.data;
-    for (const [key,value] of Object.entries(review.corrections || {})) {
-      if (/^pk_[a-z_]+$/.test(key) && typeof value==='string') structured[key] = value;
+    if (!edited && !guided) prefillInterview(structured,lines);
+    const localSummary = !edited && !Object.hasOwn(review.corrections || {},'ringkasan') && prepareSummary(structured,lines);
+    for (const changes of [review.proposed, review.corrections]) {
+      for (const [key,value] of Object.entries(changes || {})) {
+        if (editableKeys.has(key) && typeof value==='string') structured[key] = value;
+      }
     }
+    const patientName = () => review.nama_pasien ?? session.pasien_nama;
     const documentBlocks = () => buildBlocks({
       dokterNama: session.dokter_nama,
       dokterInstansi: session.dokter_instansi,
-      pasienNama: session.pasien_nama,
+      pasienNama: patientName(),
       tanggal: formatDate(session.created_at),
       structured,
       transcript: lines,
@@ -401,6 +407,18 @@ export default async function render(root) {
         <p class="small muted" style="margin:4px 0;">Draf otomatis — perlu diverifikasi sebelum dipakai.</p>
       </div>`));
 
+    const attribution = detailEl.querySelector('.card p:nth-of-type(3)');
+    function showSource() {
+      if (Object.hasOwn(review.corrections || {},'ringkasan')) attribution.textContent = 'Ringkasan disunting perawat.';
+      else if (review.proposed?.ringkasan) attribution.textContent = 'Draf ringkasan AI · '+review.assistant;
+      else if (localSummary) attribution.textContent = 'Ringkasan awal dari catatan sesi. Periksa kembali dengan transkrip.';
+    }
+    showSource();
+    if (localSummary && source.ringkasan) {
+      const old = h('<details class="card no-print"><summary>Lihat isi kolom ringkasan asli</summary><p></p></details>');
+      old.querySelector('p').textContent = source.ringkasan;
+      detailEl.append(old);
+    }
     if (recovered) detailEl.appendChild(h(`<p class="muted small" role="status">${recovered} baris dilengkapi dari arsip percakapan sesi ini.</p>`));
     if (draft?.added.length) detailEl.appendChild(h(`<p class="card small" role="status">${draft.added.length} bagian dilengkapi dari catatan atau kutipan sesi ini. Periksa di Pratinjau laporan perawat sebelum dibagikan. Arsip asli tetap tersimpan.</p>`));
     if (removed > 0) {
@@ -437,6 +455,7 @@ export default async function render(root) {
       const sheets = reportSheets({ structured, pasienNama:session.pasien_nama, transcript:lines, review, guided });
       let revision = 0;
       const markDirty = () => {
+        showSource();
         revision++;
         updateGaps();
         detailEl.querySelector('[data-export="pdf"]').hidden = true;
@@ -446,6 +465,8 @@ export default async function render(root) {
       reportView = h(`<div hidden>${LEGEND}
         <div class="card no-print small" style="margin-bottom:12px">
           ${guided ? '<strong>Anamnesis Terpandu · '+(draft.guided.total-draft.guided.missing.length)+' dari '+draft.guided.total+' jawaban jelas</strong><p>Pertanyaan standar dibacakan aplikasi (TTS). '+(draft.guided.missing.length ? 'Periksa '+escapeHtml(draft.guided.missing.join(', '))+'.' : 'Semua pertanyaan standar terjawab.')+'</p>' : ''}
+          <button type="button" class="btn btn-outline" id="draft-ai">Susun draf dengan AI</button>
+          <p class="small">AI dapat menyusun ringkasan dan mengisi bagian wawancara dari jawaban pasien. Periksa saran sebelum menerapkannya.</p>
           <strong class="review-count" aria-live="polite"></strong>
           <p></p><div class="review-gaps"></div>
           Ketuk kolom untuk melengkapi laporan. Salin diagnosis medis hanya dari catatan dokter. Gunakan Salin Laporan atau Cetak untuk menyertakan kolom manual.
@@ -459,7 +480,7 @@ export default async function render(root) {
       const pending = reportView.querySelector('.review-gaps');
       function updateGaps() {
         const keys = reviewGaps(structured);
-        if (!source.pk_belum_tergali && !Object.hasOwn(review.corrections || {},'pk_belum_tergali')) {
+        if (!source.pk_belum_tergali && !review.proposed?.pk_belum_tergali && !Object.hasOwn(review.corrections || {},'pk_belum_tergali')) {
           const topics = keys.map(k=>k.slice(3).replaceAll('_',' '));
           const text = topics.length ? 'Periksa kembali: '+topics.join(', ') : 'Semua topik memiliki isian. Periksa kembali dengan perawat.';
           structured.pk_belum_tergali = text;
@@ -503,7 +524,7 @@ export default async function render(root) {
         cell.contentEditable = 'plaintext-only';
         cell.spellcheck = false;
         cell.setAttribute('role','textbox');
-        cell.setAttribute('aria-label',cell.dataset.draftKey.slice(3).replaceAll('_',' '));
+        cell.setAttribute('aria-label',cell.dataset.draftKey.replace(/^pk_/,'').replaceAll('_',' '));
         cell.onfocus = () => {
           if (/^(Belum tersusun|Tidak disebutkan dalam percakapan)/i.test(cell.innerText.trim())) {
             const range = document.createRange();
@@ -526,6 +547,29 @@ export default async function render(root) {
           markDirty();
         };
       }
+      reportView.querySelector('#draft-ai').onclick = () => proposeReport({
+        session,lines,
+        locked:key=>Object.hasOwn(review.corrections || {},key) || (edited && Object.hasOwn(source,key)),
+        apply(changes,label) {
+          if (!reportView.isConnected) return;
+          for (const {key,text} of changes) {
+            const cell = reportView.querySelector('[data-draft-key="'+key+'"]');
+            if (!cell) continue;
+            cell.textContent = text;
+            structured[key] = text;
+            (review.proposed ??= {})[key] = text;
+            if (key==='ringkasan') review.assistant = label;
+            const row = cell.closest('tr');
+            if (row?.cells.length === 5) {
+              const periods = patternPeriods(text,key,review);
+              row.cells[3].textContent = periods[0];
+              row.cells[4].textContent = periods[1];
+            }
+          }
+          markDirty();
+          status.textContent='Draf AI diterapkan. Periksa isian lalu simpan laporan.';
+        },
+      });
       const tabs = h(`<div class="doc-filters no-print" role="tablist" aria-label="Bentuk hasil">
         <button type="button" role="tab" class="pk-tab on" data-tab="dokumen" aria-selected="true">Dokumen</button>
         <button type="button" role="tab" class="pk-tab" data-tab="laporan" aria-selected="false">Pratinjau laporan perawat</button>
@@ -588,7 +632,7 @@ export default async function render(root) {
             format: format === 'pdf' && tab === 'laporan' ? 'laporan' : format,
             dokterNama: session.dokter_nama,
             dokterInstansi: session.dokter_instansi,
-            pasienNama: session.pasien_nama,
+            pasienNama: patientName(),
             createdAt: session.created_at,
             structured,
             transcript: lines,
