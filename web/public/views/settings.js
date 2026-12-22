@@ -1,5 +1,5 @@
 import { h, icon, initial, escapeHtml, pageIntro, toast } from '../ui.js';
-import { currentUser, signOut } from '../db.js';
+import { signOut } from '../db.js';
 import { navigate } from '../router.js';
 import { MODES, getWorkspaceMode, workspaceRequest, requestWorkspaceMode } from '../workspace-mode.js';
 
@@ -14,8 +14,7 @@ const TILES = [
   { icon: 'users', title: 'Akun', subtitle: 'Informasi akun dan akses masuk.', go: '/settings/profile' },
 ];
 
-export default async function render(root) {
-  const user = await currentUser();
+export default async function render(root, user) {
   const mode = getWorkspaceMode(user);
   const request = workspaceRequest(user);
   const pending = request?.status === 'pending';

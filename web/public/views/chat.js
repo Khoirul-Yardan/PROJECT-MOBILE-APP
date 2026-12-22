@@ -52,6 +52,7 @@ export default async function render(root) {
     && (!medical || (s.cmd !== '/mcp' && !programming(s.cmd || '/' + s.name) && !/code|terminal|shell|programming/i.test(s.name || '')));
   let entry = null;
   let sending = false;
+  let loading = true;
   let providers = [];
   let disposed = false;
   let clearProgress = () => {};
@@ -171,18 +172,18 @@ export default async function render(root) {
   function updateModel() {
     modelEl.hidden = !entry || !!entry.members || entry.shared || NO_MODEL_FORMATS.has(entry.format) || ['mastra-agent', 'agentic', 'openclaw-http'].includes(entry.format);
     if (entry) modelEl.querySelector('.current-model').textContent = modelLabel(entry);
-    modelEl.disabled = sending;
-    sendEl.disabled = !entry;
+    modelEl.disabled = loading || sending;
+    sendEl.disabled = loading || !entry;
     ragSelect.disabled = sending;
-    el.querySelector('#chat-add').disabled = !entry || sending;
-    teamButton.disabled = sending;
+    el.querySelector('#chat-add').disabled = loading || !entry || sending;
+    teamButton.disabled = loading || sending;
     el.querySelectorAll('#chat-context button').forEach(button => { button.disabled = sending; });
     sendEl.innerHTML = sending ? '&#9632;' : '&#8594;';
     sendEl.setAttribute('aria-label', sending ? 'Hentikan jawaban' : 'Kirim pesan');
     sendEl.title = sending ? 'Hentikan' : 'Kirim';
-    skillBtnEl.disabled = sending || !entry;
-    newSessionEl.disabled = sending || !entry;
-    pickerEl.querySelectorAll('button').forEach((b) => { b.disabled = sending; });
+    skillBtnEl.disabled = loading || sending || !entry;
+    newSessionEl.disabled = loading || sending || !entry;
+    pickerEl.querySelectorAll('button').forEach((b) => { b.disabled = loading || sending; });
     // 'model' is repurposed to hold this optional link for self-hosted
     // agents (see add-api-key.js) — shown so the user has a one-tap way to
     // the real direct session an agent might ask for (e.g. Hermes Agent
@@ -371,11 +372,20 @@ export default async function render(root) {
     if (!next.members) extras.reset();
     hideSkillMenu();
     entry = next;
+    loading = true;
     shared.lastEntryId = next.id;
     noticeEl.hidden = true;
     renderPicker();
     if (inputEl.value.trim() === '/') inputEl.value = '';
-    await hydrateMessages(next);
+    messagesEl.textContent = 'Memuat obrolan…';
+    try { await hydrateMessages(next); }
+    catch {
+      if (disposed || entry !== next) return;
+      messagesEl.textContent = 'Obrolan belum dapat dimuat. Pilih bot lain atau buka kembali chat.';
+      pickerEl.querySelectorAll('button').forEach(b=>{ b.disabled = false; });
+      return;
+    }
+    loading = false;
     if (disposed || entry !== next) return;
     watchInflight(next);
     updateModel();
@@ -566,12 +576,22 @@ export default async function render(root) {
   const IMAGE_URL_RE = /^(?:data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]+|https:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+)$/;
 
   function formatMarkdownLite(text, images = true) {
-    // Rapikan hanya prosa tampilan. Pertahankan rentang, kutipan dan kode.
+    // Hanya format tampilan. Kutipan, URL, kode dan transkrip tetap utuh.
     let fenced = false;
     const readable = text.split('\n').map(line => {
       if (/^\s*(?:\x60{3}|~~~)/.test(line)) { fenced = !fenced; return line; }
-      if (fenced || /["“”\x60]|^\s*(?:>|pasien:|perawat:)|https?:\/\//i.test(line)) return line;
-      return line.replace(/^—\s+/, '• ').replace(/(\p{L})\s*—\s*(?=\p{L})/gu, '$1, ');
+      if (fenced || /^\s*(?:>|pasien:|perawat:)/i.test(line)) return line;
+      return line.replace(/https?:\/\/\S+|\x60[^\x60]*\x60|"[^"]*"|“[^”]*”|^\s*—\s+|[ \t]*(?:—|&mdash;|&#8212;|&#x2014;)[ \t]*/gi,
+        (part, offset) => {
+          if (/^(?:https?:|\x60|"|“)/i.test(part)) return part;
+          const before = line.slice(0,offset);
+          const after = line.slice(offset + part.length);
+          if (!before) return '• ';
+          if (!after) return '';
+          if (/\d$/.test(before) && /^\d/.test(after)) return '–';
+          if (/[.!?,:]$/.test(before)) return ' ';
+          return /^(?:\d+[.)]\s+|[-*]\s+)/.test(before) ? ': ' : ', ';
+        });
     }).join('\n');
     let html = escapeHtml(readable);
     html = html.replace(/^#{1,6}[ \t]+(.+)$/gm, '<strong class="reply-heading">$1</strong>');
@@ -724,7 +744,7 @@ export default async function render(root) {
 
   async function send() {
     let text = inputEl.value.trim();
-    if (!text || sending || !entry) return;
+    if (!text || loading || sending || !entry) return;
     const [leader,...team] = entry.members || [entry];
     const attachment = extras.get();
     const privateTurn = !!(team.length || attachment);
@@ -817,7 +837,7 @@ export default async function render(root) {
       if (cancelState.cancelled) return;
       if (rag.warning) toast(rag.warning);
       const messagesFor = (bot, role, advice) => prepareMessages({
-        medical, rag, history, attachment, advice, translation, role:[role, REPLY_STYLE].filter(Boolean).join(' '),
+        medical, rag, history, attachment, advice, translation, role:[role, greeting && 'Ini hanya sapaan. Jawab ramah dalam satu kalimat pendek. Jangan mengulang riwayat, daftar layanan atau status rujukan.', REPLY_STYLE].filter(Boolean).join(' '),
         custom:systemPromptByEntry.get(bot.id), style:botFace(uid,bot).style === 'Seimbang' ? '' : 'Gaya jawaban: '+botFace(uid,bot).style,
       });
       // Paling banyak dua rekan. Tunggu bersamaan agar latensi tidak dijumlahkan.
@@ -935,17 +955,27 @@ export default async function render(root) {
   });
 
   const params = new URLSearchParams((location.hash.split('?')[1] || ''));
-  await loadPicker(params.get('provider'), params.get('session'));
-  if (disposed) return { dispose() { disposed = true; } };
-  titleEl.textContent = 'Chat';
-  if (entry) watchInflight(entry);
   updateModel();
-  renderMessages();
-  if (medical && params.get('document')) {
-    if (entry) requestAnimationFrame(() => {
-      if (!disposed && el.isConnected) extras.edit(params.get('document'));
-    });
-    else toast('Hubungkan AI atau agen dahulu, lalu pilih dokumentasi melalui tombol +.');
+  pickerEl.textContent = 'Memuat asisten…';
+  async function initialize() {
+    await loadPicker(params.get('provider'), params.get('session'));
+    if (disposed) return;
+    loading = false;
+    titleEl.textContent = 'Chat';
+    if (entry) watchInflight(entry);
+    updateModel();
+    renderMessages();
+    if (medical && params.get('document')) {
+      if (entry) requestAnimationFrame(() => {
+        if (!disposed && el.isConnected) extras.edit(params.get('document'));
+      });
+      else toast('Hubungkan AI atau agen dahulu, lalu pilih dokumentasi melalui tombol +.');
+    }
   }
+  initialize().catch(() => {
+    if (disposed) return;
+    pickerEl.replaceChildren();
+    messagesEl.textContent = 'Chat belum dapat dimuat. Periksa koneksi dan buka kembali chat.';
+  });
   return { dispose() { disposed = true; clearProgress(); } };
 }
