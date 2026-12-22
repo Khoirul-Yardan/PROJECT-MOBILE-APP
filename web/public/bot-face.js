@@ -1,13 +1,13 @@
 import { h, escapeHtml } from './ui.js';
 
 export const faces = [
-  ['Biru laut','#105692','#91ceff'],
-  ['Bulan','#6842a0','#d9baff'],
-  ['Kacamata','#35467f','#b6c9ff'],
-  ['Bintang','#244dc2','#99baff'],
-  ['Robot','#006368','#78e3e4'],
+  ['Biru laut','#def0ff','#143351'],
+  ['Bulan','#efe5ff','#35254d'],
+  ['Kacamata','#ffefd4','#44321e'],
+  ['Bintang','#ffe4ef','#482338'],
+  ['Robot','#d5f6ee','#113c39'],
 ];
-export const portrait = index => `<img class="bot-portrait" src="assets/bot-face-${index}.png" width="36" height="36" alt="">`;
+export const portrait = index => `<img class="bot-portrait" src="assets/bot-face-${index}.webp" decoding="async" width="36" height="36" alt="">`;
 export const styles = ['Seimbang','Ringkas dalam poin','Ramah dan sederhana','Teliti saat memeriksa kelengkapan'];
 const key = (uid,id) => 'nawala.face.' + JSON.stringify([uid,id]);
 export function botFace(uid, bot) {
@@ -31,7 +31,7 @@ export function faceEditor(uid, id) {
       '<button type="button" aria-label="'+name+'" data-face="'+i+'">'+portrait(i)+'</button>').join('') +
     '</div><label>Nama panggilan<input maxlength="24" placeholder="Nama bawaan"></label>' +
     '<label>Gaya jawaban<select>'+styles.map(s=>'<option>'+escapeHtml(s)+'</option>').join('')+
-    '</select></label><p class="field-hint">Warna jawaban mengikuti wajah. Disimpan di perangkat ini untuk akun Anda.</p></details>');
+    '</select></label><p class="field-hint">Warna latar jawaban mengikuti wajah. Disimpan di perangkat ini untuk akun Anda.</p></details>');
   const name = box.querySelector('input');
   const style = box.querySelector('select');
   name.value = initial.name;

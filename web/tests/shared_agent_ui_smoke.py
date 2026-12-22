@@ -48,7 +48,7 @@ def main():
             assert page.locator('.provider-entry [data-remove]').count() == 0
             assert page.locator('.provider-entry [data-model]').count() == 0
             assert page.locator('.face-editor').count() == 0
-            expect(page.locator('.provider-entry img.bot-portrait')).to_have_attribute('src','assets/bot-face-4.png')
+            expect(page.locator('.provider-entry img.bot-portrait')).to_have_attribute('src','assets/bot-face-4.webp')
             page.get_by_role('button', name='Buka Chat', exact=False).click()
             page.locator('#input').fill('Halo, uji fiktif.')
             page.locator('#send').click()

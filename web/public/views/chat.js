@@ -8,7 +8,7 @@ import { Native } from '../bridge.js';
 import { cachedWorkspaceMode } from '../workspace-mode.js';
 import { programming, MEDICAL_LIMIT, prepareMessages } from '../chat-policy.js';
 import { botFace } from '../bot-face.js';
-import { groupPicker } from '../chat-groups.js';
+import { groupPicker, teamRole } from '../chat-groups.js';
 import { chatExtras } from '../chat-extras.js';
 import { skillsFor, providerSkills } from '../skills.js';
 import { showChatProgress } from '../chat-progress.js';
@@ -48,7 +48,8 @@ export default async function render(root) {
     cache = { uid, medical, state:newState() };
   }
   const shared = cache.state;
-  const allowedSkill = s => !medical || (s.cmd !== '/mcp' && !programming(s.cmd || '/' + s.name) && !/code|terminal|shell|programming/i.test(s.name || ''));
+  const allowedSkill = s => (!entry?.members || ['/terjemah','/ringkas','/jelaskan','/help','/skills'].includes(s.cmd))
+    && (!medical || (s.cmd !== '/mcp' && !programming(s.cmd || '/' + s.name) && !/code|terminal|shell|programming/i.test(s.name || '')));
   let entry = null;
   let sending = false;
   let providers = [];
@@ -274,11 +275,13 @@ export default async function render(root) {
    * open skill menu once it resolves, since the first open right after
    * connecting won't have it cached yet. */
   async function prefetchAgentSkills(target, force = false) {
-    if (!['a2a', 'mastra', 'mastra-agent'].includes(target.format) || (!force && agentSkillsByEntry.has(target.id))) return;
+    if (!['a2a', 'mastra', 'mastra-agent', 'agentic'].includes(target.format) || (!force && agentSkillsByEntry.has(target.id))) return;
     try {
       const skills = await getAgentSkills(target);
       if (disposed) return;
-      agentSkillsByEntry.set(target.id, skills);
+      const reserved = new Set(skillsFor(target).map(s => s.cmd));
+      agentSkillsByEntry.set(target.id, skills.filter(s => /^[\w-]+$/.test(s.name)
+        && !reserved.has('/'+s.name.toLowerCase())));
       if (force && entry?.id === target.id) noticeEl.hidden = true;
       if (skillMenuQuery !== null && entry?.id === target.id) showSkillMenu(skillMenuQuery);
       return true;
@@ -366,10 +369,12 @@ export default async function render(root) {
   async function selectEntry(next) {
     if (sending) return;
     if (!next.members) extras.reset();
+    hideSkillMenu();
     entry = next;
     shared.lastEntryId = next.id;
     noticeEl.hidden = true;
     renderPicker();
+    if (inputEl.value.trim() === '/') inputEl.value = '';
     await hydrateMessages(next);
     if (disposed || entry !== next) return;
     watchInflight(next);
@@ -385,8 +390,8 @@ export default async function render(root) {
   async function hydrateMessages(target) {
     if (target.members) {
       if (!messagesByEntry.has(target.id)) {
-        const names = target.members.map(t=>botFace(uid,t).name || t.label);
-        messagesByEntry.set(target.id,[{ text:target.label+' · '+names.join(', ')+'\n'+names[0]+' merangkum jawaban tim. Setiap pertanyaan dikirim terpisah.', fromMe:false, local:true }]);
+        const names = target.members.map((t,i)=>(botFace(uid,t).name || t.label)+' · '+teamRole(t,i).title);
+        messagesByEntry.set(target.id,[{ text:target.label+'\n'+names.join('\n')+'\nKetua menyatukan jawaban tim. Setiap pertanyaan dikirim terpisah.', fromMe:false, local:true }]);
       }
       return;
     }
@@ -483,7 +488,7 @@ export default async function render(root) {
     document.body.appendChild(overlay);
   }
 
-  function bubble(text, fromMe, { isError = false, ragSources = [], ragProfile = '', author = entry, local = false, privateTurn = false } = {}) {
+  function bubble(text, fromMe, { isError = false, ragSources = [], ragProfile = '', author = entry, local = false, privateTurn = false, contributions = [] } = {}) {
     const cls = fromMe ? 'me' : isError ? 'them error' : 'them';
     // Agent/AI replies often come back as literal Markdown (**bold**, "- "
     // bullets) — an LLM writing for a chat UI, not knowing this one didn't
@@ -498,13 +503,28 @@ export default async function render(root) {
       : '';
     const face = botFace(uid,author);
     const byline = !fromMe && !isError && (!local || privateTurn)
-      ? `<strong class="tag">${face.image} ${escapeHtml(face.name || author.label)}</strong>` : '';
+      ? `<strong class="tag">${face.image} ${escapeHtml(face.name || author.label)}${contributions.length ? ' · Ketua' : ''}</strong>` : '';
     const note = privateTurn && fromMe ? '<small class="rag-refs">Pesan terpisah · tidak disimpan di riwayat NAWALA</small>' : '';
     const ragNote = ragProfile && !refs ? `<small class="rag-refs">RAG · ${escapeHtml(ragProfile)} · tanpa kutipan yang cocok</small>` : '';
     const node = h(`<div class="bubble ${cls}">${byline}<span>${content}</span>${refs}${ragNote}${note}</div>`);
-    if (!fromMe && !isError) {
+    if (!fromMe && !isError && (!local || privateTurn)) {
       node.style.setProperty('--bot-light',face.light);
       node.style.setProperty('--bot-dark',face.dark);
+    }
+    if (contributions.length) {
+      // Masukan tetap terlihat terpisah dari sintesis dan tidak ikut riwayat.
+      const notes = h('<div class="team-notes"></div>');
+      for (const { peer, role, opinion } of contributions) {
+        const avatar = botFace(uid,peer);
+        const item = h('<details><summary>'+avatar.image+'<span></span></summary><p></p></details>');
+        item.style.setProperty('--bot-light',avatar.light);
+        item.style.setProperty('--bot-dark',avatar.dark);
+        item.querySelector('span').textContent = (avatar.name || peer.label)+' · '+role.title
+          + (opinion ? '' : ' · tidak tersedia');
+        item.querySelector('p').textContent = opinion || 'Masukan tidak disertakan dalam jawaban ketua.';
+        notes.append(item);
+      }
+      node.append(notes);
     }
     return node;
   }
@@ -585,6 +605,7 @@ export default async function render(root) {
     list.forEach((m) => messagesEl.appendChild(bubble(m.text, m.fromMe, m)));
     if (sending) clearProgress = showChatProgress(messagesEl, {
       provider: entry.label,
+      portrait: botFace(uid,entry.members?.[0] || entry).image,
       startedAt: shared.startedAt.get(entry.id) ?? Date.now(),
       onStop: () => stopInflight(entry),
     });
@@ -626,8 +647,8 @@ export default async function render(root) {
         const own = providerSkills(target).filter(allowedSkill).map((s) => s.cmd);
         const remote = (agentSkillsByEntry.get(target.id) || []).filter(allowedSkill).map((s) => `/${s.name}`);
         const common = ['/ringkas', '/jelaskan', '/terjemah'];
-        if (!medical) common.push('/mcp');
-        const mcpCount = (await activeMcpTools()).length;
+        if (!medical && !target.members) common.push('/mcp');
+        const mcpCount = medical || target.members ? 0 : (await activeMcpTools()).length;
         const parts = ['Kemampuan ' + target.label];
         if (own.length) parts.push(`Bawaan ${target.label}: ${own.join(', ')}`);
         if (remote.length) parts.push(`Tool agent: ${remote.join(', ')}`);
@@ -701,9 +722,24 @@ export default async function render(root) {
       return;
     }
     hideSkillMenu();
+    const command = text.match(/^\/([\w-]+)(?:\s+|$)/)?.[0].trim();
+    const local = skillsFor(entry).filter(allowedSkill).find(s => s.cmd === command);
+    const remote = (agentSkillsByEntry.get(entry.id) || []).filter(allowedSkill).find(s => '/'+s.name === command);
+    if (command && !local && !remote) {
+      toast('Perintah belum tersedia untuk '+entry.label+'. Buka / untuk melihat pilihan.');
+      showSkillMenu('/');
+      return;
+    }
+    const argument = command ? text.slice(command.length).trim() : '';
+    if (local?.needsArgs && !argument) {
+      toast(local.hint);
+      inputEl.focus();
+      return;
+    }
+    const translation = command === '/terjemah' || (!command && /^(?:tolong\s+)?(?:terjemah(?:kan|in)?|translate)\s+\S/i.test(text));
     // Transkrip yang ditempel ke agent Mastra: tanya dulu mau diapakan, supaya
     // pengguna tidak menebak apa yang akan dilakukan agent.
-    if (!privateTurn && entry.format === 'mastra-agent' && looksLikeTranscript(text)) {
+    if (!command && !translation && !privateTurn && entry.format === 'mastra-agent' && looksLikeTranscript(text)) {
       const chosen = await chooseTranscriptAction(text);
       if (chosen === null) return; // dibatalkan: teks tetap di kotak pesan
       text = chosen;
@@ -716,25 +752,15 @@ export default async function render(root) {
       '/jelaskan': (a) => `Jelaskan topik berikut dengan bahasa yang sederhana dan mudah dipahami:\n\n${a}`,
       '/terjemah': (a) => `Terjemahkan teks berikut (jika bahasa Inggris ke Indonesia, jika bahasa Indonesia ke Inggris) secara alami:\n\n${a}`,
     };
-    const matchedTemplate = Object.keys(promptTemplates).find((k) => text.startsWith(`${k} `));
-    if (matchedTemplate) {
-      const arg = text.slice(matchedTemplate.length + 1).trim();
-      if (arg) text = promptTemplates[matchedTemplate](arg);
-    }
-
-    // Only our own meta-commands get intercepted locally — anything else
-    // starting with "/" (including an agent-skill command like "/web ..."
-    // inserted from the palette above) is just sent through as the message
-    // text as-is. The agent reads it in plain language and decides on its
-    // own whether/how to use a tool; there's no local "run this skill" step.
-    const localCmd = skillsFor(entry).find((s) => text === s.cmd || text.startsWith(`${s.cmd} `));
-    if (localCmd && privateTurn) {
-      toast('Gunakan pertanyaan biasa atau /ringkas diikuti teks saat melampirkan dokumen atau memilih tim.');
-      inputEl.value = text;
-      return;
-    }
-    if (localCmd) {
-      runSkill(text);
+    if (local && promptTemplates[command]) {
+      text = promptTemplates[command](argument);
+    } else if (local) {
+      if (privateTurn && !['/help','/skills'].includes(command)) {
+        toast('Gunakan pertanyaan biasa atau pilih /ringkas, /jelaskan atau /terjemah.');
+        inputEl.value = text;
+        return;
+      }
+      runSkill(command + (argument ? ' '+argument : ''));
       return;
     }
 
@@ -761,42 +787,42 @@ export default async function render(root) {
     renderMessages();
     logActivity({ category: 'AI', title: `Pesan dikirim · ${entry.label}` });
 
+    let contributions = [];
     const task = (async () => {
     try {
       if (!uid || (await sessionUser()) !== uid) return;
-      const history = privateTurn ? [{ role:'user', text }] : list.filter((m) => !m.isError && !m.local && (!medical || !programming(m.text))).map((m) => ({ role: m.fromMe ? 'user' : 'assistant', text: m.text }));
+      const history = privateTurn || translation ? [{ role:'user', text }] : list.filter((m) => !m.isError && !m.local && (!medical || !programming(m.text))).map((m) => ({ role: m.fromMe ? 'user' : 'assistant', text: m.text }));
       // Cegah pengiriman tanpa batas ruang kerja saat profil tidak dapat dimuat.
       // Pertanyaan lanjutan yang pendek ("lalu dicatat bagaimana?") dicari
       // bersama pertanyaan sebelumnya supaya rujukannya tidak meleset.
       const asked = history.filter((m) => m.role === 'user');
       const ragQuery = text.split(/\s+/).length < 6 && asked.length > 1 ? `${asked[asked.length - 2].text} ${text}` : text;
-      const rag = await ragForMessage(ragQuery + (attachment ? ' ' + attachment.slice(0,1200) : ''));
+      const rag = await ragForMessage(ragQuery + (attachment ? ' ' + attachment.slice(0,1200) : ''), { translation });
       if ((cachedWorkspaceMode() === 'medis') !== medical || (await sessionUser()) !== uid) throw new Error('Ruang kerja berubah. Buka ulang chat.');
       if (cancelState.cancelled) return;
       if (rag.warning) toast(rag.warning);
-      const messagesFor = (bot, advice) => prepareMessages({
-        medical, rag, history, attachment, advice,
+      const messagesFor = (bot, role, advice) => prepareMessages({
+        medical, rag, history, attachment, advice, translation, role,
         custom:systemPromptByEntry.get(bot.id), style:botFace(uid,bot).style === 'Seimbang' ? '' : 'Gaya jawaban: '+botFace(uid,bot).style,
       });
-      const advice = [];
-      for (const peer of team) {
-        if (cancelState.cancelled || (await sessionUser()) !== uid) return;
+      // Paling banyak dua rekan. Tunggu bersamaan agar latensi tidak dijumlahkan.
+      contributions = await Promise.all(team.map(async (peer,i) => {
+        const role = teamRole(peer,i+1);
+        const instruction = 'Peran tim: '+role.title+'. '+role.task+' Berikan masukan singkat untuk ketua sesuai permintaan, maksimal 100 kata.';
         try {
-          const opinion = await sendChat(peer,messagesFor(peer));
-          if (cancelState.cancelled) return;
-          if (medical && programming(opinion)) throw new Error();
-          advice.push(opinion.slice(0,1500));
-          list.push({ text:opinion, fromMe:false, author:peer, local:true, privateTurn:true, ragSources:rag.sources, ragProfile:rag.profile?.name });
-        } catch {
-          list.push({ text:'Masukan dari '+peer.label+' tidak tersedia.', fromMe:false, local:true, isError:true });
-        }
-        if (!disposed) renderMessages();
-      }
+          const result = await sendChat(peer,messagesFor(peer,instruction));
+          const opinion = peer.format === 'mastra-agent' ? extractAgentAction(result).text : result;
+          if (!medical || !programming(opinion)) return { peer, role, opinion };
+        } catch { /* Ketua tetap bisa menjawab bila rekan tidak tersambung. */ }
+        return { peer, role, opinion:'' };
+      }));
       if (cancelState.cancelled || (await sessionUser()) !== uid) return;
-      const messages = messagesFor(leader,advice.join('\n'));
+      const advice = contributions.filter(c=>c.opinion)
+        .map(c=>c.role.title+': '+c.opinion.slice(0,1500)).join('\n');
+      const messages = messagesFor(leader,team.length ? 'Peran tim: Ketua. '+teamRole(leader,0).task : '',advice);
       if (!privateTurn) saveMessage(requestEntry.id, requestEntry.label, sessionId, 'user', text);
       const reply = await sendChat(leader, messages,
-        { tools: privateTurn ? [] : activeTools(requestEntry).filter(t=>!medical || !/code/i.test(t)), onModelChange(result) {
+        { tools: privateTurn || translation ? [] : activeTools(requestEntry).filter(t=>!medical || !/code/i.test(t)), onModelChange(result) {
           if (disposed || cancelState.cancelled) return;
           updateModel();
           if (result.changed) {
@@ -819,13 +845,18 @@ export default async function render(root) {
         list.push({ text:MEDICAL_LIMIT, fromMe:false, local:true });
         return;
       }
-      const action = !privateTurn && requestEntry.format === 'mastra-agent' ? extractAgentAction(reply) : { text: reply, route: null };
-      list.push({ text: action.text, fromMe: false, author:leader, local:privateTurn, privateTurn, ragSources: rag.sources, ragProfile: rag.profile?.name });
+      const action = leader.format === 'mastra-agent' ? extractAgentAction(reply) : { text: reply, route: null };
+      list.push({ text: action.text, fromMe: false, author:leader, contributions, local:privateTurn, privateTurn, ragSources: rag.sources, ragProfile: rag.profile?.name });
       if (!privateTurn) saveMessage(requestEntry.id, requestEntry.label, sessionId, 'assistant', action.text);
-      if (action.route && !disposed && entry?.id === requestEntry.id) {
+      if (!privateTurn && !translation && action.route && !disposed && entry?.id === requestEntry.id) {
         navigate(action.route);
       }
     } catch (e) {
+      if (cancelState.cancelled) return;
+      if (contributions.some(c=>c.opinion) && await sessionUser() === uid && !cancelState.cancelled) {
+        list.push({ text:'Ketua belum berhasil menyatukan jawaban. Buka masukan anggota di bawah.', author:leader, contributions, fromMe:false, local:true, privateTurn:true });
+        return;
+      }
       if (!cancelState.cancelled) list.push({ text: privateTurn ? "Pesan belum terkirim. Periksa panjang lampiran atau koneksi bot." : e.message, fromMe: false, isError: true });
     } finally {
       if (!cancelState.cancelled) {

@@ -37,6 +37,8 @@ def main():
                     route.fulfill(content_type='text/javascript',body=db)
                 elif url == origin+'/credentials.js':
                     route.fulfill(content_type='text/javascript',body=CREDENTIALS)
+                elif url == origin+'/fixture-agent/capabilities':
+                    route.fulfill(json={'protocol':'ai-hub-mastra-agent-v1','skills':[{'name':'periksa'},{'name':'terjemah'},{'name':'code'}]})
                 elif url in ('https://example.test/chat', origin+'/fixture-agent/chat'):
                     calls.append(route.request.post_data_json['messages'])
                     if 'fixture-agent' in url:
@@ -96,6 +98,15 @@ def main():
                 assert messages[0]['role']=='system' and 'SOAP' in messages[0]['content']
                 assert 'pemrograman' in messages[0]['content'] and 'sulit tidur' in messages[-1]['content']
             assert 'Masukan fiktif' in calls[1][-1]['content']
+            assert 'Spesialis alur kerja' in calls[0][0]['content'] and 'Ketua' in calls[1][0]['content']
+            answer = page.locator('#messages .bubble.them').last
+            expect(answer).to_contain_text('Laut · Ketua')
+            expect(answer.locator('summary').filter(has_text='Spesialis alur kerja')).to_be_visible()
+            expect(answer.locator('.team-notes p')).not_to_be_visible()
+            answer.locator('.team-notes summary').click()
+            expect(answer.locator('.team-notes p')).to_have_text('Masukan fiktif')
+            answer.locator('.team-notes summary').click()
+            assert answer.evaluate('(el)=>getComputedStyle(el).color===getComputedStyle(el.querySelector(".team-notes details")).color')
             expect(page.locator('#picker')).to_contain_text('Laut')
             for width,height in [(320,640),(768,900),(1280,850),(740,390),(360,800)]:
                 page.set_viewport_size({'width':width, 'height':height})
@@ -104,6 +115,7 @@ def main():
                 assert page.locator('#input').bounding_box()['width'] >= min(width-64,240)
                 assert page.locator('#send').bounding_box()['y']+42 <= height
                 assert page.locator('#messages .bubble.them').last.bounding_box()['width'] >= page.locator('#messages').bounding_box()['width'] - 30
+            page.locator('#messages').evaluate('el=>el.scrollTop=el.scrollHeight')
             page.screenshot(path=str(OUT/'chat-team.png'))
             page.locator('#chat-add').click()
             page.screenshot(path=str(OUT/'chat-sheet.png'))
@@ -135,6 +147,21 @@ def main():
             expect(page.locator('#send')).to_have_attribute('aria-label','Kirim pesan')
             assert len(calls)==3 and 'pemrograman' in calls[-1][0]['content']
             assert 'sulit tidur' not in str(calls[-1]) and 'print(' not in page.locator('#messages').inner_text()
+            page.locator('#picker .chip').filter(has_text='Biru').click()
+            page.locator('#skill-btn').click()
+            expect(page.locator('#skill-menu')).to_contain_text('/periksa')
+            expect(page.locator('#skill-menu .skill-cmd').filter(has_text='/terjemah')).to_have_count(1)
+            expect(page.locator('#skill-menu')).not_to_contain_text('/code')
+            page.locator('#input').fill('/terjemah kemana')
+            page.locator('#send').click()
+            expect(page.locator('#messages')).to_contain_text('Masukan fiktif')
+            assert 'satu kata' in calls[-1][0]['content'] and 'kemana' in calls[-1][-1]['content']
+            assert 'SOAP' not in str(calls[-1]) and len(calls[-1])==2
+            page.locator('#input').fill('/periksa contoh')
+            page.locator('#picker .chip').filter(has_text='Laut').click()
+            page.locator('#send').click()
+            expect(page.locator('#skill-menu')).not_to_contain_text('/periksa')
+            assert len(calls)==4
             assert not errors, errors
             browser.close()
         print('PASS team, scoped documents, medical guard, PDF, DOCX, RAG and bot face')

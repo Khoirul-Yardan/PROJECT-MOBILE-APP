@@ -51,6 +51,11 @@ def main():
             expect(page.locator('#chat-add')).to_be_disabled()
             expect(page.locator('.chat-progress')).to_contain_text('Provider Uji')
             assert page.locator('.chat-progress-mark i').first.evaluate('(el) => getComputedStyle(el).animationName') == 'none'
+            portrait = page.locator('.chat-progress .bot-portrait')
+            expect(portrait).to_be_visible()
+            expect(portrait).to_have_css('animation-name','none')
+            page.emulate_media(reduced_motion='no-preference')
+            expect(portrait).to_have_css('animation-name','bot-wait')
             page.evaluate('window.realNow = Date.now; Date.now = () => window.realNow() + 20000')
             expect(page.locator('.chat-progress strong')).to_have_text('Masih menunggu jawaban…')
             page.evaluate("location.hash='/settings'")

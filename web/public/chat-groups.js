@@ -2,6 +2,17 @@ import { h, toast, escapeHtml } from './ui.js';
 import { botFace } from './bot-face.js';
 import { navigate } from './router.js';
 
+export function teamRole(bot, position) {
+  if (!position) return { title:'Ketua', task:'Susun satu jawaban terpadu langsung kepada pengguna tanpa mengulang pendapat tiap anggota. Untuk sapaan, balas singkat.' };
+  if (['agentic','mastra-agent','mastra','a2a'].includes(bot.format)) {
+    return { title:'Spesialis alur kerja', task:'Periksa langkah dan kelengkapan sesuai kemampuan agen. Jangan menjalankan tindakan eksternal.' };
+  }
+  if (bot.format === 'anthropic' || /claude/i.test(bot.model || '') || position === 2) {
+    return { title:'Peninjau', task:'Tinjau ketepatan, ambiguitas, dan informasi yang belum didukung sumber.' };
+  }
+  return { title:'Analis', task:'Identifikasi kebutuhan pengguna dan rangkum fakta relevan dari sumber.' };
+}
+
 // Hanya nama dan ID anggota disimpan. Isi chat tim tetap di memori.
 export function groupPicker({ uid, medical, bots, choose, forget }) {
   const key = 'nawala.groups.' + JSON.stringify([uid,medical]);
@@ -29,7 +40,7 @@ export function groupPicker({ uid, medical, bots, choose, forget }) {
       <div class="sheet-body">
         <div class="group-list"></div>
         <h3>Buat grup</h3>
-        <p class="field-hint">Pilih 2–3 bot. Bot pertama merangkum masukan rekan. Setiap bot menggunakan kuota sendiri.</p>
+        <p class="field-hint">Pilih 2–3 bot. Pilih ketua lebih dulu. Ketua menyatukan jawaban. Setiap bot menggunakan kuota sendiri.</p>
         <div class="team-list"></div>
         <label>Nama grup<input id="group-name" maxlength="32" autocomplete="off" placeholder="Misalnya, Tim Ringkasan"></label>
         <p class="field-hint">Nama dan anggota tersimpan di perangkat ini. Hindari nama pasien.</p>
@@ -49,7 +60,7 @@ export function groupPicker({ uid, medical, bots, choose, forget }) {
       list.querySelectorAll('input').forEach((box,i) => {
         box.checked = selected.includes(bots()[i]);
         box.disabled = !box.checked && selected.length === 3;
-        box.parentElement.querySelector('small').textContent = selected[0] === bots()[i] ? 'Utama' : '';
+        box.parentElement.querySelector('small').textContent = box.checked ? teamRole(bots()[i],selected.indexOf(bots()[i])).title : '';
       });
     };
     for (const row of groups) {
