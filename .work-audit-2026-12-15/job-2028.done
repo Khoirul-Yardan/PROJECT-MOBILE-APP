@@ -1,0 +1,1 @@
+{"action": "comment", "text": "Grafik memisahkan SNR (dB) dan WER (%) karena satuannya berbeda. Kenaikan estimasi SNR tidak otomatis memperbaiki transkripsi; nilai ini bukan pengukuran dB SPL ruangan."}

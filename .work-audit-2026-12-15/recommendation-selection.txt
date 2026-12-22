@@ -1,0 +1,5 @@
+1. Validasi transkrip acuan terhadap audio dan lengkapi pencatatan konfigurasi serta hasil mentah.
+2. Nilai kelengkapan, kesesuaian isi, konsistensi faktual, dan waktu penyelesaian dokumentasi.
+3. Uji alur Android, pemulihan kegagalan, hasil ekspor, dan pembatasan akses antarpengguna.
+4. Tambah variasi rekaman manusia dengan rancangan yang memisahkan pengaruh pembicara, skenario, dan derau.
+5. Pertahankan pemeriksaan perawat serta telaah dokter, dan penuhi izin serta penilaian etik sebelum pengujian pelayanan nyata.

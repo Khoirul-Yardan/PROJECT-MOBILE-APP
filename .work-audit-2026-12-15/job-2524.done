@@ -1,0 +1,1 @@
+{"action": "query", "selector": "[aria-label^=\"Dialog komentar\"]:visible [role=button]"}

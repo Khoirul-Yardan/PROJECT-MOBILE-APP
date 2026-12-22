@@ -5,6 +5,31 @@ R=pathlib.Path(__file__).parent
 with sync_playwright() as p:
  b=p.chromium.connect_over_cdp('http://127.0.0.1:9223',timeout=20000)
  page=next(pg for c in b.contexts for pg in c.pages if '/1Ss47KlCuX3dhKs1KynghFTvC-RYY7q-U9IJm19P7qZo/' in pg.url)
+ if '--drive' in sys.argv:
+  drive=b.contexts[0].new_page()
+  folder=sys.argv[sys.argv.index('--drive')+1] if len(sys.argv)>sys.argv.index('--drive')+1 else '1ixe66yaAqCGxh3TUnGXnXTcFlqQuiuiw'
+  drive.goto('https://drive.google.com/drive/u/0/folders/'+folder,wait_until='domcontentloaded',timeout=60000)
+  drive.wait_for_timeout(5000)
+  content=drive.locator('body').inner_text()
+  (R/'drive-live-19dec.txt').write_text(content,encoding='utf-8')
+  print(content[:18000])
+  drive.close()
+  sys.exit(0)
+ if '--inputs' in sys.argv:
+  print(page.locator('[role=dialog]:visible input').evaluate_all('es=>es.map(e=>({id:e.id,label:e.getAttribute("aria-label"),value:e.value,html:e.outerHTML}))'))
+  sys.exit(0)
+ if '--footer' in sys.argv:
+  page.mouse.dblclick(890,990)
+  page.wait_for_timeout(1000)
+  import base64
+  shot=page.context.new_cdp_session(page).send('Page.captureScreenshot',{'format':'png'})
+  (R/'footer-open.png').write_bytes(base64.b64decode(shot['data']))
+  print(page.locator('[role=button]:visible,[role=checkbox]:visible').all_text_contents())
+  sys.exit(0)
+ if '--reload' in sys.argv:
+  page.reload(wait_until='domcontentloaded',timeout=60000)
+  print('RELOADED',page.title())
+  sys.exit(0)
  if '--wake' in sys.argv:
   cdp=page.context.new_cdp_session(page)
   wid=cdp.send('Browser.getWindowForTarget')['windowId']

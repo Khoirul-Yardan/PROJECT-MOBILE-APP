@@ -72,7 +72,9 @@ with sync_playwright() as p:
     print('DELETE_BLANK',len(selected),flush=True);page.keyboard.press('Backspace')
    elif action=='text':page.keyboard.insert_text(job['text'])
    elif action=='menu':
-    page.keyboard.press('Alt+/');page.wait_for_timeout(400);page.keyboard.insert_text(job['text']);page.wait_for_timeout(1200)
+    page.keyboard.press('Alt+/');page.wait_for_timeout(500)
+    menu_input=page.locator('input.docs-omnibox-input:visible').last
+    menu_input.fill(job['text'],timeout=5000);page.wait_for_timeout(1200)
     if job.get('execute'):page.keyboard.press('Enter');page.wait_for_timeout(1500)
    elif action=='labels':
     print(page.locator('[role=button],[role=menuitem]').evaluate_all('els=>els.filter(e=>e.getBoundingClientRect().width>0).map(e=>({text:e.innerText,label:e.getAttribute("aria-label"),cls:e.className}))'),flush=True)

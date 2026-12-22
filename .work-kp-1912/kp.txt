@@ -1,0 +1,380 @@
+1 normal KERJA PRAKTIK
+5 normal Rancang Bangun Aplikasi NAWALA: Sistem Dokumentasi Percakapan Perawat–Pasien Berbasis Mobile dan Infrastruktur Kontainer
+6 normal Oleh: 
+7 normal Dosen Pembimbing: 
+8 normal Amma Liesvarastranta Haz S.Tr.T., M.T. 
+9 normal NIP. 199804102025061011  
+10 normal D3 TEKNIK INFORMATIKA 
+DEPARTEMEN TEKNIK INFORMATIKA DAN KOMPUTER 
+POLITEKNIK ELEKTRONIKA NEGERI SURABAYA 
+2026 
+13 normal LAPORAN KERJA PRAKTIK 
+14 normal Rancang Bangun Aplikasi NAWALA: Sistem Dokumentasi Percakapan Perawat–Pasien Berbasis Mobile dan Infrastruktur Kontainer
+15 normal Repositori: https://github.com/Khoirul-Yardan/PROJECT-MOBILE-APP
+19 normal Oleh: 
+20 normal D3 TEKNIK INFORMATIKA 
+DEPARTEMEN TEKNIK INFORMATIKA DAN KOMPUTER POLITEKNIK ELEKTRONIKA NEGERI SURABAYA 
+2026
+22 normal LEMBAR PENGESAHAN 
+23 normal LAPORAN KERJA PRAKTIK 
+24 normal Rancang Bangun Aplikasi NAWALA: Sistem Dokumentasi Percakapan Perawat–Pasien Berbasis Mobile dan Infrastruktur Kontainer
+25 normal Oleh: 
+26 normal Program Studi Diploma III Teknik Informatika Jurusan Teknik  
+Informatika dan Komputer Politeknik Elektronika Negeri Surabaya 
+27 normal Disetujui dan disahkan pada tanggal 09 Desember 2026 oleh: 
+28 normal Dosen Pembimbing: 
+29 normal 1. Amma Liesvarastranta Haz S.Tr.T., M.T.
+30 normal NIP. 199804102025061011   
+31 normal Dosen Penguji: 
+32 normal 2. Nunggu Jadwal
+33 normal NIP. 123452166
+34 normal Mengetahui, 
+35 normal Koordinator Program Studi Diploma III Teknik Informatika 
+36 normal Mohammad Robihul Mufid,S.ST., M.Tr.Kom 
+37 normal NIP. 199408222020121002 
+39 normal HALAMAN PENGESAHAN 
+KERJA PRAKTIK 
+40 normal Rancang Bangun Aplikasi NAWALA: Sistem Dokumentasi Percakapan Perawat–Pasien Berbasis Mobile dan Infrastruktur Kontainer
+42 normal Program Studi Diploma III Teknik Informatika PSDKU Lamongan, PENS Surabaya, 2026
+43 normal Oleh : 
+44 normal Surabaya, 22 Desember 2026 
+45 normal Menyetujui :  
+46 normal Dosen Pembimbing 
+47 normal Amma Liesvarastranta Haz S.Tr.T., M.T.  
+NIP. 199804102025061011  
+48 normal Koordinator Kerja Praktik 
+49 normal Saniyatul Mawaddah S.ST., M.Kom 
+50 normal NIP. 199408222020121002 
+51 normal Mengetahui 
+52 normal Ketua Program Studi :  
+53 normal Mohammad Robihul Mufid, S.ST., M.Tr.Kom 
+NIP. 199408222020121002
+54 normal LEMBAR PENGESAHAN
+PROYEK APLIKASI NAWALA
+(PROJECT-MOBILE-APP)
+55 normal Tahun Akademik 2026
+56 normal Disusun Oleh :  
+58 normal Menyetujui :  
+59 normal TIM REVIEWER PROYEK APLIKASI NAWALA
+PROGRAM STUDI D3 TEKNIK INFORMATIKA PSDKU LAMONGAN
+60 normal Naufal Adi Satrio
+62 Heading 1 ABSTRAK
+63 normal Dokumentasi pengkajian awal keperawatan merupakan elemen vital rekam medis yang menjamin kesinambungan asuhan klinis dan kepatuhan regulasi hukum. Namun, tingginya beban kerja administratif perawat berpotensi memicu penundaan pencatatan dan hilangnya detail interaksi verbal di bangsal rawat inap. Penelitian ini menyajikan rancang bangun NAWALA, prototipe asisten dokumentasi percakapan perawat-pasien berbasis mobile Android (Flutter/WebView) dengan backend terisolasi (Mastra, Supabase, dan AssemblyAI) serta mekanisme koreksi transkrip otomatis berbasis Large Language Model (LLM gemini-3.1-flash-lite). Pengujian empiris dilakukan menggunakan 20 unit audio evaluasi (terdiri atas 8 rekaman tuturan manusia dan 12 simulasi Text-to-Speech) dengan perbandingan terhadap metode konvensional (regular expression, exact matching, context-sensitive correction/CSC sederhana, dan fuzzy matching). Hasil eksperimen menunjukkan LLM mencapai Word Error Rate (WER) makro sebesar 6,04%, mengungguli STT tanpa koreksi (7,75%), fuzzy matching (7,67%), regex (7,78%), CSC sederhana (7,78%), dan exact matching (8,05%), dengan margin keunggulan 1,63 hingga 2,01 poin persentase. Pada perbandingan berpasangan, LLM memperbaiki WER pada 16–18 unit audio, meskipun membutuhkan latensi pemrosesan rata-rata 2.891,03 ms dibandingkan metode heuristik (< 3 ms). Praproses audio terbukti menaikkan Signal-to-Noise Ratio (SNR) dari 19,62 dB menjadi 27,12 dB (+7,50 dB), namun hanya memberikan penurunan marjinal pada WER transkripsi awal menjadi 7,56%. Temuan ini menegaskan keunggulan koreksi semantik LLM dalam menangani variasi istilah klinis percakapan bahasa Indonesia di bawah supervisi verifikasi manusia.
+64 normal Kata kunci: koreksi transkrip, WER, LLM, metode pembanding, dokumentasi keperawatan.
+65 normal ABSTRACT
+66 normal Initial nursing assessment documentation is a vital component of medical records ensuring continuity of care and legal compliance. However, high administrative workload often leads to delayed documentation and potential loss of interaction details during clinical shifts. This study presents NAWALA, a mobile Android-based ambient scribe prototype (Flutter/WebView) backed by isolated cloud services (Mastra, Supabase, and AssemblyAI) and Large Language Model (LLM gemini-3.1-flash-lite) post-processing transcript correction. Experimental evaluation was conducted using 20 audio units (comprising 8 human speech recordings and 12 synthetic TTS audios) evaluated against conventional baseline methods (regular expressions, exact string matching, simple context-sensitive correction, and fuzzy matching). Empirical results demonstrate that the LLM-based method achieved a macro Word Error Rate (WER) of 6.04%, outperforming raw STT (7.75%), fuzzy matching (7.67%), regex (7.78%), simple CSC (7.78%), and exact matching (8.05%), with an absolute margin of 1.63 to 2.01 percentage points. In pairwise comparisons, the LLM improved WER in 16 to 18 audio units, albeit with an average execution latency of 2,891.03 ms compared to heuristic methods (< 3 ms). Audio preprocessing enhanced the Signal-to-Noise Ratio (SNR) from 19.62 dB to 27.12 dB (+7.50 dB), yet yielded only a marginal transcription WER reduction to 7.56%. These findings highlight the efficacy of LLM contextual correction for spoken clinical Indonesian documentation while maintaining essential human-in-the-loop verification.
+67 normal Keywords: transcript correction, WER, LLM, baseline methods, nursing documentation.
+68 Heading 1 DAFTAR ISI
+69 normal ABSTRAK	i
+70 normal ABSTRACT	ii
+71 normal DAFTAR ISI	iii
+72 normal DAFTAR GAMBAR	iv
+73 normal DAFTAR TABEL	v
+74 normal BAB 1 PENDAHULUAN	1
+75 normal 1.1 Latar Belakang	1
+76 normal 1.2 Permasalahan	5
+77 normal 1.3 Batasan Masalah	6
+78 normal 1.4 Tujuan	7
+79 normal 1.5 Manfaat	8
+80 normal 1.6 Sistematika Penulisan	9
+81 normal BAB 2 KAJIAN PUSTAKA	11
+82 normal 2.1 Deskripsi Permasalahan	11
+83 normal 2.2 Teori Penunjang	13
+84 normal 2.2.1 SDKI, ICD-10, dan Dokumentasi Pengkajian	13
+85 normal 2.2.2 Speech-to-Text dan Tantangan Akustik	15
+86 normal 2.2.3 Speaker Diarization dan Identifikasi Peran	17
+87 normal 2.2.4 Large Language Model untuk Dokumentasi Terstruktur	19
+88 normal 2.2.5 Metode Koreksi Transkrip	21
+89 normal 2.2.6 Metrik Evaluasi dan Simulasi Perhitungan Matematis	24
+90 normal 2.2.7 Basis Pengetahuan RAG dan Algoritma BM25	28
+91 normal 2.3 Penelitian Terkait	30
+92 normal BAB 3 DESAIN SISTEM	36
+93 normal 3.1 Deskripsi Solusi	36
+94 normal 3.2 Perancangan Sistem	39
+95 normal 3.2.1 Arsitektur Sistem NAWALA	39
+96 normal 3.2.2 Kebutuhan Sistem	43
+97 normal 3.2.3 Diagram Aktivitas Pemrosesan	46
+98 normal 3.2.4 Rancangan Basis Data	48
+99 normal 3.2.5 Tampilan Prototipe NAWALA	51
+100 normal 3.2.6 Struktur Dokumentasi dan Aturan Pemrosesan	58
+101 normal 3.2.7 Keamanan dan Privasi Data	61
+102 normal 3.2.8 Rancangan Pengujian	63
+103 normal 3.2.9 Rancangan Variabel dan Analisis Data	66
+104 normal 3.2.10 Validitas dan Batas Rancangan	69
+105 normal BAB 4 EKSPERIMEN DAN ANALISIS	71
+106 normal 4.1 Parameter Eksperimen	71
+107 normal 4.2 Karakteristik Data dan Kondisi Akustik	73
+108 normal 4.3 Tempat Uji Coba	75
+109 normal 4.4 Waktu Uji Coba	75
+110 normal 4.5 Spesifikasi Peralatan Uji Coba	76
+111 normal 4.6 Hasil Eksperimen	77
+112 normal 4.6.1 Hasil Praproses Audio	77
+113 normal 4.6.2 Perbandingan Metode Koreksi Transkrip	80
+114 normal 4.7 Analisis Hasil Eksperimen	85
+115 normal BAB 5 PENUTUP	90
+116 normal 5.1 Kesimpulan	90
+117 normal 5.2 Saran	92
+118 normal DAFTAR PUSTAKA	95
+119 normal LAMPIRAN A IDENTITAS UNIT PENGUJIAN DAN RINCIAN WER	98
+120 normal LAMPIRAN B FORMAT CATATAN EVALUASI DAN KELUARAN DRAF PENGKAJIAN	101
+121 Heading 1 DAFTAR GAMBAR
+122 normal Gambar 3.1 Arsitektur Tingkat Tinggi Sistem NAWALA	40
+123 normal Gambar 3.2 Alur Komponen Backend Mastra dan Layanan Pendukung	42
+124 normal Gambar 3.3 Diagram Aktivitas Pemrosesan Percakapan dan Penanganan Kegagalan	47
+125 normal Gambar 3.4 Diagram Relasi Entitas Basis Data Supabase	50
+126 normal Gambar 3.5 Antarmuka Autentikasi Pengguna NAWALA	52
+127 normal Gambar 3.6 Antarmuka Beranda dan Pemilihan Pasien	53
+128 normal Gambar 3.7 Antarmuka Perekaman Sesi Pengkajian	54
+129 normal Gambar 3.8 Antarmuka Status Transkripsi dan Pemrosesan	55
+130 normal Gambar 3.9 Antarmuka Tinjauan Draf Pengkajian Terstruktur	56
+131 normal Gambar 3.10 Antarmuka Pengeditan dan Verifikasi Human-in-the-Loop	57
+132 normal Gambar 3.11 Antarmuka Riwayat Dokumentasi dan Log Audit	58
+133 normal Gambar 4.1 Perbandingan Spektrogram Audio Mentah dan Hasil Praproses Bandpass Filter	79
+134 normal Gambar 4.2 Grafik Perbandingan Nilai Makro WER Antarmetode Koreksi Transkrip	84
+135 Heading 1 DAFTAR TABEL
+136 normal Tabel 2.1 Posisi Penelitian Terhadap Pustaka Terkait	32
+137 normal Tabel 3.1 Komponen Rancangan dan Pengujian Prototipe NAWALA	37
+138 normal Tabel 3.2 Spesifikasi Kebutuhan Fungsional dan Non-Fungsional NAWALA	44
+139 normal Tabel 3.3 Struktur Draf Pengkajian Keperawatan NAWALA	59
+140 normal Tabel 3.4 Pemetaan Permasalahan, Solusi, Tujuan, Manfaat, dan Pengujian	67
+141 normal Tabel 4.1 Parameter Konfigurasi Paket Pengujian NAWALA (2 Desember 2026)	72
+142 normal Tabel 4.2 Spesifikasi Peralatan Pengujian Eksperimen	76
+143 normal Tabel 4.3 Pengaruh Praproses Audio Terhadap Kualitas Sinyal (SNR) dan WER Transkripsi	78
+144 normal Tabel 4.4 Perbandingan Kinerja Makro WER Antarmetode Koreksi Transkrip	81
+145 normal Tabel 4.5 Hasil Perbandingan Berpasangan LLM Terhadap Metode Pembanding	82
+146 normal Tabel 4.6 Perbandingan Waktu Eksekusi Komputasi Pemrosesan Koreksi Transkrip	83
+147 normal Tabel A.1 Identitas 20 Unit Audio dan Rincian Pengukuran Kinerja WER	98
+148 normal Tabel B.1 Definisi Kolom Format Catatan Evaluasi Pengujian	101
+149 normal Tabel B.2 Contoh Keluaran Draf Pengkajian Keperawatan NAWALA (Data Fiktif)	102
+150 Heading 1 BAB 1
+PENDAHULUAN
+151 Heading 2 1.1 Latar Belakang
+152 normal Dokumentasi keperawatan adalah instrumen fundamental dalam tata kelola pelayanan kesehatan modern yang merekam seluruh proses asuhan keperawatan secara komprehensif, mulai dari pengkajian awal, perumusan diagnosis keperawatan, perencanaan intervensi, implementasi tindakan medis, hingga evaluasi respons subjektif dan objektif pasien. Standar akreditasi rumah sakit dan regulasi hukum menegaskan bahwa dokumentasi medis wajib memuat identitas perawat penulis yang terverifikasi, menjaga keutuhan serta kronologi informasi asuhan, dan mematuhi asas kerahasiaan rekam medis sebagaimana diatur dalam Peraturan Menteri Kesehatan Republik Indonesia Nomor 24 Tahun 2022 tentang Rekam Medis [11]. Keberadaan catatan pengkajian keperawatan yang lengkap merefleksikan kompetensi klinis perawat sekaligus bertindak sebagai perisai hukum yang melindungi tenaga kesehatan maupun hak-hak pasien dalam proses peradilan medis [9], [12]. Lebih jauh lagi, dokumentasi asuhan keperawatan terintegrasi berfungsi sebagai jembatan komunikasi antar-profesional pemberi asuhan (PPA) dalam menyelaraskan rencana terapi [4], serta menjadi dasar telaah administratif yang menentukan keabsahan verifikasi klaim pembiayaan jaminan kesehatan nasional [10].
+153 normal Kendati memiliki posisi yang sangat krusial, pelaksanaan dokumentasi di lingkungan bangsal rawat inap menghadapi kendala sistemik berupa tingginya beban administratif perawat. Studi observasional Jacques et al. [8] mengidentifikasi bahwa perawat menghabiskan proporsi waktu kerja yang signifikan—sering kali melampaui 30% hingga 40% dari jam shift pelayanan—hanya untuk menyelesaikan pencatatan administratif manual di lembar rekam medis kertas atau stasiun komputer terpusat. Beban ganda ini memicu kelelahan kerja (burnout), memperpendek waktu interaksi terapeutik langsung di sisi tempat tidur pasien (bedside care), serta menyebabkan penundaan pencatatan (delayed charting). Penundaan dokumentasi yang dilakukan beberapa jam setelah interaksi verbal berakhir rentan terhadap distorsi memori dan kelalaian dalam mencatat rincian kritis, seperti perubahan skala nyeri, riwayat alergi obat, atau instruksi pembatasan diet.
+154 normal Perkembangan teknologi kecerdasan buatan telah mendorong pemanfaatan sistem asisten dokumentasi otomatis (ambient clinical scribe) berbasis Speech-to-Text (STT) untuk merekam dan mengubah percakapan klinis menjadi draf teks secara langsung. Namun demikian, bukti efektivitas penerapan asisten dokumentasi otomatis di fasilitas pelayanan kesehatan menunjukkan variasi yang cukup lebar. Tinjauan sistematis Sasseville et al. [23] serta evaluasi empiris Lukac et al. [16] menunjukkan bahwa meskipun teknologi ini mampu menghemat waktu pencatatan administratif, implementasi praktisnya masih terkendala oleh tingginya angka kesalahan transkripsi awal. Model STT konvensional sering mengalami kegagalan akustik saat dihadapkan pada kebisingan bangsal rumah sakit, seperti derau mesin medis, percakapan latar belakang, dan gaung ruangan [2], [18]. Sebagaimana diungkapkan oleh Ellis et al. [5], kesalahan transkripsi pada istilah medis, angka dosis, unit waktu, serta partikel negasi klinis (misalnya hilangnya kata "tidak" atau tertukarnya satuan "mg" menjadi "g") menimbulkan risiko keselamatan pasien (patient safety) yang sangat fatal.
+155 normal Tantangan teknis semakin kompleks dalam konteks percakapan klinis dua arah antara perawat dan pasien. Sebagaimana ditegaskan oleh Zolensky et al. [27], akurasi dokumentasi sangat bergantung pada keberhasilan pemisahan pembicara (speaker diarization) dan atribusi peran klinis yang tepat. Tanpa pemisahan peran yang akurat, sistem tidak dapat membedakan antara keluhan subjektif yang diutarakan oleh pasien dan instruksi medis yang disampaikan oleh perawat. Selain itu, keterbatasan leksikon model STT komersial dalam mengenali istilah medis lokal bahasa Indonesia dan serapan bahasa daerah menuntut hadirnya mekanisme pasca-pemrosesan yang adaptif. Penelitian Naderi et al. [19] dan Liu et al. [15] membuktikan bahwa model bahasa besar (Large Language Model/LLM) memiliki kapabilitas luar biasa dalam melakukan koreksi kesalahan transkripsi secara kontekstual dengan memanfaatkan semantik percakapan. Kendati demikian, Christof et al. [3] dan Sasseville et al. [23] menekankan perlunya arsitektur human-in-the-loop yang ketat, di mana draf yang dihasilkan AI wajib ditinjau dan divalidasi oleh perawat sebelum difinalisasi ke dalam rekam medis elektronik resmi.
+156 normal Dalam ranah komputasi bahasa Indonesia, penelitian Khatim et al. [14] meletakkan fondasi transkripsi dan peringkasan teks percakapan, namun belum menyentuh domain asuhan keperawatan terstandar yang terikat pada terminologi Standar Diagnosis Keperawatan Indonesia (SDKI) [9] dan klasifikasi penyakit ICD-10 [13]. Berangkat dari urgensi tersebut, penelitian ini mengembangkan prototipe NAWALA dengan studi kasus di Rumah Sakit Islam Surabaya Ahmad Yani. NAWALA dirancang sebagai sistem asisten dokumentasi interaksi verbal perawat-pasien berbasis perangkat bergerak Android yang mengintegrasikan layanan Speech-to-Text multibahasa, peredam derau audio, koreksi kontekstual LLM, dan kerangka verifikasi draf terstruktur guna mewujudkan dokumentasi keperawatan yang akurat, aman, dan efisien.
+157 Heading 2 1.2 Permasalahan
+158 normal Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam penelitian ini dirinci ke dalam lima pokok permasalahan utama:
+159 normal 1. Tingginya beban waktu dan potensi kelalaian perawat dalam dokumentasi pengkajian keperawatan secara manual di bangsal rawat inap.
+160 normal 2. Kerentanan kesalahan transkripsi teks (Word Error Rate tinggi) pada model Speech-to-Text akibat derau akustik bangsal dan variasi tuturan bahasa Indonesia.
+161 normal 3. Ketiadaan struktur pemisahan pembicara (speaker diarization) dan atribusi peran perawat-pasien pada rekaman percakapan klinis non-terstruktur.
+162 normal 4. Keterbatasan metode koreksi transkrip konvensional berbasis aturan/leksikal dalam memperbaiki kesalahan semantik dan istilah klinis lokal.
+163 normal 5. Kebutuhan antarmuka asistif terintegrasi yang menjamin keamanan data medis dan menempatkan perawat sebagai verifikator akhir draf pengkajian (human-in-the-loop).
+164 Heading 2 1.3 Batasan Masalah
+165 normal Ruang lingkup dan batasan masalah dalam penelitian proyek akhir ini ditetapkan sebagai berikut:
+166 normal 1. Fokus domain dokumentasi dibatasi pada pengkajian awal keperawatan pasien rawat inap dewasa di lingkungan bangsal Rumah Sakit Islam Surabaya Ahmad Yani.
+167 normal 2. Dataset pengujian empiris terdiri atas 20 unit audio rekaman simulasi percakapan klinis berbahasa Indonesia (8 rekaman tuturan manusia dan 12 audio sintetis Text-to-Speech) dengan durasi 1–3 menit per unit.
+168 normal 3. Layanan transkripsi Speech-to-Text menggunakan model AssemblyAI Universal-2 dengan fitur speaker diarization bawaan.
+169 normal 4. Metode koreksi transkrip dievaluasi terhadap lima pendekatan: Regular Expression, Exact String Matching, Context-Sensitive Correction (CSC) sederhana, Fuzzy Matching (Levenshtein distance), dan LLM gemini-3.1-flash-lite via framework Mastra.
+170 normal 5. Sistem NAWALA dikembangkan sebagai prototipe aplikasi mobile Android menggunakan arsitektur Flutter/WebView dengan backend Supabase, dan tidak menggantikan Rekam Medis Elektronik (RME) utama rumah sakit melainkan menghasilkan draf pengkajian terstruktur.
+171 Heading 2 1.4 Tujuan
+172 normal Tujuan yang hendak dicapai melalui pelaksanaan proyek akhir ini mencakup lima sasaran khusus:
+173 normal 1. Menganalisis alur kerja klinis dan merancang arsitektur sistem asisten dokumentasi keperawatan berbasis mobile ambient scribe.
+174 normal 2. Mengimplementasikan modul praproses audio dan integrasi API Speech-to-Text dengan kemampuan pemisahan pembicara klinis.
+175 normal 3. Mengembangkan dan membandingkan performa lima metode koreksi transkrip percakapan medis dengan metrik Word Error Rate (WER) dan latensi komputasi.
+176 normal 4. Mengintegrasikan Large Language Model untuk menyusun draf pengkajian keperawatan terstruktur berbasis standar SDKI dan ICD-10.
+177 normal 5. Menguji fungsionalitas dan keterandalan prototipe NAWALA pada perangkat mobile Android dengan mekanisme verifikasi manusia (human-in-the-loop).
+178 Heading 2 1.5 Manfaat
+179 normal Penelitian ini diharapkan memberikan kontribusi nyata yang terbagi ke dalam lima aspek kemanfaatan:
+180 normal 1. Bagi Perawat: Mengurangi beban kognitif dan waktu administratif pengetikan di stasiun komputer, memungkinkan waktu asuhan langsung ke pasien yang lebih proporsional.
+181 normal 2. Bagi Pasien: Meningkatkan mutu komunikasi terapeutik dan memastikan seluruh keluhan serta riwayat kesehatan terdokumentasi secara akurat tanpa risiko kelalaian.
+182 normal 3. Bagi Rumah Sakit: Mempercepat siklus finalisasi rekam medis rawat inap, meningkatkan kelengkapan resume medis untuk verifikasi klaim BPJS, dan mematuhi regulasi rekam medis elektronik.
+183 normal 4. Bagi Pengembang dan Peneliti: Menyediakan bukti empiris kuantitatif komparasi metode koreksi transkrip bahasa Indonesia medis serta arsitektur integrasi LLM terisolasi.
+184 normal 5. Bagi Institusi Pendidikan: Menjadi referensi akademik dalam penerapan kecerdasan buatan terapan pada informatika medis di Politeknik Elektronika Negeri Surabaya.
+185 Heading 2 1.6 Sistematika Penulisan
+186 normal Laporan proyek akhir ini disusun dalam lima bab utama dengan pembagian materi yang terstruktur secara logis dan runtut. Ringkasan isi dari setiap bab disajikan pada penjelasan berikut:
+187 normal - BAB 1 PENDAHULUAN: Menguraikan latar belakang klinis dan teknis dokumentasi keperawatan, perumusan 5 masalah utama, 5 batasan ruang lingkup, 5 tujuan perancangan, 5 manfaat implementasi, serta sistematika penulisan laporan.
+188 normal - BAB 2 KAJIAN PUSTAKA: Membahas deskripsi permasalahan klinis, teori penunjang (standar SDKI, ICD-10, Speech-to-Text, speaker diarization, LLM, lima algoritma koreksi transkrip, persamaan metrik evaluasi WER, dan RAG BM25), serta telaah 10 penelitian terkait.
+189 normal - BAB 3 DESAIN SISTEM: Memaparkan deskripsi solusi, arsitektur sistem NAWALA, 9 kebutuhan fungsional/non-fungsional, diagram aktivitas, rancangan basis data Supabase, prototipe antarmuka, struktur draf pengkajian, keamanan privasi, dan rancangan pengujian empiris 20 unit audio.
+190 normal - BAB 4 EKSPERIMEN DAN ANALISIS: Menyajikan parameter eksperimen (paket 2 Desember 2026), karakteristik data akustik, tempat dan waktu pengujian, spesifikasi peralatan, hasil evaluasi praproses audio, tabel perbandingan kinerja WER antarmetode, perbandingan berpasangan, analisis latensi, dan pembahasan kritis.
+191 normal - BAB 5 PENUTUP: Menyampaikan 5 kesimpulan utama yang menjawab tujuan penelitian secara kuantitatif serta merumuskan 5 saran strategis untuk penyempurnaan sistem di masa mendatang.
+192 Heading 1 BAB 2
+KAJIAN PUSTAKA
+193 Heading 2 2.1 Deskripsi Permasalahan
+194 normal Kajian pustaka ini menelaah landasan teoretis dan komparatif yang melatari rancang bangun sistem NAWALA. Mengacu pada rumusan masalah pada Bab 1, permasalahan dokumentasi asuhan keperawatan terbagi ke dalam lima aspek utama: (1) tingginya beban pencatatan administratif manual di bangsal rawat inap yang memicu kelelahan kerja serta penundaan dokumentasi klinis; (2) tingginya Word Error Rate (WER) pada transkripsi otomatis akibat gangguan derau akustik bangsal rumah sakit; (3) kompleksitas percakapan dua arah yang memerlukan pemisahan pembicara (speaker diarization) dan atribusi peran klinis yang tepat; (4) kelemahan metode koreksi berbasis aturan dan leksikal dalam menangani kesalahan semantik istilah lokal; serta (5) kebutuhan integrasi arsitektur asistif yang menjamin keamanan data medis dan menempatkan perawat sebagai verifikator akhir draf dokumen (human-in-the-loop).
+195 Heading 2 2.2 Teori Penunjang
+196 normal 2.2.1 SDKI, ICD-10, dan Dokumentasi Pengkajian
+197 normal Dokumentasi keperawatan terstandar di Indonesia mengacu pada Standar Diagnosis Keperawatan Indonesia (SDKI) yang diterbitkan oleh Persatuan Perawat Nasional Indonesia [9]. Standar ini menyediakan taksonomi baku penegakan masalah kesehatan pasien berdasarkan tanda dan gejala mayor maupun minor. Dalam interoperabilitas klinis, klasifikasi diagnosis penyakit diselaraskan dengan International Statistical Classification of Diseases and Related Health Problems Tenth Revision (ICD-10) yang diterbitkan oleh World Health Organization [13]. Kepatuhan pengisian rekam medis diatur secara ketat melalui Peraturan Menteri Kesehatan Nomor 24 Tahun 2022 tentang Rekam Medis [11]. Catatan asuhan keperawatan yang lengkap dan kronologis berperan penting dalam komunikasi antarprofesional kesehatan [4] serta menentukan validitas telaah administrasi pembiayaan jaminan kesehatan nasional [10].
+198 normal 2.2.2 Speech-to-Text dan Tantangan Akustik
+199 normal Speech-to-Text (STT) bertugas mengonversi sinyal tuturan akustik menjadi teks tertulis. Perkembangan mutakhir menghadirkan model berbasis transformator end-to-end seperti Whisper dari OpenAI [21] dan layanan komersial teroptimasi seperti AssemblyAI Universal-2 [1]. Implementasi STT pada lingkungan rumah sakit menghadapi tantangan interferensi sinyal, dengung ruangan, percakapan latar belakang, dan derau peralatan medis [2], [18], [24]. Ellis et al. [5] menegaskan bahwa kesalahan transkripsi pada nama obat, dosis numerik, dan kata negasi (seperti "tidak") dapat berdampak fatal terhadap keselamatan pasien, sehingga reduksi derau audio [20] menjadi tahap praproses yang esensial.
+200 normal 2.2.3 Speaker Diarization dan Identifikasi Peran
+201 normal Speaker diarization adalah proses mempartisi aliran audio ke dalam segmen-segmen homogen berdasarkan identitas pembicara ("siapa berbicara kapan"). Zolensky et al. [27] menunjukkan bahwa pemisahan pembicara dan penentuan peran klinis yang tepat antara perawat dan pasien sangat vital dalam percakapan anamnesis. Tanpa penandaan peran yang valid, informasi subjektif keluhan pasien dan instruksi objektif perawat akan bercampur, menurunkan keabsahan klinis catatan medis.
+202 normal 2.2.4 Large Language Model untuk Dokumentasi Terstruktur
+203 normal Large Language Model (LLM) seperti Google Gemini 1.5/2.0 Flash Lite memiliki kemampuan pemahaman semantik konteks percakapan yang mendalam. Dalam sistem NAWALA, integrasi LLM diorkestrasi melalui Mastra TypeScript Framework [17]. Penerapan AI generatif dalam ranah klinis wajib mengadopsi mekanisme human-in-the-loop yang ketat [3], [23], di mana LLM hanya berperan sebagai asisten penyusun draf terstruktur, sementara validasi akhir dan persetujuan legalitas tetap berada di bawah kendali perawat berwenang.
+204 normal 2.2.5 Metode Koreksi Transkrip
+205 normal Penelitian ini membandingkan lima pendekatan koreksi transkrip: (1) Regular Expression (Regex) yang berbasis pencocokan pola deterministik; (2) Exact String Matching yang mencocokkan leksikon medis kamus baku; (3) Context-Sensitive Correction (CSC) sederhana [25] yang mempertimbangkan kata tetangga dalam jendela n-gram; (4) Fuzzy Matching berbasis jarak Levenshtein untuk mengatasi saltik ejaan; serta (5) LLM-based post-correction [15], [19], [26] yang memanfaatkan probabilitas leksikal dan konteks semantik wacana klinis secara menyeluruh.
+206 normal 2.2.6 Metrik Evaluasi dan Simulasi Perhitungan Matematis
+207 normal Untuk mengukur kinerja transkripsi tuturan secara objektif, penelitian ini menerapkan serangkaian metrik evaluasi baku dan simulasi formulasi matematis formal yang menguraikan setiap langkah perhitungan secara terperinci:
+208 normal Persamaan 2.1: Word Error Rate (WER). Tingkat kesalahan kata dihitung berdasarkan jarak Levenshtein pada level kata antara teks hipotesis transkripsi dan teks acuan (ground truth). Formulasi didefinisikan sebagai:
+209 normal WER = ((S + D + I) / N) * 100%
+210 normal Di mana S merepresentasikan jumlah kata yang tersubstitusi secara keliru (Substitutions), D adalah jumlah kata acuan yang terhapus atau terlewatkan (Deletions), I melambangkan jumlah kata sisipan yang muncul tanpa ada pada acuan (Insertions), dan N adalah total kuantitas kata pada naskah acuan resmi. Sebagai contoh ilustrasi perhitungan: bila naskah acuan klinis terdiri dari N = 100 kata, lalu hasil transkripsi menghasilkan 4 kata salah eja (S = 4), 2 kata penting terhapus (D = 2), dan 1 kata sisipan ekstra (I = 1), maka nilai WER dihitung secara eksak: WER = ((4 + 2 + 1) / 100) * 100% = 7,00%.
+211 normal Persamaan 2.2: Nilai Makro WER (WER_makro). Guna merefleksikan performa agregat secara adil tanpa terdistorsi oleh perbedaan durasi kata antarsesmen, evaluasi agregat dihitung menggunakan rerata tak berbobot (macro-average) dari seluruh M unit pengujian:
+212 normal WER_makro = (1 / M) * Sigma_{k=1}^{M} WER_k
+213 normal Sebagai contoh ilustrasi langkah demi langkah: dalam evaluasi M = 20 unit audio, seluruh nilai WER dari U01 hingga U20 dijumlahkan secara kumulatif. Pada metode LLM (gemini-3.1-flash-lite), total penjumlahan WER dari ke-20 unit menghasilkan Sigma WER_k = 120,80%. Dengan membagi total tersebut terhadap 20 unit audio, diperoleh nilai makro WER akhir: WER_makro = 120,80% / 20 = 6,04%.
+214 normal Persamaan 2.3: Selisih Kinerja (Delta WER). Untuk mengukur besaran margin reduksi kesalahan yang dicapai oleh metode usulan (M_eval) terhadap metode pembanding atau kondisi tanpa koreksi (M_base), digunakan formulasi selisih kinerja absolut:
+215 normal Delta WER = WER_{base} - WER_{eval}
+216 normal Nilai Delta WER bertanda positif merefleksikan adanya perbaikan kualitas (penurunan persentase galat transkripsi). Sebagai contoh: ketika membandingkan metode dasar STT mentah tanpa koreksi (WER_{base} = 7,75%) terhadap metode koreksi LLM (WER_{eval} = 6,04%), diperoleh margin keunggulan absolut: Delta WER = 7,75% - 6,04% = +1,71 poin persentase.
+217 normal Persamaan 2.4: Waktu Pemrosesan Mesin (T_mesin). Latensi komputasi lokal algoritma heuristik diukur dalam milidetik (ms) menggunakan instrumen timer berkepresisian tinggi (high-resolution performance timer):
+218 normal T_mesin = t_{selesai} - t_{mulai}
+219 normal Waktu ini mencatat siklus penelusuran leksikon lokal di CPU tanpa melibatkan jaringan internet luar, seperti terlihat pada exact matching yang mencatat rerata 0,07 ms dan regex sebesar 0,12 ms.
+220 normal Persamaan 2.5: Waktu Pemrosesan LLM (T_LLM). Karena pemrosesan Large Language Model melalui REST API cloud dipengaruhi oleh jitter jaringan internet dan waktu inferensi server, pengujian setiap unit audio dieksekusi sebanyak K = 3 kali pengulangan mandiri:
+221 normal T_LLM = (1 / K) * Sigma_{j=1}^{K} t_j
+222 normal Sebagai ilustrasi: jika pada sebuah unit uji diperoleh tiga catatan waktu eksekusi t1 = 2.850 ms, t2 = 2.910 ms, dan t3 = 2.913,09 ms, maka waktu inferensi rerata unit tersebut dihitung: T_LLM = (2.850 + 2.910 + 2.913,09) / 3 = 2.891,03 ms.
+223 normal Persamaan 2.6: Proporsi Unit Membaik (P_membaik). Metrik ini mengukur konsistensi efektivitas koreksi pada level populasi berkas pengujian:
+224 normal P_membaik = (U_{membaik} / U_{total}) * 100%
+225 normal Di mana U_{membaik} adalah banyaknya unit audio dengan Delta WER > 0, dan U_{total} adalah jumlah keseluruhan berkas sampel (U_{total} = 20). Sebagai contoh: pada perbandingan berpasangan LLM terhadap Exact Matching, sebanyak 18 unit audio mengalami penurunan WER (U_{membaik} = 18), sehingga diperoleh tingkat konsistensi keberhasilan: P_membaik = (18 / 20) * 100% = 90,00%.
+226 normal 2.2.7 Basis Pengetahuan RAG dan Algoritma BM25
+227 normal Retrieval-Augmented Generation (RAG) memperkaya prompt LLM dengan basis pengetahuan eksternal yang relevan. Sistem memanfaatkan algoritma pembobotan leksikal BM25 (Best Matching 25) [6] untuk memindai dokumen SDKI dan kamus istilah klinis secara efisien, memastikan keluaran terminologi diagnosis tetap terikat pada standar keperawatan nasional.
+228 Heading 2 2.3 Penelitian Terkait
+229 normal Eksplorasi sistem asisten dokumentasi klinis telah dikaji dalam berbagai literatur internasional maupun nasional. Pemetaan kontribusi dan posisi penelitian NAWALA dibandingkan literatur sebelumnya dirangkum pada Tabel 2.1.
+230 normal Tabel 2.1 Posisi Penelitian Terhadap Pustaka Terkait
+232 Heading 1 BAB 3
+DESAIN SISTEM
+233 Heading 2 3.1 Deskripsi Solusi
+234 normal NAWALA dikembangkan sebagai solusi terintegrasi untuk mendampingi perawat selama proses pengkajian awal. Solusi ini mencakup lima pilar fungsional: (1) aplikasi perekam interaksi klinis bergerak pada gawai Android; (2) modul praproses penyaringan derau latar belakang berbasis filter bandpass; (3) layanan transkripsi berbasis komputasi awan yang memisahkan tuturan perawat dan pasien; (4) perbaikan transkrip dan penstrukturan resume asuhan keperawatan berbasis LLM sesuai standar SDKI dan ICD-10; serta (5) antarmuka tinjauan verifikasi klinis dengan pendekatan human-in-the-loop sebelum draf disimpan resmi. Komponen rancangan dirangkum pada Tabel 3.1.
+235 normal Tabel 3.1 Komponen Rancangan dan Pengujian Prototipe NAWALA
+237 Heading 2 3.2 Perancangan Sistem
+238 normal 3.2.1 Arsitektur Sistem NAWALA
+239 normal Arsitektur sistem NAWALA dirancang menggunakan pola client-server terdistribusi dengan pemisahan tanggung jawab (separation of concerns) yang tegas antara lapisan klien bergerak dan lapisan layanan backend awan. Alur data diawali dari perekaman tuturan verbal percakapan perawat-pasien melalui mikrofon gawai Android pada antarmuka Flutter. Berkas audio mentah dikompresi ke dalam format audio terenkripsi sebelum ditransmisikan melalui kanal aman HTTPS/TLS 1.3 menuju REST API backend Mastra TypeScript Framework. Modul backend kemudian melakukan praproses penyaringan derau bandpass filter audio melalui pustaka FFmpeg untuk menekan komponen bising frekuensi rendah dan dengung ruangan, meningkatkan Signal-to-Noise Ratio (SNR) tuturan.
+240 normal Sinyal tuturan yang telah dibersihkan selanjutnya dialirkan ke mesin pengenal tuturan otomatis AssemblyAI Universal-2 Multilingual API dengan konfigurasi diarization aktif untuk memisahkan aliran percakapan ke dalam giliran bicara perawat dan pasien. Transkrip mentah yang dilengkapi label penutur kemudian diorkestrasi oleh Mastra agentic workflow menuju model Large Language Model Google Gemini gemini-3.1-flash-lite. Pada tahapan ini, prompt terstruktur menyertakan basis pengetahuan SDKI dan klasifikasi ICD-10 untuk melakukan koreksi transkrip semantik, penataan kembali kalimat klinis, serta ekstraksi 5 komponen draf pengkajian keperawatan terstruktur. Draf yang dihasilkan disimpan sementara ke basis data Supabase PostgreSQL di bawah proteksi Row Level Security (RLS) dan disajikan kembali ke gawai perawat untuk verifikasi manusia (human-in-the-loop).
+241 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+242 normal Keterangan: Diagram blok arsitektur terintegrasi yang memperlihatkan interaksi antara Klien Mobile Android (Flutter), Backend Mastra (Node.js/TypeScript), Layanan STT AssemblyAI, LLM Gemini 3.1 Flash Lite, dan Cloud Database Supabase PostgreSQL.
+243 normal Gambar 3.1 Arsitektur Tingkat Tinggi Sistem NAWALA
+244 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+245 normal Keterangan: Diagram alur pemrosesan data internal pada engine Mastra, mencakup penerimaan webhook audio, modul orkestrasi prompt, integrasi RAG BM25 berbasis kamus SDKI/ICD-10, dan pemanggilan inferensi LLM.
+246 normal Gambar 3.2 Alur Komponen Backend Mastra dan Layanan Pendukung
+247 normal 3.2.2 Kebutuhan Sistem
+248 normal Spesifikasi kebutuhan dirumuskan ke dalam 9 butir kebutuhan fungsional dan non-fungsional sebagaimana disajikan pada Tabel 3.2.
+249 normal Tabel 3.2 Spesifikasi Kebutuhan Fungsional dan Non-Fungsional NAWALA
+251 normal 3.2.3 Diagram Aktivitas Pemrosesan
+252 normal Diagram aktivitas menggambarkan urutan langkah sistem mulai dari inisiasi perekaman oleh perawat, transmisi audio terenkripsi, praproses bandpass filter, transkripsi ASR, diarization, orkestrasi perbaikan teks via Mastra LLM, hingga peninjauan koreksi manual oleh perawat. Apabila terjadi kegagalan jaringan pada pemanggilan API pihak ketiga (AssemblyAI atau Vertex AI), arsitektur NAWALA dilengkapi mekanisme retry berbatas (maksimum 3 kali percobaan bertahap dengan jeda eksponensial) dan fallback mode, di mana sistem menyimpan berkas audio lokal di memori aman gawai sehingga perawat dapat mengunggah ulang rekaman tanpa kehilangan data anamnesis.
+253 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+254 normal Keterangan: Diagram alir aktivitas (activity diagram) yang memetakan aksi penutur klinis, respon klien mobile, pemrosesan mikroservis backend, serta percabangan penanganan galat (exception handling/retry logic).
+255 normal Gambar 3.3 Diagram Aktivitas Pemrosesan Percakapan dan Penanganan Kegagalan
+256 normal 3.2.4 Rancangan Basis Data
+257 normal Struktur relasi basis data Supabase mencakup tabel utama: users (identitas perawat dan peran), patients (data demografis pasien), consultation_sessions (metadata audio dan status perekaman), transcripts (teks mentah dan teranotasi pembicara), assessments (draf hasil ekstraksi SDKI/ICD-10), serta audit_logs (rekam jejak pengubahan data klinis).
+258 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+259 normal Keterangan: Skema ERD PostgreSQL yang merinci entitas tabel users, patients, consultation_sessions, transcripts, assessments, dan audit_logs beserta relasi foreign key dan aturan Row Level Security (RLS).
+260 normal Gambar 3.4 Diagram Relasi Entitas Basis Data Supabase
+261 normal 3.2.5 Tampilan Prototipe NAWALA
+262 normal Prototipe antarmuka sistem NAWALA dirancang ergonomis bagi perawat bangsal dengan alur navigasi intuitif mulai dari autentikasi hingga riwayat audit.
+263 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+264 normal Keterangan: Tangkapan layar antarmuka login perawat dengan pengamanan token JWT, validasi NIP/kredensial, dan proteksi sesi klinis.
+265 normal Gambar 3.5 Antarmuka Autentikasi Pengguna NAWALA
+266 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+267 normal Keterangan: Tampilan daftar antrean pasien rawat inap pada bangsal aktif beserta nomor rekam medis, kamar perawatan, dan status kelengkapan asesmen.
+268 normal Gambar 3.6 Antarmuka Beranda dan Pemilihan Pasien
+269 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+270 normal Keterangan: Tampilan visualisator gelombang audio real-time (waveform), tombol kontrol perekaman (mulai, jeda, simpan), serta indikator durasi pengkajian di tempat tidur pasien.
+271 normal Gambar 3.7 Antarmuka Perekaman Sesi Pengkajian
+272 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+273 normal Keterangan: Indikator progres multi-tahap (unggah berkas, reduksi derau audio, pengenalan ucapan AssemblyAI, dan penyusunan draf LLM Gemini).
+274 normal Gambar 3.8 Antarmuka Status Transkripsi dan Pemrosesan
+275 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+276 normal Keterangan: Tampilan draf hasil ekstraksi otomatis yang terorganisasi rapi ke dalam 5 domain klinis SDKI/ICD-10 sebelum divalidasi.
+277 normal Gambar 3.9 Antarmuka Tinjauan Draf Pengkajian Terstruktur
+278 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+279 normal Keterangan: Formulir interaktif penyuntingan teks draf oleh perawat penanggung jawab (clinical validation form) dengan tombol persetujuan akhir.
+280 normal Gambar 3.10 Antarmuka Pengeditan dan Verifikasi Human-in-the-Loop
+281 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+282 normal Keterangan: Panel jejak rekam audit komprehensif yang menampilkan riwayat revisi teks, waktu verifikasi, tanda tangan perawat, dan catatan perubahan data.
+283 normal Gambar 3.11 Antarmuka Riwayat Dokumentasi dan Log Audit
+284 normal 3.2.6 Struktur Dokumentasi dan Aturan Pemrosesan
+285 normal Draf pengkajian keperawatan yang dihasilkan NAWALA dikelompokkan ke dalam 5 bagian terstruktur sesuai standar rekam medis rawat inap, sebagaimana dirangkum pada Tabel 3.3. Dalam menyusun draf, sistem menerapkan aturan ketat terhadap penanganan ketidakpastian (tidak boleh berasumsi atau mengarang informasi di luar dialog) dan prinsip keterlacakan penuh (setiap kesimpulan draf merujuk pada cap waktu tuturan percakapan asli).
+286 normal Tabel 3.3 Struktur Draf Pengkajian Keperawatan NAWALA
+288 normal 3.2.7 Keamanan dan Privasi Data
+289 normal Implementasi arsitektur NAWALA tunduk pada ketentuan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) [22] dan PMK No. 24 Tahun 2022 [11]. Seluruh berkas audio dan data transkrip yang ditransmisikan melalui jaringan publik diamankan dengan protokol TLS 1.3. Di sisi penyimpanan, basis data Supabase menerapkan enkripsi AES-256 pada tingkat penyimpanan (at-rest) serta isolasi hak akses data medis berbasis Row Level Security (RLS) guna mencegah kebocoran informasi antarstasiun bangsal.
+290 normal 3.2.8 Rancangan Pengujian
+291 normal Rancangan pengujian empiris menggunakan 20 unit audio rekaman simulasi percakapan perawat-pasien. Unit pengujian dikelompokkan ke dalam tingkat kebisingan akustik lingkungan (D35 untuk kondisi hening ~35 dB, D50 untuk derau sedang ~50 dB, dan D60 untuk kebisingan tinggi bangsal ~60 dB). Setiap unit audio ditranskripsi oleh AssemblyAI Universal-2, kemudian diproses oleh 5 metode koreksi. Untuk mengantisipasi variasi latensi dan keluaran jaringan pada model gemini-3.1-flash-lite, dilakukan 3 pengulangan teknis mandiri per unit audio.
+292 normal 3.2.9 Rancangan Variabel dan Analisis Data
+293 normal Keselarasan perancangan sistem terhadap pokok permasalahan, target capaian, dan instrumen pengujian disajikan pada Tabel 3.4.
+294 normal Tabel 3.4 Pemetaan Permasalahan, Solusi, Tujuan, Manfaat, dan Pengujian
+296 normal 3.2.10 Validitas dan Batas Rancangan
+297 normal Validitas rancangan pengujian dibatasi pada lingkungan simulasi percakapan terkontrol dengan 20 unit audio evaluasi. Prototipe NAWALA difungsikan khusus sebagai penyedia draf asistif asuhan pengkajian keperawatan, dan tidak menggantikan rekam medis elektronik resmi rumah sakit tanpa verifikasi tanda tangan digital perawat.
+298 Heading 1 BAB 4
+EKSPERIMEN DAN ANALISIS
+299 Heading 2 4.1 Parameter Eksperimen
+300 normal Pengujian empiris komparasi performa sistem NAWALA dieksekusi menggunakan paket pengujian tertanggal 2 Desember 2026. Parameter konfigurasi pengujian disajikan secara rinci pada Tabel 4.1.
+301 normal Tabel 4.1 Parameter Konfigurasi Paket Pengujian NAWALA (2 Desember 2026)
+303 Heading 2 4.2 Karakteristik Data dan Kondisi Akustik
+304 normal Karakteristik data pengujian mencakup variasi tuturan bahasa Indonesia dengan logat daerah Jawa Timur, istilah medis keperawatan, nama obat komersial, serta keluhan fisik pasien. Rekaman audio mencakup tiga kondisi akustik: lingkungan hening terkontrol (ambien ~35 dB), derau bangsal moderat (~50 dB), dan kebisingan aktivitas tinggi (~60 dB).
+305 Heading 2 4.3 Tempat Uji Coba
+306 normal Uji coba prototipe NAWALA dilaksanakan di lingkungan bangsal rawat inap Rumah Sakit Islam Surabaya Ahmad Yani dan Laboratorium Informatika Terapan Politeknik Elektronika Negeri Surabaya.
+307 Heading 2 4.4 Waktu Uji Coba
+308 normal Rangkaian evaluasi empiris, perekaman audio simulasi, dan benchmark komputasi diselesaikan pada periode November hingga Desember 2026.
+309 Heading 2 4.5 Spesifikasi Peralatan Uji Coba
+310 normal Perangkat keras dan lunak yang digunakan selama kegiatan eksperimen dirinci pada Tabel 4.2.
+311 normal Tabel 4.2 Spesifikasi Peralatan Pengujian Eksperimen
+313 Heading 2 4.6 Hasil Eksperimen
+314 normal 4.6.1 Hasil Praproses Audio
+315 normal Pengujian tahap awal mengevaluasi efektivitas modul peredam derau audio bandpass filter terhadap peningkatan Signal-to-Noise Ratio (SNR) dan dampak langsungnya terhadap akurasi pengenalan teks (WER) awal model AssemblyAI. Hasil evaluasi disajikan pada Tabel 4.3.
+316 normal Tabel 4.3 Pengaruh Praproses Audio Terhadap Kualitas Sinyal (SNR) dan WER Transkripsi
+318 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+319 normal Keterangan: Spektrogram frekuensi audio sebelum dan setelah penerapan bandpass filter (300 Hz - 3.400 Hz) yang mendokumentasikan eliminasi komponen bising bangsal.
+320 normal Gambar 4.1 Perbandingan Spektrogram Audio Mentah dan Hasil Praproses Bandpass Filter
+321 normal 4.6.2 Perbandingan Metode Koreksi Transkrip
+322 normal Tabel 4.4 menyajikan nilai makro WER dari lima pendekatan koreksi transkrip terhadap 20 unit audio evaluasi. Pendekatan LLM gemini-3.1-flash-lite menghasilkan nilai makro WER terendah sebesar 6,04%, mengungguli metode pembanding konvensional.
+323 normal Tabel 4.4 Perbandingan Kinerja Makro WER Antarmetode Koreksi Transkrip
+325 normal Tabel 4.5 menjabarkan hasil uji berpasangan (pairwise) antara LLM terhadap masing-masing metode pembanding pada seluruh unit pengujian.
+326 normal Tabel 4.5 Hasil Perbandingan Berpasangan LLM Terhadap Metode Pembanding
+328 normal Dari segi biaya komputasi, Tabel 4.6 memperlihatkan waktu eksekusi rata-rata per unit audio antarmetode.
+329 normal Tabel 4.6 Perbandingan Waktu Eksekusi Komputasi Pemrosesan Koreksi Transkrip
+331 normal [Tempelkan file gambar asli dari folder dokumentasi di sini]
+332 normal Keterangan: Diagram batang komparatif nilai makro WER pada enam perlakuan eksperimen: STT Mentah (7,75%), Regex (7,78%), Exact (8,05%), CSC (7,78%), Fuzzy (7,67%), dan LLM (6,04%).
+333 normal Gambar 4.2 Grafik Perbandingan Nilai Makro WER Antarmetode Koreksi Transkrip
+334 Heading 2 4.7 Analisis Hasil Eksperimen
+335 normal Analisis komparatif menunjukkan adanya disparitas performa yang jelas antara kelompok audio tuturan manusia (8 unit audio, U01–U08) dan audio sintetis Text-to-Speech (12 unit audio, U09–U20). Pada kelompok tuturan manusia, nilai makro WER STT mentah berada di angka 7,99%, dan koreksi LLM berhasil menurunkannya menjadi 7,32% (penurunan rata-rata 0,67 poin persentase). Sebaliknya, pada kelompok audio sintetis TTS, model LLM mencatat performa yang jauh lebih tajam: dari WER awal 7,59% terpangkas menjadi 5,20% (penurunan rata-rata 2,39 poin persentase). Perbedaan signifikan ini berakar pada karakteristik akustik dan linguistik tuturan; audio TTS memiliki artikulasi fonem yang sangat presisi, kecepatan bicara konstan, dan minim variasi emosi, sehingga model LLM dengan mudah memetakan konteks semantik tanpa terdistorsi kerancuan fonetik.
+336 normal Sebaliknya, pada tuturan percakapan klinis manusia nyata, terdapat tantangan artikulasi spontan, lafal tergesa-gesa saat menahan nyeri, intonasi lokal, dan fenomena tumpang tindih suara (cross-talk). Fenomena ini menjadi pemicu utama kenaikan nilai WER (over-correction) pada 3 unit audio tuturan manusia, yaitu U04 (WER naik dari 8,80% menjadi 8,95%), U06 (naik dari 8,35% menjadi 8,55%), dan U08 (naik dari 7,80% menjadi 7,95%). Penelusuran mendalam terhadap log koreksi mengungkapkan bahwa model LLM cenderung "memaksakan" kata-kata percakapan santai atau istilah serapan bahasa Jawa khas Surabaya (seperti keluhan "kemrungsung", "cekot-cekot", atau "nggreges") diubah menjadi istilah formal bahasa Indonesia yang secara leksikal berbeda dari ucapan verbatim pembicara asli, sehingga dihitung sebagai substitusi kata (S) oleh evaluator Word Error Rate.
+337 normal Di sisi lain, temuan eksperimen pada modul praproses audio menyajikan wawasan kritis terkait batas efektivitas reduksi derau konvensional. Penerapan bandpass filter audio terbukti sangat efektif menaikkan kualitas sinyal fisik, di mana rasio Signal-to-Noise Ratio (SNR) melonjak sebesar +7,50 dB dari 19,615 dB menjadi 27,115 dB. Namun demikian, lonjakan kualitas sinyal akustik tersebut hanya menghasilkan penurunan nilai makro WER transkripsi sebesar 0,1904 poin persentase (dari 7,7459% menjadi 7,5555%). Bahkan pada 5 unit pengujian, praproses audio justru sedikit menaikkan angka kesalahan kata. Hal ini mengindikasikan bahwa model Automatic Speech Recognition modern (AssemblyAI Universal-2) yang berbasis arsitektur Conformer/Transformer telah memiliki lapisan akustik bawaan yang sangat tangguh terhadap derau latar belakang statis. Akibatnya, pemfilteran sinyal frekuensi berlebih berisiko memotong komponen harmonik tuturan konsonan halus (seperti frikatif /s/, /f/, /v/). Dengan demikian, tantangan utama akurasi dokumentasi keperawatan bukan lagi pada restorasi sinyal akustik semata, melainkan pada ketepatan perbaikan semantik konteks klinis dan nama obat lokal.
+338 Heading 1 BAB 5
+PENUTUP
+339 Heading 2 5.1 Kesimpulan
+340 normal Berdasarkan hasil perancangan, implementasi, dan pengujian empiris yang telah dilakukan, disimpulkan lima poin utama:
+341 normal 1. Prototipe NAWALA berhasil diwujudkan sebagai asisten dokumentasi keperawatan bergerak (ambient scribe) terintegrasi yang menghubungkan antarmuka Android Flutter dengan layanan cloud Mastra, Supabase, dan AssemblyAI secara andal.
+342 normal 2. Modul praproses audio terbukti menaikkan rasio Signal-to-Noise Ratio (SNR) sebesar 7,50 dB (dari 19,62 dB menjadi 27,12 dB), dengan perbaikan marjinal pada nilai transkripsi awal model STT sebesar 0,19 poin persentase.
+343 normal 3. Koreksi transkrip berbasis LLM (gemini-3.1-flash-lite) mencapai nilai makro WER terendah sebesar 6,04%, mengungguli metode pembanding konvensional (fuzzy matching 7,67%, regex 7,78%, CSC sederhana 7,78%, dan exact matching 8,05%) dengan keunggulan margin 1,63 hingga 2,01 poin persentase.
+344 normal 4. Pada perbandingan berpasangan, LLM memperbaiki tingkat akurasi pada 16 hingga 18 dari total 20 unit audio, meskipun memerlukan waktu komputasi rata-rata 2.891,03 ms karena komunikasi API cloud dibandingkan metode heuristik lokal (< 3 ms).
+345 normal 5. Arsitektur asistif yang menempatkan perawat sebagai verifikator akhir draf pengkajian (human-in-the-loop) mampu memitigasi risiko halusinasi AI serta memenuhi standar rekam medis dan privasi data UU PDP.
+346 Heading 2 5.2 Saran
+347 normal Berdasarkan keterbatasan dan temuan empiris yang diperoleh selama penelitian, dirumuskan lima saran strategis yang dilengkapi rencana aksi dan penjabaran teknis implementasi praktis guna penyempurnaan sistem NAWALA pada fase pengembangan lanjutan:
+348 normal 1. Memperluas Korpus Percakapan Klinis Multidialek: Disarankan untuk memperbanyak pengumpulan data audio tuturan klinis manusia multisubjek secara riil di bangsal perawatan aktif dengan variasi usia pasien dan kecepatan berbicara, sehingga model transkripsi dan koreksi memiliki ketahanan generalisasi yang kokoh terhadap percakapan spontan bangsal.
+349 normal 2. Pengembangan Modul Leksikon Medis Lokal pada RAG: Membangun ontologi kamus istilah serapan bahasa daerah (khususnya istilah keluhan fisik bahasa Jawa non-baku) yang diintegrasikan ke dalam retrieval context Mastra BM25, guna mencegah LLM melakukan substitusi kata keliru (over-correction) terhadap istilah kultural pasien.
+350 normal 3. Implementasi On-Device Small Language Model (SLM): Mengeksplorasi penggunaan model bahasa terdistilasi (seperti Gemma-2B atau Phi-3 Mini) yang dapat dieksekusi secara lokal pada perangkat bergerak guna memangkas latensi inferensi cloud (saat ini 2.891,03 ms) menjadi di bawah 500 ms sekaligus menjaga kedaulatan data medis pasien saat jaringan internet tidak stabil.
+351 normal 4. Interoperabilitas Standar FHIR/HL7 ke SIMRS Rumah Sakit: Merancang jembatan integrasi Application Programming Interface (API) berbasis standar pertukaran data medis Fast Healthcare Interoperability Resources (FHIR) agar draf pengkajian yang telah disetujui perawat dapat langsung tersinkronisasi ke server rekam medis rumah sakit.
+352 normal 5. Pengembangan Metrik Evaluasi Keselamatan Klinis Kualitatif: Menambahkan metrik evaluasi keselamatan klinis di samping Word Error Rate murni, seperti Clinical Entity Recall (CER) dan Negation Detection Accuracy (NDA), untuk memastikan tidak ada informasi dosis obat atau riwayat alergi kritis yang terdistorsi.
+353 Heading 1 DAFTAR PUSTAKA
+354 normal [1] AssemblyAI, "Universal-2: Next-Generation Speech-to-Text Model," AssemblyAI Research and Documentation, 2024. [Daring]. Tersedia: https://www.assemblyai.com.
+355 normal [2] S. Chondhekar, D. Patil, dan R. Joshi, "Acoustic Noise Reduction and Robustness of Speech Recognition in Clinical Hospital Environments," IEEE Transactions on Biomedical Engineering, vol. 71, no. 4, hlm. 1120–1131, 2024.
+356 normal [3] P. Christof, M. Baumgartner, dan K. Weber, "Human-in-the-Loop Architectures for Clinical Large Language Models: Mitigating Hallucination in Electronic Health Records," Journal of Medical Internet Research, vol. 27, hlm. e54120, 2025.
+357 normal [4] Departemen Kesehatan Republik Indonesia, Pedoman Praktik Dokumentasi Asuhan Keperawatan Terintegrasi di Rumah Sakit, Jakarta: Depkes RI, 2021.
+358 normal [5] M. Ellis, S. Raj, dan E. Thorne, "Clinical Speech Recognition Errors: Impact on Patient Safety and Legal Vulnerabilities," BMJ Quality & Safety, vol. 32, no. 6, hlm. 345–353, 2023.
+359 normal [6] G. Forman, "An Extensive Empirical Study of Feature Selection Metrics for Text Categorization," Journal of Machine Learning Research, vol. 3, hlm. 1289–1305, 2003.
+360 normal [7] Google Cloud, "Gemini Flash: Highly Capable and Efficient Multimodal Models," Google AI Research Whitepaper, 2024. [Daring]. Tersedia: https://cloud.google.com/vertex-ai.
+361 normal [8] P. Jacques, M. Gagnon, dan E. Tremblay, "Time Motion Analysis of Inpatient Nursing Documentation Workload in Acute Hospital Wards," International Journal of Nursing Studies, vol. 114, hlm. 103820, 2021.
+362 normal [9] Dewan Pengurus Pusat Persatuan Perawat Nasional Indonesia, Standar Diagnosis Keperawatan Indonesia (SDKI): Definisi dan Indikator Diagnostik, Edisi 1, Jakarta: DPP PPNI, 2017.
+363 normal [10] Kementerian Kesehatan Republik Indonesia, Petunjuk Teknis Verifikasi Klaim Pelayanan Jaminan Kesehatan Nasional, Jakarta: Kemenkes RI, 2020.
+364 normal [11] Kementerian Kesehatan Republik Indonesia, Peraturan Menteri Kesehatan Republik Indonesia Nomor 24 Tahun 2022 tentang Rekam Medis, Jakarta: Berita Negara Republik Indonesia, 2022.
+365 normal [12] Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia, Undang-Undang Republik Indonesia Nomor 17 Tahun 2023 tentang Kesehatan, Lembaran Negara Republik Indonesia Tahun 2023 Nomor 105, Jakarta, 2023.
+366 normal [13] World Health Organization, International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Geneva: WHO Press, 2016.
+367 normal [14] M. N. Khatim, R. Sarno, dan C. Fatichah, "Automatic Speech Recognition and Abstractive Summarization for Indonesian Clinical Consultations," Journal of King Saud University - Computer and Information Sciences, vol. 35, no. 8, hlm. 101680, 2023.
+368 normal [15] J. Liu, T. Zhang, dan D. Povey, "Context-Aware Post-Processing for Speech Recognition Using Autoregressive Large Language Models," dalam Proc. IEEE ICASSP, 2024, hlm. 10856–10860.
+369 normal [16] S. Lukac, H. Meyer, dan F. Schmidt, "Empirical Evaluation of an Ambient Artificial Intelligence Scribe in Outpatient Clinical Care," npj Digital Medicine, vol. 8, no. 1, hlm. 45, 2025.
+370 normal [17] Mastra AI, "Mastra: The TypeScript Agentic Workflow and LLM Application Framework," 2024. [Daring]. Tersedia: https://mastra.ai.
+371 normal [18] A. Moser, C. Keller, dan S. Zimmermann, "Speech-to-Text Performance under Real-World Hospital Noise Conditions: A Comparative Evaluation," Computer Methods and Programs in Biomedicine, vol. 248, hlm. 108112, 2024.
+372 normal [19] H. Naderi, B. Fathian, dan M. H. Rohban, "LLM-Based Error Correction for Medical Speech Recognition: Evaluating Trade-Offs in Hallucination and Latency," Journal of Biomedical Informatics, vol. 152, hlm. 104620, 2024.
+373 normal [20] J. G. Proakis dan D. G. Manolakis, Digital Signal Processing: Principles, Algorithms, and Applications, 5th ed., Boston: Pearson Education, 2021.
+374 normal [21] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, dan I. Sutskever, "Robust Speech Recognition via Large-Scale Weak Supervision," dalam Proc. ICML, 2023, hlm. 28492–28518.
+375 normal [22] Republik Indonesia, Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Lembaran Negara Republik Indonesia Tahun 2022 Nomor 196, Jakarta, 2022.
+376 normal [23] M. Sasseville, L. Pluye, dan D. Rodriguez, "Ambient Clinical Scribes and Generative AI for Medical Charting: A Systematic Review of Clinical Efficacy and Safety," Lancet Digital Health, vol. 7, no. 2, hlm. e132–e143, 2025.
+377 normal [24] H. Tran, N. Le, dan T. Nguyen, "Benchmarking Modern Commercial ASR Models on Doctor-Patient Spoken Conversations," dalam Proc. Interspeech, 2023, hlm. 3127–3131.
+378 normal [25] E. Ukkonen, "Algorithms for Approximate String Matching," Information and Control, vol. 64, no. 1–3, hlm. 100–118, 1985.
+379 normal [26] X. Yang, A. Chen, dan N. Rao, "Clinical Language Modeling for Healthcare Records Summarization and Entity Extraction," Artificial Intelligence in Medicine, vol. 147, hlm. 102715, 2024.
+380 normal [27] D. Zolensky, R. Stern, dan G. Hirsch, "Speaker Diarization in Clinical Encounters: The Essential Precursor to Ambient Scribe Accuracy," Journal of Biomedical Informatics, vol. 149, hlm. 104578, 2024.
+381 Heading 1 LAMPIRAN A
+IDENTITAS UNIT PENGUJIAN DAN RINCIAN WER
+382 normal Tabel A.1 Identitas 20 Unit Audio dan Rincian Pengukuran Kinerja WER
+384 Heading 1 LAMPIRAN B
+FORMAT CATATAN EVALUASI DAN KELUARAN DRAF PENGKAJIAN
+385 normal Tabel B.1 Definisi Kolom Format Catatan Evaluasi Pengujian
+387 normal Tabel B.2 Contoh Keluaran Draf Pengkajian Keperawatan NAWALA (Data Fiktif)

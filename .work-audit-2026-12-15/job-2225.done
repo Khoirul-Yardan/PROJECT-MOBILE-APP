@@ -1,0 +1,1 @@
+{"action": "find", "text": "Pada Tabel 4.6, fuzzy memerlukan rata-rata 2,91 milidetik, sedangkan LLM 2,89 detik. Fuzzy berjalan lokal; waktu LLM melibatkan layanan eksternal. Angka ini menunjukkan waktu koreksi pada arsip uji, bukan penghematan waktu kerja perawat atau perbandingan kecepatan pada perangkat yang setara.", "exact": true}

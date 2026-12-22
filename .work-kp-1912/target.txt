@@ -1,0 +1,50 @@
+﻿function Get-SelectedPart{
+ [Windows.Forms.Clipboard]::Clear()
+ Send-KeysSafe '^c' 410
+ return [Windows.Forms.Clipboard]::GetText()
+}
+function Find-Part($query){
+ Send-KeysSafe '^f' 430
+ Send-KeysSafe '^a' 100
+ [Windows.Forms.Clipboard]::SetText($query)
+ Send-KeysSafe '^v' 650
+ Send-KeysSafe '{ESC}' 330
+ return Get-SelectedPart
+}
+function Clean-Part($str){
+ return (($str -replace '[\s\u200B\uFEFF]+',' ').Trim())
+}
+$slots=Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'slots.json') | ConvertFrom-Json
+$txt=Read-Selection
+if(!$txt.Contains('Maulana Chandra') -or !$txt.Contains('Rancang Bangun Aplikasi NAWALA') -or $txt.Length -lt 60000){throw 'Wrong report'}
+$left=([regex]::Matches($txt,'Tempelkan file')).Count
+Write-Output "Original layout, $left placeholders"
+Send-KeysSafe '^{HOME}'
+foreach($entry in $slots){
+ if($left -eq 0){break}
+ if($entry.id -le 13-$left){continue}
+ $got=Find-Part $entry.placeholder
+ Write-Output ("Found "+$entry.id+" length "+$got.Length)
+ if((Clean-Part $got) -ne $entry.placeholder){throw 'No exact match, no edit'}
+ $wanted=Clean-Part ($entry.placeholder+' '+$entry.oldDesc+' '+$entry.old)
+ Send-KeysSafe '{LEFT}' 130
+ for($m=0;$m -lt 6;$m++){
+  Send-KeysSafe '^+{DOWN}' 130
+  $val=Get-SelectedPart
+  $clean=Clean-Part $val
+  if($clean -eq $wanted){break}
+  if(!$wanted.StartsWith($clean) -or !$clean){break}
+ }
+ if($clean -ne $wanted){Write-Output ("Expected "+$wanted.Length+" selected "+$clean.Length+" start "+$clean.Substring(0,[math]::Min(45,$clean.Length))+" last "+$clean.Substring([math]::Max(0,$clean.Length-38)));throw 'Selection mismatch'}
+ if($val.EndsWith("`n") -or $val.EndsWith("`r")){
+  Send-KeysSafe '+{LEFT}' 100
+  $val=Get-SelectedPart
+  if((Clean-Part $val) -ne $wanted){throw 'End mismatch'}
+ }
+ Paste-File ('fig'+$entry.id)
+ Write-Host ('Inserted '+$entry.title)
+ $left--
+}
+Send-KeysSafe '^{HOME}'
+Start-Sleep -Seconds 18
+}

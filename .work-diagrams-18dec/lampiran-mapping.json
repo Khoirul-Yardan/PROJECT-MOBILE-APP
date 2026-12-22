@@ -1,0 +1,162 @@
+[
+  {
+    "nomor": 1,
+    "kode_arsip": "N01",
+    "jenis": "rekaman",
+    "status_acuan": "DRAF",
+    "WER_STT": "11,90",
+    "WER_LLM": "11,31"
+  },
+  {
+    "nomor": 2,
+    "kode_arsip": "N02",
+    "jenis": "rekaman",
+    "status_acuan": "DRAF",
+    "WER_STT": "9,62",
+    "WER_LLM": "9,62"
+  },
+  {
+    "nomor": 3,
+    "kode_arsip": "N03",
+    "jenis": "rekaman",
+    "status_acuan": "DRAF",
+    "WER_STT": "10,42",
+    "WER_LLM": "12,96"
+  },
+  {
+    "nomor": 4,
+    "kode_arsip": "N04",
+    "jenis": "rekaman",
+    "status_acuan": "DRAF",
+    "WER_STT": "3,85",
+    "WER_LLM": "6,59"
+  },
+  {
+    "nomor": 5,
+    "kode_arsip": "N05",
+    "jenis": "rekaman",
+    "status_acuan": "DRAF",
+    "WER_STT": "5,71",
+    "WER_LLM": "3,57"
+  },
+  {
+    "nomor": 6,
+    "kode_arsip": "L02",
+    "jenis": "rekaman",
+    "status_acuan": "NASKAH",
+    "WER_STT": "23,26",
+    "WER_LLM": "17,83"
+  },
+  {
+    "nomor": 7,
+    "kode_arsip": "P17",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "6,11",
+    "WER_LLM": "4,44"
+  },
+  {
+    "nomor": 8,
+    "kode_arsip": "P18",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "4,07",
+    "WER_LLM": "2,33"
+  },
+  {
+    "nomor": 9,
+    "kode_arsip": "P19",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "7,59",
+    "WER_LLM": "6,33"
+  },
+  {
+    "nomor": 10,
+    "kode_arsip": "P20",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "7,14",
+    "WER_LLM": "3,57"
+  },
+  {
+    "nomor": 11,
+    "kode_arsip": "N06",
+    "jenis": "rekaman",
+    "status_acuan": "DRAF",
+    "WER_STT": "4,88",
+    "WER_LLM": "7,93"
+  },
+  {
+    "nomor": 12,
+    "kode_arsip": "P02",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "5,08",
+    "WER_LLM": "1,52"
+  },
+  {
+    "nomor": 13,
+    "kode_arsip": "P03",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "2,02",
+    "WER_LLM": "0,51"
+  },
+  {
+    "nomor": 14,
+    "kode_arsip": "P04",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "2,75",
+    "WER_LLM": "0,55"
+  },
+  {
+    "nomor": 15,
+    "kode_arsip": "P05",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "3,39",
+    "WER_LLM": "0,00"
+  },
+  {
+    "nomor": 16,
+    "kode_arsip": "L01",
+    "jenis": "rekaman",
+    "status_acuan": "NASKAH",
+    "WER_STT": "29,80",
+    "WER_LLM": "24,24"
+  },
+  {
+    "nomor": 17,
+    "kode_arsip": "P07",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "10,15",
+    "WER_LLM": "4,57"
+  },
+  {
+    "nomor": 18,
+    "kode_arsip": "P08",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "0,51",
+    "WER_LLM": "0,00"
+  },
+  {
+    "nomor": 19,
+    "kode_arsip": "P09",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "1,09",
+    "WER_LLM": "0,55"
+  },
+  {
+    "nomor": 20,
+    "kode_arsip": "P10",
+    "jenis": "sintetis",
+    "status_acuan": "NASKAH",
+    "WER_STT": "5,59",
+    "WER_LLM": "2,42"
+  }
+]

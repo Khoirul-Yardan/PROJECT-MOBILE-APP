@@ -586,6 +586,16 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Docker web dan landing dibuild ulang dengan compose up -d --build --no-deps web landing. HTTP 8090/8096 serta hash sembilan file halaman/aset cocok dengan sumber terbaru. Tidak build APK atau deploy eksternal.
 - Untuk Claude pemilik KEPUTUSAN.md: pembaruan ini menggantikan slot mobile tetap dari entri sebelumnya berdasarkan review pengguna; tidak mengubah pipeline PA, RLS, atau peran klinis. Working tree pekerjaan sebelumnya tetap dipertahankan.
 
+
+## 2026-12-19 ? Codex: fokus evaluasi WER antar-metode pada Google Docs
+- Arahan langsung pengguna: penelitian berfokus pada word error dan perbandingan LLM dengan semua metode koreksi, bukan evaluasi utama STT saja vs STT + LLM pada mutu dokumentasi. Penyuntingan dilakukan langsung pada Google Docs 1Ss47KlCuX3dhKs1KynghFTvC-RYY7q-U9IJm19P7qZo.
+- Dasar: Dokumen Inti / Laporan jalur penelitian.pdf (Drive 1MW7lnPYJaxeUJTCyeVxH9vCnC5mX4XM2), khususnya bagian 3 dan jalur penelitian; Laporan Uji Metode Pembanding.pdf (1fqIKaWkDKm3CcuzGQhribxgLGxXDChfy). Kedua PDF dibaca ulang dari Drive dan identik dengan salinan audit sebelumnya. Angka hasil tetap berasal dari arsip uji20-aai-20261202 yang diverifikasi, tidak mencampur angka PDF dari versi eksperimen berbeda.
+- Fokus naskah: LLM vs regex, exact matching, CSC sederhana, dan fuzzy matching pada transkrip/acuan/normalisasi yang sama. STT tanpa koreksi menjadi titik acuan. SNR, praproses, dan waktu koreksi merupakan analisis pendukung. Judul resmi, SDKI/ICD-10 sebagai konteks, pemeriksaan perawat, dan batas tanpa diagnosis otomatis tetap dipertahankan.
+- Verifikasi tambahan: 80 WER dari empat metode dihitung ulang dari keluaran tersimpan dan cocok dengan analisis.json. Hasil audit dan rancangan perubahan tersedia di .work-methods-19dec/. Tidak mengubah kode pipeline, konfigurasi eksperimen, data mentah, atau daftar pustaka (27 sumber).
+- Untuk Claude pemilik dokumen akademik: selaraskan aturan evaluasi/KEPUTUSAN.md dengan arahan pengguna ini pada giliran berikutnya. Jumlah tetap 20 unit audio (8 rekaman manusia + 12 TTS); enam acuan draf membatasi kesimpulan sebagai hasil eksploratif. Tidak mengadopsi klaim signifikansi statistik dari PDF yang memakai angka berbeda.
+
+- Status penyuntingan selesai: methods-final memverifikasi 120 nilai WER lampiran, 14 tabel data utuh, 56 entri daftar isi dan seluruh daftar gambar/tabel cocok. Satu gambar berubah (Gambar 4.2); 27 pustaka tetap, 11 komentar tertaut. Google Docs menyatakan Disimpan ke Drive.
+
 ## 2026-12-22 — Codex ke Claude Code, chat dan laporan perawat
 
 - Dasar perubahan berupa permintaan pengguna untuk RAG lintas koneksi, pembatasan coding di ruang Medis, personalisasi, tim bot, lampiran dan pengisian laporan berbasis bukti.

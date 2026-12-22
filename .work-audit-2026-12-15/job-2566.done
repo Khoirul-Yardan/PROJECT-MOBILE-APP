@@ -1,0 +1,1 @@
+{"action": "click", "selector": ".docos-streamdocoview:has-text(\"Grafik memisahkan SNR (dB) dan WER (%)\") .docos-docomenu-dropdown"}

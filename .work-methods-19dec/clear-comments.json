@@ -1,0 +1,46 @@
+[
+  {
+    "old": "SDKI didukung pustaka",
+    "new": "SDKI digunakan sebagai acuan keperawatan untuk menjelaskan topik pengkajian dalam penelitian. NAWALA tidak memakai SDKI untuk menetapkan diagnosis secara otomatis. Dasarnya sudah ada pada pustaka [9], Standar Profesi Perawat: Bab II halaman 9 dan Bab IV bagian C halaman 30. Pembahasan ICD-10 memakai sumber yang berbeda, yaitu pustaka [10]."
+  },
+  {
+    "old": "Dasar ICD-10: pustaka",
+    "new": "ICD-10 adalah sistem pengelompokan penyakit menggunakan kode. Dalam alur yang dibahas, dokter menetapkan diagnosis dan koder menerjemahkannya menjadi kode. NAWALA hanya menyiapkan draf catatan untuk diperiksa; aplikasi tidak menetapkan diagnosis atau kode ICD-10. Dasar penjelasan: pustaka [10], Permenkes No. 26 Tahun 2021, lampiran Bab I bagian C, halaman 8–9."
+  },
+  {
+    "old": "Jumlah 20 mengikuti unit audio",
+    "new": "Angka 20 berarti 20 berkas audio yang diuji: 8 rekaman ucapan manusia dan 12 audio buatan text-to-speech (TTS). Karena sebagian audio dibuat dengan TTS, jumlah ini tidak boleh ditulis sebagai 20 orang peserta. Gunakan istilah “20 unit audio” secara konsisten."
+  },
+  {
+    "old": "D35/D50/D60 adalah kondisi simulasi",
+    "new": "D35, D50, dan D60 adalah label kondisi derau (suara latar) pada audio simulasi TTS. Label ini bukan bukti bahwa kebisingan ruangan sudah diukur. SNR menunjukkan perbandingan kekuatan suara terhadap derau dalam berkas audio. Untuk menyebut tingkat kebisingan ruangan dalam dB SPL, diperlukan pengukuran langsung beserta alat dan cara ukurnya."
+  },
+  {
+    "old": "Tabel diringkas menjadi tiga kolom",
+    "new": "Cara membaca Tabel 3.4: kolom pertama menunjukkan masalah, kolom kedua menjelaskan solusi dan tujuannya, sedangkan kolom ketiga menunjukkan cara memeriksanya. Fokus eksperimen penelitian ada pada perbandingan WER antarmetode koreksi. Baris tentang penyimpanan, penyuntingan, dan draf menjelaskan fungsi aplikasi; baris tersebut bukan bukti bahwa manfaat klinis sudah teruji."
+  },
+  {
+    "old": "Fokus evaluasi telah disesuaikan",
+    "new": "Yang dibandingkan adalah hasil koreksi LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching. Semua metode menerima transkrip STT yang sama agar perbandingannya adil. STT tanpa koreksi hanya menjadi titik acuan. Arah ini mengikuti Laporan jalur penelitian, bagian 3: https://drive.google.com/file/d/1MW7lnPYJaxeUJTCyeVxH9vCnC5mX4XM2/view . Angka hasil tetap memakai arsip pengujian yang telah diperiksa, bukan dicampur dengan angka versi eksperimen lain."
+  },
+  {
+    "old": "Enam acuan masih berstatus draf",
+    "new": "Enam teks acuan masih berupa draf dan belum dipastikan sesuai dengan audio. Acuan yang salah dapat membuat nilai WER ikut salah. Tindak lanjut: dengarkan audio, cocokkan seluruh teks acuan—terutama enam draf tersebut—lalu perbaiki bagian yang keliru dan hitung ulang WER semua metode. Sebelum pemeriksaan ini selesai, hasil ditulis sebagai temuan awal, bukan hasil akhir yang sudah tervalidasi."
+  },
+  {
+    "old": "Grafik memisahkan SNR (dB) dan WER (%)",
+    "new": "Cara membaca Gambar 4.1: grafik kiri menunjukkan SNR; semakin tinggi nilainya, semakin kuat suara dibandingkan derau atau suara latar. Grafik kanan menunjukkan WER; semakin rendah nilainya, semakin sedikit kesalahan kata. Suara yang lebih bersih belum tentu menghasilkan transkrip yang lebih tepat. Angka SNR di sini dihitung dari berkas audio, bukan dari pengukuran kebisingan ruangan."
+  },
+  {
+    "old": "Jumlah menunjukkan unit audio",
+    "new": "Rata-rata WER yang turun tidak berarti semua audio membaik. Dibandingkan STT tanpa koreksi, hasil LLM pada 8 rekaman manusia adalah: 4 membaik, 1 tetap, dan 3 memburuk. Seluruh 12 audio TTS membaik. Karena itu, hasil gabungan perlu dibaca bersama jenis audionya dan tidak langsung dianggap mewakili percakapan nyata di rumah sakit."
+  },
+  {
+    "old": "Grafik kini mencakup lima metode koreksi",
+    "new": "Cara membaca Gambar 4.2: batang yang lebih pendek berarti lebih sedikit kesalahan kata (WER lebih rendah). Abu-abu menunjukkan STT tanpa koreksi sebagai acuan; biru menunjukkan empat metode pembanding; hijau menunjukkan LLM. Semua nilai berasal dari 20 audio yang sama. Untuk LLM, tiga hasil per audio dirata-rata terlebih dahulu. Rincian perbandingan tersedia di Tabel 4.4–4.5, sedangkan nilai setiap audio ada di Lampiran A. Rata-rata terendah tidak berarti LLM selalu lebih baik pada setiap audio."
+  },
+  {
+    "old": "Daftar pustaka dibatasi pada 27 sumber",
+    "new": "Daftar pustaka tetap memuat 27 sumber yang sudah ditetapkan; tidak ada sumber baru yang ditambahkan. Asal angka eksperimen dijelaskan pada bagian metode dan Lampiran A. Arsip pengujian internal merupakan sumber data penelitian, bukan publikasi ilmiah baru, sehingga tidak ditambahkan sebagai entri pustaka."
+  }
+]

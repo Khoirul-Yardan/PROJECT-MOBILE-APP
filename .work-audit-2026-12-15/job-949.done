@@ -1,0 +1,1 @@
+{"action": "click", "selector": "[role=menuitem]:visible:has-text(\"Hapus tabel\")"}
