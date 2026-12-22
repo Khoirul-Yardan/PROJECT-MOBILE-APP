@@ -17,7 +17,7 @@ SESSION = {'id': 's1', 'pasien_nama': 'Pasien Uji', 'dokter_nama': 'dr. Contoh',
            'status': 'siap_dikirim', 'created_at': '2026-11-29T03:00:00Z'}
 LINES = [('perawat', 'Keluhannya apa?', 0), ('pasien', 'Batuk tiga minggu.', 1500)]
 DOC = {'session_id': 's1', 'perbandingan': {},
-       'dokumentasi_terstruktur': {'ringkasan': 'Batuk tiga minggu <b>', 'pk_keluhan_utama': 'Batuk',
+       'dokumentasi_terstruktur': {'ringkasan': 'Selamat sore. Apa keluhannya? Batuk. Sudah berapa lama? Tiga minggu. <b>', 'pk_keluhan_utama': 'Batuk',
                                    'pk_data_subjektif': '- Batuk'},
        'alur_percakapan': [{'speaker': s, 'text': t, 'offset': str(o)} for s, t, o in LINES]}
 ROWS = [{'session_id': 's1', 'speaker': s, 'text_segment': t, 'timestamp_offset_ms': o, 'created_at': c}
@@ -54,6 +54,9 @@ def main():
             browser = p.chromium.launch(channel='chrome')
             context = browser.new_context(permissions=['clipboard-read', 'clipboard-write'])
             page = context.new_page()
+            page.set_default_timeout(6500)
+            page.add_init_script('''window.__fixtureProviders=[{id:'uji',label:'AI simulasi',type:'chat',format:'openai',model:'uji',endpoint:'https://fixture.test/chat'}]''')
+            calls = []
             page.on('pageerror', lambda e: errors.append(str(e)))
 
             def intercept(route):
@@ -62,6 +65,14 @@ def main():
                     route.fulfill(content_type='text/javascript', body=db)
                 elif url.startswith(origin) and url.endswith('/credentials.js'):
                     route.fulfill(content_type='text/javascript', body=CREDENTIALS)
+                elif url == 'https://fixture.test/chat':
+                    calls.append(route.request.post_data_json)
+                    result = {'ringkasan':{'teks':'Pasien melaporkan batuk selama tiga hari.', 'baris':[2,4]},
+                              'pk_keluhan_utama':{'teks':'Batuk', 'baris':[2]},
+                              'pk_pola_nutrisi':{'teks':'Jangan ganti koreksi', 'baris':[2]},
+                              'pk_pola_eliminasi':{'teks':'Tidak bersumber', 'baris':[1]},
+                              'tekanan_darah':{'teks':'122/70', 'baris':[2]}}
+                    return route.fulfill(json={'choices':[{'message':{'content':json.dumps(result)}}]})
                 elif url.startswith(origin):
                     route.continue_()
                 else:
@@ -78,6 +89,8 @@ def main():
                 assert page.get_by_text('2 baris transkrip yang tersimpan ganda').count() == 1
                 assert paper.get_by_text('Pasien: Batuk tiga minggu.', exact=True).count() == 1
                 assert paper.locator('.dok-table').count() == 6
+                assert 'Selamat sore' not in paper.inner_text()
+                assert 'Keluhan · Batuk' in paper.inner_text()
                 assert '[Baris 2] Batuk tiga minggu.' in paper.inner_text()
                 assert paper.locator('b').count() == 0, 'isi harus di-escape'
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
@@ -138,11 +151,39 @@ def main():
             assert gap.count()==0
             page.locator('[data-manual="tekanan_darah"]').fill('Nilai simulasi')
             page.locator('[data-table="evaluasi"] tbody tr td').nth(3).fill('Data contoh')
+            page.locator('[data-manual="nama_pasien"]').first.fill('Nama koreksi')
+            assert page.locator('[data-manual="nama_pasien"]').last.inner_text()=='Nama koreksi'
+            page.locator('[data-draft-key="lokasi_dan_berat"]').fill('Lokasi diperiksa')
+            page.locator('[data-draft-key="hasil_anamnesis"]').fill('Catatan simulasi')
+            table = page.locator('[data-table="evaluasi"]')
+            add = page.locator('.add-report-row').last
+            add.click()
+            table.get_by_role('button',name='Hapus baris 2').click()
+            assert table.locator('tbody tr').count()==1
+            add.click()
+            table.locator('tbody tr').last.locator('td').nth(3).fill('Dihapus')
+            add.click()
+            table.locator('tbody tr').last.locator('td').nth(3).fill('Dipertahankan')
+            page.once('dialog',lambda d:d.dismiss())
+            table.get_by_role('button',name='Hapus baris 2').click()
+            assert table.locator('tbody tr').count()==3
+            page.once('dialog',lambda d:d.accept())
+            table.get_by_role('button',name='Hapus baris 2').click()
+            assert table.locator('tbody tr').count()==2 and 'Dipertahankan' in table.inner_text()
+            page.locator('#draft-ai').click()
+            assert not calls
+            page.get_by_text('Kirim dan susun draf',exact=True).click()
+            page.get_by_text('Terapkan pilihan ke draf',exact=True).click()
+            assert len(calls)==1 and 'Nilai simulasi' not in str(calls) and 'Nama koreksi' not in str(calls)
+            assert 'Tidak bersumber' not in page.locator('.lap-report').inner_text()
+            assert page.locator('[data-draft-key="ringkasan"]').inner_text()=='Pasien melaporkan batuk selama tiga hari.'
             page.locator('#save-review').click()
             page.get_by_text('Isian laporan tersimpan.',exact=True).wait_for()
             saved = page.evaluate('window.saved')
             review = saved['dokumentasi_terstruktur']['pk_tinjauan_web']
             assert review['tekanan_darah']=='Nilai simulasi' and review['evaluasi'][0][3]=='Data contoh'
+            assert len(review['evaluasi'])==2 and review['evaluasi'][1][3]=='Dipertahankan'
+            assert review['corrections']['lokasi_dan_berat']=='Lokasi diperiksa'
             assert 'perbandingan' not in saved and 'alur_percakapan' not in saved
             page.get_by_role('button',name='Kembali',exact=True).first.click()
             page.locator('.bpjs-open').filter(has_text='Simulasi Terpandu').click()

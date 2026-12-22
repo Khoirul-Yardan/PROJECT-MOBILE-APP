@@ -1,4 +1,5 @@
 import { h, toast } from './ui.js';
+import { editableKeys, looksLikeDialogue, prepareSummary } from './report-draft.js';
 import { takeDocument } from './chat-document.js';
 import { fileText } from './chat-files.js';
 import { currentUser, fetchNurseBpjsSessions, fetchBpjsDocument, fetchBpjsTranscript } from './db.js';
@@ -7,7 +8,17 @@ import { dedupeTranscript, formatDate, humanize, speakerLabel } from './dokumen-
 export async function nurseText(session, reviewed) {
   const [doc, rows] = await Promise.all([fetchBpjsDocument(session.id), fetchBpjsTranscript(session.id)]);
   const transcript = dedupeTranscript(rows, doc?.alur_percakapan).rows;
-  const fields = Object.entries(reviewed || doc?.dokumentasi_terstruktur || {})
+  const current = {...(reviewed || doc?.dokumentasi_terstruktur)};
+  if (!reviewed) {
+    const saved = current.pk_tinjauan_web;
+    if (!doc?.perbandingan?.disunting_perawat && looksLikeDialogue(current.ringkasan,transcript.map(t=>({text:t.text_segment})))) {
+      prepareSummary(current, transcript.map(t=>({speaker:t.speaker,text:t.text_segment})));
+    }
+    for (const changes of [saved?.proposed,saved?.corrections]) {
+      for (const [key,value] of Object.entries(changes || {})) if (editableKeys.has(key)) current[key]=value;
+    }
+  }
+  const fields = Object.entries(current)
     .filter(([key,value]) => typeof value === 'string' && value.trim()
       && !/(nama|alamat|no_rm|registrasi|tanggal_lahir|nik|telepon|email|identitas)/i.test(key))
     .map(([k,v]) => humanize(k.replace(/^pk_/,'')) + ': ' + v);

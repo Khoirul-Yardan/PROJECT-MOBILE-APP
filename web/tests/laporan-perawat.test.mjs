@@ -49,3 +49,11 @@ assert.ok(!JSON.stringify(guided).includes('Salah dengar'));
 const skipped = guidedDraft({obat_rutin:'Tidak ada'},[],[{pertanyaan:'Obat rutin?',via:'dilewati',final:''}]);
 assert.equal(skipped.data.pk_terapi_obat_digunakan,undefined);
 assert.equal(skipped.guided.missing.length,7);
+
+import { prepareSummary } from '../public/report-draft.js';
+const source = {ringkasan:'Selamat pagi. Apa keluhannya? Nyeri. Sejak kapan? Sejak sore.',keluhan_utama:'Nyeri',durasi_gejala:'Sejak sore'};
+assert.equal(prepareSummary(source,[]),true);
+assert.ok(!source.ringkasan.includes('?') && source.ringkasan.includes('Nyeri'));
+const other = {ringkasan:'Pasien tidak merasa mual.'};
+assert.equal(prepareSummary(other,[]),false);
+assert.equal(other.ringkasan,'Pasien tidak merasa mual.');
