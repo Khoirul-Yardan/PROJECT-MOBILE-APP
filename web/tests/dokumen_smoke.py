@@ -72,6 +72,10 @@ def main():
                 report = page.locator('.lap-report')
                 assert report.is_visible() and not page.locator('.dok-paper').is_visible()
                 assert report.locator('.lap-sheet').count() == 9
+                field = report.locator('[data-draft-key="pk_keluhan_utama"]')
+                field.fill('Batuk diperiksa')
+                assert field.inner_text() == 'Batuk diperiksa'
+                assert report.locator('.lap-line').last.inner_text() == 'Pasien: Batuk tiga minggu.'
                 assert page.locator('[data-export="docx"]').is_hidden()
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
                 page.screenshot(path=str(OUT / f'laporan-{width}.png'), full_page=True)

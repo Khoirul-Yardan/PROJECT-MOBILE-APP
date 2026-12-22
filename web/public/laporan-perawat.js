@@ -49,7 +49,7 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
   // Tanpa format pengkajian, kolom percakapan dibiarkan kosong, bukan diisi tebakan.
   const filled = hasReportData(structured);
   const v = (k) => (filled ? String(structured[k] ?? '').trim() || NOT_EXTRACTED : '');
-  const talk = (label, key) => ({ label, value: v(key), talk: true });
+  const talk = (label, key) => ({ label, value: v(key), talk: true, key });
   const blank = (label, value = '') => ({ label, value });
   const head = (text) => ({ type: 'head', text });
   const fields = (items) => ({ type: 'fields', items });
@@ -58,15 +58,17 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
     headers,
     rows: [...rows, ...Array.from({ length: Math.max(0, minRows - rows.length) }, () => headers.map(() => ''))],
   });
-  const identity = [['Nama', pasienNama], ['Umur', ''], ['Ruangan', ''], ['No. Registrasi', '']].map(([l, x]) => blank(l, x));
+  const info = key => typeof structured[key] === 'string' ? structured[key] : '';
+  const biodata = ['jenis_kelamin','tanggal_lahir','umur','agama','suku_bangsa','alamat'];
+  const identity = [['Nama', pasienNama], ['Umur', info('umur')], ['Ruangan', info('ruangan')], ['No. Registrasi', info('no_registrasi')]].map(([l, x]) => blank(l, x));
   const sheet = (title, blocks, header = null) => ({ title, header, blocks });
 
   const sheets = [
     sheet('FORMAT ASUHAN KEPERAWATAN', [
-      fields([blank('No. RM'), blank('MRS'), blank('Ruang'), blank('Tgl. Pengkajian'), blank('Diagnosa Medis')]),
+      fields([blank('No. RM',info('no_rm')), blank('MRS',info('mrs')), blank('Ruang',info('ruangan')), blank('Tgl. Pengkajian',info('tanggal_pengkajian')), blank('Diagnosa Medis')]),
       head('1). Identitas'),
       head('a. Biodata Pasien'),
-      fields([blank('Nama', pasienNama), ...['Jenis Kelamin', 'Tanggal Lahir', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat'].map((l) => blank(l))]),
+      fields([blank('Nama', pasienNama), ...['Jenis Kelamin', 'Tanggal Lahir', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat'].map((l,i) => blank(l,info(biodata[i])))]),
       head('b. Penanggung Jawab'),
       fields(['Nama', 'Jenis Kelamin', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat', 'Hubungan dengan pasien'].map((l) => blank(l))),
       head('2). Riwayat Kesehatan'),
@@ -112,6 +114,9 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
       table(['No', 'No. Dx', 'Tgl/Jam', 'Evaluasi (S, O, A, P)', 'Nama + Paraf'], [], 8),
     ], identity),
   ];
+  sheets[1].blocks[1].keys = ['pk_pola_kebersihan_diri','pk_pola_aktivitas','pk_pola_nutrisi',
+    'pk_pola_eliminasi','pk_pola_istirahat_tidur','pk_kebiasaan_merokok_alkohol'];
+  sheets[3].blocks[0].keys = ['pk_data_subjektif'];
   const appendix = [];
   if (filled) appendix.push(head('Belum tergali dalam wawancara'), fields([talk('Topik', 'pk_belum_tergali')]));
   if (transcript.length) {
@@ -127,7 +132,7 @@ const multi = (s) => escape(s).replace(/\n/g, '<br>');
 
 export function reportHtml(sheets) {
   const field = (f) => `<div class="lap-field"><span class="lap-label">${escape(f.label)}</span><span class="lap-colon">:</span>
-    <span class="lap-value${f.talk && f.value ? ' lap-talk' : ''}">${multi(f.value)}</span></div>`;
+    <span ${f.key ? `data-draft-key="${f.key}"` : ''} class="lap-value${f.talk && f.value ? ' lap-talk' : ''}">${multi(f.value)}</span></div>`;
   const block = (b) => {
     if (b.type === 'head') return `<h4 class="lap-head">${escape(b.text)}</h4>`;
     if (b.type === 'fields') return b.items.map(field).join('');
@@ -136,7 +141,7 @@ export function reportHtml(sheets) {
     const talkCol = b.headers.indexOf('Dari percakapan') >= 0 ? b.headers.indexOf('Dari percakapan') : b.headers.indexOf('Data');
     return `<div class="lap-table-wrap" tabindex="0"><table class="lap-table lap-table--${b.headers.length}">
       <thead><tr>${b.headers.map((x) => `<th>${escape(x)}</th>`).join('')}</tr></thead>
-      <tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => `<td${i === talkCol && c ? ' class="lap-talk"' : ''}>${multi(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tbody>${b.rows.map((r,row) => `<tr>${r.map((c, i) => `<td${i === talkCol && b.keys?.[row] ? ` data-draft-key="${b.keys[row]}"` : ''}${i === talkCol && c ? ' class="lap-talk"' : ''}>${multi(c)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
   };
   return sheets.map((s, i) => `<section class="lap-sheet" aria-label="Lembar ${i + 1}">
