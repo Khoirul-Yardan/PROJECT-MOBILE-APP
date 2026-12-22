@@ -593,3 +593,9 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Pertanyaan tim dan lampiran menggunakan satu putaran setelah pratinjau dan konfirmasi penerima. Berkas diproses di browser. Teks yang disetujui dapat disimpan penyedia eksternal. Data tidak menjadi dokumen RAG dan tidak dimasukkan ke chat_messages. Tidak ada perubahan RLS, skema atau kontrak bridge.
 - Pratinjau laporan web menambah isian dari data terstruktur dan kutipan bernomor, mempertahankan transkrip, dan memungkinkan koreksi lokal sebelum salin/cetak. Tidak ada penetapan diagnosis, penambahan terapi, atau perubahan pipeline STT/LLM maupun metrik PA.
 - Tindak lanjut pemilik Flutter. Periksa pemilih berkas WebView Android untuk PDF teks, DOCX, TXT, CSV, TSV dan Markdown. Cocokkan identitas dan nomor baris pada PDF native di bpjs_laporan_pdf.dart dengan laporan web. Uji berkas fiktif di perangkat, pastikan batal tidak mengirim, dan periksa PDF setelah koreksi. Tidak ada perubahan native dari Codex.
+
+## 2026-12-22 — Wajah bot dan grup chat (Codex)
+
+- Mohon Claude Code catat di KEPUTUSAN.md sesuai permintaan pengguna. Lima potret dari gambar pengguna membedakan bot di chat. Pemilik dapat mengganti wajah bot pribadi di perangkat. Relay membaca [wajah:1] hingga [wajah:5] dari akhir nama kunci pertama bot bersama dan mengirim indeks wajah ke SPA.
+- Pemilih admin ada di /wajah-bot.html. Untuk pilihan langsung di formulir admin, mohon integrasikan pemilih yang menghasilkan penanda nama yang sama di admin/.
+- Grup bernama berisi 2–3 bot memudahkan penggunaan ulang tim. Nama dan ID anggota disimpan lokal per akun dan ruang kerja, percakapan tim sementara. Tombol × membatalkan lampiran sebelum kirim termasuk saat pemuatan. Tata letak chat responsif. Tidak mengubah pipeline STT, RLS atau peran verifikasi dalam PA.
