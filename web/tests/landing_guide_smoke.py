@@ -50,12 +50,15 @@ def main():
         page.wait_for_function('!document.getElementById("guide-play").disabled')
         assert not any('.mp3' in url for url in requests)
         assert page.locator('#guide-panel').count()==0
+        assert page.locator('.brand-pair img').count() == 2
         for target in POINTS:
             page.locator(f'[data-guide-target="{target}"]').click()
             page.wait_for_function('(id)=>document.getElementById("guide").dataset.section===id',arg=target)
             page.wait_for_function('(id)=>window.__guideAudio.src.includes(id+"-") && !window.__guideAudio.paused && window.__guideAudio.currentTime>.05',arg=target)
             page.wait_for_timeout(900)
             assert page.locator('#guide').evaluate('(e)=>e.parentElement.dataset.guideDock')==target, (target,page.locator('#guide').get_attribute('data-section'),page.evaluate('scrollY'))
+            image = page.locator('#guide .guide-sprite').evaluate('(e)=>getComputedStyle(e).backgroundImage')
+            assert ('medis-frames' in image) == (target != 'fitur-ai'), (target, image)
             assert not no_overlap(page), (target,no_overlap(page))
         assert page.evaluate('window.__audioInstances.length')==1
         assert not any('generativelanguage.googleapis.com' in url for url in requests)
@@ -119,6 +122,11 @@ def main():
                 page.wait_for_function('(id)=>document.getElementById("guide").dataset.section===id',arg=target)
                 page.wait_for_timeout(850)
                 dock=page.locator(f'[data-guide-dock="{target}"]')
+                if target == 'mode':
+                    for space in ['medis', 'umum']:
+                        page.locator('#tab-' + space).evaluate('(e)=>e.click()')
+                        image = page.locator('#guide .guide-sprite').evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                        assert ('medis-frames' in image) == (space == 'medis')
                 assert dock.evaluate('(e)=>e.parentElement.matches(".mode-layout,.download-box")'), 'guide belongs inside its section layout'
                 d=dock.bounding_box()
                 c=page.locator(container).bounding_box()

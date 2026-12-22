@@ -144,3 +144,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     observer.observe(element);
   });
 }
+
+document.querySelectorAll('[data-space]').forEach(link => {
+  link.addEventListener('click', () => document.getElementById('tab-' + link.dataset.space).click());
+});
