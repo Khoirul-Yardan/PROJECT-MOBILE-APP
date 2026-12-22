@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../theme.dart';
+import '../services/report_references.dart';
 import '../widgets/hub_ui.dart';
 import '../services/audio_level_meter.dart';
 import '../services/bpjs_document.dart';
@@ -76,6 +77,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   // Isi yang terakhir tersimpan di database, untuk mengenali suntingan perawat.
   Map<String, dynamic> _savedDraft = {};
   bool _documentSaved = false;
+  ReportReferences? _references;
+  Timer? _autosave;
   bool _savingEdits = false;
   BpjsAiCredential? _credential;
   String? _errorMessage;
@@ -143,6 +146,10 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
 
   @override
   void dispose() {
+    if (_autosave?.isActive == true) {
+      _autosave?.cancel();
+      unawaited(_saveEdits(leaving: true));
+    }
     _elapsedTimer?.cancel();
     _meterTimer?.cancel();
     _recorder.dispose();
@@ -626,20 +633,16 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
         .map((s) => '${s['speaker']}: ${s['text']}')
         .join('\n');
     final llmWatch = Stopwatch()..start();
-    final draftFuture = BpjsAiService.generateWithFallback(
-      credentials,
-      transcriptText,
-    );
-    final pengkajianFuture = credential != null
-        ? BpjsAiService.generatePengkajian(
-            credential: credential,
-            transcriptText: transcriptText,
-          )
-        : Future<Map<String, String>?>.value(null);
-    final (generated, pengkajianRaw) = await (
-      draftFuture,
-      pengkajianFuture,
+    final refs = _references = await ReportReferences.load(transcriptText);
+    final (generated, assessment) = await (
+      BpjsAiService.generateWithFallback(
+        credentials,
+        transcriptText,
+        references: refs,
+      ),
+      BpjsAiService.assessmentWithFallback(credentials, transcriptText, refs),
     ).wait;
+    final pengkajianRaw = assessment?.$2;
     Map<String, dynamic> draft;
     if (generated != null) {
       credential = generated.$1;
@@ -670,6 +673,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       ...?_metrics,
       'pengkajian_versi': PengkajianFormat.version,
       'pengkajian_berhasil': pengkajian != null,
+      if (generated != null || assessment != null) ...refs.audit,
+      'pengkajian_provider': assessment?.$1.label,
     };
     for (final c in _draftControllers.values) {
       c.dispose();
@@ -683,13 +688,13 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
         ),
       );
 
-    _credential = credential;
+    _credential = generated?.$1 ?? assessment?.$1;
     _savedDraft = {for (final e in draft.entries) e.key: '${e.value}'};
     final documentError = await BpjsSessionRepo.saveDocumentation(
       sessionId: sessionId,
       structured: draft,
       alurPercakapan: _segments,
-      providerId: credential?.id,
+      providerId: _credential?.id,
       perbandingan: _metrics,
     );
     _documentSaved = documentError == null;
@@ -781,7 +786,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   }
 
   /// Menyimpan suntingan perawat sebagai versi baru; draf AI asli tetap ada.
-  Future<void> _saveEdits() async {
+  Future<void> _saveEdits({bool leaving = false}) async {
+    _autosave?.cancel();
     if (_savingEdits) return;
     final id = _sessionId;
     if (id == null) return;
@@ -791,7 +797,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
         if ('${e.value}' != '${_savedDraft[e.key] ?? ''}') e.key,
     ];
     if (changed.isEmpty && _documentSaved) return;
-    if (mounted) setState(() => _savingEdits = true);
+    if (mounted && !leaving) setState(() => _savingEdits = true);
     final metrics = <String, dynamic>{
       ...?_metrics,
       if (changed.isNotEmpty) 'disunting_perawat': true,
@@ -800,11 +806,11 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     final error = await BpjsSessionRepo.saveDocumentation(
       sessionId: id,
       structured: edited,
-      alurPercakapan: _segments,
+      alurPercakapan: List.of(_segments),
       providerId: _credential?.id,
       perbandingan: metrics,
     );
-    if (!mounted) return;
+    if (!mounted || leaving || id != _sessionId) return;
     setState(() => _savingEdits = false);
     if (error != null) {
       setState(() => _errorMessage = 'Suntingan belum tersimpan ($error).');
@@ -826,21 +832,24 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
         .map((s) => '${s['speaker']}: ${s['text']}')
         .join('\n');
     var credential = _credential;
+    final credentials = await BpjsAiService.availableCredentials();
+    final refs = _references ??= await ReportReferences.load(transcriptText);
     Map<String, dynamic>? five;
     if (_draftControllers.containsKey('catatan') || credential == null) {
       final generated = await BpjsAiService.generateWithFallback(
-        await BpjsAiService.availableCredentials(),
+        credentials,
         transcriptText,
+        references: refs,
       );
       credential = generated?.$1;
       five = generated?.$2;
     }
-    final format = credential == null
-        ? null
-        : await BpjsAiService.generatePengkajian(
-            credential: credential,
-            transcriptText: transcriptText,
-          );
+    final assessment = await BpjsAiService.assessmentWithFallback(
+      credentials,
+      transcriptText,
+      refs,
+    );
+    final format = assessment?.$2;
     if (!mounted) return;
     setState(() {
       _aiBusy = false;
@@ -861,7 +870,10 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       _metrics = {
         ...?_metrics,
         'pengkajian_versi': PengkajianFormat.version,
-        'pengkajian_berhasil': format != null,
+        if (five != null || format != null) ...refs.audit,
+        if (format != null) 'pengkajian_provider': assessment?.$1.label,
+        'pengkajian_berhasil':
+            format != null || _metrics?['pengkajian_berhasil'] == true,
       };
       for (final e in {...?five, ...?format}.entries) {
         final old = _draftControllers[e.key];
@@ -974,6 +986,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   }
 
   void _reset() {
+    if (_autosave?.isActive == true) unawaited(_saveEdits(leaving: true));
     _discardPendingAudio();
     _resetState();
   }
@@ -1003,6 +1016,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     _swappedAfterDraft = false;
     _savedDraft = {};
     _documentSaved = false;
+    _savingEdits = false;
+    _references = null;
     _credential = null;
   });
 
@@ -1478,6 +1493,10 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   ];
 
   List<Widget> _aiView() => [
+    if (_metrics?['rag_sources'] != null)
+      Text(
+        "RAG Perawat · Ringkasan ${_providerLabel ?? 'belum tersedia'} · Pengkajian ${_metrics?['pengkajian_provider'] ?? 'belum tersedia'}. Periksa SDKI dan ICD-10 secara terpisah.",
+      ),
     OutlinedButton.icon(
       onPressed: _savingEdits || _aiBusy ? null : _saveEdits,
       icon: const Icon(Icons.save_outlined),
@@ -1488,7 +1507,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     const Text(
       'Draf AI, belum terverifikasi. Cocokkan dengan tab Transkrip dan ketuk kolom untuk mengedit. '
       '“Tidak disebutkan” bukan berarti “tidak ada”. “Belum tersusun” berarti hasil belum tersedia. '
-      'Suntingan disimpan saat disalin atau diekspor.',
+      'Suntingan disimpan otomatis setelah Anda berhenti mengetik.',
       style: TextStyle(fontSize: 12, color: AppColors.textMuted),
     ),
     if (_draftControllers.containsKey('catatan') ||
@@ -1532,6 +1551,14 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                     const SizedBox(height: 4),
                     TextField(
                       controller: e.value,
+                      enabled: !_savingEdits && !_aiBusy,
+                      onChanged: (_) {
+                        _autosave?.cancel();
+                        _autosave = Timer(
+                          const Duration(milliseconds: 1200),
+                          _saveEdits,
+                        );
+                      },
                       maxLines: null,
                       style: const TextStyle(fontSize: 13),
                       decoration: const InputDecoration(

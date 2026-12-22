@@ -8,6 +8,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../theme.dart';
+import '../services/report_references.dart';
+import '../services/bpjs_format.dart';
 import '../widgets/hub_ui.dart';
 import '../services/supabase_service.dart';
 import '../services/bpjs_service.dart';
@@ -61,10 +63,95 @@ const _questions = <_Question>[
   _Question('alergi', 'Apakah Anda punya alergi terhadap obat atau makanan?'),
   _Question('obat_rutin', 'Obat apa yang sedang rutin Anda minum?'),
   _Question(
+    'pk_riwayat_penyakit_keluarga',
+    'Bagaimana riwayat penyakit keluarga dan kondisi lingkungan tempat tinggal atau kerja Anda?',
+  ),
+  _Question(
+    'pk_pola_nutrisi',
+    'Bagaimana pola makan dan minum Anda sebelum dan selama keluhan ini?',
+  ),
+  _Question(
+    'pk_pola_eliminasi',
+    'Bagaimana buang air kecil dan besar Anda sebelum dan selama keluhan ini?',
+  ),
+  _Question(
+    'pk_pola_aktivitas',
+    'Bagaimana aktivitas sehari-hari Anda sebelum dan selama keluhan ini?',
+  ),
+  _Question(
+    'pk_pola_istirahat_tidur',
+    'Bagaimana pola tidur Anda sebelum dan selama keluhan ini?',
+  ),
+  _Question(
+    'pk_pola_kebersihan_diri',
+    'Bagaimana Anda menjaga kebersihan diri sebelum dan selama keluhan ini?',
+  ),
+  _Question(
+    'pk_kebiasaan_merokok_alkohol',
+    'Bagaimana kebiasaan merokok atau konsumsi alkohol Anda?',
+  ),
+  _Question(
     'keluhan_lain',
     'Apakah ada keluhan lain yang ingin Anda sampaikan?',
   ),
 ];
+
+/// Jawaban akhir mengisi pengkajian tanpa bergantung pada kuota penyedia.
+Map<String, dynamic> guidedReport(
+  Map<String, String> answers,
+  Map<String, dynamic>? generated,
+) {
+  String label(String key) =>
+      _fieldLabels[key] ?? PengkajianFormat.labels[key] ?? key;
+  String join(Iterable<String> keys) => [
+    for (final key in keys)
+      if (answers[key]?.trim().isNotEmpty == true)
+        '${label(key)}: ${answers[key]}',
+  ].join('\n');
+  final missing = [
+    for (final e in answers.entries)
+      if (e.value.trim().isEmpty ||
+          RegExp(
+            r'^(tidak tahu|lupa|tidak ingat|belum tahu)[.!]?$',
+            caseSensitive: false,
+          ).hasMatch(e.value.trim()))
+        label(e.key),
+  ];
+  final history = join(['riwayat_penyakit', 'alergi']);
+  final current = join(['durasi_gejala', 'lokasi_dan_berat', 'keluhan_lain']);
+  final summary = join(['keluhan_utama', 'durasi_gejala', 'keluhan_lain']);
+  return {
+    'ringkasan': summary.isEmpty
+        ? 'Keluhan utama perlu dikonfirmasi.'
+        : summary,
+    'riwayat_kesehatan': join([
+      'riwayat_penyakit',
+      'alergi',
+      'obat_rutin',
+      'pk_riwayat_penyakit_keluarga',
+    ]),
+    'hasil_anamnesis': join([
+      'keluhan_utama',
+      'durasi_gejala',
+      'lokasi_dan_berat',
+      'keluhan_lain',
+    ]),
+    for (final k in ['ringkasan', 'riwayat_kesehatan', 'hasil_anamnesis'])
+      if (generated?[k] is String &&
+          (generated![k] as String).trim().isNotEmpty &&
+          generated[k] != PengkajianFormat.notMentioned)
+        k: generated[k],
+    ...answers,
+    'pk_keluhan_utama': answers['keluhan_utama'] ?? '',
+    'pk_riwayat_penyakit_sekarang': current,
+    'pk_riwayat_penyakit_dahulu': history,
+    'pk_terapi_obat_digunakan': answers['obat_rutin'] ?? '',
+    'pk_data_subjektif': join(answers.keys),
+    'pk_belum_tergali': missing.isEmpty
+        ? 'Periksa semua jawaban terhadap sumber.'
+        : 'Perlu konfirmasi: ${missing.join(', ')}',
+  };
+}
 
 /// Guided anamnesis: the app asks (TTS), the patient answers by voice (STT),
 /// the nurse can correct each answer, then the connected LLM turns the Q&A
@@ -115,6 +202,7 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
   bool _saving = false;
   bool _docSaved = false;
   bool _transcriptFailed = false;
+  Timer? _autosave;
   String _draftNote = '';
   String? _sessionId;
 
@@ -138,6 +226,10 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
 
   @override
   void dispose() {
+    if (_autosave?.isActive == true) {
+      _autosave?.cancel();
+      unawaited(_persist(leaving: true));
+    }
     _elapsedTimer?.cancel();
     _recorder.dispose();
     _tts.stop();
@@ -374,65 +466,71 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       segments,
     );
 
+    final refs = await ReportReferences.load(transcriptText);
     final result = await BpjsAiService.generateWithFallback(
       await BpjsAiService.availableCredentials(),
       transcriptText,
+      references: refs,
     );
     if (!mounted) return;
     final credential = result?.$1;
     final generated = result?.$2;
-    if (generated != null) {
-      _draft = generated;
-      _draftNote = '';
-    } else {
-      // No AI or it failed: fall back to the answers themselves, field by
-      // field, so the nurse still gets a usable form instead of nothing.
-      _draft = {
-        for (var i = 0; i < _questions.length; i++)
-          if (_answers[i].isNotEmpty) _questions[i].field: _answers[i],
-      };
-      _draftNote = credential == null
-          ? 'Belum ada provider AI terhubung (Pengaturan → API & Agent) — ini jawaban mentah per pertanyaan.'
-          : 'AI tidak merespons — ini jawaban mentah per pertanyaan.';
-    }
-
-    _metrics = _buildMetrics(credential?.label, generated != null);
+    _draft = guidedReport({
+      for (var i = 0; i < _questions.length; i++)
+        _questions[i].field: _answers[i],
+    }, generated);
+    _draftNote = generated == null
+        ? 'AI tidak tersedia. Draf disusun dari jawaban akhir pasien.'
+        : 'RAG Perawat · ${credential?.label}. Panduan struktur saja. Periksa SDKI dan ICD-10 secara terpisah.';
+    _metrics = {
+      ..._buildMetrics(credential?.label, generated != null),
+      if (generated != null) ...refs.audit,
+    };
     _providerId = generated != null ? credential?.id : null;
     _transcriptFailed = transcriptErr != null;
     _saveError = transcriptErr;
     await _persist();
-    await SupabaseService.logActivity(
-      category: 'Bots',
-      title: 'Anamnesis Terpandu — draf siap ditinjau',
-      subtitle: 'Tersimpan di Dokumentasi BPJS',
-      badge: 'Success',
-    );
+    if (_saveError == null) {
+      await SupabaseService.logActivity(
+        category: 'Bots',
+        title: 'Anamnesis Terpandu — draf siap ditinjau',
+        subtitle: 'Tersimpan di Dokumentasi BPJS',
+        badge: 'Success',
+      );
+    }
     if (!mounted) return;
     setState(() => _stage = _Stage.review);
   }
 
-  Future<void> _persist() async {
+  Future<void> _persist({bool leaving = false}) async {
+    _autosave?.cancel();
     if (_saving) return;
     final sessionId = _sessionId;
     if (sessionId == null) return;
-    if (mounted) setState(() => _saving = true);
+    if (mounted && !leaving) setState(() => _saving = true);
+    final draft = Map<String, dynamic>.of(_draft);
+    final segments = List.of(_segments);
+    final provider = _providerId;
+    final metrics = _metrics;
+    final needsDoc = !_docSaved;
     final errors = <String>[];
     if (_transcriptFailed) {
-      final e = await BpjsSessionRepo.replaceTranscript(sessionId, _segments);
+      final e = await BpjsSessionRepo.replaceTranscript(sessionId, segments);
       if (e == null) {
-        _transcriptFailed = false;
+        if (sessionId == _sessionId) _transcriptFailed = false;
       } else {
         errors.add(e);
       }
     }
-    if (!_docSaved) {
+    if (needsDoc) {
       final e = await BpjsSessionRepo.saveDocumentation(
         sessionId: sessionId,
-        structured: _draft,
-        alurPercakapan: _segments,
-        providerId: _providerId,
-        perbandingan: _metrics,
+        structured: draft,
+        alurPercakapan: segments,
+        providerId: provider,
+        perbandingan: metrics,
       );
+      if (sessionId != _sessionId) return;
       if (e == null) {
         _docSaved = true;
       } else {
@@ -443,6 +541,7 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       final e = await BpjsSessionRepo.markStatus(sessionId, 'siap_dikirim');
       if (e != null) errors.add(e);
     }
+    if (leaving || sessionId != _sessionId) return;
     _saveError = errors.isEmpty ? null : errors.join('\n');
     if (mounted) setState(() => _saving = false);
   }
@@ -463,6 +562,7 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       final changed = _viaVoice[i] && fin.isNotEmpty && fin != _rawStt[i];
       if (changed) corrected++;
       audit.add({
+        'field': _questions[i].field,
         'pertanyaan': _questions[i].text,
         'via': fin.isEmpty ? 'dilewati' : (_viaVoice[i] ? 'suara' : 'ketik'),
         'stt_mentah': _rawStt[i],
@@ -522,12 +622,14 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
   }
 
   void _reset() {
+    if (_autosave?.isActive == true) unawaited(_persist(leaving: true));
     _patientCtrl.clear();
     _doctorCtrl.clear();
     _answerCtrl.clear();
     setState(() {
       _index = 0;
       _draft = {};
+      _saving = false;
       _sessionId = null;
       _saveError = null;
       _docSaved = false;
@@ -644,7 +746,7 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
     ),
   ];
 
-  static const _questionsCount = 7;
+  static const _questionsCount = 14;
 
   List<Widget> _questionBody() {
     final q = _questions[_index];
@@ -889,16 +991,16 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
         ),
       ),
     const SizedBox(height: 14),
-    for (final e in _draft.entries.where(
-      (e) => '${e.value}'.trim().isNotEmpty,
-    )) ...[
+    for (final e in _draft.entries) ...[
       HubCard(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _fieldLabels[e.key] ?? e.key.replaceAll('_', ' ').toUpperCase(),
+              _fieldLabels[e.key] ??
+                  PengkajianFormat.labels[e.key] ??
+                  e.key.replaceAll('_', ' ').toUpperCase(),
               style: const TextStyle(
                 fontSize: 11,
                 letterSpacing: 1,
@@ -916,9 +1018,18 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
                 helperText: 'Periksa terhadap sumber jawaban di bawah.',
               ),
               onChanged: (value) => setState(() {
+                _autosave?.cancel();
+                _autosave = Timer(const Duration(milliseconds: 1200), _persist);
                 _draft[e.key] = value;
                 _docSaved = false;
-                _metrics = {..._metrics, 'disunting_perawat': true};
+                _metrics = {
+                  ..._metrics,
+                  'disunting_perawat': true,
+                  'kolom_disunting': {
+                    ...?_metrics['kolom_disunting'] as List<String>?,
+                    e.key,
+                  }.toList(),
+                };
               }),
             ),
           ],
