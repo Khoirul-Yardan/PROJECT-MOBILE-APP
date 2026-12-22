@@ -15,6 +15,7 @@ import { generateGemini, listGeminiModels, normalizeGeminiModel } from './gemini
 import { Native } from './bridge.js';
 import { providerSkills } from './skills.js';
 import { mastraConnectionEntry } from './mastra-connection.js';
+import { catalog, chatModel } from './model-catalog.js';
 import { textForModel } from './chat-content.js';
 
 export const saveProvider = saveCredential;
@@ -108,10 +109,21 @@ export async function sendChat(entry, history, { onModelChange, onSlotChange, to
 
 export async function availableModels(entry) {
   if (entry.format === 'mastra') return (await mastraRequest(entry, 'capabilities')).models || [];
-  if (entry.format !== 'gemini' && entry.format !== 'openai') return [];
+  if (entry.shared) return [];
+  const claude = catalog(entry) === 'Claude';
+  if (!claude && entry.format !== 'gemini' && entry.format !== 'openai') return [];
   const key = await getCredentialKey(entry.id);
   if (!key) throw new Error('Kunci API belum tersedia. Hubungkan ulang provider ini.');
-  if (entry.format === 'gemini') return listGeminiModels(entry, key);
+  if (entry.format === 'gemini') return (await listGeminiModels(entry, key)).filter(m=>chatModel(entry,m));
+  if (claude) {
+    const res = await fetch('https://api.anthropic.com/v1/models?limit=100', {
+      headers: { 'x-api-key':key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
+      redirect:'error', signal:AbortSignal.timeout(12000),
+    });
+    if (!res.ok) throw httpError(res.status,'Daftar Claude belum tersedia.');
+    const body = await res.json();
+    return (body.data || []).filter(m=>chatModel(entry,m)).map(m=>({id:m.id,label:m.display_name || m.id}));
+  }
   return listOpenAiModels(entry, key);
 }
 
@@ -125,6 +137,7 @@ async function listOpenAiModels(entry, apiKey) {
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw httpError(res.status, `${entry.label} error: ${body.error?.message ?? res.statusText}`);
   return (body.data || [])
+    .filter(m=>chatModel(entry,m))
     .map((m) => ({ id: m.id, label: m.name || m.id }))
     .sort((a, b) => a.id.localeCompare(b.id));
 }
@@ -221,6 +234,9 @@ export async function setProviderModel(entry, value) {
   const model = entry.format === 'gemini' ? normalizeGeminiModel(value) : String(value || '').trim();
   const valid = entry.format === 'gemini' ? /^[a-zA-Z0-9._-]+$/ : /^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$/;
   if (!model || model.length > 200 || !valid.test(model)) throw new Error('Masukkan ID model yang valid.');
+  if (model !== 'auto' && catalog(entry) !== 'custom' && !chatModel(entry,{id:model})) {
+    throw new Error('Pilih model chat yang sesuai dengan koneksi '+entry.label+'.');
+  }
   await updateCredentialModel(entry.id, model);
   entry.model = model;
   delete entry._resolvedModel;
