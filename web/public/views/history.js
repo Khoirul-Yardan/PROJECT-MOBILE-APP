@@ -21,11 +21,11 @@ export default async function render(root) {
   el.appendChild(listEl);
   root.appendChild(el);
 
-  const providers = await listRegisteredProviders();
-  const typeById = new Map(providers.map((p) => [p.id, p.type]));
+  const providerRequest = listRegisteredProviders().catch(() => []);
 
   async function renderList() {
-    const conversations = await listConversations();
+    const [providers,conversations] = await Promise.all([providerRequest,listConversations()]);
+    const typeById = new Map(providers.map(p => [p.id,p.type]));
     listEl.innerHTML = '';
     if (conversations.length === 0) {
       listEl.appendChild(emptyState('Belum ada riwayat.', 'Obrolanmu dengan AI atau agent akan muncul di sini.'));
@@ -60,5 +60,6 @@ export default async function render(root) {
     });
   }
 
-  await renderList();
+  listEl.textContent = 'Memuat riwayat…';
+  renderList().catch(() => { listEl.textContent = 'Riwayat belum dapat dimuat.'; });
 }

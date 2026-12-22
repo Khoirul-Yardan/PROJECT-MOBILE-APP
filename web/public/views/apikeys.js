@@ -2,12 +2,12 @@ import { h, header, icon, toast, pageIntro, emptyState, escapeHtml } from '../ui
 import { listRegisteredProviders, removeProvider } from '../ai.js';
 import { listCredentialSlots, removeCredentialSlot } from '../credentials.js';
 import { botFace, faceEditor } from '../bot-face.js';
-import { currentUser, logActivity } from '../db.js';
+import { logActivity } from '../db.js';
 import { navigate } from '../router.js';
 import { openModelPicker, modelLabel } from '../model-picker.js';
 
-export default async function render(root) {
-  const uid = (await currentUser())?.id;
+export default async function render(root, user) {
+  const uid = user.id;
   const el = h(`<div class="page apikeys-page"></div>`);
   el.appendChild(header('Provider & Agent', { back: true }));
   el.appendChild(pageIntro('Tim AI pilihanmu.', 'Hubungkan provider dan agent, lalu gunakan langsung di Chat.', { label: 'KONEKSI AI' }));
@@ -34,7 +34,8 @@ export default async function render(root) {
   root.appendChild(el);
 
   async function renderList() {
-    const [providers, slots] = await Promise.all([listRegisteredProviders(), listCredentialSlots()]);
+    const request = listCredentialSlots();
+    const [providers, slots] = await Promise.all([listRegisteredProviders(request), request]);
     listEl.innerHTML = '';
     if (providers.length === 0) {
       listEl.appendChild(
@@ -55,7 +56,7 @@ export default async function render(root) {
             <span class="pill">${p.shared ? 'Bawaan' : 'Pribadi'}</span>
           </div>
           <p class="provider-entry-note muted small">${p.shared ? 'Dikelola admin · siap digunakan di Chat' : 'Kunci tersimpan di akun Anda'}</p>
-          ${!p.shared && !['openclaw', 'mastra-agent', 'agentic'].includes(p.format) ? '<button class="provider-model-control" data-model><span class="model-caption">Model</span><span class="current-model"></span><span aria-hidden="true">⌄</span></button>' : ''}
+          ${!p.shared && ['openai','anthropic','gemini','mastra'].includes(p.format) ? '<button class="provider-model-control" data-model><span class="model-caption">Model</span><span class="current-model"></span><span aria-hidden="true">⌄</span></button>' : ''}
           <div class="provider-entry-actions">
             <button class="btn btn-outline" data-chat>Buka Chat <span aria-hidden="true">↗</span></button>
             ${!p.shared ? `<button class="icon-button" aria-label="Hapus semua kunci ${escapeHtml(p.label)}" data-remove>${icon('trash')}</button>` : ''}
@@ -121,7 +122,8 @@ export default async function render(root) {
     });
   }
 
-  await renderList();
+  listEl.textContent = 'Memuat koneksi…';
+  renderList().catch(() => { listEl.textContent = 'Koneksi belum dapat dimuat.'; });
 
   el.appendChild(
     h(`

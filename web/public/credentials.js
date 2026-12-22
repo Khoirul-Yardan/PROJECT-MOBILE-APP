@@ -76,8 +76,8 @@ export async function listCredentialSlots() {
  * provider_id collapse into a single entry (`slotCount` says how many),
  * using the first slot's metadata since every slot of the same provider
  * shares endpoint/format/model. */
-export async function listCredentials() {
-  const slots = await listCredentialSlots();
+export async function listCredentials(slotRequest = listCredentialSlots()) {
+  const [slots,shared] = await Promise.all([slotRequest,listShared()]);
   const grouped = new Map();
   for (const s of slots) {
     const existing = grouped.get(s.id);
@@ -85,7 +85,7 @@ export async function listCredentials() {
     else grouped.set(s.id, { id: s.id, label: s.label, type: s.type, format: s.format, endpoint: s.endpoint, model: s.model, slotCount: 1 });
   }
   // Milik sendiri lebih dulu, lalu AI bawaan admin.
-  return [...grouped.values(), ...(await listShared())];
+  return [...grouped.values(), ...shared];
 }
 
 export async function hasCredential(providerId) {

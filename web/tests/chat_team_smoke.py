@@ -50,7 +50,7 @@ def main():
                     else:
                         text = 'print("test")' if 'uji keluaran' in calls[-1][-1]['content'] else 'Draf fiktif'
                         if calls[-1][-1]['content'].startswith('halo'):
-                            text = 'Halo — ada yang bisa saya bantu?\n\n## Catatan\n- Durasi 2—3 hari.\n' + 'Baris uji.\n'*18
+                            text = 'Halo — ada yang bisa saya bantu?\n\n## Catatan\n1. Transkrip atau kasus pasien — saya susun.\n2. Terjemahan — Indonesia ke Inggris.\n- Durasi 2—3 hari.\n' + 'Baris uji.\n'*18
                         route.fulfill(json={'choices':[{'message':{'content':text}}]})
                 elif url.startswith(origin+'/'):
                     route.continue_()
@@ -179,7 +179,9 @@ def main():
                 else:
                     assert 'Hai!' in calls[-1][-1]['content']
                     expect(answer).to_contain_text('Halo, ada')
-                    expect(answer).to_contain_text('2—3 hari')
+                    expect(answer).to_contain_text('2–3 hari')
+                    expect(answer).to_contain_text('Terjemahan: Indonesia ke Inggris.')
+                    expect(answer).not_to_contain_text('—')
                     expect(answer.locator('.reply-heading')).to_have_text('Catatan')
                     expect(answer.locator('.rag-refs')).to_have_count(0)
                     assert answer.bounding_box()['y'] >= page.locator('#messages').bounding_box()['y'] - 1

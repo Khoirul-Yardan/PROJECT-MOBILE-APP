@@ -22,8 +22,8 @@ export const signInWithEmail = (email, password) =>
   sb.auth.signInWithPassword({ email, password });
 export const signOut = () => sb.auth.signOut();
 
-export async function myProfile() {
-  const user = await currentUser();
+export async function myProfile(account) {
+  const user = account || await currentUser();
   if (!user) return null;
   const { data } = await sb.from('profiles').select().eq('id', user.id).maybeSingle();
   return data;

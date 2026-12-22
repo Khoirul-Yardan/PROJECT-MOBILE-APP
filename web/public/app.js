@@ -6,7 +6,7 @@ import { mountMobileViewport } from './mobile.js';
 import { finishOAuthReturn } from './oauth.js';
 import { toast } from './ui.js';
 import { initRemoteConfig } from './remote-config.js';
-import { refreshWorkspaceMode } from './workspace-mode.js';
+import { getWorkspaceMode, cachedWorkspaceMode } from './workspace-mode.js';
 
 import login from './views/login.js';
 import welcome from './views/welcome.js';
@@ -29,6 +29,25 @@ import papanKomunikasi, { patientView } from './views/papan-komunikasi.js';
 
 const PUBLIC_ROUTES = new Set(['/login']);
 
+// Hanya untuk navigasi. Halaman klinis dan pengiriman chat tetap memeriksa server.
+let verified = null;
+let verifying = null;
+async function navigationUser(session, clinical) {
+  const local = session.user;
+  if (!clinical && verified && verified.until > Date.now() && verified.user.id === local.id
+      && verified.mode === local.app_metadata?.workspace_mode && verified.workspace === cachedWorkspaceMode()) return verified.user;
+  if (verifying?.id !== local.id) {
+    const task = { id:local.id };
+    verifying = task;
+    task.promise = sb.auth.getUser().then(({data,error}) => {
+      if (error || !data.user || data.user.id !== local.id || verifying !== task) throw new Error('Sesi berubah.');
+      verified = { workspace:data.user.app_metadata?.workspace_mode === 'medis' ? 'medis' : 'umum', user:data.user, mode:data.user.app_metadata?.workspace_mode, until:Date.now()+20000 };
+      return data.user;
+    }).finally(() => { if (verifying === task) verifying = null; });
+  }
+  return verifying.promise;
+}
+
 function guard(render) {
   return async (root) => {
     const { data } = await sb.auth.getSession();
@@ -42,10 +61,13 @@ function guard(render) {
       navigate('/home');
       return null;
     }
+    let user;
     if (loggedIn) {
       try {
-        const mode = await refreshWorkspaceMode();
-        if (mode !== 'medis' && ['/bots', '/bpjs', '/papan-komunikasi'].includes(path)) {
+        const clinical = ['/bots', '/bpjs', '/papan-komunikasi'].includes(path);
+        user = await navigationUser(data.session, clinical);
+        const mode = getWorkspaceMode(user);
+        if (mode !== 'medis' && clinical) {
           toast('Ruang kerja medis memerlukan persetujuan admin.');
           navigate('/settings');
           return null;
@@ -55,7 +77,7 @@ function guard(render) {
         return null;
       }
     }
-    return render(root);
+    return [home, settings, apikeys].includes(render) ? render(root, user) : render(root);
   };
 }
 
@@ -110,6 +132,9 @@ finishOAuthReturn().then((r) => {
 let lastUserId; // undefined until the first auth event arrives
 sb.auth.onAuthStateChange((_event, session) => {
   const uid = session?.user?.id ?? null;
+  if (_event === 'USER_UPDATED' || uid !== lastUserId) {
+    verified = verifying = null;
+  }
   if (uid !== lastUserId) {
     lastUserId = uid;
     window.dispatchEvent(new HashChangeEvent('hashchange'));

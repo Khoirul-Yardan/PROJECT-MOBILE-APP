@@ -1,5 +1,5 @@
 import { h, icon, escapeHtml, initial, logoSvg, nawalaCompanion } from '../ui.js';
-import { currentUser, myProfile, fetchNurseBpjsSessions, watchBpjsSessions } from '../db.js';
+import { myProfile, fetchNurseBpjsSessions, watchBpjsSessions } from '../db.js';
 import { listConversations } from '../chat-history.js';
 import { Native } from '../bridge.js';
 import { navigate } from '../router.js';
@@ -17,10 +17,9 @@ function fmtTime(iso) {
   return new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
 
-export default async function render(root) {
-  const [user, profile] = await Promise.all([currentUser(), myProfile()]);
+export default async function render(root, user) {
   const mode = getWorkspaceMode(user);
-  const name = profile?.display_name || user?.email?.split('@')[0] || 'Pengguna';
+  const name = user?.email?.split('@')[0] || 'Pengguna';
   const hour = new Date().getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
 
@@ -61,6 +60,11 @@ export default async function render(root) {
   const recentEl = el.querySelector('#home-recent');
   const tutorialBtn = el.querySelector('#home-tutorial-btn');
   let disposed = false;
+  myProfile(user).then(profile => {
+    if (disposed || !profile?.display_name) return;
+    el.querySelector('.home-greeting h2').textContent = profile.display_name;
+    el.querySelector('.avatar').textContent = initial(profile.display_name);
+  }).catch(() => {});
   let tutorialCtrl = null;
 
   function openTutorial() {
@@ -93,40 +97,41 @@ export default async function render(root) {
     startChat.onclick = () => navigate('/chat');
     actionsEl.appendChild(startChat);
 
-    const convs = await listConversations().catch(() => []);
-    if (disposed) return;
+    listConversations().catch(() => []).then(convs => {
+      if (disposed) return;
 
-    overviewEl.innerHTML = `
-      <button type="button" class="card tappable grow" data-ov="/history" style="text-align:left;padding:14px;">
-        <strong style="display:block;font-size:13px;">Obrolan tersimpan</strong>
-        <span class="muted small" style="display:block;margin-top:2px;">Riwayat diskusi AI Anda</span>
-        <strong style="display:block;font-size:20px;margin-top:8px;">${convs.length} obrolan</strong>
-      </button>
-      <button type="button" class="card tappable grow" data-ov="/chat" style="text-align:left;padding:14px;">
-        <strong style="display:block;font-size:13px;">Asisten AI</strong>
-        <span class="muted small" style="display:block;margin-top:2px;">Siap menjawab pertanyaan</span>
-        <strong style="display:block;font-size:15px;margin-top:10px;">Buka Chat ↗</strong>
-      </button>`;
-    overviewEl.querySelectorAll('[data-ov]').forEach((b) => { b.onclick = () => navigate(b.dataset.ov); });
+      overviewEl.innerHTML = `
+        <button type="button" class="card tappable grow" data-ov="/history" style="text-align:left;padding:14px;">
+          <strong style="display:block;font-size:13px;">Obrolan tersimpan</strong>
+          <span class="muted small" style="display:block;margin-top:2px;">Riwayat diskusi AI Anda</span>
+          <strong style="display:block;font-size:20px;margin-top:8px;">${convs.length} obrolan</strong>
+        </button>
+        <button type="button" class="card tappable grow" data-ov="/chat" style="text-align:left;padding:14px;">
+          <strong style="display:block;font-size:13px;">Asisten AI</strong>
+          <span class="muted small" style="display:block;margin-top:2px;">Siap menjawab pertanyaan</span>
+          <strong style="display:block;font-size:15px;margin-top:10px;">Buka Chat ↗</strong>
+        </button>`;
+      overviewEl.querySelectorAll('[data-ov]').forEach((b) => { b.onclick = () => navigate(b.dataset.ov); });
 
-    recentEl.replaceChildren();
-    if (!convs.length) {
-      recentEl.appendChild(h('<div class="empty-state">Belum ada obrolan. Ketuk "Mulai Chat Baru" untuk memulai.</div>'));
-    } else {
-      for (const c of convs.slice(0, 3)) {
-        const item = h(`
-          <button type="button" class="card tappable row" style="width:100%;text-align:left;margin-top:8px;">
-            <span class="feature-icon tone-blue">${icon('chat')}</span>
-            <div class="grow">
-              <strong style="display:block;">${escapeHtml(c.label)}</strong>
-              <span class="muted small">${escapeHtml((c.lastMessage || '').slice(0, 70))}</span>
-            </div>
-            <span class="muted small">${escapeHtml(fmtTime(c.lastAt))}</span>
-          </button>`);
-        item.onclick = () => navigate(`/chat?provider=${encodeURIComponent(c.id)}&session=${encodeURIComponent(c.sessionId)}`);
-        recentEl.appendChild(item);
+      recentEl.replaceChildren();
+      if (!convs.length) {
+        recentEl.appendChild(h('<div class="empty-state">Belum ada obrolan. Ketuk "Mulai Chat Baru" untuk memulai.</div>'));
+      } else {
+        for (const c of convs.slice(0, 3)) {
+          const item = h(`
+            <button type="button" class="card tappable row" style="width:100%;text-align:left;margin-top:8px;">
+              <span class="feature-icon tone-blue">${icon('chat')}</span>
+              <div class="grow">
+                <strong style="display:block;">${escapeHtml(c.label)}</strong>
+                <span class="muted small">${escapeHtml((c.lastMessage || '').slice(0, 70))}</span>
+              </div>
+              <span class="muted small">${escapeHtml(fmtTime(c.lastAt))}</span>
+            </button>`);
+          item.onclick = () => navigate(`/chat?provider=${encodeURIComponent(c.id)}&session=${encodeURIComponent(c.sessionId)}`);
+          recentEl.appendChild(item);
+        }
       }
-    }
+    });
     maybeAutoStartTutorial();
     return { dispose() { disposed = true; } };
   }
@@ -194,7 +199,7 @@ export default async function render(root) {
     }
   }
 
-  await refreshMedis();
+  refreshMedis();
   const unwatch = watchBpjsSessions(() => refreshMedis());
   maybeAutoStartTutorial();
   return { dispose() { disposed = true; unwatch(); } };
