@@ -36,11 +36,11 @@ def main():
       const chain = __chain();
       if (table==='bpjs_documents') {
         chain.update = payload=>{window.saved=payload;return chain};
-        chain.maybeSingle = async()=>({data:{updated_at:'v2'}});
+        chain.maybeSingle = async()=>window.offlineTest ? {error:true} : {data:{updated_at:'v2'}};
       }
       return chain;
     }''')
-    for name, value in (('fetchNurseBpjsSessions', [SESSION,guided]), ('fetchAllBpjsDocuments', [DOC,guided_doc]),
+    for name, value in (('fetchNurseBpjsSessions', [SESSION,guided]), ('fetchAllBpjsDocuments', [DOC,guided_doc,{'session_id':'guided','dokumentasi_terstruktur':{'pk_tinjauan_web':{'ruangan':'Ruang lama'}}}]),
                         ('fetchAllBpjsTranscripts', ROWS)):
         db, n = re.subn(rf'export const {name} = .*;', lambda _: f'export const {name} = async () => {json.dumps(value)};', db)
         assert n == 1, name
@@ -144,6 +144,7 @@ def main():
             text = page.locator('.lap-report').inner_text()
             assert 'Pertanyaan TTS' in text and 'Tenggorokan 4/10' in text and 'Mentah' not in text
             assert '118/76' not in text
+            assert page.locator('[data-manual="ruangan"]').first.inner_text()=='Ruang lama'
             gap = page.locator('.review-gaps button').filter(has_text='pola nutrisi')
             gap.click()
             assert page.evaluate("document.activeElement.dataset.draftKey") == 'pk_pola_nutrisi'
@@ -177,20 +178,39 @@ def main():
             assert len(calls)==1 and 'Nilai simulasi' not in str(calls) and 'Nama koreksi' not in str(calls)
             assert 'Tidak bersumber' not in page.locator('.lap-report').inner_text()
             assert page.locator('[data-draft-key="ringkasan"]').inner_text()=='Pasien melaporkan batuk selama tiga hari.'
-            page.locator('#save-review').click()
+            assert 'SDKI' in str(calls) and 'ICD-10' in str(calls)
             page.get_by_text('Isian laporan tersimpan.',exact=True).wait_for()
             saved = page.evaluate('window.saved')
             review = saved['dokumentasi_terstruktur']['pk_tinjauan_web']
+            assert review['rag']['sources']
             assert review['tekanan_darah']=='Nilai simulasi' and review['evaluasi'][0][3]=='Data contoh'
             assert len(review['evaluasi'])==2 and review['evaluasi'][1][3]=='Dipertahankan'
             assert review['corrections']['lokasi_dan_berat']=='Lokasi diperiksa'
             assert 'perbandingan' not in saved and 'alur_percakapan' not in saved
+            page.locator('[data-manual="ruangan"]').first.fill('Pindah menu')
             page.get_by_role('button',name='Kembali',exact=True).first.click()
             page.locator('.bpjs-open').filter(has_text='Simulasi Terpandu').click()
             page.get_by_role('tab',name='Pratinjau laporan perawat').click()
             assert page.locator('[data-manual="tekanan_darah"]').inner_text()=='Nilai simulasi'
             assert 'Makan dua kali sehari' in page.locator('.lap-report').inner_text()
             assert gap.count()==0
+            assert page.locator('[data-manual="ruangan"]').first.inner_text()=='Pindah menu'
+            page.wait_for_function("window.saved.dokumentasi_terstruktur.pk_tinjauan_web.ruangan==='Pindah menu'")
+            # Simulasi server setelah memori halaman dan cache lokal hilang.
+            persisted = {**guided_doc, **page.evaluate('window.saved')}
+            db = db.replace(json.dumps(guided_doc),json.dumps(persisted))
+            page.evaluate('localStorage.clear(); sessionStorage.clear()')
+            page.reload()
+            page.locator('.bpjs-open').filter(has_text='Simulasi Terpandu').click()
+            page.get_by_role('tab',name='Pratinjau laporan perawat').click()
+            assert page.locator('[data-manual="ruangan"]').first.inner_text()=='Pindah menu'
+            assert page.locator('[data-manual="tekanan_darah"]').inner_text()=='Nilai simulasi'
+            page.evaluate('window.offlineTest=true')
+            page.locator('[data-manual="ruangan"]').first.fill('Uji koneksi')
+            page.locator('.review-status').filter(has_text='Belum tersimpan').wait_for()
+            page.evaluate("window.offlineTest=false; window.dispatchEvent(new Event('online'))")
+            page.get_by_text('Isian laporan tersimpan.',exact=True).wait_for()
+            assert page.evaluate('window.saved.dokumentasi_terstruktur.pk_tinjauan_web.ruangan')=='Uji koneksi'
             page.set_viewport_size({'width':390,'height':844})
             page.screenshot(path=str(OUT / 'laporan-anamnesis.png'),full_page=True)
             browser.close()

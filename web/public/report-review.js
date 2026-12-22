@@ -74,13 +74,59 @@ export function bindReport(view, review, changed) {
 export async function saveReview(doc, session, review) {
   const {data:{user},error} = await sb.auth.getUser();
   if (error || !user || user.id !== session.perawat_id || user.app_metadata?.workspace_mode !== 'medis'
-      || !doc?.id || doc.session_id!==session.id || !doc.updated_at) throw new Error('Sesi belum dapat diverifikasi.');
-  const structured = {...doc.dokumentasi_terstruktur, pk_tinjauan_web:structuredClone(review)};
+      || !doc || doc.session_id!==session.id || (!doc.isNew && (!doc.id || !doc.updated_at))) throw new Error('Sesi belum dapat diverifikasi.');
+  const structured = {...(doc.originalFields ?? doc.dokumentasi_terstruktur), pk_tinjauan_web:structuredClone(review)};
+  if (doc.isNew) {
+    // Arsip lama kadang hanya memiliki transkrip.
+    const result = await sb.from('bpjs_documents').insert({
+      session_id:session.id,dokumentasi_terstruktur:structured,
+    }).select('id,updated_at').single();
+    if (result.error || !result.data) throw new Error('Draf belum tersimpan.');
+    Object.assign(doc,result.data,{isNew:false,dokumentasi_terstruktur:structured});
+    return;
+  }
   const result = await sb.from('bpjs_documents')
     .update({dokumentasi_terstruktur:structured,updated_at:new Date().toISOString()})
     .eq('id',doc.id).eq('session_id',session.id).eq('updated_at',doc.updated_at)
     .select('updated_at').maybeSingle();
   if (result.error || !result.data) throw new Error('Penyimpanan gagal atau dokumen telah berubah.');
   doc.updated_at = result.data.updated_at;
-  doc.dokumentasi_terstruktur = structured;
+  doc.dokumentasi_terstruktur = {...doc.dokumentasi_terstruktur,...structured};
+}
+
+// Satu antrean per pemilik dan sesi. Hapus dari memori setelah sinkronisasi.
+const pendingReviews = new Map();
+
+export function reviewQueue(doc,session) {
+  const key = JSON.stringify([session.perawat_id,session.id]);
+  if (pendingReviews.has(key)) return pendingReviews.get(key);
+  const queue = {doc, dirty:false, running:null, timer:null, notify:()=>{}};
+  queue.schedule = review => {
+    if (!doc?.id && !doc?.isNew) return;
+    pendingReviews.set(key,queue);
+    queue.review = structuredClone(review);
+    queue.dirty = true;
+    clearTimeout(queue.timer);
+    queue.timer = setTimeout(queue.flush,700);
+  };
+  queue.flush = () => {
+    clearTimeout(queue.timer);
+    if (queue.running || !queue.dirty) return queue.running;
+    queue.running = (async()=>{
+      try {
+        while (queue.dirty) {
+          queue.dirty = false;
+          queue.notify('Menyimpan…',true);
+          await saveReview(doc,session,queue.review);
+        }
+        pendingReviews.delete(key);
+        queue.notify('Isian laporan tersimpan.',true);
+      } catch {
+        queue.dirty = true;
+        queue.notify('Belum tersimpan. Periksa koneksi atau perubahan di perangkat lain. Salin laporan sebelum menutup aplikasi.',false);
+      } finally { queue.running = null; }
+    })();
+    return queue.running;
+  };
+  return queue;
 }
