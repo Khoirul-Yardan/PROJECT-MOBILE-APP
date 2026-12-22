@@ -1,11 +1,10 @@
 // Pratinjau "laporan perawat": lembar formulir mengikuti
 // DaftarPustaka/contoh file perawat-pasien.pdf (Format Asuhan Keperawatan).
 // Kembaran PDF: app/lib/services/bpjs_laporan_pdf.dart; ubah bersama.
-// Hanya isian dari percakapan (pk_*) yang terisi; sisanya garis untuk perawat.
+// Isian wawancara dan data administrasi yang sudah tersedia ditampilkan terpisah.
 // Modul murni (tanpa DOM) supaya bisa diuji dengan Node.
 import { speakerLabel } from './dokumen-format.js';
 
-const NOT_MENTIONED = 'Tidak disebutkan dalam percakapan.';
 const NOT_EXTRACTED = 'Belum tersusun; periksa transkrip asli.';
 
 export const hasReportData = (structured) => Object.keys(structured ?? {}).some((k) => k.startsWith('pk_'));
@@ -14,19 +13,25 @@ export const hasReportData = (structured) => Object.keys(structured ?? {}).some(
 export const SAMPLE_REPORT = {
   pasienNama: 'Tn. Contoh (fiktif)',
   structured: {
+    no_rm:'SIM-001', no_registrasi:'LATIHAN-01', ruangan:'Ruang Simulasi',
+    mrs:'20/12/2026', tanggal_pengkajian:'21/12/2026',
+    jenis_kelamin:'Laki-laki', tanggal_lahir:'12/03/1986', umur:'40 tahun',
+    agama:'Islam', suku_bangsa:'Jawa / Indonesia', alamat:'Desa Contoh, Kecamatan Simulasi',
+    pj_nama:'Ny. Contoh', pj_jenis_kelamin:'Perempuan', pj_umur:'38 tahun',
+    pj_agama:'Islam', pj_suku_bangsa:'Jawa / Indonesia', pj_alamat:'Desa Contoh, Kecamatan Simulasi', pj_hubungan:'Istri',
     pk_keluhan_utama: 'Batuk berdahak sejak tiga minggu.',
     pk_riwayat_penyakit_sekarang: 'Batuk sejak tiga minggu, dahak putih kekuningan, banyak pada pagi hari dan sulit dikeluarkan. Demam kadang-kadang pada malam hari, suhu belum pernah diukur. Sesak disangkal.',
-    pk_riwayat_penyakit_dahulu: NOT_MENTIONED,
+    pk_riwayat_penyakit_dahulu: 'Pasien menyatakan belum pernah dirawat atau menjalani operasi. Tidak mengetahui apakah memiliki alergi obat.',
     pk_riwayat_penyakit_keluarga: 'Keluarga dengan batuk lama: setahu pasien tidak ada. Di tempat kerja banyak debu dan asap rokok.',
-    pk_pola_nutrisi: 'Merasa celana lebih longgar; berat badan belum ditimbang.',
-    pk_pola_eliminasi: NOT_MENTIONED,
-    pk_pola_aktivitas: 'Bekerja di pabrik.',
-    pk_pola_istirahat_tidur: NOT_MENTIONED,
-    pk_pola_kebersihan_diri: NOT_MENTIONED,
-    pk_kebiasaan_merokok_alkohol: 'Merokok sekitar 10 batang per hari.',
+    pk_pola_nutrisi: 'Celana terasa lebih longgar, berat badan belum ditimbang. Sebelum MRS: makan tiga kali sehari. Saat MRS: baru menghabiskan setengah porsi sarapan.',
+    pk_pola_eliminasi: 'Sebelum MRS: BAB sekali sehari, BAK tanpa keluhan. Saat MRS: sudah BAB sekali, BAK tidak nyeri.',
+    pk_pola_aktivitas: 'Sebelum MRS: bekerja di pabrik dan berjalan kaki ke tempat kerja. Saat MRS: berjalan sendiri ke kamar mandi, lebih cepat lelah.',
+    pk_pola_istirahat_tidur: 'Sebelum MRS: tidur sekitar tujuh jam. Saat MRS: tidur empat jam, terbangun karena batuk.',
+    pk_pola_kebersihan_diri: 'Sebelum MRS: mandi sendiri dua kali sehari. Saat MRS: menyeka badan sendiri dan menyikat gigi pagi ini.',
+    pk_kebiasaan_merokok_alkohol: 'Sebelum MRS: merokok sekitar 10 batang per hari, tidak minum alkohol. Saat MRS: belum merokok atau minum alkohol.',
     pk_terapi_obat_digunakan: 'Obat batuk berdahak dan parasetamol dari apotek, diminum tiga hari lalu dihentikan karena tidak ada perubahan.',
     pk_data_subjektif: '- Batuk berdahak tiga minggu\n- Dahak sulit dikeluarkan\n- Demam kadang-kadang pada malam hari\n- Mengatakan tidak sesak',
-    pk_belum_tergali: '- Riwayat penyakit dahulu\n- Alergi\n- Eliminasi\n- Istirahat dan tidur',
+    pk_belum_tergali: 'Konfirmasi riwayat alergi obat. Pasien belum mengetahui status alerginya.',
   },
   transcript: [
     { speaker: 'perawat', text: 'Keluhannya apa, Pak?' },
@@ -41,8 +46,30 @@ export const SAMPLE_REPORT = {
     { speaker: 'pasien', text: 'Celana lebih longgar, belum menimbang. Merokok sekitar sepuluh batang sehari.' },
     { speaker: 'perawat', text: 'Sudah memakai obat apa?' },
     { speaker: 'pasien', text: 'Obat batuk berdahak dan parasetamol dari apotek. Saya minum selama tiga hari, lalu berhenti karena tidak ada perubahan.' },
+    { speaker:'perawat', text:'Pernah dirawat atau operasi? Ada alergi obat?' },
+    { speaker:'pasien', text:'Belum pernah dirawat atau operasi. Kalau alergi obat saya kurang tahu.' },
+    { speaker:'perawat', text:'Bagaimana makan sebelum masuk rumah sakit dan selama dirawat?' },
+    { speaker:'pasien', text:'Di rumah tiga kali sehari. Di sini baru habis setengah porsi sarapan.' },
+    { speaker:'perawat', text:'Bagaimana BAB dan BAK di rumah dan di sini?' },
+    { speaker:'pasien', text:'Biasanya BAB sekali sehari, BAK tidak ada keluhan. Di sini sudah BAB sekali, BAK tidak nyeri.' },
+    { speaker:'perawat', text:'Biasanya berjalan ke tempat kerja? Saat dirawat perlu bantuan berjalan?' },
+    { speaker:'pasien', text:'Saya jalan kaki ke pabrik. Di sini bisa ke kamar mandi sendiri, tapi lebih cepat lelah.' },
+    { speaker:'perawat', text:'Bagaimana tidurnya sebelum dan selama dirawat?' },
+    { speaker:'pasien', text:'Di rumah sekitar tujuh jam. Tadi malam di sini empat jam, terbangun karena batuk.' },
+    { speaker:'perawat', text:'Biasanya mandi sendiri? Bagaimana pagi ini?' },
+    { speaker:'pasien', text:'Biasanya mandi sendiri dua kali sehari. Pagi ini saya menyeka badan sendiri dan menyikat gigi.' },
+    { speaker:'perawat', text:'Apakah minum alkohol? Selama dirawat apakah merokok atau minum alkohol?' },
+    { speaker:'pasien', text:'Saya tidak minum alkohol. Sejak masuk sini belum merokok atau minum alkohol.' },
   ],
 };
+
+export function patternPeriods(text, key, data) {
+  const match = text.match(/\bSebelum MRS:\s*(.+?)\s+Saat MRS:\s*(.+)$/i);
+  return ['sebelum','saat'].map((period,i)=>{
+    const saved = data[key+'_'+period+'_mrs'];
+    return typeof saved === 'string' && saved.trim() ? saved : match?.[i+1] || '';
+  });
+}
 
 /** Daftar lembar: {title, header, blocks}. */
 export function reportSheets({ structured = {}, pasienNama = '', transcript = [] }) {
@@ -58,7 +85,7 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
     headers,
     rows: [...rows, ...Array.from({ length: Math.max(0, minRows - rows.length) }, () => headers.map(() => ''))],
   });
-  const info = key => typeof structured[key] === 'string' ? structured[key] : '';
+  const info = key => ['string','number'].includes(typeof structured[key]) ? String(structured[key]) : '';
   const biodata = ['jenis_kelamin','tanggal_lahir','umur','agama','suku_bangsa','alamat'];
   const identity = [['Nama', pasienNama], ['Umur', info('umur')], ['Ruangan', info('ruangan')], ['No. Registrasi', info('no_registrasi')]].map(([l, x]) => blank(l, x));
   const sheet = (title, blocks, header = null) => ({ title, header, blocks });
@@ -70,7 +97,7 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
       head('a. Biodata Pasien'),
       fields([blank('Nama', pasienNama), ...['Jenis Kelamin', 'Tanggal Lahir', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat'].map((l,i) => blank(l,info(biodata[i])))]),
       head('b. Penanggung Jawab'),
-      fields(['Nama', 'Jenis Kelamin', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat', 'Hubungan dengan pasien'].map((l) => blank(l))),
+      fields(['Nama', 'Jenis Kelamin', 'Umur', 'Agama', 'Suku/Bangsa', 'Alamat', 'Hubungan dengan pasien'].map((l,i) => blank(l,info('pj_'+['nama','jenis_kelamin','umur','agama','suku_bangsa','alamat','hubungan'][i])))),
       head('2). Riwayat Kesehatan'),
       fields([
         talk('a. Keluhan Utama', 'pk_keluhan_utama'),
@@ -88,7 +115,7 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
         ['Eliminasi', 'pk_pola_eliminasi'],
         ['Istirahat - Tidur', 'pk_pola_istirahat_tidur'],
         ['Merokok / Alkohol', 'pk_kebiasaan_merokok_alkohol'],
-      ].map(([name, key], i) => [String(i + 1), name, v(key), '', ''])),
+      ].map(([name, key], i) => [String(i + 1), name, v(key), ...patternPeriods(v(key),key,structured)])),
       head('4). Pemeriksaan Fisik'),
       fields(['a. Keadaan Umum', 'b. Tekanan Darah', 'c. Frekuensi Nadi', 'd. Frekuensi Napas', 'e. Suhu Tubuh', 'f. Kesadaran & GCS'].map((l) => blank(l))),
       head('5). Pemeriksaan Head to Toe'),
@@ -118,6 +145,10 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
     'pk_pola_eliminasi','pk_pola_istirahat_tidur','pk_kebiasaan_merokok_alkohol'];
   sheets[3].blocks[0].keys = ['pk_data_subjektif'];
   const appendix = [];
+  const summary = [['Ringkasan','ringkasan'],['Durasi gejala','durasi_gejala'],
+    ['Riwayat kesehatan','riwayat_kesehatan'],['Hasil anamnesis','hasil_anamnesis']]
+    .filter(([,key])=>info(key).trim()).map(([label,key])=>blank(label,info(key)));
+  if (summary.length) appendix.push(head('Catatan awal yang tersimpan'),fields(summary));
   if (filled) appendix.push(head('Belum tergali dalam wawancara'), fields([talk('Topik', 'pk_belum_tergali')]));
   if (transcript.length) {
     appendix.push(head('Transkrip asli (hasil STT per pembicara)'),

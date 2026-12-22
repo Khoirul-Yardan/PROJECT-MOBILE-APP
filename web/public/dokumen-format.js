@@ -52,18 +52,22 @@ export const speakerLabel = (s) => (s === 'perawat' ? 'Perawat' : s === 'pasien'
 export function pengkajianSections(structured, pasienNama) {
   const v = (k) => String(structured[k] ?? '').trim() || NOT_EXTRACTED;
   const row = (k, label) => ({ label: label ?? PK_LABELS[k], value: v(k), fromConversation: true });
-  const blanks = (names) => names.map((label) => ({ label, value: '' }));
+  const blanks = (names,keys=[]) => names.map((label,i) => {
+    const value = keys[i] && structured[keys[i]];
+    return { label, value:['string','number'].includes(typeof value) ? String(value) : '' };
+  });
   const sec = (heading, rows, note, headers = [], tableRows = []) => ({ heading, rows, note, headers, tableRows });
   const table = (heading, headers, note = NURSE_ONLY) => sec(heading, [], note, headers, [headers.map(() => '')]);
   const planned = 'Ditetapkan perawat. Tidak disusun otomatis oleh AI.';
   return [
-    sec('Data awal', blanks(['No. RM', 'Ruang', 'Tanggal masuk (MRS)', 'Tanggal pengkajian', 'Diagnosa medis']),
+    sec('Data awal', blanks(['No. RM', 'Ruang', 'Tanggal masuk (MRS)', 'Tanggal pengkajian', 'Diagnosa medis'],['no_rm','ruangan','mrs','tanggal_pengkajian']),
       'Diisi perawat; diagnosa medis disalin dari catatan dokter.'),
     sec('1. Identitas', [
       { label: 'a. Biodata pasien - Nama', value: pasienNama || '' },
       ...blanks(['Jenis kelamin', 'Tanggal lahir', 'Umur', 'Agama', 'Suku/bangsa', 'Alamat',
         'b. Penanggung jawab - Nama', 'Jenis kelamin penanggung jawab', 'Umur penanggung jawab',
-        'Agama penanggung jawab', 'Suku/bangsa penanggung jawab', 'Alamat penanggung jawab', 'Hubungan dengan pasien']),
+        'Agama penanggung jawab', 'Suku/bangsa penanggung jawab', 'Alamat penanggung jawab', 'Hubungan dengan pasien'],
+        ['jenis_kelamin','tanggal_lahir','umur','agama','suku_bangsa','alamat','pj_nama','pj_jenis_kelamin','pj_umur','pj_agama','pj_suku_bangsa','pj_alamat','pj_hubungan']),
     ], `Tidak berasal dari percakapan; ${NURSE_ONLY}`),
     sec('2. Riwayat kesehatan', [
       row('pk_keluhan_utama', 'a. Keluhan utama'),
@@ -203,6 +207,7 @@ export function dedupeTranscript(rows, alur) {
   const key = (offset, text) => `${Number(offset) || 0}|${text}`;
   const expected = new Map();
   (Array.isArray(alur) ? alur : []).forEach((a) => {
+    if (!a) return;
     const k = key(a.offset, a.text);
     expected.set(k, (expected.get(k) || 0) + 1);
   });
@@ -217,5 +222,21 @@ export function dedupeTranscript(rows, alur) {
     taken.set(k, n + 1);
   }
   const clean = rows.filter((r) => keep.has(r));
+  // Daftar lintas sesi dapat terpotong. Lengkapi hanya dari arsip sesi ini,
+  // jika semua baris yang dibaca cocok dengan arsip. Utamakan koreksi pembicara.
+  if (Array.isArray(alur) && alur.length > clean.length &&
+      alur.every(a=>typeof a?.text === 'string' && a.text.trim() && typeof a.speaker === 'string')) {
+    const buckets = new Map();
+    for (const row of clean) {
+      const k = key(row.timestamp_offset_ms,row.text_segment);
+      if (!buckets.has(k)) buckets.set(k,[]);
+      buckets.get(k).push(row);
+    }
+    if ([...buckets].every(([k,items])=>expected.has(k) && items.length <= expected.get(k))) {
+      const restored = alur.map(a=>buckets.get(key(a.offset,a.text))?.shift() ??
+        {speaker:a.speaker, text_segment:a.text, timestamp_offset_ms:Number(a.offset)||0});
+      return { rows:restored, removed:rows.length-clean.length, recovered:restored.length-clean.length };
+    }
+  }
   return { rows: clean, removed: rows.length - clean.length };
 }

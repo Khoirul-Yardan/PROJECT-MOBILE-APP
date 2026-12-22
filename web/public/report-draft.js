@@ -1,39 +1,109 @@
 // Isian tambahan hanya untuk pratinjau web. Kutipan dipertahankan utuh
 // beserta urutan barisnya, tanpa mengubah sumber atau hasil evaluasi.
 const topics = {
-  pk_keluhan_utama: /keluhan utama|keluhan saya|keluhannya apa|apa keluhannya|yang paling mengganggu/i,
-  pk_riwayat_penyakit_sekarang: /sejak|mulai terasa|hari yang lalu|minggu yang lalu/i,
-  pk_riwayat_penyakit_dahulu: /pernah dirawat|riwayat penyakit|dulu pernah|pernah operasi/i,
-  pk_riwayat_penyakit_keluarga: /\b(ayah|ibu saya|saudara saya|keluarga saya|orang tua saya)\b/i,
-  pk_pola_nutrisi: /\b(makan|minum air|nafsu makan|berat badan|porsi)\b/i,
-  pk_pola_eliminasi: /\b(bab|bak|buang air|kencing|sembelit|diare)\b/i,
-  pk_pola_aktivitas: /\b(berjalan|jalan kaki|beraktivitas|bekerja|olahraga|aktivitas)\b/i,
-  pk_pola_istirahat_tidur: /tidur|terbangun|istirahat/i,
-  pk_pola_kebersihan_diri: /\b(mandi|sikat gigi|gosok gigi|keramas)\b/i,
-  pk_kebiasaan_merokok_alkohol: /rokok|merokok|alkohol|minuman keras/i,
-  pk_terapi_obat_digunakan: /minum obat|obat yang saya|obat dari|mengonsumsi obat|pakai obat/i,
+  pk_keluhan_utama: /keluhan(?: utama| saya|nya)?|yang paling mengganggu|apa yang (?:dirasakan|dirasa)|sakit apa|kenapa (?:datang|ke sini)/i,
+  pk_riwayat_penyakit_sekarang: /\b(?:sejak|mulai terasa|sudah berapa lama|kapan mulai|makin parah|bertambah berat|mereda|gejala lain|skala nyeri|menjalar|hilang timbul|(?:\d+|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|beberapa|seminggu|sebulan|sehari)\s*(?:jam|hari|minggu|bulan)|seminggu|sebulan|sehari)\b/i,
+  pk_riwayat_penyakit_dahulu: /pernah (?:sakit|dirawat|operasi|dioperasi|rawat inap)|riwayat penyakit(?! keluarga)|penyakit (?:sebelumnya|dahulu|lama)|dulu pernah|alergi|penyakit penyerta/i,
+  pk_riwayat_penyakit_keluarga: /\b(?:ayah|ibu saya|saudara saya|keluarga|orang tua saya|paparan|asap rokok|lingkungan kerja)\b/i,
+  pk_pola_nutrisi: /\b(?:makan|minum air|nafsu makan|berat badan|porsi|selera makan|asupan|nutrisi|minum berapa gelas)\b/i,
+  pk_pola_eliminasi: /\b(?:bab|bak|buang air|kencing|sembelit|diare|berkemih|pipis|mencret|susah buang|eliminasi)\b/i,
+  pk_pola_aktivitas: /\b(?:berjalan|jalan kaki|beraktivitas|bekerja|olahraga|aktivitas|aktifitas|naik tangga|kegiatan sehari|berkegiatan)\b/i,
+  pk_pola_istirahat_tidur: /tidur|terbangun|istirahat|begadang|insomnia/i,
+  pk_pola_kebersihan_diri: /\b(?:mandi|sikat gigi|gosok gigi|keramas|kebersihan diri|menggosok gigi|membersihkan diri)\b/i,
+  pk_kebiasaan_merokok_alkohol: /\b(?:merokok|perokok|alkohol|minuman keras|batang rokok|vape|kebiasaan rokok)\b/i,
+  pk_terapi_obat_digunakan: /(?:minum|pakai|makan|mengonsumsi|konsumsi|diberi|memakai|membeli|menggunakan) (?:\w+ )?obat|obat (?:apa|yang|dari|rutin|batuk|warung)|sudah (?:minum|mencoba) (?:ramuan|jamu)|diobati/i,
 };
-const available = v => typeof v === 'string' && v.trim() && !/^(?:-$|tidak disebutkan|belum tersusun|belum tergali|tidak tersedia)/i.test(v.trim());
-export function enrichDraft(source, lines) {
-  const data = {...source};
-  const answers = lines.map((t,i)=>({...t,n:i+1})).filter(t=>t.speaker==='pasien' && t.text?.trim());
-  const quote = rows => rows.map(t=>'[Baris '+t.n+'] '+t.text).join('\n');
-  for (const [key,re] of Object.entries(topics)) {
-    if (available(data[key])) continue;
-    const direct = source[key.slice(3)];
-    const matching = answers.flatMap(t => {
-      if (re.test(t.text)) return [t];
-      // Jawaban pendek seperti "dua kali" harus tetap terlihat bersama pertanyaannya.
-      const previous = lines[t.n-2];
-      if (previous?.speaker !== 'perawat' || !re.test(previous.text) || !previous.text.includes('?')) return [];
-      if (Object.values(topics).filter(pattern => pattern.test(previous.text)).length !== 1) return [];
-      return [{ ...t, text:'Perawat: '+previous.text+' / Pasien: '+t.text, n:(t.n-1)+'-'+t.n }];
-    });
-    if (available(direct)) data[key] = direct;
-    else if (matching.length) data[key] = quote(matching);
+const available = v => typeof v === 'string' && !!v.trim() && !/^(?:[-–—.]+$|null$|n\/a$|tidak disebut|tidak tersedia|tidak ada data|belum (?:tersusun|tergali|ditanyakan|ada jawaban|ada data)|jawaban belum jelas)/i.test(v.trim());
+const uncertain = /^(?:tidak tahu|kurang tahu|tidak ingat|lupa|kurang jelas|nggak tahu|belum tahu)[.! ]*$/i;
+const quote = rows => rows.map(t=>'[Baris '+t.n+'] '+t.text).join('\n');
+function matches(text) {
+  const found = Object.keys(topics).filter(k=>topics[k].test(text));
+  // "Makan obat" bukan bukti pola nutrisi. Pertanyaan keluarga bukan riwayat pribadi.
+  return found.filter(k=>{
+    if (k==='pk_pola_nutrisi') return topics[k].test(text.replace(/makan obat/gi,''));
+    if (k==='pk_riwayat_penyakit_dahulu') return !/\b(?:keluarga|ayah|ibu saya)\b/i.test(text);
+    return true;
+  });
+}
+
+// Catatan lama kadang hanya memiliki ringkasan berlabel tanpa kunci pk_*.
+function labeledHistory(source) {
+  const fields = {};
+  const paragraphs = [source.ringkasan,source.hasil_anamnesis,source.riwayat_kesehatan];
+  for (const text of paragraphs.filter(available)) {
+    for (const line of text.split('\n')) {
+      const match = line.match(/^\s*(?:[-*•]|\d+[.)])?\s*([^:]{2,60}):\s*(.+)$/);
+      if (!match || !available(match[2])) continue;
+      const label = match[1].trim().toLowerCase().replace(/[\s/]+/g,'_');
+      const key = Object.keys(topics).find(k=>k.slice(3)===label || aliases[k]?.includes(label));
+      if (key && !fields[key]) fields[key] = '[Catatan sesi] '+match[2].trim();
+    }
   }
-  if (!available(data.pk_data_subjektif) && answers.length) data.pk_data_subjektif = quote(answers);
-  const missing = Object.keys(topics).filter(k=>!available(data[k])).map(k=>k.slice(3).replaceAll('_',' '));
-  if (!available(data.pk_belum_tergali) && missing.length) data.pk_belum_tergali = 'Periksa kembali: '+missing.join(', ');
-  return { data, missing, total:Object.keys(topics).length };
+  return fields;
+}
+const aliases = {
+  pk_riwayat_penyakit_dahulu:['riwayat_penyakit_lalu','riwayat_dahulu'],
+  pk_riwayat_penyakit_keluarga:['riwayat_keluarga'],
+  pk_pola_istirahat_tidur:['pola_tidur','istirahat_tidur'],
+  pk_pola_kebersihan_diri:['personal_hygiene','kebersihan_diri'],
+  pk_terapi_obat_digunakan:['obat_yang_digunakan','riwayat_pengobatan'],
+};
+
+export function enrichDraft(source, lines, {edited=false}={}) {
+  const data = {...source};
+  const legacy = labeledHistory(source);
+  const answers = [];
+  const candidates = {};
+  const unclear = new Set();
+  for (const [i,line] of lines.entries()) {
+    if (line.speaker !== 'pasien' || !line.text?.trim()) continue;
+    const text = line.text.trim();
+    const answer = { n:i+1, text };
+    answers.push(answer);
+    if (text.endsWith('?')) continue;
+    const prev = lines[i-1];
+    const question = prev?.speaker === 'perawat' ? prev.text?.trim() : '';
+    const asked = question ? matches(question) : [];
+    const own = matches(text);
+    // Hindari menempelkan jawaban "iya" pada beberapa pertanyaan sekaligus.
+    const single = asked.length === 1 && (question.match(/\?/g)||[]).length <= 1
+      && /\?|(?:^|\s)(?:apa|berapa|bagaimana|sejak|apakah|pernah|ada|kapan|sudah|gimana|keluhannya|riwayat)\b/i.test(question);
+    if (single) {
+      const key = asked[0];
+      const pair = {n:i+'-'+(i+1),text:'Perawat: '+question+' / Pasien: '+text};
+      (candidates[key] ??= []).push(pair);
+      if (uncertain.test(text)) unclear.add(key);
+    }
+    for (const key of own) {
+      if (single && key === asked[0]) continue;
+      if (key === 'pk_riwayat_penyakit_sekarang' && !own.includes('pk_keluhan_utama')
+          && (own.length > 1 || (single && asked[0] !== 'pk_keluhan_utama'))) continue;
+      (candidates[key] ??= []).push(answer);
+    }
+  }
+  const added = [];
+  const missing = [];
+  for (const key of Object.keys(topics)) {
+    if (!available(data[key]) && !(edited && Object.hasOwn(data,key))) {
+      let value = [key.slice(3), ...(aliases[key] || [])].map(k=>source[k]).find(available);
+      if (!value && candidates[key]) value = quote(candidates[key]);
+      if (!value) value = legacy[key];
+      if (!value && key === 'pk_riwayat_penyakit_sekarang' && available(source.durasi_gejala)) {
+        value = 'Durasi gejala menurut dokumentasi: '+source.durasi_gejala;
+      }
+      if (value) {
+        data[key] = value;
+        added.push(key);
+      }
+    }
+    if (!available(data[key]) || unclear.has(key) || uncertain.test(data[key])) missing.push(key.slice(3).replaceAll('_',' '));
+  }
+  if (!available(data.pk_data_subjektif) && !(edited && Object.hasOwn(data,'pk_data_subjektif'))) {
+    const ds = available(source.data_subjektif) ? source.data_subjektif : quote(answers);
+    if (ds) data.pk_data_subjektif = ds;
+  }
+  if (!(edited && Object.hasOwn(data,'pk_belum_tergali')) && !available(data.pk_belum_tergali) && (added.length || answers.length || Object.keys(data).some(k=>k.startsWith('pk_')))) {
+    data.pk_belum_tergali = missing.length ? 'Periksa kembali: '+missing.join(', ') : 'Semua topik memiliki isian awal. Periksa dengan transkrip.';
+  }
+  return { data, missing, added, total:Object.keys(topics).length };
 }

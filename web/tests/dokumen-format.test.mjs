@@ -28,3 +28,10 @@ assert.equal(clean.rows[0].speaker, 'pasien', 'peran dari simpanan terbaru');
 // Tanpa pembanding tidak ada yang dibuang.
 assert.equal(dedupeTranscript(doubled, undefined).removed, 0);
 console.log('PASS dokumen-format');
+
+const backup = [{speaker:'pasien',offset:0,text:'Keluhannya apa?'},{speaker:'pasien',offset:8,text:'Batuk.'}];
+const recovered = dedupeTranscript([row(0,'Keluhannya apa?','perawat')],backup);
+assert.equal(recovered.recovered,1);
+assert.equal(recovered.rows[0].speaker,'perawat');
+assert.equal(recovered.rows[1].text_segment,'Batuk.');
+assert.equal(dedupeTranscript([row(0,'Koreksi')],backup).rows.length,1);

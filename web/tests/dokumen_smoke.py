@@ -3,6 +3,7 @@
 Run: python web/tests/dokumen_smoke.py
 """
 import json
+import os
 import re
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -32,7 +33,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
-    origin = f'http://127.0.0.1:{server.server_port}'
+    origin = os.environ.get('E2E_ORIGIN',f'http://127.0.0.1:{server.server_port}')
     errors = []
     try:
         with sync_playwright() as p:
@@ -63,6 +64,7 @@ def main():
                 assert page.get_by_text('2 baris transkrip yang tersimpan ganda').count() == 1
                 assert paper.get_by_text('Pasien: Batuk tiga minggu.', exact=True).count() == 1
                 assert paper.locator('.dok-table').count() == 6
+                assert '[Baris 2] Batuk tiga minggu.' in paper.inner_text()
                 assert paper.locator('b').count() == 0, 'isi harus di-escape'
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
                 page.screenshot(path=str(OUT / f'dokumen-{width}.png'), full_page=True)
@@ -91,6 +93,8 @@ def main():
             assert page.get_by_text('CONTOH dengan data fiktif.').is_visible()
             assert page.locator('.lap-sheet').count() == 9
             assert page.locator('[data-delete-detail]').count() == 0
+            assert 'SIM-001' in page.locator('.lap-report').inner_text()
+            assert 'Tidak disebutkan dalam percakapan.' not in page.locator('.lap-report').inner_text()
             page.set_viewport_size({'width': 390, 'height': 844})
             page.screenshot(path=str(OUT / 'laporan-contoh.png'), full_page=True)
             page.goto(f'{origin}/#/bpjs')
