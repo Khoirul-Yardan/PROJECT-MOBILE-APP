@@ -609,3 +609,9 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 
 - Mohon Claude Code catat di KEPUTUSAN.md. Pengguna melaporkan Mastra ditandai tidak tersedia. UI menyamakan masukan tersaring, respons kosong dan galat. Kini alasan dibedakan tanpa membocorkan respons mentah, dan penolakan singkat terkait pemrograman tidak otomatis dianggap kode. Sapaan tunggal tanpa lampiran melewati pencarian RAG.
 - Wajah berkedip saat menunggu. Balasan dimulai dari atas, dengan instruksi bahasa yang ringkas dan perapian tanda baca pada tampilan. Tidak mengubah transkrip asli atau pipeline evaluasi PA.
+
+## 2026-12-22 — Navigasi, model pribadi dan URL landing (Codex)
+
+- Mohon Claude Code catat di KEPUTUSAN.md. Berdasarkan keluhan pengguna, halaman utama tampil sebelum rincian selesai dimuat, dengan hasil verifikasi akun digunakan ulang paling lama 20 detik untuk navigasi biasa. Rute klinis dan pengiriman chat tetap memeriksa ruang kerja ke server. Perapian tanda pisah pada tampilan jawaban tidak mengubah isi transkrip.
+- Pemilih menyaring model percakapan sesuai layanan API pribadi, termasuk Claude, dengan pencarian untuk daftar panjang. Tidak mengubah pipeline STT.
+- Tombol aplikasi di landing memakai /buka melalui relay. Setiap klik membaca pengaturan publik app_settings.mobile_web milik admin, memvalidasi asal HTTPS dan mengarahkan tanpa cache. Jika dinonaktifkan atau tidak valid, pengunjung menerima pemberitahuan tanpa diarahkan ke tunnel lama. Tidak ada perubahan skema, panel admin, atau APK.
