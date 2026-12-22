@@ -105,14 +105,16 @@ def main():
             expect(page.locator('#messages')).to_contain_text('/calculate')
             ask('/calculate 6 * 7')
             expect(page.locator('#messages')).to_contain_text('Hasil uji Mastra: 42.')
-            assert calls[-1][1]['messages'] == [{'role': 'user', 'content': '/calculate 6 * 7'}]
+            assert calls[-1][1]['messages'][-1] == {'role': 'user', 'content': '/calculate 6 * 7'}
+            assert calls[-1][1]['messages'][0]['role'] == 'system'
+            assert 'perawat' in calls[-1][1]['messages'][0]['content']
             assert calls[-1][2]['authorization'] == 'Bearer fixture-key'
             ask('Apa hasil tadi?')
             expect(page.locator('#messages .bubble.them').last).to_contain_text('42')
-            assert len(calls[-1][1]['messages']) == 3
+            assert len(calls[-1][1]['messages']) == 4
             page.locator('#new-session').click()
             ask('Mulai baru')
-            assert len(calls[-1][1]['messages']) == 1
+            assert len(calls[-1][1]['messages']) == 2
             failed['chat'] = True
             ask('Uji gagal')
             expect(page.locator('#messages')).to_contain_text('Key Gemini ditolak')
@@ -252,7 +254,8 @@ def main():
             expect(page.locator('#chat-model')).not_to_be_visible()
             ask('Uji agent milik orang lain')
             expect(page.locator('#messages')).to_contain_text('Balasan agent pemilik.')
-            assert calls[-1][1] == {'messages': [{'role': 'user', 'content': 'Uji agent milik orang lain'}]}
+            assert calls[-1][1]['messages'][-1] == {'role': 'user', 'content': 'Uji agent milik orang lain'}
+            assert 'pemrograman' in calls[-1][1]['messages'][0]['content']
             assert calls[-1][2]['authorization'] == 'Bearer ' + token
             assert not errors, errors
             page.screenshot(path=str(Path(tempfile.gettempdir()) / 'ai-hub-mastra-test.png'))

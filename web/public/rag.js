@@ -29,7 +29,7 @@ export async function loadDocuments() {
 
 async function prefsKey() {
   const { data } = await sb.auth.getSession();
-  return `nawala.rag.${data.session?.user?.id ?? 'anon'}`;
+  return `nawala.rag.${data.session?.user?.id ?? 'anon'}.${cachedWorkspaceMode()}`;
 }
 
 function profilesForCurrentMode() {
@@ -41,7 +41,14 @@ export async function getPrefs() {
   const allowed = profilesForCurrentMode();
   const defaultActive = allowed[0]?.id || 'perawat';
   let raw = null;
-  try { raw = JSON.parse(localStorage.getItem(await prefsKey()) || 'null'); } catch { /* pakai bawaan */ }
+  try {
+    const key = await prefsKey();
+    raw = JSON.parse(localStorage.getItem(key) || 'null');
+    if (!raw) {
+      const legacy = JSON.parse(localStorage.getItem(key.slice(0,key.lastIndexOf('.'))) || 'null');
+      if (allowed.some(p=>p.id === legacy?.active)) raw = legacy;
+    }
+  } catch { /* pakai bawaan */ }
   const p = { enabled: true, active: defaultActive, ...(raw && typeof raw === 'object' ? raw : {}) };
   if (!allowed.some((x) => x.id === p.active)) p.active = defaultActive;
   return { enabled: !!p.enabled, active: p.active };
@@ -93,6 +100,6 @@ export async function ragForMessage(query) {
       sources: used.map((u, i) => ({ label: `S${i + 1}`, title: u.title, source: u.source })),
     };
   } catch {
-    return { system: '', sources: [], profile: null, warning: 'Konteks RAG belum dapat disiapkan. Periksa koneksi dan coba lagi.' };
+    return { failed:true, system: '', sources: [], profile: null, warning: 'Konteks RAG belum dapat disiapkan. Periksa koneksi dan coba lagi.' };
   }
 }

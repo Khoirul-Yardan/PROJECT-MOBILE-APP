@@ -1,10 +1,11 @@
 import { renderAgentSetup } from '../agent-setup.js';
 import { h, header, icon, toast, pageIntro } from '../ui.js';
 import { KNOWN_PROVIDERS, detectProvider, slugify } from '../providers.js';
+import { faceEditor } from '../bot-face.js';
 import { saveProvider, connectMastraAgent } from '../ai.js';
 import { CONNECTION_PREFIX, parseMastraConnection } from '../mastra-connection.js';
 import { countCredentialSlots } from '../credentials.js';
-import { logActivity } from '../db.js';
+import { currentUser, logActivity } from '../db.js';
 import { OAUTH_PROVIDER_IDS, oauthSupported, startOpenRouterLogin } from '../oauth.js';
 
 // Two entry points into the same underlying flow: "Hubungkan Provider AI"
@@ -29,6 +30,8 @@ export default async function render(root) {
   el.appendChild(header(isAgent ? 'Hubungkan Agent' : 'Hubungkan Provider AI', { back: true }));
   el.appendChild(pageIntro(isAgent ? 'Undang asisten barumu.' : 'Bawa AI favoritmu.', isAgent ? 'Hubungkan agent untuk membantu tugas sehari-hari.' : 'Siapkan API key dari provider pilihanmu untuk mulai mengobrol.', { art: isAgent ? 'bot' : 'providers', label: 'KONEKSI BARU', tone: isAgent ? 'intro-mint' : '' }));
 
+  const character = faceEditor((await currentUser())?.id);
+  el.append(character.box);
   if (isAgent) {
     renderAgentSetup(el, saveDetected);
     root.appendChild(el);
@@ -49,6 +52,7 @@ export default async function render(root) {
       const btn = h(`<button class="btn btn-outline" data-oauth="${p.id}" style="margin-bottom:8px;">${icon(p.icon)}<span> Login dengan akun ${p.label}</span></button>`);
       btn.onclick = async () => {
         try {
+          try { character.save(p.id); } catch { toast('Wajah bot belum dapat disimpan.'); }
           await startOpenRouterLogin();
         } catch (e) {
           toast(e.message);
@@ -228,6 +232,7 @@ export default async function render(root) {
     }
     try {
       await saveProvider(entry, rawKey);
+      try { character.save(entry.id); } catch { toast('Wajah bot belum dapat disimpan.'); }
       await logActivity({ category: 'AI', title: 'API terhubung', subtitle: entry.label, badge: 'Success' });
       toast(`${entry.label} terhubung.`);
       history.back();

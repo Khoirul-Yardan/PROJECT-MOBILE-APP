@@ -1,11 +1,13 @@
 import { h, header, icon, toast, pageIntro, emptyState, escapeHtml } from '../ui.js';
 import { listRegisteredProviders, removeProvider } from '../ai.js';
 import { listCredentialSlots, removeCredentialSlot } from '../credentials.js';
-import { logActivity } from '../db.js';
+import { botFace } from '../bot-face.js';
+import { currentUser, logActivity } from '../db.js';
 import { navigate } from '../router.js';
 import { openModelPicker, modelLabel } from '../model-picker.js';
 
 export default async function render(root) {
+  const uid = (await currentUser())?.id;
   const el = h(`<div class="page apikeys-page"></div>`);
   el.appendChild(header('Provider & Agent', { back: true }));
   el.appendChild(pageIntro('Tim AI pilihanmu.', 'Hubungkan provider dan agent, lalu gunakan langsung di Chat.', { label: 'KONEKSI AI' }));
@@ -41,12 +43,13 @@ export default async function render(root) {
       return;
     }
     providers.forEach((p) => {
+      const face = botFace(uid,p.id);
       const card = h(`
         <article class="card provider-entry">
           <div class="provider-entry-heading">
-            <span class="feature-icon ${p.type === 'agent' ? 'tone-blue' : ''}" aria-hidden="true">${icon('spark')}</span>
+            <span class="feature-icon ${p.type === 'agent' ? 'tone-blue' : ''}" aria-hidden="true">${face.emoji}</span>
             <div class="provider-entry-identity">
-              <h2 class="item-title">${escapeHtml(p.label.replace(/\s*\(bawaan\)$/i, ''))}</h2>
+              <h2 class="item-title">${face.name ? escapeHtml(face.name)+" · " : ""}${escapeHtml(p.label.replace(/\s*\(bawaan\)$/i, ''))}</h2>
               <p class="muted small">${p.type === 'agent' ? 'Agent' : 'Provider chat'}${p.slotCount > 1 ? ` · ${p.slotCount} kunci` : ''}</p>
             </div>
             <span class="pill">${p.shared ? 'Bawaan' : 'Pribadi'}</span>

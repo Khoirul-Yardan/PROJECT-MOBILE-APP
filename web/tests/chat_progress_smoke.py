@@ -47,7 +47,8 @@ def main():
             page.locator('#input').fill('Pesan pengujian sintetis')
             page.locator('#send').click()
             expect(page.locator('.chat-progress')).to_be_visible()
-            expect(page.locator('#send')).to_be_disabled()
+            expect(page.locator('#send')).to_have_attribute('aria-label','Hentikan jawaban')
+            expect(page.locator('#chat-add')).to_be_disabled()
             expect(page.locator('.chat-progress')).to_contain_text('Provider Uji')
             assert page.locator('.chat-progress-mark i').first.evaluate('(el) => getComputedStyle(el).animationName') == 'none'
             page.evaluate('window.realNow = Date.now; Date.now = () => window.realNow() + 20000')
@@ -67,7 +68,7 @@ def main():
             page.evaluate("window.finishReply('Jawaban uji selesai')")
             expect(page.locator('.chat-progress')).to_have_count(0)
             expect(page.locator('#send')).to_be_enabled()
-            expect(page.locator('.bubble').last).to_have_text('Jawaban uji selesai')
+            expect(page.locator('.bubble').last.locator('span').first).to_have_text('Jawaban uji selesai')
             page.evaluate('Date.now = window.realNow')
             page.locator('#input').fill('Uji kegagalan')
             page.locator('#send').click()
