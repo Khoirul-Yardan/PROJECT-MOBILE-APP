@@ -98,7 +98,7 @@ export async function listGeminiModels(entry, apiKey) {
     if (token) url.searchParams.set('pageToken', token);
     const body = await request(url, apiKey);
     for (const model of body.models || []) {
-      if (textModel(model)) {
+      if (textModel(model) && /^models\/gemini-/i.test(model.name)) {
         const id = normalizeGeminiModel(model.name);
         models.set(id, { id, label: model.displayName || id });
       }
