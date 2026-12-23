@@ -33,6 +33,25 @@ def main():
 
             page.route('**/*', intercept)
             page.goto(origin + '/#/home')
+            # Jalankan skrip yang benar-benar disuntikkan oleh shell Android.
+            shell = (output.parent / 'app/lib/screens/web_shell_screen.dart').read_text('utf8')
+            observer = shell.split("_watchBackground = r'''", 1)[1].split("'''", 1)[0]
+            page.evaluate("""() => {
+                window.NativeBridge = {postMessage(raw) {
+                    const msg = JSON.parse(raw)
+                    if (msg.type === 'web_background') window.shellBackground = msg.payload.hex
+                }}
+            }""")
+            page.evaluate(observer)
+            for theme in ['medis', 'nawala']:
+                for appearance in ['dark', 'light']:
+                    page.evaluate('([t,a]) => { aiHubTheme.set(t); aiHubTheme.setAppearance(a) }', [theme, appearance])
+                    assert page.evaluate("""() => {
+                        const probe = document.createElement('div')
+                        probe.style.backgroundColor = window.shellBackground
+                        return probe.style.backgroundColor === getComputedStyle(document.body).backgroundColor
+                    }"""), (theme, appearance)
+            page.evaluate("() => localStorage.removeItem('nawala.theme.' + document.documentElement.dataset.workspace)")
             for mode in ['umum', 'medis']:
                 page.evaluate('(mode)=>localStorage.setItem("nawala.workspace_mode",mode)', mode)
                 for width in [320,360,390,768,1280]:
@@ -71,6 +90,17 @@ def main():
                         page.wait_for_load_state('networkidle')
                         if width in [390,1280]:
                             page.screenshot(path=str(output/f'theme-nawala-{mode}-{route}-{width}.png'), full_page=True, animations='disabled')
+            page.set_viewport_size({'width': 360, 'height': 800})
+            page.goto(origin+'/?rotation#/home')
+            page.locator('#quick-papan').wait_for()
+            for width,height in [(360,800),(800,360),(640,320),(320,640)]:
+                page.set_viewport_size({'width':width,'height':height})
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                assert page.locator('.home-brand').bounding_box()['y'] < 24
+                assert page.locator('.web-nav button').evaluate_all(
+                    'items => items.every(b => b.scrollWidth <= b.clientWidth+1 && b.clientHeight >= 44)')
+                page.screenshot(path=str(output/f'rotation-{width}.png'), animations='disabled')
+            page.set_viewport_size({'width':1280, 'height':844})
             page.goto(origin+'/#/settings')
             page.locator('[data-choice="medis"]').click()
             assert page.locator('.page-intro .nawala-companion').is_visible()
