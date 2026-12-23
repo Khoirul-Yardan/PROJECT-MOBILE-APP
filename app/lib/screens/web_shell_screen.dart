@@ -44,6 +44,23 @@ enum _LoadState { loading, ready, failed }
 class _WebShellScreenState extends State<WebShellScreen> {
   late final WebViewController _controller;
   _LoadState _state = _LoadState.loading;
+  Color _background = AppColors.bg;
+
+  // Baca token tema dari halaman yang sedang digunakan, termasuk web versi lama.
+  static const _watchBackground = r'''
+    (() => {
+      if (window.__nawalaBackgroundObserver) return;
+      const root = document.documentElement;
+      const sync = () => {
+        const hex = getComputedStyle(root).getPropertyValue('--bg').trim();
+        NativeBridge.postMessage(JSON.stringify({type:'web_background', payload:{hex}}));
+      };
+      const observer = new MutationObserver(sync);
+      observer.observe(root, {attributes:true, attributeFilter:['data-theme','data-appearance']});
+      window.__nawalaBackgroundObserver = observer;
+      sync();
+    })();
+  ''';
 
   @override
   void initState() {
@@ -60,6 +77,9 @@ class _WebShellScreenState extends State<WebShellScreen> {
           onPageFinished: (_) {
             if (mounted && _state != _LoadState.failed) {
               setState(() => _state = _LoadState.ready);
+              _controller.runJavaScript(_watchBackground).catchError((_) {
+                // Navigasi baru dapat menutup dokumen sebelum skrip dijalankan.
+              });
             }
           },
           onWebResourceError: (error) {
@@ -103,6 +123,22 @@ class _WebShellScreenState extends State<WebShellScreen> {
     final payload = (data['payload'] as Map?)?.cast<String, dynamic>() ?? {};
 
     switch (type) {
+      case 'web_background':
+        final hex = payload['hex'];
+        if (!mounted ||
+            hex is! String ||
+            !RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(hex)) {
+          return;
+        }
+        final color = Color(
+          0xff000000 | int.parse(hex.substring(1), radix: 16),
+        );
+        if (color != _background) {
+          setState(() => _background = color);
+          await _controller.setBackgroundColor(color);
+        }
+        return;
+
       case 'session_changed':
         final refreshToken = payload['refresh_token'] as String?;
         if (refreshToken != null) {
@@ -405,13 +441,8 @@ class _WebShellScreenState extends State<WebShellScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    // Top only: the status bar still needs Flutter to reserve space for it,
-    // but the bottom edge is intentionally left un-padded here — the page
-    // is edge-to-edge (see main.dart) and its own CSS (`env(safe-area-
-    // inset-bottom)` in style.css, already used by .web-nav) reserves
-    // exactly the system gesture/button nav's real height. Padding for it
-    // a second time at the Flutter level would double that space and make
-    // the bottom nav look unnecessarily tall.
+    // Latar mengisi area kamera saat rotasi. Inset bawah ditangani CSS.
+    backgroundColor: _state == _LoadState.failed ? AppColors.bg : _background,
     body: SafeArea(
       bottom: false,
       child: Stack(
