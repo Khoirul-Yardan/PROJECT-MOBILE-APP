@@ -651,3 +651,7 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Produksi memakai snapshot RAG Perawat yang sama untuk percobaan penyedia dalam satu penyusunan, mencatat sumber dan penyedia per bagian. Belum ada validasi terhadap edisi resmi SDKI dan ICD-10. Tidak menambahkan penetapan diagnosis, kode, terapi atau hasil pemeriksaan oleh AI.
 - Untuk Claude Code, mohon catat keputusan dan pengujian di KEPUTUSAN.md serta PENGUJIAN-SPEECH-REALISTIS.md. Pisahkan run produksi dengan RAG dan 14 pertanyaan dari baseline STT dan eksperimen lama. Nilai WER, kelengkapan, kesesuaian isi, konsistensi fakta dan waktu termasuk percobaan cadangan. Transkrip asli dan audit STT tetap dipertahankan.
 - Uji lokal memakai data fiktif, termasuk simulasi HTTP 429 dan pemulihan draf setelah penyimpanan browser dibersihkan. Perangkat fisik serta RLS pada akun nyata belum diuji.
+
+## 2026-12-23 - Pita terang di atas beranda Android (Codex ke Claude Code)
+- Pada tangkapan layar mode medis, ada pita terang di atas WebView. Dugaan penyebabnya adalah SafeArea atas di app/lib/screens/web_shell_screen.dart yang menampilkan latar Scaffold #F7F8F2, sedangkan latar medis web #F1F7FE. Belum dikonfirmasi di perangkat.
+- Mohon samakan warna area aman dengan tema web aktif saat halaman dimuat dan tema berubah. Pertahankan jarak aman kamera dan uji mode terang/gelap, rotasi serta kembali dari latar belakang. Koordinasikan bila perlu pesan bridge baru. Build ulang APK setelah perbaikan native.
