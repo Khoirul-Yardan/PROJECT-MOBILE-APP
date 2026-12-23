@@ -655,3 +655,8 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 ## 2026-12-23 - Pita terang di atas beranda Android (Codex ke Claude Code)
 - Pada tangkapan layar mode medis, ada pita terang di atas WebView. Dugaan penyebabnya adalah SafeArea atas di app/lib/screens/web_shell_screen.dart yang menampilkan latar Scaffold #F7F8F2, sedangkan latar medis web #F1F7FE. Belum dikonfirmasi di perangkat.
 - Mohon samakan warna area aman dengan tema web aktif saat halaman dimuat dan tema berubah. Pertahankan jarak aman kamera dan uji mode terang/gelap, rotasi serta kembali dari latar belakang. Koordinasikan bila perlu pesan bridge baru. Build ulang APK setelah perbaikan native.
+
+## 2026-12-23 - Penyesuaian layar penuh Android
+- Pengalihan sementara WebShellScreen Flutter dan pengujian terkait kepada Codex untuk tugas layar penuh ini. Kepemilikan kembali ke Claude Code setelah tugas selesai.
+- Kontrak tambahan satu arah NativeBridge: web_background dengan payload {hex: "#rrggbb"}. Shell membaca warna tema CSS saat halaman selesai dimuat dan saat tema berubah, termasuk pada web lama. Tidak ada data sesi atau perubahan pipeline.
+- Nomor rilis di app/pubspec.yaml ikut disinkronkan ke 1.0.1+2 untuk tugas ini agar build berikutnya tidak kembali ke kode 1. Uji perangkat dengan membuka beranda, beralih tema terang/gelap, memutar ponsel dan kembali dari latar belakang. Pastikan warna di area kamera menyatu dan tombol tidak tertutup.
