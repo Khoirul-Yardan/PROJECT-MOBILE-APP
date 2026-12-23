@@ -35,7 +35,7 @@ def main():
             page.goto(origin + '/#/home')
             for mode in ['umum', 'medis']:
                 page.evaluate('(mode)=>localStorage.setItem("nawala.workspace_mode",mode)', mode)
-                for width in [320,390,768,1280]:
+                for width in [320,360,390,768,1280]:
                     page.set_viewport_size({'width': width, 'height': 844})
                     for route,selector in [('home','.home-greeting'),('settings','.page-intro'),('chat','.chat-welcome'),('bots','.page-intro')]:
                         if mode == 'umum' and route == 'bots': continue
@@ -51,6 +51,12 @@ def main():
                             assert button.locator('span').last.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'), (mode,width,route,'menu label clipped')
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (mode,width,route)
                         if route=='home':
+                            assert page.locator('.home-brand .wordmark').evaluate('''e=>{
+                                const r=e.getBoundingClientRect()
+                                const tools=document.querySelector('.home-page .topbar > .row').getBoundingClientRect()
+                                return r.height < parseFloat(getComputedStyle(e).fontSize)*1.5 &&
+                                    r.right <= tools.left && e.scrollWidth <= e.clientWidth+1
+                            }'''), (mode,width,'NAWALA harus utuh di samping tombol')
                             text=page.locator('.home-greeting > div').bounding_box()
                             art=mascot.bounding_box()
                             assert text['x']+text['width']<=art['x'], 'mascot never overlaps user name'
@@ -77,7 +83,7 @@ def main():
                 assert page.locator(f'.web-nav [data-path="/{destination}"]').get_attribute('aria-current')=='page'
             assert not errors,errors
             browser.close()
-        print('PASS: NAWALA companions follow workspace across themes at 4 widths, theme preference persists.')
+        print('PASS: NAWALA companions follow workspace across themes at 5 widths, theme preference persists.')
     finally:
         server.shutdown()
 

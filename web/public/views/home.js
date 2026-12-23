@@ -37,12 +37,12 @@ export default async function render(root, user) {
         <div>
           <p class="greeting-line">${greeting},</p>
           <h2>${escapeHtml(name)}</h2>
-          <p class="muted small">${mode === 'umum' ? 'Tanya jawab, cari ide, dan lanjutkan obrolan AI Anda di satu tempat.' : 'Rekam percakapan perawat-pasien, rapikan jadi draf dokumentasi, lalu tinjau sebelum dibagikan.'}</p>
+          <p class="muted small">${mode === 'umum' ? 'Tanya jawab, cari ide, dan lanjutkan obrolan AI Anda di satu tempat.' : 'Rekam percakapan perawat–pasien, lalu tinjau draf sebelum dibagikan.'}</p>
         </div>
         ${nawalaCompanion(mode === 'medis' ? 'hero' : 'laptop')}
       </section>
       <div id="home-overview" class="row" style="gap:10px;margin-bottom:18px;"></div>
-      <div class="collection-heading"><h2>${mode === 'umum' ? 'Mulai cepat' : 'Mulai dokumentasi'}</h2><span class="collection-note">${mode === 'umum' ? 'Langsung tanya AI.' : 'Pilih cara mencatat pasien.'}</span></div>
+      <div class="collection-heading"><h2>${mode === 'umum' ? 'Mulai cepat' : 'Mulai dokumentasi'}</h2>${mode === 'umum' ? '<span class="collection-note">Langsung tanya AI.</span>' : ''}</div>
       <div id="home-actions" style="display:grid;gap:10px;margin-bottom:22px;"></div>
       <div class="row-between">
         <h2 class="section-title" style="margin:0;">${mode === 'umum' ? 'Obrolan AI terakhir' : 'Dokumentasi pasien terbaru'}</h2>
@@ -139,7 +139,7 @@ export default async function render(root, user) {
   // Mode Tenaga Medis / RS
   const quickBpjs = h(`
     <button type="button" class="card tappable row" style="text-align:left;justify-content:space-between;">
-      <div class="row"><img class="quick-art" src="assets/medis-bpjs.png" alt=""><div><strong>Rekam Percakapan Pasien (Bot BPJS)</strong><p class="muted small" style="margin:2px 0 0;">Rekam obrolan perawat &amp; pasien; sistem otomatis merapikan draf dokumentasi.</p></div></div>
+      <div class="row"><img class="quick-art" src="assets/medis-bpjs.png" alt=""><div><strong>Rekam percakapan</strong><p class="muted small" style="margin:2px 0 0;">Bot BPJS membuat transkrip dan draf catatan.</p></div></div>
       <span aria-hidden="true">→</span>
     </button>`);
   quickBpjs.onclick = () => Native.openBotBpjs();
@@ -165,21 +165,21 @@ export default async function render(root, user) {
     const readyCount = sessions.filter((s) => s.status === 'siap_dikirim').length;
     const sentCount = sessions.filter((s) => s.status === 'terkirim').length;
     overviewEl.innerHTML = `
-      <button type="button" class="card tappable grow" data-ov="/bpjs" style="text-align:left;padding:14px;">
-        <strong style="display:block;font-size:13px;">Dokumentasi siap dikirim</strong>
-        <span class="muted small" style="display:block;margin-top:2px;">Sudah dirapikan, menunggu dicek atau dibagikan</span>
+      <button type="button" class="card tappable grow session-count" data-ov="/bpjs" style="text-align:left;padding:14px;">
+        <strong style="display:block;font-size:13px;">Siap dikirim</strong>
+        <span class="muted small" style="display:block;margin-top:2px;">Tinjau dan bagikan</span>
         <strong style="display:block;font-size:20px;margin-top:8px;">${readyCount} sesi</strong>
       </button>
-      <button type="button" class="card tappable grow" data-ov="/bpjs" style="text-align:left;padding:14px;">
-        <strong style="display:block;font-size:13px;">Dokumentasi sudah dikirim</strong>
-        <span class="muted small" style="display:block;margin-top:2px;">Catatan pasien yang sudah selesai dibagikan</span>
+      <button type="button" class="card tappable grow session-count" data-ov="/bpjs" style="text-align:left;padding:14px;">
+        <strong style="display:block;font-size:13px;">Sudah dikirim</strong>
+        <span class="muted small" style="display:block;margin-top:2px;">Lihat riwayat</span>
         <strong style="display:block;font-size:20px;margin-top:8px;">${sentCount} sesi</strong>
       </button>`;
     overviewEl.querySelectorAll('[data-ov]').forEach((b) => { b.onclick = () => navigate(b.dataset.ov); });
 
     recentEl.replaceChildren();
     if (!sessions.length) {
-      recentEl.appendChild(h('<div class="empty-state">Belum ada dokumentasi sesi. Ketuk "Mulai Rekam (Bot BPJS)" untuk memulai.</div>'));
+      recentEl.appendChild(h('<div class="empty-state">Belum ada dokumentasi sesi. Ketuk "Rekam percakapan" untuk memulai.</div>'));
       return;
     }
     for (const s of sessions.slice(0, 3)) {
