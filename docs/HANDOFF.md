@@ -660,3 +660,9 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Pengalihan sementara WebShellScreen Flutter dan pengujian terkait kepada Codex untuk tugas layar penuh ini. Kepemilikan kembali ke Claude Code setelah tugas selesai.
 - Kontrak tambahan satu arah NativeBridge: web_background dengan payload {hex: "#rrggbb"}. Shell membaca warna tema CSS saat halaman selesai dimuat dan saat tema berubah, termasuk pada web lama. Tidak ada data sesi atau perubahan pipeline.
 - Nomor rilis di app/pubspec.yaml ikut disinkronkan ke 1.0.1+2 untuk tugas ini agar build berikutnya tidak kembali ke kode 1. Uji perangkat dengan membuka beranda, beralih tema terang/gelap, memutar ponsel dan kembali dari latar belakang. Pastikan warna di area kamera menyatu dan tombol tidak tertutup.
+
+### 24 Desember 2026 — Logo, pendaftaran dan distribusi APK
+- Codex menangani landingpage untuk tugas ini. Logo gabungan pengguna tampil di halaman publik dan pendaftaran. Logo per ruang tetap terpisah.
+- Untuk Claude Code, mohon catat di KEPUTUSAN.md. Akun baru menyimpan onboarded=false agar pertanyaan dilanjutkan setelah verifikasi di perangkat lain. preferred_workspace, experience_level dan pengajuan disimpan bersamaan. Pemula mendapat panduan otomatis, pengguna terbiasa dapat membukanya manual. Hak akses tetap dari app_metadata dan persetujuan admin. Tidak mengubah pipeline PA.
+- APK 1.0.1 yang diunduh lokal lolos tanda tangan, instalasi baru dan pembaruan dari 1.0.0 di emulator Android 14 x86_64. Kegagalan ponsel belum tereproduksi. Image landing kini menyertakan APK dan memvalidasi NAWALA.sha256 saat build dari konteks root melalui Compose. Perbarui hash dan tautan saat ganti paket.
+- Uji ponsel dengan web/tests/check_android_install.ps1, catat pesan pemasang dan sumber unduhan, jangan hapus data. Jika ada kegagalan native, mohon Claude Code periksa versi dan sertifikat paket terpasang. Paket uji masih memakai sertifikat debug.
