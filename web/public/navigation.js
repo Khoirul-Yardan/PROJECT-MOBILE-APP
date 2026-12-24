@@ -54,6 +54,9 @@ export function mountNavigation() {
     renderButtons(cachedWorkspaceMode());
     const path = (location.hash || '#/home').slice(1).split('?')[0];
     nav.hidden = path === '/login' || path === '/p' || path === '/welcome';
+    const logo = nav.hidden ? 'nawala-gabungan.png'
+      : activeMode === 'medis' ? 'medis-emblem.png' : 'nawala-emblem.png?v=2';
+    document.querySelector('link[rel="icon"]').href = 'assets/' + logo;
     document.body.classList.toggle('has-web-nav', !nav.hidden);
     document.body.classList.toggle('is-chat', path === '/chat');
     const selected = path.startsWith('/settings')

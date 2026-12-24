@@ -3,7 +3,7 @@ import { myProfile, fetchNurseBpjsSessions, watchBpjsSessions } from '../db.js';
 import { listConversations } from '../chat-history.js';
 import { Native } from '../bridge.js';
 import { navigate } from '../router.js';
-import { getWorkspaceMode } from '../workspace-mode.js';
+import { getWorkspaceMode, workspaceRequest } from '../workspace-mode.js';
 import { startHomeTutorial, shouldStartHomeTutorial } from '../home-tutorial.js';
 
 const STATUS_LABEL = {
@@ -19,6 +19,8 @@ function fmtTime(iso) {
 
 export default async function render(root, user) {
   const mode = getWorkspaceMode(user);
+  const request = workspaceRequest(user);
+  const waiting = mode === 'umum' && request?.mode === 'medis' && request.status === 'pending';
   const name = user?.email?.split('@')[0] || 'Pengguna';
   const hour = new Date().getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
@@ -33,6 +35,9 @@ export default async function render(root, user) {
           <button type="button" class="avatar" data-go="/settings/profile" aria-label="Buka profil">${escapeHtml(initial(name))}</button>
         </div>
       </div>
+      ${waiting ? `<button class="btn btn-outline" data-go="/settings" style="width:100%;height:auto;white-space:normal;margin-bottom:12px">
+        ${logoSvg(32, 'medis')} Akses Medis menunggu persetujuan admin. Lihat status
+      </button>` : ''}
       <section class="home-greeting">
         <div>
           <p class="greeting-line">${greeting},</p>

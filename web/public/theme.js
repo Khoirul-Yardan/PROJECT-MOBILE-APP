@@ -24,8 +24,6 @@
     if (data.workspace === mode) return;
     data.workspace = mode;
     apply(read(themeKey()));
-    document.querySelector('link[rel="icon"]').href =
-      mode === 'medis' ? 'assets/medis-emblem.png' : 'assets/nawala-emblem.png?v=2';
   }
   workspace(read('nawala.workspace_mode') === 'medis' ? 'medis' : 'umum');
   appearance(read(lightKey));

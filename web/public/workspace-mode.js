@@ -48,15 +48,30 @@ export function workspaceRequest(user) {
   return { ...r, status: review?.id === r.id ? review.status : 'pending' };
 }
 
-export async function requestWorkspaceMode(mode, reason = '') {
+export async function requestWorkspaceMode(mode, reason = '', experience = null) {
   if (!['umum', 'medis'].includes(mode)) throw new Error('Mode tidak valid.');
   const { data, error } = await sb.auth.getUser();
   if (error) throw error;
   if (!data.user) throw new Error('Silakan masuk kembali.');
-  if (getWorkspaceMode(data.user) === mode) return null;
-  if (workspaceRequest(data.user)?.status === 'pending') throw new Error('Permintaan sebelumnya masih menunggu admin.');
-  const request = { id: crypto.randomUUID(), mode, reason: String(reason).trim().slice(0, 300), requested_at: new Date().toISOString() };
-  const result = await sb.auth.updateUser({ data: { workspace_request: request } });
+  const onboarding = experience !== null;
+  const current = getWorkspaceMode(data.user);
+  const pending = workspaceRequest(data.user);
+  let request = null;
+  if (pending?.status === 'pending' && (!onboarding || pending.mode !== mode)) {
+    throw new Error('Permintaan sebelumnya masih menunggu admin.');
+  }
+  if (current !== mode && pending?.status !== 'pending') {
+    request = { id: crypto.randomUUID(), mode, reason: String(reason).trim().slice(0, 300), requested_at: new Date().toISOString() };
+  }
+  if (!request && !onboarding) return null;
+  const metadata = request ? { workspace_request: request } : {};
+  if (onboarding) {
+    Object.assign(metadata, {
+      preferred_workspace: mode, experience_level: experience,
+      onboarded: true, home_tutorial_done: experience === 'terbiasa',
+    });
+  }
+  const result = await sb.auth.updateUser({ data: metadata });
   if (result.error) throw result.error;
   return request;
 }

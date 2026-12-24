@@ -3,7 +3,6 @@ import { sb } from './db.js';
 import { navigate } from './router.js';
 import { workspaceRequest } from './workspace-mode.js';
 
-const PENDING_KEY = 'nawala.pending_home_tutorial';
 let activeTutorial = null;
 
 const ANIM_LABELS = {
@@ -17,15 +16,8 @@ function doneStorageKey(user) {
   return `nawala.home_tutorial_done.${user?.id || 'anon'}`;
 }
 
-export function markPendingHomeTutorial() {
-  try { localStorage.setItem(PENDING_KEY, '1'); } catch { /* ignore */ }
-}
-
 export function shouldStartHomeTutorial(user) {
   if (activeTutorial) return false;
-  try {
-    if (localStorage.getItem(PENDING_KEY) === '1') return true;
-  } catch { /* ignore */ }
   if (user?.user_metadata?.home_tutorial_done === false) {
     try {
       return localStorage.getItem(doneStorageKey(user)) !== '1';
@@ -38,7 +30,6 @@ export function shouldStartHomeTutorial(user) {
 
 async function markHomeTutorialDone(user) {
   try {
-    localStorage.removeItem(PENDING_KEY);
     localStorage.setItem(doneStorageKey(user), '1');
   } catch { /* ignore */ }
   if (user?.id) {

@@ -1,8 +1,6 @@
 import { h, logoSvg, icon } from '../ui.js';
-import { sb } from '../db.js';
 import { navigate } from '../router.js';
 import { requestWorkspaceMode } from '../workspace-mode.js';
-import { markPendingHomeTutorial } from '../home-tutorial.js';
 
 export default async function render(root) {
   let step = 1;
@@ -235,7 +233,7 @@ export default async function render(root) {
       </style>
       <div class="nw-w-head" id="w-head">
         <div class="nw-w-brand">
-          ${logoSvg(38)}
+          ${logoSvg(38, 'gabungan')}
           <div>
             <strong>NAWALA</strong>
             <span>Mari siapkan ruang Anda</span>
@@ -270,7 +268,7 @@ export default async function render(root) {
           <button type="button" class="nw-w-opt" data-pick="umum">
             <span class="nw-w-ico nw-w-ico--butter">${logoSvg(36)}</span>
             <span class="nw-w-copy">
-              <strong>Kebutuhan sehari-hari</strong>
+              <strong>Ruang Umum</strong>
               <span class="nw-w-description">Tanya AI, cari ide, dan ringkas bacaan dalam ruang Umum.</span>
             </span>
             <span class="nw-w-arrow" aria-hidden="true">→</span>
@@ -278,7 +276,7 @@ export default async function render(root) {
           <button type="button" class="nw-w-opt" data-pick="medis">
             <span class="nw-w-ico nw-w-ico--mint">${logoSvg(36, 'medis')}</span>
             <span class="nw-w-copy">
-              <strong>Layanan kesehatan</strong>
+              <strong>Ruang Medis / RS</strong>
               <span class="nw-w-description">Dokumentasikan percakapan perawat-pasien dan gunakan Papan Komunikasi.</span>
             </span>
             <span class="nw-w-arrow" aria-hidden="true">→</span>
@@ -302,7 +300,7 @@ export default async function render(root) {
       <div class="nw-w-card">
         <span class="eyebrow">LANGKAH 2 DARI 2</span>
         <h1>Sudah pernah memakai asisten AI?</h1>
-        <p class="nw-w-sub">Kenali NAWALA sesuai pengalaman Anda.</p>
+        <p class="nw-w-sub">${chosenMode === 'medis' ? 'Anda memilih ruang Medis. Kami akan mengajukan akses ke admin.' : 'Anda memilih ruang Umum. Anda bisa langsung mulai mengobrol.'}</p>
         <div class="nw-w-options">
           <button type="button" class="nw-w-opt" data-exp="pemula">
             <span class="nw-w-ico nw-w-ico--sky">${icon('spark')}</span>
@@ -316,7 +314,7 @@ export default async function render(root) {
             <span class="nw-w-ico nw-w-ico--lilac">${icon('layers')}</span>
             <span class="nw-w-copy">
               <strong>Sudah terbiasa</strong>
-              <span class="nw-w-description">Sering memakai AI untuk berdiskusi, merangkum, atau menyusun catatan.</span>
+              <span class="nw-w-description">${chosenMode === 'medis' ? 'Sering memakai AI untuk menyusun atau meninjau draf catatan.' : 'Sering memakai AI untuk berdiskusi atau merangkum bacaan.'}</span>
             </span>
             <span class="nw-w-arrow" aria-hidden="true">→</span>
           </button>
@@ -349,16 +347,8 @@ export default async function render(root) {
     const msgEl = host.querySelector('#welcome-msg');
     const fillEl = host.querySelector('#welcome-fill');
 
-    const savePromise = (async () => {
-      await requestWorkspaceMode(chosenMode);
-      const { error } = await sb.auth.updateUser({
-        data: { experience_level: experienceLevel, onboarded: true, home_tutorial_done: false },
-      });
-      if (error) throw error;
-      try { localStorage.removeItem('nawala.pending_welcome'); } catch { /* ignore */ }
-      markPendingHomeTutorial();
-      return null;
-    })().catch((error) => error);
+    const savePromise = requestWorkspaceMode(chosenMode, '', experienceLevel)
+      .then(() => null).catch((error) => error);
 
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await wait(900);
@@ -376,8 +366,8 @@ export default async function render(root) {
     if (disposed) return;
     if (saveError) {
       msgEl.textContent = saveError.message || 'Belum dapat menyimpan pilihan.';
-      const retry = h('<button class="btn btn-outline">Kembali ke Pengaturan</button>');
-      retry.onclick = () => navigate('/settings');
+      const retry = h('<button class="btn btn-outline">Coba lagi</button>');
+      retry.onclick = renderStep1;
       msgEl.after(retry);
       return;
     }

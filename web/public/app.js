@@ -66,6 +66,10 @@ function guard(render) {
       try {
         const clinical = ['/bots', '/bpjs', '/papan-komunikasi'].includes(path);
         user = await navigationUser(data.session, clinical);
+        if (user.user_metadata?.onboarded === false && path !== '/welcome') {
+          navigate('/welcome');
+          return null;
+        }
         const mode = getWorkspaceMode(user);
         if (mode !== 'medis' && clinical) {
           toast('Ruang kerja medis memerlukan persetujuan admin.');

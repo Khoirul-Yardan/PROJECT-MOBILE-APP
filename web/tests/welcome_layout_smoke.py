@@ -49,6 +49,14 @@ def main():
                         page.locator('[data-pick="medis"]').click()
                     else:
                         page.locator('#w-back').click()
+            page.locator('[data-pick="umum"]').click()
+            page.locator('[data-exp="terbiasa"]').click()
+            page.wait_for_url('**/#/home')
+            page.locator('.home-page').wait_for()
+            profile = page.evaluate('window.__workspaceUser.user_metadata')
+            assert profile['preferred_workspace'] == 'umum' and profile['onboarded']
+            assert profile['home_tutorial_done'] and 'workspace_request' not in profile
+            assert not page.locator('#nw-home-tutorial').count()
             assert not errors, errors
             browser.close()
         print('PASS: account setup, both steps, 4 viewport widths, back navigation, no overflow.')

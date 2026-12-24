@@ -61,7 +61,7 @@ export function initial(name) {
 
 // Nama helper dipertahankan agar pemanggil lama tetap kompatibel.
 export function logoSvg(size = 44, mode = 'umum') {
-  return `<img class="brand-emblem" src="assets/${mode === 'medis' ? 'medis-emblem.png' : 'nawala-emblem.png?v=2'}" width="${size}" height="${size}" alt="Logo NAWALA${mode === 'medis' ? ' Medis' : ''}" />`;
+  return `<img class="brand-emblem" src="assets/${mode === 'gabungan' ? 'nawala-gabungan.png' : mode === 'medis' ? 'medis-emblem.png' : 'nawala-emblem.png?v=2'}" width="${size}" height="${size}" alt="Logo NAWALA${mode === 'medis' ? ' Medis' : ''}" />`;
 }
 
 export function escapeHtml(value) {

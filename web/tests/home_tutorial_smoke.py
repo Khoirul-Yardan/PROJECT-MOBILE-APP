@@ -8,8 +8,8 @@ from ui_smoke import ROOT, DB, CREDENTIALS, QuietHandler
 
 TUTORIAL_DB = DB.replace(
     "export const signUpWithEmail = signInWithEmail;",
-    """export const signUpWithEmail = async (email) => {
-  const user = { id: 'new-user-1', email, app_metadata: { workspace_mode: 'umum' }, user_metadata: {} };
+    """export const signUpWithEmail = async (email, password, metadata) => {
+  const user = { id: 'new-user-1', email, app_metadata: { workspace_mode: 'umum' }, user_metadata: metadata };
   window.__workspaceUser = user;
   return { data: { session: { user }, user }, error: null };
 };""",
@@ -58,11 +58,19 @@ def main():
             page.locator('#password').fill('rahasia123')
             page.locator('#submit').click()
             page.wait_for_url('**/#/welcome')
+            assert page.evaluate('window.__workspaceUser.user_metadata.onboarded === false')
+            page.evaluate("location.hash = '/home'")
+            page.wait_for_url('**/#/welcome')
             page.locator('[data-pick="medis"]').click()
             page.locator('[data-exp="pemula"]').click()
             page.wait_for_url('**/#/home', timeout=10000)
 
             page.locator('#nw-home-tutorial').wait_for()
+            account = page.evaluate('window.__workspaceUser')
+            assert account['user_metadata']['preferred_workspace'] == 'medis'
+            assert account['user_metadata']['workspace_request']['mode'] == 'medis'
+            assert account['app_metadata']['workspace_mode'] == 'umum'
+            assert 'Akses Medis menunggu' in page.locator('.home-page').inner_text()
             assert 'LANGKAH 1 DARI 6' in page.locator('#nw-tut-step').inner_text()
             assert page.locator('#nw-tut-sprite').get_attribute('data-anim') == 'menyapa'
             assert 'nw-guide-frames' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')

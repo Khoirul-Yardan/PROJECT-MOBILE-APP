@@ -2,7 +2,6 @@ import { h, toast, logoSvg, icon } from '../ui.js';
 import { signInWithEmail, signUpWithEmail } from '../db.js';
 import { navigate } from '../router.js';
 import { getWorkspaceMode } from '../workspace-mode.js';
-import { markPendingHomeTutorial } from '../home-tutorial.js';
 
 const SLIDES = [
   {
@@ -467,7 +466,7 @@ export default async function render(root) {
         .nw-mascot[data-pose="hero"] { width: 174px; right: -4px; bottom: -6px; }
         .nw-mascot-speech { position: absolute; left: 0; top: 20px; width: 49%; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 16px 16px 4px 16px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.6; box-shadow: 0 4px 12px #62462408; z-index: 1; }
         .nw-scene .nw-ob-art { position: absolute; left: -8px; bottom: 12px; width: 51%; max-width: 190px; transform: rotate(-5deg); }
-        .nw-ob .nw-welcome-art { grid-template-columns:1fr 1fr; }
+        .nw-ob .nw-welcome-art { grid-template-columns:1fr; }
         .nw-ob .nw-welcome-art img { width:100%; max-width:148px; height:auto; }
         .nw-ob[data-slide="medis"] { --accent:#075db8; --accent-ink:#064c99; --accent-tint:#d8edff; }
         .nw-ob[data-slide="medis"] .nw-ob-hero { background:linear-gradient(125deg,var(--surface),var(--info-tint)); }
@@ -505,7 +504,7 @@ export default async function render(root) {
 
       <header class="nw-ob-top">
         <div class="nw-ob-brand">
-          ${logoSvg(40)}
+          ${logoSvg(40, 'gabungan')}
           <div>
             <strong>NAWALA</strong>
             <span>Asisten AI &amp; Catatan Rapi</span>
@@ -518,7 +517,7 @@ export default async function render(root) {
         <span class="nw-welcome-kicker">Ruang untuk setiap percakapan</span>
         <h2>Percakapan bermakna.<br><span>Catatan tertata.</span></h2>
         <p>Tempat untuk bertanya, merapikan ide, dan menyusun dokumentasi percakapan yang bisa Anda tinjau kembali.</p>
-        <div class="nw-welcome-art">${logoSvg(110)}${logoSvg(110, 'medis')}</div>
+        <div class="nw-welcome-art">${logoSvg(168, 'gabungan')}</div>
         <div class="nw-welcome-tags"><span>Asisten harian</span><span>Catatan percakapan</span><span>Umum &amp; Medis</span></div>
       </aside>
 
@@ -603,7 +602,7 @@ export default async function render(root) {
     const mode = s.medical ? 'medis' : 'umum';
     el.dataset.slide = mode;
     el.querySelector('.nw-auth-mascot').src = s.medical ? 'assets/medis-hero.png' : 'assets/nawala-mascot-laptop.png';
-    el.querySelector('.nw-ob-brand img').replaceWith(h(logoSvg(40, mode)));
+    el.querySelector('.nw-ob-brand img').replaceWith(h(logoSvg(40, s.medical ? mode : 'gabungan')));
     el.querySelector('.nw-ob-brand strong').textContent = s.medical ? 'NAWALA Medis' : 'NAWALA';
     slideBox.innerHTML = `
       <article class="nw-ob-card">
@@ -700,6 +699,9 @@ export default async function render(root) {
   }
 
   function refresh() {
+    const medical = !showAuth && el.dataset.slide === 'medis';
+    el.querySelector('.nw-ob-brand strong').textContent = medical ? 'NAWALA Medis' : 'NAWALA';
+    el.querySelector('.nw-ob-brand img').replaceWith(h(logoSvg(40, medical ? 'medis' : 'gabungan')));
     landingEl.style.display = showAuth ? 'none' : 'flex';
     skipBtn.hidden = showAuth;
     authEl.hidden = !showAuth;
@@ -707,7 +709,7 @@ export default async function render(root) {
     tabRegister.setAttribute('aria-pressed', String(isRegister));
     titleEl.textContent = isRegister ? 'Mulai bersama NAWALA.' : 'Selamat datang.';
     descEl.textContent = isRegister
-      ? 'Daftar dengan email Anda, lalu pilih tampilan yang paling cocok.'
+      ? 'Daftar dengan email Anda, lalu pilih ruang Umum atau ajukan akses Medis.'
       : 'Masuk untuk melanjutkan percakapan dan catatan Anda.';
     noteEl.hidden = !isRegister;
     el.querySelector('#pw-help').hidden = !isRegister;
@@ -774,29 +776,17 @@ export default async function render(root) {
     refresh();
     try {
       const { error, data } = isRegister
-        ? await signUpWithEmail(email, password)
+        ? await signUpWithEmail(email, password, { onboarded: false })
         : await signInWithEmail(email, password);
       if (error) throw error;
       if (!data.session) {
-        if (isRegister) {
-          try { localStorage.setItem('nawala.pending_welcome', '1'); } catch { /* ignore */ }
-          markPendingHomeTutorial();
-        }
         errorEl.textContent = isRegister
           ? 'Akun berhasil dibuat. Cek email Anda untuk konfirmasi, lalu masuk.'
           : 'Tidak dapat masuk dengan akun ini.';
         errorEl.style.display = 'block';
         return;
       }
-      if (isRegister) {
-        markPendingHomeTutorial();
-        navigate('/welcome');
-        return;
-      }
-      let pendingWelcome = false;
-      try { pendingWelcome = localStorage.getItem('nawala.pending_welcome') === '1'; } catch { /* ignore */ }
-      if (pendingWelcome && !data.user?.user_metadata?.onboarded) {
-        markPendingHomeTutorial();
+      if (isRegister || data.user?.user_metadata?.onboarded === false) {
         navigate('/welcome');
         return;
       }
