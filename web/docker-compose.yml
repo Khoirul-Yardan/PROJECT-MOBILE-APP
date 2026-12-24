@@ -81,12 +81,11 @@ services:
   # Landing page promosi & unduh APK (port terpisah 8096 agar tidak bercampur dengan web app 8090).
   landing:
     build:
-      context: ../landingpage
+      context: ..
+      dockerfile: landingpage/Dockerfile
     container_name: ai-hub-landing
     depends_on:
       - relay
     ports:
       - "8096:80"
     restart: unless-stopped
-    volumes:
-      - ../NAWALA.apk:/usr/share/nginx/html/NAWALA.apk:ro

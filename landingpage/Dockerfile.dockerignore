@@ -1,0 +1,7 @@
+**
+!NAWALA.apk
+!landingpage/
+landingpage/**
+!landingpage/nginx.conf
+!landingpage/public/
+!landingpage/public/**

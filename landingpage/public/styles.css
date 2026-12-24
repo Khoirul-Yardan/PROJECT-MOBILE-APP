@@ -31,3 +31,8 @@ html{overflow-x:hidden}
 #tab-medis[aria-selected=true] { color:#071e38; background:#9addff; border-color:#9addff }
 #mode-panel[aria-labelledby="tab-medis"] { background:linear-gradient(135deg,#132d48,#0b192b); border-color:#366b93; color:#eefaff }
 #mode-panel[aria-labelledby="tab-medis"] :is(h3,.pixel-label,li,p) { color:#cceaff }
+
+.download-box .install-help{position:relative;max-width:520px;margin:16px auto 0;color:#fff;font-size:14px;line-height:1.6}
+.install-help summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.download-box .install-help p{font-size:14px;margin:12px 0}
+.install-help a{color:inherit;text-decoration:underline}
