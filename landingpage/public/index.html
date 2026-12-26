@@ -5,7 +5,11 @@
 <title>NAWALA — Aplikasi dokumentasi keperawatan</title>
 <meta name="description" content="Aplikasi perawat untuk dokumentasi percakapan perawat–pasien. Dari suara menjadi transkrip dan draf catatan yang bisa ditinjau kembali.">
 <link rel="icon" href="/logo-nw.webp?v=4"><link rel="preload" as="image" href="perawat.webp?v=4">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=anamnesis2"><link rel="stylesheet" href="install.css"><link rel="stylesheet" href="conversation.css?v=anamnesis2"><script src="landing.js?v=anamnesis2" defer></script><script src="guide.js?v=anamnesis2" defer></script>
+<link rel="preload" as="fetch" href="guide/dialogues.json?v=anamnesis2" crossorigin>
+<!-- theme-start -->
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=anamnesis2"><link rel="stylesheet" href="install.css"><link rel="stylesheet" href="conversation.css?v=anamnesis2">
+<!-- theme-end -->
+<script src="landing.js?v=ringan1" defer></script><script src="guide.js?v=ringan1" defer></script>
 </head>
 <body>
 <a class="skip" href="#konten">Lewati navigasi</a>
@@ -221,7 +225,7 @@
 
     </div>
     <div class="material">
-      <p id="guide-caption"></p>
+      <p id="guide-caption">NAWALA membantu perawat mencatat anamnesis dan berkomunikasi dengan pasien.</p>
       <div class="example"></div>
 
     </div>
@@ -249,19 +253,19 @@
   </div>
   <div class="screen-grid">
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Beranda">
-      <img width="585" height="1416" data-src="screens/home.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <img width="585" height="1416" data-src="screens/home.jpg?v=ruang3" loading="lazy" decoding="async" fetchpriority="low" alt="">
       <strong>Beranda</strong><span>Lihat catatan terbaru. Ketuk tanda tanya di kanan atas untuk memutar panduan.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Bot Perawat">
-      <img width="585" height="1416" data-src="screens/bots.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <img width="585" height="1416" data-src="screens/bots.jpg?v=ruang3" loading="lazy" decoding="async" fetchpriority="low" alt="">
       <strong>Bot Perawat</strong><span>Pilih Bot Dokumentasi Anamnesis di Android untuk merekam wawancara, atau Papan Komunikasi untuk membantu pasien menyampaikan kebutuhan.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Papan Komunikasi">
-      <img width="585" height="1416" data-src="screens/papan-komunikasi.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <img width="585" height="1416" data-src="screens/papan-komunikasi.jpg?v=ruang3" loading="lazy" decoding="async" fetchpriority="low" alt="">
       <strong>Papan Komunikasi</strong><span>Di tab Papan, sentuh Haus untuk menyampaikan “Saya haus, minta minum”.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Dokumentasi">
-      <img width="585" height="1416" data-src="screens/bpjs.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <img width="585" height="1416" data-src="screens/bpjs.jpg?v=ruang3" loading="lazy" decoding="async" fetchpriority="low" alt="">
       <strong>Dokumentasi</strong><span>Cari sesi dan cocokkan draf dengan ucapan asli sebelum membagikannya.</span>
     </button>
   </div>
@@ -299,7 +303,7 @@
     </article>
     <article>
       <h3>Versi web</h3>
-      <p>Buka Beranda, Bot untuk Papan Komunikasi, Dokumentasi dan Lainnya untuk akun serta tema. Rekaman suara memerlukan aplikasi Android.</p>
+      <p>Pilih Bot untuk Papan Komunikasi, Catatan untuk dokumentasi, atau Chat untuk bertanya kepada asisten. Rekaman suara memerlukan aplikasi Android.</p>
       <a class="button outline" href="/buka" target="_blank" rel="noopener">Pratinjau website ↗</a>
       <small>Masuk untuk mengakses catatan milik Anda.</small>
     </article>

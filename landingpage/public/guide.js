@@ -5,6 +5,10 @@
   const panel = $('#resources'), play = $('#guide-play'), pause = $('#guide-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const audio = new Audio();
+  const network = navigator.connection;
+  const saver = network?.saveData || ['slow-2g','2g'].includes(network?.effectiveType);
+  let buffering;
+  audio.preload = 'none';
   const status = $('#guide-status');
   const hint = 'Geser untuk berpindah adegan';
   const jaw = character.querySelector('.jaw');
@@ -62,7 +66,7 @@
       actions:'<a class="apk" download="NAWALA.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
     },
   ];
-  let index = -1, tracks = {}, voice = !reduced.matches, paused = false, elapsed = 0, generation = 0;
+  let index = -1, tracks = {}, voice = !reduced.matches && !saver, paused = false, elapsed = 0, generation = 0;
   let position = -105, origin = position;
   const stops = [0, 14, 0, 0, 0, 36, 20];
   let resumeAfterPanel = false, finished = false;
@@ -188,7 +192,7 @@
     }
   }
   function updateButtons() {
-    play.textContent = voice ? 'Bisukan' : play.classList.contains('needs-tap') ? 'Buka suara' : 'Dengarkan';
+    play.textContent = play.disabled ? 'Tanpa suara' : voice ? 'Bisukan' : play.classList.contains('needs-tap') ? 'Buka suara' : 'Dengarkan';
     play.setAttribute('aria-pressed', voice);
     character.setAttribute('aria-label', voice ? 'Matikan suara' : 'Dengarkan cerita');
     pause.textContent = finished ? '↺' : paused ? '▶' : 'Ⅱ';
@@ -198,6 +202,9 @@
   }
   function run() {
     const request = ++generation;
+    clearTimeout(buffering);
+    buffering = null;
+    audio.onwaiting = audio.onplaying = null;
     restBeak();
     audio.pause();
     updateButtons();
@@ -207,6 +214,7 @@
     const start = performance.now() - elapsed * 1000;
     function tick(now) {
       if (request !== generation) return;
+      if (audible && audio.readyState < 3 && !audio.ended) waitForSound();
       elapsed = Math.max(0,audible ? audio.currentTime : (now-start)/1000);
       if (elapsed >= scene.end || (audible && audio.ended)) {
         elapsed = scene.end;
@@ -228,6 +236,21 @@
     if (paused) return;
     status.textContent = audible ? 'Simulasi · suara AI' : hint;
     if (!audible) return tick(performance.now());
+    // Jika audio macet, lanjutkan adegan dari detik yang sama tanpa menunggu jaringan.
+    function waitForSound() {
+      if (request !== generation || buffering) return;
+      buffering = setTimeout(() => {
+        if (request !== generation || paused) return;
+        voice = false;
+        run();
+        audio.removeAttribute('src');
+        audio.load();
+        status.textContent = 'Koneksi lambat. Cerita berlanjut dengan teks.';
+      }, 3000);
+    }
+    audio.onwaiting = waitForSound;
+    audio.onplaying = () => { clearTimeout(buffering); buffering = null; };
+    waitForSound();
     if (audio.getAttribute('src') !== track.audio) audio.src = track.audio;
     audio.currentTime = elapsed;
     audio.play().then(() => {
@@ -298,6 +321,7 @@
     for (const section of panel.children) {
       if (section.matches('section')) section.hidden = section.id !== name;
     }
+    if (name === 'tampilan') loadScreens();
     if (name === 'steps') selectStep(2);
     if (name === 'install') $('.install-steps').open = true;
     panel.setAttribute('aria-label', {tampilan:'Tampilan aplikasi',steps:'Cara kerja',install:'Android dan versi web'}[name]);
@@ -376,18 +400,23 @@
   });
   play.disabled = character.disabled = true;
   async function readGuide(file, fallback) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
     try {
-      const response = await fetch('guide/'+file, {cache:'no-cache'});
+      const response = await fetch('guide/'+file, {signal:controller.signal});
       if (response.ok) return await response.json();
     } catch { /* Teks bawaan tetap dapat dibaca. */ }
+    finally { clearTimeout(timer); }
     return fallback;
   }
   readGuide('dialogues.json?v=anamnesis2',{}).then(dialogues => {
     tracks = dialogues;
+    if (!tracks.top) voice = false;
     film.forEach((scene,i) => {
       if (tracks[id(i)]) scene.end = tracks[id(i)].end;
     });
-    play.disabled = character.disabled = false;
+    play.disabled = character.disabled = !tracks.top;
+    if (!tracks.top) play.textContent = 'Tanpa suara';
     show(fromHash());
   });
 })();

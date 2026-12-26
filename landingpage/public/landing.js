@@ -29,15 +29,6 @@ function loadScreens() {
     if (!img.hasAttribute('src')) img.src = img.dataset.src;
   }
 }
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    loadScreens();
-  }, { rootMargin:'320px 0px' });
-  observer.observe(document.querySelector('.screen-gallery'));
-} else loadScreens();
-
 const screenImage = viewer.querySelector('img');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let selected = 0;
