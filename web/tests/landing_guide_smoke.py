@@ -19,7 +19,7 @@ def main():
         }""")
         page.goto(URL)
         page.wait_for_function("!document.querySelector('#guide-play').disabled")
-        page.wait_for_function("document.querySelector('#guide-caption').textContent.includes('Aplikasi')")
+        page.wait_for_function("document.querySelector('#guide-caption').textContent.includes('Yuk, lihat')")
         assert any('sapa-' in url for url in requests)
         assert page.evaluate('!track.paused && track.currentTime > 0')
         page.locator('#guide-motion').click()
@@ -39,14 +39,14 @@ def main():
           return [positions.size,shapes.size];
         }""")
         assert min(stats) > 10, stats
-        page.evaluate('track.currentTime = 10')
+        page.evaluate('track.currentTime = 13')
         page.wait_for_selector('.preview-cue')
         assert 'kanan atas' in page.locator('#guide-caption').inner_text()
         page.locator('.gallery-link').click()
         assert page.evaluate('track.paused')
         page.keyboard.press('Escape')
         page.wait_for_function('!track.paused && track.currentTime > 10')
-        for i,source in enumerate(['percakapan','kartu','terpandu','fitur-rekam','fitur-rekam','unduh'],1):
+        for i,source in enumerate(['percakapan','diarisasi','draf','tinjau','kartu','unduh'],1):
             page.locator('nav a').nth(i).click()
             page.wait_for_function("""source => track.src.includes(source+'-')
               && !track.paused && track.currentTime > .1""",arg=source)
@@ -80,12 +80,14 @@ def main():
         tab.locator('#guide-play.needs-tap').click()
         tab.wait_for_function('!track.paused && track.currentTime > .1')
         cues = tab.request.get(URL+'guide/dialogues.json').json()['fitur-rekam']['cues']
-        for cue in cues[1:5]:
+        for cue in cues[1:]:
             seconds, role = cue['at'] + .3, cue['role']
             tab.evaluate('s => track.currentTime=s', seconds)
             tab.wait_for_selector(f'[data-speaker="{role}"] .speaker-tag')
             assert tab.locator('.jaw').get_attribute('d').startswith('M354 139 C374 147 ')
-        tab.evaluate('s => track.currentTime=s', cues[-1]['at']+.2)
+        tab.locator('nav a[href="#diarisasi"]').click()
+        tab.wait_for_function('track.currentTime > .1')
+        tab.evaluate('track.currentTime=track.duration-1')
         tab.wait_for_selector('[data-beat="labels"] .turn')
         assert tab.locator('.lane').count() == 2
         assert tab.locator('.soundline span').count() == 4

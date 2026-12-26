@@ -19,8 +19,6 @@ nav a { font-size:.92rem; padding:9px clamp(7px,1vw,16px); white-space:nowrap; b
 nav a[aria-current] { background:white; box-shadow:0 2px 12px #1236640b; color:#00655f }
 main { flex:auto; display:flex; flex-direction:column; overflow:clip }
 .props { transform-origin:590px 251px }
-.speech-mark,[data-section=anamnesis] .download-mark { display:none }
-[data-section=anamnesis] .speech-mark { display:block }
 .props [data-item],[data-item=hello] .props { display:none }
 [data-item=mic] .props [data-item=mic],[data-item=water] .props [data-item=water],
 [data-item=notes] .props [data-item=notes],[data-item=check] .props [data-item=check],
@@ -119,8 +117,8 @@ h1 { font-size:clamp(1.6rem,2.7vw,2.65rem); line-height:1.1; margin:4px auto 0; 
 .chart q { display:block; font-weight:700 }
 .chart .field { display:flex; justify-content:space-between; border-bottom:1px solid #d5e4ee; padding:9px 0; gap:8px }
 .chart span { display:block; color:#874e10; margin-top:10px; font-weight:700; font-size:.9em }
-:is([data-beat=paper],[data-beat=symptom],[data-beat=onset],[data-beat=review]) .chart { transform:none; opacity:1; visibility:visible }
-:is([data-beat=paper],[data-beat=symptom],[data-beat=onset],[data-beat=review]) .ward { filter:blur(4px); opacity:.55 }
+:is([data-beat=paper],[data-beat=symptom],[data-beat=onset],[data-beat=review],[data-beat=handoff],[data-beat=doctor]) .chart { transform:none; opacity:1; visibility:visible }
+:is([data-beat=paper],[data-beat=symptom],[data-beat=onset],[data-beat=review],[data-beat=handoff],[data-beat=doctor]) .ward { filter:blur(4px); opacity:.55 }
 [data-beat=paper] .field b,[data-beat=symptom] .field+.field b { clip-path:inset(0 100% 0 0) }
 .field b { clip-path:inset(0) }
 [data-beat=review] .original { outline:2px solid #008375 }
@@ -143,7 +141,7 @@ h1 { font-size:clamp(1.6rem,2.7vw,2.65rem); line-height:1.1; margin:4px auto 0; 
   .ward { transition:transform 2.3s ease,filter .7s,opacity .7s }
   [data-section=fitur-rekam] .ward { transform:scale(1.09) translateX(-3%) }
   [data-section=fitur-komunikasi] .ward { transform:scale(1.12) translateX(-6%) }
-  [data-section=anamnesis] .ward { transform:scale(1.06) }
+
   .ward-cloud { animation:cruise 17s ease-in-out infinite alternate }
   @keyframes cruise { to { transform:translateX(60px) } }
   .pulse { stroke-dasharray:165 42; animation:monitor 2.3s linear infinite }
@@ -211,4 +209,28 @@ h1 { font-size:clamp(1.6rem,2.7vw,2.65rem); line-height:1.1; margin:4px auto 0; 
   .controls { padding-block:6px }
   .example { flex-wrap:nowrap; flex-shrink:0 }
   main { margin-bottom:0 }
+}
+
+.handoff,.handoff strong,.handoff p,
+:is([data-beat=handoff],[data-beat=doctor]) .pending { display:none }
+:is([data-beat=handoff],[data-beat=doctor]) .handoff {
+  display:block; margin-top:.7em; padding:.7em; background:#e1f6f2; border-radius:12px; color:#075951; font-weight:700
+}
+.handoff div { display:flex; align-items:center; justify-content:space-around; font-size:1.12em }
+.handoff b { color:#08766c; font-size:1.5em }
+.handoff span { text-align:center; margin:0; color:#19566a }
+[data-beat=doctor] .chart :is(.original,.field) { display:none }
+[data-beat=doctor] .handoff :is(strong,p) { display:block; margin:.6em 0 0 }
+[data-beat=doctor] .handoff p { font-size:1em; line-height:1.35; font-weight:500; color:#183955 }
+@media(prefers-reduced-motion:no-preference) {
+  .handoff,.handoff strong { animation:serahkan .65s ease-out both }
+  [data-beat=handoff] .handoff b { animation:kirim 1.6s ease-in-out infinite }
+  @keyframes serahkan { from { opacity:0; transform:translateY(12px) } }
+  @keyframes kirim { 50% { transform:translateX(9px) } }
+}
+
+@media(max-height:620px) {
+  :is([data-beat=doctor],[data-beat=handoff]) .chart { top:50% }
+  :is([data-beat=doctor],[data-beat=handoff]) .chart small { display:none }
+  .chart .handoff { margin-top:4px; padding:5px }
 }

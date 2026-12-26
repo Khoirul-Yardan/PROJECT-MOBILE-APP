@@ -16,11 +16,15 @@ def main():
         stage = page.locator('#guide')
         for width, height in [(390,844), (320,568), (844,390), (768,1024), (1366,768)]:
             page.set_viewport_size(dict(width=width,height=height))
-            for i, item in enumerate(['hello','mic','water','phone','notes','check','phone']):
+            for i, item in enumerate(['hello','mic','notes','notes','check','water','phone']):
                 page.locator('nav a').nth(i).click()
                 assert stage.get_attribute('data-item') == item
-                assert page.locator('.guide-sprite').bounding_box()['width'] > 75, (width,item)
-                if i and i != 2:
+                if i != 2:  # Di layar pendek transkrip memenuhi panggung.
+                    page.wait_for_function("document.querySelector('.guide-sprite').getBoundingClientRect().width > 75")
+                if i == 2:
+                    assert page.locator('.diarization').is_visible()
+                    assert page.locator('.turn').count() == 4
+                elif i and i != 5:
                     assert page.locator(f'.props [data-item="{item}"]').is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight+2'), (width,item)
         page.locator('#guide-next').click()
@@ -32,25 +36,25 @@ def main():
         page.keyboard.press('ArrowLeft')
         page.set_viewport_size(dict(width=390,height=844))
         cdp = page.context.new_cdp_session(page)
-        for x,y,expected in [(180,220,'mic'),(50,440,'water'),(340,440,'mic')]:
+        for x,y,expected in [(180,220,'mic'),(50,440,'notes'),(340,440,'mic')]:
             for kind, points in [('touchStart',[dict(x=180,y=440)]), ('touchMove',[dict(x=x,y=y)]), ('touchEnd',[])]:
                 cdp.send('Input.dispatchTouchEvent',dict(type=kind,touchPoints=points))
             page.wait_for_timeout(300)
             assert stage.get_attribute('data-item') == expected
-        page.locator('nav a').nth(2).click()
+        page.locator('nav a').nth(5).click()
         assert page.locator('.patient-board').is_visible()
         assert not page.locator('.nurse-arm').is_visible()
         assert not page.locator('.demo,.finger,.try-demo').count()
-        page.locator('nav a').nth(5).click()
+        page.locator('nav a').nth(4).click()
         page.locator('.example button').last.click()
         assert page.locator('#step-count').inner_text() == '3 dari 3'
         page.keyboard.press('Escape')
-        page.locator('#guide-next').click()
+        page.locator('nav a').last.click()
         assert '.apk?v=' in page.locator('.apk').get_attribute('href')
         page.locator('[data-panel=install]').click()
         assert page.locator('.install-help').is_visible()
         page.keyboard.press('Escape')
-        for i, label in enumerate(['Bot Dokumentasi Anamnesis','Papan Komunikasi','Bot Voice Transkrip'],1):
+        for i, label in enumerate(['Bot Dokumentasi Anamnesis','Transkrip dan diarisasi','Draf dokumen','Dari perawat ke dokter','Papan Komunikasi'],1):
             page.locator('nav a').nth(i).click()
             assert label.lower() in page.locator('h1').inner_text().lower()
         page.locator('.gallery-link').click()

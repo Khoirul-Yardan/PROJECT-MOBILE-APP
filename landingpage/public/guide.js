@@ -10,8 +10,7 @@
   const jaw = character.querySelector('.jaw');
   const mouth = character.querySelector('.mouth');
   const tongue = character.querySelector('.tongue');
-  let envelopes = {}, frame, openness = 0;
-  fetch('guide/mouth.json').then(r => r.json()).then(data => { envelopes = data; }).catch(() => {});
+  let frame, openness = 0;
   function articulate(value) {
     const y = 148 + value * 22;
     jaw.setAttribute('d', `M354 139 C374 ${y-1} 391 ${y+14} 399 ${y} L411 140 Z`);
@@ -23,17 +22,33 @@
     openness = 0;
     articulate(0);
   }
-  // Batas potongan berada di jeda antarkalimat rekaman Gemini lokal.
+  // Teks singkat tetap tersedia jika berkas dialog gagal dimuat.
   const film = [
     {
-      title:'Dari percakapan ke catatan keperawatan', item:'hello', end:6.32,
+      title:'Dokumentasi anamnesis dan komunikasi pasien', item:'hello', end:6.32,
       subtitles:[[0,'Halo, aku pemandu NAWALA.'],[2,'Aplikasi ini membantu mengubah percakapan perawat dan pasien menjadi catatan.']],
       beats:[[0,'Halo! Aku NAWALA.','guide'],[2.6,'Boleh saya rekam percakapan kita?','nurse'],[4.9,'Boleh, Bu.','patient']],
     },
     {
-      title:'Bot Dokumentasi Anamnesis · Rekam dengan izin pasien', item:'mic', end:4.68,
+      title:'Bot Dokumentasi Anamnesis', item:'mic', end:4.68,
       subtitles:[[0,'NAWALA membantu merekam percakapan perawat dan pasien.']],
       beats:[[0,'Apa yang dirasakan hari ini?','nurse'],[2.1,'Saya mual sejak pagi.','patient']],
+    },
+    {
+      title:'Transkrip dan diarisasi', item:'notes', end:8,
+      subtitles:[[0,'Percakapan diubah menjadi teks. Diarisasi memisahkan giliran bicara.'],[4,'Peran perawat dan pasien ditentukan dari konteks.']],
+      beats:[[0,'Siapa yang berbicara, dan kapan?','guide']],
+    },
+    {
+      title:'Draf dokumen keperawatan', item:'notes', end:5.58,
+      subtitles:[[0,'Suara diubah menjadi transkrip dan draf catatan.'],[3.48,'Transkrip asli tetap bisa dibaca.']],
+      beats:[[0,'Saya mual sejak pagi.','patient'],[1.25,'','paper'],[2.3,'','symptom'],[3.6,'','onset']],
+    },
+    {
+      title:'Dari perawat ke dokter', item:'check', end:10,
+      subtitles:[[0,'Perawat perlu memeriksa dan memperbaiki hasilnya sebelum dibagikan.'],[5,'Dokter memvalidasi informasi klinis di luar aplikasi untuk mendukung administrasi BPJS.']],
+      beats:[[0,'','review'],[5,'','handoff'],[7,'','doctor']],
+      actions:'<button data-panel="steps">Lihat langkah</button>',
     },
     {
       title:'Papan Komunikasi Pasien', item:'water', end:7.08,
@@ -41,34 +56,18 @@
       beats:[[0,'Sulit bicara? Sentuh kartunya.','guide'],[3.5,'Saya haus, minta minum.','patient']],
     },
     {
-      title:'Bot Voice Transkrip', item:'phone', end:8.07,
-      subtitles:[[0,'Bot Voice Transkrip menyediakan pertanyaan terstandar melalui suara.'],[4.95,'Pilih bantuan yang sesuai dengan kebutuhan komunikasi pasien.']],
-      beats:[[0,'Suara aplikasi · Apa keluhan Anda?','tts'],[2.3,'Saya mual.','patient'],[3.8,'Suara aplikasi · Sejak kapan?','tts'],[5.85,'Sejak pagi.','patient']],
-    },
-    {
-      title:'Draf dokumen keperawatan', item:'notes', source:'fitur-rekam', start:4.68, end:5.58,
-      subtitles:[[0,'Suara diubah menjadi transkrip dan draf catatan.'],[3.48,'Transkrip asli tetap bisa dibaca.']],
-      beats:[[0,'Saya mual sejak pagi.','patient'],[1.25,'','paper'],[2.3,'','symptom'],[3.6,'','onset']],
-    },
-    {
-      title:'Tinjau sebelum berbagi', item:'check', source:'fitur-rekam', start:10.26, end:3.84,
-      subtitles:[[0,'Perawat perlu memeriksa dan memperbaiki hasilnya sebelum dibagikan.']],
-      beats:[[0,'','review']],
-      actions:'<button data-panel="steps">Lihat langkah</button>',
-    },
-    {
       title:'Mulai bersama NAWALA', item:'phone', end:8.67,
-      subtitles:[[0,'Untuk merekam dengan mikrofon ponsel, pilih Unduh APK Android.'],[4.4,'Kalau ingin membuka aplikasi lewat browser, pilih Buka versi web.']],
-      beats:[[0,'Rekam di Android','guide'],[4.4,'Tinjau catatan di web','guide']],
+      subtitles:[[0,'Untuk merekam dengan mikrofon ponsel, pilih Unduh APK Android.'],[4.4,'Untuk mencoba Papan Komunikasi, pilih Buka web di kanan atas.']],
+      beats:[[0,'Rekam di Android','guide'],[4.4,'Coba Papan Komunikasi','guide']],
       actions:'<a class="apk" download="NAWALA.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
     },
   ];
-  let index = -1, narration = [], tracks = {}, voice = !reduced.matches, paused = false, elapsed = 0, generation = 0;
+  let index = -1, tracks = {}, voice = !reduced.matches, paused = false, elapsed = 0, generation = 0;
   let position = -105, origin = position;
-  const stops = [0, 14, 36, 6, 0, 0, 20];
+  const stops = [0, 14, 0, 0, 0, 36, 20];
   let resumeAfterPanel = false, finished = false;
   const id = i => links[i].hash.slice(1);
-  const fromHash = () => location.hash === '#fitur' ? 1 : Math.max(0, links.findIndex(a => a.hash === location.hash));
+  const fromHash = () => ['#fitur','#anamnesis'].includes(location.hash) ? 1 : Math.max(0, links.findIndex(a => a.hash === location.hash));
   const lineAt = (cues,time) => cues.reduce((last,cue) => cue[0] <= time ? cue : last, cues[0]);
   function complete() {
     audio.pause();
@@ -96,7 +95,9 @@
   }
   function drawTurns(track, labelled) {
     // Simulasi memakai waktu klip sintetis. Tidak ada identifikasi suara pengunjung.
-    const turns = track.cues.filter(c => c.role === 'nurse' || c.role === 'patient');
+    // Contoh transkrip dimulai sesudah pasien menyetujui perekaman.
+    const turns = track.cues.filter(c =>
+      (c.role === 'nurse' || c.role === 'patient') && !['izin','boleh'].includes(c.key));
     const start = turns[0].at;
     const duration = turns.at(-1).until - start;
     const lanes = $('.lanes'), transcript = $('.turns');
@@ -137,7 +138,9 @@
   function dialogueAt(track, time) {
     const cue = track.cues.reduce((last,c) => c.at <= time ? c : last,track.cues[0]);
     root.classList.toggle('preview-cue', cue.key === 'preview');
-    const role = cue.role;
+    const progress = (time-cue.at)/(cue.until-cue.at);
+    const part = cue.parts && lineAt(cue.parts,progress);
+    const role = part?.[2] || cue.role;
     const person = names[role];
     const split = role === 'split' || role === 'labels';
     if (person) {
@@ -146,15 +149,12 @@
     } else if (root.dataset.speaker) delete root.dataset.speaker;
     speakerTag.hidden = !person;
     splitView.hidden = !split;
-    if (split && splitMode !== role) drawTurns(track, role === 'labels');
+    if (split && splitMode !== role) drawTurns(tracks['fitur-rekam'], role === 'labels');
     splitMode = split ? role : '';
-    const progress = (time-cue.at)/(cue.until-cue.at);
-    const part = cue.parts && lineAt(cue.parts,progress);
-    const beat = part?.[2] || role;
     const text = part?.[1] || cue.text;
     const caption = person ? person+' · '+cue.text : text;
     const bubble = person ? cue.text : cue.bubble || '';
-    return [bubble,beat,caption];
+    return [bubble,role,caption];
   }
   function paint(time) {
     const scene = film[index];
@@ -203,13 +203,11 @@
     updateButtons();
     const scene = film[index];
     const track = tracks[id(index)];
-    const entry = track || narration.find(item => item.id === (scene.source || id(index)));
-    const audible = voice && !!entry;
-    const offset = track ? 0 : scene.start || 0;
+    const audible = voice && !!track;
     const start = performance.now() - elapsed * 1000;
     function tick(now) {
       if (request !== generation) return;
-      elapsed = Math.max(0,audible ? audio.currentTime-offset : (now-start)/1000);
+      elapsed = Math.max(0,audible ? audio.currentTime : (now-start)/1000);
       if (elapsed >= scene.end || (audible && audio.ended)) {
         elapsed = scene.end;
         paint(elapsed);
@@ -218,7 +216,7 @@
       }
       paint(elapsed);
       if (!reduced.matches) {
-        const sample = (track?.levels || envelopes[entry?.audio])?.[Math.floor((elapsed+offset)*40)];
+        const sample = track?.levels?.[Math.floor(elapsed*40)];
         openness += (parseInt(sample || '0',16)/15 - openness)*.52;
         if (root.dataset.speaker) {
           root.style.setProperty('--talk',openness.toFixed(2));
@@ -228,10 +226,10 @@
       frame = requestAnimationFrame(tick);
     }
     if (paused) return;
-    status.textContent = voice ? 'Simulasi · suara AI' : hint;
+    status.textContent = audible ? 'Simulasi · suara AI' : hint;
     if (!audible) return tick(performance.now());
-    if (audio.getAttribute('src') !== entry.audio) audio.src = entry.audio;
-    audio.currentTime = elapsed + offset;
+    if (audio.getAttribute('src') !== track.audio) audio.src = track.audio;
+    audio.currentTime = elapsed;
     audio.play().then(() => {
       if (request === generation) tick(performance.now());
     }).catch(error => {
@@ -384,8 +382,7 @@
     } catch { /* Teks bawaan tetap dapat dibaca. */ }
     return fallback;
   }
-  Promise.all([readGuide('narration.json',{sections:[]}),readGuide('dialogues.json',{})]).then(([data,dialogues]) => {
-    narration = data.sections;
+  readGuide('dialogues.json?v=anamnesis2',{}).then(dialogues => {
     tracks = dialogues;
     film.forEach((scene,i) => {
       if (tracks[id(i)]) scene.end = tracks[id(i)].end;

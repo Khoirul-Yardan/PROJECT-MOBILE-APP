@@ -1,29 +1,34 @@
 {
   "top": {
-    "audio": "guide/audio/sapa-f7612823f646.mp3",
-    "end": 22.891,
+    "audio": "guide/audio/sapa-4b96506943ca.mp3",
+    "end": 17.982,
     "cues": [
       {
         "at": 0.0,
-        "until": 1.96,
+        "until": 8.531,
         "role": "guide",
-        "text": "Halo, aku pemandu NAWALA.",
-        "key": "top"
+        "text": "Halo, aku pemandu NAWALA. Yuk, lihat cara perawat mendokumentasikan anamnesis dan membantu pasien yang sulit bicara.",
+        "key": "kenalan",
+        "parts": [
+          [
+            0,
+            "Halo, aku pemandu NAWALA.",
+            "guide"
+          ],
+          [
+            0.32,
+            "Yuk, lihat cara perawat mendokumentasikan anamnesis dan membantu pasien yang sulit bicara.",
+            "guide"
+          ]
+        ],
+        "bubble": "Halo! Aku NAWALA."
       },
       {
-        "at": 1.96,
-        "until": 6.17,
-        "role": "guide",
-        "text": "Aplikasi ini membantu mengubah percakapan perawat dan pasien menjadi catatan.",
-        "key": "top"
-      },
-      {
-        "at": 6.57,
-        "until": 15.021,
+        "at": 8.981,
+        "until": 17.432,
         "role": "guide",
         "text": "Mau lihat tampilan aplikasinya? Pilih tombol Tampilan di kanan atas halaman ini. Lalu pilih gambar untuk memperbesarnya.",
         "key": "preview",
-        "bubble": "Tampilan di kanan atas ↗",
         "parts": [
           [
             0,
@@ -37,35 +42,19 @@
             0.68,
             "Lalu pilih gambar untuk memperbesarnya."
           ]
-        ]
-      },
-      {
-        "at": 15.771,
-        "until": 20.671,
-        "role": "nurse",
-        "text": "Pak, boleh saya rekam percakapan kita untuk catatan keperawatan?",
-        "key": "izin"
-      },
-      {
-        "at": 21.051,
-        "until": 21.891,
-        "role": "patient",
-        "text": "Boleh, Bu.",
-        "key": "boleh"
+        ],
+        "bubble": "Tampilan di kanan atas ↗"
       }
     ],
-    "levels": "09dcddfffffe9640000000007d9305ff30ad9addcaa9dc9ab9baaccb8a9b9610000000000000000000000000cb52ad837ffcac9babbaceedaaddbddfffeaa706cabccbaacb8afb86007d8a16cfe737dd30ceba9704a7effeefe8005aa867735886468759ceffcaabba99cb759715aa809cb502aca853300000000000000000000000000000000000000adefeeeefeddffea313ceddb7adbdddb9bb847aa24aaa97a8cca9999abbccb94000000000000000000000028a997789ccc655002cccccabbba820abba984069998889abbccdcb966aa72004aefffffedb89da209ddaaa6455bffffffeffeda88aaaba9864300000000000000000000008acedb987678adffed91001beebbdcb9655aba988876adfffbd747ba9479538bbb98b6a89faa6cfffbcefffeedc94000000000000000000000000000000000000003abeefefeffebba400000000000039bbeeeddbcdbbbb9776538ca6deccccdee7cc6000058bbbeefffe34ebd507cb50ac707dcba8022a500009cefefb851000000000002beed800ad90032069a803cb60acaba67c905caccbaaa983005bcefeb64000000000000000000056beddccbffd889deeb5000000000000000000000000000000000000000000000000000000",
+    "levels": "00000000007bfffedeedddcb9740000000000008db9500067efeb600adbbdddcdddceedcddcddceeffddeeeedb97400000000000000000058dfffd8200000389bba989dea20069cddbccc7009abdddcbbddda3049bbcdcbaba5069bbbbaba67bba87769506bba9778aaaa98999888778776bddc999875000000000009feddfededcddceddccb57c730bbb9899967aabcbbcddcccbbbb97687dddddf93005cb50aabbca7aa8542000000000000000000000000000000000000007deeedeeffedefed5209dddc97dccedcabb9659b618bb987abcaa999aabbbba6000000000000000000000006aa98778add955300acdcdbabbaa505cbba86138998888aabbcdcca768b940014defffffdca8bc402ddc9b93457efffffefffdb989abbaa9753100000000000000000000049cddda876589cdffdc40005dfcbcdba7657baa888877cfffbe955aba64a726abca6baa98ecb84ffffadfffeedda7000000000000000000000000000000000",
     "provider": "Gemini",
     "voices": {
-      "nurse": "Sulafat",
-      "patient": "Charon",
-      "guide": "Puck",
-      "tts": "Kore"
+      "guide": "Puck"
     }
   },
   "fitur-rekam": {
-    "audio": "guide/audio/percakapan-72eb4c630c83.mp3",
-    "end": 33.881,
+    "audio": "guide/audio/percakapan-433518498148.mp3",
+    "end": 25.331,
     "cues": [
       {
         "at": 0.0,
@@ -73,7 +62,6 @@
         "role": "guide",
         "text": "Bot Dokumentasi Anamnesis merekam percakapan perawat dan pasien, lalu menyusun draf catatan. Nah, coba dengarkan contohnya.",
         "key": "bot-dok",
-        "bubble": "Yuk, dengarkan contohnya.",
         "parts": [
           [
             0,
@@ -87,78 +75,173 @@
             0.76,
             "Nah, coba dengarkan contohnya."
           ]
-        ]
+        ],
+        "bubble": "Yuk, dengarkan contohnya."
       },
       {
-        "at": 8.771,
-        "until": 11.401,
+        "at": 8.631,
+        "until": 13.531,
+        "role": "nurse",
+        "text": "Pak, boleh saya rekam percakapan kita untuk catatan keperawatan?",
+        "key": "izin"
+      },
+      {
+        "at": 13.911,
+        "until": 14.751,
+        "role": "patient",
+        "text": "Boleh, Bu.",
+        "key": "boleh"
+      },
+      {
+        "at": 15.331,
+        "until": 17.961,
         "role": "nurse",
         "text": "Apa yang Bapak rasakan hari ini?",
         "key": "keluhan"
       },
       {
-        "at": 11.861,
-        "until": 13.681,
+        "at": 18.421,
+        "until": 20.241,
         "role": "patient",
         "text": "Saya mual, Bu.",
         "key": "mual"
       },
       {
-        "at": 14.081,
-        "until": 16.001,
+        "at": 20.641,
+        "until": 22.561,
         "role": "nurse",
         "text": "Sejak kapan mualnya, Pak?",
         "key": "kapan"
       },
       {
-        "at": 16.321,
-        "until": 18.221,
+        "at": 22.881,
+        "until": 24.781,
         "role": "patient",
         "text": "Sejak tadi pagi.",
         "key": "pagi"
-      },
-      {
-        "at": 19.121,
-        "until": 24.671,
-        "role": "split",
-        "text": "Diarisasi memisahkan bagian percakapan berdasarkan siapa yang berbicara.",
-        "key": "pisah",
-        "parts": [
-          [
-            0,
-            "Tadi ada dua suara, kan?"
-          ],
-          [
-            0.3,
-            "Diarisasi memisahkan bagian percakapan berdasarkan siapa yang berbicara."
-          ]
-        ]
-      },
-      {
-        "at": 25.091,
-        "until": 33.331,
-        "role": "labels",
-        "text": "Dari konteks, pembicara pertama adalah perawat dan yang kedua pasien. Perawat tetap memeriksa hasilnya.",
-        "key": "label",
-        "parts": [
-          [
-            0,
-            "Dari konteks percakapan, pembicara pertama diberi label perawat, dan yang kedua, pasien."
-          ],
-          [
-            0.68,
-            "Perawat bisa memeriksa kembali hasilnya."
-          ]
-        ]
       }
     ],
-    "levels": "000000000bdffec606efd838cfcddcccb5bdcca9adecaccdccbdddddcb9a9aa9bbbbcabba99657acdcbdb608ceedc83d982abcb76bd907ecddb5bbcdcdcccddb58bdcbca4accabaa96bbba8889dfd9300000000009bdedccccdffdcdecdffeb998ecdcaacddc6542acb922aa9503aa8875432000000000000000000009bdccba88863007aecbeccb9ecefffdb808feddaabeccd89ec98789987654000000000000000000000000000000000000000000000000003cfee6000006ffedddeeeeeffddff606fe98cdcabccafc7000adcccbbbddc7ba689bbabba988877774000000000000000000000000000000000343effefffeeddeb50000000000000000000048abddcccdcbccddccdddccb86567999874000000000000000000000007ffdfcd9ffc1005cdc7000bedbaaaaaabccdccba99aaaaa91007abbbbcb60000000000000000000000058bb878a8dfffffa0000004dfcacf800cfeefddb89979dedca87775441000000000000000000000000000000000000000000000000000000ffffdb888aeffffaaefb8ccefd9ca7cdfffdcffc5008ddccb8876400000000000000000000478cdfffcbca8bd7dddc97aaaa8bccabdcabdcbc9cc722ba9a8bcb77bb8770aa8206bb504bedb3000ddaaa8cc788c86896a96005aba987988bddeed50006edbaa9eb98bc9459ccd98b900000000000000000388ffffeef5056ffdc69f8056009d4225cb804bcc90007eedddbddba9500000000000005f998ab7078dcaddb03d8c00aefffaceefdd9abb76798ccbabcd88aaa923b6ddecddffd930000000000000000000000006cbbabba853a877abadfffffeb83000000009fe89999cdefb65420000000000000000000000000000000000008b6ccccdcefff8006ce9a8ecbdcccc9c73798c807aacbbedddeffffdb999bfdcbccba873000000000000000000000000",
+    "levels": "000000000bdffec606efd838cfcddcccb5beccaaadecaccdccbdddddcb9a9aa9bbbbcabba99657bcdcbdb608ceedc83da82abcb76bd907ecddb5cbcdcdcccddb58bdcbca4accabaa96bbba8889dfd9300000000009bdedccccdffdcdecdffeb998ecdcaacedc6542acb922aa9503aa8875432000000000000000000009bdccba88863007aecbedcb9ecefffdb908feddaabeccd89ec98789987654000000000000000000000000000000000008beefefefffdbc500000000000035cadefedccecbbba877646acaafdcccdffabd9000036bbcdeefff80dbe905ad806cb00ddbba5039900005befefd9620000000000025eeeb306dc4023057a940ad906cbbb97bb209dbccbaa986000acdffc852000000000000000000459deddcbfffa89cdfd730000000000000000000000000000000000000000000000bfeeb000001dfeedddeeeeefebffb00cfb8bdcb9cd9de9200abdccbabcdd99c869acaaba988877776100000000000000000000000000000000244bffeffffeedde600000000000000000000079bcddcccdcbccdcccdddcca6566999876300000000000000000000003dfdffdaaff6004adca0007eec9baaaabcccdcba989aaaaa4000aabbbcb90000000000000000000000046aba77a9bfffffd10000007fea9fc404fefeedd88987cedcb9777654200000000000000000000000000000000000000000",
     "provider": "Gemini",
     "voices": {
       "nurse": "Sulafat",
       "patient": "Charon",
-      "guide": "Puck",
-      "tts": "Kore"
+      "guide": "Puck"
+    }
+  },
+  "diarisasi": {
+    "audio": "guide/audio/diarisasi-4472220d66e7.mp3",
+    "end": 13.041,
+    "cues": [
+      {
+        "at": 0.0,
+        "until": 12.491,
+        "role": "guide",
+        "text": "Nah, percakapan tadi diubah menjadi teks. Dengan diarisasi, NAWALA memisahkan siapa yang berbicara dan kapan. Dari konteks percakapan, kita bisa menandai bagian perawat dan pasien.",
+        "key": "diarisasi",
+        "parts": [
+          [
+            0,
+            "Nah, percakapan tadi diubah menjadi teks.",
+            "split"
+          ],
+          [
+            0.26,
+            "Dengan diarisasi, NAWALA memisahkan siapa yang berbicara dan kapan.",
+            "split"
+          ],
+          [
+            0.63,
+            "Dari konteks percakapan, kita bisa menandai bagian perawat dan pasien.",
+            "labels"
+          ]
+        ]
+      }
+    ],
+    "levels": "0000000016bdeedecbb9899654200007b89429b97429b707abb95488898776bddfd89ffdecb977edb9bccca7efb5deb310acba601677640000000000000000000000cffdddefffffcfffeec8bb8997888669887788accbb7200000000000bdcb657abccaaaaa99abccccdcceeda9879a97507bcba99ab6aa999307bbcccba8b98879a5168989958addccca758ffded977dc923bb997540000000000000000000000000000001008ffffaff920bffee9bd958724b8a607aa84589a8203bbccbcccbbcc846aa31dfdadfccbdddeeecddccddb9aaabcdc88afdcd9659bdbbb9506b79aaa97769cddc3000000eeefd96eec9b987aaa987756200000000000000000000000000000",
+    "provider": "Gemini",
+    "voices": {
+      "guide": "Puck"
+    }
+  },
+  "fitur-ai": {
+    "audio": "guide/audio/draf-b599a97c1892.mp3",
+    "end": 13.201,
+    "cues": [
+      {
+        "at": 0.0,
+        "until": 12.651,
+        "role": "guide",
+        "text": "Dari transkrip tadi, NAWALA menyusun draf dokumentasi keperawatan. Pasien bilang mual, sejak tadi pagi. Keluhan dan waktu mulai dicatat berdampingan dengan ucapan asli pasien.",
+        "key": "catatan",
+        "parts": [
+          [
+            0,
+            "Dari transkrip tadi, NAWALA menyusun draf dokumentasi keperawatan.",
+            "paper"
+          ],
+          [
+            0.39,
+            "Pasien bilang mual,",
+            "symptom"
+          ],
+          [
+            0.52,
+            "sejak tadi pagi.",
+            "onset"
+          ],
+          [
+            0.64,
+            "Keluhan dan waktu mulai dicatat berdampingan dengan ucapan asli pasien.",
+            "onset"
+          ]
+        ]
+      }
+    ],
+    "levels": "000000003dfffcdffe406acffec7ba64cfd4000abba95449aabccdc950000000000000008bcddedddeffeeccdeedccccbcdddb9bab9cdcdc9356cffd66610cf709bacddcaa4acc978798a305a701acefecbdbb9107cca966554100000000000000000000000000004ffeaa9aa99bbbbabccddc87cfefeecccbbdeeeffefeca987300000000002476cd748efe5040cfe8bea10ceec9666aaa9765300000000000000000000000000000059cdbbbaa8aabbbcccbaa99850dfddddceb22108cbbbbaaaabbcccdcb94209c8308cedc20bf90000ec898ddcbb71ab999999bccbba64bb9abaaa7608d804befe304ffffb9acb9b78ce602bdbacbb7aa97776532000000000000000000000000",
+    "provider": "Gemini",
+    "voices": {
+      "guide": "Puck"
+    }
+  },
+  "cara-kerja": {
+    "audio": "guide/audio/tinjau-2ccd016aca99.mp3",
+    "end": 15.921,
+    "cues": [
+      {
+        "at": 0.0,
+        "until": 15.371,
+        "role": "guide",
+        "text": "Perawat mencocokkan draf dengan transkrip asli dan memperbaikinya bila perlu. Setelah itu, perawat menyerahkan dokumen kepada dokter di luar aplikasi. Dokter memeriksa dan memvalidasi informasi klinis untuk mendukung proses administrasi BPJS.",
+        "key": "cek-bpjs",
+        "parts": [
+          [
+            0,
+            "Perawat mencocokkan draf dengan transkrip asli dan memperbaikinya bila perlu.",
+            "review"
+          ],
+          [
+            0.33,
+            "Setelah itu, perawat menyerahkan dokumen kepada dokter di luar aplikasi.",
+            "handoff"
+          ],
+          [
+            0.63,
+            "Dokter memeriksa dan memvalidasi informasi klinis",
+            "doctor"
+          ],
+          [
+            0.84,
+            "untuk mendukung proses administrasi BPJS.",
+            "doctor"
+          ]
+        ]
+      }
+    ],
+    "levels": "0000000000008aacdedca9999a9acec1000008bcbb938bed829bd80006cebbcb649acefd945346bc9aaa988743b9dddb9d5088ff9078acbadfd58899bded85007ffddddedc95ead9aeeeea4074a9999bbccc977cdffffffe40beaccca9aa9875100000000000000001adfbb409dccaba7899850007aaaccefa30000000be9eeeddefd210acbabcc9bcb7228cbab9aa82058979ababb727d30cfd8eec98bb9600007cc7c8778adecddceefffeacbdd628bb568bbb9ece9a876543000000000000000000000019fffa00009ddbbb8db9bcdbcccabd927cffbdedd88cecabbaa9547cbbbaa68baa9dde89779a8447b899aaa99c993069a988889abdefda1006dec68f920cfddbefb606adaa984a7edccf7cbdb78bd6037ccbbbaa047aaaabbf9bcb89fff40dffa87cffd989998876cdeebba60000000000000000000000000000",
+    "provider": "Gemini",
+    "voices": {
+      "guide": "Puck"
     }
   },
   "fitur-komunikasi": {
@@ -211,76 +294,34 @@
       "tts": "Kore"
     }
   },
-  "anamnesis": {
-    "audio": "guide/audio/terpandu-83c77eb630c7.mp3",
-    "end": 20.501,
+  "unduh": {
+    "audio": "guide/audio/unduh-4c4861c88ae2.mp3",
+    "end": 8.521,
     "cues": [
       {
         "at": 0.0,
-        "until": 9.491,
+        "until": 7.971,
         "role": "guide",
-        "text": "Di Bot Voice Transkrip, aplikasi yang membacakan pertanyaan. Pasien menjawab, lalu perawat memeriksa teksnya. Dengarkan, ya.",
-        "key": "bot-voice",
-        "bubble": "Aplikasi bertanya, pasien menjawab.",
+        "text": "Untuk merekam anamnesis, unduh aplikasi Android. Untuk mencoba Papan Komunikasi, pilih Buka web di kanan atas.",
+        "key": "akhir",
         "parts": [
           [
             0,
-            "Di Bot Voice Transkrip,"
+            "Untuk merekam anamnesis, unduh aplikasi Android.",
+            "guide"
           ],
           [
-            0.24,
-            "aplikasi yang membacakan pertanyaan."
-          ],
-          [
-            0.53,
-            "Pasien menjawab,"
-          ],
-          [
-            0.66,
-            "lalu perawat memeriksa teksnya."
-          ],
-          [
-            0.88,
-            "Dengarkan, ya."
+            0.45,
+            "Untuk mencoba Papan Komunikasi, pilih Buka web di kanan atas.",
+            "guide"
           ]
         ]
-      },
-      {
-        "at": 10.171,
-        "until": 12.341,
-        "role": "tts",
-        "text": "Apa keluhan Anda saat ini?",
-        "key": "tanya"
-      },
-      {
-        "at": 12.841,
-        "until": 14.661,
-        "role": "patient",
-        "text": "Saya mual, Bu.",
-        "key": "mual"
-      },
-      {
-        "at": 15.161,
-        "until": 17.501,
-        "role": "tts",
-        "text": "Sejak kapan keluhan itu dirasakan?",
-        "key": "sejak"
-      },
-      {
-        "at": 18.051,
-        "until": 19.951,
-        "role": "patient",
-        "text": "Sejak tadi pagi.",
-        "key": "pagi"
       }
     ],
-    "levels": "0000000077659ddccbcccccbaaa645688766fffff525431243aeedcecabab3046bdeeffeee407b6cba820000000000000000abc8109bbb6057ca97debf7bddcefecacdddbcbabbb93299cb6005acddedc84bde800ffeefecc95199876655300000000000000000000000abbaefa5ddccabcbabb98ba99989acded30000000000006abbbaaabbfffc404f8eedccbddc420adddeffefc26efcdec603ca528d858766653100000000000000000179aaa988858007eeffffecbbbcc950000000000000000000000000000000000000dfeb200008ffcba86400004aeedfdca79bcdb9799cdc989878cccba967866cbbdb60249aaabbcceda73000000000000000000000343dffeeffeedddc500000000000000000000289bdcccccccbbcccccdccbb955578998660000000000000000000007aa9fecb9ffc93005bfdc80000bedcb9aba9742007fecfdbaccba9778ba407eb88bcc8cba8897cca7148a98667750000000000000000000000057ab868a8dfffffa0000002cfcabfc205ffedecb88979cdcba8777544200000000000000000000000000000000000000000",
+    "levels": "0000000000deddc6de9009dd9da407cddd989bdddbccddcccba9a9ab8dddeffabbba972000000007ffefedbfdcca8add920bcca36abca899a9edca36adeffd9edcbccba500000000000000000000003fffdb5ec50eedee89dfebadeb60adca39dceca5bdccdedccb766bbb99a898bddeefeb20000000000000cfffefffea74bffc50ceedeefeddd700189eea3008fdeedddc88cda02abba799997764000000000000000000000000000000",
     "provider": "Gemini",
     "voices": {
-      "nurse": "Sulafat",
-      "patient": "Charon",
-      "guide": "Puck",
-      "tts": "Kore"
+      "guide": "Puck"
     }
   }
 }

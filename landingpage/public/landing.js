@@ -1,7 +1,7 @@
 const examples = [
-  ['Percakapan di Android', 'Perawat bertanya, “Apa yang dirasakan hari ini?”', 'Pasien menjawab, “Saya mual sejak tadi pagi.”', 'Suara keduanya direkam dalam satu sesi.'],
-  ['Draf awal dari AI', 'Keluhan yang disampaikan pasien', 'Mual sejak pagi.', 'Perawat dapat membaca kembali teks percakapan asli.'],
-  ['Pemeriksaan oleh perawat', 'Apakah keluhan dan waktunya sesuai dengan jawaban pasien?', 'Perbaiki catatan jika perlu.', 'Setelah diperiksa, catatan bisa dibagikan kepada dokter.'],
+  ['Anamnesis di Android', 'Perawat bertanya, "Apa yang Bapak rasakan hari ini?"', '"Saya mual, Bu." / "Sejak tadi pagi."', 'Dengan izin pasien, Bot Dokumentasi Anamnesis merekam percakapan.'],
+  ['Transkrip dan draf', 'Diarisasi memisahkan giliran bicara. Peran ditandai sesuai konteks.', 'Pasien merasa mual sejak pagi.', 'Perawat membandingkan draf dengan transkrip asli dan memperbaikinya bila perlu.'],
+  ['Pemeriksaan dokter', 'Perawat menyerahkan dokumen yang sudah ditinjau kepada dokter di luar NAWALA.', 'Dokter memeriksa dan memvalidasi informasi klinis.', 'Dokumen mendukung administrasi BPJS. NAWALA tidak menetapkan diagnosis atau menyetujui klaim.'],
 ];
 const steps = [...document.querySelectorAll('.step')];
 function selectStep(index) {

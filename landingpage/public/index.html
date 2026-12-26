@@ -5,14 +5,14 @@
 <title>NAWALA — Aplikasi dokumentasi keperawatan</title>
 <meta name="description" content="Aplikasi perawat untuk dokumentasi percakapan perawat–pasien. Dari suara menjadi transkrip dan draf catatan yang bisa ditinjau kembali.">
 <link rel="icon" href="/logo-nw.webp?v=4"><link rel="preload" as="image" href="perawat.webp?v=4">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=pemandu"><link rel="stylesheet" href="install.css"><link rel="stylesheet" href="conversation.css?v=pemandu"><script src="landing.js" defer></script><script src="guide.js?v=pemandu" defer></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=anamnesis2"><link rel="stylesheet" href="install.css"><link rel="stylesheet" href="conversation.css?v=anamnesis2"><script src="landing.js?v=anamnesis2" defer></script><script src="guide.js?v=anamnesis2" defer></script>
 </head>
 <body>
 <a class="skip" href="#konten">Lewati navigasi</a>
 <header class="header"><div class="wrap navigation">
 <a class="brand" href="#top" aria-label="NAWALA beranda"><img class="brand-emblem" src="logo-nw.webp?v=4" alt=""><span>NAWALA</span></a>
 <nav aria-label="Materi">
-<a href="#top">Kenalan</a><a href="#fitur-rekam">Dokumentasi</a><a href="#fitur-komunikasi">Papan</a><a href="#anamnesis">Voice Transkrip</a><a href="#fitur-ai">Dokumen</a><a href="#cara-kerja">Tinjau</a><a href="#unduh">Unduh</a>
+<a href="#top">Kenalan</a><a href="#fitur-rekam">Anamnesis</a><a href="#diarisasi">Diarisasi</a><a href="#fitur-ai">Draf</a><a href="#cara-kerja">Tinjau</a><a href="#fitur-komunikasi">Papan</a><a href="#unduh">Unduh</a>
 </nav>
 <button class="gallery-link" aria-haspopup="dialog" data-panel="tampilan">Tampilan</button>
 <a class="button primary" href="/buka" target="_blank" rel="noopener">Buka web ↗</a>
@@ -140,7 +140,7 @@
       <div class="balloon"></div>
       <div class="speaker-tag" hidden></div>
       <section class="diarization" hidden aria-label="Simulasi diarisasi pembicara">
-        <small>CONTOH DIARISASI</small>
+        <small>TRANSKRIP &amp; DIARISASI</small>
         <h2>Siapa bicara, kapan?</h2>
         <div class="lanes"></div>
         <div class="turns"></div>
@@ -152,7 +152,13 @@
         <div class="original">Ucapan asli pasien<q>Saya mual, Bu.</q> <q>Sejak tadi pagi.</q></div>
         <div class="field">Keluhan utama <b>Mual</b></div>
         <div class="field">Mulai terasa <b>Sejak pagi</b></div>
-        <span>Perlu ditinjau perawat</span>
+        <span class="pending">Perlu ditinjau perawat</span>
+        <div class="handoff">
+          <div>Perawat <b>&rarr;</b> Dokter</div>
+          <span>Diserahkan di luar NAWALA</span>
+          <strong>Validasi informasi klinis oleh dokter</strong>
+          <p>Untuk mendukung administrasi BPJS. NAWALA tidak menyetujui klaim.</p>
+        </div>
       </div>
       <button id="guide-character" class="guide-character" type="button" aria-label="Dengarkan penjelasan maskot NAWALA"><span class="guide-walker"><span class="guide-sprite" aria-hidden="true">
         <svg class="feet" viewBox="0 0 720 720" aria-hidden="true">
@@ -195,10 +201,6 @@
                 <rect x="-66" y="-122" width="132" height="238" rx="16" fill="#daf6ff"/>
                 <path d="M-24-116h48M-16 131h32" stroke="#fff"/>
                 <path class="download-mark" d="M0-61v84m-33-33L0 23l33-33M-39 38v17h78V38" stroke="#008876" stroke-width="13" fill="none"/>
-                <g class="speech-mark" stroke="#008876" stroke-width="11" fill="none">
-                  <path d="M-43-41v13m21-31v49M0-80v89m22-66v47m21-30v14"/>
-                  <path d="M-45 40h90m-90 25h56" stroke="#23608a" stroke-width="8"/>
-                </g>
               </g>
               <path class="grip" d="M557 234Q593 195 640 209Q659 221 629 236Q661 239 638 258Q598 282 566 268" fill="white"/>
             </g>
@@ -252,7 +254,7 @@
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Bot Perawat">
       <img width="585" height="1416" data-src="screens/bots.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
-      <strong>Bot Perawat</strong><span>Di menu Bot, pilih Papan Komunikasi. Di Android, tersedia juga Bot Dokumentasi Anamnesis dan Bot Voice Transkrip.</span>
+      <strong>Bot Perawat</strong><span>Pilih Bot Dokumentasi Anamnesis di Android untuk merekam wawancara, atau Papan Komunikasi untuk membantu pasien menyampaikan kebutuhan.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Papan Komunikasi">
       <img width="585" height="1416" data-src="screens/papan-komunikasi.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
@@ -274,11 +276,11 @@
   </dialog>
 </section>
 <section class="workflow-section" id="steps"><div class="wrap section">
-<div class="section-heading"><div class="eyebrow">Cara kerja</div><h2>Tiga langkah membuat catatan</h2><p>Pilih langkah untuk melihat contoh percakapan fiktif.</p></div>
+<div class="section-heading"><div class="eyebrow">Cara kerja</div><h2>Dari anamnesis ke pemeriksaan dokter</h2><p>Pilih langkah untuk melihat contoh percakapan fiktif.</p></div>
 <div class="workflow reveal"><div class="step-list" aria-label="Langkah dokumentasi">
 <button class="step active" type="button" data-step="0" aria-pressed="true"><span class="step-number">01</span><span><b>Mulai dari percakapan</b><small>Gunakan aplikasi Android.</small></span><i aria-hidden="true">↗</i></button>
 <button class="step" type="button" data-step="1" aria-pressed="false"><span class="step-number">02</span><span><b>Baca draf catatan</b><small>Bandingkan ringkasan dengan teks asli.</small></span><i aria-hidden="true">↗</i></button>
-<button class="step" type="button" data-step="2" aria-pressed="false"><span class="step-number">03</span><span><b>Tinjau, lalu bagikan</b><small>Periksa dan edit sebelum dibagikan.</small></span><i aria-hidden="true">↗</i></button></div>
+<button class="step" type="button" data-step="2" aria-pressed="false"><span class="step-number">03</span><span><b>Tinjau, lalu bagikan</b><small>Serahkan hasil tinjauan kepada dokter di luar aplikasi.</small></span><i aria-hidden="true">↗</i></button></div>
 <div class="workflow-screen" aria-live="polite"><div class="screen-top"><span class="pixel-label">Contoh</span><span id="step-count">1 dari 3</span></div><div id="step-preview"></div></div></div>
 <p class="clinical-note">AI hanya membantu menyusun catatan. Dokter memverifikasi diagnosis di luar aplikasi.</p></div></section>
 <section id="install" aria-labelledby="install-title">
@@ -291,7 +293,7 @@
   <div class="platforms">
     <article>
       <h3>Aplikasi Android</h3>
-      <p>Semua menu perawat, termasuk Bot Dokumentasi Anamnesis, Bot Voice Transkrip dan ekspor berkas PDF atau DOCX.</p>
+      <p>Semua menu perawat, termasuk Bot Dokumentasi Anamnesis, Papan Komunikasi dan ekspor PDF atau DOCX.</p>
       <a class="button primary" href="/NAWALA.apk?v=833b505d90ce" download="NAWALA.apk">Unduh APK Android ↓</a>
       <small>Android 7.0 ke atas · 42 MiB</small>
     </article>
