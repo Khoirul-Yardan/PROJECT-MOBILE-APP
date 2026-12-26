@@ -34,15 +34,15 @@ const STATUS_TONE = {
 };
 
 const KIND = {
-  bpjs: { label: 'Bot BPJS', art: 'bot' },
-  anamnesis: { label: 'Anamnesis Terpandu', art: 'chat' },
+  bpjs: { label: 'Bot Dokumentasi Anamnesis', art: 'bot' },
+  anamnesis: { label: 'Bot Voice Transkrip', art: 'chat' },
   papan: { label: 'Papan Komunikasi', art: 'providers' },
 };
 
 const FILTERS = [
   ['semua', 'Semua'],
-  ['bpjs', 'Bot BPJS'],
-  ['anamnesis', 'Anamnesis'],
+  ['bpjs', 'Bot Dokumentasi Anamnesis'],
+  ['anamnesis', 'Bot Voice Transkrip'],
   ['papan', 'Papan'],
 ];
 
@@ -59,7 +59,7 @@ function describeEvent(ev) {
 }
 
 // Dokumentasi — satu riwayat yang bisa dicari untuk semua data yang
-// disimpan sistem: Bot BPJS, Anamnesis Terpandu, dan Papan Komunikasi.
+// disimpan sistem: Bot Dokumentasi Anamnesis, Bot Voice Transkrip, dan Papan Komunikasi.
 // Setiap entri menampilkan asal datanya (siapa/apa yang membuatnya: ucapan
 // pasien, hasil STT mentah, ringkasan AI, atau pilihan sentuhan) supaya
 // perawat bisa memeriksa dari mana tiap isi berasal. Tidak ada review dokter
@@ -68,7 +68,7 @@ export default async function render(root) {
   const el = h(`<div class="page bpjs-review-page"></div>`);
   const listPage = h('<div></div>');
   listPage.appendChild(header('Dokumentasi', { back: true }));
-  listPage.appendChild(pageIntro('Catatan yang tertata.', 'Cari dan periksa kembali semua data: rekaman BPJS, anamnesis terpandu, dan papan komunikasi.', { art: 'bot', label: 'RIWAYAT & PENCARIAN', tone: 'intro-mint' }));
+  listPage.appendChild(pageIntro('Catatan yang tertata.', 'Cari dan periksa kembali semua data: Bot Dokumentasi Anamnesis, Bot Voice Transkrip, dan Papan Komunikasi.', { art: 'bot', label: 'RIWAYAT & PENCARIAN', tone: 'intro-mint' }));
 
   const search = h(`<label class="pk-ref" style="margin-bottom:10px;">
     <span class="small muted">Cari (nama/kode pasien, keluhan, isi percakapan, tanggal)</span>
@@ -162,7 +162,7 @@ export default async function render(root) {
       ? `${shown.length} dari ${entries.length} entri cocok`
       : `${entries.length} entri tersimpan`;
     if (entries.length === 0) {
-      listEl.appendChild(emptyState('Belum ada data.', 'Buka Bot Hub: rekam Bot BPJS, jalankan Anamnesis Terpandu, atau gunakan Papan Komunikasi.', 'bot'));
+      listEl.appendChild(emptyState('Belum ada data.', 'Buka menu Bot untuk menggunakan Papan Komunikasi. Di Android, tersedia juga Bot Dokumentasi Anamnesis dan Bot Voice Transkrip.', 'bot'));
       return;
     }
     if (shown.length === 0) {
@@ -499,7 +499,7 @@ export default async function render(root) {
       };
       reportView = h(`<div hidden>${LEGEND}
         <div class="card no-print small" style="margin-bottom:12px">
-          ${guided ? '<strong>Anamnesis Terpandu · '+(draft.guided.total-draft.guided.missing.length)+' dari '+draft.guided.total+' jawaban jelas</strong><p>Pertanyaan standar dibacakan aplikasi (TTS). '+(draft.guided.missing.length ? 'Periksa '+escapeHtml(draft.guided.missing.join(', '))+'.' : 'Semua pertanyaan standar terjawab.')+'</p>' : ''}
+          ${guided ? '<strong>Bot Voice Transkrip · '+(draft.guided.total-draft.guided.missing.length)+' dari '+draft.guided.total+' jawaban jelas</strong><p>Pertanyaan standar dibacakan aplikasi (TTS). '+(draft.guided.missing.length ? 'Periksa '+escapeHtml(draft.guided.missing.join(', '))+'.' : 'Semua pertanyaan standar terjawab.')+'</p>' : ''}
           <div class="report-refs small"></div>
           <button type="button" class="btn btn-outline" id="draft-ai">Susun draf dengan AI</button>
           <p class="small">AI dapat menyusun ringkasan dan mengisi bagian wawancara dari jawaban pasien. Periksa saran sebelum menerapkannya.</p>

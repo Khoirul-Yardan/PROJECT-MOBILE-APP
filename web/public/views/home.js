@@ -113,7 +113,7 @@ export default async function render(root, user) {
 
   const quickBpjs = h(`
     <button type="button" class="card tappable row" style="text-align:left;justify-content:space-between;">
-      <div class="row"><span class="feature-icon">${icon('document')}</span><div><strong>Rekam percakapan</strong><p class="muted small" style="margin:2px 0 0;">Bot BPJS membuat transkrip dan draf catatan.</p></div></div>
+      <div class="row"><span class="feature-icon">${icon('document')}</span><div><strong>Bot Dokumentasi Anamnesis</strong><p class="muted small" style="margin:2px 0 0;">Rekam percakapan untuk membuat transkrip dan draf catatan.</p></div></div>
       <span aria-hidden="true">→</span>
     </button>`);
   if (Native.attached) quickBpjs.onclick = () => Native.openBotBpjs();
@@ -121,12 +121,12 @@ export default async function render(root, user) {
   const quickRow = h(`
     <div class="row" style="gap:10px;">
       <button type="button" class="card tappable grow" id="quick-anamnesis" style="text-align:left;padding:12px 14px;">
-        <span class="feature-icon">${icon('bot')}</span><strong>Anamnesis Terpandu</strong>
-        <p class="muted small" style="margin:2px 0 0;">Panduan tanya-jawab keluhan lewat suara</p>
+        <span class="feature-icon">${icon('bot')}</span><strong>Bot Voice Transkrip</strong>
+        <p class="muted small" style="margin:2px 0 0;">Aplikasi bertanya dan mencatat jawaban pasien.</p>
       </button>
       <button type="button" class="card tappable grow" id="quick-papan" style="text-align:left;padding:12px 14px;">
         <span class="feature-icon">${icon('chat')}</span><strong>Papan Komunikasi Pasien</strong>
-        <p class="muted small" style="margin:2px 0 0;">Pasien sentuh keluhan jika sulit bicara</p>
+        <p class="muted small" style="margin:2px 0 0;">Pasien memilih gambar untuk menyampaikan kebutuhan.</p>
       </button>
     </div>`);
   const guided = quickRow.querySelector('#quick-anamnesis');
@@ -161,7 +161,7 @@ export default async function render(root, user) {
 
     recentEl.replaceChildren();
     if (!sessions.length) {
-      recentEl.appendChild(h('<div class="empty-state">Belum ada dokumentasi sesi. Ketuk "Rekam percakapan" untuk memulai.</div>'));
+      recentEl.appendChild(h('<div class="empty-state">Belum ada dokumentasi sesi. Untuk merekam, buka Bot Dokumentasi Anamnesis di aplikasi Android.</div>'));
       return;
     }
     for (const s of sessions.slice(0, 3)) {

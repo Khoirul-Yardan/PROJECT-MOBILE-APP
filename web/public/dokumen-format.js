@@ -137,7 +137,7 @@ export function buildBlocks({
   const hasFormat = Object.keys(structured).some(isFormatKey);
   const out = [];
   const add = (kind, text = '', extra = {}) => out.push({ kind, text, ...extra });
-  add('title', anamnesis ? 'ANAMNESIS TERPANDU (DRAF)' : 'DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN');
+  add('title', anamnesis ? 'BOT VOICE TRANSKRIP (DRAF)' : 'DOKUMENTASI PERCAKAPAN PERAWAT-PASIEN');
   add('meta', `${dokterNama}${dokterInstansi ? ` (${dokterInstansi})` : ''}`, { label: 'Untuk' });
   add('meta', pasienNama, { label: 'Pasien' });
   add('meta', tanggal, { label: 'Tanggal' });

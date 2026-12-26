@@ -9,7 +9,7 @@ const MENUS = {
   '/chat': 'Chat',
   '/history': 'Riwayat',
   '/bots': 'Bot',
-  '/bpjs': 'Tinjau Bot BPJS',
+  '/bpjs': 'Tinjau Bot Dokumentasi Anamnesis',
   '/papan-komunikasi': 'Papan komunikasi',
   '/vpn': 'VPN',
   '/terminal': 'Terminal',

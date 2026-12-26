@@ -298,9 +298,9 @@ def main():
             page.goto(f'{origin}/#/bots')
             assert page.locator('.web-nav').count() == 1
             assert page.locator('.web-nav').is_visible()
-            page.get_by_role('button', name='Aktif Bot BPJS', exact=False).click()
+            page.get_by_role('button', name='Aktif Bot Dokumentasi Anamnesis', exact=False).click()
             assert page.evaluate("window.__bridgeCalls.includes('open_bot_bpjs')")
-            page.get_by_role('button', name='Aktif Anamnesis Terpandu', exact=False).click()
+            page.get_by_role('button', name='Aktif Bot Voice Transkrip', exact=False).click()
             assert page.evaluate("window.__bridgeCalls.includes('open_anamnesis_terpandu')")
             page.get_by_role('button', name='Aktif Papan Komunikasi', exact=False).click()
             page.locator('.pk-page').wait_for()

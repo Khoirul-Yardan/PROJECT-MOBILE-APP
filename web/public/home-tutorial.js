@@ -50,7 +50,7 @@ function buildSteps() {
       anim: 'menunjuk',
       target: '#home-actions',
       title: 'Mulai rekam atau bantu pasien bicara',
-      body: 'Gunakan Bot BPJS untuk merekam percakapan perawat–pasien, Anamnesis Terpandu untuk tanya-jawab suara terstandar, atau Papan Komunikasi untuk pasien yang sulit bicara.',
+      body: 'Gunakan Bot Dokumentasi Anamnesis untuk merekam percakapan perawat–pasien, Bot Voice Transkrip untuk tanya-jawab suara terstandar, atau Papan Komunikasi untuk pasien yang sulit bicara.',
     },
     {
       anim: 'berpikir',
@@ -102,9 +102,9 @@ export function startHomeTutorial({ user = null } = {}) {
   const destinations = ['/home', '/bots', '/bpjs', '/settings', '/vpn', '/home'];
   steps.forEach((step, i) => { step.path = destinations[i]; });
   steps[1].target = '#app .topbar';
-  steps[1].body = 'Di halaman Bot, pilih rekaman percakapan perawat-pasien, Anamnesis Terpandu, atau Papan Komunikasi. Panduan ini tidak memulai rekaman.';
+  steps[1].body = 'Di halaman Bot, pilih Bot Dokumentasi Anamnesis, Bot Voice Transkrip, atau Papan Komunikasi. Panduan ini tidak memulai rekaman.';
   steps[2].target = '#app .topbar';
-  if (!Native.attached) steps[1].body = 'Di web, buka Papan Komunikasi untuk membantu pasien menyampaikan kebutuhan. Bot BPJS dan Anamnesis Terpandu menggunakan mikrofon aplikasi Android.';
+  if (!Native.attached) steps[1].body = 'Di web, buka Papan Komunikasi untuk membantu pasien menyampaikan kebutuhan. Bot Dokumentasi Anamnesis dan Bot Voice Transkrip menggunakan mikrofon aplikasi Android.';
   steps[2].title = 'Tinjau dokumentasi pasien';
   steps[2].body = 'Buka sesi untuk memeriksa transkrip asli dan menyunting draf sebelum dibagikan. Verifikasi dokter dilakukan di luar aplikasi.';
   steps[3].target = '#app .topbar';

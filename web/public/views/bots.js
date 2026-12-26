@@ -28,7 +28,7 @@ const ITEMS = [
     art: 'bot',
     image: 'bpjs',
     androidOnly: true,
-    title: 'Bot BPJS',
+    title: 'Bot Dokumentasi Anamnesis',
     subtitle: 'Rekam percakapan dan susun draf catatan.',
     available: true,
     open: () => Native.openBotBpjs(),
@@ -47,7 +47,7 @@ const ITEMS = [
     art: 'chat',
     image: 'anamnesis',
     androidOnly: true,
-    title: 'Anamnesis Terpandu',
+    title: 'Bot Voice Transkrip',
     subtitle: 'Aplikasi membacakan pertanyaan dan mencatat jawaban pasien.',
     available: true,
     open: () => Native.openAnamnesisTerpandu(),
@@ -64,7 +64,7 @@ export default async function render(root) {
           <span class="feature-icon">${icon('document')}</span>
           <div class="grow">
             <div class="item-title">Dokumentasi &amp; Riwayat</div>
-            <div class="muted small">Cari dan periksa semua data: Bot BPJS, Anamnesis Terpandu, dan Papan Komunikasi.</div>
+            <div class="muted small">Cari dan periksa semua data: Bot Dokumentasi Anamnesis, Bot Voice Transkrip, dan Papan Komunikasi.</div>
           </div>
         </div>
       </button>
@@ -101,7 +101,7 @@ async function openItem(item, el) {
     detailEl.innerHTML = `<p class="small muted" style="margin-top:14px;">${item.title} belum tersedia.</p>`;
     return;
   }
-  // Bot BPJS and Anamnesis Terpandu need the microphone (+ TTS) — those stay
+  // Bot Dokumentasi Anamnesis and Bot Voice Transkrip need the microphone (+ TTS) — those stay
   // 100% native for OS-level permission handling and reliable audio, so the
   // web layer just asks the shell to open the native screen. Papan Komunikasi
   // is plain web and simply navigates to its own route.

@@ -185,7 +185,7 @@ export function reportSheets({ structured = {}, pasienNama = '', transcript = []
     while (block.rows.length>1 && block.rows.at(-1).every(v=>!v)) block.rows.pop();
   });
   sheets[3].blocks.push(fields([blank('DO (pengamatan perawat)','','observasi')]));
-  if (guided) sheets[0].blocks.push(head('Anamnesis Terpandu · jawaban akhir'),fields(
+  if (guided) sheets[0].blocks.push(head('Bot Voice Transkrip · jawaban akhir'),fields(
     guidedFields.map(([key,label])=>({label,key,value:stored(key)}))));
   identity[1].value = info('umur');
   identity[2].value = info('ruangan');
