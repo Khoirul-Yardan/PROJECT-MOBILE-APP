@@ -94,3 +94,16 @@
 @media(max-height:735px) and (orientation:portrait) {
   #guide:is([data-beat=split],[data-beat=labels]) .guide-character { visibility:hidden }
 }
+
+.patient-board,.open-arm { display:none }
+[data-section="fitur-komunikasi"] :is(.patient-board,.open-arm) { display:inline }
+[data-section="fitur-komunikasi"] :is(.nurse-arm,.rest-arm,.clipboard,.props) { display:none }
+[data-section="fitur-komunikasi"] .sound-waves { transform:translate(1194px,30px) scaleX(-1) }
+[data-beat=tts] .drink { fill:#71edda; stroke:#007570; stroke-width:3 }
+@media(prefers-reduced-motion:no-preference) {
+  .patient-board { transform-origin:854px 251px; animation:angkat-papan 1.1s ease-out both }
+  .open-arm { transform-origin:477px 232px; animation:sambut 3s ease-in-out infinite alternate }
+  .drink { transition:fill .35s }
+  @keyframes angkat-papan { from { opacity:0; transform:rotate(-24deg) scale(.76) } }
+  @keyframes sambut { to { transform:rotate(-10deg) } }
+}

@@ -31,19 +31,18 @@
       beats:[[0,'Halo! Aku NAWALA.','guide'],[2.6,'Boleh saya rekam percakapan kita?','nurse'],[4.9,'Boleh, Bu.','patient']],
     },
     {
-      title:'Bot BPJS · Rekam dengan izin pasien', item:'mic', end:4.68,
+      title:'Bot Dokumentasi Anamnesis · Rekam dengan izin pasien', item:'mic', end:4.68,
       subtitles:[[0,'NAWALA membantu merekam percakapan perawat dan pasien.']],
       beats:[[0,'Apa yang dirasakan hari ini?','nurse'],[2.1,'Saya mual sejak pagi.','patient']],
     },
     {
-      title:'Papan komunikasi pasien', item:'water', end:7.08,
+      title:'Papan Komunikasi Pasien', item:'water', end:7.08,
       subtitles:[[0,'Papan komunikasi sentuh membantu pasien menyampaikan kebutuhan,'],[4,'misalnya meminta minum atau bantuan.']],
       beats:[[0,'Sulit bicara? Sentuh kartunya.','guide'],[3.5,'Saya haus, minta minum.','patient']],
-      actions:'<button data-water>Haus</button><button data-help>Panggil suster</button>',
     },
     {
-      title:'Anamnesis Terpandu', item:'phone', source:'fitur-komunikasi', start:7.08, end:8.07,
-      subtitles:[[0,'Anamnesis Terpandu menyediakan pertanyaan terstandar melalui suara.'],[4.95,'Pilih bantuan yang sesuai dengan kebutuhan komunikasi pasien.']],
+      title:'Bot Voice Transkrip', item:'phone', end:8.07,
+      subtitles:[[0,'Bot Voice Transkrip menyediakan pertanyaan terstandar melalui suara.'],[4.95,'Pilih bantuan yang sesuai dengan kebutuhan komunikasi pasien.']],
       beats:[[0,'Suara aplikasi · Apa keluhan Anda?','tts'],[2.3,'Saya mual.','patient'],[3.8,'Suara aplikasi · Sejak kapan?','tts'],[5.85,'Sejak pagi.','patient']],
     },
     {
@@ -67,116 +66,10 @@
   let index = -1, narration = [], tracks = {}, voice = !reduced.matches, paused = false, elapsed = 0, generation = 0;
   let position = -105, origin = position;
   const stops = [0, 14, 36, 6, 0, 0, 20];
-  let resumeAfterPanel = false, finished = false, choice = '';
+  let resumeAfterPanel = false, finished = false;
   const id = i => links[i].hash.slice(1);
   const fromHash = () => location.hash === '#fitur' ? 1 : Math.max(0, links.findIndex(a => a.hash === location.hash));
   const lineAt = (cues,time) => cues.reduce((last,cue) => cue[0] <= time ? cue : last, cues[0]);
-  // Simulasi memakai data fiktif. Tidak ada akses mikrofon atau sesi pengguna.
-  const mic = '<svg viewBox="0 0 32 32"><rect x="11" y="3" width="10" height="17" rx="5"/><path d="M6 14a10 10 0 0 0 20 0M16 24v5M11 29h10"/></svg>';
-  const bars = '<div class="signal">' + '<i></i>'.repeat(13) + '</div>';
-  const demoFrames = [
-    [
-      ['Tampilan aplikasi', 'Ketuk Tampilan di kanan atas halaman ini. Pilih gambar untuk memperbesarnya.',
-        '<div class="mock-top">NAWALA <b class="target">Tampilan</b></div><div class="mock-home">Lihat layar aplikasi</div>'],
-      ['Beranda', 'Di HP, ketuk Bot di menu bawah. Di komputer, cari Bot di sisi kiri.',
-        '<div class="mock-home">Selamat datang, Perawat!</div><div class="mock-nav">Beranda <b class="target">Bot</b> Dokumentasi</div>'],
-      ['Bot Perawat', 'Pilih satu dari tiga alat. Papan Komunikasi juga bisa dipakai di web.',
-        '<span>Bot BPJS</span><span>Papan Komunikasi</span><span>Anamnesis Terpandu</span>'],
-    ],
-    [
-      ['Bot Perawat', 'Di aplikasi Android, buka Bot lalu ketuk kartu Bot BPJS yang paling atas.',
-        '<span class="target">Bot BPJS</span><span>Papan Komunikasi</span><span>Anamnesis Terpandu</span>'],
-      ['Bot BPJS', 'Dengan izin pasien, ketuk mikrofon di tengah untuk mulai merekam.',
-        '<div class="round target">'+mic+'</div><b>Tekan untuk mulai merekam</b>'],
-      ['Bot BPJS', 'Setelah percakapan selesai, ketuk tombol berhenti untuk memproses rekaman.',
-        bars+'<div class="round stop target">■</div><b>Merekam sesi…</b>'],
-    ],
-    [
-      ['Bot Perawat', 'Buka Bot, lalu pilih Papan Komunikasi. Bisa di web maupun Android.',
-        '<span>Bot BPJS</span><span class="target">Papan Komunikasi</span><span>Anamnesis Terpandu</span>'],
-      ['Papan Komunikasi', 'Pasien cukup mengetuk kartu Haus di tab Papan.',
-        '<div class="mock-grid"><span>Nyeri</span><span>Sesak napas</span><span class="target">🥤 Haus</span><span>Lapar</span></div>'],
-      ['Pilihan pasien', 'Papan menampilkan pilihan pasien dan membacakannya bila suara tersedia.',
-        '<strong class="spoken">“Saya haus, minta minum.”</strong>'+bars],
-    ],
-    [
-      ['Bot Perawat', 'Di Android, buka Bot dan pilih Anamnesis Terpandu.',
-        '<span>Bot BPJS</span><span>Papan Komunikasi</span><span class="target">Anamnesis Terpandu</span>'],
-      ['Anamnesis Terpandu', 'Ketuk Mulai anamnesis. Aplikasi membacakan pertanyaan satu per satu.',
-        '<b>Pertanyaan suara</b>'+bars+'<span class="target">Mulai anamnesis</span>'],
-      ['Suara aplikasi', 'Setelah pertanyaan, ketuk mikrofon untuk merekam jawaban. Ketuk lagi untuk selesai.',
-        '<strong>Apa keluhan Anda?</strong><div class="round target">'+mic+'</div>'],
-      ['Jawaban pasien', 'Periksa teks jawaban. Perbaiki jika salah dengar, lalu ketuk Lanjut.',
-        '<div class="typed">Saya mual.</div><span class="target">Lanjut →</span>'],
-    ],
-    [
-      ['Dokumentasi', 'Di HP, ketuk Dokumentasi di bawah. Di komputer, pilih Dokumentasi di kiri.',
-        '<div class="mock-home">Catatan terbaru</div><div class="mock-nav">Beranda Bot <b class="target">Dokumentasi</b></div>'],
-      ['Dokumentasi', 'Pilih sesi untuk melihat transkrip, jawaban anamnesis, atau riwayat Papan.',
-        '<span class="target">Bot BPJS · Hari ini</span><span>Anamnesis Terpandu</span><span>Papan Komunikasi</span>'],
-    ],
-    [
-      ['Pratinjau laporan', 'Cocokkan draf dengan teks asli. Perawat bisa memperbaikinya sebelum berbagi.',
-        '<b>“Saya mual sejak pagi.”</b><div class="typed">Mual sejak pagi.</div>'],
-      ['Di browser', 'Di web, pilih Cetak / Simpan PDF. Ekspor berkas PDF dan DOCX langsung tersedia di Android.',
-        '<span class="target">Cetak / Simpan PDF</span>'],
-    ],
-    [
-      ['Lainnya', 'Di menu Lainnya, atur tema tampilan atau buka informasi akun.',
-        '<div class="mock-home">Tema tampilan · Akun</div><div class="mock-nav">Bot Dokumentasi <b class="target">Lainnya</b></div>'],
-      ['Panduan Beranda', 'Di Beranda, ketuk tanda tanya di kanan atas untuk membuka panduan lagi.',
-        '<div class="mock-top">NAWALA <b class="target">?</b></div><div class="mock-home">Panduan beranda</div>'],
-    ],
-  ];
-  const reactions = [
-    [],
-    ['Saya buka Bot BPJS.', 'Boleh saya rekam?', 'Saya mual sejak pagi.'],
-    ['Silakan pilih kartu.', 'Saya pilih Haus.', 'Saya haus, minta minum.'],
-    ['Mari mulai.', 'Dengarkan pertanyaannya.', 'Saya mual.', 'Saya cek jawabannya.'],
-    [], [], [],
-  ];
-  const demo = $('.demo');
-  const finger = $('.finger');
-  const demoButton = $('.try-demo');
-  let demoTime = null, lastFrame = -1;
-  const stepSeconds = 3.65;
-  function drawDemo() {
-    const frames = demoFrames[index];
-    const n = Math.min(frames.length-1,Math.floor(demoTime / stepSeconds));
-    if (n === lastFrame) return;
-    lastFrame = n;
-    const [title,caption,body] = frames[n];
-    const line = reactions[index][n];
-    const actor = $('.actor');
-    actor.hidden = !line;
-    if (line) {
-      const patient = index === 2 ? n > 0 : n === 2;
-      actor.classList.toggle('patient-speaking',patient);
-      actor.querySelector('span').textContent = line;
-    }
-    $('.device-title').textContent = title;
-    $('.device-body').innerHTML = body;
-    $('#guide-caption').textContent = caption;
-    $('.balloon').textContent = '';
-    root.dataset.beat = 'demo';
-    root.dataset.action = ['menu','record','tap','speak','find','verify','finish'][index];
-    demo.hidden = false;
-    if (index === 0 && n === 0) root.dataset.action = 'gallery';
-    const target = $('.device .target');
-
-    finger.hidden = !target;
-    if (target) target.appendChild(finger);
-    demoButton.textContent = 'Lewati contoh →';
-    status.textContent = 'Contoh ' + (n+1) + ' dari ' + frames.length;
-  }
-  function resetDemo() {
-    demoTime = null;
-    lastFrame = -1;
-    demo.hidden = true;
-    delete root.dataset.action;
-    demoButton.textContent = 'Lihat contoh';
-    demoButton.hidden = false;
-  }
   function complete() {
     audio.pause();
     restBeak();
@@ -186,50 +79,16 @@
     updateButtons();
     if (finished) {
       status.textContent = 'Cerita selesai';
-      demoButton.hidden = true;
       document.body.style.setProperty('--time',1);
       openPanel('install');
     }
   }
-  function startDemo() {
-    generation++;
-    cancelAnimationFrame(frame);
-    audio.pause();
-    restBeak();
-    paused = false;
-    updateButtons();
-    root.dataset.speaking = 'false';
-    if (demoTime === null) {
-      // Pengunjung bisa langsung memilih contoh sebelum maskot selesai berjalan.
-      paint(film[index].end);
-      closeDialogue();
-      demoTime = 0;
-    }
-    const begin = performance.now() - demoTime * 1000;
-    const duration = demoFrames[index].length * stepSeconds;
-    function advance(now) {
-      if (paused) return;
-      demoTime = Math.max(0,(now - begin)/1000);
-      if (demoTime >= duration) return complete();
-      drawDemo();
-      document.body.style.setProperty('--time',(index + .55 + .45*demoTime/duration)/film.length);
-      frame = requestAnimationFrame(advance);
-    }
-    advance(performance.now());
-  }
-  demoButton.onclick = () => {
-    if (demoTime === null) startDemo();
-    else {
-      cancelAnimationFrame(frame);
-      if (reduced.matches && index < film.length-1) go(index+1);
-      else complete();
-    }
-  };
   const names = {nurse:'Perawat', patient:'Pasien', tts:'Suara aplikasi'};
   const speakerTag = $('.speaker-tag');
   const splitView = $('.diarization');
   let splitMode = '';
   function closeDialogue() {
+    root.classList.remove('preview-cue');
     delete root.dataset.speaker;
     root.style.removeProperty('--talk');
     splitView.hidden = speakerTag.hidden = true;
@@ -277,6 +136,7 @@
   }
   function dialogueAt(track, time) {
     const cue = track.cues.reduce((last,c) => c.at <= time ? c : last,track.cues[0]);
+    root.classList.toggle('preview-cue', cue.key === 'preview');
     const role = cue.role;
     const person = names[role];
     const split = role === 'split' || role === 'labels';
@@ -299,10 +159,9 @@
   function paint(time) {
     const scene = film[index];
     const track = tracks[id(index)];
-    const [text,role,subtitle] = track ? dialogueAt(track,time)
+    const [speech,role,subtitle] = track ? dialogueAt(track,time)
       : [...lineAt(scene.beats,time).slice(1),lineAt(scene.subtitles,time)[1]];
     if (root.dataset.beat !== role) root.dataset.beat = role;
-    const speech = choice || text;
     const balloon = $('.balloon');
     if (balloon.textContent !== speech) {
       balloon.textContent = speech;
@@ -311,10 +170,8 @@
       ], {duration:340,easing:'ease-out'});
     }
     const caption = $('#guide-caption');
-    const displayText = choice ? 'Papan Komunikasi ? '+choice : subtitle;
-    if (caption.textContent !== displayText) caption.textContent = displayText;
-    const share = index === 0 && track ? 1 : .55;
-    document.body.style.setProperty('--time',(index + share*Math.min(1,time/scene.end))/film.length);
+    if (caption.textContent !== subtitle) caption.textContent = subtitle;
+    document.body.style.setProperty('--time',(index + Math.min(1,time/scene.end))/film.length);
     // Langkah mengikuti perpindahan maskot di lantai.
     const distance = stops[index] - origin;
     const walk = distance ? Math.min(1,time / Math.max(.55,Math.abs(distance)*.017)) : 1;
@@ -347,18 +204,13 @@
     const scene = film[index];
     const track = tracks[id(index)];
     const entry = track || narration.find(item => item.id === (scene.source || id(index)));
+    const audible = voice && !!entry;
     const offset = track ? 0 : scene.start || 0;
     const start = performance.now() - elapsed * 1000;
     function tick(now) {
       if (request !== generation) return;
-      elapsed = Math.max(0,voice ? audio.currentTime-offset : (now-start)/1000);
-      if (elapsed >= scene.end || (voice && audio.ended)) {
-        if (!reduced.matches) {
-          // Langsung lanjut dari izin pasien ke percakapan tanpa memotongnya dengan menu.
-          if (index === 0 && track) return go(1);
-          return startDemo();
-        }
-
+      elapsed = Math.max(0,audible ? audio.currentTime-offset : (now-start)/1000);
+      if (elapsed >= scene.end || (audible && audio.ended)) {
         elapsed = scene.end;
         paint(elapsed);
         complete();
@@ -376,9 +228,8 @@
       frame = requestAnimationFrame(tick);
     }
     if (paused) return;
-    if (demoTime !== null) return startDemo();
     status.textContent = voice ? 'Simulasi · suara AI' : hint;
-    if (!voice || !entry) return tick(performance.now());
+    if (!audible) return tick(performance.now());
     if (audio.getAttribute('src') !== entry.audio) audio.src = entry.audio;
     audio.currentTime = elapsed + offset;
     audio.play().then(() => {
@@ -393,16 +244,13 @@
     });
   }
   function replay() {
-    resetDemo();
     finished = false;
     elapsed = 0;
     paused = false;
-    choice = '';
     origin = position;
     run();
   }
   function show(i) {
-    resetDemo();
     closeDialogue();
     if (panel.open) panel.close();
     origin = position;
@@ -418,7 +266,6 @@
     if ($('.apk')) $('.apk').href = $('#install a[download]').href;
     $('#guide-next').textContent = index === film.length-1 ? 'Ke awal ↺' : 'Lanjut →';
     finished = false;
-    choice = '';
     elapsed = 0;
     paused = reduced.matches && !voice;
     paint(paused && scene.item === 'notes' ? 4 : 0);
@@ -431,10 +278,8 @@
   }
   function toggle() {
     if (finished) return go(0);
-    if (demoTime !== null && paused && demoTime >= demoFrames[index].length * stepSeconds) return replay();
     if (elapsed >= film[index].end) elapsed = 0;
     paused = !paused;
-    if (!paused && choice) { choice = ''; root.dataset.item = film[index].item; }
     run();
   }
   function toggleVoice() {
@@ -474,16 +319,6 @@
     }
     const button = event.target.closest('[data-panel]');
     if (button) openPanel(button.dataset.panel);
-    if (event.target.closest('[data-water],[data-help]')) {
-      if (demoTime !== null) replay();
-      if (!paused) toggle();
-      const water = event.target.hasAttribute('data-water');
-      choice = water ? 'Saya haus, minta minum.' : 'Tolong panggil suster.';
-      paint(elapsed);
-      root.dataset.speaker = 'tts';
-      speakerTag.textContent = names.tts;
-      root.dataset.item = water ? 'water' : 'check';
-    }
   });
   addEventListener('hashchange', () => show(fromHash()));
   addEventListener('keydown', e => {

@@ -5,14 +5,14 @@
 <title>NAWALA — Aplikasi dokumentasi keperawatan</title>
 <meta name="description" content="Aplikasi perawat untuk dokumentasi percakapan perawat–pasien. Dari suara menjadi transkrip dan draf catatan yang bisa ditinjau kembali.">
 <link rel="icon" href="/logo-nw.webp?v=4"><link rel="preload" as="image" href="perawat.webp?v=4">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=dialogue"><link rel="stylesheet" href="demos.css"><link rel="stylesheet" href="conversation.css"><script src="landing.js" defer></script><script src="guide.js?v=dialogue" defer></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=pemandu"><link rel="stylesheet" href="install.css"><link rel="stylesheet" href="conversation.css?v=pemandu"><script src="landing.js" defer></script><script src="guide.js?v=pemandu" defer></script>
 </head>
 <body>
 <a class="skip" href="#konten">Lewati navigasi</a>
 <header class="header"><div class="wrap navigation">
 <a class="brand" href="#top" aria-label="NAWALA beranda"><img class="brand-emblem" src="logo-nw.webp?v=4" alt=""><span>NAWALA</span></a>
 <nav aria-label="Materi">
-<a href="#top">Kenalan</a><a href="#fitur-rekam">Rekam &amp; diarisasi</a><a href="#fitur-komunikasi">Papan</a><a href="#anamnesis">Anamnesis</a><a href="#fitur-ai">Dokumen</a><a href="#cara-kerja">Tinjau</a><a href="#unduh">Unduh</a>
+<a href="#top">Kenalan</a><a href="#fitur-rekam">Dokumentasi</a><a href="#fitur-komunikasi">Papan</a><a href="#anamnesis">Voice Transkrip</a><a href="#fitur-ai">Dokumen</a><a href="#cara-kerja">Tinjau</a><a href="#unduh">Unduh</a>
 </nav>
 <button class="gallery-link" aria-haspopup="dialog" data-panel="tampilan">Tampilan</button>
 <a class="button primary" href="/buka" target="_blank" rel="noopener">Buka web ↗</a>
@@ -72,7 +72,7 @@
       <path d="M754 156l10-4m22 0 12 3" stroke="#193858" stroke-width="3"/>
       <path class="reply" d="M766 196q9 4 17-2" stroke="#a14938" stroke-width="4" fill="none" stroke-linecap="round"/>
     </g>
-    <path d="M854 251q-24 37-100 28" stroke="#f3aa75" stroke-width="33" fill="none" stroke-linecap="round"/>
+    <path class="rest-arm" d="M854 251q-24 37-100 28" stroke="#f3aa75" stroke-width="33" fill="none" stroke-linecap="round"/>
   </g>
   <path d="M537 346q-16-75 104-71q94-2 124 20q108 16 206 6v58H537Z" fill="url(#sheets)"/>
   <path d="M539 334q34-49 97-37l-33 37m64-39q87-1 97 43" fill="#c1e5f5"/>
@@ -81,7 +81,27 @@
   <rect x="485" y="255" width="36" height="133" rx="12" fill="#518bac"/>
   <rect x="753" y="311" width="184" height="51" rx="14" stroke="#70a7c5" stroke-width="12" fill="none"/>
 </g>
+<g class="patient-board">
+  <path d="M854 251 Q831 300 742 263" fill="none" stroke="#f3aa75" stroke-width="33" stroke-linecap="round"/>
+  <g transform="rotate(-7 676 236)">
+    <rect x="602" y="179" width="147" height="117" rx="19" fill="#183750"/>
+    <rect x="610" y="186" width="131" height="102" rx="13" fill="white"/>
+    <rect class="drink" x="616" y="192" width="56" height="42" rx="8" fill="#d9f5ff"/>
+    <rect x="678" y="192" width="56" height="42" rx="8" fill="#fff1c6"/>
+    <rect x="616" y="240" width="56" height="42" rx="8" fill="#ffe3d4"/>
+    <rect x="678" y="240" width="56" height="42" rx="8" fill="#e0eaff"/>
+    <g stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#fff" stroke="#12678f" d="M633 199h22l-4 28h-14Z"/>
+      <path fill="#159fdb" d="M636 210q5 4 16 0l-2 15h-12Z"/>
+      <path stroke="#a56314" fill="#ffbf49" d="M693 221q4-4 4-12a9 9 0 0 1 18 0q0 8 4 12ZM704 226h4"/>
+      <path stroke="#ad5221" fill="#ffad71" d="M630 259h28q-14 29-28 0Zm9-5 2-6m6 6 2-6"/>
+      <path stroke="#395192" fill="none" d="M691 249v23m0-6h30v6m-17-12h15v5m-22-9h2"/>
+    </g>
+    <path stroke="#f6b17e" stroke-width="14" stroke-linecap="round" d="M750 259l-13-11m12 22-11-5M601 267l10-9"/>
+  </g>
+</g>
 <g class="nurse">
+  <path class="open-arm" d="M477 232q23 66 83 23" stroke="#f9b789" stroke-width="26" fill="none" stroke-linecap="round"/>
   <path fill="#163754" d="M368 282h104l-7 131h-34l-15-92-19 92h-34Z"/>
   <path fill="#fff" stroke="#648faa" stroke-width="3" d="M361 404h38l22 13q5 12-5 12h-61zM431 404h36l23 14q5 11-4 11h-58Z"/>
   <path fill="#f9b789" d="M395 135h43v67h-43z"/>
@@ -109,7 +129,7 @@
     <path d="M539 244l21-16" stroke="#f9b789" stroke-width="15" stroke-linecap="round"/>
   </g>
   <path d="M349 233q-1 64 65 55" stroke="#f9b789" stroke-width="26" fill="none" stroke-linecap="round"/>
-  <rect x="399" y="244" width="72" height="90" rx="9" fill="#154569" transform="rotate(-9 435 290)"/>
+  <rect class="clipboard" x="399" y="244" width="72" height="90" rx="9" fill="#154569" transform="rotate(-9 435 290)"/>
   <path d="M394 286l25-5" stroke="#f9b789" stroke-width="18" stroke-linecap="round"/>
 </g>
 <g class="sound-waves" fill="none" stroke="#017475" stroke-width="7" stroke-linecap="round">
@@ -126,33 +146,6 @@
         <div class="turns"></div>
         <p>Label peran mengikuti konteks percakapan. Perawat tetap memeriksa hasilnya.</p>
       </section>
-      <div class="demo" hidden aria-hidden="true">
-        <div class="actor">
-          <svg class="portrait" viewBox="0 0 160 160">
-            <circle cx="80" cy="80" r="79" fill="#fff5cf"/>
-            <g class="demo-nurse">
-              <path d="M18 160q0-44 62-44t62 44" fill="#078579"/>
-              <use href="#nurse-face" transform="translate(-247 -3) scale(.8)"/>
-            </g>
-            <g class="demo-patient">
-              <path d="M15 160q5-47 65-47t65 47" fill="#597dc2"/>
-              <use href="#patient-face" transform="translate(-565 -51) scale(.81)"/>
-            </g>
-          </svg>
-          <span></span>
-        </div>
-        <div class="device">
-          <div class="device-title"></div>
-          <div class="device-body"></div>
-          <div class="finger">
-            <svg viewBox="0 0 100 140">
-              <path fill="#ffbb8e" stroke="#153350" stroke-width="4" d="M17 82 5 65Q0 53 11 51Q17 50 29 64V13C29 0 46 0 46 13V49Q54 39 62 50Q73 44 78 56Q94 54 94 70V90L86 111L92 138H36L33 108Z"/>
-              <path fill="#078779" stroke="#153350" stroke-width="4" d="M29 111H91L96 142H31Z"/>
-              <path fill="none" stroke="#c56b49" stroke-width="3" d="M46 49v13m16-12v14m16-8v11M29 64q17 6 16 23"/>
-            </svg>
-          </div>
-        </div>
-      </div>
       <div class="chart">
         <small>NAWALA &nbsp; / &nbsp; CONTOH DRAF</small>
         <strong>Pengkajian keperawatan</strong>
@@ -228,7 +221,7 @@
     <div class="material">
       <p id="guide-caption"></p>
       <div class="example"></div>
-      <button class="try-demo" type="button">Lihat contoh</button>
+
     </div>
   </div>
   <div class="wrap controls">
@@ -254,19 +247,19 @@
   </div>
   <div class="screen-grid">
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Beranda">
-      <img width="585" height="1416" data-src="screens/home.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <img width="585" height="1416" data-src="screens/home.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
       <strong>Beranda</strong><span>Lihat catatan terbaru. Ketuk tanda tanya di kanan atas untuk memutar panduan.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Bot Perawat">
-      <img width="585" height="1416" data-src="screens/bots.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
-      <strong>Bot Perawat</strong><span>Di menu Bot, pilih Papan Komunikasi. Di Android, tersedia juga Bot BPJS dan Anamnesis Terpandu.</span>
+      <img width="585" height="1416" data-src="screens/bots.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <strong>Bot Perawat</strong><span>Di menu Bot, pilih Papan Komunikasi. Di Android, tersedia juga Bot Dokumentasi Anamnesis dan Bot Voice Transkrip.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Papan Komunikasi">
-      <img width="585" height="1416" data-src="screens/papan-komunikasi.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <img width="585" height="1416" data-src="screens/papan-komunikasi.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
       <strong>Papan Komunikasi</strong><span>Di tab Papan, sentuh Haus untuk menyampaikan “Saya haus, minta minum”.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Dokumentasi">
-      <img width="585" height="1416" data-src="screens/bpjs.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <img width="585" height="1416" data-src="screens/bpjs.jpg?v=bot2" loading="lazy" decoding="async" fetchpriority="low" alt="">
       <strong>Dokumentasi</strong><span>Cari sesi dan cocokkan draf dengan ucapan asli sebelum membagikannya.</span>
     </button>
   </div>
@@ -298,7 +291,7 @@
   <div class="platforms">
     <article>
       <h3>Aplikasi Android</h3>
-      <p>Semua menu perawat, termasuk perekaman Bot BPJS, Anamnesis Terpandu dan ekspor berkas PDF atau DOCX.</p>
+      <p>Semua menu perawat, termasuk Bot Dokumentasi Anamnesis, Bot Voice Transkrip dan ekspor berkas PDF atau DOCX.</p>
       <a class="button primary" href="/NAWALA.apk?v=833b505d90ce" download="NAWALA.apk">Unduh APK Android ↓</a>
       <small>Android 7.0 ke atas · 42 MiB</small>
     </article>

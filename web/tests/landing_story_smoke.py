@@ -20,7 +20,7 @@ def main():
                 page.locator('nav a').nth(i).click()
                 assert stage.get_attribute('data-item') == item
                 assert page.locator('.guide-sprite').bounding_box()['width'] > 75, (width,item)
-                if i:
+                if i and i != 2:
                     assert page.locator(f'.props [data-item="{item}"]').is_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight+2'), (width,item)
         page.locator('#guide-next').click()
@@ -38,10 +38,9 @@ def main():
             page.wait_for_timeout(300)
             assert stage.get_attribute('data-item') == expected
         page.locator('nav a').nth(2).click()
-        page.locator('[data-help]').click()
-        assert 'panggil suster' in page.locator('.balloon').inner_text()
-        page.locator('[data-water]').click()
-        assert stage.get_attribute('data-item') == 'water'
+        assert page.locator('.patient-board').is_visible()
+        assert not page.locator('.nurse-arm').is_visible()
+        assert not page.locator('.demo,.finger,.try-demo').count()
         page.locator('nav a').nth(5).click()
         page.locator('.example button').last.click()
         assert page.locator('#step-count').inner_text() == '3 dari 3'
@@ -51,23 +50,11 @@ def main():
         page.locator('[data-panel=install]').click()
         assert page.locator('.install-help').is_visible()
         page.keyboard.press('Escape')
-        for i, label in enumerate(['Bot BPJS','Papan Komunikasi','Anamnesis Terpandu'],1):
+        for i, label in enumerate(['Bot Dokumentasi Anamnesis','Papan Komunikasi','Bot Voice Transkrip'],1):
             page.locator('nav a').nth(i).click()
-            page.locator('.try-demo').click()
-            page.locator('#guide-motion').click()
-            assert page.locator('.device .target').inner_text() == label
-            assert page.locator('.finger').is_visible()
-            assert page.locator('.actor').is_visible()
-            assert page.locator('#guide-character').bounding_box()['x'] >= 0
-            page.locator('#guide-motion').click()
-            page.wait_for_function("document.querySelector('#guide-status').textContent.startsWith('Contoh 2')")
-            assert page.locator('.finger').is_visible()
-        page.locator('nav a').last.click()
-        page.locator('.try-demo').click()
-        page.locator('.try-demo').click()
-        assert page.locator('#resources[open] #install').is_visible()
-        page.locator('.watch-again').click()
-        assert stage.get_attribute('data-section') == 'top'
+            assert label.lower() in page.locator('h1').inner_text().lower()
+        page.locator('.gallery-link').click()
+        assert page.locator('#resources[open] .screen-gallery').is_visible()
         assert not errors, errors
         browser.close()
         print('PASS: 7 adegan, 5 ukuran, swipe, wheel, keyboard, contoh, dan instalasi.')

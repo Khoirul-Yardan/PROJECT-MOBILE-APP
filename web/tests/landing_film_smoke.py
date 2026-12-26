@@ -27,7 +27,9 @@ def main():
                 page.evaluate('visits.length = 0')
                 page.locator('.watch-again').click()
                 page.locator('#guide-play').click()
-            page.wait_for_selector('[data-section="fitur-rekam"][data-beat="split"]', timeout=40000)
+            page.wait_for_selector('.preview-cue', timeout=12000)
+            assert page.locator('.gallery-link').is_visible()
+            page.wait_for_selector('[data-section="fitur-rekam"][data-beat="split"]', timeout=55000)
             assert page.locator('.turn').count() == 4
             assert page.locator('.turn b').first.inner_text() == 'Pembicara 1'
             page.wait_for_selector('[data-beat="labels"]', timeout=10000)
