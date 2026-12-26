@@ -101,35 +101,6 @@ steps.forEach((button, index) => {
     document.querySelector('#step-count').textContent = `0${index + 1} — 03`;
   });
 });
-const modes = {
-  umum: { label: 'RUANG 01 / UMUM', title: 'Tanya dan olah informasi.', description: 'Tempat untuk bertanya, mengeksplorasi ide, dan merapikan informasi bersama asisten AI.', items: ['Diskusi dan eksplorasi ide', 'Ringkasan dan terjemahan teks', 'Koneksi tool melalui server MCP'] },
-  medis: { label: 'RUANG 02 / LAYANAN KESEHATAN', title: 'Dokumentasi untuk perawat.', description: 'Ruang untuk membantu dokumentasi percakapan perawat–pasien, dengan transkrip asli sebagai acuan peninjauan.', items: ['Dokumentasi percakapan melalui Bot BPJS', 'Anamnesis Terpandu dengan pertanyaan TTS', 'Papan komunikasi sentuh untuk pasien'] },
-};
-const tabs = [...document.querySelectorAll('[data-mode]')];
-function selectMode(tab) {
-  tabs.forEach((item) => {
-    item.setAttribute('aria-selected', String(item === tab));
-    item.tabIndex = item === tab ? 0 : -1;
-  });
-  const mode = modes[tab.dataset.mode];
-  const panel = document.querySelector('#mode-panel');
-  panel.setAttribute('aria-labelledby', tab.id);
-  panel.innerHTML = `<span class="pixel-label">${mode.label}</span><h3>${mode.title}</h3><p>${mode.description}</p><ul>${mode.items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectMode(tab));
-  tab.addEventListener('keydown', (event) => {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-    if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = tabs.length - 1;
-    if (next === undefined) return;
-    event.preventDefault();
-    tabs[next].focus();
-    selectMode(tabs[next]);
-  });
-});
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -144,7 +115,3 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     observer.observe(element);
   });
 }
-
-document.querySelectorAll('[data-space]').forEach(link => {
-  link.addEventListener('click', () => document.getElementById('tab-' + link.dataset.space).click());
-});

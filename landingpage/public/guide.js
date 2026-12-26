@@ -18,10 +18,9 @@
   const stops = {
     top: { side: 'left', short: 'Aku bisa menemanimu mengenal NAWALA. Ketuk aku untuk mendengar, lalu gulir halaman.', next: 'Lihat dokumentasi' },
     'fitur-rekam': { side: 'left', short: 'Rekam percakapan perawat dan pasien. Baca transkrip aslinya, lalu periksa draf sebelum dibagikan.', next: 'Asisten AI' },
-    'fitur-ai': { side: 'left', short: 'Asisten AI membantu bertanya, merangkum teks, dan mengembangkan ide. Coba minta penjelasan yang lebih sederhana.', next: 'Komunikasi pasien' },
+    'fitur-ai': { side: 'left', short: 'Periksa keluhan dan riwayat dalam draf AI bersama transkrip asli.', next: 'Komunikasi pasien' },
     'fitur-komunikasi': { side: 'right', short: 'Pasien bisa menyampaikan kebutuhan melalui papan sentuh. Pertanyaan suara terstandar tersedia di Anamnesis Terpandu.', next: 'Cara kerjanya' },
-    'cara-kerja': { side: 'left', short: 'Rekam, susun catatan, lalu tinjau. Coba tekan salah satu langkah untuk melihat contohnya.', next: 'Pilih mode' },
-    mode: { side: 'right', short: 'Pilih tab penggunaan umum atau layanan kesehatan untuk melihat perbedaannya.', next: 'Cara mulai' },
+    'cara-kerja': { side: 'left', short: 'Rekam, susun catatan, lalu tinjau. Coba tekan salah satu langkah untuk melihat contohnya.', next: 'Cara mulai' },
     unduh: { side: 'left', short: 'Pilih Android untuk fitur mikrofon, atau buka versi web langsung dari browser.', next: 'Ke awal' },
   };
   let sections = [], current = null, loading = null;
@@ -29,10 +28,10 @@
   let settleTimer, walkTimer, scrollFrame, playedSection = null, travel = null;
   const docks = new Map();
   const previews = new Map();
-  const moods = { top:'menyapa', 'fitur-rekam':'menunjuk', 'fitur-ai':'berpikir', 'fitur-komunikasi':'menunjuk', 'cara-kerja':'berpikir', mode:'menyapa', unduh:'berhasil' };
+  const moods = { top:'menyapa', 'fitur-rekam':'menunjuk', 'fitur-ai':'berpikir', 'fitur-komunikasi':'menunjuk', 'cara-kerja':'berpikir', unduh:'berhasil' };
   // Classes let static mobile cards share the guide styling without duplicate IDs.
   root.querySelectorAll('[id]').forEach(node => node.classList.add(node.id));
-  const hosts = { top: '.hero-copy', 'cara-kerja': '#cara-kerja .section', mode: '#mode', unduh: '#unduh' };
+  const hosts = { top: '.hero-copy', 'cara-kerja': '#cara-kerja .section', unduh: '#unduh' };
   for (const [id, stop] of Object.entries(stops)) {
     let dock = document.querySelector(`[data-guide-dock="${id}"]`);
     if (!dock) {
@@ -48,7 +47,7 @@
   // Keep the desktop narrator beside the preview, while mobile keeps its reading order.
   const desktopLayout = matchMedia('(min-width: 851px)');
   function placeSectionDocks() {
-    const desktopHosts = { 'cara-kerja': '#cara-kerja .workflow', mode: '#mode .mode-layout', unduh: '#unduh .download-box' };
+    const desktopHosts = { 'cara-kerja': '#cara-kerja .workflow', unduh: '#unduh .download-box' };
     for (const [id, selector] of Object.entries(desktopHosts)) {
       document.querySelector(desktopLayout.matches ? selector : hosts[id]).append(docks.get(id));
     }

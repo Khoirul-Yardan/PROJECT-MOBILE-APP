@@ -191,3 +191,6 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media(min-width:851px) { .guide-preview { display:none; } }
+
+/* Keep collapsed installation help outside the guide's layout on mobile. */
+.install-help:not([open]) > :not(summary) { display:none; }

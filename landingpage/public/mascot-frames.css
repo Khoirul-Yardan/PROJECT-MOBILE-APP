@@ -1,56 +1,10 @@
-/* Same untouched source and cell coordinates as the application mascot. */
-.guide .guide-sprite, .guide[data-walking="true"]:not(.guide-still) .guide-sprite {
-  background-image:url('guide/mascot-source.jpg');
-  background-size:1267.924528% 630%;
-  background-position:2.059774% 13.836478%;
-  height:auto; aspect-ratio:212 / 240; border-radius:12px;
-  filter:none; image-rendering:auto;
-  animation:guide-frames 1.8s steps(1,end) infinite;
-}
-.guide[data-anim="menyapa"] .guide-sprite { background-position-y:13.836478% !important; }
-.guide[data-anim="menunjuk"] .guide-sprite { background-position-y:41.116352% !important; }
-.guide[data-anim="berhasil"] .guide-sprite { background-position-y:68.474843% !important; }
-.guide[data-anim="berpikir"] .guide-sprite { background-position-y:95.676101% !important; }
-.guide .guide-walker { height:auto; aspect-ratio:212 / 240; transform:none; }
-.guide .guide-shadow { display:none; }
-@keyframes guide-frames {
-  0.0000% { background-position-x:2.059774%; }
-  8.3333% { background-position-x:10.783522%; }
-  16.6667% { background-position-x:19.466882%; }
-  25.0000% { background-position-x:28.190630%; }
-  33.3333% { background-position-x:36.914378%; }
-  41.6667% { background-position-x:45.597738%; }
-  50.0000% { background-position-x:54.321486%; }
-  58.3333% { background-position-x:63.045234%; }
-  66.6667% { background-position-x:71.768982%; }
-  75.0000% { background-position-x:80.492730%; }
-  83.3333% { background-position-x:89.216478%; }
-  91.6667%, 100% { background-position-x:97.940226%; }
-}
-.guide-preview .guide-sprite { animation:none !important; }
-@media(prefers-reduced-motion:reduce) {
-  .guide .guide-sprite { animation:none !important; }
+@keyframes nurse-wave {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  45% { transform: translateY(-5px) rotate(2deg); }
+  65% { transform: translateY(-3px) rotate(1deg); }
 }
 
-/* The dock also owns the static mobile preview. */
-:is([data-guide-dock="fitur-rekam"], [data-guide-dock="fitur-komunikasi"],
-    [data-guide-dock="cara-kerja"], #mode:has(#tab-medis[aria-selected="true"]) [data-guide-dock="mode"]) {
-  .guide .guide-sprite {
-    background-image:url('medis-frames.png');
-    background-size:400% 400%; background-position:0 0;
-    aspect-ratio:1; animation-name:medis-frames;
-  }
-  .guide[data-anim="menunjuk"] .guide-sprite { background-position-y:0% !important; }
-  .guide[data-anim="berpikir"] .guide-sprite { background-position-y:66.6667% !important; }
-  .guide[data-anim="menyapa"] .guide-sprite { background-position-y:100% !important; }
-  .guide[data-walking="true"] .guide-sprite { background-position-y:33.3333% !important; }
-  .guide-bubble { background:#102742; color:#e7f6ff; border-color:#5cbdf1; }
-  .guide-bubble::after { background:#102742; border-color:#5cbdf1; }
-  .guide-bubble :is(p,summary,button,span) { color:#cceeff; }
-}
-@keyframes medis-frames {
-  0% { background-position-x:0% }
-  25% { background-position-x:33.3333% }
-  50% { background-position-x:66.6667% }
-  75%,100% { background-position-x:100% }
+.guide .guide-sprite { background:url('perawat.webp') center/contain no-repeat !important; filter:none; image-rendering:auto; animation:none !important; }
+@media (prefers-reduced-motion:no-preference) {
+  .guide:not(.guide-still) .guide-sprite { transform-origin:50% 95%; animation:nurse-wave 3s ease-in-out infinite !important; }
 }
