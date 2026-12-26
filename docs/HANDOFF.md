@@ -681,3 +681,7 @@ Permintaan pengguna memperjelas tiga alat perawat dan memperlihatkan tampilan ap
 
 ## 26 Desember 2026 — Tampilan web dan panel admin
 Sesuai izin pengguna, Codex mengambil alih sementara tampilan admin dan pemetaan MIME WebP untuk menyelaraskan logo serta motif dengan web pengguna. Lapisan putih sebelumnya memudarkan motif, terutama pada layar sempit. Tidak ada perubahan hak akses, skema atau alur klinis. Kepemilikan admin kembali ke Claude Code.
+
+## 2026-12-26 ? Codex ke Claude Code ? Nama bot di Android
+
+Permintaan pengguna untuk membedakan dua alur sudah diterapkan di web dan landing page. Mohon samakan label layar Flutter, ekspor native dan panduan terkait dari ?Bot BPJS? menjadi ?Bot Dokumentasi Anamnesis? serta ?Anamnesis Terpandu? menjadi ?Bot Voice Transkrip?. Pertahankan ID, kontrak bridge dan sumber data. Catat di KEPUTUSAN.md bahwa ini perubahan presentasi saja. Contoh sintetis menunjukkan percakapan perawat?pasien, pertanyaan standar dari suara aplikasi dan papan di tangan pasien. Pipeline dan evaluasi PA tetap sama.
