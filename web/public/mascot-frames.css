@@ -19,18 +19,32 @@
   .nurse-auth .card { animation:auth-enter .18s ease-out; }
 }
 
-/* Motif tetap di belakang konten. Kartu dan bilah navigasi tetap solid. */
+/* Motif asli di luar kartu, memudar sebelum teks pengantar. */
 body {
-  --veil:rgba(255,255,255,.47);
-  background-image:linear-gradient(var(--veil),var(--veil)),url('assets/motif.webp');
-  background-size:auto,520px auto;
+  --motif:url('assets/motif.webp');
+  --tile:440px auto;
+  background-image:var(--motif);
+  background-size:var(--tile);
+}
+:root[data-appearance="light"] .nurse-auth .card {
+  background-image:linear-gradient(to bottom,transparent,var(--surface) 148px),var(--motif);
+  background-size:auto,300px auto;
 }
 :root[data-appearance="dark"] body {
-  --veil:transparent;
-  background-blend-mode:normal,multiply;
+  background-image:none;
+}
+:root[data-appearance="dark"] body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:var(--motif) center top/var(--tile);
+  filter:invert(1) hue-rotate(180deg);
+  opacity:.55;
 }
 @media (max-width:600px) {
-  body { background-size:auto,360px auto; }
+  body { --tile:300px auto; }
 }
 
 /* Enam pose. Lapisan dasar menampilkan pose genap, lapisan atas pose ganjil.
