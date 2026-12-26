@@ -2,6 +2,7 @@ import { h } from './ui.js';
 import { sb } from './db.js';
 import { navigate } from './router.js';
 import { menuVisible } from './workspace-mode.js';
+import { Native } from './bridge.js';
 
 let activeTutorial = null;
 
@@ -103,6 +104,7 @@ export function startHomeTutorial({ user = null } = {}) {
   steps[1].target = '#app .topbar';
   steps[1].body = 'Di halaman Bot, pilih rekaman percakapan perawat-pasien, Anamnesis Terpandu, atau Papan Komunikasi. Panduan ini tidak memulai rekaman.';
   steps[2].target = '#app .topbar';
+  if (!Native.attached) steps[1].body = 'Di web, buka Papan Komunikasi untuk membantu pasien menyampaikan kebutuhan. Bot BPJS dan Anamnesis Terpandu menggunakan mikrofon aplikasi Android.';
   steps[2].title = 'Tinjau dokumentasi pasien';
   steps[2].body = 'Buka sesi untuk memeriksa transkrip asli dan menyunting draf sebelum dibagikan. Verifikasi dokter dilakukan di luar aplikasi.';
   steps[3].target = '#app .topbar';

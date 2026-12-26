@@ -27,6 +27,7 @@ const ITEMS = [
     icon: 'bot',
     art: 'bot',
     image: 'bpjs',
+    androidOnly: true,
     title: 'Bot BPJS',
     subtitle: 'Rekam percakapan dan susun draf catatan.',
     available: true,
@@ -45,6 +46,7 @@ const ITEMS = [
     icon: 'bot',
     art: 'chat',
     image: 'anamnesis',
+    androidOnly: true,
     title: 'Anamnesis Terpandu',
     subtitle: 'Aplikasi membacakan pertanyaan dan mencatat jawaban pasien.',
     available: true,
@@ -75,18 +77,20 @@ export default async function render(root) {
 
   const gridEl = el.querySelector('#grid');
   [...ITEMS, ...remoteItems()].forEach((item) => {
+    const needsApp = item.androidOnly && !Native.attached;
     const card = h(`
       <button type="button" class="card tappable agent-card">
         ${item.image ? `<span class="bot-art" data-bot="${item.image}"><img src="assets/bot-perawat.webp" alt="" width="1260" height="420"></span>` : illustration(item.art)}
         <div class="agent-heading">
-          <span class="pill ${item.available ? 'pill--ok' : 'pill--warn'}">${item.available ? 'Aktif' : 'Segera'}</span>
+          <span class="pill ${needsApp ? 'pill--warn' : 'pill--ok'}">${needsApp ? 'Khusus Android' : 'Aktif'}</span>
         </div>
         <h3>${item.title}</h3>
         <p>${item.subtitle}</p>
-        <span class="card-action">${item.available ? 'Buka bot' : 'Info bot'} <span aria-hidden="true">↗</span></span>
+        <span class="card-action">${needsApp ? 'Gunakan aplikasi Android' : 'Buka bot ↗'}</span>
       </button>
     `);
-    card.onclick = () => openItem(item, el);
+    if (needsApp) card.disabled = true;
+    else card.onclick = () => openItem(item, el);
     gridEl.appendChild(card);
   });
 }

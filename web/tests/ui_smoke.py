@@ -214,9 +214,14 @@ def main():
                 return Math.round((frame.x - image.x) / frame.width);
             })''')
             assert offsets == [0,1,2], offsets
-            # Bot FAQ/Penerjemah placeholders were replaced by Papan Komunikasi and
-            # Anamnesis Terpandu: all three bots are now available.
-            assert page.locator('.agent-card .pill--ok').count() == 3
+            assert page.locator('.agent-card .pill--ok').count() == 1
+            assert page.locator('.agent-card:disabled').count() == 2
+            page.locator('.agent-card:enabled').click()
+            page.locator('.pk-page').wait_for()
+            page.goto(f'{origin}/#/home')
+            assert page.locator('#home-actions button:disabled').count() == 2
+            assert page.locator('#quick-papan').is_enabled()
+            page.goto(f'{origin}/#/bots')
             page.locator('#bpjs-review-link').click()
             page.locator('.bpjs-review-page').wait_for()
             for target in ['/settings', '/bpjs', '/bots']:

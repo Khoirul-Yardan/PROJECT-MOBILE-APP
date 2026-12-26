@@ -175,6 +175,11 @@
 .bot-art img { display:block; width:300%; max-width:none; height:auto; transform:translate(var(--panel,0%),-15%); }
 .bot-art[data-bot="papan"] { --panel:-33.333333%; }
 .bot-art[data-bot="anamnesis"] { --panel:-66.666667%; }
+:root[data-theme] :is(#home-actions,.bots-page) button.card:disabled {
+  background:var(--surface-sunken); border-color:var(--line);
+  color:var(--ink); opacity:1; cursor:default; transform:none;
+}
+:root[data-theme] .bots-page .agent-card:disabled .card-action { color:var(--ink-muted); background:transparent; border-color:transparent; }
 @media(min-width:760px) { .bots-page #grid { grid-template-columns:repeat(3,minmax(0,1fr)) } }
 @media(prefers-reduced-motion:no-preference) {
   .bots-page .agent-card { animation:bot-appear .22s ease-out both; }

@@ -60,7 +60,7 @@ export default async function render(root, user) {
         <div>
           <p class="greeting-line">${greeting},</p>
           <h2>${escapeHtml(name)}</h2>
-          <p class="muted small">Rekam percakapan perawat–pasien, lalu tinjau draf sebelum dibagikan.</p>
+          <p class="muted small">${Native.attached ? 'Rekam percakapan perawat–pasien, lalu tinjau draf sebelum dibagikan.' : 'Gunakan Papan Komunikasi atau tinjau catatan pasien. Untuk merekam, gunakan aplikasi Android.'}</p>
         </div>
         ${nawalaCompanion('hero')}
       </section>
@@ -116,7 +116,7 @@ export default async function render(root, user) {
       <div class="row"><span class="feature-icon">${icon('document')}</span><div><strong>Rekam percakapan</strong><p class="muted small" style="margin:2px 0 0;">Bot BPJS membuat transkrip dan draf catatan.</p></div></div>
       <span aria-hidden="true">→</span>
     </button>`);
-  quickBpjs.onclick = () => Native.openBotBpjs();
+  if (Native.attached) quickBpjs.onclick = () => Native.openBotBpjs();
 
   const quickRow = h(`
     <div class="row" style="gap:10px;">
@@ -129,7 +129,15 @@ export default async function render(root, user) {
         <p class="muted small" style="margin:2px 0 0;">Pasien sentuh keluhan jika sulit bicara</p>
       </button>
     </div>`);
-  quickRow.querySelector('#quick-anamnesis').onclick = () => Native.openAnamnesisTerpandu();
+  const guided = quickRow.querySelector('#quick-anamnesis');
+  if (Native.attached) guided.onclick = () => Native.openAnamnesisTerpandu();
+  else {
+    quickBpjs.lastElementChild.remove();
+    for (const button of [quickBpjs, guided]) {
+      button.disabled = true;
+      button.querySelector('p').textContent = 'Khusus aplikasi Android';
+    }
+  }
   quickRow.querySelector('#quick-papan').onclick = () => navigate('/papan-komunikasi');
   actionsEl.append(quickBpjs, quickRow);
 
