@@ -672,3 +672,6 @@ Pengguna menyetujui alih sementara admin, Flutter dan dokumen keputusan ke Codex
 - Akar masalah ditemukan pada cabang onboarding dua mode, panggilan pengkajian yang belum ada di Terpandu, serta koneksi HTTP baru dan pemeriksaan relay berurutan selama polling.
 - Perubahan lokal mencakup K-049 sampai K-052. Fitur admin memakai app_metadata.hidden_tools. Alur aktivasi Gmail di GMAIL-NAWALA.md belum diterapkan pada proyek Supabase. Belum ada pengiriman email atau rekaman nyata.
 - Selesai untuk perubahan kode. Kepemilikan admin, Flutter dan dokumen kembali ke Claude Code sesudah tugas ini.
+
+## 26 Desember 2026 — Pemandu landing page
+Pengguna meminta warna yang selaras dengan logo, tulisan lebih mudah dibaca dan gerakan menjelaskan tanpa menggoyangkan badan. Tampilan dan narasi tetap untuk perawat. Logo landing page berasal dari PNG asli pada resolusi 432 piksel. Pemandu memakai sayap, kelopak mata dan paruh SVG. Jika narasi berubah, jalankan `node landingpage/tools/guide-mouth.mjs` dari akar proyek agar amplitudo di `guide/mouth.json` sesuai audio terbaru. Tidak ada perubahan aplikasi klinis, data atau akses Supabase.

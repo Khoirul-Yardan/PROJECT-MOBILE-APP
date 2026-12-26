@@ -16,20 +16,19 @@
   audio.preload = 'none';
   audio.volume = .85;
   const stops = {
-    top: { side: 'left', short: 'Aku bisa menemanimu mengenal NAWALA. Ketuk aku untuk mendengar, lalu gulir halaman.', next: 'Lihat dokumentasi' },
-    'fitur-rekam': { side: 'left', short: 'Rekam percakapan perawat dan pasien. Baca transkrip aslinya, lalu periksa draf sebelum dibagikan.', next: 'Asisten AI' },
-    'fitur-ai': { side: 'left', short: 'Periksa keluhan dan riwayat dalam draf AI bersama transkrip asli.', next: 'Komunikasi pasien' },
-    'fitur-komunikasi': { side: 'right', short: 'Pasien bisa menyampaikan kebutuhan melalui papan sentuh. Pertanyaan suara terstandar tersedia di Anamnesis Terpandu.', next: 'Cara kerjanya' },
-    'cara-kerja': { side: 'left', short: 'Rekam, susun catatan, lalu tinjau. Coba tekan salah satu langkah untuk melihat contohnya.', next: 'Cara mulai' },
-    unduh: { side: 'left', short: 'Pilih Android untuk fitur mikrofon, atau buka versi web langsung dari browser.', next: 'Ke awal' },
+    top: { short: 'Halo! Tekan Dengarkan untuk mengenal NAWALA.', next: 'Fitur berikutnya' },
+    'fitur-rekam': { title: 'Contoh percakapan', short: 'Perawat bertanya, “Apa keluhannya?” Pasien menjawab, “Saya mual sejak tadi pagi.”', next: 'Asisten AI' },
+    'fitur-ai': { title: 'Contoh ringkasan', short: '“Mual sejak pagi.” Periksa apakah keluhan dan waktunya sesuai dengan jawaban pasien.', next: 'Komunikasi pasien' },
+    'fitur-komunikasi': { title: 'Contoh pilihan pasien', short: 'Pasien bisa menekan “Minum” untuk memberi tahu perawat bahwa ia ingin minum.', next: 'Cara kerjanya' },
+    'cara-kerja': { short: 'Rekam, susun catatan, lalu tinjau. Coba tekan salah satu langkah untuk melihat contohnya.', next: 'Cara mulai' },
+    unduh: { short: 'Rekam dengan ponsel Android atau buka versi web untuk memeriksa catatan.', next: 'Ke awal' },
   };
   let sections = [], current = null, loading = null;
   let visible = true, voiceEnabled = false, generation = 0, mode = 'idle';
-  let settleTimer, walkTimer, scrollFrame, playedSection = null, travel = null;
+  let settleTimer, scrollFrame, playedSection = null;
   const docks = new Map();
   const previews = new Map();
-  const moods = { top:'menyapa', 'fitur-rekam':'menunjuk', 'fitur-ai':'berpikir', 'fitur-komunikasi':'menunjuk', 'cara-kerja':'berpikir', unduh:'berhasil' };
-  // Classes let static mobile cards share the guide styling without duplicate IDs.
+  // The mobile placeholders share the active guide's styling without duplicate IDs.
   root.querySelectorAll('[id]').forEach(node => node.classList.add(node.id));
   const hosts = { top: '.hero-copy', 'cara-kerja': '#cara-kerja .section', unduh: '#unduh' };
   for (const [id, stop] of Object.entries(stops)) {
@@ -62,8 +61,6 @@
       preview.removeAttribute('id');
       preview.classList.add('guide-preview');
       preview.hidden = false;
-      preview.dataset.anim = moods[section.id];
-      preview.dataset.side = stops[section.id].side;
       preview.querySelectorAll('[id]').forEach(node => {
         node.dataset.control = node.id;
         node.removeAttribute('id');
@@ -73,7 +70,7 @@
       preview.querySelector('.guide-heading').textContent = section.title;
       preview.querySelector('.guide-caption').textContent = stops[section.id].short;
       preview.querySelector('.guide-transcript').textContent = section.text;
-      preview.querySelector('.guide-status').textContent = 'Suara belum aktif';
+      preview.querySelector('.guide-status').textContent = 'Panduan suara tersedia';
       preview.querySelector('.guide-next').textContent = `${stops[section.id].next} →`;
       preview.querySelector('details').open = false;
       preview.addEventListener('click', event => {
@@ -93,15 +90,56 @@
     }
   }
 
-  function setStatus(text) { if (status.textContent !== text) status.textContent = text; }
+  // Sample envelopes are keyed by the versioned audio filename. The clock is
+  // the audio element, so seeking, buffering or a slow frame cannot cause drift.
+  const jaw = character.querySelector('.jaw');
+  const mouth = character.querySelector('.mouth');
+  const tongue = character.querySelector('.tongue');
+  let envelopes = {}, frame, openness = 0;
+  fetch('guide/mouth.json').then(r => r.json()).then(data => { envelopes = data; }).catch(() => {});
+  function articulate(value) {
+    const y = 148 + value * 22;
+    jaw.setAttribute('d', `M354 139 C374 ${y-1} 391 ${y+14} 399 ${y} L411 140 Z`);
+    mouth.setAttribute('d', `M361 140 Q390 ${y+2} 396 ${y-4} L405 141 Z`);
+    tongue.setAttribute('d', value > .32 ? `M375 ${y-9} Q387 ${y-13} 394 ${y-4} Q389 ${y} 375 ${y-9}` : '');
+  }
+  function restBeak() {
+    cancelAnimationFrame(frame);
+    openness = 0;
+    articulate(0);
+  }
+  function animateSpeech() {
+    cancelAnimationFrame(frame);
+    if (audio.paused || audio.ended || root.classList.contains('guide-still') || document.hidden) return restBeak();
+    const samples = envelopes[current.audio];
+    const at = audio.currentTime * 40;
+    const i = Math.floor(at);
+    const level = n => parseInt(samples?.[n] || '0',16) / 15;
+    const target = level(i) + (level(i+1)-level(i)) * (at-i);
+    openness += (target-openness)*.52;
+    articulate(openness);
+    frame = requestAnimationFrame(animateSpeech);
+  }
+  restBeak();
+  audio.addEventListener('playing', () => { root.dataset.speaking = 'true'; animateSpeech(); });
+  for (const event of ['waiting','pause','ended','error']) audio.addEventListener(event, () => {
+    root.dataset.speaking = 'false';
+    restBeak();
+  });
+
+  function setStatus(text) {
+    if (status.textContent !== text) status.textContent = text;
+    status.classList.toggle('notice', /tidak tersedia|belum tersedia|gagal|izinkan|koneksi/i.test(text));
+  }
   function voiceUI() {
     play.setAttribute('aria-pressed', String(voiceEnabled));
-    play.textContent = voiceEnabled ? 'Suara aktif' : 'Dengarkan';
-    play.setAttribute('aria-label', voiceEnabled ? 'Matikan suara pemandu' : 'Aktifkan suara pemandu mengikuti halaman');
+    play.textContent = voiceEnabled ? 'Hentikan' : 'Dengarkan';
+    play.setAttribute('aria-label', voiceEnabled ? 'Hentikan suara pemandu' : 'Dengarkan penjelasan halaman');
     character.setAttribute('aria-label', voiceEnabled ? 'Matikan suara maskot NAWALA' : 'Ketuk maskot untuk mendengarkan penjelasan');
   }
   function stop() {
     generation++;
+    restBeak();
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
@@ -115,7 +153,9 @@
     motion.setAttribute('aria-label', enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot');
     motion.title = enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot';
     motion.disabled = reduced.matches;
-    if (!enabled) travel?.cancel();
+    motion.textContent = enabled ? 'Ⅱ' : '▷';
+    if (!enabled) restBeak();
+    else if (!audio.paused) animateSpeech();
   }
   setMotion(!reduced.matches);
   reduced.addEventListener('change', () => setMotion(!reduced.matches));
@@ -125,18 +165,18 @@
     // Mobile docks keep their height even when the guide moves to another section.
     if (!desktopLayout.matches) return;
     const dock = docks.get(current?.id || 'top');
-    if (dock && visible) dock.style.minHeight = `${Math.max(innerWidth <= 540 ? 210 : 250, root.offsetHeight + 8)}px`;
+    if (dock && visible) dock.style.minHeight = `${root.offsetHeight}px`;
   }
-  function place({ walk = false } = {}) {
+  function place() {
     if (!visible) return;
     const id = current?.id || 'top';
     const dock = docks.get(id);
-    const previous = root.getBoundingClientRect();
     const moved = root.parentElement !== dock;
     const focus = root.contains(document.activeElement) ? document.activeElement : null;
-    travel?.cancel();
+
     docks.forEach((slot, key) => {
       slot.classList.toggle('has-guide', key === id);
+      if (key !== id) slot.style.removeProperty('min-height');
       document.getElementById(key)?.setAttribute('data-guide-active', String(key === id));
     });
     previews.forEach((preview, key) => { preview.inert = key === id; });
@@ -144,31 +184,7 @@
       dock.append(root);
       focus?.focus({ preventScroll: true });
     }
-    root.dataset.side = stops[id].side;
     sizeDock();
-    const target = root.getBoundingClientRect();
-    root.dataset.direction = target.left < previous.left ? 'left' : 'right';
-    // Walk only between nearby anchors; long jumps would drag the bubble across reading content.
-    const distance = Math.hypot(target.left - previous.left, target.top - previous.top);
-    const canWalk = !reduced.matches && !root.classList.contains('guide-still') && !document.body.classList.contains('motion-paused');
-    if (walk && moved && canWalk && distance < 520 &&
-        previous.bottom > 90 && previous.top < innerHeight && target.bottom > 90 && target.top < innerHeight) {
-      travel = root.animate([
-        { transform: `translate(${previous.left - target.left}px, ${previous.top - target.top}px)` },
-        { transform: 'translate(0, 0)' },
-      ], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)' });
-    } else if (walk && moved && canWalk) {
-      // Far anchors: appear in place so the yellow bubble never crosses body copy.
-      travel = root.animate([
-        { opacity: .35, transform: 'translateY(8px)' },
-        { opacity: 1, transform: 'none' },
-      ], { duration: 240, easing: 'ease-out' });
-    }
-    if (walk) {
-      clearTimeout(walkTimer);
-      root.dataset.walking = 'true';
-      walkTimer = setTimeout(() => { root.dataset.walking = 'false'; }, 1150);
-    }
   }
   function dockVisible() {
     const rect = root.getBoundingClientRect();
@@ -176,7 +192,7 @@
   }
   function visibleSection() {
     let selected = sections[0];
-    const line = Math.min(Math.max(innerHeight * .6, 260), 520);
+    const line = Math.min(Math.max(innerHeight * .5, 220), 460);
     for (const section of sections) {
       if (document.getElementById(section.id).getBoundingClientRect().top <= line) selected = section;
     }
@@ -188,21 +204,22 @@
     // A section change invalidates the "already narrated here" flag; otherwise a
     // stopped playback from an earlier visit can suppress the next narration.
     playedSection = null;
+    script.open = false;
     current = section;
     root.dataset.section = section.id;
-    root.dataset.anim = moods[section.id];
     heading.textContent = section.title;
     caption.textContent = stops[section.id].short;
     transcript.textContent = section.text;
     nextButton.textContent = `${stops[section.id].next} →`;
     play.disabled = !section.audio;
     replay.disabled = !section.audio;
-    setStatus(voiceEnabled ? 'Sebentar, aku ke sana…' : 'Ketuk aku untuk mendengar');
-    place({ walk: true });
+    setStatus(voiceEnabled ? 'Menyiapkan suara…' : 'Panduan suara tersedia');
+    place();
   }
   async function speak() {
     if (!visible || !voiceEnabled || !current?.audio || document.hidden) return;
     stop();
+    root.classList.add('introduced');
     const request = generation;
     audio.src = current.audio;
     mode = 'loading';
@@ -214,7 +231,7 @@
       root.dataset.speaking = 'true';
       playedSection = current.id;
       caption.textContent = stops[current.id].short;
-      setStatus('Aku sedang menjelaskan · suara AI');
+      setStatus('Sedang menjelaskan · suara AI');
     } catch (error) {
       if (request !== generation || !visible) return;
       voiceEnabled = false;
@@ -229,7 +246,7 @@
       .then(response => { if (!response.ok) throw new Error('Unavailable'); return response.json(); })
       .then(data => {
         sections = data.sections.filter(s => stops[s.id] && document.getElementById(s.id)).map(s => ({
-          id: s.id, title: String(s.title), text: String(s.text),
+          id: s.id, title: stops[s.id].title || String(s.title), text: String(s.text),
           audio: /^guide\/audio\/[a-z0-9-]+\.mp3$/.test(s.audio || '') ? s.audio : null,
         }));
         if (!sections.length) throw new Error('Empty');
@@ -250,7 +267,7 @@
       clearTimeout(settleTimer);
       stop();
       voiceUI();
-      setStatus('Suara dimatikan. Aku tetap menemanimu.');
+      setStatus('Suara dimatikan.');
       return;
     }
     if (!sections.length) await initialize();
@@ -265,10 +282,9 @@
   function close() {
     visible = false;
     voiceEnabled = false;
-    clearTimeout(settleTimer); clearTimeout(walkTimer);
+    clearTimeout(settleTimer);
     stop(); voiceUI();
     root.hidden = true;
-    root.dataset.walking = 'false';
     root.parentElement?.classList.remove('has-guide');
     previews.forEach(preview => { preview.inert = false; });
     root.parentElement?.style.removeProperty('min-height');
@@ -283,7 +299,7 @@
     launcher.hidden = true;
     render(visibleSection());
     place();
-    setStatus('Ketuk aku untuk mendengar');
+    setStatus('Panduan suara tersedia');
     character.focus({ preventScroll: true });
     if (!sections.length) initialize();
   });
@@ -302,7 +318,7 @@
       root.hidden = false;
       launcher.hidden = true;
       render(section);
-      place({ walk: true });
+      place();
       voiceEnabled = true;
       voiceUI();
       docks.get(section.id).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
@@ -311,8 +327,8 @@
   });
   audio.addEventListener('ended', () => {
     mode = 'idle'; root.dataset.speaking = 'false';
-    caption.textContent = current.id === 'unduh' ? 'Sudah sampai akhir. Kamu bisa mulai memakai NAWALA atau menjelajahi halaman lagi.' : 'Bagian ini sudah selesai. Mau ikut aku ke bagian berikutnya?';
-    setStatus('Gulir halaman atau tekan tombol lanjut.');
+    caption.textContent = stops[current.id].short;
+    setStatus('Penjelasan selesai.');
     place();
   });
   audio.addEventListener('error', () => {
@@ -323,7 +339,7 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       voiceEnabled = false; stop(); voiceUI();
-      clearTimeout(settleTimer); clearTimeout(walkTimer); root.dataset.walking = 'false';
+      clearTimeout(settleTimer);
       setStatus('Suara berhenti. Ketuk aku untuk lanjut.');
     }
   });

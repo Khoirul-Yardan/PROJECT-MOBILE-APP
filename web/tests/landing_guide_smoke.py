@@ -51,13 +51,35 @@ def main():
         assert not any('.mp3' in url for url in requests)
         assert page.locator('#guide-panel').count()==0
         assert page.locator('.brand-pair, #mode').count() == 0
+        page.locator('#guide-play').click()
+        page.wait_for_function("window.__guideAudio.currentTime > .25")
+        stats=page.evaluate('''async () => {
+          const wing=document.querySelector('#guide .bird-wing');
+          const jaw=document.querySelector('#guide .jaw');
+          const feet=document.querySelector('#guide .bird-body');
+          const sets=[new Set(),new Set(),new Set()];
+          const start=performance.now();
+          while (performance.now()-start < 1800) {
+            await new Promise(requestAnimationFrame);
+            sets[0].add(getComputedStyle(wing).transform);
+            sets[1].add(jaw.getAttribute('d'));
+            sets[2].add(getComputedStyle(feet).transform);
+          }
+          return sets.map(s=>s.size);
+        }''')
+        print('Distinct wing, jaw and body positions over 1.8 s',stats)
+        assert stats[0]>=54 and stats[1]>20 and stats[2]==1
+        page.locator('#guide-motion').click()
+        assert page.locator('#guide .bird-wing').evaluate('e=>getComputedStyle(e).animationName')=='none'
+        page.locator('#guide-motion').click()
+        page.locator('#guide-play').click()
         for target in POINTS:
             page.locator(f'[data-guide-target="{target}"]').click()
             page.wait_for_function('(id)=>document.getElementById("guide").dataset.section===id',arg=target)
             page.wait_for_function('(id)=>window.__guideAudio.src.includes(id+"-") && !window.__guideAudio.paused && window.__guideAudio.currentTime>.05',arg=target)
             page.wait_for_timeout(900)
             assert page.locator('#guide').evaluate('(e)=>e.parentElement.dataset.guideDock')==target, (target,page.locator('#guide').get_attribute('data-section'),page.evaluate('scrollY'))
-            image = page.locator('#guide .guide-sprite').evaluate('(e)=>getComputedStyle(e).backgroundImage')
+            image = page.locator('#guide .bird-body').evaluate('(e)=>getComputedStyle(e).backgroundImage')
             assert 'perawat.webp' in image, (target, image)
             assert not no_overlap(page), (target,no_overlap(page))
         assert page.evaluate('window.__audioInstances.length')==1
@@ -156,7 +178,7 @@ def main():
         page.wait_for_timeout(100)
         jump(page,'fitur-ai')
         page.wait_for_timeout(100)
-        assert page.locator('#guide .guide-sprite').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
+        assert page.locator('#guide .bird-wing').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
         assert page.locator('#guide-motion').is_disabled()
         assert not errors,errors
         context.close()

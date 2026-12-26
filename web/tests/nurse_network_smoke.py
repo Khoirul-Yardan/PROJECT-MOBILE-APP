@@ -44,11 +44,15 @@ def measure(browser, directory, path, selector):
     try:
         page.goto(origin + path, wait_until='commit')
         page.locator(selector).first.wait_for()
-        page.wait_for_function('performance.getEntriesByType("resource").some(e=>e.name.endsWith("perawat.webp"))')
+        page.wait_for_function('performance.getEntriesByType("resource").some(e=>e.name.split("?")[0].endsWith("perawat.webp"))')
         ready = page.evaluate('Math.round(performance.now())')
+        if path == '/':
+            page.locator('#guide-play').click()
+            page.wait_for_function('document.querySelector("#guide").dataset.speaking==="true"')
+            selector = '#guide .bird-wing'
         fps = page.evaluate('''async selector => {
           const node = document.querySelector(selector);
-          if (getComputedStyle(node).animationName !== 'nurse-wave') throw Error('Missing animation');
+          if (!['explain','nurse-wave'].includes(getComputedStyle(node).animationName)) throw Error('Missing animation');
           const start = performance.now();
           const transforms = new Set();
           while (performance.now()-start < 2000) {
@@ -57,7 +61,7 @@ def measure(browser, directory, path, selector):
           }
           return Math.round(transforms.size * 1000 / (performance.now()-start));
         }''', selector)
-        images = page.evaluate('''performance.getEntriesByType('resource').filter(e=>/\\.(png|webp|jpg)/.test(e.name)).map(e=>e.name.split('/').pop())''')
+        images = page.evaluate('''performance.getEntriesByType('resource').filter(e=>/\\.(png|webp|jpg)/.test(e.name)).map(e=>e.name.split('/').pop().split('?')[0])''')
         print(path, ready, 'ms', fps, 'distinct transforms/s', images)
         assert fps >= 30 and not errors, errors
         assert set(images) <= {'logo-nw.webp','perawat.webp'}

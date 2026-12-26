@@ -1,10 +1,32 @@
-@keyframes nurse-wave {
-  0%,100% { transform: translateY(0) rotate(-1deg); }
-  45% { transform: translateY(-5px) rotate(2deg); }
-  65% { transform: translateY(-3px) rotate(1deg); }
+/* The body stays planted. The articulated wing turns at the shoulder. */
+.guide-sprite { aspect-ratio:1; isolation:isolate }
+.bird-body,.bird-parts { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.bird-body {
+  background:url('perawat.webp?v=4') center/contain no-repeat;
+  clip-path:polygon(0 0,64% 0,64% 33%,62.6% 34%,64.4% 42%,63% 52%,62.8% 54%,65.5% 59%,100% 59%,100% 100%,0 100%);
 }
-
-.guide .guide-sprite { background:url('perawat.webp') center/contain no-repeat !important; filter:none; image-rendering:auto; animation:none !important; }
-@media (prefers-reduced-motion:no-preference) {
-  .guide:not(.guide-still) .guide-sprite { transform-origin:50% 95%; animation:nurse-wave 3s ease-in-out infinite !important; }
+.bird-wing { transform-origin:462px 318px }
+.blink { opacity:0 }
+@media(prefers-reduced-motion:no-preference){
+  #guide:not(.guide-still) .blink { animation:blink 5.9s infinite }
+  #guide:not(.guide-still):not(.introduced) .bird-wing { animation:greet 2.8s ease-in-out both }
+  #guide[data-speaking="true"]:not(.guide-still) .bird-wing { animation:explain 5.2s ease-in-out infinite }
+}
+@keyframes greet {
+  0% {transform:rotate(16deg)}
+  44% {transform:rotate(-9deg)}
+  67% {transform:rotate(-9deg)}
+  100% {transform:none}
+}
+@keyframes explain {
+  0%,100% {transform:rotate(0)}
+  18% {transform:rotate(16deg)}
+  36% {transform:rotate(13deg)}
+  56% {transform:rotate(-10deg)}
+  66% {transform:rotate(-9deg)}
+  81% {transform:rotate(4deg)}
+}
+@keyframes blink {
+  0%,34%,37%,89%,92%,100% {opacity:0}
+  35%,36%,90%,91% {opacity:1}
 }
