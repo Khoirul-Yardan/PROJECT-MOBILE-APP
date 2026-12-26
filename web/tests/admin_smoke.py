@@ -41,7 +41,7 @@ class Fixture(BaseHTTPRequestHandler):
             result = {'users': [USER]} if self.command == 'GET' else {'id': 'new-fixture-user', 'email': payload['email']}
         elif parsed.path.startswith('/auth/v1/admin/users/'):
             if self.command == 'PUT' and 'app_metadata' in payload:
-                USER['app_metadata'] = payload['app_metadata']
+                USER.setdefault('app_metadata', {}).update(payload['app_metadata'])
             result = USER
         elif parsed.path.startswith('/rest/v1/'):
             table = parsed.path.rsplit('/', 1)[1]
@@ -145,7 +145,9 @@ def main():
             before = len(CALLS)
             assert api(path, method, {'role': 'dokter', 'display_name': 'Ignored'})[0] == 400
             assert len(CALLS) == before, 'Rejected role change must not reach Supabase'
-        assert api('/api/users', 'POST', {'email': 'baru@example.test', 'password': password})[0] == 201
+        assert api('/api/users', 'POST', {'email': 'baru@example.test', 'password': password})[0] == 400
+        assert api('/api/users/fixture-user/tools','PATCH',{'hidden':['/home']})[0] == 400
+        assert api('/api/users', 'POST', {'email': 'baru.fixture@gmail.com', 'password': password})[0] == 201
         created = [call for call in CALLS if call[0] == 'POST' and call[1] == '/rest/v1/profiles'][-1]
         assert created[3]['role'] == 'general'
         assert api('/api/users/fixture-user', 'PATCH', {'display_name': 'Nama Baru'})[0] == 200
@@ -185,7 +187,7 @@ def main():
             expect(page.get_by_role('columnheader', name='Peran', exact=True)).to_have_count(0)
             page.get_by_role('button', name='Tambah pengguna', exact=True).click()
             expect(page.locator('.modal #role')).to_have_count(0)
-            page.locator('.modal #email').fill('browser@example.test')
+            page.locator('.modal #email').fill('browser.fixture@gmail.com')
             page.locator('.modal #pw').fill(password)
             page.locator('.modal #dn').fill('Pengguna Browser')
             page.get_by_role('button', name='Buat akun', exact=True).click()
@@ -195,6 +197,13 @@ def main():
             page.locator('.modal #dn').fill('Nama Browser')
             page.get_by_role('button', name='Simpan', exact=True).click()
             expect(page.locator('.modal')).to_have_count(0)
+            page.get_by_role('link', name='Akses & menu perawat').click()
+            expect(page.get_by_role('heading', name='Akses & menu perawat')).to_be_visible()
+            page.get_by_role('button', name='Kelola', exact=True).click()
+            page.get_by_label('Chat AI', exact=True).uncheck()
+            page.get_by_role('button', name='Simpan menu').click()
+            expect(page.locator('.modal')).to_have_count(0)
+            assert USER['app_metadata']['hidden_tools'] == ['/chat']
             page.goto(origin + '/#/r/profiles')
             expect(page.get_by_role('cell', name='Pengguna Contoh', exact=True)).to_be_visible()
             expect(page.get_by_role('columnheader', name='role', exact=True)).to_have_count(0)

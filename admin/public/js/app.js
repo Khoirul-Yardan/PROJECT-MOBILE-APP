@@ -15,7 +15,7 @@ let me = null;
 let disposeShell = () => {};
 
 const NAV = [
-  { group: 'Operasional', items: [['#/dashboard', 'Dashboard', 'home'], ['#/users', 'Akun pengguna', 'users'], ['#/maintenance', 'Maintenance', 'tool']] },
+  { group: 'Operasional', items: [['#/dashboard', 'Dashboard', 'home'], ['#/users', 'Akun pengguna', 'users'], ['#/perawat', 'Akses & menu perawat', 'tool'], ['#/maintenance', 'Maintenance', 'tool']] },
   { group: 'Konten', items: [['#/r/announcements', 'Pengumuman', 'bell'], ['#/r/rag_documents', 'Basis pengetahuan RAG', 'db']] },
   { group: 'AI', items: [['#/keys', 'API & Agent bawaan', 'shield'], ['#/usage', 'Pemakaian AI', 'layers']] },
   { group: 'Sistem', items: [['#/mobile', 'URL aplikasi mobile', 'sliders'], ['#/r/admin_audit_log', 'Audit log', 'log'], ['#/system', 'Status & Setup', 'pulse']] },
@@ -86,7 +86,7 @@ async function route() {
   const [, kind, arg] = hash.split('/');
   try {
     if (kind === 'r') await resource(box, arg, schema);
-    else if (kind === 'users') await users(box);
+    else if (kind === 'users' || kind === 'perawat') await users(box, kind === 'perawat');
     else if (kind === 'usage') await usage(box);
     else if (kind === 'maintenance') await maintenance(box);
     else if (kind === 'system') await system(box);

@@ -1,7 +1,8 @@
 import { api, esc, h, icon, modal, confirmBox, toast, pageHead, fmtDate, debounce } from '../lib.js';
 
-export default async function users(root) {
-  root.append(pageHead('Pengguna', 'Akun pengguna', 'Kelola akun pengguna umum: nama, password, dan status akses. Data klinis pengguna tidak ditampilkan.',
+export default async function users(root, nursing = false) {
+  root.append(pageHead('Pengguna', nursing ? 'Akses & menu perawat' : 'Akun pengguna',
+    nursing ? 'Kelola pengajuan akses dan menu Lainnya per akun. Perubahan tampil setelah pengguna memuat ulang.' : 'Kelola akun, nama, kata sandi dan status akses.',
     `<button class="btn" id="reload">${icon('refresh')}</button><button class="btn btn-primary" id="add">${icon('plus')} Tambah pengguna</button>`));
   const bar = h('<div class="toolbar"><input class="search" id="q" type="search" placeholder="Cari email (di halaman ini)…"><span class="muted small" id="count"></span></div>');
   const wrap = h('<div class="table-wrap"></div>');
@@ -20,7 +21,7 @@ export default async function users(root) {
           const banned = u.banned_until && new Date(u.banned_until) > Date.now();
           return `<tr><td>${esc(u.email || '(tanpa email)')}<div class="muted small">${esc(u.provider)}</div></td><td>${esc(u.display_name) || '<span class="muted">—</span>'}</td>
             <td>${banned ? '<span class="pill bad">diblokir</span>' : u.confirmed ? '<span class="pill ok">aktif</span>' : '<span class="pill warn">belum konfirmasi</span>'}</td>
-            <td>${u.workspace_mode === 'medis' ? 'Medis' : 'Umum'}${u.workspace_request?.status === 'pending' ? `<div class="pill warn">Permintaan: ${u.workspace_request.mode === 'medis' ? 'Medis' : 'Umum'}</div>` : ''}</td>
+            <td>${u.workspace_mode === 'medis' ? 'Perawat' : 'Belum aktif'}${u.workspace_request?.status === 'pending' ? `<div class="pill warn">Permintaan: ${u.workspace_request.mode === 'medis' ? 'Perawat' : 'Belum aktif'}</div>` : ''}</td>
             <td class="small">${esc(fmtDate(u.created_at))}</td><td class="small">${esc(fmtDate(u.last_sign_in_at))}</td>
             <td class="actions-cell"><button class="btn btn-sm" data-edit="${i}">${icon('edit')} Kelola</button></td></tr>`;
         }).join('')}</tbody></table>`;
@@ -65,19 +66,37 @@ export default async function users(root) {
       body.querySelector('[data-no]').onclick = close;
       const err = (m) => { const er = body.querySelector('#err'); er.textContent = m; er.hidden = false; };
       const workspace = h(`<section class="card" style="margin:16px 0;padding:16px;">
-        <h3>Ruang kerja</h3>
+        <h3>Akses perawat</h3>
         <p class="muted small">Mengatur menu aplikasi, bukan peran klinis atau akses data pasien.</p>
-        <label for="workspace-mode">Mode aktif</label>
-        <select id="workspace-mode"><option value="umum">Penggunaan Umum</option><option value="medis">Tenaga Medis / RS</option></select>
-        <button type="button" class="btn" data-workspace="set">Tetapkan mode</button>
+        <label for="workspace-mode">Akses perawat</label>
+        <select id="workspace-mode"><option value="umum">Nonaktif</option><option value="medis">Perawat</option></select>
+        <button type="button" class="btn" data-workspace="set">Simpan akses</button>
         ${u.workspace_request?.status === 'pending' ? `<div style="margin-top:16px;">
-          <strong>Permintaan: ${u.workspace_request.mode === 'medis' ? 'Tenaga Medis / RS' : 'Penggunaan Umum'}</strong>
+          <strong>Permintaan: ${u.workspace_request.mode === 'medis' ? 'Perawat' : 'Nonaktif'}</strong>
           <p>${esc(u.workspace_request.reason || 'Tanpa alasan tambahan')}</p>
           <p class="muted small">${esc(fmtDate(u.workspace_request.requested_at))}</p>
           <span class="actions"><button type="button" class="btn btn-primary" data-workspace="approve">Setujui</button><button type="button" class="btn" data-workspace="reject">Tolak</button></span>
         </div>` : '<p class="muted small">Tidak ada permintaan yang menunggu.</p>'}
       </section>`);
-      body.querySelector('#err').before(workspace);
+      if (nursing) {
+        const tools = h(`<section class="card" style="padding:16px">
+          <h3>Menu Lainnya</h3><p>Centang fitur yang ditampilkan. Pengaturan ini tidak menghapus data.</p>
+          ${Object.entries({'/chat':'Chat AI','/history':'Riwayat chat','/settings/rag':'Basis Pengetahuan','/settings/apikeys':'API & Agent','/settings/mcp':'Server MCP','/vpn':'VPN & SSH','/settings/activity':'Log Aktivitas'}).map(([path,label]) =>
+            `<label style="display:block;padding:6px"><input type="checkbox" value="${path}" ${u.hidden_tools?.includes(path) ? '' : 'checked'}> ${label}</label>`).join('')}
+          <button type="button" class="btn btn-primary">Simpan menu</button></section>`);
+        body.querySelector('.form-grid').remove();
+        body.querySelector('.modal-actions').replaceChildren(body.querySelector('[data-no]'));
+        body.querySelector('#err').before(workspace,tools);
+        tools.querySelector('button').onclick = async event => {
+          const button = event.currentTarget;
+          button.disabled = true;
+          try {
+            const hidden = Array.from(tools.querySelectorAll('input:not(:checked)'), input => input.value);
+            await api(`/users/${u.id}/tools`, { method:'PATCH', body:{hidden} });
+            close(); toast('Menu disimpan'); load();
+          } catch (ex) { err(ex.message); button.disabled = false; }
+        };
+      }
       workspace.querySelector('select').value = u.workspace_mode || 'umum';
       workspace.querySelectorAll('[data-workspace]').forEach((button) => {
         button.onclick = async () => {
@@ -90,6 +109,7 @@ export default async function users(root) {
           } catch (ex) { err(ex.message); workspace.querySelectorAll('button').forEach((b) => { b.disabled = false; }); }
         };
       });
+      if (nursing) return;
       body.querySelector('form').onsubmit = async (e) => {
         e.preventDefault();
         const payload = { display_name: body.querySelector('#dn').value };

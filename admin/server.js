@@ -222,6 +222,15 @@ async function api(req, res, url, session) {
   if (parts[0] === 'users') {
     const id = parts[1];
     if ('role' in body) throw new HttpError(400, 'Panel ini tidak mengatur peran pengguna');
+    if (id && parts[2] === 'tools' && m === 'PATCH') {
+      const allowed = ['/chat','/history','/settings/rag','/settings/apikeys','/settings/mcp','/vpn','/settings/activity'];
+      if (!Array.isArray(body.hidden) || body.hidden.some(path => !allowed.includes(path))) {
+        throw new HttpError(400, 'Menu tidak valid');
+      }
+      await sb.updateUser(id, { app_metadata: { hidden_tools: [...new Set(body.hidden)] } });
+      await audit(req, session, 'users.tools', 'users', id, {fields:['hidden_tools']});
+      return send(res, 200, {ok:true});
+    }
     if (id && parts[2] === 'workspace' && m === 'PATCH') {
       const user = await sb.getUser(id);
       const patch = workspacePatch(user, body);
@@ -237,6 +246,7 @@ async function api(req, res, url, session) {
         id: u.id, email: u.email, created_at: u.created_at, last_sign_in_at: u.last_sign_in_at,
         banned_until: u.banned_until, confirmed: !!u.email_confirmed_at,
         provider: u.app_metadata?.provider || 'email',
+        hidden_tools: Array.isArray(u.app_metadata?.hidden_tools) ? u.app_metadata.hidden_tools : [],
         ...workspaceInfo(u),
       }));
       if (term) users = users.filter((u) => (u.email || '').toLowerCase().includes(term));
@@ -250,6 +260,7 @@ async function api(req, res, url, session) {
     }
     if (!id && m === 'POST') {
       if (!body.email || !body.password) throw new HttpError(400, 'Email dan password wajib');
+      if (typeof body.email !== 'string' || !/^[a-z0-9]+(?:\.[a-z0-9]+)*(?:\+[a-z0-9._-]+)?@gmail\.com$/i.test(body.email)) throw new HttpError(400, 'Gunakan alamat @gmail.com');
       if (String(body.password).length < 8) throw new HttpError(400, 'Password minimal 8 karakter');
       const u = await sb.createUser({ email: body.email, password: body.password, email_confirm: true, app_metadata: { workspace_mode: 'umum' } });
       await sb.upsert('profiles', { id: u.id, display_name: body.display_name || body.email.split('@')[0], role: 'general' }, 'id');
