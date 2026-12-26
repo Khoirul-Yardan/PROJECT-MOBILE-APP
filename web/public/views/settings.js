@@ -82,7 +82,7 @@ export default async function render(root, user) {
   });
   const renderTiles = () => {
     tilesEl.replaceChildren();
-    TILES.filter(t => (mode === 'medis' || !t.medisOnly) && menuVisible(user,t.go)).forEach((t) => {
+    TILES.filter(t => !(mode === 'medis' && t.go === '/chat') && (mode === 'medis' || !t.medisOnly) && menuVisible(user,t.go)).forEach((t) => {
       const card = h(`
         <button type="button" class="settings-item row">
           <div class="feature-icon">${icon(t.icon)}</div>

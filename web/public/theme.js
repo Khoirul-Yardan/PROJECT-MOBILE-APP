@@ -3,7 +3,7 @@
   const data = document.documentElement.dataset;
   const catalog = [
     { id:'nawala', name:'NAWALA', description:'Gading dan marun' },
-    { id:'medis', name:'Medis', description:'Biru dan sian' },
+    { id:'medis', name:'Medis', description:'Hijau laut dan putih' },
   ];
   const lightKey = 'nawala.appearance';
   const themeKey = () => 'nawala.theme.' + data.workspace;

@@ -51,7 +51,7 @@ export default async function render(root, user) {
       <div class="topbar">
         <h1 class="home-brand">${logoSvg(48, mode)}<span><span class="wordmark">NAWALA</span><span class="home-brand-sub">Perawat</span></span></h1>
         <div class="row" style="gap:6px;">
-          <button type="button" class="icon-button" id="home-tutorial-btn" aria-label="Panduan beranda" title="Panduan beranda">${icon('help')}</button>
+          <button type="button" class="icon-button" id="home-tutorial-btn" aria-label="Panduan beranda" title="Panduan beranda">${icon('help')}<span>Panduan</span></button>
           <button type="button" class="icon-button" data-go="/settings/activity" aria-label="Lihat aktivitas">${icon('bell')}</button>
           <button type="button" class="avatar" data-go="/settings/profile" aria-label="Buka profil">${escapeHtml(initial(name))}</button>
         </div>
@@ -60,15 +60,16 @@ export default async function render(root, user) {
         <div>
           <p class="greeting-line">${greeting},</p>
           <h2>${escapeHtml(name)}</h2>
-          <p class="muted small">${Native.attached ? 'Rekam percakapan perawat–pasien, lalu tinjau draf sebelum dibagikan.' : 'Gunakan Papan Komunikasi atau tinjau catatan pasien. Untuk merekam, gunakan aplikasi Android.'}</p>
+          <p class="muted small">${Native.attached ? 'Rekam percakapan perawat–pasien, lalu tinjau draf sebelum dibagikan.' : 'Bantu pasien menyampaikan kebutuhan atau periksa catatan sebelumnya.'}</p>
         </div>
         ${nawalaCompanion('hero')}
       </section>
-      <div id="home-overview" class="row" style="gap:10px;margin-bottom:18px;"></div>
-      <div class="collection-heading"><h2>Mulai dokumentasi</h2></div>
-      <div id="home-actions" style="display:grid;gap:10px;margin-bottom:22px;"></div>
+
+      <div class="collection-heading"><h2>Pilih kegiatan</h2></div>
+      <div id="home-actions"></div>
+      <div id="home-overview" class="row"></div>
       <div class="row-between">
-        <h2 class="section-title" style="margin:0;">Dokumentasi pasien terbaru</h2>
+        <h2 class="section-title" style="margin:0;">Catatan terbaru</h2>
         <button class="btn-text" data-go="/bpjs">Lihat semua</button>
       </div>
       <div id="home-recent" aria-live="polite"><p class="muted small">Memuat...</p></div>
@@ -78,6 +79,12 @@ export default async function render(root, user) {
     button.onclick = () => navigate(button.dataset.go);
   });
 
+  const desktop = matchMedia('(min-width:1024px)');
+  function updateHeading() {
+    el.querySelector('.wordmark').textContent = desktop.matches ? 'Beranda' : 'NAWALA';
+  }
+  updateHeading();
+  desktop.addEventListener('change', updateHeading);
   const overviewEl = el.querySelector('#home-overview');
   const actionsEl = el.querySelector('#home-actions');
   const recentEl = el.querySelector('#home-recent');
@@ -111,53 +118,39 @@ export default async function render(root, user) {
 
   tutorialBtn.onclick = openTutorial;
 
-  const quickBpjs = h(`
-    <button type="button" class="card tappable row" style="text-align:left;justify-content:space-between;">
-      <div class="row"><span class="feature-icon">${icon('document')}</span><div><strong>Bot Dokumentasi Anamnesis</strong><p class="muted small" style="margin:2px 0 0;">Rekam percakapan untuk membuat transkrip dan draf catatan.</p></div></div>
-      <span aria-hidden="true">→</span>
-    </button>`);
-  if (Native.attached) quickBpjs.onclick = () => Native.openBotBpjs();
-
-  const quickRow = h(`
-    <div class="row" style="gap:10px;">
-      <button type="button" class="card tappable grow" id="quick-anamnesis" style="text-align:left;padding:12px 14px;">
-        <span class="feature-icon">${icon('bot')}</span><strong>Bot Voice Transkrip</strong>
-        <p class="muted small" style="margin:2px 0 0;">Aplikasi bertanya dan mencatat jawaban pasien.</p>
-      </button>
-      <button type="button" class="card tappable grow" id="quick-papan" style="text-align:left;padding:12px 14px;">
-        <span class="feature-icon">${icon('chat')}</span><strong>Papan Komunikasi Pasien</strong>
-        <p class="muted small" style="margin:2px 0 0;">Pasien memilih gambar untuk menyampaikan kebutuhan.</p>
-      </button>
-    </div>`);
-  const guided = quickRow.querySelector('#quick-anamnesis');
-  if (Native.attached) guided.onclick = () => Native.openAnamnesisTerpandu();
-  else {
-    quickBpjs.lastElementChild.remove();
-    for (const button of [quickBpjs, guided]) {
-      button.disabled = true;
-      button.querySelector('p').textContent = 'Khusus aplikasi Android';
-    }
+  function action(id, mark, title, detail, open) {
+    const button = h(`<button type="button" class="card task" id="${id}">
+      <div class="task-main"><span class="feature-icon">${icon(mark)}</span>
+      <span><strong>${title}</strong><span class="task-detail">${detail}</span></span></div>
+      <span aria-hidden="true">${open ? '›' : icon('lock')}</span></button>`);
+    button.disabled = !open;
+    button.onclick = open;
+    actionsEl.append(button);
   }
-  quickRow.querySelector('#quick-papan').onclick = () => navigate('/papan-komunikasi');
-  actionsEl.append(quickBpjs, quickRow);
+  function board() {
+    action('quick-papan', 'chat', 'Papan Komunikasi', 'Pasien memilih gambar untuk menyampaikan kebutuhan.', () => navigate('/papan-komunikasi'));
+  }
+  if (!Native.attached) {
+    board();
+    action('quick-notes', 'document', 'Catatan pasien', 'Cari, periksa, dan perbaiki draf.', () => navigate('/bpjs'));
+    actionsEl.append(h('<h3 class="android-only">Khusus aplikasi Android</h3>'));
+  }
+  action('quick-record', 'document', 'Bot Dokumentasi Anamnesis', 'Rekam percakapan dengan izin pasien.', Native.attached ? () => Native.openBotBpjs() : null);
+  if (Native.attached) board();
+  action('quick-anamnesis', 'bot', 'Bot Voice Transkrip', 'Aplikasi bertanya dan mencatat jawaban pasien.', Native.attached ? () => Native.openAnamnesisTerpandu() : null);
 
   async function refreshMedis() {
-    const sessions = await fetchNurseBpjsSessions().catch(() => []);
+    const sessions = await fetchNurseBpjsSessions().catch(() => null);
     if (disposed) return;
+    if (!sessions) {
+      recentEl.textContent = 'Catatan belum dapat dimuat. Periksa koneksi Anda.';
+      return;
+    }
     const readyCount = sessions.filter((s) => s.status === 'siap_dikirim').length;
     const sentCount = sessions.filter((s) => s.status === 'terkirim').length;
     overviewEl.innerHTML = `
-      <button type="button" class="card tappable grow session-count" data-ov="/bpjs" style="text-align:left;padding:14px;">
-        <strong style="display:block;font-size:13px;">Siap dikirim</strong>
-        <span class="muted small" style="display:block;margin-top:2px;">Tinjau dan bagikan</span>
-        <strong style="display:block;font-size:20px;margin-top:8px;">${readyCount} sesi</strong>
-      </button>
-      <button type="button" class="card tappable grow session-count" data-ov="/bpjs" style="text-align:left;padding:14px;">
-        <strong style="display:block;font-size:13px;">Sudah dikirim</strong>
-        <span class="muted small" style="display:block;margin-top:2px;">Lihat riwayat</span>
-        <strong style="display:block;font-size:20px;margin-top:8px;">${sentCount} sesi</strong>
-      </button>`;
-    overviewEl.querySelectorAll('[data-ov]').forEach((b) => { b.onclick = () => navigate(b.dataset.ov); });
+      <span><b>${readyCount}</b> siap dikirim</span>
+      <span><b>${sentCount}</b> sudah dikirim</span>`;
 
     recentEl.replaceChildren();
     if (!sessions.length) {
@@ -184,5 +177,5 @@ export default async function render(root, user) {
   refreshMedis();
   const unwatch = watchBpjsSessions(() => refreshMedis());
   maybeAutoStartTutorial();
-  return { dispose() { disposed = true; unwatch(); } };
+  return { dispose() { disposed = true; desktop.removeEventListener('change', updateHeading); unwatch(); } };
 }

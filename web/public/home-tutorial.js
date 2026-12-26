@@ -1,17 +1,10 @@
-import { h } from './ui.js';
+import { h, icon } from './ui.js';
 import { sb } from './db.js';
 import { navigate } from './router.js';
 import { menuVisible } from './workspace-mode.js';
 import { Native } from './bridge.js';
 
 let activeTutorial = null;
-
-const ANIM_LABELS = {
-  menyapa: 'Menyapa',
-  menunjuk: 'Memandu',
-  berhasil: 'Siap!',
-  berpikir: 'Menjelaskan',
-};
 
 function doneStorageKey(user) {
   return `nawala.home_tutorial_done.${user?.id || 'anon'}`;
@@ -38,46 +31,32 @@ async function markHomeTutorialDone(user) {
   }
 }
 
-function buildSteps() {
+function buildSteps(user) {
+  const nav = path => `.web-nav [data-path="${path}"]`;
   return [
-    {
-      anim: 'menyapa',
-      target: '.home-greeting',
-      title: 'Selamat datang di NAWALA untuk perawat',
-      body: 'Halo! Aku NAWALA, pemandumu di sini. Beranda ini dirancang untuk membantu perawat mencatat percakapan pasien dengan cepat dan tetap teraudit.',
-    },
-    {
-      anim: 'menunjuk',
-      target: '#home-actions',
-      title: 'Mulai rekam atau bantu pasien bicara',
-      body: 'Gunakan Bot Dokumentasi Anamnesis untuk merekam percakapan perawat–pasien, Bot Voice Transkrip untuk tanya-jawab suara terstandar, atau Papan Komunikasi untuk pasien yang sulit bicara.',
-    },
-    {
-      anim: 'berpikir',
-      target: '#home-overview',
-      title: 'Pantau status draf dokumentasi',
-      body: 'Lihat jumlah sesi yang Siap Dikirim dan Sudah Dikirim. Transkrip asli selalu tersimpan agar bisa kamu periksa dan edit sebelum dibagikan.',
-    },
-    {
-      anim: 'menunjuk',
-      target: '.web-nav',
-      title: 'Berpindah menu dengan cepat',
-      body: 'Menu navigasi membawamu ke Beranda, Bot (alat klinis), Dokumentasi (tinjau & ekspor hasil), dan Lainnya.',
-    },
-    {
-      anim: 'berpikir',
-      target: '.web-nav [data-path="/settings"]',
-      title: 'Pengaturan, API Key, & tema',
-      body: 'Buka Lainnya untuk Chat AI, riwayat obrolan, mengatur API Key pribadi, koneksi VPN, memilih tema tampilan, atau memutar ulang panduan ini kapan saja.',
-    },
-    {
-      anim: 'berhasil',
-      target: '#home-actions',
-      title: 'Semua sudah siap!',
-      body: 'Kamu siap memakai NAWALA untuk perawat. Ingat, hasil AI adalah draf pendukung dokumentasi yang tetap kamu tinjau bersama transkrip aslinya.',
-      doneLabel: 'Selesai & Mulai',
-    },
-  ];
+    {path:'/home', target:'.home-greeting', anim:'menyapa', mark:'home',
+      title:'Selamat datang, perawat!',
+      body:'Di Beranda, pilih kegiatan atau lihat catatan pasien terbaru. Ikuti panduan singkat ini untuk mengenal setiap menu.'},
+    {path:'/bots', target:nav('/bots'), anim:'menunjuk', mark:'bot',
+      title:'Pilih alat di menu Bot',
+      body:Native.attached ? 'Rekam percakapan dengan izin pasien di Bot Dokumentasi Anamnesis. Jika pasien sulit bicara, buka Papan Komunikasi.' :
+        'Buka Papan Komunikasi dan berikan perangkat kepada pasien untuk memilih gambar. Perekaman tersedia di aplikasi Android.'},
+    {path:'/bpjs', target:nav('/bpjs'), anim:'berpikir', mark:'document',
+      title:'Periksa catatan pasien',
+      body:'Cari nama atau kode pasien di Catatan. Cocokkan draf dengan transkrip asli dan perbaiki sebelum dibagikan.'},
+    {path:'/chat', target:nav('/chat'), anim:'obrolan', mark:'chat',
+      title:'Mulai percakapan di Chat',
+      body:'Pilih asisten dan tulis pertanyaan umum. Hindari mengirim data pribadi pasien. Gunakan ikon jam untuk membuka riwayat.'},
+    {path:'/settings', target:nav('/settings'), anim:'pilih', mark:'layers',
+      title:'Sesuaikan tampilan',
+      body:'Di Lainnya, pilih tema terang atau gelap, atur profil, atau putar ulang panduan ini.'},
+    {path:'/vpn', target:'#app .topbar', anim:'aman', mark:'shield',
+      title:'Koneksi VPN dan SSH',
+      body:'Jika tempat kerja Anda memerlukan VPN, buka Lainnya, lalu VPN & SSH di Android. Panduan ini tidak memulai koneksi.'},
+    {path:'/home', target:'#home-tutorial-btn', anim:'berhasil', mark:'help',
+      title:'Butuh bantuan lagi?',
+      body:'Pilih tanda tanya di kanan atas Beranda untuk mengulang panduan.', doneLabel:'Selesai'},
+  ].filter(step => step.path === '/home' || step.path === '/settings' || menuVisible(user,step.path));
 }
 
 function findVisibleTarget(selector) {
@@ -97,24 +76,7 @@ export function startHomeTutorial({ user = null } = {}) {
   const existing = document.getElementById('nw-home-tutorial');
   if (existing) existing.remove();
 
-  const steps = buildSteps();
-  // The guide belongs to the application, so it survives disposal of Home.
-  const destinations = ['/home', '/bots', '/bpjs', '/settings', '/vpn', '/home'];
-  steps.forEach((step, i) => { step.path = destinations[i]; });
-  steps[1].target = '#app .topbar';
-  steps[1].body = 'Di halaman Bot, pilih Bot Dokumentasi Anamnesis, Bot Voice Transkrip, atau Papan Komunikasi. Panduan ini tidak memulai rekaman.';
-  steps[2].target = '#app .topbar';
-  if (!Native.attached) steps[1].body = 'Di web, buka Papan Komunikasi untuk membantu pasien menyampaikan kebutuhan. Bot Dokumentasi Anamnesis dan Bot Voice Transkrip menggunakan mikrofon aplikasi Android.';
-  steps[2].title = 'Tinjau dokumentasi pasien';
-  steps[2].body = 'Buka sesi untuk memeriksa transkrip asli dan menyunting draf sebelum dibagikan. Verifikasi dokter dilakukan di luar aplikasi.';
-  steps[3].target = '#app .topbar';
-  steps[3].title = 'Pengaturan aplikasi';
-  steps[3].body = 'Di Lainnya kamu bisa mengatur profil, tema, API Key pribadi, dan memutar ulang panduan aplikasi.';
-  steps[4].target = '#app .topbar';
-  steps[4].title = 'VPN dan Terminal SSH';
-  steps[4].body = 'Tambahkan profil server milikmu sebelum menghubungkan VPN. Terminal SSH membuka sesi ke server. Koneksi asli tersedia di Android; panduan ini tidak menghubungkan apa pun.';
-  steps[5].body = 'Kamu sudah menjelajahi halaman utama. Panduan dapat diputar ulang lewat tombol bantuan di Beranda atau menu Lainnya.';
-  if (!menuVisible(user, '/vpn')) steps.splice(4,1);
+  const steps = buildSteps(user);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let stepIndex = 0;
   let closed = false;
@@ -181,13 +143,12 @@ export function startHomeTutorial({ user = null } = {}) {
     motionBtn.title = paused ? 'Putar animasi maskot' : 'Jeda animasi maskot';
   }
 
-  function restartSprite(anim) {
-    spriteEl.dataset.anim = anim;
-    moodEl.textContent = ANIM_LABELS[anim] || 'Memandu';
-    if (!layer.classList.contains('is-motion-paused')) {
-      spriteEl.style.animation = 'none';
-      void spriteEl.offsetWidth;
-      spriteEl.style.animation = '';
+  function showPose(step) {
+    spriteEl.dataset.anim = step.anim;
+    moodEl.innerHTML = icon(step.mark);
+    moodEl.setAttribute('aria-hidden','true');
+    if (!motionPaused && !reducedMotion.matches) {
+      moodEl.animate([{transform:'translateY(5px) scale(.7)',opacity:0},{transform:'none',opacity:1}], {duration:340,easing:'ease-out'});
     }
   }
 
@@ -281,7 +242,7 @@ export function startHomeTutorial({ user = null } = {}) {
       noteEl.textContent = '';
       noteEl.hidden = true;
     }
-    restartSprite(step.anim);
+    showPose(step);
 
     dotsEl.innerHTML = steps
       .map((_, i) => `<span class="nw-tut-dot${i === stepIndex ? ' is-active' : i < stepIndex ? ' is-done' : ''}"></span>`)
@@ -311,6 +272,7 @@ export function startHomeTutorial({ user = null } = {}) {
       }
     }
     positionElements();
+    if (!layer.contains(document.activeElement)) nextBtn.focus({preventScroll:true});
     schedulePosition();
   }
 
@@ -320,12 +282,21 @@ export function startHomeTutorial({ user = null } = {}) {
     disposeListeners();
     layer.remove();
     activeTutorial = null;
-    if (persist) await markHomeTutorialDone(user);
+    if (persist) {
+      const back = document.querySelector('#home-tutorial-btn') || document.querySelector('.web-nav [aria-current=page]');
+      back?.focus({preventScroll:true});
+      await markHomeTutorialDone(user);
+    }
   }
 
   function onKeyDown(event) {
     if (closed) return;
-    if (event.key === 'Escape') {
+    if (event.key === 'Tab') {
+      const buttons = [...layer.querySelectorAll('button:not([hidden]):enabled')];
+      const index = buttons.indexOf(document.activeElement);
+      event.preventDefault();
+      buttons[(index + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length]?.focus();
+    } else if (event.key === 'Escape') {
       event.preventDefault();
       finish(true);
     } else if (event.key === 'ArrowRight' && !nextBtn.disabled && stepIndex < steps.length - 1) {

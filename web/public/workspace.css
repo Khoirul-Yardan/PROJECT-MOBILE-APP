@@ -1,0 +1,105 @@
+/* Ruang perawat. Warna khusus mengikuti pilihan tema dan mode gelap. */
+:root[data-theme] body.has-web-nav::before { content:none }
+:root[data-theme] .page { font-family:system-ui,sans-serif }
+:root[data-theme] .page :is(h1,h2,h3) { letter-spacing:-.025em }
+:root[data-theme] .page :is(.small,.muted,.btn-text,.card-action,.prompt-button) {
+  font-size:max(.925rem,14px); line-height:1.45
+}
+:root[data-theme] .page :is(input,textarea,select) { font-size:1rem }
+:root[data-theme] .page :is(.btn,.btn-text,.prompt-button) { min-height:44px }
+:root[data-theme] .page .topbar h1::before { content:none }
+:root[data-theme] .page-intro { background:var(--accent-tint); border:0; border-radius:16px; padding:18px }
+:root[data-theme] .page-intro h2 { font:650 1.45rem/1.25 system-ui,sans-serif }
+:root[data-theme] .page .topbar { background:var(--bg) }
+:root[data-theme] button:focus-visible { outline:3px solid var(--accent-ink); outline-offset:3px }
+:root[data-theme] .web-nav button > span:last-child { font-size:.93rem; font-weight:600 }
+:root[data-theme] .web-nav button[aria-current=page] { background:var(--accent-tint); color:var(--accent-ink) }
+@media(min-width:1024px) {
+  :root[data-theme] .web-nav { background:var(--surface); border-right:1px solid var(--line); color:var(--ink) }
+  :root[data-theme] .web-nav button,:root[data-theme] .nav-brand > span { color:var(--ink-muted) }
+  :root[data-theme] .nav-brand { border-color:var(--line) }
+  :root[data-theme] .nav-brand > span { font-size:.93rem }
+  :root[data-theme] .home-brand img { display:none }
+  :root[data-theme] .home-page .home-brand .wordmark { font-size:1.5rem; letter-spacing:-.025em }
+  :root[data-theme] .nav-brand strong { font:750 1.15rem system-ui,sans-serif; color:var(--ink) }
+}
+@media(max-width:1023px) {
+  :root[data-theme] .web-nav {
+    width:100%; max-width:none; bottom:0; border-radius:0; border-width:1px 0 0;
+    padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px)); box-shadow:none
+  }
+  :root[data-theme] .web-nav button { flex:1; padding:3px 0; min-height:54px; gap:4px }
+  :root[data-theme] .web-nav button > span:last-child { font-size:clamp(.72rem,3.35vw,.86rem); line-height:1.32 }
+}
+@media(max-height:520px) and (min-width:600px) {
+  :root[data-theme] .web-nav button { min-height:44px }
+}
+:root[data-theme] .home-brand .wordmark { font:800 clamp(1rem,4vw,1.22rem)/1.2 system-ui,sans-serif; letter-spacing:.04em }
+:root[data-theme] .home-brand-sub { display:none }
+#home-tutorial-btn { display:flex; width:auto; gap:6px; padding:8px; font-size:.9rem; color:var(--accent-ink) }
+@media(max-width:410px) { #home-tutorial-btn span { display:none } }
+:root[data-theme] .home-page .home-greeting {
+  position:relative; isolation:isolate; overflow:hidden; background:var(--accent-tint);
+  min-height:0; padding:clamp(16px,3vw,30px); border-radius:18px; gap:14px;
+  grid-template-columns:minmax(0,1fr) clamp(80px,23vw,145px)
+}
+:root[data-theme] .home-page .home-greeting::after {
+  content:""; position:absolute; z-index:-1; border-radius:50%; width:40%; aspect-ratio:1; height:auto; bottom:auto;
+  right:-6%; top:14%; background:var(--surface); opacity:.54
+}
+:root[data-theme] .home-page .home-greeting h2 { color:var(--ink); font:700 clamp(1.4rem,4vw,2rem)/1.15 system-ui,sans-serif; margin:4px 0 9px }
+:root[data-theme] .home-page .home-greeting .muted { color:var(--ink); font-size:.94rem; line-height:1.4; max-width:46ch }
+:root[data-theme] .home-page .home-greeting .greeting-line { color:var(--accent-ink); text-transform:none; font-size:1rem; letter-spacing:0 }
+:root[data-theme] .home-greeting .nawala-companion { width:100% }
+:root[data-theme] .home-page :is(.collection-heading h2,.section-title) { font-size:1.2rem; margin:0 }
+:root[data-theme] #home-actions { display:grid; margin-bottom:22px; gap:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden }
+:root[data-theme] #home-actions button.task {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0; width:100%;
+  padding:16px; text-align:left; border:0; border-radius:0; background:transparent; box-shadow:none
+}
+:root[data-theme] #home-actions button.task + button.task { border-top:1px solid var(--line) }
+.task-main { display:flex; align-items:center; gap:14px; flex:1 }
+:root[data-theme] #home-actions .task-main strong { display:block; font-size:1.06rem; line-height:1.3 }
+.task-detail { display:block; color:var(--ink-muted); font-size:.935rem; line-height:1.4; margin-top:4px }
+:root[data-theme] .task-main .feature-icon { width:44px; height:44px; border-radius:12px; margin:0; color:var(--accent-ink); background:var(--accent-tint); flex:none }
+.task > span { color:var(--accent-ink); font:500 1.75rem/1 system-ui,sans-serif }
+.android-only { font-size:.94rem; margin:0; padding:11px 16px; color:var(--ink-muted); background:var(--surface-sunken) }
+#home-actions .task:disabled :is(.feature-icon,.task-detail) { display:none }
+:root[data-theme] #home-actions .task:disabled strong { font-size:.95rem; font-weight:550; color:var(--ink-muted) }
+:root[data-theme] #home-actions button.task:disabled { padding-block:11px }
+:root[data-theme] #home-actions .task:enabled:is(:hover,:focus-visible) { background:var(--accent-tint); outline-offset:-3px }
+:root[data-theme] #home-overview { flex-wrap:wrap; font-size:.92rem; color:var(--ink-muted); margin:0 0 10px; padding:0 0 14px }
+#home-overview:empty { display:none }
+#home-overview span { margin-right:18px }
+#home-overview b { font-size:1.12rem; color:var(--ink) }
+@media(min-width:780px) {
+  #home-actions { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #home-actions .android-only { grid-column:1/-1 }
+  :root[data-theme] #home-actions button.task:nth-child(2),:root[data-theme] #home-actions button.task:nth-child(5) { border-left:1px solid var(--line) }
+  :root[data-theme] #home-actions button.task:nth-child(2) { border-top:0 }
+  #home-actions:not(:has(.android-only)) .task:last-child { grid-column:1/-1 }
+}
+:root[data-theme] .chat-page .chat-welcome { background:none; border:0; max-width:580px; margin:auto; padding:16px 6px }
+:root[data-theme] .chat-page .chat-welcome .prompt-button { font-size:1rem; padding:12px 14px; border-radius:12px }
+:root[data-theme] .chat-page .chat-welcome p { font-size:.97rem; line-height:1.5; color:var(--ink-muted) }
+:root[data-theme] .chat-page .chat-welcome strong { font-size:1.25rem }
+:root[data-theme] .chat-page .bubble { font-size:1rem; line-height:1.55 }
+:root[data-theme] .nw-tut-card { padding:16px; border-radius:20px; border:0; gap:16px }
+.nw-tut-layer .nw-tut-body { font-size:1rem; line-height:1.5; color:var(--ink) }
+.nw-tut-layer .nw-tut-title { font-size:1.18rem }
+.nw-tut-layer .nw-tut-stage { background:var(--accent-tint); border:0 }
+.nw-tut-layer .nw-tut-mood { background:var(--surface); color:var(--accent-ink); padding:7px; border-radius:50%; display:grid; place-items:center }
+.nw-tut-layer .nw-tut-mood svg { width:22px; height:22px }
+.nw-tut-layer .nw-tut-actions .btn,.nw-tut-layer .nw-tut-skip { font-size:.94rem; min-height:44px }
+.nw-tut-layer .nw-tut-motion { min-width:40px; min-height:40px }
+.nw-tut-layer .nw-tut-spotlight { border-color:var(--accent); transition:none }
+@media(max-width:420px) {
+  :root[data-theme] .nw-tut-card { padding:12px; gap:10px }
+  .nw-tut-layer .nw-tut-stage { width:72px }
+  .nw-tut-layer .nw-tut-actions .btn { padding:8px; font-size:.875rem; min-width:0 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .web-nav button,.task { transition:background-color .18s ease,color .18s ease }
+  #app > .page:not(.chat-page) { animation:ruang-masuk .17s ease-out }
+  @keyframes ruang-masuk { from { opacity:.76 } }
+}

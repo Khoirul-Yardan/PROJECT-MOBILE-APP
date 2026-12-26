@@ -74,18 +74,18 @@ def main():
             page.locator('.settings-page').wait_for()
             page.goto(origin + '/#/home')
             page.locator('#nw-home-tutorial').wait_for()
-            assert 'pose-even' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
+            assert 'sapa' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
             assert 'maskot-sapa.webp' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).backgroundImage')
             page.screenshot(path=str(out / 'tut-mobile-step1-menyapa.png'))
 
-            # Step through all 6 steps and check each animation row
+            # Step through all 7 steps and check each animation row
             seen_anims = [page.locator('#nw-tut-sprite').get_attribute('data-anim')]
-            for expected_step in range(2, 7):
+            for expected_step in range(2, 8):
                 page.locator('#nw-tut-next').click()
                 page.wait_for_function('(n) => document.getElementById("nw-tut-step").textContent.includes(`LANGKAH ${n} DARI`)', arg=expected_step)
                 page.wait_for_timeout(260)
                 seen_anims.append(page.locator('#nw-tut-sprite').get_attribute('data-anim'))
-                expected_path = ['/home', '/bots', '/bpjs', '/settings', '/vpn', '/home'][expected_step - 1]
+                expected_path = ['/home', '/bots', '/bpjs', '/chat', '/settings', '/vpn', '/home'][expected_step - 1]
                 assert page.evaluate('location.hash') == '#' + expected_path
                 assert_card_in_viewport(page, 390, 844, f'perawat-step-{expected_step}')
                 card_box = page.locator('#nw-tut-card').bounding_box()
@@ -95,14 +95,14 @@ def main():
                 assert not (overlap_x > 2 and overlap_y > 2), (f'perawat-step-{expected_step} card overlaps spotlight', card_box, spot_box)
                 if expected_step in (2, 4, 6):
                     page.screenshot(path=str(out / f'tut-mobile-step{expected_step}.png'))
-            assert seen_anims == ['menyapa', 'menunjuk', 'berpikir', 'menunjuk', 'berpikir', 'berhasil'], seen_anims
+            assert seen_anims == ['menyapa', 'menunjuk', 'berpikir', 'obrolan', 'pilih', 'aman', 'berhasil'], seen_anims
 
             # Test motion pause button
             page.locator('#nw-tut-motion').click()
             assert page.locator('#nw-home-tutorial.is-motion-paused').count() == 1
             assert page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName') == 'none'
             page.locator('#nw-tut-motion').click()
-            assert 'pose-even' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
+            assert 'selesai' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
 
             # Finish tutorial -> reloading /home must NOT re-open tutorial
             page.locator('#nw-tut-next').click()
@@ -119,7 +119,7 @@ def main():
             page.locator('#nw-home-tutorial').wait_for()
             page.keyboard.press('ArrowRight')
             page.wait_for_function('document.getElementById("nw-tut-step").textContent.includes("LANGKAH 2 DARI")')
-            assert 'LANGKAH 2 DARI 6' in page.locator('#nw-tut-step').inner_text()
+            assert 'LANGKAH 2 DARI 7' in page.locator('#nw-tut-step').inner_text()
             page.keyboard.press('Escape')
             page.locator('#nw-home-tutorial').wait_for(state='detached')
 
@@ -138,7 +138,7 @@ def main():
                 label = page.locator('.web-nav [data-path="/bpjs"] span:last-child')
                 assert label.evaluate('e => e.scrollWidth <= e.clientWidth + 1'), (w, 'Dokumentasi overflow')
                 assert label.evaluate('e => e.getBoundingClientRect().height < 24'), (w, 'Dokumentasi wraps')
-                for step_idx in range(1, 7):
+                for step_idx in range(1, 8):
                     if step_idx > 1:
                         page.locator('#nw-tut-next').click()
                     page.wait_for_timeout(260)
@@ -148,7 +148,7 @@ def main():
                     if w == 320 and step_idx == 1:
                         page.screenshot(path=str(out / 'tut-320-s1.png'))
                 # Reset back to step 1 for next viewport
-                for _ in range(5):
+                for _ in range(6):
                     page.locator('#nw-tut-prev').click()
                     page.wait_for_timeout(260)
 

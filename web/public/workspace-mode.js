@@ -8,13 +8,17 @@ export function normalizeMode(value) {
 }
 
 let activeMode = 'umum';
+let chatVisible = false;
+export const showChatTab = () => chatVisible;
 export function cachedWorkspaceMode() {
   return activeMode;
 }
 
 export function getWorkspaceMode(user) {
   const next = normalizeMode(user?.app_metadata?.workspace_mode);
-  const changed = activeMode !== next;
+  const chat = next === 'medis' && menuVisible(user, '/chat');
+  const changed = activeMode !== next || chatVisible !== chat;
+  chatVisible = chat;
   activeMode = next;
   window.aiHubTheme.workspace('medis');
   try { localStorage.setItem(KEY, next); } catch { /* hanya cache tampilan */ }

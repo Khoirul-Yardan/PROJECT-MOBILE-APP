@@ -1,11 +1,12 @@
 import { h, icon, logoSvg } from './ui.js';
 import { navigate } from './router.js';
-import { cachedWorkspaceMode } from './workspace-mode.js';
+import { cachedWorkspaceMode, showChatTab } from './workspace-mode.js';
 
 const MEDIS_ITEMS = [
   ['/home', 'home', 'Beranda'],
   ['/bots', 'bot', 'Bot'],
-  ['/bpjs', 'document', 'Dokumentasi'],
+  ['/bpjs', 'document', 'Catatan'],
+  ['/chat', 'chat', 'Chat'],
   ['/settings', 'more', 'Lainnya'],
 ];
 
@@ -25,13 +26,15 @@ export function mountNavigation() {
   let activeMode = null;
 
   function renderButtons(mode) {
-    if (mode === activeMode) return;
-    activeMode = mode;
+    const key = mode + ':' + showChatTab();
+    if (key === activeMode) return;
+    activeMode = key;
     brand.querySelector('img').replaceWith(h(logoSvg(34, mode)));
     brand.querySelector('span').textContent = mode === 'medis' ? 'Perawat' : 'Akses perawat';
     nav.querySelectorAll('button').forEach((b) => b.remove());
     const items = mode === 'umum' ? PENDING_ITEMS : MEDIS_ITEMS;
     for (const [path, mark, label] of items) {
+      if (path === '/chat' && !showChatTab()) continue;
       const button = h(`<button type="button" data-path="${path}">${icon(mark)}<span>${label}</span></button>`);
       button.onclick = () => {
         nav.querySelectorAll('button').forEach((b) => {
@@ -53,7 +56,8 @@ export function mountNavigation() {
     nav.hidden = path === '/login' || path === '/p' || path === '/welcome';
     document.body.classList.toggle('has-web-nav', !nav.hidden);
     document.body.classList.toggle('is-chat', path === '/chat');
-    const selected = path.startsWith('/settings') || ['/chat','/history','/terminal'].includes(path)
+    const selected = showChatTab() && ['/chat','/history'].includes(path) ? '/chat'
+      : path.startsWith('/settings') || ['/chat','/history','/terminal'].includes(path)
       ? '/settings'
       : path.startsWith('/vpn')
         ? '/settings'

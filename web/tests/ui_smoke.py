@@ -199,21 +199,21 @@ def main():
             sprite = page.locator('#nw-tut-sprite')
             assert sprite.evaluate('e => Math.abs(e.offsetWidth - e.offsetHeight) <= 1')
             assert 'maskot-sapa.webp' in sprite.evaluate('(e)=>getComputedStyle(e).backgroundImage')
-            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'pose-even'
+            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'sapa'
             page.locator('#nw-tut-motion').click()
             assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'none'
             page.locator('#nw-tut-skip').click()
             page.get_by_role('button', name='Bot', exact=True).click()
             page.locator('.bots-page').wait_for()
             assert page.locator('.agent-card').count() == 3
-            assert page.locator('.bot-art').evaluate_all('els => els.map(el => el.dataset.bot)') == ['bpjs','papan','anamnesis']
+            assert page.locator('.bot-art').evaluate_all('els => els.map(el => el.dataset.bot)') == ['papan','bpjs','anamnesis']
             page.wait_for_function('Array.from(document.querySelectorAll(".bot-art img")).every(i => i.naturalWidth === 1260)')
             offsets = page.locator('.bot-art').evaluate_all('''els => els.map(el => {
                 const image = el.querySelector('img').getBoundingClientRect();
                 const frame = el.getBoundingClientRect();
                 return Math.round((frame.x - image.x) / frame.width);
             })''')
-            assert offsets == [0,1,2], offsets
+            assert offsets == [1,0,2], offsets
             assert page.locator('.agent-card .pill--ok').count() == 1
             assert page.locator('.agent-card:disabled').count() == 2
             page.locator('.agent-card:enabled').click()
@@ -224,7 +224,7 @@ def main():
             page.goto(f'{origin}/#/bots')
             page.locator('#bpjs-review-link').click()
             page.locator('.bpjs-review-page').wait_for()
-            for target in ['/settings', '/bpjs', '/bots']:
+            for target in ['/settings', '/bpjs', '/bots', '/chat']:
                 page.goto(f'{origin}/#/home')
                 page.locator(f'.web-nav [data-path="{target}"]').click()
                 page.wait_for_url(f'**/#{target}')
@@ -280,6 +280,7 @@ def main():
             page.goto(f'{origin}/#/settings')
             page.locator('.settings-page').wait_for()
             assert not page.locator('#requested-mode').count()
+            assert not page.locator('.web-nav [data-path="/chat"]').count()
             assert not page.get_by_role('button',name='Chat AI',exact=False).count()
             page.goto(f'{origin}/#/chat')
             page.wait_for_url('**/#/settings')

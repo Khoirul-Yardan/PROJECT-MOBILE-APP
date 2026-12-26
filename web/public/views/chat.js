@@ -612,7 +612,7 @@ export default async function render(root) {
     clearProgress = () => {};
     messagesEl.innerHTML = '';
     if (!entry) {
-      const welcome = emptyState('Ide bagus dimulai dari obrolan.', 'Hubungkan provider atau agent di atas, lalu ceritakan apa yang ingin kamu kerjakan.', 'chat');
+      const welcome = emptyState('Apa yang ingin Anda tanyakan?', 'Pilih asisten di atas, lalu tulis pesan. Hindari memasukkan data pribadi pasien.', 'chat');
       welcome.classList.add('chat-welcome');
       const prompts = h('<div class="prompt-grid"></div>');
       for (const [label, prompt, mark] of [

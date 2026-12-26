@@ -76,7 +76,9 @@ export default async function render(root) {
   el.querySelector('#bpjs-review-link').onclick = () => navigate('/bpjs');
 
   const gridEl = el.querySelector('#grid');
-  [...ITEMS, ...remoteItems()].forEach((item) => {
+  const items = [...ITEMS, ...remoteItems()];
+  if (!Native.attached) items.sort((a,b) => Number(!!a.androidOnly) - Number(!!b.androidOnly));
+  items.forEach((item) => {
     const needsApp = item.androidOnly && !Native.attached;
     const card = h(`
       <button type="button" class="card tappable agent-card">
@@ -86,7 +88,7 @@ export default async function render(root) {
         </div>
         <h3>${item.title}</h3>
         <p>${item.subtitle}</p>
-        <span class="card-action">${needsApp ? 'Gunakan aplikasi Android' : 'Buka bot ↗'}</span>
+        <span class="card-action">${needsApp ? 'Tersedia di aplikasi Android' : 'Buka bot ↗'}</span>
       </button>
     `);
     if (needsApp) card.disabled = true;
