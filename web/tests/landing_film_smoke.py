@@ -1,0 +1,45 @@
+﻿"""Putar cerita lengkap tanpa navigasi manual, senyap dan dengan narasi."""
+import os
+from playwright.sync_api import sync_playwright
+
+
+def main():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel='chrome')
+        page = browser.new_page(viewport={'width': 390, 'height': 844})
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.add_init_script("""const OriginalAudio = Audio;
+          window.Audio = function() { return window.track = new OriginalAudio(); };
+          window.visits = [];
+          new MutationObserver(records => {
+            for (const {target} of records) if (target.id === 'guide') visits.push(target.dataset.section);
+          }).observe(document, {subtree:true,attributes:true,attributeFilter:['data-section']});
+        """)
+        page.goto(os.getenv('LANDING_URL', 'http://localhost:8096/'))
+        expected = ['top','fitur-rekam','fitur-komunikasi','anamnesis','fitur-ai','cara-kerja','unduh']
+        page.wait_for_function("document.querySelector('.walking .foot') !== null")
+        start = page.locator('#guide-character').bounding_box()['x']
+        page.wait_for_timeout(1800)
+        assert page.locator('#guide-character').bounding_box()['x'] > start
+        for voice in (False, True):
+            if voice:
+                page.evaluate('visits.length = 0')
+                page.locator('#guide-motion').click()
+                page.locator('#guide-play').click()
+            page.wait_for_selector('[data-section="anamnesis"][data-beat="tts"]', timeout=27000)
+            assert 'Suara aplikasi' in page.locator('.balloon').inner_text()
+            if voice:
+                assert page.evaluate('!track.paused && track.currentTime >= 7')
+            page.wait_for_selector('[data-beat="onset"] .chart', timeout=17000)
+            assert 'Sejak pagi' in page.locator('.chart').inner_text()
+            page.wait_for_function("document.querySelector('#guide-status').textContent==='Cerita selesai'", timeout=20000)
+            assert page.evaluate('visits') == expected, page.evaluate('visits')
+            assert page.evaluate('track.paused')
+            print('PASS autoplay', 'Gemini' if voice else 'senyap', flush=True)
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == '__main__':
+    main()

@@ -2,17 +2,17 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f1fbfa">
-<title>NAWALA — Percakapan bermakna. Catatan tertata.</title>
+<title>NAWALA — Aplikasi dokumentasi keperawatan</title>
 <meta name="description" content="Aplikasi perawat untuk dokumentasi percakapan perawat–pasien. Dari suara menjadi transkrip dan draf catatan yang bisa ditinjau kembali.">
 <link rel="icon" href="/logo-nw.webp?v=4"><link rel="preload" as="image" href="perawat.webp?v=4">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=stage"><script src="landing.js" defer></script><script src="guide.js?v=stage" defer></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=ward1"><script src="landing.js" defer></script><script src="guide.js?v=ward1" defer></script>
 </head>
 <body>
 <a class="skip" href="#konten">Lewati navigasi</a>
 <header class="header"><div class="wrap navigation">
 <a class="brand" href="#top" aria-label="NAWALA beranda"><img class="brand-emblem" src="logo-nw.webp?v=4" alt=""><span>NAWALA</span></a>
 <nav aria-label="Materi">
-<a href="#top">Kenalan</a><a href="#fitur-rekam">Rekam</a><a href="#fitur-ai">Ringkasan</a><a href="#fitur-komunikasi">Komunikasi</a><a href="#cara-kerja">Cara kerja</a><a href="#unduh">Unduh</a>
+<a href="#top">Kenalan</a><a href="#fitur-rekam">Rekam</a><a href="#fitur-komunikasi">Papan</a><a href="#anamnesis">Anamnesis</a><a href="#fitur-ai">Dokumen</a><a href="#cara-kerja">Tinjau</a><a href="#unduh">Unduh</a>
 </nav>
 <button class="gallery-link" data-panel="tampilan">Tampilan</button>
 <a class="button primary" href="/buka" target="_blank" rel="noopener">Buka aplikasi ↗</a>
@@ -20,13 +20,119 @@
 <main id="konten">
   <div class="wrap stage" id="guide">
     <div class="intro">
-      <div class="chapter"></div>
-      <h1 aria-live="polite">Dengarkan pasien.<br><em>Catat ceritanya.</em></h1>
+      <div class="chapter">Aplikasi untuk perawat</div>
+      <h1>Dokumentasi keperawatan</h1>
     </div>
     <div class="theatre">
-      <div class="halo"></div><div class="orbit"></div>
+      <svg class="ward" viewBox="0 0 1100 490" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e4f7f8"/><stop offset="1" stop-color="#afe2dc"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79c9ff"/><stop offset="1" stop-color="#ffefd2"/></linearGradient>
+  <linearGradient id="sheets" x2=".1" y2="1"><stop stop-color="#f6fcff"/><stop offset="1" stop-color="#9ac9e4"/></linearGradient>
+  <linearGradient id="scrub" x2=".9" y2="1"><stop stop-color="#20b6ad"/><stop offset="1" stop-color="#027588"/></linearGradient>
+  <pattern id="slats" width="46" height="50" patternUnits="userSpaceOnUse"><path d="M4 0V50" stroke="#fff" stroke-width="12" opacity=".24"/></pattern>
+</defs>
+<path fill="url(#wall)" d="M-300-80H1400V510H-300Z"/>
+<path fill="#85c5ca" d="M-300 291h1700v105H-300z"/><path fill="#f4ffff" d="M-300 285h1700v9H-300z"/>
+<path fill="#cce6ed" d="M-300 395h1700v190H-300z"/>
+<g class="window">
+  <rect x="88" y="18" width="500" height="246" rx="12" fill="url(#sky)" stroke="white" stroke-width="14"/>
+  <circle cx="342" cy="104" r="49" fill="#fff3ba"/>
+  <path class="ward-cloud" fill="#fff" opacity=".8" d="M112 137q0-17 25-16q21-55 62-15q33-6 38 31Zm247-52q0-20 28-21q16-35 47-9q27-7 35 30Z"/>
+  <path fill="#b5dce7" d="M93 257v-63h77v-39h60v71h94v-46h55v-59h96v73h107v63Z"/>
+  <path fill="#6bb9be" d="M94 257v-43q30-66 69-12q56-82 110-7q49-11 64 29q49-68 93 0q35-38 83-14l68-27v74Z"/>
+  <path stroke="#fff" stroke-width="12" d="M251 14v250M426 14v250M85 153h498M79 264h520"/>
+  <path fill="#fff" opacity=".2" d="M185 22h150L108 394H-64zM392 22h42L226 394h-49Z"/>
+</g>
+<path fill="#7bbfc4" d="M-40-30H170Q106 199 180 359H-40ZM532-30H650v392H514q98-132 18-392"/>
+<path fill="url(#slats)" d="M-40-30H170Q106 199 180 359H-40ZM532-30H650v392H514q98-132 18-392"/>
+<g transform="translate(945 78)">
+  <rect x="-8" y="-8" width="144" height="96" rx="16" fill="white"/>
+  <rect width="128" height="80" rx="10" fill="#133d5a"/>
+  <path class="pulse" d="M6 47h22l9-13 9 24 12-45 13 49 7-15h44" stroke="#66f7d7" stroke-width="4" fill="none"/>
+  <path d="M64 88v116" stroke="#5d9eb2" stroke-width="10"/>
+</g>
+<ellipse cx="755" cy="426" rx="318" ry="28" fill="#699eb9" opacity=".26"/>
+<ellipse cx="408" cy="429" rx="104" ry="13" fill="#699eb9" opacity=".33"/>
+<g class="bed">
+  <path stroke="#628aa9" stroke-width="23" d="M575 367v42m372-42v42"/>
+  <g fill="#2e5475" stroke="#fff" stroke-width="6"><circle cx="575" cy="412" r="17"/><circle cx="947" cy="412" r="17"/></g>
+  <rect x="974" y="187" width="32" height="200" rx="16" fill="#4183a6"/>
+  <path fill="#86b4c9" d="M717 304l192-150q12-10 25 6l50 135-39 42Z"/>
+  <rect x="815" y="156" width="134" height="170" rx="33" fill="#f6fdff" transform="rotate(-24 875 217)"/>
+  <g class="patient">
+    <path fill="#ffb177" d="M839 192l19 42-46 25-32-40Z"/>
+    <path fill="#5a8cd3" d="M763 220q28 16 77-16q47 9 79 103H644Z"/>
+    <path fill="none" stroke="#c8e8ff" stroke-width="10" d="M762 222q44 40 89-16"/>
+    <g class="patient-head">
+      <path fill="#f3aa75" d="M762 115q-29 25-17 73q4 42 49 34q41-6 61-53l-15-50Z"/>
+      <path fill="#193858" d="M744 153q-34-38 12-56q48-39 94 7q45 27-6 97l-21-29-5-29q-35 13-59-6Z"/>
+      <circle cx="831" cy="171" r="13" fill="#f3aa75"/>
+      <path d="M759 165v5m34-5v5" stroke="#193858" stroke-width="7" stroke-linecap="round"/>
+      <path d="M754 156l10-4m22 0 12 3" stroke="#193858" stroke-width="3"/>
+      <path class="reply" d="M766 196q9 4 17-2" stroke="#a14938" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <path d="M854 251q-24 37-100 28" stroke="#f3aa75" stroke-width="33" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M537 346q-16-75 104-71q94-2 124 20q108 16 206 6v58H537Z" fill="url(#sheets)"/>
+  <path d="M539 334q34-49 97-37l-33 37m64-39q87-1 97 43" fill="#c1e5f5"/>
+  <rect x="507" y="340" width="487" height="40" rx="18" fill="#fff"/>
+  <rect x="504" y="365" width="497" height="19" rx="9" fill="#5498b7"/>
+  <rect x="485" y="255" width="36" height="133" rx="12" fill="#518bac"/>
+  <rect x="753" y="311" width="184" height="51" rx="14" stroke="#70a7c5" stroke-width="12" fill="none"/>
+</g>
+<g class="nurse">
+  <path fill="#163754" d="M368 282h104l-7 131h-34l-15-92-19 92h-34Z"/>
+  <path fill="#fff" stroke="#648faa" stroke-width="3" d="M361 404h38l22 13q5 12-5 12h-61zM431 404h36l23 14q5 11-4 11h-58Z"/>
+  <path fill="#f9b789" d="M395 135h43v67h-43z"/>
+  <path d="M390 165q-42 4-58 62l28 13-6 74h126l-9-74 27-16q-15-56-58-60l-20 29Z" fill="url(#scrub)"/>
+  <path d="M386 165l34 32 25-34" stroke="#e9fff7" stroke-width="8" fill="none"/>
+  <path d="M383 165q-23 56 11 64t15-46m39-18q20 12 13 40" fill="none" stroke="#194766" stroke-width="5"/>
+  <circle cx="461" cy="208" r="9" fill="white" stroke="#194766" stroke-width="4"/>
+  <rect x="371" y="247" width="42" height="30" rx="5" fill="#fff"/>
+  <path stroke="#f8665b" stroke-width="5" d="M385 254v16m-8-8h16"/>
+  <g class="nurse-head">
+    <circle cx="357" cy="86" r="33" fill="#123453"/>
+    <path fill="#1b405e" d="M367 145q-37-89 44-103q70-9 64 75l-57 41Z"/>
+    <path fill="#f9b789" d="M389 104q35-10 48-38q8 24 36 33q12 60-36 62q-28 3-48-30Z"/>
+    <circle cx="389" cy="119" r="14" fill="#f9b789"/>
+    <path stroke="#173955" stroke-width="7" stroke-linecap="round" d="M421 110v5m34-5v5"/>
+    <path stroke="#193858" stroke-width="3" fill="none" d="M413 102q7-7 15-3m20 0q8-4 15 2"/>
+    <path d="M428 135q9 10 21-1" fill="white" stroke="#ae453d" stroke-width="3" stroke-linecap="round"/>
+    <path fill="white" d="M375 71l-10-32q36-27 83-9l-3 31q-41-9-70 10"/>
+    <path stroke="#00a192" stroke-width="8" d="M407 30v22m-11-11h22"/>
+  </g>
+  <g class="nurse-arm">
+    <path d="M477 232q27 47 67-3" stroke="#f9b789" stroke-width="28" fill="none" stroke-linecap="round"/>
+    <rect x="513" y="174" width="49" height="88" rx="9" fill="#153855" transform="rotate(-12 533 227)"/>
+    <circle cx="519" cy="189" r="5" fill="#86d3ef"/>
+    <path d="M539 244l21-16" stroke="#f9b789" stroke-width="15" stroke-linecap="round"/>
+  </g>
+  <path d="M349 233q-1 64 65 55" stroke="#f9b789" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <rect x="399" y="244" width="72" height="90" rx="9" fill="#154569" transform="rotate(-9 435 290)"/>
+  <path d="M394 286l25-5" stroke="#f9b789" stroke-width="18" stroke-linecap="round"/>
+</g>
+<g class="sound-waves" fill="none" stroke="#017475" stroke-width="7" stroke-linecap="round">
+  <path d="M589 184q20 17 0 36"/><path d="M609 171q34 30 0 62"/><path d="M628 156q54 48 0 93"/>
+</g>
+</svg>
+
+      <div class="balloon"></div>
+      <div class="chart">
+        <small>NAWALA &nbsp; / &nbsp; CONTOH DRAF</small>
+        <strong>Pengkajian keperawatan</strong>
+        <div class="original">Transkrip asli<q>Saya mual sejak pagi.</q></div>
+        <div class="field">Keluhan utama <b>Mual</b></div>
+        <div class="field">Mulai terasa <b>Sejak pagi</b></div>
+        <span>Perlu ditinjau perawat</span>
+      </div>
       <button id="guide-character" class="guide-character" type="button" aria-label="Dengarkan penjelasan maskot NAWALA"><span class="guide-walker"><span class="guide-sprite" aria-hidden="true">
-        <span class="bird-body"></span>
+        <svg class="feet" viewBox="0 0 720 720" aria-hidden="true">
+          <g stroke="#082956" stroke-width="6" fill="#ffb33f" stroke-linejoin="round">
+            <path class="foot far" d="M340 598l17 58q-33 1-31 26q47-13 98 10l-4-10q18 1 26 7q-2-27-58-33l-21-58Z"/>
+            <path class="foot near" d="M255 596l-11 61q-41 4-52 30q11-8 34-6q-12 7-5 19q25-25 79-13q-3-23-31-30l14-61Z"/>
+          </g>
+        </svg><span class="bird-body"></span>
         <svg class="bird-parts" viewBox="0 0 720 720">
           <path fill="#062452" d="M436 240Q466 257 479 269Q493 321 474 397L446 389Q468 320 436 240"/>
           <g class="bird-wing">
@@ -60,7 +166,11 @@
                 <rect x="-78" y="-140" width="156" height="286" rx="25" fill="#123662"/>
                 <rect x="-66" y="-122" width="132" height="238" rx="16" fill="#daf6ff"/>
                 <path d="M-24-116h48M-16 131h32" stroke="#fff"/>
-                <path d="M0-61v84m-33-33L0 23l33-33M-39 38v17h78V38" stroke="#008876" stroke-width="13" fill="none"/>
+                <path class="download-mark" d="M0-61v84m-33-33L0 23l33-33M-39 38v17h78V38" stroke="#008876" stroke-width="13" fill="none"/>
+                <g class="speech-mark" stroke="#008876" stroke-width="11" fill="none">
+                  <path d="M-43-41v13m21-31v49M0-80v89m22-66v47m21-30v14"/>
+                  <path d="M-45 40h90m-90 25h56" stroke="#23608a" stroke-width="8"/>
+                </g>
               </g>
               <path class="grip" d="M557 234Q593 195 640 209Q659 221 629 236Q661 239 638 258Q598 282 566 268" fill="white"/>
             </g>
@@ -81,8 +191,8 @@
 
     </div>
     <div class="material">
-      <div class="example"></div>
       <p id="guide-caption"></p>
+      <div class="example"></div>
     </div>
   </div>
   <div class="wrap controls">
@@ -91,7 +201,7 @@
       <button id="guide-motion" aria-label="Jeda animasi">Ⅱ</button>
       <button id="guide-replay" aria-label="Ulangi materi">↻</button>
     </div>
-    <span id="guide-status" role="status">Geser untuk ganti materi</span>
+    <span id="guide-status" role="status">Geser untuk berpindah adegan</span>
     <div class="arrows">
       <button id="previous" aria-label="Materi sebelumnya">←</button>
       <button id="guide-next">Lanjut →</button>

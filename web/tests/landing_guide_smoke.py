@@ -1,4 +1,4 @@
-﻿"""Sinkronisasi suara, teks dan gestur maskot pada panggung tunggal."""
+"""Sinkronisasi suara, teks dan gestur maskot pada panggung tunggal."""
 import os
 from playwright.sync_api import sync_playwright
 
@@ -38,10 +38,10 @@ def main():
           return [positions.size,shapes.size];
         }""")
         assert min(stats) > 10, stats
-        for i in range(1,6):
+        for i,source in enumerate(['fitur-rekam','fitur-komunikasi','fitur-komunikasi','fitur-rekam','fitur-rekam','unduh'],1):
             page.locator('nav a').nth(i).click()
-            page.wait_for_function("""track.src.includes(document.querySelector('#guide').dataset.section+'-')
-              && !track.paused && track.currentTime > .1""")
+            page.wait_for_function("""source => track.src.includes(source+'-')
+              && !track.paused && track.currentTime > .1""",arg=source)
         assert page.evaluate('instances') == 1
         page.locator('#guide-motion').click()
         assert page.evaluate('track.paused')

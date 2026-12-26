@@ -6,7 +6,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const audio = new Audio();
   const status = $('#guide-status');
-  const hint = 'Geser untuk ganti materi';
+  const hint = 'Geser untuk berpindah adegan';
   const jaw = character.querySelector('.jaw');
   const mouth = character.querySelector('.mouth');
   const tongue = character.querySelector('.tongue');
@@ -23,98 +23,134 @@
     openness = 0;
     articulate(0);
   }
-  // Penanda waktu mengikuti jeda suara pada berkas narasi lokal.
-  const lessons = [
-    ['Dengarkan pasien.', 'Catat ceritanya.', 'hello', '#a9e8ef', '#ffdb88',
-      '<button data-panel="tampilan">Lihat aplikasi ↗</button><a href="#unduh">Unduh Android ↓</a>',
-      [0, 2, 6.45, 10.25, 11.7, 13.25], 'Aku bantu mengubah percakapan perawat dan pasien menjadi catatan.'],
-    ['Satu percakapan,', 'dua suara.', 'mic', '#ffd7bd', '#ff9a75',
-      '<div><b>Perawat</b>Apa yang dirasakan?</div><div><b>Pasien</b>Saya mual sejak pagi.</div>',
-      [0, 4.8, 8.2, 10.5, 14.1], 'Dengan izin pasien, rekam percakapan di Android. Teks asli tetap bisa dibaca.'],
-    ['Dari ucapan', 'ke draf catatan.', 'notes', '#d7caff', '#b49def',
-      '<div><b>Transkrip asli</b>“Saya mual sejak pagi.”</div><div><b>Draf AI</b>Mual sejak pagi.</div>',
-      [0, 6, 8.9, 14.325], 'Cocokkan draf dengan transkrip asli. AI tidak menetapkan diagnosis.'],
-    ['Sulit bicara?', 'Cukup sentuh.', 'water', '#a5e8d3', '#69d3bd',
-      '<button data-water>Minum</button><button data-help>Bantuan</button><strong id="choice" role="status">Coba pilih kartu</strong>',
-      [0, 7.25, 12.1, 15.15], 'Pasien bisa memilih kartu untuk menyampaikan kebutuhan.'],
-    ['Periksa dulu,', 'baru bagikan.', 'check', '#ffdf8d', '#ffc052',
-      '<button data-panel="steps">1. Rekam</button><button data-panel="steps">2. Baca</button><button data-panel="steps">3. Tinjau</button>',
-      [0, 2, 8.8, 12.2, 14.5, 17], 'Perawat memeriksa dan memperbaiki catatan. Dokter memverifikasi diagnosis di luar aplikasi.'],
-    ['Mulai pakai', 'NAWALA.', 'phone', '#a6d8ff', '#6eb6ff',
-      '<a class="apk" download="NAWALA.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
-      [0, 4.5, 9, 13.3, 15.325], 'Rekam di Android atau buka versi web untuk meninjau catatan.'],
+  // Batas potongan berada di jeda antarkalimat rekaman Gemini lokal.
+  const film = [
+    {
+      title:'Dari percakapan ke catatan keperawatan', item:'hello', end:6.32,
+      subtitles:[[0,'Halo, aku pemandu NAWALA.'],[2,'Aplikasi ini membantu mengubah percakapan perawat dan pasien menjadi catatan.']],
+      beats:[[0,'Halo! Aku NAWALA.','guide'],[2.6,'Boleh saya rekam percakapan kita?','nurse'],[4.9,'Boleh, Bu.','patient']],
+    },
+    {
+      title:'Rekam dengan izin pasien', item:'mic', end:4.68,
+      subtitles:[[0,'NAWALA membantu merekam percakapan perawat dan pasien.']],
+      beats:[[0,'Apa yang dirasakan hari ini?','nurse'],[2.1,'Saya mual sejak pagi.','patient']],
+    },
+    {
+      title:'Papan komunikasi pasien', item:'water', end:7.08,
+      subtitles:[[0,'Papan komunikasi sentuh membantu pasien menyampaikan kebutuhan,'],[4,'misalnya meminta minum atau bantuan.']],
+      beats:[[0,'Sulit bicara? Sentuh kartunya.','guide'],[3.5,'Saya ingin minum.','patient']],
+      actions:'<button data-water>Minum</button><button data-help>Bantuan</button>',
+    },
+    {
+      title:'Anamnesis Terpandu', item:'phone', source:'fitur-komunikasi', start:7.08, end:8.07,
+      subtitles:[[0,'Anamnesis Terpandu menyediakan pertanyaan terstandar melalui suara.'],[4.95,'Pilih bantuan yang sesuai dengan kebutuhan komunikasi pasien.']],
+      beats:[[0,'Suara aplikasi · Apa keluhan Anda?','tts'],[2.3,'Saya mual.','patient'],[3.8,'Suara aplikasi · Sejak kapan?','tts'],[5.85,'Sejak pagi.','patient']],
+    },
+    {
+      title:'Draf dokumen keperawatan', item:'notes', source:'fitur-rekam', start:4.68, end:5.58,
+      subtitles:[[0,'Suara diubah menjadi transkrip dan draf catatan.'],[3.48,'Transkrip asli tetap bisa dibaca.']],
+      beats:[[0,'Saya mual sejak pagi.','patient'],[1.25,'','paper'],[2.3,'','symptom'],[3.6,'','onset']],
+    },
+    {
+      title:'Tinjau sebelum berbagi', item:'check', source:'fitur-rekam', start:10.26, end:3.84,
+      subtitles:[[0,'Perawat perlu memeriksa dan memperbaiki hasilnya sebelum dibagikan.']],
+      beats:[[0,'','review']],
+      actions:'<button data-panel="steps">Lihat langkah</button>',
+    },
+    {
+      title:'Mulai bersama NAWALA', item:'phone', end:8.67,
+      subtitles:[[0,'Untuk merekam dengan mikrofon ponsel, pilih Unduh APK Android.'],[4.4,'Kalau ingin membuka aplikasi lewat browser, pilih Buka versi web.']],
+      beats:[[0,'Rekam di Android','guide'],[4.4,'Tinjau catatan di web','guide']],
+      actions:'<a class="apk" download="NAWALA.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
+    },
   ];
   let index = -1, narration = [], voice = false, paused = false, elapsed = 0, generation = 0;
-  let resumeAfterPanel = false;
+  let position = -105, origin = position;
+  const stops = [0, 14, 36, 6, 0, 0, 20];
+  let resumeAfterPanel = false, finished = false, choice = '';
   const id = i => links[i].hash.slice(1);
-  const current = () => narration.find(item => item.id === id(index));
   const fromHash = () => location.hash === '#fitur' ? 1 : Math.max(0, links.findIndex(a => a.hash === location.hash));
+  const lineAt = (cues,time) => cues.reduce((last,cue) => cue[0] <= time ? cue : last, cues[0]);
+  function paint(time) {
+    const scene = film[index];
+    const [,text,role] = lineAt(scene.beats,time);
+    if (root.dataset.beat !== role) root.dataset.beat = role;
+    const speech = choice || text;
+    const balloon = $('.balloon');
+    if (balloon.textContent !== speech) {
+      balloon.textContent = speech;
+      if (!reduced.matches && speech) balloon.animate([
+        {opacity:0,transform:'translateY(12px) scale(.85)'},{opacity:1,transform:'none'}
+      ], {duration:340,easing:'ease-out'});
+    }
+    const caption = $('#guide-caption');
+    const subtitle = lineAt(scene.subtitles,time)[1];
+    if (caption.textContent !== subtitle) caption.textContent = subtitle;
+    document.body.style.setProperty('--time',(index + Math.min(1,time/scene.end))/film.length);
+    // Langkah mengikuti perpindahan maskot di lantai.
+    const distance = stops[index] - origin;
+    const walk = distance ? Math.min(1,time / Math.max(.55,Math.abs(distance)*.017)) : 1;
+    position = origin + distance * walk;
+    root.classList.toggle('walking', !reduced.matches && walk < 1);
+    if (!reduced.matches) {
+      const angle = walk * Math.PI * (Math.abs(distance) > 60 ? 6 : 2);
+      const phase = Math.sin(angle) * Math.sign(distance);
+      character.style.setProperty('--travel', position+'%');
+      character.style.setProperty('--bob', -Math.abs(phase)*3.5+'%');
+      character.style.setProperty('--stride', phase*32+'deg');
+      character.style.setProperty('--lift', Math.max(0,phase)*-18+'px');
+      character.style.setProperty('--back', Math.min(0,phase)*18+'px');
+    }
+  }
   function updateButtons() {
     play.textContent = voice ? 'Matikan suara' : 'Dengarkan';
     play.setAttribute('aria-pressed', voice);
     character.setAttribute('aria-label', voice ? 'Matikan suara' : 'Dengarkan maskot');
-    pause.textContent = paused ? '▶' : 'Ⅱ';
-    pause.setAttribute('aria-label', paused ? 'Lanjutkan materi' : 'Jeda materi');
+    pause.textContent = finished ? '↺' : paused ? '▶' : 'Ⅱ';
+    pause.setAttribute('aria-label', finished ? 'Putar dari awal' : paused ? 'Lanjutkan cerita' : 'Jeda cerita');
     root.classList.toggle('guide-still', paused || reduced.matches);
     root.dataset.speaking = String(!paused);
   }
-  function stop() {
-    generation++;
+  function run() {
+    const request = ++generation;
     restBeak();
     audio.pause();
-    root.dataset.speaking = 'false';
-  }
-  function run() {
-    stop();
     updateButtons();
-    const entry = current();
-    const [, , , , , , cues, summary] = lessons[index];
-    const lines = [];
-    const times = [];
-    // Pecah kalimat panjang agar tak menutupi kontrol pada layar pendek.
-    entry?.text.split(/(?<=\.)\s+/).forEach((sentence, i) => {
-      const split = sentence.length > 72 ? sentence.lastIndexOf(' ', Math.ceil(sentence.length * .56)) : -1;
-      times.push(cues[i]);
-      if (split > 0) {
-        lines.push(sentence.slice(0, split), sentence.slice(split + 1));
-        times.push(cues[i] + (cues[i+1] - cues[i]) * split / sentence.length);
-      } else lines.push(sentence);
-    });
-    const end = cues.at(-1);
-    const request = generation;
+    const scene = film[index];
+    const entry = narration.find(item => item.id === (scene.source || id(index)));
+    const offset = scene.start || 0;
     const start = performance.now() - elapsed * 1000;
-    const caption = $('#guide-caption');
-    let last = -1;
     function tick(now) {
-      elapsed = voice ? audio.currentTime : Math.max(0, now - start) / 1000;
-      let n = 0;
-      while (n < times.length - 1 && elapsed >= times[n+1]) n++;
-      if (n !== last) {
-        last = n;
-        caption.textContent = lines[n] || summary;
+      if (request !== generation) return;
+      elapsed = Math.max(0,voice ? audio.currentTime-offset : (now-start)/1000);
+      if (elapsed >= scene.end || (voice && audio.ended)) {
+        if (index < film.length - 1 && !reduced.matches) {
+          go(index+1);
+          return;
+        }
+        elapsed = scene.end;
+        paint(elapsed);
+        audio.pause();
+        restBeak();
+        paused = true;
+        finished = index === film.length-1;
+        status.textContent = finished ? 'Cerita selesai' : hint;
+        updateButtons();
+        return;
       }
-      document.body.style.setProperty('--time', Math.min(1,elapsed/end));
+      paint(elapsed);
       if (!reduced.matches) {
-        const sample = envelopes[entry?.audio]?.[Math.floor(elapsed * 40)];
+        const sample = envelopes[entry?.audio]?.[Math.floor((elapsed+offset)*40)];
         openness += (parseInt(sample || '0',16)/15 - openness)*.52;
         articulate(openness);
       }
-      if (voice ? !audio.ended : elapsed < end) frame = requestAnimationFrame(tick);
-      else {
-        restBeak();
-        root.dataset.speaking = 'false';
-        caption.textContent = summary;
-        status.textContent = hint;
-        paused = true;
-        updateButtons();
-      }
+      frame = requestAnimationFrame(tick);
     }
     if (paused) return;
     status.textContent = voice ? 'Narasi suara AI' : hint;
-    if (!voice) return tick(performance.now());
-    if (!entry) return;
+    if (!voice || !entry) return tick(performance.now());
     if (audio.getAttribute('src') !== entry.audio) audio.src = entry.audio;
-    audio.currentTime = elapsed;
+    audio.currentTime = elapsed + offset;
     audio.play().then(() => {
       if (request === generation) tick(performance.now());
     }).catch(() => {
@@ -125,55 +161,42 @@
     });
   }
   function replay() {
+    finished = false;
     elapsed = 0;
     paused = false;
+    choice = '';
+    origin = position;
     run();
   }
   function show(i) {
     if (panel.open) panel.close();
-    const direction = i < index ? -1 : 1;
-    index = (i + lessons.length) % lessons.length;
-    const [title, accent, item, sky, disc, example, , summary] = lessons[index];
+    origin = position;
+    index = (i + film.length) % film.length;
+    const scene = film[index];
     root.dataset.section = id(index);
-    root.dataset.item = item;
-    document.body.style.setProperty('--sky-color', sky);
-    document.body.style.setProperty('--disc', disc);
+    root.dataset.item = scene.item;
     links.forEach((a,j) => j === index ? a.setAttribute('aria-current','step') : a.removeAttribute('aria-current'));
     const active = links[index];
     $('nav').scrollLeft = active.offsetLeft - ($('nav').clientWidth - active.clientWidth)/2;
-    $('.chapter').textContent = '0' + (index+1) + ' / 06   ·   ' + active.textContent;
-    $('h1').innerHTML = title + '<br><em>' + accent + '</em>';
-    $('.example').innerHTML = example;
+    $('h1').textContent = scene.title;
+    $('.example').innerHTML = scene.actions || '';
     if ($('.apk')) $('.apk').href = $('#install a[download]').href;
-    $('#guide-next').textContent = index === 5 ? 'Ke awal ↺' : 'Lanjut →';
-    $('#guide-caption').textContent = summary;
-    document.body.style.setProperty('--time', 0);
+    $('#guide-next').textContent = index === film.length-1 ? 'Ke awal ↺' : 'Lanjut →';
+    finished = false;
+    choice = '';
     elapsed = 0;
-    paused = (reduced.matches && !voice) || panel.open;
+    paused = reduced.matches && !voice;
+    paint(paused && scene.item === 'notes' ? 4 : 0);
     run();
-    if (reduced.matches) return;
-    const ease = 'cubic-bezier(.22,.82,.25,1)';
-    function move(selector, frames, duration, delay = 0) {
-      const node = $(selector);
-      node.getAnimations().filter(a => !a.animationName).forEach(a => a.cancel());
-      node.animate(frames, {duration, delay, easing:ease, fill:'backwards'});
-    }
-    move('.guide-walker', [
-      {transform:'translateX('+direction*45+'%) rotate('+direction*14+'deg)',opacity:0},
-      {transform:'translate(-4%,-6%) rotate(-5deg)',opacity:1,offset:.62},
-      {transform:'none'}], 760);
-    move('.props', [{transform:'scale(.05) rotate(-75deg)'},{transform:'scale(1.12)'},{transform:'none'}],640,230);
-    move('.intro', [{opacity:0,transform:'translateY('+direction*52+'px)'},{opacity:1,transform:'none'}],510);
-    move('.example', [{opacity:0,transform:'translate(18%,-25%) rotate(5deg)'},{opacity:1,transform:'none'}],550,350);
-    move('.orbit', [{transform:'rotate(-120deg) scale(.55)'},{transform:'none'}],950);
   }
   function go(i) {
-    const next = (i + lessons.length) % lessons.length;
+    const next = (i + film.length) % film.length;
     history.replaceState(null,'',links[next].hash);
     show(i);
   }
   function toggle() {
-    if (elapsed >= lessons[index][6].at(-1) - .1 || audio.ended && voice) elapsed = 0;
+    if (finished) return go(0);
+    if (elapsed >= film[index].end) elapsed = 0;
     paused = !paused;
     run();
   }
@@ -200,13 +223,14 @@
       for (const section of panel.children) {
         if (section.matches('section')) section.hidden = section.id !== button.dataset.panel;
       }
-      if (button.dataset.panel === 'steps') selectStep([...$('.example').children].indexOf(button));
+      if (button.dataset.panel === 'steps') selectStep(2);
       panel.showModal();
       panel.scrollTop = 0;
     }
     if (event.target.closest('[data-water],[data-help]')) {
       const water = event.target.hasAttribute('data-water');
-      $('#choice').textContent = water ? 'Saya ingin minum.' : 'Saya perlu bantuan.';
+      choice = water ? 'Saya ingin minum.' : 'Saya perlu bantuan.';
+      paint(elapsed);
       root.dataset.item = water ? 'water' : 'check';
     }
   });
@@ -261,7 +285,7 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !paused) toggle();
   });
-  reduced.addEventListener('change', () => show(index));
+  reduced.addEventListener('change', () => { voice = false; show(index); });
   panel.addEventListener('close', () => {
     if (resumeAfterPanel && paused && !document.hidden) toggle();
     resumeAfterPanel = false;
