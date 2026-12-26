@@ -693,3 +693,7 @@ Codex menata ulang cerita sesuai arahan pengguna agar Bot Dokumentasi Anamnesis 
 ## 2026-12-26 — Navigasi perawat dan akses saat koneksi lambat
 
 Codex menempatkan Chat di navigasi utama perawat sesuai visibilitas dari admin, memendekkan label Dokumentasi menjadi Catatan dan mendahulukan kegiatan yang tersedia di perangkat. Panduan mengikuti menu yang diizinkan. Landing page mengutamakan teks saat hemat data atau jaringan sangat lambat. Mohon catat di KEPUTUSAN.md sebagai perubahan aksesibilitas dan presentasi atas permintaan pengguna. Tidak ada perubahan izin data atau metode evaluasi PA.
+
+## 2026-12-26 — Gerakan maskot dan kemudahan penggunaan web
+
+Codex mengganti goyangan seluruh maskot dengan gerakan sayap, kepala, mata, dan paruh berbasis ilustrasi NAWALA. Animasi singkat berhenti sendiri. Panduan mendukung jeda, ulang serta preferensi pengurangan gerak. Area sentuh dan keterbacaan diperiksa pada alur utama. Mohon catat keputusan presentasi ini di KEPUTUSAN.md sesuai permintaan pengguna. Tidak ada perubahan pipeline atau evaluasi PA.
