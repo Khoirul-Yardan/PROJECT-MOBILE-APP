@@ -1,0 +1,46 @@
+BAB 1PENDAHULUAN
+1.1 LATAR BELAKANG
+Dokumentasi pengkajian merekam keluhan, durasi gejala, riwayat kesehatan, dan respons pasien dari percakapan perawat-pasien. Pencatatannya harus menjaga identitas penulis, keutuhan informasi, dan kerahasiaan rekam medis [11]. Perawat bekerja sesuai kompetensinya [9], [12], sedangkan dokter menelaah informasi klinis. Telaah dalam asuhan terintegrasi [4] berbeda dari verifikasi klaim yang melibatkan dokter, koder, dan verifikator [10].
+Pencatatan juga membutuhkan waktu. Jacques et al. menunjukkan beban pengisian dokumentasi pada perawat [8]. Tinjauan Sasseville et al. [23] dan penelitian Lukac et al. [16] memperlihatkan bahwa manfaat aplikasi penyusun catatan berbantuan AI berbeda menurut sistem dan lingkungan pelayanan. Karena itu, manfaatnya pada percakapan keperawatan berbahasa Indonesia perlu dinilai secara khusus.
+Speech-to-Text (STT) menyediakan transkrip, tetapi kesalahan kata, angka, atau negasi dapat mengubah makna klinis [5]. Pemisahan pembicara dan identifikasi peran juga diperlukan agar pertanyaan perawat tidak dianggap sebagai keluhan pasien [27]. Large Language Model (LLM) dapat membantu koreksi berdasarkan konteks [19], [15], tetapi hasilnya tetap memerlukan pemeriksaan terhadap sumber [3].
+Penelitian transkripsi dan ringkasan berbahasa Indonesia [14] memberi landasan pengembangan NAWALA. Fokus penelitian ini adalah menentukan bagaimana WER hasil koreksi LLM dibandingkan dengan metode koreksi lain pada transkrip percakapan perawat-pasien. Aplikasi menyediakan konteks penerapan, dengan transkrip asli dan draf tetap dapat diperiksa perawat.
+NAWALA menghubungkan perekaman Android, transkripsi AssemblyAI, penyusunan draf dengan LLM, dan pemeriksaan perawat. Transkrip asli tetap tersedia sebelum dokumentasi dibagikan kepada dokter. Rumah Sakit Ahmad Yani Surabaya menjadi konteks studi kasus. Data uji saat ini berupa percakapan simulasi. Pengambilan data pelayanan nyata memerlukan izin institusi, penilaian etik, dan penyesuaian alur kerja.
+Evaluasi membandingkan LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching pada transkrip STT yang sama. STT tanpa koreksi menjadi titik acuan untuk melihat perubahan kesalahan kata. WER merupakan ukuran utama. Praproses, jenis sumber audio, dan waktu koreksi membantu menjelaskan hasil. Penurunan WER tidak langsung membuktikan manfaat klinis.
+1.2 PERMASALAHAN
+Rumusan masalah menghubungkan kebutuhan aplikasi dengan rancangan evaluasi berikut.
+1. Bagaimana mengintegrasikan perekaman dan penanganan kegagalan pemrosesan audio?
+2. Bagaimana menghasilkan transkrip dengan label perawat dan pasien yang dapat diperiksa?
+3. Bagaimana menyusun draf pengkajian dari transkrip tanpa menambah atau mengubah fakta sumber?
+4. Bagaimana menyediakan penyuntingan dan pembagian dokumentasi dengan akses data terbatas?
+5. Bagaimana WER hasil koreksi LLM dibandingkan dengan regex, exact matching, CSC sederhana, dan fuzzy matching pada transkrip STT yang sama?
+Batasan Masalah
+Agar pembahasan tetap terfokus pada rumusan masalah tersebut, ruang lingkup proyek akhir ini dibatasi sebagai berikut.
+1. Aplikasi Android merekam percakapan perawat-pasien dan memproses audio setelah perekaman selesai. TTS digunakan untuk simulasi pengujian.
+2. Percakapan utama menggunakan bahasa Indonesia antara satu perawat dan satu pasien. Label pembicara ditentukan dari konteks sesi, bukan biometrik suara.
+3. LLM membantu koreksi transkrip dan penyusunan lima bagian draf pengkajian. Metode pembanding adalah regex, exact matching, CSC sederhana, dan fuzzy matching. Diagnosis serta saran obat tidak menjadi keluaran AI.
+4. Perawat memeriksa dan membagikan dokumentasi kepada dokter di luar aplikasi. Integrasi rekam medis resmi, autentikasi CPPT, dan fitur komunikasi umum tidak termasuk evaluasi inti.
+5. Pengujian awal memakai 20 unit audio: delapan rekaman manusia dan dua belas TTS. Hasil kedua sumber dipisahkan. Label D35/D50/D60 menunjukkan kondisi simulasi derau, bukan pengukuran ruang pelayanan.
+1.3 TUJUAN
+Penelitian bertujuan mengembangkan NAWALA sebagai konteks penerapan dokumentasi dan membandingkan WER koreksi LLM dengan empat metode koreksi lain. Ketepatan kata menjadi fokus evaluasi. WER tidak mewakili seluruh perubahan makna atau mutu dokumentasi [5].
+Tujuan khusus mengikuti urutan rumusan masalah.
+1. Mengintegrasikan perekaman, penyimpanan hasil, dan penanganan kegagalan pemrosesan.
+2. Mengintegrasikan STT dan pemeriksaan label perawat-pasien serta menilai kesalahannya.
+3. Mengembangkan penyusunan draf pengkajian yang dapat ditelusuri ke transkrip asli dan diperiksa oleh perawat.
+4. Menyediakan penyuntingan dan pembagian dokumentasi oleh perawat pemilik sesi.
+5. Membandingkan WER LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching pada masukan serta acuan yang sama.
+1.4 MANFAAT
+Manfaat yang diharapkan dari penelitian ini adalah sebagai berikut.
+1. Membantu perawat melanjutkan dokumentasi dari sumber audio atau transkrip yang masih tersedia.
+2. Memudahkan pemeriksaan atribusi informasi kepada perawat atau pasien.
+3. Membantu penyusunan catatan pengkajian yang terstruktur dan dapat ditelusuri.
+4. Memudahkan penyampaian catatan yang telah diperiksa kepada dokter.
+5. Menyediakan dasar pemilihan metode koreksi transkrip berdasarkan perbandingan WER dan waktu pemrosesan.
+1.5 SISTEMATIKA PENULISAN
+Pembahasan proposal disusun dalam tiga bab berikut.
+Bab 1 Pendahuluan
+Membahas latar belakang, permasalahan, batasan masalah, tujuan, manfaat, dan sistematika penulisan.
+Bab 2 Kajian Pustaka
+Membahas deskripsi permasalahan, teori penunjang tentang dokumentasi pengkajian, STT, diarization, LLM, dan metrik evaluasi, serta penelitian terkait.
+Bab 3 Desain Sistem
+Membahas deskripsi solusi dan perancangan sistem meliputi arsitektur, kebutuhan sistem, diagram, basis data, antarmuka, struktur dokumentasi, keamanan data, rancangan pengujian, serta rancangan variabel dan analisis data.
+Pembahasan selanjutnya diawali dengan kajian pustaka pada Bab 2 sebagai landasan rancangan sistem.

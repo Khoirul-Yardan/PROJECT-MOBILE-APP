@@ -1,0 +1,13 @@
+Draf harus mempertahankan fakta dan ketidakpastian. Pertanyaan tentang demam tanpa jawaban tidak boleh menjadi keluhan demam. Riwayat alergi yang belum diketahui tidak boleh diringkas sebagai tidak ada alergi.
+3.2.7 Keamanan dan Privasi Data
+Data kesehatan memerlukan dasar pengolahan yang sah, pembatasan akses, dan pengamanan [22]. Penggunaan layanan STT/LLM eksternal mengikuti ketentuan pemrosesan serta transfer data. Data uji menggunakan skenario fiktif. Penggunaan data pelayanan nyata memerlukan izin institusi dan penilaian etik. Penerapan sebagai rekam medis resmi mengikuti ketentuan pencatatan, kerahasiaan, dan integritas rekam medis [11].
+3.2.8 Rancangan Pengujian
+Pengujian utama membandingkan koreksi LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching. Setiap metode menerima transkrip STT yang sama dan dinilai terhadap acuan yang sama. STT tanpa koreksi digunakan sebagai titik acuan.
+Pengujian memakai delapan rekaman manusia dan dua belas audio TTS. Jumlah unit audio tidak disamakan dengan jumlah peserta manusia.
+TTS menggunakan kondisi simulasi D35, D50, dan D60. Rekaman manusia belum memiliki pengukuran tingkat bunyi ruang yang terverifikasi. Estimasi SNR dihitung dari berkas audio dan tidak disamakan dengan dB SPL ruang.
+Arsip pengujian mencatat STT universal-2 dan LLM gemini-3.1-flash-lite. Identitas model mengikuti catatan pemanggilan, dengan dokumentasi layanan sebagai rujukan [7]. Tiga panggilan LLM per unit merupakan pengulangan teknis. Hasilnya dirata-rata, bukan dihitung sebagai tambahan unit audio.
+WER menjadi ukuran utama. Praproses, estimasi SNR, jenis sumber, dan waktu koreksi menjadi analisis pendukung. Dokumen rancangan memakai SDKI untuk memilih variasi topik, seperti batuk, nyeri, kebiasaan merokok, interaksi sosial, dan jatuh. Topik tersebut adalah skenario pengkajian, bukan diagnosis aplikasi.
+3.2.9 Rancangan Variabel dan Analisis Data
+Variabel bebas adalah metode koreksi dan variabel hasil utama adalah WER. Transkrip masukan, acuan, serta normalisasi disamakan. WER LLM dirata-rata dari tiga keluaran per unit, lalu dibandingkan berpasangan dengan setiap metode lain. Analisis praproses dipisahkan agar perubahan audio tidak tercampur dengan pengaruh metode koreksi.
+Tabel 3.4 menghubungkan kebutuhan aplikasi dengan fokus evaluasi. Perbandingan WER antarmetode menjawab pertanyaan utama penelitian. Fungsi penyusunan draf dan pemeriksaan perawat menjelaskan penerapan hasil, tanpa dijadikan klaim manfaat klinis.
+Tabel 3.4 Pemetaan permasalahan, solusi, tujuan, manfaat, dan pengujian

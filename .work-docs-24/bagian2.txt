@@ -1,0 +1,11 @@
+3.2.3 Diagram Aktivitas Pemrosesan
+Gambar 3.3 menunjukkan urutan kerja dan penanganan kegagalan. STT yang gagal dapat diulang jika audio masih tersedia. Jika LLM gagal, perawat memeriksa transkrip dan menyusun catatan secara manual. Catatan dibagikan setelah pemeriksaan perawat.
+
+Gambar 3.3 Diagram aktivitas pemrosesan
+3.2.4 Rancangan Basis Data
+Gambar 3.4 memperlihatkan hubungan data: satu akun perawat dapat memiliki banyak sesi, sedangkan setiap sesi menghubungkan segmen transkrip dan dokumen draf. Konfigurasi layanan terhubung ke akun pemiliknya. Pengenal akun dan sesi menjaga agar setiap catatan tetap dapat ditelusuri ke sumbernya.
+
+Gambar 3.4 Diagram relasi entitas
+Akses sesi dibatasi berdasarkan identitas perawat melalui row level security. Dokter tujuan dicatat sebagai penerima dokumen, bukan akun dengan akses langsung. Audio dan hasil mentah penelitian diarsipkan terpisah untuk evaluasi.
+3.2.5 Tampilan Prototipe NAWALA
+Tampilan prototipe dari halaman masuk hingga laporan ditunjukkan pada Gambar 3.5–3.9. Seluruh contoh informasi pasien bersifat fiktif.

@@ -1,0 +1,11 @@
+BAB 3DESAIN SISTEM
+Bab ini menjelaskan arsitektur, alur dokumentasi, antarmuka, penyimpanan data, dan rancangan pengujian NAWALA.
+3.1 DESKRIPSI SOLUSI
+Solusi mengintegrasikan perekaman, transkripsi, penyusunan draf, pemeriksaan perawat, dan evaluasi. Diagnosis tetap menjadi kewenangan dokter.
+1. Android merekam audio lokal untuk dikirim ke STT. Audio penelitian diarsipkan terpisah agar tetap tersedia ketika terjadi kegagalan pemrosesan atau penyimpanan.
+2. AssemblyAI menghasilkan teks, label pembicara, dan waktu segmen. Perawat memeriksa pemetaan label menjadi perawat atau pasien.
+3. Transkrip asli menjadi sumber pemeriksaan draf. Mastra dirancang mengelola penyusunan draf dengan LLM. Diagnosis dan saran obat tidak dihasilkan oleh model.
+4. Perawat menyunting dan membagikan catatan dalam bentuk teks atau berkas. Akses sesi dibatasi kepada pemiliknya. Status berbagi tidak menyatakan bahwa dokter telah membaca atau memverifikasi catatan.
+5. Evaluasi utama membandingkan WER LLM dengan regex, exact matching, CSC sederhana, dan fuzzy matching. Semua metode memakai transkrip serta acuan yang sama. STT tanpa koreksi menjadi titik acuan.
+Tabel 3.1 merangkum fungsi aplikasi dan aspek pemeriksaannya. Eksperimen penelitian berfokus pada WER antarmetode koreksi, sedangkan fungsi penyimpanan, penyuntingan, dan pembagian catatan menjadi konteks penerapan hasil.
+Tabel 3.1 Komponen rancangan dan pengujian

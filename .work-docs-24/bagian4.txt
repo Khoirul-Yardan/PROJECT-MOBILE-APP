@@ -1,0 +1,3 @@
+3.2.6 Struktur Dokumentasi dan Aturan Pemrosesan
+Draf memuat ringkasan, keluhan utama, durasi gejala, riwayat kesehatan, dan hasil anamnesis (Tabel 3.3). Diagnosis serta kode ICD-10 ditangani pada alur klinis dan pengodean di luar NAWALA, bukan dihasilkan LLM. Contoh laporan pada Gambar 3.9 hanya menunjukkan draf pengkajian.
+Tabel 3.3 Struktur draf pengkajian

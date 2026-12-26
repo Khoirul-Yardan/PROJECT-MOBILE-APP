@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0}svg{font:24px Arial;display:block;color:#122a43}text{fill:currentColor}.name{font-weight:bold;fill:white;font-size:27px}.code{font:23px Consolas;fill:#235675}.link{fill:none;stroke:#285274;stroke-width:3}.label{font-size:23px;font-weight:bold}
+</style>
+<svg width="1000" height="796" viewBox="0 0 1000 796">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#285274"/></marker></defs>
+<path class="link" marker-end="url(#arrow)" d="M404 97H596"/>
+<path class="link" marker-end="url(#arrow)" d="M206 182V285"/>
+<path class="link" marker-end="url(#arrow)" d="M206 490V589"/>
+<path class="link" marker-end="url(#arrow)" d="M404 390H795V589"/>
+<g text-anchor="middle" class="label">
+<text x="500" y="80">memiliki</text><text x="500" y="132">1 → 0..*</text>
+<text x="335" y="226">membuat</text><text x="335" y="259">1 → 0..*</text>
+<text x="333" y="531">memuat</text><text x="333" y="562">1 → 0..*</text>
+<text x="604" y="367">menghasilkan</text><text x="604" y="430">1 → 0..*</text>
+</g>
+<rect x="485" y="224" width="501" height="86" rx="10" fill="#edf5fb"/>
+<text x="504" y="258" font-weight="bold">Cara membaca relasi</text>
+<text x="504" y="290">1 → 0..* berarti satu ke nol atau lebih.</text>
+</svg>
+<script>
+const svg=document.querySelector('svg')
+function box(x,y,title,key,rows,shade='#123e66'){
+ const h=114+rows.length*30
+ svg.insertAdjacentHTML('beforeend',`<g transform="translate(${x},${y})"><rect width="390" height="${h}" rx="12" fill="#fff" stroke="${shade}" stroke-width="3"/>
+ <path d="M0 54V12Q0 0 12 0H378Q390 0 390 12V54Z" fill="${shade}"/>
+ <text x="18" y="36" class="name">${title}</text><text x="18" y="86" class="code">${key}</text>
+ ${rows.map((r,i)=>'<text x="18" y="'+(119+30*i)+'">'+r+'</text>').join('')}</g>`)
+}
+box(14,8,'Akun perawat','auth.users',['Kunci utama: id','Pemilik sesi dan konfigurasi'])
+box(596,8,'Konfigurasi layanan','api_credentials',['Pemilik: user_id','Penyedia dan model AI'])
+box(14,286,'Sesi percakapan','bpjs_sessions',['Kunci utama: id','Pemilik: perawat_id','Pasien, waktu, status'],'#006c72')
+box(14,590,'Segmen transkrip','bpjs_transcripts',['Sesi: session_id','Pembicara dan teks asli','Waktu relatif dalam rekaman'])
+box(596,590,'Draf pengkajian','bpjs_documents',['Sesi: session_id','Ringkasan dan catatan','pengkajian terstruktur'])
+</script>

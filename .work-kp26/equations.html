@@ -1,0 +1,25 @@
+<!doctype html><html lang="id"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#102946}
+section{width:1000px;height:218px;padding:18px 2px 14px 63px;position:relative}
+header{height:81px;display:flex;align-items:center;justify-content:space-between;font:35px "Times New Roman";color:#101a27}
+b {font-size:31px}
+.sum{display:inline-block;position:relative;line-height:1;margin:0 6px}
+.sum:before,.sum:after{font:italic 19px/1 "Times New Roman";position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.sum:before{content:"n";bottom:100%}.sum:after{content:"i = 1";top:100%}sub{font-size:.67em;vertical-align:-.28em}i{font-family:"Times New Roman"}
+div{display:flex;align-items:center;gap:15px}
+aside{width:112px;height:112px;flex:none;background:url('../web/public/assets/maskot-sapa.webp') 100% 0/600% 100% no-repeat}
+p{margin:0;position:relative;background:#eef7fa;border-radius:16px;width:100%;padding:13px 21px;font:25px/1.22 Arial}
+p:before{content:"";position:absolute;right:99%;top:36%;border:13px solid transparent;border-right-color:#eef7fa}
+strong{color:#005f67}
+</style><body><script>
+let eq=[
+['WER = (S + D + I) / N × 100%','Tingkat kesalahan kata','Jika ada 3 kesalahan dalam 100 kata acuan, WER sebesar 3%.'],
+['WER<sub>makro, m</sub> = (1 / n) <span class="sum">∑</span> WER<sub>i, m</sub>','Rata-rata per metode','Setiap rekaman memiliki bobot yang sama, berapa pun jumlah katanya.'],
+['ΔWER<sub>m</sub> = (1 / n) <span class="sum">∑</span> (WER<sub>i, m</sub> − WER<sub>i, LLM</sub>)','Selisih terhadap LLM','Jika WER pembanding 12% dan WER LLM 9%, selisihnya 3 poin persentase.'],
+['T<sub>mesin</sub> = T<sub>keluaran diterima</sub> − T<sub>masukan dikirim</sub>','Waktu pemrosesan','Hitung selang waktu dari pengiriman masukan hingga jawaban diterima.'],
+['WER<sub>i, LLM</sub> = (WER<sub>i, 1</sub> + WER<sub>i, 2</sub> + WER<sub>i, 3</sub>) / 3','Tiga kali pengujian','Jika hasilnya 8%, 9%, dan 10%, nilai rata-rata untuk rekaman itu 9%.'],
+['P<sub>membaik</sub> = (N<sub>membaik</sub> / n) × 100%','Proporsi yang membaik','Jika WER turun pada 12 dari 20 rekaman, proporsinya 60%.']
+];
+eq.forEach(([f,title,msg],n)=>document.body.insertAdjacentHTML('beforeend','<section><header><span>'+f+'</span><b>(2.'+(n+1)+')</b></header><div><aside style="background-position-x:'+([100,60,80,20,100,60][n])+'%"></aside><p><strong>'+title+'. </strong>'+msg+'</p></div></section>'))
+</script></body></html>

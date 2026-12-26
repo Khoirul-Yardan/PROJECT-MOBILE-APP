@@ -1,0 +1,12 @@
+3.2 PERANCANGAN SISTEM
+Perancangan mencakup arsitektur, kebutuhan, alur proses, basis data, antarmuka, dan pengujian.
+3.2.1 Arsitektur Sistem
+Gambar 3.1 menunjukkan hubungan aplikasi Android, layanan STT, pemrosesan LLM, dan Supabase. Perawat memeriksa keluaran sebelum membagikannya kepada dokter. Flutter menangani fungsi perangkat, sedangkan WebView menyajikan antarmuka. Pada Anamnesis Terpandu, pertanyaan dibacakan melalui TTS. Telaah dokter dilakukan di luar aplikasi.
+
+Gambar 3.1 Arsitektur sistem
+Gambar 3.2 menunjukkan alur aplikasi dari audio menjadi transkrip, draf, dan catatan yang diperiksa perawat. Transkrip asli tetap tersedia untuk penelusuran. Eksperimen mengambil keluaran STT sebagai masukan bersama bagi lima metode koreksi dan membandingkan WER hasilnya.
+
+Gambar 3.2 Desain sistem
+3.2.2 Kebutuhan Sistem
+Kebutuhan fungsional meliputi perekaman, transkripsi, penyusunan draf, penyuntingan, dan pembagian catatan. Kebutuhan pendukung meliputi keamanan, keterlacakan, dan penanganan kegagalan (Tabel 3.2).
+Tabel 3.2 Kebutuhan sistem

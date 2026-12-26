@@ -1,0 +1,52 @@
+BAB 2KAJIAN PUSTAKA
+Bab ini membahas dokumentasi pengkajian, pengenalan suara, identifikasi pembicara, LLM, dan metrik evaluasi sebagai landasan perancangan sistem.
+2.1 DESKRIPSI PERMASALAHAN
+Permasalahan prototipe dikelompokkan sesuai rumusan masalah Bab 1.
+1. Kegagalan transkripsi atau penyimpanan dapat menghambat dokumentasi. Audio penelitian perlu diarsipkan terpisah karena prototipe menghapus audio lokal setelah STT berhasil.
+2. Label pembicara belum selalu menunjukkan peran yang benar. Kesalahan kata, angka, dan penyangkalan juga memerlukan pemeriksaan karena WER tidak sepenuhnya mewakili risiko klinis [5].
+3. Penyusunan draf harus menjaga fakta, negasi, dan ketidakpastian. Penelitian menguji koreksi transkrip sebagai komponen yang dapat dibandingkan antarmetode [19].
+4. Perawat perlu menyunting draf sebelum berbagi. Pembukaan menu berbagi tidak membuktikan bahwa dokter telah menerima atau memverifikasi catatan.
+5. WER LLM perlu dibandingkan dengan seluruh metode koreksi pada transkrip dan acuan yang sama. Waktu pemrosesan dicatat sebagai informasi pendukung, bukan ukuran penghematan waktu kerja perawat.
+2.2 TEORI PENUNJANG
+Teori penunjang meliputi dokumentasi pengkajian, SDKI, ICD-10, STT, identifikasi peran pembicara, LLM, metode koreksi, dan pengukuran WER.
+2.2.1 SDKI, ICD-10, dan Dokumentasi Pengkajian
+Dokumentasi keperawatan mencatat pengkajian dan asuhan sesuai lingkup profesi. Identitas serta tanggung jawab penulis tetap dipertahankan dalam pencatatan terintegrasi [11]. Perawat memeriksa catatannya, sedangkan dokter menelaah informasi klinis. Telaah DPJP pada rawat inap mengacu pada elemen PAP 1.2 dan SOP rumah sakit [4]. Diagnosis keperawatan dan diagnosis medis memiliki lingkup penilaian berbeda [9].
+Standar Diagnosis Keperawatan Indonesia (SDKI) menjadi acuan diagnosis keperawatan dalam Standar Profesi Perawat. Daftar diagnosis dikelompokkan menjadi fisiologis, psikologis, perilaku, relasional, dan lingkungan [9, Bab II dan Bab IV bagian C]. SDKI memberi konteks pengkajian. NAWALA tidak menetapkan diagnosis keperawatan. Perawat memeriksa draf, sedangkan dokter menelaah informasi yang relevan bagi diagnosis medis. Verifikasi klaim berada di luar cakupan.
+ICD-10 merupakan klasifikasi penyakit dan masalah kesehatan. Dalam pedoman INA-CBG, diagnosis dikodekan dengan ICD-10 versi 2010. Dokter menetapkan dan mencatat diagnosis. Koder menerjemahkannya menjadi kode berdasarkan rekam medis serta meminta klarifikasi bila diperlukan [10, lampiran Bab I bagian C]. NAWALA menyiapkan catatan pengkajian untuk ditelaah dokter. Aplikasi tidak menyimpulkan kode ICD-10 dari keluhan pasien dan tidak melakukan verifikasi klaim [13].
+2.2.2 Speech-to-Text
+STT mengubah audio menjadi teks. Pada NAWALA, berkas rekaman dikirim ke AssemblyAI setelah perekaman selesai [1]. Whisper menjadi contoh STT multibahasa [21], sedangkan implementasi menggunakan AssemblyAI dengan bahasa Indonesia dan perkiraan dua pembicara [1]. Identitas model mengikuti konfigurasi pengujian.
+Ketepatan STT dipengaruhi bahasa dan kondisi akustik. Hasil studi berbahasa Inggris [24] tidak langsung mewakili percakapan keperawatan berbahasa Indonesia. WER juga tidak sepenuhnya menggambarkan risiko perubahan makna [5]. Pengurangan derau dapat menurunkan akurasi [2], sementara derau kuat meningkatkan kesalahan pada dialog medis dan bahasa daerah [18], [20].
+2.2.3 Speaker Diarization dan Identifikasi Peran
+Diarization mengelompokkan audio menurut pembicara. Identifikasi peran memetakan kelompok menjadi perawat atau pasien [27]. Perawat memeriksa pemetaan berdasarkan isi dan konteks sesi. Pelabelan ulang berbasis LLM menggunakan teks, sehingga evaluasinya dibedakan dari pemisahan pembicara berbasis audio. Label awal, hasil pelabelan ulang, dan koreksi perawat perlu diarsipkan sebagai versi terpisah.
+2.2.4 Large Language Model untuk Dokumentasi Terstruktur
+LLM mengolah transkrip menjadi ringkasan dan draf terstruktur. Pengawasan manusia tetap diperlukan karena keandalan serta manfaat AI scribe beragam [3], [23]. Mastra mengelola agen yang menggunakan model LLM [17]. Dalam rancangan ini, tugas agen dibatasi pada ekstraksi dan penyusunan draf dari transkrip. Draf kemudian diperiksa perawat.
+2.2.5 Metode Koreksi Transkrip
+Lima metode koreksi menerima transkrip STT yang sama. Regex menggunakan aturan pola. Exact matching memakai pasangan salah-benar. CSC sederhana menggabungkan ejaan dan konteks sebagai pendekatan terbatas, bukan reproduksi penuh model pada [25]. Fuzzy matching memakai kemiripan terhadap daftar istilah. Hasil LLM dibandingkan dengan keempat metode tersebut.
+LLM menggunakan konteks untuk mengoreksi transkrip [19], [15]. Hasil diperiksa agar tidak mengubah fakta, negasi, atau angka. Tiga panggilan per unit menjadi pengulangan teknis. Penilaian dengan model lain hanya melengkapi pemeriksaan manusia [26].
+2.2.6 Metrik Evaluasi
+Kesalahan transkripsi diukur dengan Word Error Rate (WER), yaitu proporsi substitusi, penghapusan, dan sisipan terhadap jumlah kata acuan. Persamaannya adalah sebagai berikut.
+WER = (S + D + I) / N × 100%\t(2.1)
+S, D, dan I adalah jumlah substitusi, penghapusan, serta sisipan. N adalah jumlah kata acuan. WER yang lebih rendah menunjukkan lebih sedikit kesalahan kata. Normalisasi diterapkan sama pada acuan dan keluaran.
+WER makro adalah rata-rata WER seluruh unit audio dengan bobot yang sama. Ukuran ini menjaga agar rekaman panjang tidak otomatis mendominasi hasil gabungan.
+WERmakro,m = (Σ WERi,m) / n\t(2.2)
+WERi,m adalah WER metode m pada unit i dan n adalah jumlah unit audio. Pada pengujian ini n = 20. Analisis menurut sumber memakai n = 8 untuk rekaman manusia dan n = 12 untuk TTS.
+Perbandingan utama menghitung selisih WER setiap metode pembanding terhadap LLM pada unit yang sama. Rata-rata selisih dinyatakan dalam poin persentase, bukan persen penurunan relatif.
+ΔWERm = (Σ (WERi,m − WERi,LLM)) / n\t(2.3)
+Nilai positif berarti WER LLM lebih rendah daripada metode pembanding. Nilai negatif berarti lebih tinggi. Selisih terhadap STT tanpa koreksi dilaporkan terpisah sebagai perubahan dari titik acuan.
+Waktu koreksi dihitung sejak masukan dikirim hingga keluaran diterima. Waktu komputasi lokal dan layanan LLM dijelaskan terpisah karena lingkungan pemrosesannya berbeda.
+Tmesin = Tkeluaran diterima − Tmasukan dikirim\t(2.4)
+LLM dijalankan tiga kali pada setiap unit. WER ketiga keluaran dirata-rata sebelum dibandingkan dengan metode lain, sehingga pengulangan tidak menambah jumlah unit audio.
+WERi,LLM = (WERi,1 + WERi,2 + WERi,3) / 3\t(2.5)
+WERi,1 hingga WERi,3 adalah skor tiga keluaran LLM pada unit i. Penilaian memakai acuan dan normalisasi yang sama pada setiap pengulangan.
+Selain rata-rata, dihitung jumlah unit dengan WER LLM lebih rendah, sama, atau lebih tinggi daripada setiap metode pembanding. Proporsi membaik dihitung sebagai berikut.
+Pmembaik = (Nmembaik / n) × 100%\t(2.6)
+Nmembaik adalah jumlah unit dengan WER LLM lebih rendah daripada pembanding yang disebutkan. Hasil yang sama dan memburuk tetap dilaporkan agar rata-rata tidak menutupi variasi antarunit.
+Kesalahan negasi dan angka perlu diperiksa karena WER tidak mewakili seluruh risiko perubahan makna [5]. Pemeriksaan tersebut menjadi batas interpretasi. Klaim utama penelitian tetap berupa perbandingan WER.
+Perhitungan WER menggunakan transkrip acuan dan hasil tiap metode setelah normalisasi yang sama.
+LLM dibandingkan secara berpasangan dengan regex, exact matching, CSC sederhana, dan fuzzy matching. Hasil dilaporkan sebagai rata-rata, selisih WER, dan jumlah unit membaik, sama, atau memburuk. Temuan bersifat deskriptif dan eksploratif. Peringkat rata-rata tidak dinyatakan sebagai keunggulan statistik tanpa pengujian yang sesuai.
+2.2.7 Basis Pengetahuan RAG dan BM25
+RAG mengambil dokumen rujukan sebelum LLM menyusun jawaban [6]. Prototipe memuat pencarian berbasis istilah pada panduan lokal sebagai fitur pendukung. Fitur ini tidak menjadi bagian eksperimen koreksi transkrip.
+2.3 PENELITIAN TERKAIT
+Penelitian terkait mencakup dokumentasi berbantuan AI [23], [16], identifikasi peran [27], ketahanan STT [21], [24], [18], dan koreksi transkrip [19], [15], [25]. Studi Khatim et al. [14] memberi konteks penggunaan LLM pada percakapan kesehatan berbahasa Indonesia. Perbedaan tugas dan data menjadi dasar pengujian khusus percakapan perawat-pasien.
+Tabel 2.1 merangkum hubungan pustaka dengan rancangan penelitian ini.
+Tabel 2.1 Posisi penelitian terhadap pustaka terkait
