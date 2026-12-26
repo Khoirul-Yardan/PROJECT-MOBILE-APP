@@ -16,7 +16,7 @@
   audio.preload = 'none';
   audio.volume = .85;
   const stops = {
-    top: { short: 'Halo! Tekan Dengarkan untuk mengenal NAWALA.', next: 'Fitur berikutnya' },
+    top: { title: 'Pemandu NAWALA', short: 'Halo! Yuk, lihat cara mengubah percakapan menjadi catatan perawat.', next: 'Fitur berikutnya' },
     'fitur-rekam': { title: 'Contoh percakapan', short: 'Perawat bertanya, “Apa keluhannya?” Pasien menjawab, “Saya mual sejak tadi pagi.”', next: 'Asisten AI' },
     'fitur-ai': { title: 'Contoh ringkasan', short: '“Mual sejak pagi.” Periksa apakah keluhan dan waktunya sesuai dengan jawaban pasien.', next: 'Komunikasi pasien' },
     'fitur-komunikasi': { title: 'Contoh pilihan pasien', short: 'Pasien bisa menekan “Minum” untuk memberi tahu perawat bahwa ia ingin minum.', next: 'Cara kerjanya' },
@@ -127,6 +127,41 @@
     restBeak();
   });
 
+  // Jeda antar kalimat mengikuti rekaman top-303865dc0a5f.
+  const scenes = [
+    [0, 'Halo, aku pemandu NAWALA!'],
+    [2, 'Aku membantu mengubah percakapan perawat dan pasien menjadi catatan.'],
+    [6.45, 'Kamu tetap bisa membaca transkrip asli dan memperbaiki hasilnya.'],
+    [10.25, 'Gulir pelan-pelan, ya. Aku akan menjelaskan setiap bagian.'],
+  ];
+  const hero = document.querySelector('.hero');
+  let storyFrame, elapsed = 0;
+  function story() {
+    cancelAnimationFrame(storyFrame);
+    if (current?.id !== 'top' || !visible || document.hidden) return;
+    const silent = !voiceEnabled;
+    if (silent && (root.classList.contains('guide-still') || elapsed >= 13.25)) return;
+    const start = performance.now() - elapsed * 1000;
+    function tick(now) {
+      // Timestamp frame pertama bisa mendahului pemanggilan story().
+      const time = silent ? Math.max(0, now - start) / 1000 : audio.currentTime;
+      elapsed = time;
+      let index = 0;
+      while (scenes[index + 1]?.[0] <= time) index++;
+      if (hero.dataset.scene !== String(index)) {
+        hero.dataset.scene = index;
+        caption.textContent = scenes[index][1];
+      }
+      hero.style.setProperty('--progress', Math.min(1, time / 13.25));
+      if (silent) {
+        const sample = envelopes[current.audio]?.[Math.floor(time * 40)];
+        articulate(parseInt(sample || '0', 16) / 15);
+      }
+      if (time < 13.25 && (silent || !audio.ended)) storyFrame = requestAnimationFrame(tick);
+      else if (silent) restBeak();
+    }
+    tick(performance.now());
+  }
   function setStatus(text) {
     if (status.textContent !== text) status.textContent = text;
     status.classList.toggle('notice', /tidak tersedia|belum tersedia|gagal|izinkan|koneksi/i.test(text));
@@ -139,6 +174,11 @@
   }
   function stop() {
     generation++;
+    cancelAnimationFrame(storyFrame);
+    delete hero.dataset.scene;
+    hero.style.removeProperty('--progress');
+    elapsed = 0;
+    if (current?.id === 'top') caption.textContent = stops.top.short;
     restBeak();
     audio.pause();
     audio.removeAttribute('src');
@@ -154,8 +194,12 @@
     motion.title = enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot';
     motion.disabled = reduced.matches;
     motion.textContent = enabled ? 'Ⅱ' : '▷';
-    if (!enabled) restBeak();
+    if (!enabled) {
+      restBeak();
+      if (!voiceEnabled) cancelAnimationFrame(storyFrame);
+    }
     else if (!audio.paused) animateSpeech();
+    else story();
   }
   setMotion(!reduced.matches);
   reduced.addEventListener('change', () => setMotion(!reduced.matches));
@@ -218,6 +262,7 @@
     replay.disabled = !section.audio;
     setStatus(voiceEnabled ? 'Menyiapkan suara…' : 'Panduan suara tersedia');
     place();
+    if (!voiceEnabled) story();
   }
   async function speak() {
     if (!visible || !voiceEnabled || !current?.audio || document.hidden) return;
@@ -234,6 +279,7 @@
       root.dataset.speaking = 'true';
       playedSection = current.id;
       caption.textContent = stops[current.id].short;
+      story();
       setStatus('Sedang menjelaskan · suara AI');
     } catch (error) {
       if (request !== generation || !visible) return;
@@ -335,6 +381,7 @@
     });
   });
   audio.addEventListener('ended', () => {
+    cancelAnimationFrame(storyFrame);
     mode = 'idle'; root.dataset.speaking = 'false';
     caption.textContent = stops[current.id].short;
     setStatus('Penjelasan selesai.');
@@ -342,7 +389,7 @@
   });
   audio.addEventListener('error', () => {
     if (!visible || !audio.getAttribute('src')) return;
-    voiceEnabled = false; mode = 'idle'; root.dataset.speaking = 'false'; voiceUI();
+    stop(); voiceEnabled = false; mode = 'idle'; root.dataset.speaking = 'false'; voiceUI();
     setStatus('Audio tidak tersedia. Teks tetap bisa dibaca.');
   });
   document.addEventListener('visibilitychange', () => {
