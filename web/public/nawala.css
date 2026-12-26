@@ -148,7 +148,6 @@
 :root[data-theme="medis"] .greeting-line { color:#8ce6ff; }
 :root[data-theme] .nw-welcome { background:linear-gradient(145deg,var(--surface),var(--accent-tint)); }
 :root[data-theme] .nw-welcome :is(h2 span,.nw-welcome-kicker) { color:var(--accent-ink); }
-:root[data-workspace="medis"] .nawala-companion { background-image:url('assets/perawat.webp'); }
 .theme-panel .theme-gallery,.appearance { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .appearance { margin:16px 0; }
 .appearance [aria-pressed="true"] { color:var(--accent-ink); border-color:var(--accent-ink); background:var(--accent-tint); }

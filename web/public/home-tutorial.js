@@ -1,4 +1,5 @@
-import { h, icon } from './ui.js';
+import { mascot } from './mascot.js';
+import { h } from './ui.js';
 import { sb } from './db.js';
 import { navigate } from './router.js';
 import { menuVisible } from './workspace-mode.js';
@@ -34,26 +35,26 @@ async function markHomeTutorialDone(user) {
 function buildSteps(user) {
   const nav = path => `.web-nav [data-path="${path}"]`;
   return [
-    {path:'/home', target:'.home-greeting', anim:'menyapa', mark:'home',
+    {path:'/home', target:'.home-greeting', anim:'menyapa',
       title:'Selamat datang, perawat!',
       body:'Di Beranda, pilih kegiatan atau lihat catatan pasien terbaru. Ikuti panduan singkat ini untuk mengenal setiap menu.'},
-    {path:'/bots', target:nav('/bots'), anim:'menunjuk', mark:'bot',
+    {path:'/bots', target:nav('/bots'), anim:'menunjuk',
       title:'Pilih alat di menu Bot',
       body:Native.attached ? 'Rekam percakapan dengan izin pasien di Bot Dokumentasi Anamnesis. Jika pasien sulit bicara, buka Papan Komunikasi.' :
         'Buka Papan Komunikasi dan berikan perangkat kepada pasien untuk memilih gambar. Perekaman tersedia di aplikasi Android.'},
-    {path:'/bpjs', target:nav('/bpjs'), anim:'berpikir', mark:'document',
+    {path:'/bpjs', target:nav('/bpjs'), anim:'berpikir',
       title:'Periksa catatan pasien',
       body:'Cari nama atau kode pasien di Catatan. Cocokkan draf dengan transkrip asli dan perbaiki sebelum dibagikan.'},
-    {path:'/chat', target:nav('/chat'), anim:'obrolan', mark:'chat',
+    {path:'/chat', target:nav('/chat'), anim:'obrolan',
       title:'Mulai percakapan di Chat',
       body:'Pilih asisten dan tulis pertanyaan umum. Hindari mengirim data pribadi pasien. Gunakan ikon jam untuk membuka riwayat.'},
-    {path:'/settings', target:nav('/settings'), anim:'pilih', mark:'layers',
+    {path:'/settings', target:nav('/settings'), anim:'pilih',
       title:'Sesuaikan tampilan',
       body:'Di Lainnya, pilih tema terang atau gelap, atur profil, atau putar ulang panduan ini.'},
-    {path:'/vpn', target:'#app .topbar', anim:'aman', mark:'shield',
+    {path:'/vpn', target:'#app .topbar', anim:'aman',
       title:'Koneksi VPN dan SSH',
       body:'Jika tempat kerja Anda memerlukan VPN, buka Lainnya, lalu VPN & SSH di Android. Panduan ini tidak memulai koneksi.'},
-    {path:'/home', target:'#home-tutorial-btn', anim:'berhasil', mark:'help',
+    {path:'/home', target:'#home-tutorial-btn', anim:'berhasil',
       title:'Butuh bantuan lagi?',
       body:'Pilih tanda tanya di kanan atas Beranda untuk mengulang panduan.', doneLabel:'Selesai'},
   ].filter(step => step.path === '/home' || step.path === '/settings' || menuVisible(user,step.path));
@@ -81,28 +82,28 @@ export function startHomeTutorial({ user = null } = {}) {
   let stepIndex = 0;
   let closed = false;
   let motionPaused = reducedMotion.matches;
+  let poseComplete = false;
   let rafId = 0;
   let scrollTimer = 0;
 
   const layer = h(`
-    <div id="nw-home-tutorial" class="nw-tut-layer" role="dialog" aria-modal="true" aria-labelledby="nw-tut-title">
+    <div id="nw-home-tutorial" class="nw-tut-layer" role="dialog" aria-modal="true" aria-labelledby="nw-tut-title" aria-describedby="nw-tut-body">
       <div class="nw-tut-backdrop" aria-hidden="true"></div>
       <div class="nw-tut-spotlight" id="nw-tut-spot" hidden></div>
       <section class="nw-tut-card" id="nw-tut-card">
         <div class="nw-tut-stage">
           <button type="button" class="nw-tut-motion" id="nw-tut-motion" aria-pressed="true" aria-label="Jeda animasi maskot" title="Jeda animasi maskot">⏸</button>
           <div class="nw-tut-avatar-wrap">
-            <div class="nw-guide-sprite" id="nw-tut-sprite" data-anim="menyapa" aria-hidden="true"></div>
+            <div class="nw-guide-sprite" id="nw-tut-sprite" data-anim="menyapa" aria-hidden="true">${mascot()}</div>
             <span class="nw-guide-shadow" aria-hidden="true"></span>
           </div>
-          <span class="nw-tut-mood" id="nw-tut-mood">Menyapa</span>
         </div>
         <div class="nw-tut-content">
           <div class="nw-tut-head">
             <span class="nw-tut-step" id="nw-tut-step">LANGKAH 1 DARI ${steps.length}</span>
             <button type="button" class="nw-tut-skip" id="nw-tut-skip">Lewati</button>
           </div>
-          <h3 class="nw-tut-title" id="nw-tut-title"></h3>
+          <h3 class="nw-tut-title" id="nw-tut-title" aria-live="polite"></h3>
           <p class="nw-tut-body" id="nw-tut-body"></p>
           <p class="nw-tut-note" id="nw-tut-note" hidden></p>
           <div class="nw-tut-dots" id="nw-tut-dots" aria-hidden="true"></div>
@@ -121,7 +122,6 @@ export function startHomeTutorial({ user = null } = {}) {
   const spotEl = layer.querySelector('#nw-tut-spot');
   const cardEl = layer.querySelector('#nw-tut-card');
   const spriteEl = layer.querySelector('#nw-tut-sprite');
-  const moodEl = layer.querySelector('#nw-tut-mood');
   const motionBtn = layer.querySelector('#nw-tut-motion');
   const stepEl = layer.querySelector('#nw-tut-step');
   const titleEl = layer.querySelector('#nw-tut-title');
@@ -137,6 +137,13 @@ export function startHomeTutorial({ user = null } = {}) {
     const paused = motionPaused || reducedMotion.matches;
     layer.classList.toggle('is-motion-paused', paused);
     motionBtn.disabled = reducedMotion.matches;
+    if (poseComplete && !paused) {
+      motionBtn.textContent = '↻';
+      motionBtn.title = 'Ulangi gerakan maskot';
+      motionBtn.setAttribute('aria-label',motionBtn.title);
+      motionBtn.setAttribute('aria-pressed','false');
+      return;
+    }
     motionBtn.setAttribute('aria-pressed', String(!paused));
     motionBtn.textContent = paused ? '▶' : '⏸';
     motionBtn.setAttribute('aria-label', paused ? 'Putar animasi maskot' : 'Jeda animasi maskot');
@@ -144,11 +151,12 @@ export function startHomeTutorial({ user = null } = {}) {
   }
 
   function showPose(step) {
-    spriteEl.dataset.anim = step.anim;
-    moodEl.innerHTML = icon(step.mark);
-    moodEl.setAttribute('aria-hidden','true');
-    if (!motionPaused && !reducedMotion.matches) {
-      moodEl.animate([{transform:'translateY(5px) scale(.7)',opacity:0},{transform:'none',opacity:1}], {duration:340,easing:'ease-out'});
+    if (spriteEl.dataset.anim !== step.anim) {
+      poseComplete = false;
+      syncMotionUI();
+      spriteEl.dataset.anim = step.anim;
+      // Mulai gerak untuk materi baru tanpa mengukur ulang tata letak.
+      spriteEl.querySelector('.nw-bird').getAnimations({subtree:true}).forEach(a => { a.currentTime = 0; });
     }
   }
 
@@ -328,9 +336,21 @@ export function startHomeTutorial({ user = null } = {}) {
     renderStep();
   }
 
+  spriteEl.addEventListener('animationend', e => {
+    if (e.target.classList.contains('nw-wing')) {
+      poseComplete = true;
+      syncMotionUI();
+    }
+  });
   motionBtn.onclick = () => {
     if (reducedMotion.matches) return;
-    motionPaused = !motionPaused;
+    if (poseComplete && !motionPaused) {
+      poseComplete = false;
+      spriteEl.querySelector('.nw-bird').getAnimations({subtree:true}).forEach(a => {
+        a.currentTime = 0;
+        a.play();
+      });
+    } else motionPaused = !motionPaused;
     syncMotionUI();
   };
   skipBtn.onclick = () => finish(true);

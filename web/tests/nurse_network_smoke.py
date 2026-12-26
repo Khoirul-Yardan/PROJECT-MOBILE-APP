@@ -44,7 +44,7 @@ def measure(browser, directory, path, selector):
     try:
         page.goto(origin + path, wait_until='commit')
         page.locator(selector).first.wait_for()
-        asset = 'perawat.webp' if path == '/' else 'maskot-sapa.webp'
+        asset = 'perawat.webp'
         page.wait_for_function('file=>performance.getEntriesByType("resource").some(e=>e.name.split("?")[0].endsWith(file))', arg=asset)
         ready = page.evaluate('Math.round(performance.now())')
         if path == '/':
@@ -52,15 +52,17 @@ def measure(browser, directory, path, selector):
             page.wait_for_function('document.querySelector("#guide").dataset.speaking==="true"')
             selector = '#guide .bird-wing'
         else:
-            assert 'motif.webp' in page.evaluate('getComputedStyle(document.body).backgroundImage')
+            selector += ' .nw-wing'
         fps = page.evaluate('''async selector => {
           const node = document.querySelector(selector);
-          if (!['explain','pose-even'].includes(getComputedStyle(node).animationName)) throw Error('Missing animation');
+          if (!['wave','nw-wave'].includes(getComputedStyle(node).animationName)) throw Error('Missing animation');
+          // Ukur dua detik pertama gerakan, terpisah dari durasi transfer aset.
+          node.getAnimations()[0].currentTime = 0;
           const start = performance.now();
           const transforms = new Set();
           while (performance.now()-start < 2000) {
             await new Promise(requestAnimationFrame);
-            transforms.add(selector.includes('bird-wing') ? getComputedStyle(node).transform : getComputedStyle(node,'::after').opacity);
+            transforms.add(getComputedStyle(node).transform);
           }
           return Math.round(transforms.size * 1000 / (performance.now()-start));
         }''', selector)

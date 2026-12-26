@@ -1,3 +1,4 @@
+import { mascot } from '../mascot.js';
 import { h, logoSvg } from '../ui.js';
 import { isGmail, recoveryClient, signInWithEmail, signUpWithEmail } from '../db.js';
 import { navigate } from '../router.js';
@@ -6,7 +7,7 @@ export default function login(root) {
   const el = h(`<main class="nurse-auth">
     <section class="card nurse-intro" aria-labelledby="welcome-title">
       <div class="row">${logoSvg(46)}<strong>NAWALA</strong></div>
-      <span class="nurse-greeting" aria-hidden="true"></span>
+      <span class="nurse-greeting" aria-hidden="true">${mascot()}</span>
       <h1 id="welcome-title" tabindex="-1">Selamat datang di NAWALA</h1>
       <p>NAWALA membantu perawat mencatat percakapan dengan pasien.</p>
       <ol>
@@ -19,7 +20,7 @@ export default function login(root) {
     </section>
     <form class="card" id="auth-form" novalidate hidden>
       <div class="row">${logoSvg(46)}<strong>NAWALA</strong></div>
-      <span class="nurse-mascot" aria-hidden="true"></span>
+      <span class="nurse-mascot" aria-hidden="true">${mascot()}</span>
       <h1 id="title" tabindex="-1"></h1><p class="muted" id="intro"></p>
       <div class="field"><label for="email">Alamat Gmail</label>
         <input id="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required></div>

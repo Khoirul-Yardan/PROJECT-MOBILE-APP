@@ -74,8 +74,22 @@ def main():
             page.locator('.settings-page').wait_for()
             page.goto(origin + '/#/home')
             page.locator('#nw-home-tutorial').wait_for()
-            assert 'sapa' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
-            assert 'maskot-sapa.webp' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).backgroundImage')
+            sprite = page.locator('#nw-tut-sprite')
+            assert sprite.locator('.nw-wing').evaluate('e => getComputedStyle(e).animationName') == 'nw-wave'
+            assert sprite.locator('.nw-body').get_attribute('href') == 'assets/perawat.webp'
+            # Bandingkan pose pada waktu tetap agar laju bingkai komputer tidak memengaruhi uji.
+            assert sprite.evaluate('''el => {
+              const bird = el.querySelector('.nw-bird');
+              const frames = [0,570,880].map(time => {
+                for (const a of bird.getAnimations({subtree:true})) a.currentTime = time;
+                return ['.nw-body','.nw-head','.nw-wing','.nw-jaw','.nw-lids'].map(selector => {
+                  const style = getComputedStyle(el.querySelector(selector));
+                  return selector === '.nw-lids' ? style.opacity : style.transform;
+                });
+              });
+              return frames.every(f=>f[0]==='none') &&
+                [1,2,3,4].every(i => frames.some(f=>f[i] !== frames[0][i]));
+            }''')
             page.screenshot(path=str(out / 'tut-mobile-step1-menyapa.png'))
 
             # Step through all 7 steps and check each animation row
@@ -100,9 +114,13 @@ def main():
             # Test motion pause button
             page.locator('#nw-tut-motion').click()
             assert page.locator('#nw-home-tutorial.is-motion-paused').count() == 1
-            assert page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName') == 'none'
+            assert sprite.evaluate('e=>e.getAnimations({subtree:true}).every(a=>a.playState === "paused" || a.playState === "finished")')
             page.locator('#nw-tut-motion').click()
-            assert 'selesai' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
+            assert sprite.locator('.nw-wing').evaluate('e => getComputedStyle(e).animationPlayState') == 'running'
+
+            sprite.evaluate('e=>e.getAnimations({subtree:true}).forEach(a=>a.finish())')
+            page.get_by_role('button', name='Ulangi gerakan maskot').click()
+            assert sprite.locator('.nw-wing').evaluate('e=>e.getAnimations()[0].playState === "running"')
 
             # Finish tutorial -> reloading /home must NOT re-open tutorial
             page.locator('#nw-tut-next').click()
@@ -155,7 +173,7 @@ def main():
             # Reduced motion media emulation
             page.emulate_media(reduced_motion='reduce')
             page.wait_for_timeout(50)
-            assert page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName') == 'none'
+            assert sprite.evaluate('e => e.getAnimations({subtree:true}).length === 0')
             assert page.locator('#nw-tut-motion').is_disabled()
 
             # A rejected native connection must restore the button and allow retry.

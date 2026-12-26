@@ -180,6 +180,12 @@ def main():
                     assert page.locator('.nawala-companion,.nurse-greeting,.nurse-mascot').evaluate_all(
                         'els => els.every(e => Math.abs(e.offsetWidth - e.offsetHeight) <= 1)'
                     ), (width, path, 'mascot ratio')
+                    if path in ['/home','/chat']:
+                        targets = '.web-nav button, #home-tutorial-btn, button.avatar, #rag-manage'
+                        assert page.locator(targets).evaluate_all('''els => els.every(e => {
+                          const box = e.getBoundingClientRect();
+                          return box.width >= 44 && box.height >= 44;
+                        })'''), (width, path, 'tap target')
                     if path == '/bots' and width < 600:
                         for title in page.locator('.agent-card h3').all():
                             assert title.bounding_box()['width'] >= 120, (width, 'bot title squeezed')
@@ -198,10 +204,10 @@ def main():
             page.locator('#home-tutorial-btn').click()
             sprite = page.locator('#nw-tut-sprite')
             assert sprite.evaluate('e => Math.abs(e.offsetWidth - e.offsetHeight) <= 1')
-            assert 'maskot-sapa.webp' in sprite.evaluate('(e)=>getComputedStyle(e).backgroundImage')
-            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'sapa'
+            assert sprite.locator('.nw-body').get_attribute('href') == 'assets/perawat.webp'
+            assert sprite.locator('.nw-wing').evaluate('(e)=>getComputedStyle(e).animationName') == 'nw-wave'
             page.locator('#nw-tut-motion').click()
-            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'none'
+            assert sprite.locator('.nw-wing').evaluate('(e)=>getComputedStyle(e).animationPlayState') == 'paused'
             page.locator('#nw-tut-skip').click()
             page.get_by_role('button', name='Bot', exact=True).click()
             page.locator('.bots-page').wait_for()

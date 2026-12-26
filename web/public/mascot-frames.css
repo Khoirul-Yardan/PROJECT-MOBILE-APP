@@ -47,47 +47,70 @@ body::before {
   body { --tile:300px auto; }
 }
 
-/* Satu pose per kegiatan. Gerak memakai transform agar gambar tidak berganti tiap bingkai. */
-:root[data-theme] :is(.nawala-companion,.nurse-greeting,.nurse-mascot,.nw-guide-sprite) {
-  --poses:url('assets/maskot-sapa.webp');
-  position:relative;
-  /* Satu pose = 160 × 160. Gunakan lebar kolom sebagai acuan tunggal. */
-  height:auto;
-  flex-shrink:0;
-  align-self:center;
-  aspect-ratio:1;
-  background:var(--poses) 0 0/600% 100% no-repeat;
-}
-:root[data-theme] :is(.nurse-mascot,.nw-guide-sprite[data-anim="berpikir"]) {
-  --poses:url('assets/maskot-baca.webp');
-}
+:root[data-theme] :is(.nawala-companion,.nurse-greeting,.nurse-mascot,.nw-guide-sprite),
 :root[data-theme] :is(.page-intro,.home-greeting,.chat-welcome,.illustrated-empty) .nawala-companion {
-  height:auto;
-  max-width:100%;
+  position:relative; height:auto; aspect-ratio:1; max-width:100%; flex-shrink:0;
+  align-self:center; background:none; filter:none;
 }
+.nw-bird { display:block; width:100%; height:auto; overflow:visible }
+.nw-body { clip-path:polygon(0 21%,24% 21%,29% 28%,39% 29%,44% 27%,57% 27%,62% 29%,63% 36%,65% 38%,65% 47%,63% 54%,65% 58%,100% 58%,100% 100%,0 100%) }
+.nw-face { clip-path:polygon(18% 0,68% 0,68% 29%,58% 31%,51% 32%,43% 31%,32% 29%,27% 24%,18% 18%) }
+.nw-feathers { clip-path:polygon(62% 32%,66% 30%,100% 12%,100% 57%,68% 57%,62% 54%,62% 51%,64% 43%,64% 38%) }
+.nw-head { transform-origin:49% 30% }
+.nw-wing { transform-origin:63% 45% }
+.nw-jaw { transform-origin:53% 19.5%; transform:scaleY(.55) }
+.nw-lids { opacity:0 }
+.nw-tools > * { display:none }
+[data-anim=menunjuk] .nw-board,
+[data-anim=berpikir] .nw-record,
+[data-anim=obrolan] .nw-speech,
+[data-anim=pilih] .nw-settings,
+[data-anim=aman] .nw-shield,
+[data-anim=berhasil] .nw-done,
+[data-anim]:not([data-anim=menyapa]) .nw-grip,
+.chat-welcome .nw-speech,.chat-welcome .nw-grip,
+.bots-page .nw-board,.bots-page .nw-grip,
+.bpjs-review-page .nw-record,.bpjs-review-page .nw-grip,
+.settings-page .nw-settings,.settings-page .nw-grip { display:inline }
 
-:root[data-theme] :is(.nawala-companion,.nurse-greeting,.nurse-mascot,.nw-guide-sprite) {
-  background-position:60% 0; transform-origin:50% 92%;
-}
-:root[data-theme] .nw-guide-sprite[data-anim=menunjuk] { background-position:100% 0 }
-:root[data-theme] .nw-guide-sprite[data-anim=aman] { --poses:url('assets/maskot-baca.webp'); background-position:0 0 }
-@keyframes sapa { 35% { transform:translateY(-3px) rotate(-4deg) } 65% { transform:rotate(2deg) } }
-@keyframes tunjuk { 50% { transform:translateX(5px) rotate(6deg) } }
-@keyframes baca { 50% { transform:translateY(3px) rotate(-5deg) } }
-@keyframes bicara { 30%,68% { transform:translateY(-4px) } 50% { transform:rotate(3deg) } }
-@keyframes pilih { 30% { transform:rotate(5deg) } 70% { transform:rotate(-5deg) } }
-@keyframes aman { 50% { transform:scale(1.045) } }
-@keyframes selesai { 25% { transform:translateY(-9px) rotate(4deg) } 52% { transform:translateY(0) } 74% { transform:translateY(-4px) } }
 @media(prefers-reduced-motion:no-preference) {
-  :root[data-theme] :is(.nawala-companion,.nurse-greeting,.nurse-mascot,.nw-guide-sprite) {
-    animation:sapa 4s ease-in-out infinite;
+  .nw-wing { animation:nw-wave 3.8s ease-in-out both }
+  .nw-head { animation:nw-nod 3.8s ease-in-out both }
+  .nw-lids { animation:nw-blink 3.8s linear both }
+  .nw-jaw { animation:nw-speak 2.4s ease-in-out both }
+  .nw-tools .nw-tick { stroke-dasharray:1; animation:nw-sign 1.2s .6s ease-out both }
+  .nw-slider { animation:nw-slide 2.8s ease-in-out }
+  .nw-speech circle { animation:nw-typing .65s ease-in-out 4 both }
+  .nw-speech circle:nth-child(2) { animation-delay:.12s }
+  .nw-speech circle:nth-child(3) { animation-delay:.24s }
+  :is(.chat-welcome,.bots-page,.bpjs-review-page,.settings-page,[data-anim]:not([data-anim=menyapa])) .nw-wing {
+    animation-name:nw-present
   }
-  :root[data-theme] .nw-guide-sprite { animation-duration:2.6s }
-  :root[data-theme] .nw-guide-sprite[data-anim=menunjuk] { animation-name:tunjuk }
-  :root[data-theme] .nw-guide-sprite[data-anim=berpikir] { animation-name:baca }
-  :root[data-theme] .nw-guide-sprite[data-anim=obrolan] { animation-name:bicara }
-  :root[data-theme] .nw-guide-sprite[data-anim=pilih] { animation-name:pilih }
-  :root[data-theme] .nw-guide-sprite[data-anim=aman] { animation-name:aman }
-  :root[data-theme] .nw-guide-sprite[data-anim=berhasil] { animation-name:selesai }
-  #nw-home-tutorial.is-motion-paused .nw-guide-sprite { animation:none }
+  [data-anim=berpikir] .nw-head,[data-anim=aman] .nw-head { animation-name:nw-read }
+  body:has(.nw-tut-layer) #app .nw-bird *,
+  .nw-tut-layer.is-motion-paused .nw-bird * { animation-play-state:paused }
 }
+@keyframes nw-wave {
+  0%,100% { transform:rotate(0) }
+  15%,42% { transform:rotate(-27deg) }
+  28%,56% { transform:rotate(9deg) }
+  71% { transform:rotate(-18deg) }
+  86% { transform:rotate(4deg) }
+}
+@keyframes nw-present {
+  0% { transform:rotate(21deg) }
+  25% { transform:rotate(-3deg) }
+  42%,100% { transform:rotate(0) }
+  66% { transform:rotate(6deg) }
+}
+@keyframes nw-read { 25%,60% { transform:rotate(10deg) } 80% { transform:rotate(-3deg) } }
+@keyframes nw-nod { 20%,68% { transform:rotate(-5deg) } 39%,85% { transform:rotate(4deg) } }
+@keyframes nw-blink { 0%,21.6%,25.4%,72.6%,76.4%,100% { opacity:0 } 22%,25%,73%,76% { opacity:1 } }
+@keyframes nw-speak {
+  0%,20%,39%,63%,82%,100% { transform:scaleY(.55) }
+  10%,30%,71% { transform:scaleY(1.12) }
+  50%,91% { transform:scaleY(.94) }
+}
+@keyframes nw-sign { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes nw-typing { 50% { transform:translateY(-12px) } }
+@keyframes nw-slide { 38%,69% { transform:translateX(39px) } }

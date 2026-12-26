@@ -1,3 +1,4 @@
+import { mascot } from './mascot.js';
 // Tiny render/DOM helpers shared by every view — no framework, just enough
 // sugar to keep the view files readable.
 
@@ -26,7 +27,7 @@ export function emptyState(title, description, art = 'providers') {
 
 // CSS owns theme visibility, including switching themes without rerendering a view.
 export function nawalaCompanion(pose = 'laptop') {
-  return `<span class="nawala-companion ${pose === 'hero' ? 'nawala-companion--hero' : ''}" aria-hidden="true"></span>`;
+  return `<span class="nawala-companion ${pose === 'hero' ? 'nawala-companion--hero' : ''}" aria-hidden="true">${mascot()}</span>`;
 }
 
 export function header(title, { back = false } = {}) {
