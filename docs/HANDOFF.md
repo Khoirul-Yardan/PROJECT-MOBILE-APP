@@ -689,3 +689,7 @@ Permintaan pengguna untuk membedakan dua alur sudah diterapkan di web dan landin
 ## 2026-12-26 — Alur contoh dokumentasi pada landing page
 
 Codex menata ulang cerita sesuai arahan pengguna agar Bot Dokumentasi Anamnesis dan Papan Komunikasi menjadi fokus. Mohon catat di KEPUTUSAN.md bahwa contoh sintetis memperlihatkan anamnesis, transkrip dengan diarisasi, draf yang dikoreksi perawat, lalu pemeriksaan informasi klinis oleh dokter di luar NAWALA untuk mendukung administrasi BPJS. Papan Komunikasi ditampilkan terpisah. Bot Voice Transkrip tetap tersedia di aplikasi. Perubahan presentasi ini tidak mengubah evaluasi PA, pipeline, maupun K-003.
+
+## 2026-12-26 — Navigasi perawat dan akses saat koneksi lambat
+
+Codex menempatkan Chat di navigasi utama perawat sesuai visibilitas dari admin, memendekkan label Dokumentasi menjadi Catatan dan mendahulukan kegiatan yang tersedia di perangkat. Panduan mengikuti menu yang diizinkan. Landing page mengutamakan teks saat hemat data atau jaringan sangat lambat. Mohon catat di KEPUTUSAN.md sebagai perubahan aksesibilitas dan presentasi atas permintaan pengguna. Tidak ada perubahan izin data atau metode evaluasi PA.
