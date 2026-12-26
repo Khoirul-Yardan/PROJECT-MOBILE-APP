@@ -24,13 +24,14 @@ const NAV = [
 function renderLogin(message = '') {
   disposeShell();
   rootEl.replaceChildren(h(`<div class="login-wrap"><div class="login">
-    <div class="card"><span class="eyebrow">NAWALA</span><h1>Panel Admin</h1>
-      <p class="muted" style="margin:0 0 20px">Masuk untuk memeriksa database, akun pengguna, dan kondisi sistem.</p>
-      <form id="f"><div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required></div>
-        <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required></div>
+    <div class="card"><div class="login-brand"><img src="/logo-nw.webp" alt="" width="84" height="84">
+      <div><span class="eyebrow">NAWALA</span><h1>Panel Admin</h1></div></div>
+      <p class="muted" style="margin:0 0 20px">Kelola akun perawat, akses fitur, dan kondisi sistem NAWALA.</p>
+      <form id="f"><div class="field"><label for="u">Nama pengguna</label><input id="u" autocomplete="username" required></div>
+        <div class="field"><label for="p">Kata sandi</label><input id="p" type="password" autocomplete="current-password" required></div>
         <p class="error-text" id="err" ${message ? '' : 'hidden'}>${esc(message)}</p>
         <button class="btn btn-primary" style="width:100%;margin-top:6px">Masuk</button></form></div>
-    <p class="muted small" style="text-align:center;margin-top:16px">Akses terbatas. Semua tindakan tercatat.</p></div></div>`));
+    <p class="muted small login-note">Akses terbatas. Semua tindakan tercatat.</p></div></div>`));
   rootEl.querySelector('#u').focus();
   rootEl.querySelector('#f').onsubmit = async (e) => {
     e.preventDefault();
@@ -47,7 +48,7 @@ function renderShell() {
   disposeShell();
   const shell = h(`<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Navigasi admin">
     <button class="btn btn-sm menu-toggle" id="close-menu" style="margin-bottom:14px">${icon('menu')} Tutup menu</button>
-    <div class="brand"><img src="/nawala-emblem.png?v=2" alt="" width="34" height="34" style="object-fit:contain"><div>NAWALA<small>PANEL ADMIN</small></div></div>
+    <div class="brand"><img src="/logo-nw.webp" alt="" width="54" height="54" style="object-fit:contain"><div>NAWALA<small>PANEL ADMIN</small></div></div>
     <nav class="nav">${NAV.map((g) => `<div class="nav-group">${esc(g.group)}</div>${g.items.map(([href, label, ic]) => `<a href="${href}" data-href="${href}">${icon(ic)}<span>${esc(label)}</span></a>`).join('')}`).join('')}</nav>
     <div class="sidebar-foot"><div class="small muted" style="margin-bottom:8px">Masuk sebagai <b>${esc(me.user)}</b></div>
       <button class="btn btn-sm" id="logout">${icon('out')} Keluar</button></div>

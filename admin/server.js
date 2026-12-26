@@ -24,7 +24,7 @@ const RELAY_URL = process.env.RELAY_URL || 'http://relay:8091';
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json',
-  '.png': 'image/png', '.ico': 'image/x-icon',
+  '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon',
 };
 const SEC_HEADERS = {
   'X-Content-Type-Options': 'nosniff',

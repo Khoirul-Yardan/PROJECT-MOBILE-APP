@@ -678,3 +678,6 @@ Pengguna meminta warna yang selaras dengan logo, tulisan lebih mudah dibaca dan 
 
 ## 26 Desember 2026 — Ilustrasi bot dan pratinjau web
 Permintaan pengguna memperjelas tiga alat perawat dan memperlihatkan tampilan aplikasi. Satu gambar tiga panel dipakai berurutan untuk Bot BPJS, Papan Komunikasi, dan Anamnesis Terpandu. Galeri landing page memakai hasil `python -B web/tests/capture_landing.py` dengan data fiktif serta permintaan jaringan luar diblokir. Jalankan ulang setelah mengubah tampilan web. Tombol audio tidak menggulir otomatis di ponsel. Tidak ada perubahan pipeline PA, tabel, atau RLS. Untuk catatan KEPUTUSAN oleh Claude Code, perubahan ini melengkapi K-052.
+
+## 26 Desember 2026 — Tampilan web dan panel admin
+Sesuai izin pengguna, Codex mengambil alih sementara tampilan admin dan pemetaan MIME WebP untuk menyelaraskan logo serta motif dengan web pengguna. Lapisan putih sebelumnya memudarkan motif, terutama pada layar sempit. Tidak ada perubahan hak akses, skema atau alur klinis. Kepemilikan admin kembali ke Claude Code.
