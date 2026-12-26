@@ -675,3 +675,6 @@ Pengguna menyetujui alih sementara admin, Flutter dan dokumen keputusan ke Codex
 
 ## 26 Desember 2026 — Pemandu landing page
 Pengguna meminta warna yang selaras dengan logo, tulisan lebih mudah dibaca dan gerakan menjelaskan tanpa menggoyangkan badan. Tampilan dan narasi tetap untuk perawat. Logo landing page berasal dari PNG asli pada resolusi 432 piksel. Pemandu memakai sayap, kelopak mata dan paruh SVG. Jika narasi berubah, jalankan `node landingpage/tools/guide-mouth.mjs` dari akar proyek agar amplitudo di `guide/mouth.json` sesuai audio terbaru. Tidak ada perubahan aplikasi klinis, data atau akses Supabase.
+
+## 26 Desember 2026 — Ilustrasi bot dan pratinjau web
+Permintaan pengguna memperjelas tiga alat perawat dan memperlihatkan tampilan aplikasi. Satu gambar tiga panel dipakai berurutan untuk Bot BPJS, Papan Komunikasi, dan Anamnesis Terpandu. Galeri landing page memakai hasil `python -B web/tests/capture_landing.py` dengan data fiktif serta permintaan jaringan luar diblokir. Jalankan ulang setelah mengubah tampilan web. Tombol audio tidak menggulir otomatis di ponsel. Tidak ada perubahan pipeline PA, tabel, atau RLS. Untuk catatan KEPUTUSAN oleh Claude Code, perubahan ini melengkapi K-052.

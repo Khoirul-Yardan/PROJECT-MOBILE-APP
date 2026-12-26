@@ -11,7 +11,7 @@
 <a class="skip" href="#konten">Lewati navigasi</a>
 <header class="header"><div class="wrap navigation">
 <a class="brand" href="#top" aria-label="NAWALA beranda"><img class="brand-emblem" src="logo-nw.webp?v=4" alt=""><span>NAWALA</span></a>
-<nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara kerja</a><a href="#unduh">Unduh</a></nav>
+<nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="#cara-kerja">Cara kerja</a><a href="#unduh">Unduh</a></nav>
 <a class="button primary" href="/buka" target="_blank" rel="noopener">Buka aplikasi <span aria-hidden="true">↗</span></a>
 </div></header>
 <main id="konten">
@@ -32,7 +32,8 @@
 </div>
 </div></section>
 <section class="section wrap" id="fitur">
-  <div class="section-heading"><div class="eyebrow">Fitur utama</div><h2>Apa yang bisa dibantu NAWALA?</h2></div>
+  <div class="section-heading"><div class="eyebrow">Fitur utama</div><h2>Apa yang bisa dibantu NAWALA?</h2>
+  <a class="text-link" href="#tampilan">Lihat tampilan aplikasi ↓</a></div>
   <div class="feature-tour">
     <article class="feature-point" id="fitur-rekam">
       <div class="feature-copy">
@@ -65,6 +66,40 @@
       <div class="guide-dock" data-guide-dock="fitur-komunikasi"></div>
     </article>
   </div>
+</section>
+<section class="wrap screen-gallery" id="tampilan" aria-labelledby="gallery-title">
+  <div class="section-heading">
+    <div class="eyebrow">Tampilan aplikasi</div>
+    <h2 id="gallery-title">Lihat NAWALA di layar ponsel</h2>
+    <p>Ketuk gambar untuk memperbesar. Semua nama dan data di sini adalah contoh fiktif.</p>
+  </div>
+  <div class="screen-grid">
+    <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Beranda">
+      <img width="585" height="1416" data-src="screens/home.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <strong>Beranda</strong><span>Mulai sesi atau buka catatan terbaru.</span>
+    </button>
+    <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Bot Perawat">
+      <img width="585" height="1416" data-src="screens/bots.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <strong>Bot Perawat</strong><span>Pilih Bot BPJS, Papan Komunikasi, atau Anamnesis Terpandu.</span>
+    </button>
+    <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Papan Komunikasi">
+      <img width="585" height="1416" data-src="screens/papan-komunikasi.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <strong>Papan Komunikasi</strong><span>Pasien bisa memilih keluhan atau kebutuhan dengan satu sentuhan.</span>
+    </button>
+    <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Dokumentasi">
+      <img width="585" height="1416" data-src="screens/bpjs.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
+      <strong>Dokumentasi</strong><span>Cari dan tinjau catatan sebelum dibagikan.</span>
+    </button>
+  </div>
+  <dialog id="screen-viewer" aria-labelledby="screen-name">
+    <form method="dialog"><strong id="screen-name"></strong><button autofocus>Tutup ×</button></form>
+    <div class="screen-full" tabindex="0"><img width="585" height="1416" alt=""></div>
+    <div class="screen-nav">
+      <button type="button" data-offset="-1" aria-label="Gambar sebelumnya">←</button>
+      <span role="status"></span>
+      <button type="button" data-offset="1" aria-label="Gambar berikutnya">→</button>
+    </div>
+  </dialog>
 </section>
 <section class="workflow-section" id="cara-kerja"><div class="wrap section">
 <div class="section-heading"><div class="eyebrow">Cara kerja</div><h2>Tiga langkah membuat catatan</h2><p>Pilih langkah untuk melihat contoh percakapan fiktif.</p></div>

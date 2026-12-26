@@ -204,7 +204,10 @@
     // A section change invalidates the "already narrated here" flag; otherwise a
     // stopped playback from an earlier visit can suppress the next narration.
     playedSection = null;
-    script.open = false;
+    if (script.open && current && !desktopLayout.matches) {
+      previews.get(current.id).querySelector('details').open = true;
+    }
+    script.open = !!previews.get(section.id)?.querySelector('details').open;
     current = section;
     root.dataset.section = section.id;
     heading.textContent = section.title;
@@ -292,7 +295,7 @@
     launcher.focus({ preventScroll: true });
   }
   document.getElementById('guide-close').addEventListener('click', close);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && visible) { event.preventDefault(); close(); } });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && visible && !document.querySelector('dialog[open]')) { event.preventDefault(); close(); } });
   launcher.addEventListener('click', () => {
     visible = true;
     root.hidden = false;
@@ -317,11 +320,17 @@
       visible = true;
       root.hidden = false;
       launcher.hidden = true;
+      clearTimeout(settleTimer);
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = null;
       render(section);
       place();
       voiceEnabled = true;
       voiceUI();
-      docks.get(section.id).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
+      // Tombol suara tidak memindahkan posisi baca, terutama saat papan ketik terbuka.
+      if (desktopLayout.matches) {
+        docks.get(section.id).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
+      }
       speak();
     });
   });
@@ -358,7 +367,10 @@
   }, { passive: true });
   addEventListener('resize', () => place());
   if ('ResizeObserver' in window) new ResizeObserver(sizeDock).observe(root);
-  script.addEventListener('toggle', sizeDock);
+  script.addEventListener('toggle', () => {
+    if (current) previews.get(current.id).querySelector('details').open = script.open;
+    sizeDock();
+  });
   root.hidden = false;
   place();
   initialize();

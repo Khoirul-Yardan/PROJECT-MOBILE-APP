@@ -4,6 +4,7 @@
   --mist:#eef9f8; --sky:#edf5ff;
   font:100%/1.55 "Segoe UI",system-ui,sans-serif; color:var(--ink);
   scroll-padding-top:86px;
+  scrollbar-gutter:stable;
 }
 * { box-sizing:border-box }
 body,h1,h2,h3,p { margin:0 }
@@ -147,4 +148,40 @@ h3 { font-size:clamp(1.5rem,2.25vw,2rem) }
   .navigation { padding-block:4px }
   .navigation .button { margin-left:auto }
   .feature-copy,.step-list,.download-box > * { min-width:0 }
+}
+
+
+/* Ukuran gambar tetap saat berkas dimuat agar posisi halaman tidak berubah. */
+.screen-gallery { padding-bottom:clamp(52px,6vw,88px) }
+.screen-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,2vw,32px) }
+.screen-card { text-align:left; display:flex; flex-direction:column; align-items:start; min-width:0; gap:8px; border-radius:24px; overflow-wrap:anywhere }
+.screen-card img,.screen-full img { width:100%; height:auto; display:block; background:var(--sky) }
+.screen-card img { border:6px solid var(--ink); border-radius:26px; box-shadow:0 10px 22px #08295612; margin-bottom:12px }
+.screen-card strong { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; font-size:1.14rem; line-height:1.3 }
+.screen-card strong::after { content:"⤢"; color:var(--teal); font-size:1.3rem }
+.screen-card span { color:var(--text) }
+.screen-card:is(:hover,:focus-visible) img { border-color:var(--teal) }
+html:has(#screen-viewer[open]) { overflow:hidden }
+#screen-viewer { padding:0; color:var(--ink); border:0; border-radius:20px; width:min(94vw,450px); max-height:94vh; max-height:94dvh; overflow:hidden }
+#screen-viewer[open] { display:flex; flex-direction:column }
+#screen-viewer::backdrop { background:rgba(5,25,53,.78) }
+#screen-viewer form,.screen-nav { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:8px 14px; font-weight:700 }
+#screen-viewer button { min-width:48px; min-height:44px; padding:6px 12px; color:var(--teal); background:var(--mist); border-radius:10px; flex-shrink:0 }
+.screen-nav button { font-size:1.3rem }
+.screen-full { overflow:auto; overscroll-behavior:contain; min-height:0; background:var(--sky) }
+.screen-full:focus-visible { outline-offset:-4px }
+@media(max-width:850px) {
+  .screen-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 16px }
+  .screen-card img { border-width:4px; border-radius:17px; margin-bottom:6px }
+  .screen-card strong { font-size:1rem }
+  .screen-card span { font-size:.94rem }
+}
+@media(max-width:380px) {
+  .screen-card strong::after { display:none }
+  .screen-grid { gap:24px 12px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .screen-card img,.step { transition:border-color .18s ease }
+  #screen-viewer[open], .guide-dock.has-guide #guide .guide-bubble { animation:show-panel .2s ease-out }
+  @keyframes show-panel { from { opacity:.4 } to { opacity:1 } }
 }
