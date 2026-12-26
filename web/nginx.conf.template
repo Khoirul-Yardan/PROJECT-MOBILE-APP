@@ -14,6 +14,11 @@ server {
     # be fetched/previewed from a plain browser too during development.
     add_header Access-Control-Allow-Origin "*" always;
 
+    location ~ ^/assets/(logo-nw|perawat)\.webp$ {
+        expires 1d;
+        try_files $uri =404;
+    }
+
     location / {
         try_files $uri $uri/ /index.html;
     }

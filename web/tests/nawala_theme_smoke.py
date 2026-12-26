@@ -52,12 +52,11 @@ def main():
                         return probe.style.backgroundColor === getComputedStyle(document.body).backgroundColor
                     }"""), (theme, appearance)
             page.evaluate("() => localStorage.removeItem('nawala.theme.' + document.documentElement.dataset.workspace)")
-            for mode in ['umum', 'medis']:
+            for mode in ['medis']:
                 page.evaluate('(mode)=>localStorage.setItem("nawala.workspace_mode",mode)', mode)
                 for width in [320,360,390,768,1280]:
                     page.set_viewport_size({'width': width, 'height': 844})
                     for route,selector in [('home','.home-greeting'),('settings','.page-intro'),('chat','.chat-welcome'),('bots','.page-intro')]:
-                        if mode == 'umum' and route == 'bots': continue
                         page.goto(origin + f'/?case={mode}-{width}-{route}#/' + route)
                         page.locator(selector).wait_for()
                         mascot=page.locator(selector+' > .nawala-companion').first
@@ -82,10 +81,10 @@ def main():
                             action=page.locator('#home-actions > button.card').first
                             assert action.locator(':scope > div').bounding_box()['width'] >= action.bounding_box()['width']-90, 'primary action uses available width'
                         expected = 'medis' if mode == 'medis' else 'nawala'
-                        assert expected in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                        assert "perawat.webp" in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
                         for theme in ['nawala','medis']:
                             page.evaluate('(t)=>window.aiHubTheme.set(t)',theme)
-                            assert expected in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                            assert "perawat.webp" in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
                         page.evaluate('(t)=>window.aiHubTheme.set(t)',expected)
                         page.wait_for_load_state('networkidle')
                         if width in [390,1280]:
@@ -107,7 +106,7 @@ def main():
             page.locator('[data-choice="nawala"]').click()
             page.reload()
             assert page.locator('[data-choice="nawala"]').get_attribute('aria-pressed')=='true'
-            for destination in ['home','bots','bpjs','chat','settings']:
+            for destination in ['home','bots','bpjs','settings']:
                 page.locator(f'.web-nav [data-path="/{destination}"]').click()
                 page.wait_for_url(f'**/#/{destination}')
                 assert page.locator(f'.web-nav [data-path="/{destination}"]').get_attribute('aria-current')=='page'

@@ -1,47 +1,20 @@
-/* Render complete cells directly from the supplied sheet, preserving hands, robot and effects.
-   Source is unchanged: 2688x1512; cell viewports 212x240, excluding labels and grid borders. */
-.nw-guide-sprite {
-  background-image:url('assets/nawala-mascot-source.jpg');
-  background-size:1267.924528% 630%;
-  background-position:2.059774% 13.836478%;
-  height:auto; aspect-ratio:212 / 240; border-radius:12px;
-  filter:none; animation:nw-guide-frames 1.8s steps(1,end) infinite;
-}
-.nw-guide-sprite[data-anim="menyapa"] { background-position-y:13.836478%; }
-.nw-guide-sprite[data-anim="menunjuk"] { background-position-y:41.116352%; }
-.nw-guide-sprite[data-anim="berhasil"] { background-position-y:68.474843%; }
-.nw-guide-sprite[data-anim="berpikir"] { background-position-y:95.676101%; }
-.nw-tut-layer.is-motion-paused .nw-guide-sprite { background-position-x:2.059774%; }
-.nw-guide-shadow { display:none; }
-@keyframes nw-guide-frames {
-  0.0000% { background-position-x:2.059774%; }
-  8.3333% { background-position-x:10.783522%; }
-  16.6667% { background-position-x:19.466882%; }
-  25.0000% { background-position-x:28.190630%; }
-  33.3333% { background-position-x:36.914378%; }
-  41.6667% { background-position-x:45.597738%; }
-  50.0000% { background-position-x:54.321486%; }
-  58.3333% { background-position-x:63.045234%; }
-  66.6667% { background-position-x:71.768982%; }
-  75.0000% { background-position-x:80.492730%; }
-  83.3333% { background-position-x:89.216478%; }
-  91.6667%, 100% { background-position-x:97.940226%; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .nw-guide-sprite { animation:none !important; background-position-x:2.059774%; }
+@keyframes nurse-wave {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  45% { transform: translateY(-5px) rotate(2deg); }
+  65% { transform: translateY(-3px) rotate(1deg); }
 }
 
-:root[data-workspace="medis"] .nw-guide-sprite {
-  background-image:url('assets/medis-frames.png');
-  background-size:400% 400%; background-position:0 100%;
-  height:auto; aspect-ratio:1; animation-name:nw-medis-frames;
-}
-:root[data-workspace="medis"] .nw-guide-sprite[data-anim="menunjuk"] { background-position-y:0%; }
-:root[data-workspace="medis"] .nw-guide-sprite[data-anim="berpikir"] { background-position-y:66.6667%; }
-:root[data-workspace="medis"] .is-motion-paused .nw-guide-sprite { animation:none; }
-@keyframes nw-medis-frames {
-  0% { background-position-x:0% }
-  25% { background-position-x:33.3333% }
-  50% { background-position-x:66.6667% }
-  75%,100% { background-position-x:100% }
+.nw-guide-sprite { background: url('assets/perawat.webp') center/contain no-repeat !important; aspect-ratio:1; height:auto; }
+.nurse-auth { margin:auto; max-width:460px; padding:clamp(16px,6vh,72px) 16px; }
+.nurse-auth .card { padding:clamp(18px,5vw,32px); }
+.nurse-auth h1 { font-size:25px; margin:22px 0 8px; }
+.nurse-auth .field { clear:both; padding-top:12px; }
+.nurse-auth [hidden] { display:none !important; }
+.nurse-auth .btn, .nurse-auth #forgot { display:block; width:100%; margin-top:12px; }
+.nurse-auth #error { color:var(--ink); font-size:14px; }
+.nurse-mascot { float:right; margin:0 -8px 12px 8px; }
+@media (prefers-reduced-motion:no-preference) {
+  .nurse-mascot, .nw-guide-sprite, :root[data-theme] .nawala-companion {
+    transform-origin:50% 95%; animation:nurse-wave 3s ease-in-out infinite;
+  }
 }

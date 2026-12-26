@@ -15,8 +15,15 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1] / 'public'
 OUT = Path(tempfile.gettempdir()) / 'ai-hub-ui-preview'
 DB = """
+export const isGmail = email => email.endsWith('@gmail.com');
+export const recoveryClient = () => ({auth:{
+  resetPasswordForEmail:async email=>({error:null}),
+  verifyOtp:async ({token,type})=>({data:{session:type==='recovery' && token==='123456'}}),
+  updateUser:async ({password})=>({error:password==='fixture123'?null:{}}),
+  signOut:async ()=>({}),
+}});
 const __empty = { data: [], error: null, count: 0 };
-const fixtureUser = () => window.__workspaceUser || {id:'test', email:'andi@example.test', app_metadata:{workspace_mode:localStorage.getItem('nawala.workspace_mode') || 'medis'}};
+const fixtureUser = () => window.__workspaceUser || {id:'test', email:'andi.fixture@gmail.com', app_metadata:{workspace_mode:localStorage.getItem('nawala.workspace_mode') || 'medis'}};
 const __chain = () => { const h = {};
   for (const m of ['select','eq','order','limit','insert','delete','update','upsert','in','neq','gte','lte','range']) h[m] = () => h;
   h.maybeSingle = async () => ({ data: null, error: null });
@@ -113,7 +120,7 @@ def main():
 
             page.route('**/*', intercept)
             pages = {
-                '/login':'.login-page', '/home':'.home-page', '/bots':'.bots-page',
+                '/login':'.nurse-auth', '/home':'.home-page', '/bots':'.bots-page',
                 '/chat':'.chat-page', '/vpn':'.vpn-page',
                 '/vpn-config':'.page', '/settings':'.settings-page',
                 '/settings/profile':'.profile-page', '/settings/apikeys':'.apikeys-page',
@@ -140,7 +147,7 @@ def main():
                 assert page.evaluate('getComputedStyle(document.body).backgroundColor') == background
                 assert page.title() == 'NAWALA'
                 assert page.locator('img[src*="nawala-crest"]').count() == 0
-                assert page.locator('link[rel="icon"]').get_attribute('href').split('?')[0] == 'assets/medis-emblem.png'
+                assert page.locator('link[rel="icon"]').get_attribute('href').split('?')[0] == 'assets/logo-nw.webp'
                 if light == 'dark':
                     for width in [320, 390, 1280]:
                         page.set_viewport_size({'width':width, 'height':844})
@@ -187,8 +194,8 @@ def main():
             page.goto(f'{origin}/#/home')
             page.locator('#home-tutorial-btn').click()
             sprite = page.locator('#nw-tut-sprite')
-            assert 'medis-frames' in sprite.evaluate('(e)=>getComputedStyle(e).backgroundImage')
-            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'nw-medis-frames'
+            assert 'perawat.webp' in sprite.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'nurse-wave'
             page.locator('#nw-tut-motion').click()
             assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'none'
             page.locator('#nw-tut-skip').click()
@@ -196,14 +203,14 @@ def main():
             page.locator('.bots-page').wait_for()
             assert page.locator('.agent-card').count() == 3
             assert page.locator('.bot-art').evaluate_all('(imgs) => imgs.map(i => i.getAttribute("src"))') == [
-                f'assets/medis-{name}.png' for name in ['bpjs', 'papan', 'anamnesis']]
+                'assets/perawat.webp' for name in ['bpjs', 'papan', 'anamnesis']]
             page.wait_for_function('Array.from(document.querySelectorAll(".bot-art")).every(i => i.naturalWidth > 0)')
             # Bot FAQ/Penerjemah placeholders were replaced by Papan Komunikasi and
             # Anamnesis Terpandu: all three bots are now available.
             assert page.locator('.agent-card .pill--ok').count() == 3
             page.locator('#bpjs-review-link').click()
             page.locator('.bpjs-review-page').wait_for()
-            for target in ['/settings', '/chat', '/bots']:
+            for target in ['/settings', '/bpjs', '/bots']:
                 page.goto(f'{origin}/#/home')
                 page.locator(f'.web-nav [data-path="{target}"]').click()
                 page.wait_for_url(f'**/#{target}')
@@ -234,11 +241,33 @@ def main():
                 assert 'Perintah tersedia' in page.locator('#messages').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.goto(f'{origin}/#/login')
-            page.locator('#ob-login').click()
-            page.locator('#tab-register').click()
+            page.locator('#email').fill('test@example.org')
+            page.locator('#submit').click()
+            assert '@gmail.com' in page.locator('#error').inner_text()
+            page.locator('#email').fill('andi.fixture@gmail.com')
+            page.locator('#forgot').click()
+            page.locator('#submit').click()
+            page.locator('#otp').fill('999999')
+            page.locator('#submit').click()
+            assert 'Kode salah' in page.locator('#error').inner_text()
+            page.locator('#otp').fill('123456')
+            page.locator('#submit').click()
+            page.locator('#password').fill('fixture123')
+            page.locator('#submit').click()
+            assert 'diperbarui' in page.locator('#error').inner_text()
+            page.locator('#alternate').click()
             assert page.locator('#password').get_attribute('autocomplete') == 'new-password'
             page.locator('#submit').click()
             assert page.locator('#error').is_visible()
+            page.evaluate("window.__workspaceUser={id:'limited', email:'limited.fixture@gmail.com',app_metadata:{workspace_mode:'medis', hidden_tools:['/chat','/vpn']}}")
+            page.goto(f'{origin}/#/settings')
+            page.locator('.settings-page').wait_for()
+            assert not page.locator('#requested-mode').count()
+            assert not page.get_by_role('button',name='Chat AI',exact=False).count()
+            page.goto(f'{origin}/#/chat')
+            page.wait_for_url('**/#/settings')
+            page.goto(f'{origin}/#/terminal')
+            page.wait_for_url('**/#/settings')
             # Navigation is web-owned in both browser and Flutter WebView.
             page.add_init_script('''window.NativeBridge = {postMessage(raw) {
                 const message = JSON.parse(raw);
@@ -247,7 +276,7 @@ def main():
             }};''')
             page.goto(f'{origin}/#/login')
             page.reload()
-            page.locator('.login-page').wait_for()
+            page.locator('.nurse-auth').wait_for()
             assert not page.locator('.web-nav').is_visible()
             page.goto(f'{origin}/#/bots')
             assert page.locator('.web-nav').count() == 1

@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from tempfile import gettempdir
 from threading import Thread
 from playwright.sync_api import sync_playwright
 from ui_smoke import ROOT, DB, CREDENTIALS, QuietHandler
@@ -25,7 +26,7 @@ def assert_card_in_viewport(page, width, height, label):
 
 
 def main():
-    out = ROOT.parents[1] / '.work-tutorial-review'
+    out = Path(gettempdir()) / 'nawala-tutorial-review'
     out.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -52,40 +53,29 @@ def main():
 
             # 1. Simulate brand-new account registration -> /welcome -> /home auto-starts tutorial
             page.goto(f'{origin}/#/login')
-            page.locator('#ob-login').click()
-            page.locator('#tab-register').click()
-            page.locator('#email').fill('perawat.baru@example.test')
+            page.locator('#alternate').click()
+            page.locator('#email').fill('perawat.baru@gmail.com')
             page.locator('#password').fill('rahasia123')
             page.locator('#submit').click()
             page.wait_for_url('**/#/welcome')
             assert page.evaluate('window.__workspaceUser.user_metadata.onboarded === false')
             page.evaluate("location.hash = '/home'")
             page.wait_for_url('**/#/welcome')
-            page.locator('[data-pick="medis"]').click()
-            page.locator('[data-exp="pemula"]').click()
+            page.locator('[data-exp="baru"]').click()
             page.wait_for_url('**/#/home', timeout=10000)
 
-            page.locator('#nw-home-tutorial').wait_for()
+            page.get_by_text('Pengajuan sedang ditinjau admin.').wait_for()
             account = page.evaluate('window.__workspaceUser')
-            assert account['user_metadata']['preferred_workspace'] == 'medis'
             assert account['user_metadata']['workspace_request']['mode'] == 'medis'
             assert account['app_metadata']['workspace_mode'] == 'umum'
-            assert 'Akses Medis menunggu' in page.locator('.home-page').inner_text()
-            assert 'LANGKAH 1 DARI 6' in page.locator('#nw-tut-step').inner_text()
-            assert page.locator('#nw-tut-sprite').get_attribute('data-anim') == 'menyapa'
-            assert 'nw-guide-frames' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
-            assert 'steps(1' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationTimingFunction')
-            assert not page.locator('#nw-tut-note').is_hidden(), 'Pending medis notice should show in step 1'
-
-            # Verify spritesheet image actually loads cleanly
-            sheet_ok = page.evaluate('''() => new Promise((res) => {
-              const img = new Image();
-              img.onload = () => res(img.naturalWidth === 2688 && img.naturalHeight === 1512);
-              img.onerror = () => res(false);
-              img.src = 'assets/nawala-mascot-source.jpg';
-            })''')
-            assert sheet_ok, 'Original mascot sheet failed to load or wrong dimensions'
-
+            assert not page.locator('#nw-home-tutorial').count()
+            page.evaluate("window.__workspaceUser.app_metadata.workspace_mode='medis'")
+            page.goto(origin + '/#/settings')
+            page.locator('.settings-page').wait_for()
+            page.goto(origin + '/#/home')
+            page.locator('#nw-home-tutorial').wait_for()
+            assert 'nurse-wave' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
+            assert 'perawat.webp' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).backgroundImage')
             page.screenshot(path=str(out / 'tut-mobile-step1-menyapa.png'))
 
             # Step through all 6 steps and check each animation row
@@ -95,14 +85,14 @@ def main():
                 page.wait_for_function('(n) => document.getElementById("nw-tut-step").textContent.includes(`LANGKAH ${n} DARI`)', arg=expected_step)
                 page.wait_for_timeout(260)
                 seen_anims.append(page.locator('#nw-tut-sprite').get_attribute('data-anim'))
-                expected_path = ['/home', '/chat', '/history', '/settings', '/vpn', '/home'][expected_step - 1]
+                expected_path = ['/home', '/bots', '/bpjs', '/settings', '/vpn', '/home'][expected_step - 1]
                 assert page.evaluate('location.hash') == '#' + expected_path
-                assert_card_in_viewport(page, 390, 844, f'umum-step-{expected_step}')
+                assert_card_in_viewport(page, 390, 844, f'perawat-step-{expected_step}')
                 card_box = page.locator('#nw-tut-card').bounding_box()
                 spot_box = page.locator('#nw-tut-spot').bounding_box()
                 overlap_x = min(card_box['x'] + card_box['width'], spot_box['x'] + spot_box['width']) - max(card_box['x'], spot_box['x'])
                 overlap_y = min(card_box['y'] + card_box['height'], spot_box['y'] + spot_box['height']) - max(card_box['y'], spot_box['y'])
-                assert not (overlap_x > 2 and overlap_y > 2), (f'umum-step-{expected_step} card overlaps spotlight', card_box, spot_box)
+                assert not (overlap_x > 2 and overlap_y > 2), (f'perawat-step-{expected_step} card overlaps spotlight', card_box, spot_box)
                 if expected_step in (2, 4, 6):
                     page.screenshot(path=str(out / f'tut-mobile-step{expected_step}.png'))
             assert seen_anims == ['menyapa', 'menunjuk', 'berpikir', 'menunjuk', 'berpikir', 'berhasil'], seen_anims
@@ -112,7 +102,7 @@ def main():
             assert page.locator('#nw-home-tutorial.is-motion-paused').count() == 1
             assert page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName') == 'none'
             page.locator('#nw-tut-motion').click()
-            assert 'nw-guide-frames' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
+            assert 'nurse-wave' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
 
             # Finish tutorial -> reloading /home must NOT re-open tutorial
             page.locator('#nw-tut-next').click()
@@ -140,7 +130,7 @@ def main():
             page.locator('.home-page').wait_for()
             page.locator('#home-tutorial-btn').click()
             page.locator('#nw-home-tutorial').wait_for()
-            assert 'Ruang Medis' in page.locator('#nw-tut-title').inner_text()
+            assert 'perawat' in page.locator('#nw-tut-title').inner_text()
 
             for w, h in [(320, 568), (390, 844), (768, 1024), (1280, 844)]:
                 page.set_viewport_size({'width': w, 'height': h})
@@ -183,7 +173,7 @@ def main():
 
             assert not errors, errors
             browser.close()
-        print('PASS: new-account auto tutorial, 48-frame mascot animations, replay via button & settings, 4 viewport sizes, keyboard nav, reduced motion.')
+        print('PASS: new-account auto tutorial, smooth mascot animations, replay via button & settings, 4 viewport sizes, keyboard nav, reduced motion.')
     finally:
         server.shutdown()
         server.server_close()

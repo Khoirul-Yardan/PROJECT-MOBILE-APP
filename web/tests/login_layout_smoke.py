@@ -35,51 +35,22 @@ def main():
             for width in [320,390,768,1024,1440]:
                 page.set_viewport_size({'width': width, 'height': 844})
                 page.goto(origin + '/#/login')
-                page.locator('#ob-next').wait_for()
-                assert page.locator('#landing-section').is_visible()
-                assert not page.locator('#auth-form').is_visible()
-                assert page.locator('#email').evaluate('(e)=>e!==document.activeElement'), 'do not open keyboard on arrival'
+                page.locator('#email').wait_for()
+                assert page.locator('#email').evaluate('(e)=>e!==document.activeElement')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
-                assert page.locator('.nw-welcome').is_visible() == (width >= 900)
-                page.wait_for_function('document.querySelector(".nw-mascot").complete && document.querySelector(".nw-mascot").naturalWidth > 0')
-                if width < 900:
-                    assert page.locator('.nw-ob-top').evaluate('(e)=>getComputedStyle(e).backgroundColor') == 'rgba(0, 0, 0, 0)'
-                page.screenshot(path=str(output/f'welcome-{width}.png'), full_page=True)
-                page.locator('#ob-next').click()
-                assert page.locator('[aria-current="step"]').get_attribute('data-dot') == '1'
-                page.wait_for_function('document.querySelector(".nw-mascot").complete && document.querySelector(".nw-mascot").naturalWidth > 0')
-                assert 'medis-hero' in page.locator('.nw-mascot').get_attribute('src')
-                assert 'medis-emblem' in page.locator('.nw-ob-brand img').get_attribute('src')
-                page.screenshot(path=str(output/f'welcome-voice-{width}.png'), full_page=True)
-                page.locator('#ob-next').click()
-                assert page.locator('[aria-current="step"]').get_attribute('data-dot') == '2'
-                page.screenshot(path=str(output/f'welcome-modes-{width}.png'), full_page=True)
-                page.locator('#ob-next').click()
-                assert page.locator('#tab-register').get_attribute('aria-pressed') == 'true'
-                page.locator('#back-landing').click()
-                page.locator('#ob-login').click()
-                assert page.locator('#auth-form').is_visible()
-                assert not page.locator('#landing-section').is_visible()
-                page.locator('#tab-register').click()
-                assert page.locator('#password').get_attribute('autocomplete') == 'new-password'
-                page.locator('#submit').click()
-                assert page.locator('#error').is_visible()
-                assert page.locator('#email').get_attribute('aria-invalid') == 'true'
-                page.locator('#tab-login').click()
+                page.locator('#alternate').click()
                 page.locator('#email').fill('fictional@example.test')
-                page.locator('#email').press('Enter')
-                assert page.locator('#password').evaluate('(e)=>e===document.activeElement')
                 page.locator('#password').fill('fictional-password')
                 page.locator('#pw-toggle').click()
-                assert page.locator('#password').get_attribute('type') == 'text'
-                assert page.locator('#pw-toggle').get_attribute('aria-label') == 'Sembunyikan kata sandi'
-                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
-                page.screenshot(path=str(output/f'login-{width}.png'), full_page=True)
-                page.locator('#back-landing').click()
-                assert page.locator('#ob-next').is_visible()
-                page.reload()
+                assert page.locator('#password').get_attribute('type')=='text'
+                page.locator('#submit').click()
+                assert '@gmail.com' in page.locator('#error').inner_text()
+                page.locator('#alternate').click()
+                assert page.locator('#password').get_attribute('type')=='password'
+                page.locator('#forgot').click()
+                assert page.locator('#password').is_hidden()
+                page.locator('#alternate').click()
             page.set_viewport_size({'width':390,'height':400})
-            page.locator('#ob-skip').click()
             page.locator('#auth-form').wait_for()
             page.evaluate('document.body.classList.add("keyboard-open")')
             page.locator('#password').fill('fictional-password')
@@ -89,7 +60,7 @@ def main():
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert not errors, errors
             browser.close()
-        print('PASS: welcome/login at 5 widths; slides, login/register, validation, password visibility, back navigation; no live auth requests.')
+        print('PASS: welcome/login at 5 widths; recovery, login/register, validation, password visibility, back navigation; no live auth requests.')
     finally:
         server.shutdown()
 

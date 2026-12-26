@@ -3,19 +3,6 @@
 import { sb } from './db.js';
 
 const KEY = 'nawala.workspace_mode';
-export const MODES = [
-  {
-    id: 'umum',
-    title: 'Penggunaan Umum',
-    description: 'Chat AI, diskusi ide, dan bantuan harian tanpa menu klinis.',
-  },
-  {
-    id: 'medis',
-    title: 'Tenaga Medis / RS',
-    description: 'Bot BPJS, Anamnesis Terpandu, Papan Komunikasi, dan Dokumentasi.',
-  },
-];
-
 export function normalizeMode(value) {
   return value === 'medis' ? 'medis' : 'umum';
 }
@@ -29,7 +16,7 @@ export function getWorkspaceMode(user) {
   const next = normalizeMode(user?.app_metadata?.workspace_mode);
   const changed = activeMode !== next;
   activeMode = next;
-  window.aiHubTheme.workspace(next);
+  window.aiHubTheme.workspace('medis');
   try { localStorage.setItem(KEY, next); } catch { /* hanya cache tampilan */ }
   if (changed) window.dispatchEvent(new CustomEvent('nawala:mode-changed', { detail: { mode: next } }));
   return next;
@@ -49,7 +36,7 @@ export function workspaceRequest(user) {
 }
 
 export async function requestWorkspaceMode(mode, reason = '', experience = null) {
-  if (!['umum', 'medis'].includes(mode)) throw new Error('Mode tidak valid.');
+  if (mode !== 'medis') throw new Error('Mode tidak valid.');
   const { data, error } = await sb.auth.getUser();
   if (error) throw error;
   if (!data.user) throw new Error('Silakan masuk kembali.');
@@ -57,10 +44,10 @@ export async function requestWorkspaceMode(mode, reason = '', experience = null)
   const current = getWorkspaceMode(data.user);
   const pending = workspaceRequest(data.user);
   let request = null;
-  if (pending?.status === 'pending' && (!onboarding || pending.mode !== mode)) {
+  if (pending?.status === 'pending' && pending.mode === mode && !onboarding) {
     throw new Error('Permintaan sebelumnya masih menunggu admin.');
   }
-  if (current !== mode && pending?.status !== 'pending') {
+  if (current !== mode && (pending?.status !== 'pending' || pending.mode !== mode)) {
     request = { id: crypto.randomUUID(), mode, reason: String(reason).trim().slice(0, 300), requested_at: new Date().toISOString() };
   }
   if (!request && !onboarding) return null;
@@ -76,3 +63,10 @@ export async function requestWorkspaceMode(mode, reason = '', experience = null)
   return request;
 }
 
+
+// Pengaturan tampilan dari admin. Otorisasi data tetap melalui RLS.
+export function menuVisible(user, path) {
+  const hidden = user?.app_metadata?.hidden_tools;
+  const parent = {'/vpn-config':'/vpn','/terminal':'/vpn','/settings/add-api-key':'/settings/apikeys'};
+  return !Array.isArray(hidden) || !hidden.includes(parent[path] || path);
+}

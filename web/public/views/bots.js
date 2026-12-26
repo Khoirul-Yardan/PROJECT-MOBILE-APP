@@ -81,7 +81,7 @@ export default async function render(root) {
   [...ITEMS, ...remoteItems()].forEach((item) => {
     const card = h(`
       <button type="button" class="card tappable agent-card">
-        ${item.image ? `<img class="bot-art" src="assets/medis-${item.image}.png" alt="">` : illustration(item.art)}
+        ${item.image ? `<img class="bot-art" src="assets/perawat.webp" alt="">` : illustration(item.art)}
         <div class="agent-heading">
           <span class="pill ${item.available ? 'pill--ok' : 'pill--warn'}">${item.available ? 'Aktif' : 'Segera'}</span>
         </div>

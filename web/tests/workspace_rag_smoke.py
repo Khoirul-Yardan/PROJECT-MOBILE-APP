@@ -41,25 +41,23 @@ def main():
             page.route('**/*', intercept)
             page.goto(origin + '/#/home')
             page.evaluate('''() => {
-              window.__workspaceUser={id:'test',email:'fixture@example.test',app_metadata:{workspace_mode:'umum'},user_metadata:{workspace_mode:'medis'}};
+              window.__workspaceUser={id:'test',email:'fixture.testing@gmail.com',app_metadata:{workspace_mode:'umum'},user_metadata:{workspace_mode:'medis'}};
               localStorage.setItem('nawala.workspace_mode','medis');
             }''')
             page.goto(origin + '/#/settings')
-            expect(page.locator('#requested-mode')).to_have_value('medis')
-            assert page.locator('[data-mode]').count() == 0
-            page.locator('#workspace-reason').fill('Kebutuhan kerja fiktif')
-            page.get_by_role('button', name='Ajukan perubahan').click()
-            expect(page.locator('#workspace-status')).to_contain_text('Menunggu persetujuan')
-            assert page.evaluate("window.__workspaceUser.app_metadata.workspace_mode") == 'umum'
+            expect(page.locator('.settings-page')).to_be_visible()
+            assert not page.locator('#requested-mode,[data-mode]').count()
+            assert not page.locator('.web-nav [data-path="/chat"]').count()
+            page.goto(origin + '/#/home')
+            expect(page.get_by_role('button', name='Ajukan akses perawat')).to_be_visible()
             page.goto(origin + '/#/bots')
             page.wait_for_url('**/#/settings')
-            expect(page.get_by_role('button', name='Menunggu admin', exact=True)).to_be_disabled()
             # Approved metadata from the server takes effect on next navigation.
             page.evaluate("window.__workspaceUser.app_metadata.workspace_mode='medis'")
             page.goto(origin + '/#/bots')
             expect(page.locator('.bots-page')).to_be_visible()
             # User returns via OAuth with a stale medical cache and an authoritative general account.
-            page.add_init_script("window.__workspaceUser={id:'test',email:'fixture@example.test',app_metadata:{workspace_mode:'umum'}}")
+            page.add_init_script("window.__workspaceUser={id:'test',email:'fixture.testing@gmail.com',app_metadata:{workspace_mode:'umum'}}")
             page.evaluate("localStorage.setItem('aihub.oauth.openrouter.verifier','fixture-verifier')")
             page.goto(origin + '/?code=fixture-code#/home')
             page.wait_for_url('**/#/settings/apikeys')
@@ -96,7 +94,7 @@ def main():
             # Explicit RAG off remains off; a new user never inherits another user's prefs.
             result = page.evaluate("async()=>{const r=await import('/rag.js'); await r.setEnabled(false); return r.ragForMessage('SOAP');}")
             assert result['system'] == ''
-            page.evaluate("window.__workspaceUser={id:'second-user',app_metadata:{workspace_mode:'umum'}}")
+            page.evaluate("window.__workspaceUser={id:'second-user',email:'second.fixture@gmail.com',app_metadata:{workspace_mode:'umum'}}")
             result = page.evaluate("async()=> (await import('/rag.js')).ragForMessage('meringkas catatan')")
             assert result['profile']['id'] == 'umum' and result['system']
             page.evaluate("window.__fixtureProviders=null; sessionStorage.setItem('__fixtureProviders', JSON.stringify([{id:'shared-gemini',label:'Gemini (bawaan)',type:'chat',shared:true,slotCount:2},{id:'shared-gpt',label:'ChatGPT1 (bawaan)',type:'chat',shared:true},{id:'shared-agent',label:'Mastra Agent (bawaan)',type:'agent',format:'agentic',shared:true},{id:'private-agent',label:'Mastra',type:'agent',format:'agentic'}]))")

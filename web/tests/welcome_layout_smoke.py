@@ -31,35 +31,25 @@ def main():
                     route.fulfill(body='')
             page.route('**/*', intercept)
             page.goto(f'{origin}/#/login')
-            page.locator('#ob-login').click()
-            page.locator('#tab-register').click()
-            page.locator('#email').fill('layout@example.test')
+            page.locator('#alternate').click()
+            page.locator('#email').fill('layout.fixture@gmail.com')
             page.locator('#password').fill('fictional-test-password')
             page.locator('#submit').click()
             page.wait_for_url('**/#/welcome')
             for width, height in [(320,568),(390,844),(768,1024),(1280,844)]:
                 page.set_viewport_size({'width':width,'height':height})
-                for step in (1,2):
-                    page.locator('.nw-w-card').wait_for()
-                    page.screenshot(path=str(output / f'welcome-{width}-step{step}.png'), full_page=True)
-                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
-                    for option in page.locator('.nw-w-opt').all():
-                        assert option.evaluate('e => e.scrollWidth <= e.clientWidth + 1'), width
-                    if step == 1:
-                        page.locator('[data-pick="medis"]').click()
-                    else:
-                        page.locator('#w-back').click()
-            page.locator('[data-pick="umum"]').click()
+                page.locator('[data-exp="terbiasa"]').wait_for()
+                assert not page.locator('[data-pick]').count()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.locator('[data-exp="terbiasa"]').click()
-            page.wait_for_url('**/#/home')
-            page.locator('.home-page').wait_for()
+            page.get_by_text('Pengajuan sedang ditinjau admin.').wait_for()
             profile = page.evaluate('window.__workspaceUser.user_metadata')
-            assert profile['preferred_workspace'] == 'umum' and profile['onboarded']
-            assert profile['home_tutorial_done'] and 'workspace_request' not in profile
+            assert profile['preferred_workspace'] == 'medis' and profile['onboarded']
+            assert profile['home_tutorial_done'] and profile['workspace_request']['mode']=='medis'
             assert not page.locator('#nw-home-tutorial').count()
             assert not errors, errors
             browser.close()
-        print('PASS: account setup, both steps, 4 viewport widths, back navigation, no overflow.')
+        print('PASS: account setup, nurse request, 4 viewport widths, no overflow.')
     finally:
         server.shutdown()
         server.server_close()

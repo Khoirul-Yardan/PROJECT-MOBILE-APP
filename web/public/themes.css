@@ -86,7 +86,7 @@
   :root[data-theme] .module-grid { gap:10px; }
 }
 .theme-preview[data-theme="nawala"] { background:var(--bg); }
-.theme-preview[data-theme="nawala"] .preview-heading { width:28px; height:28px; font-size:0; background:url('assets/nawala-emblem.png?v=2') center/contain no-repeat; }
+.theme-preview[data-theme="nawala"] .preview-heading { width:28px; height:28px; font-size:0; background:url('assets/logo-nw.webp') center/contain no-repeat; }
 .theme-preview[data-theme="nawala"] :is(.preview-card,.preview-nav) { width:100%; border-radius:0; border-width:1px 0; box-shadow:none; }
 .theme-preview[data-theme="nawala"] .preview-card { background:#443129; border:0; border-radius:12px 12px 26px 12px; }
 .theme-preview[data-theme="nawala"] .preview-card i { background:white; }
@@ -109,10 +109,10 @@
 .nawala-companion { display:none; }
 :root[data-theme] .nawala-companion {
   display:block; flex-shrink:0; width:112px; height:140px;
-  background:url('assets/nawala-mascot-laptop.png') center/contain no-repeat;
+  background:url('assets/perawat.webp') center/contain no-repeat;
   filter:drop-shadow(0 7px 6px #75532c12); pointer-events:none;
 }
-:root[data-theme] .nawala-companion--hero { background-image:url('assets/nawala-mascot-hero.png'); }
+:root[data-theme] .nawala-companion--hero { background-image:url('assets/perawat.webp'); }
 :root[data-theme] .home-page .home-greeting {
   display:grid; grid-template-columns:minmax(0,1fr) 124px; align-items:center; gap:12px;
   padding:24px; border:1px solid #e7d9c4; border-radius:28px; margin-bottom:20px;
@@ -152,7 +152,7 @@
 :root[data-theme] .nw-welcome h2 span, :root[data-theme] .nw-welcome-kicker { color:var(--accent); }
 :root[data-theme] .nw-welcome p { color:var(--ink-muted); }
 :root[data-theme] .nw-welcome-tags span { background:var(--surface); border-color:var(--line); color:var(--accent-ink); }
-.theme-preview[data-theme="nawala"] .preview-card { background:#f1e9dc url('assets/nawala-mascot-laptop.png') right center/58px auto no-repeat; border:1px solid #e0cdb0; border-radius:14px; }
+.theme-preview[data-theme="nawala"] .preview-card { background:#f1e9dc url('assets/perawat.webp') right center/58px auto no-repeat; border:1px solid #e0cdb0; border-radius:14px; }
 .theme-preview[data-theme="nawala"] .preview-card i { background:#a7774c; width:35%; }
 @media(max-width:359px) {
   :root[data-theme] .home-page .home-greeting { padding:18px 14px; grid-template-columns:minmax(0,1fr) 88px; gap:8px; }
@@ -165,23 +165,6 @@
   :root[data-theme] .chat-welcome > .nawala-companion { width:90px; height:90px; margin-bottom:6px; }
 }
 
-/* Transparent 4 x 2 atlas derived from the user's NAWALA icon/menu references.
-   Keep the original SVG paths for every other theme and accessible HTML labels. */
-:root[data-theme] .icon[data-nawala-icon] {
-  background-image:url('assets/nawala-menu-atlas.png'); background-size:400% 200%;
-  background-repeat:no-repeat; image-rendering:auto; flex-shrink:0;
-}
-:root[data-theme] .icon[data-nawala-icon] > * { visibility:hidden; }
-:root[data-theme] [data-nawala-icon="home"] { background-position:0 0; }
-:root[data-theme] [data-nawala-icon="bot"] { background-position:33.333333% 0; }
-:root[data-theme] [data-nawala-icon="document"] { background-position:66.666667% 0; }
-:root[data-theme] [data-nawala-icon="chat"] { background-position:100% 0; }
-:root[data-theme] [data-nawala-icon="history"] { background-position:33.333333% 100%; }
-:root[data-theme] [data-nawala-icon="more"] { background-position:100% 100%; }
-:root[data-theme] .feature-icon:has([data-nawala-icon]) { width:44px; height:44px; background:transparent; border:0; padding:0; }
-:root[data-theme] .feature-icon .icon[data-nawala-icon] { width:44px; height:44px; }
-:root[data-theme] .icon-button .icon[data-nawala-icon] { width:32px; height:32px; }
-:root[data-theme] .prompt-button .icon[data-nawala-icon] { width:30px; height:30px; }
 :root[data-theme] .web-nav { padding:8px 6px; gap:4px; border-color:#d8be88; box-shadow:0 5px 24px #70501d18; }
 :root[data-theme] .web-nav button { gap:0; min-height:78px; border:1px solid transparent; background:transparent; border-radius:14px; padding:2px; }
 :root[data-theme] .web-nav button .icon { width:44px; height:44px; transition:transform .15s ease; }

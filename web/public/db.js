@@ -6,6 +6,15 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js';
 
 export const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+export const isGmail = value => typeof value === 'string' && /^[a-z0-9]+(?:\.[a-z0-9]+)*(?:\+[a-z0-9._-]+)?@gmail\.com$/i.test(value);
+
+// OTP creates a session. Keep it out of the app router, device bridge and persistent storage.
+export function recoveryClient() {
+  return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { storageKey:'nawala-recovery', persistSession:false, autoRefreshToken:false, detectSessionInUrl:false },
+  });
+}
+
 export async function currentUser() {
   const { data } = await sb.auth.getUser();
   return data.user ?? null;

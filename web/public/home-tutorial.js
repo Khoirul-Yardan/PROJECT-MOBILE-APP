@@ -1,7 +1,7 @@
 import { h } from './ui.js';
 import { sb } from './db.js';
 import { navigate } from './router.js';
-import { workspaceRequest } from './workspace-mode.js';
+import { menuVisible } from './workspace-mode.js';
 
 let activeTutorial = null;
 
@@ -37,94 +37,44 @@ async function markHomeTutorialDone(user) {
   }
 }
 
-function buildSteps(mode, user) {
-  const req = workspaceRequest(user);
-  const medisPending = mode === 'umum' && req?.mode === 'medis' && req?.status === 'pending';
-
-  if (mode === 'medis') {
-    return [
-      {
-        anim: 'menyapa',
-        target: '.home-greeting',
-        title: 'Selamat datang di Ruang Medis NAWALA',
-        body: 'Halo! Aku NAWALA, pemandumu di sini. Beranda ini dirancang untuk membantu perawat mencatat percakapan pasien dengan cepat dan tetap teraudit.',
-      },
-      {
-        anim: 'menunjuk',
-        target: '#home-actions',
-        title: 'Mulai rekam atau bantu pasien bicara',
-        body: 'Gunakan Bot BPJS untuk merekam percakapan perawat–pasien, Anamnesis Terpandu untuk tanya-jawab suara terstandar, atau Papan Komunikasi untuk pasien yang sulit bicara.',
-      },
-      {
-        anim: 'berpikir',
-        target: '#home-overview',
-        title: 'Pantau status draf dokumentasi',
-        body: 'Lihat jumlah sesi yang Siap Dikirim dan Sudah Dikirim. Transkrip asli selalu tersimpan agar bisa kamu periksa dan edit sebelum dibagikan.',
-      },
-      {
-        anim: 'menunjuk',
-        target: '.web-nav',
-        title: 'Berpindah menu dengan cepat',
-        body: 'Menu navigasi membawamu ke Beranda, Bot (alat klinis), Dokumentasi (tinjau & ekspor hasil), Chat AI, dan Lainnya.',
-      },
-      {
-        anim: 'berpikir',
-        target: '.web-nav [data-path="/settings"]',
-        title: 'Pengaturan, API Key, & tema',
-        body: 'Buka Lainnya untuk mengatur API Key pribadi, koneksi VPN, memilih tema tampilan, atau memutar ulang panduan ini kapan saja.',
-      },
-      {
-        anim: 'berhasil',
-        target: '#home-actions',
-        title: 'Semua sudah siap!',
-        body: 'Kamu siap memakai Ruang Medis NAWALA. Ingat, hasil AI adalah draf pendukung dokumentasi yang tetap kamu tinjau bersama transkrip aslinya.',
-        doneLabel: 'Selesai & Mulai',
-      },
-    ];
-  }
-
+function buildSteps() {
   return [
     {
       anim: 'menyapa',
       target: '.home-greeting',
-      title: 'Selamat datang di Beranda NAWALA',
-      body: 'Halo! Aku NAWALA, pemandu pertamamu. Di halaman Beranda ini kamu bisa melihat ringkasan aktivitas dan langsung mulai memakai asisten AI.',
-      note: medisPending
-        ? 'Pengajuan Mode Medis kamu sedang menunggu persetujuan admin. Sambil menunggu, seluruh fitur Mode Umum sudah siap digunakan.'
-        : '',
+      title: 'Selamat datang di NAWALA untuk perawat',
+      body: 'Halo! Aku NAWALA, pemandumu di sini. Beranda ini dirancang untuk membantu perawat mencatat percakapan pasien dengan cepat dan tetap teraudit.',
     },
     {
       anim: 'menunjuk',
       target: '#home-actions',
-      title: 'Mulai obrolan AI pertamamu',
-      body: 'Ketuk Mulai Chat Baru di sini untuk langsung bertanya, merangkum bacaan, menerjemahkan teks, atau mencari ide.',
+      title: 'Mulai rekam atau bantu pasien bicara',
+      body: 'Gunakan Bot BPJS untuk merekam percakapan perawat–pasien, Anamnesis Terpandu untuk tanya-jawab suara terstandar, atau Papan Komunikasi untuk pasien yang sulit bicara.',
     },
     {
       anim: 'berpikir',
       target: '#home-overview',
-      title: 'Ringkasan & obrolan terakhir',
-      body: 'Kartu ini menampilkan jumlah obrolan tersimpan. Daftar di bawahnya memudahkanmu melanjutkan percakapan terakhir tanpa mencari ulang.',
+      title: 'Pantau status draf dokumentasi',
+      body: 'Lihat jumlah sesi yang Siap Dikirim dan Sudah Dikirim. Transkrip asli selalu tersimpan agar bisa kamu periksa dan edit sebelum dibagikan.',
     },
     {
       anim: 'menunjuk',
       target: '.web-nav',
-      title: 'Navigasi utama aplikasi',
-      body: 'Gunakan menu ini untuk berpindah antara Beranda, Chat AI, Riwayat obrolan, dan Lainnya (pengaturan).',
+      title: 'Berpindah menu dengan cepat',
+      body: 'Menu navigasi membawamu ke Beranda, Bot (alat klinis), Dokumentasi (tinjau & ekspor hasil), dan Lainnya.',
     },
     {
       anim: 'berpikir',
       target: '.web-nav [data-path="/settings"]',
-      title: 'Atur tema, API Key, & profil',
-      body: 'Masuk ke Lainnya bila ingin mengganti tema tampilan, memasang API Key pribadi (opsional), atau mengajukan perubahan mode ruang kerja.',
+      title: 'Pengaturan, API Key, & tema',
+      body: 'Buka Lainnya untuk Chat AI, riwayat obrolan, mengatur API Key pribadi, koneksi VPN, memilih tema tampilan, atau memutar ulang panduan ini kapan saja.',
     },
     {
       anim: 'berhasil',
       target: '#home-actions',
-      title: 'Panduan selesai, yuk mulai!',
-      body: 'Sekarang kamu sudah mengenal semua bagian utama Beranda. Kamu bisa memutar ulang panduan ini kapan saja lewat ikon tanda tanya di kanan atas.',
-      doneLabel: 'Selesai',
-      ctaLabel: 'Mulai Chat →',
-      ctaPath: '/chat',
+      title: 'Semua sudah siap!',
+      body: 'Kamu siap memakai NAWALA untuk perawat. Ingat, hasil AI adalah draf pendukung dokumentasi yang tetap kamu tinjau bersama transkrip aslinya.',
+      doneLabel: 'Selesai & Mulai',
     },
   ];
 }
@@ -141,26 +91,20 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
-export function startHomeTutorial({ mode = 'umum', user = null } = {}) {
+export function startHomeTutorial({ user = null } = {}) {
   activeTutorial?.dispose();
   const existing = document.getElementById('nw-home-tutorial');
   if (existing) existing.remove();
 
-  const steps = buildSteps(mode, user);
+  const steps = buildSteps();
   // The guide belongs to the application, so it survives disposal of Home.
-  const destinations = mode === 'medis'
-    ? ['/home', '/bots', '/bpjs', '/settings', '/vpn', '/home']
-    : ['/home', '/chat', '/history', '/settings', '/vpn', '/home'];
+  const destinations = ['/home', '/bots', '/bpjs', '/settings', '/vpn', '/home'];
   steps.forEach((step, i) => { step.path = destinations[i]; });
   steps[1].target = '#app .topbar';
-  steps[1].body = mode === 'medis'
-    ? 'Di halaman Bot, pilih rekaman percakapan perawat-pasien, Anamnesis Terpandu, atau Papan Komunikasi. Panduan ini tidak memulai rekaman.'
-    : 'Ini halaman Chat AI. Pilih asisten, tulis pertanyaan, lalu kirim saat kamu siap. Panduan ini tidak mengirim pesan.';
+  steps[1].body = 'Di halaman Bot, pilih rekaman percakapan perawat-pasien, Anamnesis Terpandu, atau Papan Komunikasi. Panduan ini tidak memulai rekaman.';
   steps[2].target = '#app .topbar';
-  steps[2].title = mode === 'medis' ? 'Tinjau dokumentasi pasien' : 'Buka kembali riwayat chat';
-  steps[2].body = mode === 'medis'
-    ? 'Buka sesi untuk memeriksa transkrip asli dan menyunting draf sebelum dibagikan. Verifikasi dokter dilakukan di luar aplikasi.'
-    : 'Halaman Riwayat menyimpan daftar obrolan. Pilih obrolan untuk melanjutkannya.';
+  steps[2].title = 'Tinjau dokumentasi pasien';
+  steps[2].body = 'Buka sesi untuk memeriksa transkrip asli dan menyunting draf sebelum dibagikan. Verifikasi dokter dilakukan di luar aplikasi.';
   steps[3].target = '#app .topbar';
   steps[3].title = 'Pengaturan aplikasi';
   steps[3].body = 'Di Lainnya kamu bisa mengatur profil, tema, API Key pribadi, dan memutar ulang panduan aplikasi.';
@@ -168,6 +112,7 @@ export function startHomeTutorial({ mode = 'umum', user = null } = {}) {
   steps[4].title = 'VPN dan Terminal SSH';
   steps[4].body = 'Tambahkan profil server milikmu sebelum menghubungkan VPN. Terminal SSH membuka sesi ke server. Koneksi asli tersedia di Android; panduan ini tidak menghubungkan apa pun.';
   steps[5].body = 'Kamu sudah menjelajahi halaman utama. Panduan dapat diputar ulang lewat tombol bantuan di Beranda atau menu Lainnya.';
+  if (!menuVisible(user, '/vpn')) steps.splice(4,1);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let stepIndex = 0;
   let closed = false;

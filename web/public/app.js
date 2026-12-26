@@ -1,31 +1,31 @@
 import { route, start, navigate } from './router.js';
-import { sb } from './db.js';
+import { sb, isGmail } from './db.js';
 import { Native } from './bridge.js';
 import { mountNavigation } from './navigation.js';
 import { mountMobileViewport } from './mobile.js';
-import { finishOAuthReturn } from './oauth.js';
 import { toast } from './ui.js';
 import { initRemoteConfig } from './remote-config.js';
-import { getWorkspaceMode, cachedWorkspaceMode } from './workspace-mode.js';
+import { getWorkspaceMode, cachedWorkspaceMode, menuVisible } from './workspace-mode.js';
 
-import login from './views/login.js';
-import welcome from './views/welcome.js';
-import home from './views/home.js';
-import chat from './views/chat.js';
-import historyView from './views/history.js';
-import bots from './views/bots.js';
-import vpn from './views/vpn.js';
-import vpnConfig from './views/vpn-config.js';
-import terminal from './views/terminal.js';
-import settings from './views/settings.js';
-import profile from './views/profile.js';
-import apikeys from './views/apikeys.js';
-import addApiKey from './views/add-api-key.js';
-import activity from './views/activity.js';
-import rag from './views/rag.js';
-import mcpView from './views/mcp.js';
-import bpjsReview from './views/bpjs-review.js';
-import papanKomunikasi, { patientView } from './views/papan-komunikasi.js';
+const login = async (...args) => (await import('./views/login.js')).default(...args);
+const welcome = async (...args) => (await import('./views/welcome.js')).default(...args);
+const home = async (...args) => (await import('./views/home.js')).default(...args);
+const chat = async (...args) => (await import('./views/chat.js')).default(...args);
+const historyView = async (...args) => (await import('./views/history.js')).default(...args);
+const bots = async (...args) => (await import('./views/bots.js')).default(...args);
+const vpn = async (...args) => (await import('./views/vpn.js')).default(...args);
+const vpnConfig = async (...args) => (await import('./views/vpn-config.js')).default(...args);
+const terminal = async (...args) => (await import('./views/terminal.js')).default(...args);
+const settings = async (...args) => (await import('./views/settings.js')).default(...args);
+const profile = async (...args) => (await import('./views/profile.js')).default(...args);
+const apikeys = async (...args) => (await import('./views/apikeys.js')).default(...args);
+const addApiKey = async (...args) => (await import('./views/add-api-key.js')).default(...args);
+const activity = async (...args) => (await import('./views/activity.js')).default(...args);
+const rag = async (...args) => (await import('./views/rag.js')).default(...args);
+const mcpView = async (...args) => (await import('./views/mcp.js')).default(...args);
+const bpjsReview = async (...args) => (await import('./views/bpjs-review.js')).default(...args);
+const papanKomunikasi = async root => (await import('./views/papan-komunikasi.js')).default(root);
+const patientView = async root => (await import('./views/papan-komunikasi.js')).patientView(root);
 
 const PUBLIC_ROUTES = new Set(['/login']);
 
@@ -34,7 +34,7 @@ let verified = null;
 let verifying = null;
 async function navigationUser(session, clinical) {
   const local = session.user;
-  if (!clinical && verified && verified.until > Date.now() && verified.user.id === local.id
+  if (!clinical && verified && verified.user.user_metadata?.onboarded !== false && verified.until > Date.now() && verified.user.id === local.id
       && verified.mode === local.app_metadata?.workspace_mode && verified.workspace === cachedWorkspaceMode()) return verified.user;
   if (verifying?.id !== local.id) {
     const task = { id:local.id };
@@ -53,6 +53,12 @@ function guard(render) {
     const { data } = await sb.auth.getSession();
     const path = (location.hash || '#/home').slice(1).split('?')[0];
     const loggedIn = !!data.session;
+    if (loggedIn && !isGmail(data.session.user.email)) {
+      await sb.auth.signOut({scope:'local'});
+      Native.signOut();
+      navigate('/login');
+      return null;
+    }
     if (!loggedIn && !PUBLIC_ROUTES.has(path)) {
       navigate('/login');
       return null;
@@ -66,11 +72,22 @@ function guard(render) {
       try {
         const clinical = ['/bots', '/bpjs', '/papan-komunikasi'].includes(path);
         user = await navigationUser(data.session, clinical);
+        if (!isGmail(user.email)) {
+          await sb.auth.signOut({scope:'local'});
+          Native.signOut();
+          navigate('/login');
+          return null;
+        }
         if (user.user_metadata?.onboarded === false && path !== '/welcome') {
           navigate('/welcome');
           return null;
         }
         const mode = getWorkspaceMode(user);
+        if (!menuVisible(user,path) && !['/settings','/home','/welcome'].includes(path)) {
+          toast('Menu ini dinonaktifkan admin.');
+          navigate('/settings');
+          return null;
+        }
         if (mode !== 'medis' && clinical) {
           toast('Ruang kerja medis memerlukan persetujuan admin.');
           navigate('/settings');
@@ -117,7 +134,7 @@ initRemoteConfig();
 
 // Back from an OAuth provider login (see oauth.js): exchange the code for a
 // key once the Supabase session is available, then tell the user the result.
-finishOAuthReturn().then((r) => {
+if (new URLSearchParams(location.search).has('code')) import('./oauth.js').then(m => m.finishOAuthReturn()).then((r) => {
   if (!r) return;
   toast(r.error ? `Login akun gagal: ${r.error}` : `${r.label} terhubung lewat login akun.`);
   if (!r.error) navigate('/settings/apikeys');
@@ -143,5 +160,5 @@ sb.auth.onAuthStateChange((_event, session) => {
     lastUserId = uid;
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   }
-  if (session?.refresh_token) Native.notifySession(session.refresh_token);
+  if (session?.refresh_token && isGmail(session.user.email)) Native.notifySession(session.refresh_token);
 });

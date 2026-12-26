@@ -25,7 +25,7 @@
     data.workspace = mode;
     apply(read(themeKey()));
   }
-  workspace(read('nawala.workspace_mode') === 'medis' ? 'medis' : 'umum');
+  workspace('medis');
   appearance(read(lightKey));
   window.aiHubTheme = {
     catalog, workspace,

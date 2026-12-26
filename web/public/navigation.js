@@ -6,14 +6,11 @@ const MEDIS_ITEMS = [
   ['/home', 'home', 'Beranda'],
   ['/bots', 'bot', 'Bot'],
   ['/bpjs', 'document', 'Dokumentasi'],
-  ['/chat', 'chat', 'Chat'],
   ['/settings', 'more', 'Lainnya'],
 ];
 
-const UMUM_ITEMS = [
+const PENDING_ITEMS = [
   ['/home', 'home', 'Beranda'],
-  ['/chat', 'chat', 'Chat'],
-  ['/history', 'clock', 'Riwayat'],
   ['/settings', 'more', 'Lainnya'],
 ];
 
@@ -31,9 +28,9 @@ export function mountNavigation() {
     if (mode === activeMode) return;
     activeMode = mode;
     brand.querySelector('img').replaceWith(h(logoSvg(34, mode)));
-    brand.querySelector('span').textContent = mode === 'medis' ? 'Ruang Medis' : 'Ruang Umum';
+    brand.querySelector('span').textContent = mode === 'medis' ? 'Perawat' : 'Akses perawat';
     nav.querySelectorAll('button').forEach((b) => b.remove());
-    const items = mode === 'umum' ? UMUM_ITEMS : MEDIS_ITEMS;
+    const items = mode === 'umum' ? PENDING_ITEMS : MEDIS_ITEMS;
     for (const [path, mark, label] of items) {
       const button = h(`<button type="button" data-path="${path}">${icon(mark)}<span>${label}</span></button>`);
       button.onclick = () => {
@@ -54,12 +51,9 @@ export function mountNavigation() {
     renderButtons(cachedWorkspaceMode());
     const path = (location.hash || '#/home').slice(1).split('?')[0];
     nav.hidden = path === '/login' || path === '/p' || path === '/welcome';
-    const logo = nav.hidden ? 'nawala-gabungan.png'
-      : activeMode === 'medis' ? 'medis-emblem.png' : 'nawala-emblem.png?v=2';
-    document.querySelector('link[rel="icon"]').href = 'assets/' + logo;
     document.body.classList.toggle('has-web-nav', !nav.hidden);
     document.body.classList.toggle('is-chat', path === '/chat');
-    const selected = path.startsWith('/settings')
+    const selected = path.startsWith('/settings') || ['/chat','/history','/terminal'].includes(path)
       ? '/settings'
       : path.startsWith('/vpn')
         ? '/settings'
