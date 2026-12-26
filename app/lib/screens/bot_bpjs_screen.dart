@@ -745,6 +745,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       'noise_cancel_perangkat': _deviceNs,
       'durasi_audio_ms': stt.audioDurationMs,
       'stt_waktu_ms': stt.processingMs,
+      for (final key in ['upload_ms', 'create_ms', 'wait_ms'])
+        if (stt.evidence[key] is int) 'stt_$key': stt.evidence[key],
       'stt_kata': sttWords,
       'stt_segmen': _segments.length,
       'pembicara_terdeteksi': stt.speakersDetected,

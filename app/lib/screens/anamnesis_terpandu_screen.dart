@@ -99,8 +99,9 @@ const _questions = <_Question>[
 /// Jawaban akhir mengisi pengkajian tanpa bergantung pada kuota penyedia.
 Map<String, dynamic> guidedReport(
   Map<String, String> answers,
-  Map<String, dynamic>? generated,
-) {
+  Map<String, dynamic>? generated, {
+  Map<String, String>? assessment,
+}) {
   String label(String key) =>
       _fieldLabels[key] ?? PengkajianFormat.labels[key] ?? key;
   String join(Iterable<String> keys) => [
@@ -141,12 +142,21 @@ Map<String, dynamic> guidedReport(
           (generated![k] as String).trim().isNotEmpty &&
           generated[k] != PengkajianFormat.notMentioned)
         k: generated[k],
+    // Keep the nurse-corrected answers authoritative, including explicit gaps.
     ...answers,
     'pk_keluhan_utama': answers['keluhan_utama'] ?? '',
     'pk_riwayat_penyakit_sekarang': current,
     'pk_riwayat_penyakit_dahulu': history,
     'pk_terapi_obat_digunakan': answers['obat_rutin'] ?? '',
     'pk_data_subjektif': join(answers.keys),
+    for (final e in (assessment ?? const <String, String>{}).entries)
+      if (PengkajianFormat.labels.containsKey(e.key) &&
+          !answers.containsKey(e.key) &&
+          e.key != 'pk_belum_tergali' &&
+          e.value.trim().isNotEmpty &&
+          e.value != PengkajianFormat.notMentioned &&
+          e.value != PengkajianFormat.notExtracted)
+        e.key: e.value,
     'pk_belum_tergali': missing.isEmpty
         ? 'Periksa semua jawaban terhadap sumber.'
         : 'Perlu konfirmasi: ${missing.join(', ')}',
@@ -466,25 +476,45 @@ class _AnamnesisTerpanduScreenState extends State<AnamnesisTerpanduScreen> {
       segments,
     );
 
-    final refs = await ReportReferences.load(transcriptText);
-    final result = await BpjsAiService.generateWithFallback(
-      await BpjsAiService.availableCredentials(),
-      transcriptText,
-      references: refs,
-    );
+    final (refs, credentials) = await (
+      ReportReferences.load(transcriptText),
+      BpjsAiService.availableCredentials(),
+    ).wait;
+    final timer = Stopwatch()..start();
+    final (result, assessment) = await (
+      BpjsAiService.generateWithFallback(
+        credentials,
+        transcriptText,
+        references: refs,
+      ),
+      BpjsAiService.assessmentWithFallback(credentials, transcriptText, refs),
+    ).wait;
+    timer.stop();
     if (!mounted) return;
     final credential = result?.$1;
     final generated = result?.$2;
-    _draft = guidedReport({
-      for (var i = 0; i < _questions.length; i++)
-        _questions[i].field: _answers[i],
-    }, generated);
+    _draft = guidedReport(
+      {
+        for (var i = 0; i < _questions.length; i++)
+          _questions[i].field: _answers[i],
+      },
+      generated,
+      assessment: assessment?.$2,
+    );
     _draftNote = generated == null
         ? 'AI tidak tersedia. Draf disusun dari jawaban akhir pasien.'
         : 'RAG Perawat · ${credential?.label}. Panduan struktur saja. Periksa SDKI dan ICD-10 secara terpisah.';
+    if (assessment != null) {
+      _draftNote =
+          '${generated == null ? "Ringkasan dari jawaban pasien." : _draftNote} Pengkajian AI · ${assessment.$1.label}.';
+    }
     _metrics = {
+      'pengkajian_provider': assessment?.$1.label,
+      'pengkajian_berhasil': assessment != null,
+      'pengkajian_versi': PengkajianFormat.version,
+      'llm_waktu_ms': timer.elapsedMilliseconds,
       ..._buildMetrics(credential?.label, generated != null),
-      if (generated != null) ...refs.audit,
+      if (generated != null || assessment != null) ...refs.audit,
     };
     _providerId = generated != null ? credential?.id : null;
     _transcriptFailed = transcriptErr != null;

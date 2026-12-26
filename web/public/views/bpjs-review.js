@@ -426,6 +426,22 @@ export default async function render(root) {
         <p class="small muted" style="margin:4px 0;">Draf otomatis — perlu diverifikasi sebelum dipakai.</p>
       </div>`));
 
+    const origin = detailEl.querySelector('.card.no-print');
+    if (typeof comparison?.pengkajian_berhasil === 'boolean') {
+      const assessment = h('<p class="small"></p>');
+      assessment.textContent = comparison.pengkajian_berhasil
+        ? 'Pengkajian AI · ' + (comparison.pengkajian_provider || 'Penyedia tidak tercatat') + '. Periksa isinya bersama transkrip.'
+        : 'Pengkajian AI belum tersedia. Periksa jawaban dan lengkapi bagian yang kurang.';
+      origin.append(assessment);
+    }
+    const timings = [comparison?.stt_upload_ms, comparison?.stt_create_ms, comparison?.stt_wait_ms];
+    if (timings.every(ms => Number.isFinite(ms) && ms >= 0)) {
+      const [upload, create, wait] = timings.map(ms => (ms / 1000).toLocaleString('id-ID', { maximumFractionDigits: 2 }));
+      const duration = h('<details class="small"><summary>Waktu transkripsi</summary><p></p></details>');
+      duration.querySelector('p').textContent = `Unggah ${upload} detik · Buat tugas ${create} detik · Tunggu hasil ${wait} detik`;
+      origin.append(duration);
+    }
+
     const attribution = detailEl.querySelector('.card p:nth-of-type(3)');
     function showSource() {
       if (Object.hasOwn(review.corrections || {},'ringkasan')) attribution.textContent = 'Ringkasan disunting perawat.';

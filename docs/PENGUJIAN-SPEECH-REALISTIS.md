@@ -328,3 +328,11 @@ Pengujian tidak lagi berlabel "sintetis" saja: rekaman asli N01-N06 (naskah PDF 
 
 ## Catatan 4 Desember 2026: pilihan LLM lokal (K-047)
 Prompt dan pipeline tidak berubah. Hasil dari Ollama harus dilabeli dengan nama model dan panjang konteks, dan tidak dicampur dengan hasil LLM lain.
+
+## 26 Desember 2026 — Waktu AssemblyAI dan pengkajian Terpandu
+
+Satu klien HTTP digunakan ulang selama unggah, pembuatan tugas dan pemeriksaan hasil satu rekaman. Pemeriksaan pertama menunggu 450 ms, berikutnya 1.200 ms. Relay memeriksa sesi dan mengambil konfigurasi kunci secara paralel pada setiap permintaan. Model, bahasa, diarization, relabel dan prompt Bot BPJS tetap sama.
+
+Untuk rekaman fiktif yang sama, ulangi pengujian jaringan normal dan lambat minimal tiga kali. Bandingkan median dan rentang waktu antarversi. Pisahkan stt_upload_ms, stt_create_ms dan stt_wait_ms pada perbandingan Bot BPJS. Waktu tunggu mencakup jaringan, antrean, pemrosesan dan interval polling. Tetap laporkan stt_waktu_ms dan llm_waktu_ms serta WER, kelengkapan, kesesuaian isi dan konsistensi fakta untuk STT saja versus STT + LLM. Jangan menyalin isi transkrip ke log.
+
+Pada Anamnesis Terpandu, pertanyaan dibacakan TTS. Ringkasan dan pengkajian diminta bersamaan setelah jawaban dikonfirmasi. Periksa pengkajian_berhasil dan pengkajian_provider terpisah dari keberhasilan ringkasan. Pastikan jawaban yang dikoreksi tetap sama, topik tanpa bukti tidak direka, dan saat AI gagal perawat tetap bisa menyunting draf dari jawaban. Uji lokal tidak mengukur waktu layanan AssemblyAI langsung.

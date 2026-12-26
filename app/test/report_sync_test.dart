@@ -7,6 +7,21 @@ import 'package:ai_hub/services/report_references.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('Pengkajian AI melengkapi draf tanpa mengganti jawaban atau menambah diagnosis', () {
+    final draft = guidedReport(
+      {'pk_pola_nutrisi': 'Porsi berkurang'},
+      null,
+      assessment: {
+        'pk_pola_nutrisi': 'Normal',
+        'pk_data_subjektif': 'Porsi berkurang',
+        'diagnosis': 'contoh',
+      },
+    );
+    expect(draft['pk_pola_nutrisi'], 'Porsi berkurang');
+    expect(draft['pk_data_subjektif'], 'Porsi berkurang');
+    expect(draft.containsKey('diagnosis'), isFalse);
+  });
+
   test(
     'Kuota habis, ringkasan dan pengkajian menggunakan rujukan identik',
     () async {

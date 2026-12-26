@@ -129,26 +129,38 @@ class AssemblyAiService {
         ? {'authorization': apiKey}
         : _relayHeaders();
     final sw = Stopwatch()..start();
-    final audioUrl = await _upload(audioFile, base, headers);
-    final transcriptId = await _requestTranscript(
-      audioUrl,
-      base,
-      headers,
-      singleSpeaker,
-    );
-    final done = await _pollUntilDone(transcriptId, base, headers);
-    final utterances = done.utterances;
-    return SttResult(
-      segments: mapSpeakers(utterances),
-      processingMs: sw.elapsedMilliseconds,
-      audioDurationMs: done.audioDurationMs,
-      speakersDetected: utterances.map((u) => u['speaker']).toSet().length,
-      evidence: {
-        'route': relayBaseUrl == null ? 'direct' : 'relay',
-        'request': transcriptionOptions(singleSpeaker: singleSpeaker),
-        'response': done.evidence,
-      },
-    );
+    // Reuse TLS across upload, job creation and status checks for this recording.
+    final client = http.Client();
+    try {
+      final audioUrl = await _upload(client, audioFile, base, headers);
+      final uploadMs = sw.elapsedMilliseconds;
+      final transcriptId = await _requestTranscript(
+        client,
+        audioUrl,
+        base,
+        headers,
+        singleSpeaker,
+      );
+      final createdMs = sw.elapsedMilliseconds;
+      final done = await _pollUntilDone(client, transcriptId, base, headers);
+      final utterances = done.utterances;
+      return SttResult(
+        segments: mapSpeakers(utterances),
+        processingMs: sw.elapsedMilliseconds,
+        audioDurationMs: done.audioDurationMs,
+        speakersDetected: utterances.map((u) => u['speaker']).toSet().length,
+        evidence: {
+          'route': relayBaseUrl == null ? 'direct' : 'relay',
+          'request': transcriptionOptions(singleSpeaker: singleSpeaker),
+          'response': done.evidence,
+          'upload_ms': uploadMs,
+          'create_ms': createdMs - uploadMs,
+          'wait_ms': sw.elapsedMilliseconds - createdMs,
+        },
+      );
+    } finally {
+      client.close();
+    }
   }
 
   /// Kunci bersama di relay hanya untuk pengguna yang login (K-042).
@@ -162,11 +174,12 @@ class AssemblyAiService {
   }
 
   static Future<String> _upload(
+    http.Client client,
     File file,
     String base,
     Map<String, String> headers,
   ) async {
-    final res = await http
+    final res = await client
         .post(
           Uri.parse('$base/upload'),
           headers: headers,
@@ -186,12 +199,13 @@ class AssemblyAiService {
   }
 
   static Future<String> _requestTranscript(
+    http.Client client,
     String audioUrl,
     String base,
     Map<String, String> headers,
     bool singleSpeaker,
   ) async {
-    final res = await http
+    final res = await client
         .post(
           Uri.parse('$base/transcript'),
           headers: {...headers, 'content-type': 'application/json'},
@@ -261,14 +275,17 @@ class AssemblyAiService {
     })
   >
   _pollUntilDone(
+    http.Client client,
     String transcriptId,
     String base,
     Map<String, String> headers,
   ) async {
     final deadline = DateTime.now().add(const Duration(minutes: 5));
+    var first = true;
     while (DateTime.now().isBefore(deadline)) {
-      await Future.delayed(const Duration(milliseconds: 1200));
-      final res = await http
+      await Future.delayed(Duration(milliseconds: first ? 450 : 1200));
+      first = false;
+      final res = await client
           .get(Uri.parse('$base/transcript/$transcriptId'), headers: headers)
           .timeout(const Duration(seconds: 30));
       if (res.statusCode == 503) throw AssemblyAiRelayNotConfiguredException();

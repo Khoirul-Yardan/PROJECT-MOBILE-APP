@@ -178,7 +178,11 @@ const server = http.createServer(async (req, res) => {
 
     if (path.startsWith('/assemblyai/')) {
       // Kunci dari panel admin didahulukan; env tetap sebagai cadangan.
-      const managed = await shared.assemblyKeys().catch(() => []);
+      // Keduanya independen. Tetap verifikasi pengguna untuk setiap polling.
+      const [managed, userId] = await Promise.all([
+        shared.assemblyKeys().catch(() => []),
+        shared.userOf(req).catch(() => null),
+      ]);
       const keys = [...managed.map((k) => k.secret), ...(ASSEMBLYAI_API_KEY ? [ASSEMBLYAI_API_KEY] : [])];
       if (!keys.length) {
         // Distinct status from a normal upstream failure so the Dart
@@ -190,7 +194,6 @@ const server = http.createServer(async (req, res) => {
       }
       // Kunci bersama hanya untuk pengguna yang login. Dibalas 503 (bukan
       // 401) agar APK lama jatuh ke kunci pribadi, bukan gagal total.
-      const userId = await shared.userOf(req).catch(() => null);
       if (!userId) {
         sendJson(res, 503, { error: 'login_required', message: 'Kunci bersama memerlukan login.' });
         return;

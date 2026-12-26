@@ -16,7 +16,8 @@ from ui_smoke import CREDENTIALS, DB, OUT, ROOT, QuietHandler
 SESSION = {'id': 's1', 'pasien_nama': 'Pasien Uji', 'dokter_nama': 'dr. Contoh', 'dokter_instansi': 'RS Fiktif',
            'status': 'siap_dikirim', 'created_at': '2026-11-29T03:00:00Z'}
 LINES = [('perawat', 'Keluhannya apa?', 0), ('pasien', 'Batuk tiga minggu.', 1500)]
-DOC = {'session_id': 's1', 'perbandingan': {},
+DOC = {'session_id': 's1', 'perbandingan': {'stt_upload_ms':1200, 'stt_create_ms':340, 'stt_wait_ms':2000,
+          'pengkajian_berhasil':True, 'pengkajian_provider':'AI fiktif'},
        'dokumentasi_terstruktur': {'ringkasan': 'Selamat sore. Apa keluhannya? Batuk. Sudah berapa lama? Tiga minggu. <b>', 'pk_keluhan_utama': 'Batuk',
                                    'pk_data_subjektif': '- Batuk'},
        'alur_percakapan': [{'speaker': s, 'text': t, 'offset': str(o)} for s, t, o in LINES]}
@@ -86,6 +87,9 @@ def main():
                 page.locator('.bpjs-open').filter(has_text='Pasien Uji').click()
                 paper = page.locator('.dok-paper')
                 paper.wait_for()
+                assert page.get_by_text('Pengkajian AI · AI fiktif', exact=False).count()==1
+                page.get_by_text('Waktu transkripsi',exact=True).click()
+                assert page.get_by_text('Tunggu hasil 2 detik',exact=False).is_visible()
                 assert page.get_by_text('2 baris transkrip yang tersimpan ganda').count() == 1
                 assert paper.get_by_text('Pasien: Batuk tiga minggu.', exact=True).count() == 1
                 assert paper.locator('.dok-table').count() == 6
