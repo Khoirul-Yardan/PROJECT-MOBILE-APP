@@ -349,3 +349,15 @@ Format:
 - Kenapa/dasar: permintaan pengguna agar pengguna baru yang masuk ke Beranda tidak bingung dan mendapat panduan aplikasi tahap demi tahap dengan maskot NAWALA.
 - Pagar §2: hanya panduan UI Beranda; tidak mengubah pipeline Bot BPJS/STT/relabel/metrik, tidak menambah diagnosis AI atau antarmuka dokter, dan tidak mengubah skema/RLS Supabase.
 - Dampak ke PA: tampilan/pengalaman pengguna baru saja.
+
+## K-049 — Fokus perawat (26 Desember 2026)
+Pengguna meminta satu tampilan perawat. Landing page, pendaftaran dan navigasi tidak lagi menawarkan pilihan Umum. Akun lama tetap memerlukan persetujuan admin untuk alat klinis. Chat dan riwayat tersedia di Lainnya. Admin mengatur akses dan visibilitas tujuh menu tambahan per akun melalui metadata aplikasi. Ini pengaturan tampilan. RLS dan kepemilikan data tidak berubah.
+
+## K-050 — Gmail dan pemulihan akun (26 Desember 2026)
+Atas permintaan pengguna, login, pendaftaran, pembuatan akun admin untuk pengguna dan pemulihan menerima alamat gmail.com. Kode pemulihan membuka sesi sementara terpisah di memori sampai pengguna menyimpan kata sandi. Akun lama selain Gmail tetap tersimpan tetapi tidak dapat masuk lewat web. Konfigurasi Auth terpisah ada di GMAIL-NAWALA.md. Perubahan ini tidak memengaruhi pengukuran PA.
+
+## K-051 — Pengkajian Terpandu dan waktu STT (26 Desember 2026)
+Pemeriksaan kode menunjukkan Bot BPJS sudah menyusun lima bagian utama dan pengkajian secara paralel. Anamnesis Terpandu baru memanggil penyusun ringkasan. Sesuai permintaan pengguna, kedua alur sekarang meminta pengkajian. Jawaban akhir yang dikoreksi perawat diprioritaskan. Pertanyaan Terpandu dibacakan oleh TTS. Diagnosis, pemeriksaan objektif dan tindakan tetap di luar isian AI. Perubahan waktu dan evaluasi dicatat di PENGUJIAN-SPEECH-REALISTIS.md.
+
+## K-052 — Aset ringan untuk koneksi lambat (26 Desember 2026)
+Logo dan maskot kiriman pengguna dikodekan ke WebP. Animasi mengikuti penyegaran layar dan pilihan pengurangan gerakan. Uji Chrome lokal memakai jaringan 500 kbps dan latensi 400 ms. Hasil ini mengukur antarmuka dan tidak mengukur akurasi STT.

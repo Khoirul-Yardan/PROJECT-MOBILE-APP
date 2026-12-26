@@ -666,3 +666,9 @@ Permintaan pengguna: laporan inti perbandingan koreksi dan dokumentasi keperawat
 - Untuk Claude Code, mohon catat di KEPUTUSAN.md. Akun baru menyimpan onboarded=false agar pertanyaan dilanjutkan setelah verifikasi di perangkat lain. preferred_workspace, experience_level dan pengajuan disimpan bersamaan. Pemula mendapat panduan otomatis, pengguna terbiasa dapat membukanya manual. Hak akses tetap dari app_metadata dan persetujuan admin. Tidak mengubah pipeline PA.
 - APK 1.0.1 yang diunduh lokal lolos tanda tangan, instalasi baru dan pembaruan dari 1.0.0 di emulator Android 14 x86_64. Kegagalan ponsel belum tereproduksi. Image landing kini menyertakan APK dan memvalidasi NAWALA.sha256 saat build dari konteks root melalui Compose. Perbarui hash dan tautan saat ganti paket.
 - Uji ponsel dengan web/tests/check_android_install.ps1, catat pesan pemasang dan sumber unduhan, jangan hapus data. Jika ada kegagalan native, mohon Claude Code periksa versi dan sertifikat paket terpasang. Paket uji masih memakai sertifikat debug.
+
+## 26 Desember 2026 — NAWALA untuk perawat
+Pengguna menyetujui alih sementara admin, Flutter dan dokumen keputusan ke Codex untuk tugas ini. Hak klinis tetap diperiksa melalui metadata admin. Tidak ada perubahan RLS atau deploy.
+- Akar masalah ditemukan pada cabang onboarding dua mode, panggilan pengkajian yang belum ada di Terpandu, serta koneksi HTTP baru dan pemeriksaan relay berurutan selama polling.
+- Perubahan lokal mencakup K-049 sampai K-052. Fitur admin memakai app_metadata.hidden_tools. Alur aktivasi Gmail di GMAIL-NAWALA.md belum diterapkan pada proyek Supabase. Belum ada pengiriman email atau rekaman nyata.
+- Selesai untuk perubahan kode. Kepemilikan admin, Flutter dan dokumen kembali ke Claude Code sesudah tugas ini.
