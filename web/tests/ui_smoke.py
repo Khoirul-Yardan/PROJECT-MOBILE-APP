@@ -202,9 +202,14 @@ def main():
             page.get_by_role('button', name='Bot', exact=True).click()
             page.locator('.bots-page').wait_for()
             assert page.locator('.agent-card').count() == 3
-            assert page.locator('.bot-art').evaluate_all('(imgs) => imgs.map(i => i.getAttribute("src"))') == [
-                'assets/perawat.webp' for name in ['bpjs', 'papan', 'anamnesis']]
-            page.wait_for_function('Array.from(document.querySelectorAll(".bot-art")).every(i => i.naturalWidth > 0)')
+            assert page.locator('.bot-art').evaluate_all('els => els.map(el => el.dataset.bot)') == ['bpjs','papan','anamnesis']
+            page.wait_for_function('Array.from(document.querySelectorAll(".bot-art img")).every(i => i.naturalWidth === 1260)')
+            offsets = page.locator('.bot-art').evaluate_all('''els => els.map(el => {
+                const image = el.querySelector('img').getBoundingClientRect();
+                const frame = el.getBoundingClientRect();
+                return Math.round((frame.x - image.x) / frame.width);
+            })''')
+            assert offsets == [0,1,2], offsets
             # Bot FAQ/Penerjemah placeholders were replaced by Papan Komunikasi and
             # Anamnesis Terpandu: all three bots are now available.
             assert page.locator('.agent-card .pill--ok').count() == 3

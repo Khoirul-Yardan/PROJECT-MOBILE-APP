@@ -4,10 +4,6 @@ import { navigate } from '../router.js';
 import { illustration } from '../illustrations.js';
 import { getRemoteBots } from '../remote-config.js';
 
-// Bots are deliberately separate from Chat: each one has its own fixed
-// flow (Bot BPJS: wake word → record → transcript → send to doctor), not a
-// free-form conversation. Providers and agents (ChatGPT, Hermes, etc.) live
-// in Chat instead — see views/chat.js and Settings → "API & Agent Terhubung".
 // Bot tambahan dari Panel Admin. Teks disisipkan lewat innerHTML di bawah,
 // jadi di-escape di sini; target hanya boleh rute internal atau http(s).
 function remoteItems() {
@@ -32,7 +28,7 @@ const ITEMS = [
     art: 'bot',
     image: 'bpjs',
     title: 'Bot BPJS',
-    subtitle: 'Dokumentasi percakapan untuk form BPJS',
+    subtitle: 'Rekam percakapan dan susun draf catatan.',
     available: true,
     open: () => Native.openBotBpjs(),
   },
@@ -41,7 +37,7 @@ const ITEMS = [
     art: 'providers',
     image: 'papan',
     title: 'Papan Komunikasi',
-    subtitle: 'Pasien memilih ikon keluhan, sistem bersuara dan mencatatnya',
+    subtitle: 'Pasien menyampaikan kebutuhan dengan menyentuh ikon.',
     available: true,
     open: () => navigate('/papan-komunikasi'),
   },
@@ -50,7 +46,7 @@ const ITEMS = [
     art: 'chat',
     image: 'anamnesis',
     title: 'Anamnesis Terpandu',
-    subtitle: 'Asisten suara menanyakan anamnesis, jawaban jadi draf form',
+    subtitle: 'Aplikasi membacakan pertanyaan dan mencatat jawaban pasien.',
     available: true,
     open: () => Native.openAnamnesisTerpandu(),
   },
@@ -59,7 +55,7 @@ const ITEMS = [
 export default async function render(root) {
   const el = h(`
     <div class="page bots-page">
-      <div class="topbar"><h1>Bot Hub</h1></div>
+      <div class="topbar"><h1>Bot Perawat</h1></div>
       <div id="grid" class="agent-grid"></div>
       <button type="button" class="card tappable" id="bpjs-review-link" style="margin-top:14px;text-align:left;">
         <div class="row">
@@ -73,7 +69,7 @@ export default async function render(root) {
     </div>
   `);
   root.appendChild(el);
-  el.querySelector('.topbar').after(pageIntro('Alat pendamping perawatan', 'Pilih cara mencatat percakapan atau membantu pasien menyampaikan keluhan.', { art: 'bot', label: 'LAYANAN', tone: 'intro-mint' }));
+  el.querySelector('.topbar').after(pageIntro('Pilih alat', 'Catat percakapan atau bantu pasien menyampaikan kebutuhan.', { art: 'bot', label: 'PENDAMPING PERAWAT', tone: 'intro-mint' }));
 
   el.querySelector('#bpjs-review-link').onclick = () => navigate('/bpjs');
 
@@ -81,7 +77,7 @@ export default async function render(root) {
   [...ITEMS, ...remoteItems()].forEach((item) => {
     const card = h(`
       <button type="button" class="card tappable agent-card">
-        ${item.image ? `<img class="bot-art" src="assets/perawat.webp" alt="">` : illustration(item.art)}
+        ${item.image ? `<span class="bot-art" data-bot="${item.image}"><img src="assets/bot-perawat.webp" alt="" width="1260" height="420"></span>` : illustration(item.art)}
         <div class="agent-heading">
           <span class="pill ${item.available ? 'pill--ok' : 'pill--warn'}">${item.available ? 'Aktif' : 'Segera'}</span>
         </div>

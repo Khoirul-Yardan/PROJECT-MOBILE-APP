@@ -170,7 +170,18 @@
 #home-actions > .row:has(#quick-papan) { align-items:stretch; }
 #quick-papan, #quick-anamnesis { display:flex; flex-direction:column; align-items:flex-start; }
 .quick-art { display:block; width:66px; height:56px; flex:none; object-fit:contain; margin:0 0 8px; }
-.bot-art { width:100%; height:116px; object-fit:contain; margin-bottom:12px; }
+/* Tiga panel persegi dalam satu berkas. Ruang transparan di atas dipangkas di viewport. */
+.bot-art { display:block; overflow:hidden; width:min(100%,208px); aspect-ratio:1.24; align-self:center; margin-bottom:12px; }
+.bot-art img { display:block; width:300%; max-width:none; height:auto; transform:translate(var(--panel,0%),-15%); }
+.bot-art[data-bot="papan"] { --panel:-33.333333%; }
+.bot-art[data-bot="anamnesis"] { --panel:-66.666667%; }
+@media(min-width:760px) { .bots-page #grid { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media(prefers-reduced-motion:no-preference) {
+  .bots-page .agent-card { animation:bot-appear .22s ease-out both; }
+  .bots-page .agent-card:nth-child(2) { animation-delay:.04s }
+  .bots-page .agent-card:nth-child(3) { animation-delay:.08s }
+  @keyframes bot-appear { from {opacity:0} to {opacity:1} }
+}
 @media(min-width:1024px) {
   :root[data-theme="medis"] .web-nav { background:#092951; }
   :root[data-theme="medis"] .web-nav button[aria-current="page"] { background:#d8edff; color:#092951; }
