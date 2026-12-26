@@ -74,8 +74,8 @@ def main():
             page.locator('.settings-page').wait_for()
             page.goto(origin + '/#/home')
             page.locator('#nw-home-tutorial').wait_for()
-            assert 'nurse-wave' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
-            assert 'perawat.webp' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).backgroundImage')
+            assert 'pose-even' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
+            assert 'maskot-sapa.webp' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).backgroundImage')
             page.screenshot(path=str(out / 'tut-mobile-step1-menyapa.png'))
 
             # Step through all 6 steps and check each animation row
@@ -102,7 +102,7 @@ def main():
             assert page.locator('#nw-home-tutorial.is-motion-paused').count() == 1
             assert page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName') == 'none'
             page.locator('#nw-tut-motion').click()
-            assert 'nurse-wave' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
+            assert 'pose-even' in page.locator('#nw-tut-sprite').evaluate('e => getComputedStyle(e).animationName')
 
             # Finish tutorial -> reloading /home must NOT re-open tutorial
             page.locator('#nw-tut-next').click()

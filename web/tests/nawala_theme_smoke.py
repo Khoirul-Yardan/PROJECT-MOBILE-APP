@@ -81,10 +81,10 @@ def main():
                             action=page.locator('#home-actions > button.card').first
                             assert action.locator(':scope > div').bounding_box()['width'] >= action.bounding_box()['width']-90, 'primary action uses available width'
                         expected = 'medis' if mode == 'medis' else 'nawala'
-                        assert "perawat.webp" in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                        assert "maskot-sapa.webp" in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
                         for theme in ['nawala','medis']:
                             page.evaluate('(t)=>window.aiHubTheme.set(t)',theme)
-                            assert "perawat.webp" in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+                            assert "maskot-sapa.webp" in mascot.evaluate('(e)=>getComputedStyle(e).backgroundImage')
                         page.evaluate('(t)=>window.aiHubTheme.set(t)',expected)
                         page.wait_for_load_state('networkidle')
                         if width in [390,1280]:

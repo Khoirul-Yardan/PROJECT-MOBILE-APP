@@ -5,7 +5,7 @@ import { signOut } from '../db.js';
 
 export default function welcome(root) {
   const el = h(`<main class="nurse-auth"><section class="card">
-    ${logoSvg(52)}<img class="nurse-mascot" src="assets/perawat.webp" width="112" height="112" alt="">
+    ${logoSvg(52)}<span class="nurse-mascot" aria-hidden="true"></span>
     <h1>Selamat datang, Perawat</h1>
     <p>Admin meninjau akses sebelum Anda dapat mendokumentasikan percakapan pasien. Ingin panduan saat akses aktif?</p>
     <button class="btn btn-primary" data-exp="baru">Ya, tampilkan panduan</button>

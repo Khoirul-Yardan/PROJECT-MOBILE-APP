@@ -44,30 +44,30 @@ def measure(browser, directory, path, selector):
     try:
         page.goto(origin + path, wait_until='commit')
         page.locator(selector).first.wait_for()
-        page.wait_for_function('performance.getEntriesByType("resource").some(e=>e.name.split("?")[0].endsWith("perawat.webp"))')
+        asset = 'perawat.webp' if path == '/' else 'maskot-sapa.webp'
+        page.wait_for_function('file=>performance.getEntriesByType("resource").some(e=>e.name.split("?")[0].endsWith(file))', arg=asset)
         ready = page.evaluate('Math.round(performance.now())')
         if path == '/':
             page.locator('#guide-play').click()
             page.wait_for_function('document.querySelector("#guide").dataset.speaking==="true"')
             selector = '#guide .bird-wing'
-        elif path == '/#/login':
-            page.locator('#ob-login').click()
-            selector = '.nurse-mascot'
+        else:
+            assert 'motif.webp' in page.evaluate('getComputedStyle(document.body).backgroundImage')
         fps = page.evaluate('''async selector => {
           const node = document.querySelector(selector);
-          if (!['explain','nurse-wave'].includes(getComputedStyle(node).animationName)) throw Error('Missing animation');
+          if (!['explain','pose-even'].includes(getComputedStyle(node).animationName)) throw Error('Missing animation');
           const start = performance.now();
           const transforms = new Set();
           while (performance.now()-start < 2000) {
             await new Promise(requestAnimationFrame);
-            transforms.add(getComputedStyle(node).transform);
+            transforms.add(selector.includes('bird-wing') ? getComputedStyle(node).transform : getComputedStyle(node,'::after').opacity);
           }
           return Math.round(transforms.size * 1000 / (performance.now()-start));
         }''', selector)
         images = page.evaluate('''performance.getEntriesByType('resource').filter(e=>/\\.(png|webp|jpg)/.test(e.name)).map(e=>e.name.split('/').pop().split('?')[0])''')
-        print(path, ready, 'ms', fps, 'distinct transforms/s', images)
+        print(path, ready, 'ms', fps, 'distinct animation values/s', images)
         assert fps >= 30 and not errors, errors
-        assert set(images) <= {'logo-nw.webp','perawat.webp'}
+        assert set(images) <= {'logo-nw.webp',asset,'motif.webp'}
     finally:
         page.close()
         server.shutdown()
@@ -77,6 +77,6 @@ if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='chrome')
         measure(browser, ROOT.parents[1]/'landingpage'/'public', '/', '#guide .guide-sprite')
-        measure(browser, ROOT, '/#/login', '.nurse-intro img')
+        measure(browser, ROOT, '/#/login', '.nurse-greeting')
         measure(browser, ROOT, '/#/home', '.home-greeting .nawala-companion')
         browser.close()

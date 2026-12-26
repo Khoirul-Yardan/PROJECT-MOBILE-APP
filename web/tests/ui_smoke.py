@@ -194,8 +194,8 @@ def main():
             page.goto(f'{origin}/#/home')
             page.locator('#home-tutorial-btn').click()
             sprite = page.locator('#nw-tut-sprite')
-            assert 'perawat.webp' in sprite.evaluate('(e)=>getComputedStyle(e).backgroundImage')
-            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'nurse-wave'
+            assert 'maskot-sapa.webp' in sprite.evaluate('(e)=>getComputedStyle(e).backgroundImage')
+            assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'pose-even'
             page.locator('#nw-tut-motion').click()
             assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'none'
             page.locator('#nw-tut-skip').click()

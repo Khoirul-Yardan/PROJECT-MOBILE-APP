@@ -560,17 +560,8 @@ button.rag-profile { display:flex; flex-direction:column; gap:6px; align-items:f
 .nw-tut-avatar-wrap { position:relative; display:flex; flex-direction:column; align-items:center; }
 .nw-guide-sprite {
   width:90px; height:105px; position:relative; z-index:1;
-  background-image:url('assets/nawala-mascot-guide-sheet.png');
-  background-size:1200% 400%; background-repeat:no-repeat;
-  background-position-x:0%; background-position-y:0%;
-  animation:nw-guide-frames 1.32s steps(1,end) infinite;
   filter:drop-shadow(0 5px 4px rgba(20,24,22,.22));
 }
-.nw-guide-sprite[data-anim="menyapa"] { background-position-y:0%; }
-.nw-guide-sprite[data-anim="menunjuk"] { background-position-y:33.3333%; }
-.nw-guide-sprite[data-anim="berhasil"] { background-position-y:66.6667%; }
-.nw-guide-sprite[data-anim="berpikir"] { background-position-y:100%; }
-.nw-tut-layer.is-motion-paused .nw-guide-sprite { animation:none; background-position-x:36.3636%; }
 .nw-guide-shadow { width:56px; height:7px; margin-top:-4px; border-radius:50%; background:rgba(20,24,22,.22); }
 .nw-tut-mood {
   font-size:10px; font-weight:700; color:var(--accent-ink); padding:2px 8px;
@@ -606,20 +597,6 @@ button.rag-profile { display:flex; flex-direction:column; gap:6px; align-items:f
 .nw-tut-prev { flex:0 0 auto; }
 .nw-tut-cta { flex:0 0 auto; }
 .nw-tut-next { flex:1; min-width:88px; }
-@keyframes nw-guide-frames {
-  0% { background-position-x:0%; }
-  8.333% { background-position-x:9.0909%; }
-  16.667% { background-position-x:18.1818%; }
-  25% { background-position-x:27.2727%; }
-  33.333% { background-position-x:36.3636%; }
-  41.667% { background-position-x:45.4545%; }
-  50% { background-position-x:54.5455%; }
-  58.333% { background-position-x:63.6364%; }
-  66.667% { background-position-x:72.7273%; }
-  75% { background-position-x:81.8182%; }
-  83.333% { background-position-x:90.9091%; }
-  91.667%, 100% { background-position-x:100%; }
-}
 @keyframes nw-tut-in {
   from { opacity:0; transform:translateY(8px); }
   to { opacity:1; transform:none; }
@@ -636,7 +613,6 @@ button.rag-profile { display:flex; flex-direction:column; gap:6px; align-items:f
 }
 @media(prefers-reduced-motion:reduce) {
   .nw-tut-card, .nw-guide-sprite { animation:none !important; }
-  .nw-guide-sprite { background-position-x:36.3636%; }
   .nw-tut-spotlight { transition:none; }
 }
 
