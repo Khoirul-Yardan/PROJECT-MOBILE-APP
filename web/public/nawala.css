@@ -2,7 +2,7 @@
    untuk dibaca; bidang gelap hanya menandai sapaan dan navigasi desktop. */
 :is(:root,.theme-preview)[data-theme="nawala"] {
   --bg:#f5f3ee; --surface:#fffefa; --surface-sunken:#ebe8e1;
-  --ink:#252826; --ink-muted:#62655f; --ink-faint:#71746d;
+  --ink:#252826; --ink-muted:#494d48; --ink-faint:#585c54;
   --accent:#803c3d; --accent-ink:#703234; --accent-tint:#f1e3df;
   --line:#deded5; --line-strong:#bfc2b7;
   --mint:#e9eee6; --butter:#f1ead8; --sky:#e8eceb; --lilac:#eee5e2;
@@ -37,7 +37,7 @@
 :root[data-theme] .section-title { font-size:17px; letter-spacing:-.4px; }
 :root[data-theme] #home-actions > button.card { padding:20px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; background:var(--surface); }
 :root[data-theme] #home-actions .card strong { line-height:1.5; }
-:root[data-theme] #home-actions > .row .card { border-color:var(--line); background:transparent; }
+:root[data-theme] #home-actions > .row .card { border-color:var(--line); background:var(--surface); }
 :root[data-theme] #home-recent .empty-state { margin-top:14px; padding:24px 18px; border:1px solid var(--line); border-radius:10px; background:transparent; text-align:left; color:var(--ink-muted); }
 :root[data-theme] .page-intro { padding:22px; background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; gap:16px; }
 :root[data-theme] .page-intro::after { content:none; }
@@ -64,7 +64,7 @@
 :root[data-theme] .web-nav { border:1px solid var(--line); padding:6px; gap:2px; background:var(--surface); box-shadow:0 4px 16px #2528260d; }
 :root[data-theme] .web-nav button { min-height:56px; padding:6px 2px; gap:4px; border:0; border-radius:9px; background:transparent; }
 :root[data-theme] .web-nav button .icon { width:22px; height:22px; }
-:root[data-theme] .web-nav button > span:last-child { display:block; min-height:0; padding:0; border:0; border-radius:0; background:none; color:inherit; font-size:10px; line-height:1.4; letter-spacing:0; }
+:root[data-theme] .web-nav button > span:last-child { display:block; min-height:0; padding:0; border:0; border-radius:0; background:none; color:inherit; font-size:11px; line-height:1.4; letter-spacing:0; }
 :root[data-theme] .web-nav button[aria-current="page"] { background:var(--accent-tint); color:var(--accent-ink); box-shadow:none; border:0; }
 :root[data-theme] .web-nav button[aria-current="page"] > span:last-child { background:none; color:inherit; border:0; }
 .theme-preview[data-theme="nawala"] .preview-card { background:#282f2b; border:0; border-radius:6px; }
@@ -112,7 +112,7 @@
   :root[data-theme] .home-greeting .nawala-companion { width:68px; height:112px; }
   :root[data-theme] .page-intro { padding:18px 0; }
   :root[data-theme] .page-intro .nawala-companion { width:60px; height:82px; }
-  :root[data-theme] .web-nav button > span:last-child { font-size:9px; }
+  :root[data-theme] .web-nav button > span:last-child { font-size:10px; }
 }
 @media(min-width:1024px) {
   :root[data-theme] .web-nav { padding:22px 14px; gap:8px; background:#282f2b; border:0; color:#fff9e9; }
@@ -120,7 +120,7 @@
   :root[data-theme] .nav-brand strong { font:600 20px Georgia,serif; letter-spacing:1px; }
   :root[data-theme] .nav-brand > span { color:#c9cfc3; }
   :root[data-theme] .web-nav button { min-height:48px; padding:12px; gap:12px; color:#d6dccf; }
-  :root[data-theme] .web-nav button > span:last-child { width:auto; flex:1; text-align:left; font-size:12px; }
+  :root[data-theme] .web-nav button > span:last-child { width:auto; flex:1; text-align:left; font-size:14px; }
   :root[data-theme] .web-nav button[aria-current="page"] { background:#f1e8d5; color:#282f2b; }
   :root[data-theme] .web-nav button:focus-visible { outline-color:#e2c28c; }
   :root[data-theme] .home-page .home-greeting { padding:32px; grid-template-columns:minmax(0,1fr) 130px; }
@@ -130,7 +130,7 @@
 /* Warna dan kecerahan dapat dipilih terpisah dari akses ruang kerja. */
 :is(:root,.theme-preview)[data-theme="medis"] {
   --bg:#f1f7fe; --surface:#fff; --surface-sunken:#e3effb;
-  --ink:#102847; --ink-muted:#47607a; --ink-faint:#516984;
+  --ink:#102847; --ink-muted:#304b66; --ink-faint:#3c5670;
   --accent:#075db8; --accent-ink:#064c99; --accent-tint:#d8edff;
   --line:#cedff0; --line-strong:#9bb9d7;
   --mint:#d8f6f4; --butter:#e6f3ff; --sky:#d8edff; --lilac:#e6ecff;

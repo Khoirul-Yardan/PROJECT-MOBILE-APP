@@ -23,25 +23,25 @@
 body {
   --motif:url('assets/motif.webp');
   --tile:440px auto;
-  background-image:var(--motif);
+  background-image:none;
   background-size:var(--tile);
 }
 :root[data-appearance="light"] .nurse-auth .card {
-  background-image:linear-gradient(to bottom,transparent,var(--surface) 148px),var(--motif);
+  background-image:linear-gradient(to bottom,#ffffffac,var(--surface) 148px),var(--motif);
   background-size:auto,300px auto;
 }
-:root[data-appearance="dark"] body {
-  background-image:none;
-}
-:root[data-appearance="dark"] body::before {
+body::before {
   content:"";
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
   background:var(--motif) center top/var(--tile);
+  opacity:.13;
+}
+:root[data-appearance="dark"] body::before {
   filter:invert(1) hue-rotate(180deg);
-  opacity:.55;
+  opacity:.08;
 }
 @media (max-width:600px) {
   body { --tile:300px auto; }
