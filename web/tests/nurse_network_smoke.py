@@ -50,6 +50,9 @@ def measure(browser, directory, path, selector):
             page.locator('#guide-play').click()
             page.wait_for_function('document.querySelector("#guide").dataset.speaking==="true"')
             selector = '#guide .bird-wing'
+        elif path == '/#/login':
+            page.locator('#ob-login').click()
+            selector = '.nurse-mascot'
         fps = page.evaluate('''async selector => {
           const node = document.querySelector(selector);
           if (!['explain','nurse-wave'].includes(getComputedStyle(node).animationName)) throw Error('Missing animation');
@@ -74,6 +77,6 @@ if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='chrome')
         measure(browser, ROOT.parents[1]/'landingpage'/'public', '/', '#guide .guide-sprite')
-        measure(browser, ROOT, '/#/login', '.nurse-mascot')
+        measure(browser, ROOT, '/#/login', '.nurse-intro img')
         measure(browser, ROOT, '/#/home', '.home-greeting .nawala-companion')
         browser.close()

@@ -34,11 +34,21 @@ def main():
             page.route('**/*', intercept)
             for width in [320,390,768,1024,1440]:
                 page.set_viewport_size({'width': width, 'height': 844})
-                page.goto(origin + '/#/login')
+                page.goto(f'{origin}/?width={width}#/login')
+                page.locator('#ob-login').wait_for()
+                assert page.locator('#auth-form').is_hidden()
+                assert page.locator('.nurse-intro li').count() == 3
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                if width == 390:
+                    page.wait_for_timeout(300)
+                    page.screenshot(path=str(output / 'login-intro.png'), full_page=True)
+                page.locator('#ob-login').click()
                 page.locator('#email').wait_for()
                 assert page.locator('#email').evaluate('(e)=>e!==document.activeElement')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
-                page.locator('#alternate').click()
+                page.locator('#back-intro').click()
+                page.locator('#ob-register').click()
+                assert page.locator('#submit').inner_text() == 'Buat akun'
                 page.locator('#email').fill('fictional@example.test')
                 page.locator('#password').fill('fictional-password')
                 page.locator('#pw-toggle').click()

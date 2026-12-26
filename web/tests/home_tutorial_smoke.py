@@ -53,7 +53,7 @@ def main():
 
             # 1. Simulate brand-new account registration -> /welcome -> /home auto-starts tutorial
             page.goto(f'{origin}/#/login')
-            page.locator('#alternate').click()
+            page.locator('#ob-register').click()
             page.locator('#email').fill('perawat.baru@gmail.com')
             page.locator('#password').fill('rahasia123')
             page.locator('#submit').click()

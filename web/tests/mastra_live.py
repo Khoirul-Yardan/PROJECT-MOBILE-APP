@@ -30,6 +30,7 @@ def main():
             try:
                 stage = 'login'
                 page.goto(origin + '/#/login')
+                page.locator('#ob-login').click()
                 page.locator('#email').fill(login['email'])
                 page.locator('#password').fill(login['password'])
                 page.locator('#submit').click()

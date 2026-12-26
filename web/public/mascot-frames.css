@@ -7,6 +7,15 @@
 .nw-guide-sprite { background: url('assets/perawat.webp') center/contain no-repeat !important; aspect-ratio:1; height:auto; }
 .nurse-auth { margin:auto; max-width:460px; padding:clamp(16px,6vh,72px) 16px; }
 .nurse-auth .card { padding:clamp(18px,5vw,32px); }
+.nurse-intro > img { display:block; margin:8px auto; width:clamp(84px,17vh,144px); height:auto; object-fit:contain; }
+.nurse-auth .nurse-intro h1 { margin-top:10px; text-wrap:balance; }
+.nurse-intro p, .nurse-intro ol { line-height:1.5; }
+.nurse-intro ol { padding-left:22px; margin:16px 0 22px; }
+.nurse-intro li { padding-left:4px; margin-bottom:8px; }
+.nurse-intro li::marker { font-weight:700; }
+.nurse-auth #back-intro { display:block; margin:14px auto 0; }
+.nurse-auth h1:focus { outline:none; }
+@keyframes auth-enter { from { opacity:0; } }
 .nurse-auth h1 { font-size:25px; margin:22px 0 8px; }
 .nurse-auth .field { clear:both; padding-top:12px; }
 .nurse-auth [hidden] { display:none !important; }
@@ -14,6 +23,7 @@
 .nurse-auth #error { color:var(--ink); font-size:14px; }
 .nurse-mascot { float:right; margin:0 -8px 12px 8px; }
 @media (prefers-reduced-motion:no-preference) {
+  .nurse-auth .card { animation:auth-enter .18s ease-out; }
   .nurse-mascot, .nw-guide-sprite, :root[data-theme] .nawala-companion {
     transform-origin:50% 95%; animation:nurse-wave 3s ease-in-out infinite;
   }

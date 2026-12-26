@@ -4,10 +4,23 @@ import { navigate } from '../router.js';
 
 export default function login(root) {
   const el = h(`<main class="nurse-auth">
-    <form class="card" id="auth-form" novalidate>
+    <section class="card nurse-intro" aria-labelledby="welcome-title">
+      <div class="row">${logoSvg(46)}<strong>NAWALA</strong></div>
+      <img src="assets/perawat.webp" alt="" width="144" height="144">
+      <h1 id="welcome-title" tabindex="-1">Selamat datang di NAWALA</h1>
+      <p>NAWALA membantu perawat mencatat percakapan dengan pasien.</p>
+      <ol>
+        <li>Rekam percakapan di aplikasi Android dengan izin pasien.</li>
+        <li>AI menyusun draf catatan dari percakapan.</li>
+        <li>Cocokkan draf dengan transkrip asli dan perbaiki sebelum dibagikan kepada dokter.</li>
+      </ol>
+      <button class="btn btn-primary" id="ob-login">Masuk</button>
+      <button class="btn btn-outline" id="ob-register">Buat akun perawat</button>
+    </section>
+    <form class="card" id="auth-form" novalidate hidden>
       <div class="row">${logoSvg(46)}<strong>NAWALA</strong></div>
       <img class="nurse-mascot" src="assets/perawat.webp" alt="" width="112" height="112">
-      <h1 id="title"></h1><p class="muted" id="intro"></p>
+      <h1 id="title" tabindex="-1"></h1><p class="muted" id="intro"></p>
       <div class="field"><label for="email">Alamat Gmail</label>
         <input id="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required></div>
       <div class="field" hidden><label for="otp">Kode verifikasi dari Gmail</label>
@@ -19,6 +32,7 @@ export default function login(root) {
       <button id="submit" class="btn btn-primary"></button>
       <button type="button" class="btn-text" id="forgot">Lupa kata sandi?</button>
       <button type="button" class="btn btn-outline" id="alternate"></button>
+      <button type="button" class="btn-text" id="back-intro">Tentang NAWALA</button>
     </form></main>`);
   root.append(el);
   const $ = id => el.querySelector('#' + id);
@@ -33,6 +47,7 @@ export default function login(root) {
   };
   function show(next, notice = '') {
     mode = next;
+    $('back-intro').hidden = !['login','register'].includes(mode);
     const [title, intro, submit] = states[mode];
     $('title').textContent = title;
     $('intro').textContent = intro;
@@ -68,7 +83,7 @@ export default function login(root) {
   };
   $('auth-form').onsubmit = async event => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || $('auth-form').hidden) return;
     const address = email.value.trim().toLowerCase();
     const fail = text => { $('error').textContent = text; };
     if (!isGmail(address) || !email.validity.valid) return fail('Gunakan alamat @gmail.com.');
@@ -112,6 +127,20 @@ export default function login(root) {
       el.querySelectorAll('button,input').forEach(b => b.disabled = false);
     }
   };
-  show('login');
+  const welcome = el.querySelector('.nurse-intro');
+  function openForm(next) {
+    show(next);
+    welcome.hidden = true;
+    $('auth-form').hidden = false;
+    $('title').focus();
+  }
+  $('ob-login').onclick = () => openForm('login');
+  $('ob-register').onclick = () => openForm('register');
+  $('back-intro').onclick = () => {
+    $('auth-form').reset();
+    $('auth-form').hidden = true;
+    welcome.hidden = false;
+    $('welcome-title').focus();
+  };
   return { dispose: discard };
 }

@@ -31,7 +31,7 @@ def main():
                     route.fulfill(body='')
             page.route('**/*', intercept)
             page.goto(f'{origin}/#/login')
-            page.locator('#alternate').click()
+            page.locator('#ob-register').click()
             page.locator('#email').fill('layout.fixture@gmail.com')
             page.locator('#password').fill('fictional-test-password')
             page.locator('#submit').click()
