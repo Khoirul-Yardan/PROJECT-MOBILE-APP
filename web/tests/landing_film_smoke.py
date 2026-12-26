@@ -1,4 +1,4 @@
-﻿"""Putar cerita lengkap tanpa navigasi manual, senyap dan dengan narasi."""
+"""Putar cerita lengkap tanpa navigasi manual, senyap dan dengan narasi."""
 import os
 from playwright.sync_api import sync_playwright
 
@@ -25,15 +25,18 @@ def main():
         for voice in (False, True):
             if voice:
                 page.evaluate('visits.length = 0')
-                page.locator('#guide-motion').click()
+                page.locator('.watch-again').click()
                 page.locator('#guide-play').click()
-            page.wait_for_selector('[data-section="anamnesis"][data-beat="tts"]', timeout=27000)
+            page.wait_for_selector('[data-section="anamnesis"][data-beat="tts"]', timeout=67000)
             assert 'Suara aplikasi' in page.locator('.balloon').inner_text()
             if voice:
                 assert page.evaluate('!track.paused && track.currentTime >= 7')
-            page.wait_for_selector('[data-beat="onset"] .chart', timeout=17000)
+            page.wait_for_selector('[data-beat="onset"] .chart', timeout=35000)
             assert 'Sejak pagi' in page.locator('.chart').inner_text()
-            page.wait_for_function("document.querySelector('#guide-status').textContent==='Cerita selesai'", timeout=20000)
+            page.wait_for_function("document.querySelector('#guide-status').textContent==='Cerita selesai'", timeout=48000)
+            assert page.locator('#resources[open] #install').is_visible()
+            assert page.locator('.install-steps').get_attribute('open') is not None
+            assert page.locator('#install a[href="/buka"]').is_visible()
             assert page.evaluate('visits') == expected, page.evaluate('visits')
             assert page.evaluate('track.paused')
             print('PASS autoplay', 'Gemini' if voice else 'senyap', flush=True)

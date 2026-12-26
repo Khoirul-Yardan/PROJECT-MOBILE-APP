@@ -5,7 +5,7 @@
 <title>NAWALA — Aplikasi dokumentasi keperawatan</title>
 <meta name="description" content="Aplikasi perawat untuk dokumentasi percakapan perawat–pasien. Dari suara menjadi transkrip dan draf catatan yang bisa ditinjau kembali.">
 <link rel="icon" href="/logo-nw.webp?v=4"><link rel="preload" as="image" href="perawat.webp?v=4">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=ward1"><script src="landing.js" defer></script><script src="guide.js?v=ward1" defer></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=ward2"><link rel="stylesheet" href="demos.css"><script src="landing.js" defer></script><script src="guide.js?v=ward2" defer></script>
 </head>
 <body>
 <a class="skip" href="#konten">Lewati navigasi</a>
@@ -14,8 +14,8 @@
 <nav aria-label="Materi">
 <a href="#top">Kenalan</a><a href="#fitur-rekam">Rekam</a><a href="#fitur-komunikasi">Papan</a><a href="#anamnesis">Anamnesis</a><a href="#fitur-ai">Dokumen</a><a href="#cara-kerja">Tinjau</a><a href="#unduh">Unduh</a>
 </nav>
-<button class="gallery-link" data-panel="tampilan">Tampilan</button>
-<a class="button primary" href="/buka" target="_blank" rel="noopener">Buka aplikasi ↗</a>
+<button class="gallery-link" aria-haspopup="dialog" data-panel="tampilan">Tampilan</button>
+<a class="button primary" href="/buka" target="_blank" rel="noopener">Buka web ↗</a>
 </div></header>
 <main id="konten">
   <div class="wrap stage" id="guide">
@@ -64,7 +64,7 @@
     <path fill="#ffb177" d="M839 192l19 42-46 25-32-40Z"/>
     <path fill="#5a8cd3" d="M763 220q28 16 77-16q47 9 79 103H644Z"/>
     <path fill="none" stroke="#c8e8ff" stroke-width="10" d="M762 222q44 40 89-16"/>
-    <g class="patient-head">
+    <g id="patient-face" class="patient-head">
       <path fill="#f3aa75" d="M762 115q-29 25-17 73q4 42 49 34q41-6 61-53l-15-50Z"/>
       <path fill="#193858" d="M744 153q-34-38 12-56q48-39 94 7q45 27-6 97l-21-29-5-29q-35 13-59-6Z"/>
       <circle cx="831" cy="171" r="13" fill="#f3aa75"/>
@@ -91,7 +91,7 @@
   <circle cx="461" cy="208" r="9" fill="white" stroke="#194766" stroke-width="4"/>
   <rect x="371" y="247" width="42" height="30" rx="5" fill="#fff"/>
   <path stroke="#f8665b" stroke-width="5" d="M385 254v16m-8-8h16"/>
-  <g class="nurse-head">
+  <g id="nurse-face" class="nurse-head">
     <circle cx="357" cy="86" r="33" fill="#123453"/>
     <path fill="#1b405e" d="M367 145q-37-89 44-103q70-9 64 75l-57 41Z"/>
     <path fill="#f9b789" d="M389 104q35-10 48-38q8 24 36 33q12 60-36 62q-28 3-48-30Z"/>
@@ -118,6 +118,33 @@
 </svg>
 
       <div class="balloon"></div>
+      <div class="demo" hidden aria-hidden="true">
+        <div class="actor">
+          <svg class="portrait" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="79" fill="#fff5cf"/>
+            <g class="demo-nurse">
+              <path d="M18 160q0-44 62-44t62 44" fill="#078579"/>
+              <use href="#nurse-face" transform="translate(-247 -3) scale(.8)"/>
+            </g>
+            <g class="demo-patient">
+              <path d="M15 160q5-47 65-47t65 47" fill="#597dc2"/>
+              <use href="#patient-face" transform="translate(-565 -51) scale(.81)"/>
+            </g>
+          </svg>
+          <span></span>
+        </div>
+        <div class="device">
+          <div class="device-title"></div>
+          <div class="device-body"></div>
+          <div class="finger">
+            <svg viewBox="0 0 100 140">
+              <path fill="#ffbb8e" stroke="#153350" stroke-width="4" d="M17 82 5 65Q0 53 11 51Q17 50 29 64V13C29 0 46 0 46 13V49Q54 39 62 50Q73 44 78 56Q94 54 94 70V90L86 111L92 138H36L33 108Z"/>
+              <path fill="#078779" stroke="#153350" stroke-width="4" d="M29 111H91L96 142H31Z"/>
+              <path fill="none" stroke="#c56b49" stroke-width="3" d="M46 49v13m16-12v14m16-8v11M29 64q17 6 16 23"/>
+            </svg>
+          </div>
+        </div>
+      </div>
       <div class="chart">
         <small>NAWALA &nbsp; / &nbsp; CONTOH DRAF</small>
         <strong>Pengkajian keperawatan</strong>
@@ -193,6 +220,7 @@
     <div class="material">
       <p id="guide-caption"></p>
       <div class="example"></div>
+      <button class="try-demo" type="button">Lihat contoh</button>
     </div>
   </div>
   <div class="wrap controls">
@@ -214,24 +242,24 @@
   <div class="section-heading">
     <div class="eyebrow">Tampilan aplikasi</div>
     <h2 id="gallery-title">Lihat NAWALA di layar ponsel</h2>
-    <p>Ketuk gambar untuk memperbesar. Semua nama dan data di sini adalah contoh fiktif.</p>
+    <p>Ketuk gambar untuk memperbesar. Di HP, menu ada di bawah. Di komputer, menu ada di sisi kiri. Data dalam contoh ini fiktif.</p>
   </div>
   <div class="screen-grid">
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Beranda">
       <img width="585" height="1416" data-src="screens/home.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
-      <strong>Beranda</strong><span>Mulai sesi atau buka catatan terbaru.</span>
+      <strong>Beranda</strong><span>Lihat catatan terbaru. Ketuk tanda tanya di kanan atas untuk memutar panduan.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Bot Perawat">
       <img width="585" height="1416" data-src="screens/bots.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
-      <strong>Bot Perawat</strong><span>Pilih Bot BPJS, Papan Komunikasi, atau Anamnesis Terpandu.</span>
+      <strong>Bot Perawat</strong><span>Di menu Bot, pilih Papan Komunikasi. Di Android, tersedia juga Bot BPJS dan Anamnesis Terpandu.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Papan Komunikasi">
       <img width="585" height="1416" data-src="screens/papan-komunikasi.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
-      <strong>Papan Komunikasi</strong><span>Pasien bisa memilih keluhan atau kebutuhan dengan satu sentuhan.</span>
+      <strong>Papan Komunikasi</strong><span>Di tab Papan, sentuh Haus untuk menyampaikan “Saya haus, minta minum”.</span>
     </button>
     <button class="screen-card" type="button" aria-haspopup="dialog" aria-label="Perbesar tampilan Dokumentasi">
       <img width="585" height="1416" data-src="screens/bpjs.jpg" loading="lazy" decoding="async" fetchpriority="low" alt="">
-      <strong>Dokumentasi</strong><span>Cari dan tinjau catatan sebelum dibagikan.</span>
+      <strong>Dokumentasi</strong><span>Cari sesi dan cocokkan draf dengan ucapan asli sebelum membagikannya.</span>
     </button>
   </div>
   <dialog id="screen-viewer" aria-labelledby="screen-name">
@@ -252,10 +280,40 @@
 <button class="step" type="button" data-step="2" aria-pressed="false"><span class="step-number">03</span><span><b>Tinjau, lalu bagikan</b><small>Periksa dan edit sebelum dibagikan.</small></span><i aria-hidden="true">↗</i></button></div>
 <div class="workflow-screen" aria-live="polite"><div class="screen-top"><span class="pixel-label">Contoh</span><span id="step-count">1 dari 3</span></div><div id="step-preview"></div></div></div>
 <p class="clinical-note">AI hanya membantu menyusun catatan. Dokter memverifikasi diagnosis di luar aplikasi.</p></div></section>
-<section class="download-section wrap" id="install"><div class="download-box reveal"><img class="download-emblem" src="logo-nw.webp?v=4" alt="" aria-hidden="true"><span class="eyebrow">Mulai menggunakan NAWALA</span><h2>Pilih perangkat Anda</h2><p>Unduh aplikasi untuk merekam percakapan di Android. Untuk meninjau catatan, Anda juga bisa membuka versi web.</p><div class="actions"><a class="button primary" href="/NAWALA.apk?v=833b505d90ce" download="NAWALA.apk">Unduh untuk Android <span aria-hidden="true">↓</span></a><a class="button outline" href="/buka" target="_blank" rel="noopener">Buka versi web <span aria-hidden="true">↗</span></a></div><span class="download-note">Versi uji 1.0.1 · 23 Desember 2026 · Android 7.0+ · 42 MiB<br>Buka NAWALA.apk, pilih Instal atau Perbarui, lalu masuk ke akun Anda.</span>
+<section id="install" aria-labelledby="install-title">
+  <div class="invitation">
+    <img src="perawat.webp?v=4" alt="">
+    <div><div class="eyebrow">NAWALA untuk perawat</div>
+    <h2 id="install-title">Mau mulai dari mana?</h2>
+    <p>Pilih Android untuk semua menu perawat, atau coba fitur yang tersedia di browser.</p></div>
+  </div>
+  <div class="platforms">
+    <article>
+      <h3>Aplikasi Android</h3>
+      <p>Semua menu perawat, termasuk perekaman Bot BPJS, Anamnesis Terpandu dan ekspor berkas PDF atau DOCX.</p>
+      <a class="button primary" href="/NAWALA.apk?v=833b505d90ce" download="NAWALA.apk">Unduh APK Android ↓</a>
+      <small>Android 7.0 ke atas · 42 MiB</small>
+    </article>
+    <article>
+      <h3>Versi web</h3>
+      <p>Buka Beranda, Bot untuk Papan Komunikasi, Dokumentasi dan Lainnya untuk akun serta tema. Rekaman suara memerlukan aplikasi Android.</p>
+      <a class="button outline" href="/buka" target="_blank" rel="noopener">Pratinjau website ↗</a>
+      <small>Masuk untuk mengakses catatan milik Anda.</small>
+    </article>
+  </div>
+  <details class="install-steps" open><summary>Cara memasang di Android</summary>
+    <ol>
+      <li>Ketuk <b>Unduh APK Android</b> di ponsel dan tunggu hingga selesai.</li>
+      <li>Buka <b>NAWALA.apk</b> dari notifikasi atau folder Unduhan.</li>
+      <li>Jika Android meminta izin pemasangan, periksa sumber berkas terlebih dahulu. Pilih <b>Instal</b> atau <b>Perbarui</b>.</li>
+      <li>Buka NAWALA, masuk atau buat akun perawat. Izinkan mikrofon saat akan merekam dengan persetujuan pasien.</li>
+    </ol>
+  </details>
 <details class="install-help"><summary>Aplikasi tidak bisa dipasang?</summary>
 <p>Pastikan Android 7.0 atau lebih baru dan ruang penyimpanan cukup. Jika unduhan terputus, unduh ulang lewat browser dan tunggu sampai selesai (44.076.864 byte).</p>
 <p>Jika pembaruan ditolak, jangan hapus aplikasi lama. Catat pesan lengkap dari Android, model ponsel, dan versi Android untuk admin.</p>
-<a href="/NAWALA.sha256" download>Unduh nilai SHA-256 untuk memeriksa berkas</a></details></div></section>
+<a href="/NAWALA.sha256" download>Unduh nilai SHA-256 untuk memeriksa berkas</a></details>
+  <button type="button" class="watch-again">↻ Putar cerita dari awal</button>
+</section>
 </dialog>
 </body></html>
