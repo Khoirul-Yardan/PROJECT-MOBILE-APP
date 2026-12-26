@@ -64,7 +64,7 @@
       actions:'<a class="apk" download="NAWALA.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
     },
   ];
-  let index = -1, narration = [], voice = false, paused = false, elapsed = 0, generation = 0;
+  let index = -1, narration = [], tracks = {}, voice = !reduced.matches, paused = false, elapsed = 0, generation = 0;
   let position = -105, origin = position;
   const stops = [0, 14, 36, 6, 0, 0, 20];
   let resumeAfterPanel = false, finished = false, choice = '';
@@ -202,6 +202,7 @@
     if (demoTime === null) {
       // Pengunjung bisa langsung memilih contoh sebelum maskot selesai berjalan.
       paint(film[index].end);
+      closeDialogue();
       demoTime = 0;
     }
     const begin = performance.now() - demoTime * 1000;
@@ -224,9 +225,82 @@
       else complete();
     }
   };
+  const names = {nurse:'Perawat', patient:'Pasien', tts:'Suara aplikasi'};
+  const speakerTag = $('.speaker-tag');
+  const splitView = $('.diarization');
+  let splitMode = '';
+  function closeDialogue() {
+    delete root.dataset.speaker;
+    root.style.removeProperty('--talk');
+    splitView.hidden = speakerTag.hidden = true;
+    splitMode = '';
+  }
+  function drawTurns(track, labelled) {
+    // Simulasi memakai waktu klip sintetis. Tidak ada identifikasi suara pengunjung.
+    const turns = track.cues.filter(c => c.role === 'nurse' || c.role === 'patient');
+    const start = turns[0].at;
+    const duration = turns.at(-1).until - start;
+    const lanes = $('.lanes'), transcript = $('.turns');
+    lanes.replaceChildren();
+    transcript.replaceChildren();
+    for (const role of ['nurse','patient']) {
+      const lane = document.createElement('div');
+      lane.className = 'lane';
+      lane.innerHTML = '<b></b><div class="soundline"></div>';
+      lane.firstChild.textContent = role === 'nurse' ? 'Pembicara 1' : 'Pembicara 2';
+      lanes.append(lane);
+    }
+    turns.forEach((turn,i) => {
+      const patient = turn.role === 'patient';
+      const wave = document.createElement('span');
+      wave.style.left = (turn.at-start)/duration*100+'%';
+      wave.style.width = (turn.until-turn.at)/duration*100+'%';
+      wave.style.setProperty('--after',i*.84+'s');
+      const samples = track.levels.slice(Math.round(turn.at*40),Math.round(turn.until*40));
+      for (let k = 0; k < 16; k++) {
+        const bar = document.createElement('i');
+        const at = Math.floor(k*samples.length/16);
+        const peak = Math.max(0,...Array.from(samples.slice(at,at+5),v=>parseInt(v,16)));
+        bar.style.height = peak/15*100+'%';
+        wave.append(bar);
+      }
+      lanes.children[Number(patient)].lastChild.append(wave);
+      const line = document.createElement('div');
+      line.className = 'turn '+turn.role;
+      line.style.setProperty('--after',i*.84+'s');
+      const label = document.createElement('b');
+      label.textContent = labelled ? names[turn.role] : 'Pembicara '+(patient ? 2 : 1);
+      line.append(label,document.createTextNode(turn.text));
+      transcript.append(line);
+    });
+    $('.diarization h2').textContent = labelled ? 'Dari konteks ke peran' : 'Siapa bicara, kapan?';
+  }
+  function dialogueAt(track, time) {
+    const cue = track.cues.reduce((last,c) => c.at <= time ? c : last,track.cues[0]);
+    const role = cue.role;
+    const person = names[role];
+    const split = role === 'split' || role === 'labels';
+    if (person) {
+      if (root.dataset.speaker !== role) root.dataset.speaker = role;
+      if (speakerTag.textContent !== person) speakerTag.textContent = person;
+    } else if (root.dataset.speaker) delete root.dataset.speaker;
+    speakerTag.hidden = !person;
+    splitView.hidden = !split;
+    if (split && splitMode !== role) drawTurns(track, role === 'labels');
+    splitMode = split ? role : '';
+    const progress = (time-cue.at)/(cue.until-cue.at);
+    const part = cue.parts && lineAt(cue.parts,progress);
+    const beat = part?.[2] || role;
+    const text = part?.[1] || cue.text;
+    const caption = person ? person+' · '+cue.text : text;
+    const bubble = person ? cue.text : cue.bubble || '';
+    return [bubble,beat,caption];
+  }
   function paint(time) {
     const scene = film[index];
-    const [,text,role] = lineAt(scene.beats,time);
+    const track = tracks[id(index)];
+    const [text,role,subtitle] = track ? dialogueAt(track,time)
+      : [...lineAt(scene.beats,time).slice(1),lineAt(scene.subtitles,time)[1]];
     if (root.dataset.beat !== role) root.dataset.beat = role;
     const speech = choice || text;
     const balloon = $('.balloon');
@@ -237,9 +311,10 @@
       ], {duration:340,easing:'ease-out'});
     }
     const caption = $('#guide-caption');
-    const subtitle = lineAt(scene.subtitles,time)[1];
-    if (caption.textContent !== subtitle) caption.textContent = subtitle;
-    document.body.style.setProperty('--time',(index + .55*Math.min(1,time/scene.end))/film.length);
+    const displayText = choice ? 'Papan Komunikasi ? '+choice : subtitle;
+    if (caption.textContent !== displayText) caption.textContent = displayText;
+    const share = index === 0 && track ? 1 : .55;
+    document.body.style.setProperty('--time',(index + share*Math.min(1,time/scene.end))/film.length);
     // Langkah mengikuti perpindahan maskot di lantai.
     const distance = stops[index] - origin;
     const walk = distance ? Math.min(1,time / Math.max(.55,Math.abs(distance)*.017)) : 1;
@@ -256,9 +331,9 @@
     }
   }
   function updateButtons() {
-    play.textContent = voice ? 'Matikan suara' : 'Dengarkan';
+    play.textContent = voice ? 'Bisukan' : play.classList.contains('needs-tap') ? 'Buka suara' : 'Dengarkan';
     play.setAttribute('aria-pressed', voice);
-    character.setAttribute('aria-label', voice ? 'Matikan suara' : 'Dengarkan maskot');
+    character.setAttribute('aria-label', voice ? 'Matikan suara' : 'Dengarkan cerita');
     pause.textContent = finished ? '↺' : paused ? '▶' : 'Ⅱ';
     pause.setAttribute('aria-label', finished ? 'Putar dari awal' : paused ? 'Lanjutkan cerita' : 'Jeda cerita');
     root.classList.toggle('guide-still', paused || reduced.matches);
@@ -270,14 +345,19 @@
     audio.pause();
     updateButtons();
     const scene = film[index];
-    const entry = narration.find(item => item.id === (scene.source || id(index)));
-    const offset = scene.start || 0;
+    const track = tracks[id(index)];
+    const entry = track || narration.find(item => item.id === (scene.source || id(index)));
+    const offset = track ? 0 : scene.start || 0;
     const start = performance.now() - elapsed * 1000;
     function tick(now) {
       if (request !== generation) return;
       elapsed = Math.max(0,voice ? audio.currentTime-offset : (now-start)/1000);
       if (elapsed >= scene.end || (voice && audio.ended)) {
-        if (!reduced.matches) return startDemo();
+        if (!reduced.matches) {
+          // Langsung lanjut dari izin pasien ke percakapan tanpa memotongnya dengan menu.
+          if (index === 0 && track) return go(1);
+          return startDemo();
+        }
 
         elapsed = scene.end;
         paint(elapsed);
@@ -286,25 +366,30 @@
       }
       paint(elapsed);
       if (!reduced.matches) {
-        const sample = envelopes[entry?.audio]?.[Math.floor((elapsed+offset)*40)];
+        const sample = (track?.levels || envelopes[entry?.audio])?.[Math.floor((elapsed+offset)*40)];
         openness += (parseInt(sample || '0',16)/15 - openness)*.52;
-        articulate(openness);
+        if (root.dataset.speaker) {
+          root.style.setProperty('--talk',openness.toFixed(2));
+          articulate(0);
+        } else articulate(openness);
       }
       frame = requestAnimationFrame(tick);
     }
     if (paused) return;
     if (demoTime !== null) return startDemo();
-    status.textContent = voice ? 'Narasi suara AI' : hint;
+    status.textContent = voice ? 'Simulasi · suara AI' : hint;
     if (!voice || !entry) return tick(performance.now());
     if (audio.getAttribute('src') !== entry.audio) audio.src = entry.audio;
     audio.currentTime = elapsed + offset;
     audio.play().then(() => {
       if (request === generation) tick(performance.now());
-    }).catch(() => {
+    }).catch(error => {
       if (request !== generation) return;
       voice = false;
+      const blocked = error.name === 'NotAllowedError';
+      play.classList.toggle('needs-tap',blocked);
       run();
-      status.textContent = 'Suara tidak tersedia. Ikuti teks.';
+      status.textContent = blocked ? 'Ketuk untuk mendengarkan' : 'Suara tidak tersedia. Ikuti teks.';
     });
   }
   function replay() {
@@ -318,6 +403,7 @@
   }
   function show(i) {
     resetDemo();
+    closeDialogue();
     if (panel.open) panel.close();
     origin = position;
     index = (i + film.length) % film.length;
@@ -348,9 +434,11 @@
     if (demoTime !== null && paused && demoTime >= demoFrames[index].length * stepSeconds) return replay();
     if (elapsed >= film[index].end) elapsed = 0;
     paused = !paused;
+    if (!paused && choice) { choice = ''; root.dataset.item = film[index].item; }
     run();
   }
   function toggleVoice() {
+    play.classList.remove('needs-tap');
     voice = !voice;
     if (voice && finished) go(0);
     else if (voice) replay();
@@ -388,9 +476,12 @@
     if (button) openPanel(button.dataset.panel);
     if (event.target.closest('[data-water],[data-help]')) {
       if (demoTime !== null) replay();
+      if (!paused) toggle();
       const water = event.target.hasAttribute('data-water');
       choice = water ? 'Saya haus, minta minum.' : 'Tolong panggil suster.';
       paint(elapsed);
+      root.dataset.speaker = 'tts';
+      speakerTag.textContent = names.tts;
       root.dataset.item = water ? 'water' : 'check';
     }
   });
@@ -451,10 +542,20 @@
     resumeAfterPanel = false;
   });
   play.disabled = character.disabled = true;
-  show(fromHash());
-  fetch('guide/narration.json').then(r => r.json()).then(data => {
+  async function readGuide(file, fallback) {
+    try {
+      const response = await fetch('guide/'+file, {cache:'no-cache'});
+      if (response.ok) return await response.json();
+    } catch { /* Teks bawaan tetap dapat dibaca. */ }
+    return fallback;
+  }
+  Promise.all([readGuide('narration.json',{sections:[]}),readGuide('dialogues.json',{})]).then(([data,dialogues]) => {
     narration = data.sections;
+    tracks = dialogues;
+    film.forEach((scene,i) => {
+      if (tracks[id(i)]) scene.end = tracks[id(i)].end;
+    });
     play.disabled = character.disabled = false;
-    if (!paused) run();
-  }).catch(() => { status.textContent = 'Panduan teks'; });
+    show(fromHash());
+  });
 })();

@@ -7,7 +7,7 @@ URL = os.getenv('LANDING_URL', 'http://localhost:8096/')
 
 def main():
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel='chrome')
+        browser = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required'])
         page = browser.new_page()
         page.set_default_timeout(6000)
         errors, requests = [], []
@@ -20,12 +20,13 @@ def main():
         page.goto(URL)
         page.wait_for_function("!document.querySelector('#guide-play').disabled")
         page.wait_for_function("document.querySelector('#guide-caption').textContent.includes('Aplikasi')")
-        assert not any('.mp3' in url for url in requests)
+        assert any('sapa-' in url for url in requests)
+        assert page.evaluate('!track.paused && track.currentTime > 0')
         page.locator('#guide-motion').click()
         before = page.locator('body').get_attribute('style')
         page.wait_for_timeout(240)
         assert before == page.locator('body').get_attribute('style')
-        page.locator('#guide-character').click()
+        page.locator('#guide-replay').click()
         page.wait_for_function('track.currentTime > .1')
         stats = page.evaluate("""async () => {
           const wing = document.querySelector('.bird-wing'), jaw = document.querySelector('.jaw');
@@ -38,7 +39,7 @@ def main():
           return [positions.size,shapes.size];
         }""")
         assert min(stats) > 10, stats
-        for i,source in enumerate(['fitur-rekam','fitur-komunikasi','fitur-komunikasi','fitur-rekam','fitur-rekam','unduh'],1):
+        for i,source in enumerate(['percakapan','kartu','terpandu','fitur-rekam','fitur-rekam','unduh'],1):
             page.locator('nav a').nth(i).click()
             page.wait_for_function("""source => track.src.includes(source+'-')
               && !track.paused && track.currentTime > .1""",arg=source)
@@ -55,6 +56,31 @@ def main():
         page.route('**/guide/audio/**', lambda route: route.abort())
         page.locator('#guide-play').click()
         page.wait_for_function("document.querySelector('#guide-status').textContent.includes('tidak tersedia')")
+        # Beberapa browser meminta interaksi pertama sebelum memutar suara.
+        tab = browser.new_page(viewport={'width': 320, 'height': 568})
+        tab.set_default_timeout(6000)
+        tab.add_init_script("""const play = HTMLMediaElement.prototype.play;
+          HTMLMediaElement.prototype.play = function() {
+            window.track = this;
+            if (!window.tried) {
+              window.tried = true;
+              return Promise.reject(new DOMException('Tap required', 'NotAllowedError'));
+            }
+            return play.call(this);
+          };
+        """)
+        tab.goto(URL + '#fitur-rekam')
+        tab.locator('#guide-play.needs-tap').click()
+        tab.wait_for_function('!track.paused && track.currentTime > .1')
+        for seconds, role in [(4,'nurse'),(7,'patient'),(10,'nurse'),(12,'patient')]:
+            tab.evaluate('s => track.currentTime=s', seconds)
+            tab.wait_for_selector(f'[data-speaker="{role}"] .speaker-tag')
+            assert tab.locator('.jaw').get_attribute('d').startswith('M354 139 C374 147 ')
+        tab.evaluate('track.currentTime = 21')
+        tab.wait_for_selector('[data-beat="labels"] .turn')
+        assert tab.locator('.lane').count() == 2
+        assert tab.locator('.soundline span').count() == 4
+        assert tab.evaluate('document.documentElement.scrollHeight <= innerHeight + 2')
         assert not errors, errors
         browser.close()
         print('PASS: animasi, narasi tiap materi, jeda, ulang, gerak terbatas, dan kegagalan audio.')

@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 def main():
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel='chrome')
+        browser = p.chromium.launch(channel='chrome', args=['--autoplay-policy=no-user-gesture-required'])
         page = browser.new_page(viewport={'width': 390, 'height': 844})
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -22,18 +22,23 @@ def main():
         start = page.locator('#guide-character').bounding_box()['x']
         page.wait_for_timeout(1800)
         assert page.locator('#guide-character').bounding_box()['x'] > start
-        for voice in (False, True):
-            if voice:
+        for voice in (True, False):
+            if not voice:
                 page.evaluate('visits.length = 0')
                 page.locator('.watch-again').click()
                 page.locator('#guide-play').click()
-            page.wait_for_selector('[data-section="anamnesis"][data-beat="tts"]', timeout=67000)
-            assert 'Suara aplikasi' in page.locator('.balloon').inner_text()
+            page.wait_for_selector('[data-section="fitur-rekam"][data-beat="split"]', timeout=40000)
+            assert page.locator('.turn').count() == 4
+            assert page.locator('.turn b').first.inner_text() == 'Pembicara 1'
+            page.wait_for_selector('[data-beat="labels"]', timeout=10000)
+            assert page.locator('.turn b').all_inner_texts() == ['Perawat','Pasien'] * 2
+            page.wait_for_selector('[data-section="anamnesis"][data-beat="tts"]', timeout=55000)
+            assert 'Suara aplikasi' in page.locator('.speaker-tag').inner_text()
             if voice:
-                assert page.evaluate('!track.paused && track.currentTime >= 7')
-            page.wait_for_selector('[data-beat="onset"] .chart', timeout=35000)
+                assert page.evaluate('!track.paused && track.currentTime > 0')
+            page.wait_for_selector('[data-beat="onset"] .chart', timeout=45000)
             assert 'Sejak pagi' in page.locator('.chart').inner_text()
-            page.wait_for_function("document.querySelector('#guide-status').textContent==='Cerita selesai'", timeout=48000)
+            page.wait_for_function("document.querySelector('#guide-status').textContent==='Cerita selesai'", timeout=58000)
             assert page.locator('#resources[open] #install').is_visible()
             assert page.locator('.install-steps').get_attribute('open') is not None
             assert page.locator('#install a[href="/buka"]').is_visible()

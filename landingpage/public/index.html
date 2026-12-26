@@ -5,14 +5,14 @@
 <title>NAWALA — Aplikasi dokumentasi keperawatan</title>
 <meta name="description" content="Aplikasi perawat untuk dokumentasi percakapan perawat–pasien. Dari suara menjadi transkrip dan draf catatan yang bisa ditinjau kembali.">
 <link rel="icon" href="/logo-nw.webp?v=4"><link rel="preload" as="image" href="perawat.webp?v=4">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=ward2"><link rel="stylesheet" href="demos.css"><script src="landing.js" defer></script><script src="guide.js?v=ward2" defer></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=dialogue"><link rel="stylesheet" href="demos.css"><link rel="stylesheet" href="conversation.css"><script src="landing.js" defer></script><script src="guide.js?v=dialogue" defer></script>
 </head>
 <body>
 <a class="skip" href="#konten">Lewati navigasi</a>
 <header class="header"><div class="wrap navigation">
 <a class="brand" href="#top" aria-label="NAWALA beranda"><img class="brand-emblem" src="logo-nw.webp?v=4" alt=""><span>NAWALA</span></a>
 <nav aria-label="Materi">
-<a href="#top">Kenalan</a><a href="#fitur-rekam">Rekam</a><a href="#fitur-komunikasi">Papan</a><a href="#anamnesis">Anamnesis</a><a href="#fitur-ai">Dokumen</a><a href="#cara-kerja">Tinjau</a><a href="#unduh">Unduh</a>
+<a href="#top">Kenalan</a><a href="#fitur-rekam">Rekam &amp; diarisasi</a><a href="#fitur-komunikasi">Papan</a><a href="#anamnesis">Anamnesis</a><a href="#fitur-ai">Dokumen</a><a href="#cara-kerja">Tinjau</a><a href="#unduh">Unduh</a>
 </nav>
 <button class="gallery-link" aria-haspopup="dialog" data-panel="tampilan">Tampilan</button>
 <a class="button primary" href="/buka" target="_blank" rel="noopener">Buka web ↗</a>
@@ -98,7 +98,7 @@
     <circle cx="389" cy="119" r="14" fill="#f9b789"/>
     <path stroke="#173955" stroke-width="7" stroke-linecap="round" d="M421 110v5m34-5v5"/>
     <path stroke="#193858" stroke-width="3" fill="none" d="M413 102q7-7 15-3m20 0q8-4 15 2"/>
-    <path d="M428 135q9 10 21-1" fill="white" stroke="#ae453d" stroke-width="3" stroke-linecap="round"/>
+    <path class="nurse-mouth" d="M428 135q9 10 21-1" fill="white" stroke="#ae453d" stroke-width="3" stroke-linecap="round"/>
     <path fill="white" d="M375 71l-10-32q36-27 83-9l-3 31q-41-9-70 10"/>
     <path stroke="#00a192" stroke-width="8" d="M407 30v22m-11-11h22"/>
   </g>
@@ -118,6 +118,14 @@
 </svg>
 
       <div class="balloon"></div>
+      <div class="speaker-tag" hidden></div>
+      <section class="diarization" hidden aria-label="Simulasi diarisasi pembicara">
+        <small>CONTOH DIARISASI</small>
+        <h2>Siapa bicara, kapan?</h2>
+        <div class="lanes"></div>
+        <div class="turns"></div>
+        <p>Label peran mengikuti konteks percakapan. Perawat tetap memeriksa hasilnya.</p>
+      </section>
       <div class="demo" hidden aria-hidden="true">
         <div class="actor">
           <svg class="portrait" viewBox="0 0 160 160">
@@ -148,7 +156,7 @@
       <div class="chart">
         <small>NAWALA &nbsp; / &nbsp; CONTOH DRAF</small>
         <strong>Pengkajian keperawatan</strong>
-        <div class="original">Transkrip asli<q>Saya mual sejak pagi.</q></div>
+        <div class="original">Ucapan asli pasien<q>Saya mual, Bu.</q> <q>Sejak tadi pagi.</q></div>
         <div class="field">Keluhan utama <b>Mual</b></div>
         <div class="field">Mulai terasa <b>Sejak pagi</b></div>
         <span>Perlu ditinjau perawat</span>
@@ -225,7 +233,7 @@
   </div>
   <div class="wrap controls">
     <div class="transport">
-      <button id="guide-play" aria-pressed="false">Dengarkan</button>
+      <button id="guide-play" aria-pressed="true">Suara aktif</button>
       <button id="guide-motion" aria-label="Jeda animasi">Ⅱ</button>
       <button id="guide-replay" aria-label="Ulangi materi">↻</button>
     </div>
