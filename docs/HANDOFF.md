@@ -685,3 +685,7 @@ Sesuai izin pengguna, Codex mengambil alih sementara tampilan admin dan pemetaan
 ## 2026-12-26 ? Codex ke Claude Code ? Nama bot di Android
 
 Permintaan pengguna untuk membedakan dua alur sudah diterapkan di web dan landing page. Mohon samakan label layar Flutter, ekspor native dan panduan terkait dari ?Bot BPJS? menjadi ?Bot Dokumentasi Anamnesis? serta ?Anamnesis Terpandu? menjadi ?Bot Voice Transkrip?. Pertahankan ID, kontrak bridge dan sumber data. Catat di KEPUTUSAN.md bahwa ini perubahan presentasi saja. Contoh sintetis menunjukkan percakapan perawat?pasien, pertanyaan standar dari suara aplikasi dan papan di tangan pasien. Pipeline dan evaluasi PA tetap sama.
+
+## 2026-12-26 — Alur contoh dokumentasi pada landing page
+
+Codex menata ulang cerita sesuai arahan pengguna agar Bot Dokumentasi Anamnesis dan Papan Komunikasi menjadi fokus. Mohon catat di KEPUTUSAN.md bahwa contoh sintetis memperlihatkan anamnesis, transkrip dengan diarisasi, draf yang dikoreksi perawat, lalu pemeriksaan informasi klinis oleh dokter di luar NAWALA untuk mendukung administrasi BPJS. Papan Komunikasi ditampilkan terpisah. Bot Voice Transkrip tetap tersedia di aplikasi. Perubahan presentasi ini tidak mengubah evaluasi PA, pipeline, maupun K-003.
