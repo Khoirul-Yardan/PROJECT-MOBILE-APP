@@ -177,6 +177,9 @@ def main():
                     page.locator(selector).wait_for()
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, path, 'overflow')
                     assert page.locator('.web-nav').is_visible() == (path != '/login')
+                    assert page.locator('.nawala-companion,.nurse-greeting,.nurse-mascot').evaluate_all(
+                        'els => els.every(e => Math.abs(e.offsetWidth - e.offsetHeight) <= 1)'
+                    ), (width, path, 'mascot ratio')
                     if path == '/bots' and width < 600:
                         for title in page.locator('.agent-card h3').all():
                             assert title.bounding_box()['width'] >= 120, (width, 'bot title squeezed')
@@ -194,6 +197,7 @@ def main():
             page.goto(f'{origin}/#/home')
             page.locator('#home-tutorial-btn').click()
             sprite = page.locator('#nw-tut-sprite')
+            assert sprite.evaluate('e => Math.abs(e.offsetWidth - e.offsetHeight) <= 1')
             assert 'maskot-sapa.webp' in sprite.evaluate('(e)=>getComputedStyle(e).backgroundImage')
             assert sprite.evaluate('(e)=>getComputedStyle(e).animationName') == 'pose-even'
             page.locator('#nw-tut-motion').click()

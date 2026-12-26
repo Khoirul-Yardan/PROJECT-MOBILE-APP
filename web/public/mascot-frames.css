@@ -52,12 +52,19 @@ body::before {
 :root[data-theme] :is(.nawala-companion,.nurse-greeting,.nurse-mascot,.nw-guide-sprite) {
   --poses:url('assets/maskot-sapa.webp');
   position:relative;
+  /* Satu pose = 160 × 160. Gunakan lebar kolom sebagai acuan tunggal. */
   height:auto;
+  flex-shrink:0;
+  align-self:center;
   aspect-ratio:1;
   background:var(--poses) 0 0/600% 100% no-repeat;
 }
 :root[data-theme] :is(.nurse-mascot,.nw-guide-sprite[data-anim="berpikir"]) {
   --poses:url('assets/maskot-baca.webp');
+}
+:root[data-theme] :is(.page-intro,.home-greeting,.chat-welcome,.illustrated-empty) .nawala-companion {
+  height:auto;
+  max-width:100%;
 }
 @keyframes pose-even {
   0% { background-position-x:0%; }

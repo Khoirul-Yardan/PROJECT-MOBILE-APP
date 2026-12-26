@@ -27,7 +27,7 @@
 :root[data-theme] .home-page .home-greeting .muted { color:#d1d6cb; line-height:1.7; max-width:400px; }
 :root[data-theme] .greeting-line { color:#e2c28c; font-size:11px; letter-spacing:1.1px; text-transform:uppercase; }
 :root[data-theme] .nawala-companion { filter:none; }
-:root[data-theme] .home-greeting .nawala-companion { width:100px; height:148px; }
+:root[data-theme] .home-greeting .nawala-companion { width:100px; }
 :root[data-theme] #home-overview { gap:0 !important; align-items:stretch; padding:4px 0 16px; border-bottom:1px solid var(--line); }
 :root[data-theme] #home-overview .card:is(:first-child,:last-child) { background:transparent; }
 :root[data-theme] #home-overview .card { border:0; border-radius:0; background:transparent; padding:12px 16px !important; }
@@ -42,7 +42,7 @@
 :root[data-theme] .page-intro { padding:22px; background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; gap:16px; }
 :root[data-theme] .page-intro::after { content:none; }
 :root[data-theme] .page-intro h2 { font:400 28px/1.16 Georgia,'Times New Roman',serif; letter-spacing:-.7px; }
-:root[data-theme] .page-intro .nawala-companion { width:76px; height:100px; }
+:root[data-theme] .page-intro .nawala-companion { width:76px; }
 :root[data-theme] .card.tappable:hover { border-color:var(--accent); background:var(--surface); }
 :root[data-theme] :is(.settings-menu,#recent-activity) { border:1px solid var(--line); border-radius:12px; }
 :root[data-theme] .settings-item { padding:18px 0; }
@@ -59,7 +59,7 @@
 :root[data-theme] .agent-card .card-action { margin-top:20px; color:var(--accent); }
 :root[data-theme] .illustrated-empty { border:1px solid var(--line); border-radius:12px; }
 :root[data-theme] .chat-welcome { border:0; }
-:root[data-theme] .chat-welcome > .nawala-companion { width:90px; height:100px; margin-bottom:8px; }
+:root[data-theme] .chat-welcome > .nawala-companion { width:90px; margin-bottom:8px; }
 :root[data-theme] .prompt-button { border-radius:8px; }
 :root[data-theme] .web-nav { border:1px solid var(--line); padding:6px; gap:2px; background:var(--surface); box-shadow:0 4px 16px #2528260d; }
 :root[data-theme] .web-nav button { min-height:56px; padding:6px 2px; gap:4px; border:0; border-radius:9px; background:transparent; }
@@ -89,7 +89,7 @@
   :root[data-theme] .home-page .home-greeting { padding:16px; min-height:0; margin-bottom:8px; grid-template-columns:minmax(0,1fr) 82px; gap:8px; }
   :root[data-theme] .home-page .home-greeting h2 { font-size:27px; margin:4px 0 8px; }
   :root[data-theme] .home-page .home-greeting .muted { font-size:13px; line-height:1.45; }
-  :root[data-theme] .home-greeting .nawala-companion { width:82px; height:116px; }
+  :root[data-theme] .home-greeting .nawala-companion { width:82px; }
   :root[data-theme] #home-overview { padding-bottom:8px; }
   :root[data-theme] #home-actions > button.card { padding:14px 12px; }
   #home-actions > button .quick-art { margin:0; width:56px; }
@@ -102,16 +102,16 @@
   :root[data-theme] .home-page .home-greeting { min-height:0; padding:12px 18px; margin-bottom:6px; grid-template-columns:1fr 72px; }
   :root[data-theme] .home-page .home-greeting h2 { font-size:24px; margin:2px 0; }
   :root[data-theme] .home-page .home-greeting .muted { max-width:none; line-height:1.4; }
-  :root[data-theme] .home-greeting .nawala-companion { width:72px; height:88px; }
+  :root[data-theme] .home-greeting .nawala-companion { width:72px; }
   :root[data-theme] .web-nav button { flex-direction:row; min-height:44px; }
   :root[data-theme] .web-nav button > span:last-child { font-size:12px; }
   :root[data-theme] .web-nav { bottom:calc(4px + env(safe-area-inset-bottom,0px)); padding:3px; }
 }
 @media(max-width:359px) {
   :root[data-theme] .home-page .home-greeting { padding:14px; grid-template-columns:minmax(0,1fr) 68px; gap:8px; }
-  :root[data-theme] .home-greeting .nawala-companion { width:68px; height:112px; }
+  :root[data-theme] .home-greeting .nawala-companion { width:68px; }
   :root[data-theme] .page-intro { padding:18px 0; }
-  :root[data-theme] .page-intro .nawala-companion { width:60px; height:82px; }
+  :root[data-theme] .page-intro .nawala-companion { width:60px; }
   :root[data-theme] .web-nav button > span:last-child { font-size:10px; }
 }
 @media(min-width:1024px) {
@@ -124,7 +124,7 @@
   :root[data-theme] .web-nav button[aria-current="page"] { background:#f1e8d5; color:#282f2b; }
   :root[data-theme] .web-nav button:focus-visible { outline-color:#e2c28c; }
   :root[data-theme] .home-page .home-greeting { padding:32px; grid-template-columns:minmax(0,1fr) 130px; }
-  :root[data-theme] .home-greeting .nawala-companion { width:130px; height:160px; }
+  :root[data-theme] .home-greeting .nawala-companion { width:130px; }
 }
 
 /* Warna dan kecerahan dapat dipilih terpisah dari akses ruang kerja. */
