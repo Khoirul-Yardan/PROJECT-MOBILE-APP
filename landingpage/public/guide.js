@@ -1,97 +1,12 @@
 (() => {
-  const root = document.getElementById('guide');
-  const launcher = document.getElementById('guide-launcher');
-  const character = document.getElementById('guide-character');
-  const heading = document.getElementById('guide-heading');
-  const caption = document.getElementById('guide-caption');
-  const transcript = document.getElementById('guide-transcript');
-  const status = document.getElementById('guide-status');
-  const play = document.getElementById('guide-play');
-  const replay = document.getElementById('guide-replay');
-  const motion = document.getElementById('guide-motion');
-  const nextButton = document.getElementById('guide-next');
-  const script = document.getElementById('guide-script');
+  const $ = selector => document.querySelector(selector);
+  const root = $('#guide'), character = $('#guide-character');
+  const links = [...document.querySelectorAll('nav a')];
+  const panel = $('#resources'), play = $('#guide-play'), pause = $('#guide-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const audio = new Audio();
-  audio.preload = 'none';
-  audio.volume = .85;
-  const stops = {
-    top: { title: 'Pemandu NAWALA', short: 'Halo! Yuk, lihat cara mengubah percakapan menjadi catatan perawat.', next: 'Fitur berikutnya' },
-    'fitur-rekam': { title: 'Contoh percakapan', short: 'Perawat bertanya, “Apa keluhannya?” Pasien menjawab, “Saya mual sejak tadi pagi.”', next: 'Asisten AI' },
-    'fitur-ai': { title: 'Contoh ringkasan', short: '“Mual sejak pagi.” Periksa apakah keluhan dan waktunya sesuai dengan jawaban pasien.', next: 'Komunikasi pasien' },
-    'fitur-komunikasi': { title: 'Contoh pilihan pasien', short: 'Pasien bisa menekan “Minum” untuk memberi tahu perawat bahwa ia ingin minum.', next: 'Cara kerjanya' },
-    'cara-kerja': { short: 'Rekam, susun catatan, lalu tinjau. Coba tekan salah satu langkah untuk melihat contohnya.', next: 'Cara mulai' },
-    unduh: { short: 'Rekam dengan ponsel Android atau buka versi web untuk memeriksa catatan.', next: 'Ke awal' },
-  };
-  let sections = [], current = null, loading = null;
-  let visible = true, voiceEnabled = false, generation = 0, mode = 'idle';
-  let settleTimer, scrollFrame, playedSection = null;
-  const docks = new Map();
-  const previews = new Map();
-  // The mobile placeholders share the active guide's styling without duplicate IDs.
-  root.querySelectorAll('[id]').forEach(node => node.classList.add(node.id));
-  const hosts = { top: '.hero-copy', 'cara-kerja': '#cara-kerja .section', unduh: '#unduh' };
-  for (const [id, stop] of Object.entries(stops)) {
-    let dock = document.querySelector(`[data-guide-dock="${id}"]`);
-    if (!dock) {
-      dock = document.createElement('div');
-      dock.className = 'guide-dock';
-      dock.dataset.guideDock = id;
-      dock.dataset.guideLabel = 'NAWALA / Pemandu halaman';
-      document.querySelector(hosts[id]).append(dock);
-    }
-    docks.set(id, dock);
-  }
-
-  // Keep the desktop narrator beside the preview, while mobile keeps its reading order.
-  const desktopLayout = matchMedia('(min-width: 851px)');
-  function placeSectionDocks() {
-    const desktopHosts = { 'cara-kerja': '#cara-kerja .workflow', unduh: '#unduh .download-box' };
-    for (const [id, selector] of Object.entries(desktopHosts)) {
-      document.querySelector(desktopLayout.matches ? selector : hosts[id]).append(docks.get(id));
-    }
-  }
-  placeSectionDocks();
-  desktopLayout.addEventListener('change', () => { placeSectionDocks(); place(); });
-
-  function preparePreviews() {
-    for (const section of sections) {
-      if (previews.has(section.id)) continue;
-      const preview = root.cloneNode(true);
-      preview.removeAttribute('id');
-      preview.classList.add('guide-preview');
-      preview.hidden = false;
-      preview.querySelectorAll('[id]').forEach(node => {
-        node.dataset.control = node.id;
-        node.removeAttribute('id');
-        node.removeAttribute('aria-live');
-        if (node.tagName === 'BUTTON') node.disabled = false;
-      });
-      preview.querySelector('.guide-heading').textContent = section.title;
-      preview.querySelector('.guide-caption').textContent = stops[section.id].short;
-      preview.querySelector('.guide-transcript').textContent = section.text;
-      preview.querySelector('.guide-status').textContent = 'Panduan suara tersedia';
-      preview.querySelector('.guide-next').textContent = `${stops[section.id].next} →`;
-      preview.querySelector('details').open = false;
-      preview.addEventListener('click', event => {
-        const control = event.target.closest('button, summary');
-        if (!control) return;
-        event.preventDefault();
-        visible = true;
-        root.hidden = false;
-        launcher.hidden = true;
-        render(section);
-        place();
-        if (control.tagName === 'SUMMARY') script.open = true;
-        else document.getElementById(control.dataset.control)?.click();
-      });
-      docks.get(section.id).append(preview);
-      previews.set(section.id, preview);
-    }
-  }
-
-  // Sample envelopes are keyed by the versioned audio filename. The clock is
-  // the audio element, so seeking, buffering or a slow frame cannot cause drift.
+  const status = $('#guide-status');
+  const hint = 'Geser untuk ganti materi';
   const jaw = character.querySelector('.jaw');
   const mouth = character.querySelector('.mouth');
   const tongue = character.querySelector('.tongue');
@@ -108,317 +23,254 @@
     openness = 0;
     articulate(0);
   }
-  function animateSpeech() {
-    cancelAnimationFrame(frame);
-    if (audio.paused || audio.ended || root.classList.contains('guide-still') || document.hidden) return restBeak();
-    const samples = envelopes[current.audio];
-    const at = audio.currentTime * 40;
-    const i = Math.floor(at);
-    const level = n => parseInt(samples?.[n] || '0',16) / 15;
-    const target = level(i) + (level(i+1)-level(i)) * (at-i);
-    openness += (target-openness)*.52;
-    articulate(openness);
-    frame = requestAnimationFrame(animateSpeech);
-  }
-  restBeak();
-  audio.addEventListener('playing', () => { root.dataset.speaking = 'true'; animateSpeech(); });
-  for (const event of ['waiting','pause','ended','error']) audio.addEventListener(event, () => {
-    root.dataset.speaking = 'false';
-    restBeak();
-  });
-
-  // Jeda antar kalimat mengikuti rekaman top-303865dc0a5f.
-  const scenes = [
-    [0, 'Halo, aku pemandu NAWALA!'],
-    [2, 'Aku membantu mengubah percakapan perawat dan pasien menjadi catatan.'],
-    [6.45, 'Kamu tetap bisa membaca transkrip asli dan memperbaiki hasilnya.'],
-    [10.25, 'Gulir pelan-pelan, ya. Aku akan menjelaskan setiap bagian.'],
+  // Penanda waktu mengikuti jeda suara pada berkas narasi lokal.
+  const lessons = [
+    ['Dengarkan pasien.', 'Catat ceritanya.', 'hello', '#a9e8ef', '#ffdb88',
+      '<button data-panel="tampilan">Lihat aplikasi ↗</button><a href="#unduh">Unduh Android ↓</a>',
+      [0, 2, 6.45, 10.25, 11.7, 13.25], 'Aku bantu mengubah percakapan perawat dan pasien menjadi catatan.'],
+    ['Satu percakapan,', 'dua suara.', 'mic', '#ffd7bd', '#ff9a75',
+      '<div><b>Perawat</b>Apa yang dirasakan?</div><div><b>Pasien</b>Saya mual sejak pagi.</div>',
+      [0, 4.8, 8.2, 10.5, 14.1], 'Dengan izin pasien, rekam percakapan di Android. Teks asli tetap bisa dibaca.'],
+    ['Dari ucapan', 'ke draf catatan.', 'notes', '#d7caff', '#b49def',
+      '<div><b>Transkrip asli</b>“Saya mual sejak pagi.”</div><div><b>Draf AI</b>Mual sejak pagi.</div>',
+      [0, 6, 8.9, 14.325], 'Cocokkan draf dengan transkrip asli. AI tidak menetapkan diagnosis.'],
+    ['Sulit bicara?', 'Cukup sentuh.', 'water', '#a5e8d3', '#69d3bd',
+      '<button data-water>Minum</button><button data-help>Bantuan</button><strong id="choice" role="status">Coba pilih kartu</strong>',
+      [0, 7.25, 12.1, 15.15], 'Pasien bisa memilih kartu untuk menyampaikan kebutuhan.'],
+    ['Periksa dulu,', 'baru bagikan.', 'check', '#ffdf8d', '#ffc052',
+      '<button data-panel="steps">1. Rekam</button><button data-panel="steps">2. Baca</button><button data-panel="steps">3. Tinjau</button>',
+      [0, 2, 8.8, 12.2, 14.5, 17], 'Perawat memeriksa dan memperbaiki catatan. Dokter memverifikasi diagnosis di luar aplikasi.'],
+    ['Mulai pakai', 'NAWALA.', 'phone', '#a6d8ff', '#6eb6ff',
+      '<a class="apk" download="NAWALA.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
+      [0, 4.5, 9, 13.3, 15.325], 'Rekam di Android atau buka versi web untuk meninjau catatan.'],
   ];
-  const hero = document.querySelector('.hero');
-  let storyFrame, elapsed = 0;
-  function story() {
-    cancelAnimationFrame(storyFrame);
-    if (current?.id !== 'top' || !visible || document.hidden) return;
-    const silent = !voiceEnabled;
-    if (silent && (root.classList.contains('guide-still') || elapsed >= 13.25)) return;
-    const start = performance.now() - elapsed * 1000;
-    function tick(now) {
-      // Timestamp frame pertama bisa mendahului pemanggilan story().
-      const time = silent ? Math.max(0, now - start) / 1000 : audio.currentTime;
-      elapsed = time;
-      let index = 0;
-      while (scenes[index + 1]?.[0] <= time) index++;
-      if (hero.dataset.scene !== String(index)) {
-        hero.dataset.scene = index;
-        caption.textContent = scenes[index][1];
-      }
-      hero.style.setProperty('--progress', Math.min(1, time / 13.25));
-      if (silent) {
-        const sample = envelopes[current.audio]?.[Math.floor(time * 40)];
-        articulate(parseInt(sample || '0', 16) / 15);
-      }
-      if (time < 13.25 && (silent || !audio.ended)) storyFrame = requestAnimationFrame(tick);
-      else if (silent) restBeak();
-    }
-    tick(performance.now());
-  }
-  function setStatus(text) {
-    if (status.textContent !== text) status.textContent = text;
-    status.classList.toggle('notice', /tidak tersedia|belum tersedia|gagal|izinkan|koneksi/i.test(text));
-  }
-  function voiceUI() {
-    play.setAttribute('aria-pressed', String(voiceEnabled));
-    play.textContent = voiceEnabled ? 'Hentikan' : 'Dengarkan';
-    play.setAttribute('aria-label', voiceEnabled ? 'Hentikan suara pemandu' : 'Dengarkan penjelasan halaman');
-    character.setAttribute('aria-label', voiceEnabled ? 'Matikan suara maskot NAWALA' : 'Ketuk maskot untuk mendengarkan penjelasan');
+  let index = -1, narration = [], voice = false, paused = false, elapsed = 0, generation = 0;
+  let resumeAfterPanel = false;
+  const id = i => links[i].hash.slice(1);
+  const current = () => narration.find(item => item.id === id(index));
+  const fromHash = () => location.hash === '#fitur' ? 1 : Math.max(0, links.findIndex(a => a.hash === location.hash));
+  function updateButtons() {
+    play.textContent = voice ? 'Matikan suara' : 'Dengarkan';
+    play.setAttribute('aria-pressed', voice);
+    character.setAttribute('aria-label', voice ? 'Matikan suara' : 'Dengarkan maskot');
+    pause.textContent = paused ? '▶' : 'Ⅱ';
+    pause.setAttribute('aria-label', paused ? 'Lanjutkan materi' : 'Jeda materi');
+    root.classList.toggle('guide-still', paused || reduced.matches);
+    root.dataset.speaking = String(!paused);
   }
   function stop() {
     generation++;
-    cancelAnimationFrame(storyFrame);
-    delete hero.dataset.scene;
-    hero.style.removeProperty('--progress');
-    elapsed = 0;
-    if (current?.id === 'top') caption.textContent = stops.top.short;
     restBeak();
     audio.pause();
-    audio.removeAttribute('src');
-    audio.load();
-    mode = 'idle';
     root.dataset.speaking = 'false';
   }
-  function setMotion(on) {
-    const enabled = on && !reduced.matches;
-    root.classList.toggle('guide-still', !enabled);
-    motion.setAttribute('aria-pressed', String(enabled));
-    motion.setAttribute('aria-label', enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot');
-    motion.title = enabled ? 'Jeda gerak maskot' : 'Aktifkan gerak maskot';
-    motion.disabled = reduced.matches;
-    motion.textContent = enabled ? 'Ⅱ' : '▷';
-    if (!enabled) {
-      restBeak();
-      if (!voiceEnabled) cancelAnimationFrame(storyFrame);
-    }
-    else if (!audio.paused) animateSpeech();
-    else story();
-  }
-  setMotion(!reduced.matches);
-  reduced.addEventListener('change', () => setMotion(!reduced.matches));
-  motion.addEventListener('click', () => setMotion(root.classList.contains('guide-still')));
-
-  function sizeDock() {
-    // Mobile docks keep their height even when the guide moves to another section.
-    if (!desktopLayout.matches) return;
-    const dock = docks.get(current?.id || 'top');
-    if (dock && visible) dock.style.minHeight = `${root.offsetHeight}px`;
-  }
-  function place() {
-    if (!visible) return;
-    const id = current?.id || 'top';
-    const dock = docks.get(id);
-    const moved = root.parentElement !== dock;
-    const focus = root.contains(document.activeElement) ? document.activeElement : null;
-
-    docks.forEach((slot, key) => {
-      slot.classList.toggle('has-guide', key === id);
-      if (key !== id) slot.style.removeProperty('min-height');
-      document.getElementById(key)?.setAttribute('data-guide-active', String(key === id));
+  function run() {
+    stop();
+    updateButtons();
+    const entry = current();
+    const [, , , , , , cues, summary] = lessons[index];
+    const lines = [];
+    const times = [];
+    // Pecah kalimat panjang agar tak menutupi kontrol pada layar pendek.
+    entry?.text.split(/(?<=\.)\s+/).forEach((sentence, i) => {
+      const split = sentence.length > 72 ? sentence.lastIndexOf(' ', Math.ceil(sentence.length * .56)) : -1;
+      times.push(cues[i]);
+      if (split > 0) {
+        lines.push(sentence.slice(0, split), sentence.slice(split + 1));
+        times.push(cues[i] + (cues[i+1] - cues[i]) * split / sentence.length);
+      } else lines.push(sentence);
     });
-    previews.forEach((preview, key) => { preview.inert = key === id; });
-    if (moved) {
-      dock.append(root);
-      focus?.focus({ preventScroll: true });
-    }
-    sizeDock();
-  }
-  function dockVisible() {
-    const rect = root.getBoundingClientRect();
-    return rect.bottom > 100 && rect.top < innerHeight - 70;
-  }
-  function visibleSection() {
-    let selected = sections[0];
-    const line = Math.min(Math.max(innerHeight * .5, 220), 460);
-    for (const section of sections) {
-      if (document.getElementById(section.id).getBoundingClientRect().top <= line) selected = section;
-    }
-    return selected;
-  }
-  function render(section) {
-    if (!section || section.id === current?.id) return;
-    stop();
-    // A section change invalidates the "already narrated here" flag; otherwise a
-    // stopped playback from an earlier visit can suppress the next narration.
-    playedSection = null;
-    if (script.open && current && !desktopLayout.matches) {
-      previews.get(current.id).querySelector('details').open = true;
-    }
-    script.open = !!previews.get(section.id)?.querySelector('details').open;
-    current = section;
-    root.dataset.section = section.id;
-    heading.textContent = section.title;
-    caption.textContent = stops[section.id].short;
-    transcript.textContent = section.text;
-    nextButton.textContent = `${stops[section.id].next} →`;
-    play.disabled = !section.audio;
-    replay.disabled = !section.audio;
-    setStatus(voiceEnabled ? 'Menyiapkan suara…' : 'Panduan suara tersedia');
-    place();
-    if (!voiceEnabled) story();
-  }
-  async function speak() {
-    if (!visible || !voiceEnabled || !current?.audio || document.hidden) return;
-    stop();
-    root.classList.add('introduced');
+    const end = cues.at(-1);
     const request = generation;
-    audio.src = current.audio;
-    mode = 'loading';
-    setStatus('Menyiapkan suara…');
-    try {
-      await audio.play();
-      if (request !== generation || !visible || !voiceEnabled) return;
-      mode = 'playing';
-      root.dataset.speaking = 'true';
-      playedSection = current.id;
-      caption.textContent = stops[current.id].short;
-      story();
-      setStatus('Sedang menjelaskan · suara AI');
-    } catch (error) {
-      if (request !== generation || !visible) return;
-      voiceEnabled = false;
-      mode = 'idle';
-      voiceUI();
-      setStatus(error.name === 'NotAllowedError' ? 'Ketuk aku lagi untuk mengizinkan suara.' : 'Suara belum tersedia. Teks tetap bisa dibaca.');
-    }
-  }
-  async function load() {
-    if (sections.length) return;
-    if (!loading) loading = fetch('guide/narration.json', { cache: 'no-cache' })
-      .then(response => { if (!response.ok) throw new Error('Unavailable'); return response.json(); })
-      .then(data => {
-        sections = data.sections.filter(s => stops[s.id] && document.getElementById(s.id)).map(s => ({
-          id: s.id, title: stops[s.id].title || String(s.title), text: String(s.text),
-          audio: /^guide\/audio\/[a-z0-9-]+\.mp3$/.test(s.audio || '') ? s.audio : null,
-        }));
-        if (!sections.length) throw new Error('Empty');
-        preparePreviews();
-      }).catch(error => { loading = null; throw error; });
-    await loading;
-  }
-  async function initialize() {
-    try { await load(); if (visible) render(visibleSection()); }
-    catch {
-      caption.textContent = 'Penjelasan belum bisa dimuat. Ketuk aku untuk mencoba lagi.';
-      setStatus('Periksa koneksi internet.');
-    }
-  }
-  async function toggleVoice() {
-    if (voiceEnabled) {
-      voiceEnabled = false;
-      clearTimeout(settleTimer);
-      stop();
-      voiceUI();
-      setStatus('Suara dimatikan.');
-      return;
-    }
-    if (!sections.length) await initialize();
-    if (!current?.audio) return;
-    voiceEnabled = true;
-    voiceUI();
-    speak();
-  }
-  character.addEventListener('click', toggleVoice);
-  play.addEventListener('click', toggleVoice);
-  replay.addEventListener('click', () => { voiceEnabled = true; voiceUI(); speak(); });
-  function close() {
-    visible = false;
-    voiceEnabled = false;
-    clearTimeout(settleTimer);
-    stop(); voiceUI();
-    root.hidden = true;
-    root.parentElement?.classList.remove('has-guide');
-    previews.forEach(preview => { preview.inert = false; });
-    root.parentElement?.style.removeProperty('min-height');
-    launcher.hidden = false;
-    launcher.focus({ preventScroll: true });
-  }
-  document.getElementById('guide-close').addEventListener('click', close);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && visible && !document.querySelector('dialog[open]')) { event.preventDefault(); close(); } });
-  launcher.addEventListener('click', () => {
-    visible = true;
-    root.hidden = false;
-    launcher.hidden = true;
-    render(visibleSection());
-    place();
-    setStatus('Panduan suara tersedia');
-    character.focus({ preventScroll: true });
-    if (!sections.length) initialize();
-  });
-  nextButton.addEventListener('click', () => {
-    if (!sections.length) return;
-    const next = sections[(sections.indexOf(current) + 1) % sections.length];
-    stop();
-    document.getElementById(next.id).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
-  });
-  document.querySelectorAll('[data-guide-target]').forEach(button => {
-    button.addEventListener('click', async () => {
-      if (!sections.length) await initialize();
-      const section = sections.find(item => item.id === button.dataset.guideTarget);
-      if (!section) return;
-      visible = true;
-      root.hidden = false;
-      launcher.hidden = true;
-      clearTimeout(settleTimer);
-      cancelAnimationFrame(scrollFrame);
-      scrollFrame = null;
-      render(section);
-      place();
-      voiceEnabled = true;
-      voiceUI();
-      // Tombol suara tidak memindahkan posisi baca, terutama saat papan ketik terbuka.
-      if (desktopLayout.matches) {
-        docks.get(section.id).scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
+    const start = performance.now() - elapsed * 1000;
+    const caption = $('#guide-caption');
+    let last = -1;
+    function tick(now) {
+      elapsed = voice ? audio.currentTime : Math.max(0, now - start) / 1000;
+      let n = 0;
+      while (n < times.length - 1 && elapsed >= times[n+1]) n++;
+      if (n !== last) {
+        last = n;
+        caption.textContent = lines[n] || summary;
       }
-      speak();
+      document.body.style.setProperty('--time', Math.min(1,elapsed/end));
+      if (!reduced.matches) {
+        const sample = envelopes[entry?.audio]?.[Math.floor(elapsed * 40)];
+        openness += (parseInt(sample || '0',16)/15 - openness)*.52;
+        articulate(openness);
+      }
+      if (voice ? !audio.ended : elapsed < end) frame = requestAnimationFrame(tick);
+      else {
+        restBeak();
+        root.dataset.speaking = 'false';
+        caption.textContent = summary;
+        status.textContent = hint;
+        paused = true;
+        updateButtons();
+      }
+    }
+    if (paused) return;
+    status.textContent = voice ? 'Narasi suara AI' : hint;
+    if (!voice) return tick(performance.now());
+    if (!entry) return;
+    if (audio.getAttribute('src') !== entry.audio) audio.src = entry.audio;
+    audio.currentTime = elapsed;
+    audio.play().then(() => {
+      if (request === generation) tick(performance.now());
+    }).catch(() => {
+      if (request !== generation) return;
+      voice = false;
+      run();
+      status.textContent = 'Suara tidak tersedia. Ikuti teks.';
     });
+  }
+  function replay() {
+    elapsed = 0;
+    paused = false;
+    run();
+  }
+  function show(i) {
+    if (panel.open) panel.close();
+    const direction = i < index ? -1 : 1;
+    index = (i + lessons.length) % lessons.length;
+    const [title, accent, item, sky, disc, example, , summary] = lessons[index];
+    root.dataset.section = id(index);
+    root.dataset.item = item;
+    document.body.style.setProperty('--sky-color', sky);
+    document.body.style.setProperty('--disc', disc);
+    links.forEach((a,j) => j === index ? a.setAttribute('aria-current','step') : a.removeAttribute('aria-current'));
+    const active = links[index];
+    $('nav').scrollLeft = active.offsetLeft - ($('nav').clientWidth - active.clientWidth)/2;
+    $('.chapter').textContent = '0' + (index+1) + ' / 06   ·   ' + active.textContent;
+    $('h1').innerHTML = title + '<br><em>' + accent + '</em>';
+    $('.example').innerHTML = example;
+    if ($('.apk')) $('.apk').href = $('#install a[download]').href;
+    $('#guide-next').textContent = index === 5 ? 'Ke awal ↺' : 'Lanjut →';
+    $('#guide-caption').textContent = summary;
+    document.body.style.setProperty('--time', 0);
+    elapsed = 0;
+    paused = (reduced.matches && !voice) || panel.open;
+    run();
+    if (reduced.matches) return;
+    const ease = 'cubic-bezier(.22,.82,.25,1)';
+    function move(selector, frames, duration, delay = 0) {
+      const node = $(selector);
+      node.getAnimations().filter(a => !a.animationName).forEach(a => a.cancel());
+      node.animate(frames, {duration, delay, easing:ease, fill:'backwards'});
+    }
+    move('.guide-walker', [
+      {transform:'translateX('+direction*45+'%) rotate('+direction*14+'deg)',opacity:0},
+      {transform:'translate(-4%,-6%) rotate(-5deg)',opacity:1,offset:.62},
+      {transform:'none'}], 760);
+    move('.props', [{transform:'scale(.05) rotate(-75deg)'},{transform:'scale(1.12)'},{transform:'none'}],640,230);
+    move('.intro', [{opacity:0,transform:'translateY('+direction*52+'px)'},{opacity:1,transform:'none'}],510);
+    move('.example', [{opacity:0,transform:'translate(18%,-25%) rotate(5deg)'},{opacity:1,transform:'none'}],550,350);
+    move('.orbit', [{transform:'rotate(-120deg) scale(.55)'},{transform:'none'}],950);
+  }
+  function go(i) {
+    const next = (i + lessons.length) % lessons.length;
+    history.replaceState(null,'',links[next].hash);
+    show(i);
+  }
+  function toggle() {
+    if (elapsed >= lessons[index][6].at(-1) - .1 || audio.ended && voice) elapsed = 0;
+    paused = !paused;
+    run();
+  }
+  function toggleVoice() {
+    voice = !voice;
+    if (voice) replay();
+    else run();
+  }
+  character.onclick = play.onclick = toggleVoice;
+  pause.onclick = toggle;
+  $('#guide-replay').onclick = replay;
+  $('#previous').onclick = () => go(index-1);
+  $('#guide-next').onclick = () => go(index+1);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && links.some(a => a.hash === link.hash)) {
+      event.preventDefault();
+      go(links.findIndex(a => a.hash === link.hash));
+    }
+    const button = event.target.closest('[data-panel]');
+    if (button) {
+      resumeAfterPanel = !paused;
+      if (resumeAfterPanel) toggle();
+      for (const section of panel.children) {
+        if (section.matches('section')) section.hidden = section.id !== button.dataset.panel;
+      }
+      if (button.dataset.panel === 'steps') selectStep([...$('.example').children].indexOf(button));
+      panel.showModal();
+      panel.scrollTop = 0;
+    }
+    if (event.target.closest('[data-water],[data-help]')) {
+      const water = event.target.hasAttribute('data-water');
+      $('#choice').textContent = water ? 'Saya ingin minum.' : 'Saya perlu bantuan.';
+      root.dataset.item = water ? 'water' : 'check';
+    }
   });
-  audio.addEventListener('ended', () => {
-    cancelAnimationFrame(storyFrame);
-    mode = 'idle'; root.dataset.speaking = 'false';
-    caption.textContent = stops[current.id].short;
-    setStatus('Penjelasan selesai.');
-    place();
+  addEventListener('hashchange', () => show(fromHash()));
+  addEventListener('keydown', e => {
+    if (panel.open || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    if (['ArrowLeft','ArrowUp','PageUp','ArrowRight','ArrowDown','PageDown'].includes(e.key)) {
+      e.preventDefault();
+      go(index + (['ArrowLeft','ArrowUp','PageUp'].includes(e.key) ? -1 : 1));
+    }
   });
-  audio.addEventListener('error', () => {
-    if (!visible || !audio.getAttribute('src')) return;
-    stop(); voiceEnabled = false; mode = 'idle'; root.dataset.speaking = 'false'; voiceUI();
-    setStatus('Audio tidak tersedia. Teks tetap bisa dibaca.');
+  // Satu gerakan trackpad sering mengirim puluhan event selama deselerasi.
+  let total = 0, lastWheel = 0, locked = false;
+  addEventListener('wheel', e => {
+    if (panel.open || e.ctrlKey || e.target.closest('nav') || document.documentElement.scrollHeight > innerHeight + 2) return;
+    e.preventDefault();
+    if (e.timeStamp - lastWheel > 190) { total = 0; locked = false; }
+    lastWheel = e.timeStamp;
+    if (locked) return;
+    total += (Math.abs(e.deltaX)>Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 32 : 1);
+    if (Math.abs(total) >= 44) { locked = true; go(index + Math.sign(total)); }
+  }, {passive:false});
+  const main = $('main');
+  new ResizeObserver(() => {
+    main.classList.toggle('fits', document.documentElement.scrollHeight <= innerHeight + 2);
+  }).observe(document.body);
+  let drag;
+  main.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('button,a')) drag = e;
+  });
+  addEventListener('pointerup', e => {
+    if (!drag) return;
+    const distance = drag.clientX - e.clientX;
+    drag = null;
+    if (Math.abs(distance) > 75 && !getSelection().toString()) go(index + Math.sign(distance));
+  });
+  let touch;
+  $('main').addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  $('main').addEventListener('touchcancel', () => { touch = null; });
+  $('main').addEventListener('touchend', e => {
+    if (!touch || e.touches.length || visualViewport?.scale > 1) return;
+    const x = touch.clientX - e.changedTouches[0].clientX;
+    const y = touch.clientY - e.changedTouches[0].clientY;
+    touch = null;
+    const vertical = Math.abs(y) > Math.abs(x);
+    if (vertical && document.documentElement.scrollHeight > innerHeight + 2) return;
+    const delta = vertical ? y : x;
+    if (Math.abs(delta) > 42) go(index + Math.sign(delta));
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      voiceEnabled = false; stop(); voiceUI();
-      clearTimeout(settleTimer);
-      setStatus('Suara berhenti. Ketuk aku untuk lanjut.');
-    }
+    if (document.hidden && !paused) toggle();
   });
-  addEventListener('scroll', () => {
-    if (!visible || !sections.length) return;
-    clearTimeout(settleTimer);
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(() => {
-      scrollFrame = null;
-      render(visibleSection());
-    });
-    settleTimer = setTimeout(() => {
-      if (!visible || !voiceEnabled || document.hidden) return;
-      render(visibleSection());
-      if (dockVisible() && current?.id !== playedSection && mode !== 'playing' && mode !== 'loading') speak();
-    }, 1200);
-  }, { passive: true });
-  addEventListener('resize', () => place());
-  if ('ResizeObserver' in window) new ResizeObserver(sizeDock).observe(root);
-  script.addEventListener('toggle', () => {
-    if (current) previews.get(current.id).querySelector('details').open = script.open;
-    sizeDock();
+  reduced.addEventListener('change', () => show(index));
+  panel.addEventListener('close', () => {
+    if (resumeAfterPanel && paused && !document.hidden) toggle();
+    resumeAfterPanel = false;
   });
-  root.hidden = false;
-  place();
-  initialize();
+  play.disabled = character.disabled = true;
+  show(fromHash());
+  fetch('guide/narration.json').then(r => r.json()).then(data => {
+    narration = data.sections;
+    play.disabled = character.disabled = false;
+    if (!paused) run();
+  }).catch(() => { status.textContent = 'Panduan teks'; });
 })();

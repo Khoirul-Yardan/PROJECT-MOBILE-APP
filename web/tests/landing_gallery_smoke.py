@@ -1,4 +1,4 @@
-﻿"""Check gallery controls, motion and scroll stability on the running landing page."""
+"""Check gallery controls, motion and scroll stability on the running landing page."""
 import os
 from playwright.sync_api import sync_playwright
 
@@ -14,7 +14,7 @@ def main():
         page.wait_for_function("document.getElementById('guide').dataset.section")
         for width, height in [(320,568),(390,844),(844,390),(768,1024),(1280,900)]:
             page.set_viewport_size(dict(width=width, height=height))
-            page.evaluate("document.querySelector('#tampilan').scrollIntoView({behavior:'instant'})")
+            page.locator('.gallery-link').click()
             page.wait_for_timeout(350)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
             assert page.locator('.screen-card').count()==4
@@ -35,17 +35,12 @@ def main():
             assert not page.locator('#screen-viewer').is_visible()
             assert page.locator('#guide').is_visible()
             assert abs(start-page.evaluate('scrollY'))<2, (width,start,page.evaluate('scrollY'))
-            if width<=850:
-                page.evaluate("document.querySelector('[data-guide-target=fitur-ai]').scrollIntoView({behavior:'instant',block:'center'})")
-                page.wait_for_timeout(400)
-                start = page.evaluate('scrollY')
-                page.locator('[data-guide-target=fitur-ai]').click()
-                page.wait_for_timeout(650)
-                assert abs(start-page.evaluate('scrollY'))<2, (width,'audio moved page')
-                page.evaluate("document.querySelector('#guide-play').click()")
+            page.keyboard.press('Escape')
+            page.locator('#resources').wait_for(state='hidden')
+            assert page.locator('#guide').get_attribute('data-section') == 'top'
         assert not errors, errors
         browser.close()
-        print('PASS: gallery, keyboard navigation, stable scroll after preview and narration, five viewport sizes.')
+        print('PASS: gallery, keyboard navigation, stable scroll after preview, five viewport sizes.')
 
 
 if __name__ == '__main__':

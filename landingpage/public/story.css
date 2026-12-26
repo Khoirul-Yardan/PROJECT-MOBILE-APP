@@ -1,92 +1,144 @@
-﻿/* Latar panggung dibuat berlapis agar cerita tetap ringan di ponsel. */
-.hero {
-  position:relative; isolation:isolate; overflow:hidden;
-  background:radial-gradient(ellipse at 12% 40%,#fffef5 5%,transparent 62%),
-    linear-gradient(155deg,#e6fbfe 22%,#a5e0ed 70%,#ffe9b6);
+﻿:root { scrollbar-gutter:auto }
+body {
+  --sky-color:#a9e8ef; --disc:#ffdb88;
+  background:radial-gradient(ellipse at 0 25%,#fffcf4 5%,#ffffffaa 37%,transparent 87%),var(--sky-color);
+  display:flex; flex-direction:column; min-height:100vh; min-height:100dvh;
 }
-.hero::before,.hero::after {
-  content:""; position:absolute; z-index:-1; inset:auto -10% -135px;
-  height:230px; border-radius:50% 70% 0 0; background:#73cfc2; transform:rotate(-6deg);
+.header { background:transparent; border:0; position:relative }
+.navigation { gap:14px; min-height:78px }
+.navigation .brand { font-size:1.15rem; gap:5px }
+.navigation .brand-emblem { width:54px; height:54px }
+.navigation .button,.example a,.example button,.controls button,.gallery-link,#resources>form button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  font-size:.96rem; font-weight:700; text-decoration:none; padding:9px 17px; border-radius:99px;
+  background:white; color:var(--ink); box-shadow:0 3px 14px #1236640c;
 }
-.hero::after { background:#fff; bottom:-188px; transform:rotate(2deg) }
-.hero-grid { min-height:min(790px,calc(100svh - 82px)); padding-block:36px 80px; grid-template-columns:1fr 1fr }
-.hero h1 { font-size:clamp(2rem,4.55vw,4rem); line-height:1.12 }
-.hero .lead { max-width:44ch; color:#254660 }
-.hero .eyebrow { display:inline-flex; padding:7px 14px; background:#d7f4ea; border-radius:30px }
-.primary { border-radius:100px }
-.hero-art .guide { grid-template-columns:100%; gap:10px; justify-items:center }
-.hero-art .guide-bubble {
-  grid-area:1/1; width:min(100%,460px); padding:18px 26px 8px; border:0;
-  border-radius:26px; box-shadow:0 12px 36px #14497916;
+.navigation .button,.example a.apk,#guide-next,#guide-play[aria-pressed=true] { background:var(--ink); color:#fff }
+.navigation nav { display:flex; position:relative; gap:2px; margin:auto; scrollbar-width:none }
+nav a { font-size:.92rem; padding:9px clamp(7px,1vw,16px); white-space:nowrap; border-radius:24px }
+nav a[aria-current] { background:white; box-shadow:0 2px 12px #1236640b; color:#00655f }
+main { flex:auto; display:flex; flex-direction:column; overflow:clip }
+.stage {
+  flex:auto; display:grid; grid-template-columns:52% 48%; grid-template-rows:1fr 1fr;
+  align-items:center; padding:16px 0; position:relative;
 }
-.hero-art .guide-bubble::after {
-  content:""; position:absolute; left:42%; top:99%;
-  border:14px solid transparent; border-top:20px solid white;
-}
-.hero-art .guide-bubble-head { font-size:.84rem; color:var(--teal); text-transform:uppercase; letter-spacing:.08em }
-.hero-art .guide-caption { color:var(--ink); font-size:1.2rem; line-height:1.3; font-weight:600; min-height:3.9em }
-.hero-art .guide-bubble-footer { flex-direction:row; align-items:center; justify-content:space-between; margin:0 }
-.hero-art .guide-status { min-height:0 }
-.hero-art .guide-script summary,.hero-art .guide-next { font-size:.89rem; min-height:34px; padding:6px 0 }
-.hero-art .guide-script { border:none; position:relative }
-.hero-art .guide-script::before,.hero-art .guide-script::after {
-  content:""; position:absolute; inset:0 0 auto; height:3px; background:#d9eeef; border-radius:6px;
-}
-.hero-art .guide-script::after { background:#08867b; transform-origin:left; transform:scaleX(var(--progress,0)) }
-.hero-art .guide-character-row { grid-area:2/1; width:min(78%,38vh,365px); margin:0; position:relative }
-.hero-art .guide .guide-controls { grid-area:3/1; justify-content:center; gap:6px }
-.hero-art .guide-controls button { border:0; border-radius:40px; box-shadow:0 6px 18px #08295620 }
-.hero-art .guide-play { padding-inline:22px }
-.sky { position:absolute; inset:0; z-index:-1 }
-.sky .sun {
-  top:55%; left:50%; transform:translate(-50%,-40%); width:min(85%,440px);
-  background:linear-gradient(#fff6cb,#ffcf84); border:0;
-  box-shadow:0 0 0 18px #fff9df52,0 0 0 40px #ffffff29;
-}
-.cloud,.cloud::before,.cloud::after { position:absolute; border-radius:100px; background:#fff }
-.cloud { width:140px; height:32px; top:48%; left:-6%; opacity:.8 }
-.cloud::before,.cloud::after { content:""; width:64px; height:64px; bottom:0; left:22px }
-.cloud::after { width:44px; height:44px; left:74px }
-.cloud + .cloud { left:81%; top:65%; scale:.72 }
-.scene { position:absolute; top:53%; right:1% }
-.scene svg:not(.bird-parts) {
-  display:none; width:76px; height:76px; padding:14px; background:white; border-radius:24px;
-  color:#00746d; stroke-width:3; box-shadow:0 12px 20px #10405c1a;
-}
-[data-scene="1"] .scene svg:first-child,[data-scene="2"] .scene svg:nth-child(2),
-[data-scene="3"] .scene svg:last-child { display:block }
+.intro { align-self:end; z-index:1 }
+.chapter { font-size:.87rem; letter-spacing:.14em; text-transform:uppercase; font-weight:800; white-space:pre; color:#10566a }
+h1 { font-size:clamp(2.55rem,5.05vw,4.65rem); line-height:1.04; letter-spacing:-.055em; margin:18px 0 26px }
+.material { align-self:start; position:relative; z-index:1 }
+.example { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.example div { background:#ffffffed; padding:14px 20px; border-radius:20px 20px 20px 3px; box-shadow:0 8px 24px #0829560b; font-size:1.08rem }
+.example div+div { border-radius:20px 20px 3px; background:var(--ink); color:white }
+.example b { display:block; font-size:.8rem; margin-bottom:3px; color:#00675e }
+.example div+div b { color:#95efe1 }
+#guide-caption { color:#163856; font-size:clamp(1.1rem,1.6vw,1.4rem); max-width:42ch; margin-top:26px; line-height:1.45 }
+.theatre { position:relative; grid-area:1/2/3; display:grid; place-items:center; isolation:isolate }
+.guide-character,.guide-walker,.guide-sprite { display:block; position:relative; width:100% }
+.guide-character { width:min(90%,54vh); border-radius:50%; translate:-5% 6% }
+.guide-shadow { position:absolute; z-index:-1; width:56%; height:6%; bottom:1%; left:17%; background:#10295130; border-radius:100%; filter:blur(4px) }
+.halo,.orbit { position:absolute; width:min(93%,59vh); aspect-ratio:1; border-radius:50%; z-index:-1 }
+.halo { background:linear-gradient(140deg,#fff9d7,#ffffff00 77%),var(--disc); box-shadow:0 0 0 24px #ffffff42,0 0 0 48px #ffffff23 }
+.orbit { border:2px solid #ffffffb5; scale:1.1 }
+.orbit::before,.orbit::after { content:""; position:absolute; background:white; width:9%; aspect-ratio:1; inset:15% auto auto 6%; clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%) }
+.orbit::after { inset:auto 2% 19% auto; width:13% }
+.props { transform-origin:590px 251px }
+.props [data-item],[data-item=hello] .props { display:none }
+[data-item=mic] .props [data-item=mic],[data-item=water] .props [data-item=water],
+[data-item=notes] .props [data-item=notes],[data-item=check] .props [data-item=check],
+[data-item=phone] .props [data-item=phone] { display:block }
+.controls,.transport,.arrows { display:flex; align-items:center; gap:8px }
+.controls { justify-content:space-between; padding:18px 0 max(22px,env(safe-area-inset-bottom)); position:relative }
+.controls::before,.controls::after { content:""; position:absolute; top:0; width:100%; height:5px; background:#ffffffbb; border-radius:8px }
+.controls::after { background:#00786e; transform-origin:left; transform:scaleX(var(--time,0)) }
+.controls button { min-width:44px; padding:8px; font-size:1.22rem }
+#guide-play,#guide-next { font-size:1rem; padding-inline:20px }
+#guide-status { font-size:.94rem; font-weight:600; color:#214461 }
+#resources { width:min(1100px,96%); max-height:92dvh; padding:0 0 24px; border:0; border-radius:24px; color:var(--ink); overscroll-behavior:contain }
+#resources::backdrop { background:#08295699; backdrop-filter:blur(8px) }
+#resources>form { position:sticky; top:0; z-index:1; display:flex; justify-content:end; padding:8px 4%; background:white }
+#resources>form button { background:var(--mist) }
+#resources .section,#resources .screen-gallery { padding-block:10px }
 @media(prefers-reduced-motion:no-preference) {
-  .hero:has(#guide:not(.guide-still)) .sun { transition:transform 1.6s ease,filter 1.6s ease }
-  .hero[data-scene="1"] .sun { transform:translate(-50%,-44%) }
-  .hero[data-scene="2"] .sun { transform:translate(-50%,-46%); filter:hue-rotate(32deg) }
-  .hero[data-scene="3"] .sun { filter:hue-rotate(-18deg) }
-  .hero:not(:has(.guide-still)) .scene svg { animation:pop .45s ease-out both }
-  .hero:has(#guide:not(.guide-still)) .cloud { animation:drift 13s ease-in-out both }
-  .hero:has(#guide:not(.guide-still)) .cloud + .cloud { animation-direction:reverse }
-  .hero-art #guide:not(.guide-still) .guide-character-row { animation:pop .6s ease-out both }
+  body,.halo { transition:background-color .65s ease }
+  #guide[data-item=hello] { --gesture:wave 2.8s }
+  #guide[data-item=mic] { --gesture:interview 3.6s }
+  #guide[data-item=check] { --gesture:wave 3.4s }
+  #guide[data-item=phone] { --gesture:present 4.2s }
+  #guide:not(.guide-still)[data-speaking=true] .bird-wing { animation:var(--gesture,present 3s) ease-in-out infinite }
+  @keyframes wave { 0%,60%,100% { transform:rotate(0) } 15%,45% { transform:rotate(-12deg) } 30% { transform:rotate(14deg) } }
+  @keyframes interview { 0%,100% { transform:rotate(5deg) } 24%,52% { transform:rotate(-17deg) } 75% { transform:rotate(12deg) } }
+  @keyframes present { 0%,100% { transform:rotate(0) } 36% { transform:rotate(10deg) } 72% { transform:rotate(-5deg) } }
 }
-@keyframes pop { from { opacity:0; transform:translateY(24px) scale(.85) } }
-@keyframes drift { to { translate:54px -16px } }
-@media(max-width:850px) {
-  .hero-grid { grid-template-columns:100%; gap:20px; padding-block:24px 82px }
-  .hero-copy { display:contents }
-  .hero h1 { order:-1; margin:0; text-align:center; font-size:clamp(2rem,7vw,3rem) }
-  .hero .eyebrow { display:none }
-  .hero-art { order:-1; padding:0 }
-  .hero .lead,.hero .meta { margin:0 auto; text-align:center }
-  .hero .lead { font-size:1rem }
-  .hero-art .guide-character-row { width:min(68%,29vh,265px) }
-  .sky .sun { width:min(76%,335px); top:57% }
-  .hero-art .guide-bubble { padding:14px 18px 6px }
-  .hero-art .guide-caption { font-size:1rem }
-  .hero-art .guide-bubble-footer { justify-content:flex-end; gap:14px }
-  .hero-art .guide-status { margin-right:auto }
-  .scene svg:not(.bird-parts) { width:56px; height:56px; padding:10px; border-radius:16px }
-  .hero::before { bottom:-178px }
-  .hero::after { bottom:-206px }
+@media(max-width:1080px) {
+  .navigation { flex-wrap:wrap; justify-content:space-between; gap:3px 8px; padding:4px 0 }
+  .navigation nav { order:4; flex:1 0 100%; width:100%; max-width:100%; overflow:auto; justify-content:safe center }
+  .navigation .button { margin-left:0 }
+  .gallery-link { margin-left:auto }
+  nav a { padding:8px 12px }
 }
-@media(max-width:520px) and (max-height:650px) {
-  .hero-grid { gap:12px; padding-top:12px }
-  .hero h1 { font-size:1.7rem }
-  .hero-art .guide-character-row { width:26vh }
+@media(max-width:760px) {
+  .wrap { width:92% }
+  .navigation .brand-emblem { width:38px; height:38px }
+  .navigation .brand { font-size:.94rem; gap:3px }
+  .gallery-link,.navigation .button,nav a { font-size:.82rem; min-height:38px; padding:7px 10px }
+  .stage { grid-template-columns:100%; grid-template-rows:auto 1fr auto; text-align:center; padding:8px 0 }
+  .theatre { grid-area:2/1; margin-block:20px }
+  h1 { font-size:clamp(1.88rem,min(8.7vw,5dvh),3rem); margin:6px 0 0 }
+  .chapter { font-size:.72rem }
+  .guide-character { width:min(69vw,33dvh) }
+  .halo,.orbit { width:min(71vw,34dvh) }
+  .halo { box-shadow:0 0 0 12px #ffffff42,0 0 0 24px #ffffff23 }
+  .example { justify-content:center; gap:6px }
+  .example div { flex:1; font-size:.91rem; padding:8px; line-height:1.28 }
+  .example a,.example button { padding:8px 12px; font-size:.88rem; min-height:40px }
+  #guide-caption { margin:10px auto 0; font-size:1rem; line-height:1.32; min-height:4em }
+  .controls { gap:4px; padding:12px 0 max(10px,env(safe-area-inset-bottom)); flex-wrap:wrap }
+  .transport,.arrows { gap:4px }
+  .controls button { min-width:39px; min-height:40px; padding:4px }
+  #guide-play,#guide-next { padding-inline:11px; font-size:.86rem }
+  #guide-status { order:3; width:100%; text-align:center; font-size:.79rem }
+}
+@media(max-width:370px) {
+  .navigation .brand span { display:none }
+  .example button,#guide-play,#guide-next { padding-inline:8px; font-size:.79rem }
+}
+@media(max-height:700px) and (max-width:760px) {
+  .guide-character,.halo,.orbit { width:26dvh }
+  .theatre { margin-block:12px }
+  #guide-caption { font-size:.89rem; min-height:4em }
+  .stage { padding:4px 0 }
+}
+@media(max-height:510px) and (orientation:landscape) {
+  .stage { grid-template-columns:59% 41%; grid-template-rows:auto auto; text-align:left; padding:4px 0 }
+  .theatre { grid-area:1/2/3; margin:0 }
+  .guide-character,.halo,.orbit { width:46dvh }
+  h1 { font-size:1.7rem; margin:4px 0 8px }
+  .example { justify-content:start }
+  #guide-caption { font-size:.88rem; margin:6px 0; min-height:0 }
+  .controls { padding-block:8px }
+  #guide-status { display:none }
+}
+@media(max-height:600px) and (max-width:760px) and (orientation:portrait) {
+  .theatre { margin-block:8px }
+  .guide-character,.halo,.orbit { width:23dvh }
+  #choice { font-size:.82rem }
+  .controls { padding-bottom:4px }
+}
+@media(max-height:510px) and (orientation:landscape) {
+  .navigation { min-height:0; padding:0; gap:0 }
+  .navigation .brand-emblem { width:34px; height:34px }
+  .navigation .button,.gallery-link,nav a,.example button,.example a { min-height:34px; font-size:.85rem; padding:5px 10px }
+  .example div { flex:1; font-size:.87rem; line-height:1.2; padding:6px }
+  .example { gap:5px }
+  .chapter { font-size:.7rem }
+  .controls { padding-block:6px }
+  .controls button { min-height:36px; padding-block:4px }
+  .theatre { margin:0 }
+}
+@media (pointer:coarse) {
+  main.fits { touch-action:pinch-zoom }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .stage:not(.guide-still) .example div:nth-child(2) { animation:answer .5s .9s both }
+  @keyframes answer { from { opacity:0; transform:translateY(15px) scale(.92) } }
 }

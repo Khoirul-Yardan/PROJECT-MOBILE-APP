@@ -1,38 +1,57 @@
-﻿"""Uji pembuka tanpa suara dan pilihan gerak pada landing Docker."""
+﻿"""Navigasi satu panggung, gestur sentuh, dan properti tiap materi."""
 import os
 from playwright.sync_api import sync_playwright
 
+URL = os.getenv('LANDING_URL', 'http://localhost:8096/')
+
 
 def main():
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel='chrome')
-        page = browser.new_page(viewport={'width': 390, 'height': 844})
-        errors, audio = [], []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel='chrome')
+        page = browser.new_page(has_touch=True, viewport=dict(width=390, height=844))
+        errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
-        page.on('request', lambda request: audio.append(request.url) if '.mp3' in request.url else None)
-        page.goto(os.getenv('LANDING_URL', 'http://localhost:8096'))
-        captions = []
-        for scene in range(4):
-            page.wait_for_selector(f'.hero[data-scene="{scene}"]', timeout=6500)
-            captions.append(page.locator('#guide-caption').inner_text())
-            if scene == 1:
-                page.locator('#guide-motion').click()
-                progress = page.locator('.hero').get_attribute('style')
-                page.wait_for_timeout(300)
-                assert page.locator('.hero').get_attribute('style') == progress
-                page.locator('#guide-motion').click()
-        assert len(set(captions)) == 4
-        assert not audio
-        page.locator('#guide-play').click()
-        page.wait_for_selector('.hero[data-scene="0"] #guide[data-speaking="true"]', timeout=4000)
-        assert audio
-        page.emulate_media(reduced_motion='reduce')
-        page.reload()
-        page.wait_for_selector('#guide[data-section="top"]')
-        assert not page.locator('.hero').get_attribute('data-scene')
+        page.goto(URL)
+        page.set_default_timeout(6000)
+        stage = page.locator('#guide')
+        for width, height in [(390,844), (320,568), (844,390), (768,1024), (1366,768)]:
+            page.set_viewport_size(dict(width=width,height=height))
+            for i, item in enumerate(['hello','mic','notes','water','check','phone']):
+                page.locator('nav a').nth(i).click()
+                assert stage.get_attribute('data-item') == item
+                if i:
+                    assert page.locator(f'.props [data-item="{item}"]').is_visible()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight+2'), (width,item)
+        page.locator('#guide-next').click()
+        page.mouse.move(400,300)
+        for _ in range(4):
+            page.mouse.wheel(0,110)
+        page.wait_for_timeout(350)
+        assert stage.get_attribute('data-item') == 'mic'
+        page.keyboard.press('ArrowLeft')
+        page.set_viewport_size(dict(width=390,height=844))
+        cdp = page.context.new_cdp_session(page)
+        for x,y,expected in [(180,220,'mic'),(50,440,'notes'),(340,440,'mic')]:
+            for kind, points in [('touchStart',[dict(x=180,y=440)]), ('touchMove',[dict(x=x,y=y)]), ('touchEnd',[])]:
+                cdp.send('Input.dispatchTouchEvent',dict(type=kind,touchPoints=points))
+            page.wait_for_timeout(300)
+            assert stage.get_attribute('data-item') == expected
+        page.locator('nav a').nth(3).click()
+        page.locator('[data-help]').click()
+        assert 'bantuan' in page.locator('#choice').inner_text()
+        page.locator('[data-water]').click()
+        assert stage.get_attribute('data-item') == 'water'
+        page.locator('#guide-next').click()
+        page.locator('.example button').last.click()
+        assert page.locator('#step-count').inner_text() == '3 dari 3'
+        page.keyboard.press('Escape')
+        page.locator('#guide-next').click()
+        assert '.apk?v=' in page.locator('.apk').get_attribute('href')
+        page.locator('[data-panel=install]').click()
+        assert page.locator('.install-help').is_visible()
         assert not errors, errors
         browser.close()
-        print('PASS: cerita otomatis, jeda, suara dari awal, dan pengurangan gerak.')
+        print('PASS: 6 materi, 5 ukuran, swipe, wheel, keyboard, contoh, dan instalasi.')
 
 
 if __name__ == '__main__':
