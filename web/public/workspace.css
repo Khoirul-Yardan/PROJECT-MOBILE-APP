@@ -109,6 +109,36 @@
 .pk-tab.on .doc-count { color:inherit; background:none }
 .nw-tut-layer .nw-tut-avatar-wrap { width:100% }
 .nw-tut-layer .nw-guide-sprite { width:100% }
+
+/* Navigasi mengambil tinggi sebenarnya. Hanya daftar pesan yang bergulir. */
+@media screen {
+  body.is-chat {
+    position:fixed; inset:0 0 auto; min-height:0; height:100dvh;
+    display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; overflow:clip
+  }
+  body.is-chat::after { display:none }
+  body.is-chat #app {
+    width:100%; min-width:0; min-height:0; margin:0 auto; height:100%;
+    padding-block:clamp(4px,1.2dvh,14px)
+  }
+  #messages { overscroll-behavior:contain; overflow-x:hidden }
+  .tabs,.lap-table-wrap,.dok-table-wrap { overscroll-behavior-x:contain }
+  .skill-menu { overscroll-behavior:contain }
+  .chat-page .skill-menu { max-height:min(180px,22dvh); flex-shrink:1; min-height:0 }
+  .chat-page .model-notice { max-height:12dvh; overflow:auto }
+}
+@media screen and (max-width:1023px) {
+  body.is-chat .web-nav { position:static; transform:none }
+  body.is-chat.keyboard-open {
+    top:var(--viewport-top,0px); height:var(--viewport-height,100dvh)
+  }
+  body.is-chat.keyboard-open #app { padding:4px 10px 6px }
+  body.keyboard-open .chat-page #picker { display:none }
+  body.keyboard-open .chat-page .skill-menu { max-height:calc(var(--viewport-height,100dvh)*.25) }
+  :root[data-theme] body.has-web-nav:not(.keyboard-open) { --nav-space:66px }
+  :root[data-theme] body.has-web-nav::after { display:none }
+  body.has-web-nav:not(.is-chat) #app { padding-bottom:calc(14px + var(--nav-space) + env(safe-area-inset-bottom,0px)) }
+}
 .nw-tut-layer .nw-tut-stage { padding:48px 4px 12px }
 .nw-tut-layer .nw-tut-step { font-size:.75rem; letter-spacing:.03em }
 .nw-tut-layer .nw-tut-motion:disabled { visibility:hidden }

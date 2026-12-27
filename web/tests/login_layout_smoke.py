@@ -44,7 +44,7 @@ def main():
                     page.screenshot(path=str(output / 'login-intro.png'), full_page=True)
                 page.locator('#ob-login').click()
                 page.locator('#email').wait_for()
-                assert 'maskot-baca.webp' in page.locator('.nurse-mascot').evaluate('e=>getComputedStyle(e).backgroundImage')
+                assert page.locator('.nurse-mascot .nw-body').get_attribute('href') == 'assets/perawat.webp'
                 assert page.locator('#email').evaluate('(e)=>e!==document.activeElement')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                 page.locator('#back-intro').click()

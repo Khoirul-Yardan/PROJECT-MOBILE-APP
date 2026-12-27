@@ -260,6 +260,29 @@ def main():
                 page.locator('#send').click()
                 assert 'Perintah tersedia' in page.locator('#messages').inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            # Layar Chrome dengan bilah alamat terbuka, lalu berputar ke lanskap.
+            for width, height in [(355,614), (320,568), (844,390), (768,1024), (1280,720)]:
+                page.set_viewport_size({'width':width, 'height':height})
+                page.evaluate("""() => {
+                    const log = document.querySelector('#messages');
+                    log.replaceChildren(...Array.from({length:30}, () => {
+                        const item = document.createElement('div');
+                        item.className = 'bubble me';
+                        item.textContent = 'Pesan simulasi';
+                        return item;
+                    }));
+                    log.scrollTop = log.scrollHeight;
+                    window.scrollTo(100, 300);
+                }""")
+                assert page.evaluate("""() => {
+                    const rect = s => document.querySelector(s).getBoundingClientRect();
+                    const end = innerWidth < 1024 ? rect('.web-nav').top : innerHeight;
+                    const log = document.querySelector('#messages');
+                    return !scrollX && !scrollY && log.scrollTop > 0 && rect('#chat-title').top >= 0 &&
+                      rect('#messages').height > 55 && rect('#send').right <= innerWidth &&
+                      end - rect('.chat-input-row').bottom >= 0 && end - rect('.chat-input-row').bottom < 20;
+                }"""), (width, height)
+                page.screenshot(path=str(OUT / f'chat-frame-{width}.png'))
             page.goto(f'{origin}/#/login')
             page.locator('#ob-login').wait_for()
             assert page.locator('#email').is_hidden()
