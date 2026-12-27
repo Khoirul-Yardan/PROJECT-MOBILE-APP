@@ -7,6 +7,23 @@ import 'package:ai_hub/services/report_references.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('AI melengkapi JSON parsial tanpa menimpa jawaban awal', () async {
+    var calls = 0;
+    final result = await BpjsAiService.productionAssessment(
+      'perawat: Keluhan?\npasien: Mual, sulit tidur.',
+      (prompt) async {
+        if (++calls == 1)
+          return '{"pk_keluhan_utama":"Mual","pola_nutrisi":"Perawat: Makan?"}';
+        expect(prompt, contains('pola_nutrisi'));
+        return '{"keluhan_utama":"Lain","pola_istirahat_tidur":"Sulit tidur"}';
+      },
+    );
+    expect(calls, 2);
+    expect(result?['pk_keluhan_utama'], 'Mual');
+    expect(result?['pk_pola_istirahat_tidur'], 'Sulit tidur');
+    expect(result?['pk_pola_nutrisi'], startsWith('Belum tersusun'));
+  });
+
   test('Pengkajian AI melengkapi draf tanpa mengganti jawaban atau menambah diagnosis', () {
     final draft = guidedReport(
       {'pk_pola_nutrisi': 'Porsi berkurang'},
@@ -78,7 +95,8 @@ void main() {
       );
       expect(five?.$1.id, 'cadangan');
       expect(assessment?.$1.id, 'cadangan');
-      expect(prompts.length, 4);
+      expect(prompts.length, 5);
+      expect(prompts.last, contains('pola_nutrisi'));
       expect(prompts.every((p) => p.endsWith(refs.context)), true);
     },
   );

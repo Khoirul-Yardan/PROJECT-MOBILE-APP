@@ -117,7 +117,10 @@ class PengkajianFormat {
         return t.isEmpty ? notExtracted : t;
       }
 
-      final out = {for (final k in _jsonKeys) '$prefix$k': text(parsed[k])};
+      final out = {
+        for (final k in _jsonKeys)
+          '$prefix$k': text(parsed[k] ?? parsed['$prefix$k']),
+      };
       return out.entries.any(
             (e) => e.key != '${prefix}belum_tergali' && e.value != notExtracted,
           )

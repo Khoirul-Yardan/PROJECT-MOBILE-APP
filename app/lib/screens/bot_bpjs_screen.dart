@@ -84,6 +84,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
   String? _errorMessage;
   String? _processingNote;
   bool _exporting = false;
+  final _editedKeys = <String>{};
   final Map<String, TextEditingController> _draftControllers = {};
   // Pengukuran level suara nyata (K-025): dBFS dari mikrofon HP.
   AudioLevelMeter _meter = AudioLevelMeter();
@@ -671,7 +672,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     );
     _metrics = {
       ...?_metrics,
-      'pengkajian_versi': PengkajianFormat.version,
+      'pengkajian_versi': 'pengkajian_v2_produksi_3',
+      'dokumentasi_versi': 'produksi_3',
       'pengkajian_berhasil': pengkajian != null,
       if (generated != null || assessment != null) ...refs.audit,
       'pengkajian_provider': assessment?.$1.label,
@@ -871,18 +873,21 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
       }
       _metrics = {
         ...?_metrics,
-        'pengkajian_versi': PengkajianFormat.version,
+        'pengkajian_versi': 'pengkajian_v2_produksi_3',
+        'dokumentasi_versi': 'produksi_3',
         if (five != null || format != null) ...refs.audit,
         if (format != null) 'pengkajian_provider': assessment?.$1.label,
         'pengkajian_berhasil':
             format != null || _metrics?['pengkajian_berhasil'] == true,
       };
       for (final e in {...?five, ...?format}.entries) {
+        if (_editedKeys.contains(e.key)) continue;
         final old = _draftControllers[e.key];
         // Penyusunan ulang hanya melengkapi bagian gagal, menjaga suntingan perawat.
         if (old != null &&
             old.text.trim().isNotEmpty &&
             old.text != PengkajianFormat.notExtracted &&
+            old.text != PengkajianFormat.notMentioned &&
             old.text != 'Belum tersusun otomatis. Lihat transkrip asli.') {
           continue;
         }
@@ -1006,6 +1011,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
     for (final c in _draftControllers.values) {
       c.dispose();
     }
+    _editedKeys.clear();
     _draftControllers.clear();
     _errorMessage = null;
     _processingNote = null;
@@ -1518,7 +1524,8 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
           (e) =>
               PengkajianFormat.isFormatKey(e.key) &&
               (e.value.text.trim().isEmpty ||
-                  e.value.text == PengkajianFormat.notExtracted),
+                  e.value.text == PengkajianFormat.notExtracted ||
+                  e.value.text == PengkajianFormat.notMentioned),
         ))
       TextButton.icon(
         onPressed: _aiBusy ? null : _retryAi,
@@ -1528,7 +1535,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
               ? 'Menyusun...'
               : _draftControllers.containsKey('catatan')
               ? 'Susun ulang dengan AI'
-              : 'Format pengkajian belum tersusun, coba lagi',
+              : 'Periksa lagi bagian yang belum terisi dengan AI',
         ),
       ),
     const SizedBox(height: 8),
@@ -1555,6 +1562,7 @@ class _BotBpjsScreenState extends State<BotBpjsScreen> {
                       controller: e.value,
                       enabled: !_savingEdits && !_aiBusy,
                       onChanged: (_) {
+                        _editedKeys.add(e.key);
                         _autosave?.cancel();
                         _autosave = Timer(
                           const Duration(milliseconds: 1200),
