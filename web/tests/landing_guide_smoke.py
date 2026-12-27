@@ -18,6 +18,7 @@ def main():
           return window.track = new NativeAudio();
         }""")
         page.goto(URL)
+        page.locator("#start").click()
         page.wait_for_function("!document.querySelector('#guide-play').disabled")
         page.wait_for_function("document.querySelector('#guide-caption').textContent.includes('Yuk, lihat')")
         assert any('sapa-' in url for url in requests)
@@ -77,7 +78,9 @@ def main():
           };
         """)
         tab.goto(URL + '#fitur-rekam')
+        tab.locator('#start').click()
         tab.locator('#guide-play.needs-tap').click()
+        tab.locator('#guide-next').click()
         tab.wait_for_function('!track.paused && track.currentTime > .1')
         cues = tab.request.get(URL+'guide/dialogues.json').json()['fitur-rekam']['cues']
         for cue in cues[1:]:
@@ -85,7 +88,7 @@ def main():
             tab.evaluate('s => track.currentTime=s', seconds)
             tab.wait_for_selector(f'[data-speaker="{role}"] .speaker-tag')
             assert tab.locator('.jaw').get_attribute('d').startswith('M354 139 C374 147 ')
-        tab.locator('nav a[href="#diarisasi"]').click()
+        tab.locator('#guide-next').click()
         tab.wait_for_function('track.currentTime > .1')
         tab.evaluate('track.currentTime=track.duration-1')
         tab.wait_for_selector('[data-beat="labels"] .turn')

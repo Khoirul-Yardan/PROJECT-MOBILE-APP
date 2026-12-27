@@ -7,17 +7,24 @@
 <link rel="icon" href="/logo-nw.webp?v=4"><link rel="preload" as="image" href="perawat.webp?v=4">
 <link rel="preload" as="fetch" href="guide/dialogues.json?v=anamnesis2" crossorigin>
 <!-- theme-start -->
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=anamnesis2"><link rel="stylesheet" href="install.css"><link rel="stylesheet" href="conversation.css?v=anamnesis2">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=manual3"><link rel="stylesheet" href="install.css"><link rel="stylesheet" href="conversation.css?v=anamnesis2">
 <!-- theme-end -->
-<script src="landing.js?v=ringan1" defer></script><script src="guide.js?v=ringan1" defer></script>
+<script src="landing.js?v=ringan1" defer></script><script src="guide.js?v=manual3" defer></script>
 </head>
 <body>
+<dialog id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-copy">
+  <img width="80" height="80" src="logo-nw.webp?v=4" alt="">
+  <h2 id="welcome-title">Kenali NAWALA</h2>
+  <p id="welcome-copy">Ikuti 7 langkah dari percakapan perawat dan pasien hingga draf catatan. Pilih <b>Lanjut</b> atau <b>Sebelumnya</b> untuk berpindah.</p>
+  <button class="button primary" id="start" autofocus disabled>Mulai →</button>
+</dialog>
 <a class="skip" href="#konten">Lewati navigasi</a>
 <header class="header"><div class="wrap navigation">
 <a class="brand" href="#top" aria-label="NAWALA beranda"><img class="brand-emblem" src="logo-nw.webp?v=4" alt=""><span>NAWALA</span></a>
 <nav aria-label="Materi">
 <a href="#top">Kenalan</a><a href="#fitur-rekam">Anamnesis</a><a href="#diarisasi">Diarisasi</a><a href="#fitur-ai">Draf</a><a href="#cara-kerja">Tinjau</a><a href="#fitur-komunikasi">Papan</a><a href="#unduh">Unduh</a>
 </nav>
+<select id="chapters" aria-label="Pilih materi"></select>
 <button class="gallery-link" aria-haspopup="dialog" data-panel="tampilan">Tampilan</button>
 <a class="button primary" href="/buka" target="_blank" rel="noopener">Buka web ↗</a>
 </div></header>
@@ -236,9 +243,9 @@
       <button id="guide-motion" aria-label="Jeda animasi">Ⅱ</button>
       <button id="guide-replay" aria-label="Ulangi materi">↻</button>
     </div>
-    <span id="guide-status" role="status">Geser untuk berpindah adegan</span>
+    <span id="guide-status" role="status">Pilih Mulai</span>
     <div class="arrows">
-      <button id="previous" aria-label="Materi sebelumnya">←</button>
+      <button id="previous" disabled>← Sebelumnya</button>
       <button id="guide-next">Lanjut →</button>
     </div>
   </div>
@@ -298,8 +305,8 @@
     <article>
       <h3>Aplikasi Android</h3>
       <p>Semua menu perawat, termasuk Bot Dokumentasi Anamnesis, Papan Komunikasi dan ekspor PDF atau DOCX.</p>
-      <a class="button primary" href="/NAWALA.apk?v=833b505d90ce" download="NAWALA.apk">Unduh APK Android ↓</a>
-      <small>Android 7.0 ke atas · 42 MiB</small>
+      <a class="button primary" href="/NAWALA.apk?v=81869d5c7f61" download="NAWALA.apk">Unduh APK Android ↓</a>
+      <small>Versi 1.0.2 · Android 7.0 ke atas · 42 MiB</small>
     </article>
     <article>
       <h3>Versi web</h3>

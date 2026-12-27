@@ -10,7 +10,18 @@
   let buffering;
   audio.preload = 'none';
   const status = $('#guide-status');
-  const hint = 'Geser untuk berpindah adegan';
+  const hint = 'Ikuti teks di layar';
+  const welcome = $('#welcome'), chapters = $('#chapters');
+  welcome.oncancel = event => event.preventDefault();
+  welcome.showModal();
+  history.replaceState(null,'',location.pathname + location.search);
+  links.forEach((link,i) => chapters.add(new Option((i+1)+' / '+links.length+' · '+link.textContent,i)));
+  chapters.onchange = () => go(chapters.selectedIndex);
+  $('#start').onclick = () => {
+    welcome.close();
+    go(0);
+    $('#guide-next').focus({preventScroll:true});
+  };
   const jaw = character.querySelector('.jaw');
   const mouth = character.querySelector('.mouth');
   const tongue = character.querySelector('.tongue');
@@ -66,7 +77,7 @@
       actions:'<a class="apk" download="NAWALA.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
     },
   ];
-  let index = -1, tracks = {}, voice = !reduced.matches && !saver, paused = false, elapsed = 0, generation = 0;
+  let index = -1, tracks = {}, voice = !reduced.matches && !saver, paused = true, elapsed = 0, generation = 0;
   let position = -105, origin = position;
   const stops = [0, 14, 0, 0, 0, 36, 20];
   let resumeAfterPanel = false, finished = false;
@@ -76,14 +87,14 @@
   function complete() {
     audio.pause();
     restBeak();
-    if (index < film.length-1 && !reduced.matches) return go(index+1);
+    status.textContent = 'Pilih Lanjut untuk materi berikutnya';
     paused = true;
     finished = index === film.length-1;
     updateButtons();
     if (finished) {
       status.textContent = 'Cerita selesai';
       document.body.style.setProperty('--time',1);
-      openPanel('install');
+
     }
   }
   const names = {nurse:'Perawat', patient:'Pasien', tts:'Suara aplikasi'};
@@ -196,7 +207,7 @@
     play.setAttribute('aria-pressed', voice);
     character.setAttribute('aria-label', voice ? 'Matikan suara' : 'Dengarkan cerita');
     pause.textContent = finished ? '↺' : paused ? '▶' : 'Ⅱ';
-    pause.setAttribute('aria-label', finished ? 'Putar dari awal' : paused ? 'Lanjutkan cerita' : 'Jeda cerita');
+    pause.setAttribute('aria-label', finished ? 'Ulangi materi terakhir' : paused ? 'Lanjutkan cerita' : 'Jeda cerita');
     root.classList.toggle('guide-still', paused || reduced.matches);
     root.dataset.speaking = String(!paused);
   }
@@ -280,15 +291,16 @@
     root.dataset.section = id(index);
     root.dataset.item = scene.item;
     links.forEach((a,j) => j === index ? a.setAttribute('aria-current','step') : a.removeAttribute('aria-current'));
-    const active = links[index];
-    $('nav').scrollLeft = active.offsetLeft - ($('nav').clientWidth - active.clientWidth)/2;
+    chapters.selectedIndex = index;
+    $('#previous').disabled = index === 0;
+    $('.chapter').textContent = 'Langkah '+(index+1)+' dari '+film.length;
     $('h1').textContent = scene.title;
     $('.example').innerHTML = scene.actions || '';
     if ($('.apk')) $('.apk').href = $('#install a[download]').href;
     $('#guide-next').textContent = index === film.length-1 ? 'Ke awal ↺' : 'Lanjut →';
     finished = false;
     elapsed = 0;
-    paused = reduced.matches && !voice;
+    paused = false;
     paint(paused && scene.item === 'notes' ? 4 : 0);
     run();
   }
@@ -298,7 +310,7 @@
     show(i);
   }
   function toggle() {
-    if (finished) return go(0);
+    if (finished) return replay();
     if (elapsed >= film[index].end) elapsed = 0;
     paused = !paused;
     run();
@@ -342,58 +354,18 @@
     const button = event.target.closest('[data-panel]');
     if (button) openPanel(button.dataset.panel);
   });
-  addEventListener('hashchange', () => show(fromHash()));
+  addEventListener('hashchange', () => {
+    if (!welcome.open && !panel.open) show(fromHash());
+  });
   addEventListener('keydown', e => {
-    if (panel.open || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
-    if (['ArrowLeft','ArrowUp','PageUp','ArrowRight','ArrowDown','PageDown'].includes(e.key)) {
-      e.preventDefault();
-      go(index + (['ArrowLeft','ArrowUp','PageUp'].includes(e.key) ? -1 : 1));
-    }
-  });
-  // Satu gerakan trackpad sering mengirim puluhan event selama deselerasi.
-  let total = 0, lastWheel = 0, locked = false;
-  addEventListener('wheel', e => {
-    if (panel.open || e.ctrlKey || e.target.closest('nav') || document.documentElement.scrollHeight > innerHeight + 2) return;
-    e.preventDefault();
-    if (e.timeStamp - lastWheel > 190) { total = 0; locked = false; }
-    lastWheel = e.timeStamp;
-    if (locked) return;
-    total += (Math.abs(e.deltaX)>Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 32 : 1);
-    if (Math.abs(total) >= 44) { locked = true; go(index + Math.sign(total)); }
-  }, {passive:false});
-  const main = $('main');
-  new ResizeObserver(() => {
-    main.classList.toggle('fits', document.documentElement.scrollHeight <= innerHeight + 2);
-  }).observe(document.body);
-  let drag;
-  main.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('button,a')) drag = e;
-  });
-  addEventListener('pointerup', e => {
-    if (!drag) return;
-    const distance = drag.clientX - e.clientX;
-    drag = null;
-    if (Math.abs(distance) > 75 && !getSelection().toString()) go(index + Math.sign(distance));
-  });
-  let touch;
-  $('main').addEventListener('touchstart', e => {
-    touch = e.touches.length === 1 ? e.touches[0] : null;
-  }, {passive:true});
-  $('main').addEventListener('touchcancel', () => { touch = null; });
-  $('main').addEventListener('touchend', e => {
-    if (!touch || e.touches.length || visualViewport?.scale > 1) return;
-    const x = touch.clientX - e.changedTouches[0].clientX;
-    const y = touch.clientY - e.changedTouches[0].clientY;
-    touch = null;
-    const vertical = Math.abs(y) > Math.abs(x);
-    if (vertical && document.documentElement.scrollHeight > innerHeight + 2) return;
-    const delta = vertical ? y : x;
-    if (Math.abs(delta) > 42) go(index + Math.sign(delta));
+    if (welcome.open || panel.open || e.target === chapters || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    if (e.key === 'ArrowLeft' && index > 0) go(index-1);
+    if (e.key === 'ArrowRight' && index < film.length-1) go(index+1);
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !paused) toggle();
   });
-  reduced.addEventListener('change', () => { voice = false; show(index); });
+  reduced.addEventListener('change', () => { voice = false; if (!welcome.open) show(index); });
   panel.addEventListener('close', () => {
     if (resumeAfterPanel && paused && !document.hidden) toggle();
     resumeAfterPanel = false;
@@ -417,6 +389,6 @@
     });
     play.disabled = character.disabled = !tracks.top;
     if (!tracks.top) play.textContent = 'Tanpa suara';
-    show(fromHash());
+    $('#start').disabled = false;
   });
 })();

@@ -26,6 +26,7 @@ def main():
             else:
                 page.route("**/guide/dialogues.json*", lambda route: route.abort())
             page.goto(URL, wait_until="domcontentloaded")
+            page.locator('#start').click()
             page.wait_for_selector('[data-section="top"]')
             if case == "slow":
                 page.wait_for_load_state("load")
@@ -43,9 +44,9 @@ def main():
                 page.wait_for_function("document.querySelector('#guide-caption').textContent.includes('Yuk, lihat')")
             else:
                 assert page.locator("#guide-play").is_disabled()
-            page.locator('nav a[href="#fitur-komunikasi"]').click()
+            page.select_option('#chapters','5')
             page.wait_for_selector(".patient-board")
-            page.locator('nav a[href="#unduh"]').click()
+            page.select_option('#chapters','6')
             assert page.locator(".apk").is_visible()
             page.close()
         assert not errors, errors

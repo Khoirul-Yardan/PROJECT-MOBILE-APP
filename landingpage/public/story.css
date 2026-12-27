@@ -17,7 +17,7 @@ body {
 .navigation nav { display:flex; position:relative; gap:2px; margin:auto; scrollbar-width:none }
 nav a { font-size:.92rem; padding:9px clamp(7px,1vw,16px); white-space:nowrap; border-radius:24px }
 nav a[aria-current] { background:white; box-shadow:0 2px 12px #1236640b; color:#00655f }
-main { flex:auto; display:flex; flex-direction:column; overflow:clip }
+main { touch-action:pan-y pinch-zoom; flex:auto; display:flex; flex-direction:column; overflow:clip }
 .props { transform-origin:590px 251px }
 .props [data-item],[data-item=hello] .props { display:none }
 [data-item=mic] .props [data-item=mic],[data-item=water] .props [data-item=water],
@@ -46,9 +46,9 @@ main { flex:auto; display:flex; flex-direction:column; overflow:clip }
   @keyframes interview { 0%,100% { transform:rotate(5deg) } 24%,52% { transform:rotate(-17deg) } 75% { transform:rotate(12deg) } }
   @keyframes present { 0%,100% { transform:rotate(0) } 36% { transform:rotate(10deg) } 72% { transform:rotate(-5deg) } }
 }
-@media(max-width:1080px) {
+@media(max-width:1260px) {
   .navigation { flex-wrap:wrap; justify-content:space-between; gap:3px 8px; padding:4px 0 }
-  .navigation nav { order:4; flex:1 0 100%; width:100%; max-width:100%; overflow:auto; justify-content:safe center }
+  .navigation nav { order:4; flex:1 0 100%; width:100%; max-width:100%; overflow:visible; justify-content:safe center }
   .navigation .button { margin-left:0 }
   .gallery-link { margin-left:auto }
   nav a { padding:8px 12px }
@@ -79,9 +79,7 @@ main { flex:auto; display:flex; flex-direction:column; overflow:clip }
   .controls button { min-height:36px; padding-block:4px }
   .theatre { margin:0 }
 }
-@media (pointer:coarse) {
-  main.fits { touch-action:pinch-zoom }
-}
+
 body { background:#edf8f8; --sky-color:#dff7f5 }
 main { width:min(1320px,96%); margin:0 auto 14px; border-radius:30px; background:#082945; box-shadow:0 12px 35px #0a40631c }
 .stage.wrap { width:100%; flex:auto; display:flex; flex-direction:column; position:relative }
@@ -233,4 +231,32 @@ h1 { font-size:clamp(1.6rem,2.7vw,2.65rem); line-height:1.1; margin:4px auto 0; 
   :is([data-beat=doctor],[data-beat=handoff]) .chart { top:50% }
   :is([data-beat=doctor],[data-beat=handoff]) .chart small { display:none }
   .chart .handoff { margin-top:4px; padding:5px }
+}
+
+#welcome { width:min(400px,92vw); border:0; padding:clamp(20px,5vw,34px); border-radius:26px; text-align:center; color:var(--ink); box-shadow:0 20px 80px #08294533 }
+#welcome::backdrop { background:#052840a6; backdrop-filter:blur(6px) }
+#welcome h2 { margin:8px 0; font-size:1.65rem }
+#welcome p { margin:12px auto 22px; line-height:1.55; color:#365168 }
+#start { width:100%; justify-content:center; background:#006c64; color:white; border-radius:24px }
+#start:disabled,#previous:disabled { opacity:.56; cursor:default }
+#previous { font-size:1rem; padding-inline:16px }
+#chapters { display:none }
+#guide-status { text-align:center; flex:1; min-width:0 }
+@media(max-width:760px) {
+  .navigation nav { display:none }
+  #chapters { display:block; order:4; flex:1 0 100%; height:36px; padding-inline:12px; font:inherit; font-weight:650; font-size:.88rem; color:#075951; background:white; border:1px solid #b6deda; border-radius:12px }
+  .navigation { padding-block:5px; gap:5px }
+  #previous { font-size:.86rem; padding-inline:12px }
+  .controls { display:grid; grid-template-columns:auto 1fr; gap:6px 10px; padding-top:12px }
+  .arrows { grid-column:1/-1; order:3; gap:10px }
+  .arrows button { flex:1 }
+  #guide-status { order:2; line-height:1.2 }
+}
+@media(max-height:510px) and (orientation:landscape) {
+  .navigation nav,.navigation .brand span { display:none }
+  .navigation { flex-wrap:nowrap; gap:6px; padding-block:3px }
+  #chapters { display:block; order:0; flex:1; min-width:0; height:34px; border:0; border-radius:10px; background:white; color:var(--ink); font-weight:700 }
+  .controls { display:flex; flex-wrap:nowrap; padding-block:6px }
+  #guide-status { order:0; width:auto }
+  .arrows button { flex:auto; white-space:nowrap }
 }

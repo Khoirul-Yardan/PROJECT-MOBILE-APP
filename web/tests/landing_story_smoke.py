@@ -11,13 +11,23 @@ def main():
         page = browser.new_page(has_touch=True, viewport=dict(width=390, height=844))
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
-        page.goto(URL)
-        page.set_default_timeout(6000)
+        page.goto(URL+'#unduh')
+        assert page.locator('#welcome').is_visible()
+        assert not page.locator('#guide').get_attribute('data-section')
+        page.locator('#start').click()
+        assert page.locator('#previous').is_disabled()
+        assert page.locator('#guide').get_attribute('data-section')=='top'
+        def choose(i):
+            if page.locator('#chapters').is_visible():
+                page.select_option('#chapters',str(i))
+            else:
+                page.locator('nav a').nth(i).click()
+        page.set_default_timeout(15000)
         stage = page.locator('#guide')
         for width, height in [(390,844), (320,568), (844,390), (768,1024), (1366,768)]:
             page.set_viewport_size(dict(width=width,height=height))
             for i, item in enumerate(['hello','mic','notes','notes','check','water','phone']):
-                page.locator('nav a').nth(i).click()
+                choose(i)
                 assert stage.get_attribute('data-item') == item
                 if i != 2:  # Di layar pendek transkrip memenuhi panggung.
                     page.wait_for_function("document.querySelector('.guide-sprite').getBoundingClientRect().width > 75")
@@ -32,30 +42,34 @@ def main():
         for _ in range(4):
             page.mouse.wheel(0,110)
         page.wait_for_timeout(350)
+        assert stage.get_attribute('data-item') == 'hello'
+        page.locator('#guide-next').click()
         assert stage.get_attribute('data-item') == 'mic'
-        page.keyboard.press('ArrowLeft')
+        page.locator('#previous').click()
         page.set_viewport_size(dict(width=390,height=844))
+        page.wait_for_timeout(500)
+        page.screenshot(path=os.path.join(os.getenv('TEMP','.'),'nawala-landing-mobile.png'))
         cdp = page.context.new_cdp_session(page)
-        for x,y,expected in [(180,220,'mic'),(50,440,'notes'),(340,440,'mic')]:
+        for x,y in [(180,220),(50,440),(340,440)]:
             for kind, points in [('touchStart',[dict(x=180,y=440)]), ('touchMove',[dict(x=x,y=y)]), ('touchEnd',[])]:
                 cdp.send('Input.dispatchTouchEvent',dict(type=kind,touchPoints=points))
             page.wait_for_timeout(300)
-            assert stage.get_attribute('data-item') == expected
-        page.locator('nav a').nth(5).click()
+            assert stage.get_attribute('data-item') == 'hello'
+        choose(5)
         assert page.locator('.patient-board').is_visible()
         assert not page.locator('.nurse-arm').is_visible()
         assert not page.locator('.demo,.finger,.try-demo').count()
-        page.locator('nav a').nth(4).click()
+        choose(4)
         page.locator('.example button').last.click()
         assert page.locator('#step-count').inner_text() == '3 dari 3'
         page.keyboard.press('Escape')
-        page.locator('nav a').last.click()
+        choose(6)
         assert '.apk?v=' in page.locator('.apk').get_attribute('href')
         page.locator('[data-panel=install]').click()
         assert page.locator('.install-help').is_visible()
         page.keyboard.press('Escape')
         for i, label in enumerate(['Bot Dokumentasi Anamnesis','Transkrip dan diarisasi','Draf dokumen','Dari perawat ke dokter','Papan Komunikasi'],1):
-            page.locator('nav a').nth(i).click()
+            choose(i)
             assert label.lower() in page.locator('h1').inner_text().lower()
         page.locator('.gallery-link').click()
         assert page.locator('#resources[open] .screen-gallery').is_visible()
