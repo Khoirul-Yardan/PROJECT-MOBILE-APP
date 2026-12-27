@@ -709,3 +709,7 @@ Pengalihan selesai. Ikon dari LOGO/logonawala.png dan APK universal 1.0.2+3 deng
 Untuk KEPUTUSAN.md dan PENGUJIAN-SPEECH-REALISTIS.md, mohon masukkan keputusan berikut sesuai kepemilikan dokumen. Pengujian simulasi menunjukkan satu kunci valid sudah diterima sebagai pengkajian, sedangkan pratinjau Bot mengisi kekosongan dengan kutipan mentah. Produksi versi produksi_3 dan pengkajian_v2_produksi_3 memisahkan jawaban per topik, menolak label dialog dan memberi satu percobaan tambahan pada penyedia yang sama jika format tidak lengkap. Web menampilkan sumber terpisah dan menerima saran AI bernomor baris pasien untuk durasi, riwayat dan hasil anamnesis. Tidak ada perubahan rekaman, relabel, RLS atau hak dokter.
 
 Bandingkan STT saja dengan STT + LLM pada transkrip fiktif identik, pisahkan versi prompt produksi dari eksperimen lama. Catat WER, kelengkapan topik yang sungguh dijawab, kesesuaian isi, konsistensi fakta termasuk negasi dan angka, waktu total termasuk percobaan tambahan dan biaya permintaan. Pengujian otomatis memakai respons simulasi, belum mengukur akurasi model langsung.
+
+### 2026-12-27 — Revisi alur panduan landing page
+
+Atas permintaan pengguna, aturan berhenti per langkah diganti dengan pemutaran beruntun setelah Mulai. Popup akhir menawarkan Unduh APK Android, Buka web, dan putar ulang. Tombol manual tetap tersedia dan gestur tidak memindahkan adegan. Mohon catat perubahan presentasi ini di KEPUTUSAN.md. Tidak ada dampak pada pipeline atau metrik PA.

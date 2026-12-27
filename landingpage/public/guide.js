@@ -85,17 +85,17 @@
   const fromHash = () => ['#fitur','#anamnesis'].includes(location.hash) ? 1 : Math.max(0, links.findIndex(a => a.hash === location.hash));
   const lineAt = (cues,time) => cues.reduce((last,cue) => cue[0] <= time ? cue : last, cues[0]);
   function complete() {
+    if (index < film.length-1) return go(index+1);
+    clearTimeout(buffering);
+    audio.onwaiting = audio.onplaying = null;
     audio.pause();
     restBeak();
-    status.textContent = 'Pilih Lanjut untuk materi berikutnya';
     paused = true;
-    finished = index === film.length-1;
+    finished = true;
     updateButtons();
-    if (finished) {
-      status.textContent = 'Cerita selesai';
-      document.body.style.setProperty('--time',1);
-
-    }
+    status.textContent = 'Cerita selesai';
+    document.body.style.setProperty('--time',1);
+    openPanel('install');
   }
   const names = {nurse:'Perawat', patient:'Pasien', tts:'Suara aplikasi'};
   const speakerTag = $('.speaker-tag');
@@ -227,7 +227,7 @@
       if (request !== generation) return;
       if (audible && audio.readyState < 3 && !audio.ended) waitForSound();
       elapsed = Math.max(0,audible ? audio.currentTime : (now-start)/1000);
-      if (elapsed >= scene.end || (audible && audio.ended)) {
+      if (audible ? audio.ended : elapsed >= scene.end) {
         elapsed = scene.end;
         paint(elapsed);
         complete();
