@@ -326,7 +326,10 @@ async function callOpenAiCompatible(entry, apiKey, history, tools = []) {
   const body = await res.json();
   if (!res.ok) throw httpError(res.status, `${entry.label} error: ${body.error?.message ?? res.statusText}`);
   const message = body.choices?.[0]?.message;
-  return appendSources(message?.content?.trim() || '(respons kosong)', (message?.annotations || []).map((a) => a.url_citation));
+  const content = Array.isArray(message?.content)
+    ? message.content.filter(p=>p?.type==='text').map(p=>p.text).join('')
+    : message?.content;
+  return appendSources(content?.trim() || '(respons kosong)', (message?.annotations || []).map((a) => a.url_citation));
 }
 
 function appendSources(text, sources = []) {

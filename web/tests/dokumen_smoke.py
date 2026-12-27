@@ -69,7 +69,8 @@ def main():
                 elif url == 'https://fixture.test/chat':
                     calls.append(route.request.post_data_json)
                     result = {'ringkasan':{'teks':'Pasien melaporkan batuk selama tiga hari.', 'baris':[2,4]},
-                              'pk_keluhan_utama':{'teks':'Batuk', 'baris':[2]},
+                              'keluhan_utama':{'teks':'Batuk', 'baris':['2']},
+                              'riwayat_kesehatan':{'teks':'Perawat: Batuk?', 'baris':[2]},
                               'pk_pola_nutrisi':{'teks':'Jangan ganti koreksi', 'baris':[2]},
                               'pk_pola_eliminasi':{'teks':'Tidak bersumber', 'baris':[1]},
                               'tekanan_darah':{'teks':'122/70', 'baris':[2]}}
@@ -95,7 +96,7 @@ def main():
                 assert paper.locator('.dok-table').count() == 6
                 assert 'Selamat sore' not in paper.inner_text()
                 assert 'Keluhan · Batuk' in paper.inner_text()
-                assert '[Baris 2] Batuk tiga minggu.' in paper.inner_text()
+                assert '[Baris 2] Batuk tiga minggu.' not in paper.inner_text()
                 assert paper.locator('b').count() == 0, 'isi harus di-escape'
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
                 page.screenshot(path=str(OUT / f'dokumen-{width}.png'), full_page=True)
@@ -179,6 +180,8 @@ def main():
             assert not calls
             page.get_by_text('Kirim dan susun draf',exact=True).click()
             page.get_by_text('Terapkan pilihan ke draf',exact=True).click()
+            assert page.locator('[data-draft-key="pk_keluhan_utama"]').inner_text()=='Batuk'
+            assert 'Perawat: Batuk?' not in page.locator('.lap-report').inner_text()
             assert len(calls)==1 and 'Nilai simulasi' not in str(calls) and 'Nama koreksi' not in str(calls)
             assert 'Tidak bersumber' not in page.locator('.lap-report').inner_text()
             assert page.locator('[data-draft-key="ringkasan"]').inner_text()=='Pasien melaporkan batuk selama tiga hari.'

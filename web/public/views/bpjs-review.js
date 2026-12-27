@@ -383,12 +383,12 @@ export default async function render(root) {
         lines.push({speaker:'perawat',text:a.pertanyaan},{speaker:'pasien',text:a.final});
       }
     }
-    const draft = guided ? guidedDraft(source,lines,audit,edited) : enrichDraft(source,lines);
+    const draft = guided ? guidedDraft(source,lines,audit,edited) : enrichDraft(source,[]);
     for (const key of protectedKeys) if (Object.hasOwn(source,key)) draft.data[key]=source[key];
     const structured = draft.data;
     if (!guided) {
       const filled = {...structured};
-      prefillInterview(filled,lines);
+      prefillInterview(filled,[]);
       for (const [key,value] of Object.entries(filled)) {
         if (!protectedKeys.has(key)) structured[key]=value;
       }
@@ -455,7 +455,7 @@ export default async function render(root) {
       detailEl.append(old);
     }
     if (recovered) detailEl.appendChild(h(`<p class="muted small" role="status">${recovered} baris dilengkapi dari arsip percakapan sesi ini.</p>`));
-    if (draft?.added.length) detailEl.appendChild(h(`<p class="card small" role="status">${draft.added.length} bagian dilengkapi dari catatan atau kutipan sesi ini. Periksa di Pratinjau laporan perawat sebelum dibagikan. Arsip asli tetap tersimpan.</p>`));
+    if (draft?.added.length) detailEl.appendChild(h(`<p class="card small" role="status">${draft.added.length} bagian dilengkapi dari catatan sesi ini. Periksa di Pratinjau laporan perawat sebelum dibagikan. Arsip asli tetap tersimpan.</p>`));
     if (removed > 0) {
       detailEl.appendChild(h(`<p class="muted small no-print" role="status">${removed} baris transkrip yang tersimpan ganda tidak ditampilkan dan tidak ikut disalin.</p>`));
     }
@@ -601,7 +601,7 @@ export default async function render(root) {
       }
       reportView.querySelector('#draft-ai').onclick = () => proposeReport({
         session,lines,
-        locked:key=>Object.hasOwn(review.corrections || {},key) || protectedKeys.has(key),
+        locked:key=>(guided && key==='durasi_gejala') || Object.hasOwn(review.corrections || {},key) || protectedKeys.has(key),
         apply(changes,label,rag) {
           if (!reportView.isConnected) return;
           review.rag = rag;

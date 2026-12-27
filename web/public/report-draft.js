@@ -244,14 +244,6 @@ export function prepareSummary(data, lines) {
   add('Durasi',data.durasi_gejala);
   add('Perkembangan',data.pk_riwayat_penyakit_sekarang);
   add('Obat menurut pasien',data.obat_rutin || data.pk_terapi_obat_digunakan);
-  if (!points.length) {
-    for (const [i,t] of lines.entries()) {
-      if (t.speaker!=='pasien' || !t.text || t.text.includes('?') || t.text.trim().length<12 ||
-          /^(selamat |terima kasih|baik[,. ]|iya[,. ]|halo)/i.test(t.text.trim())) continue;
-      add('Pasien [baris '+(i+1)+']',t.text);
-      if (points.length===3) break;
-    }
-  }
   data.ringkasan = points.length ? points.join('\n') : 'Ringkasan belum dapat dipisahkan dari dialog. Periksa sumber atau susun ulang dengan AI.';
   return true;
 }
