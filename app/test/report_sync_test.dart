@@ -12,8 +12,9 @@ void main() {
     final result = await BpjsAiService.productionAssessment(
       'perawat: Keluhan?\npasien: Mual, sulit tidur.',
       (prompt) async {
-        if (++calls == 1)
+        if (++calls == 1) {
           return '{"pk_keluhan_utama":"Mual","pola_nutrisi":"Perawat: Makan?"}';
+        }
         expect(prompt, contains('pola_nutrisi'));
         return '{"keluhan_utama":"Lain","pola_istirahat_tidur":"Sulit tidur"}';
       },
