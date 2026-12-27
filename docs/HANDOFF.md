@@ -713,3 +713,11 @@ Bandingkan STT saja dengan STT + LLM pada transkrip fiktif identik, pisahkan ver
 ### 2026-12-27 — Revisi alur panduan landing page
 
 Atas permintaan pengguna, aturan berhenti per langkah diganti dengan pemutaran beruntun setelah Mulai. Popup akhir menawarkan Unduh APK Android, Buka web, dan putar ulang. Tombol manual tetap tersedia dan gestur tidak memindahkan adegan. Mohon catat perubahan presentasi ini di KEPUTUSAN.md. Tidak ada dampak pada pipeline atau metrik PA.
+
+## 2026-12-27 — Proposal PENS dan tampilan web
+
+Pengguna menyetujui pengalihan sementara penyuntingan proposal kepada Codex untuk memperbarui gambar Bab 3 dan tata letak menurut berkas pedoman yang ditautkan. Salinan kerja terpisah dari revisi terdahulu.
+
+Pengalihan proposal selesai. Salinan hasil ada di Proposal-NAWALA-Revisi/Proposal-NAWALA-27-12-2026.docx dan PDF pendamping. Sumber proposal dan pedoman diambil dari dua tautan pengguna. Ekspor Word 20 halaman, 8 komentar dalam DOCX, 27 referensi. Gambar 3.5–3.12 diambil dari tampilan lokal dengan data simulasi dan bridge Android simulasi. Pembahasan Bab 3 disunting untuk menjelaskan hubungan antarlayar, batas Chat, pemeriksaan draf, dan alur data. Fokus WER dokumen asal dipertahankan. Dokumen Drive belum ditimpa.
+
+Untuk KEPUTUSAN.md, catat perbaikan tampilan atas laporan pengguna. Tinggi halaman Chat sebelumnya mencampur 100vh, 100dvh dan pengurangan tinggi navigasi tetap. Kini Chat memakai tinggi dinamis dan baris navigasi sesuai ukuran aktual. Pesan bergulir sendiri, halaman panjang lainnya tetap dapat dibaca vertikal. Uji 13 rute serta Chat pada lima ukuran dan keyboard pada empat lebar ponsel menggunakan data simulasi. Tidak ada perubahan pipeline atau kontrak data.
