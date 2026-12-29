@@ -374,24 +374,22 @@ const server = http.createServer(async (req, res) => {
 
     const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(req.headers.host || '');
     const cookie = (value, age) => auth.cookieHeader(value, age, subpath, subpath && !local);
+    // Sandi publik hanya membuka ringkasan layanan. Periksa di server untuk
+    // setiap permintaan, termasuk akses API langsung di luar menu panel.
+    const limited = subpath && auth.usesInitialPassword() && process.env.ADMIN_PASSWORD === 'admin123'
+      && (!local || process.env.COOKIE_SECURE === 'true');
     if (url.pathname === '/api/login' && req.method === 'POST') {
       const ip = clientIp(req);
       if (auth.loginBlocked(ip)) throw new HttpError(429, 'Terlalu banyak percobaan. Coba lagi 10 menit lagi.');
-      const { username, password, setup } = await readBody(req);
-      const needsLink = subpath && auth.usesInitialPassword() && process.env.ADMIN_PASSWORD === 'admin123'
-        && (!local || process.env.COOKIE_SECURE === 'true');
-      if (needsLink && !setup) throw new HttpError(403, 'Untuk sandi bawaan, buka tautan pribadi dari terminal VM.');
+      const { username, password } = await readBody(req);
       const ok = await auth.checkCredentials(username ?? '', password ?? '');
-      if (ok && needsLink && !auth.consumeLoginLink(setup)) {
-        throw new HttpError(403, 'Tautan tidak berlaku. Buat tautan baru di terminal VM.');
-      }
       auth.noteLogin(ip, ok);
       if (!ok) {
         await new Promise((r) => setTimeout(r, 600)); // perlambat tebakan
         throw new HttpError(401, 'Username atau password salah');
       }
       const token = auth.issueSession(username);
-      if (sb.configured()) await audit(req, { u: username }, 'login', 'session', null);
+      if (!limited && sb.configured()) await audit(req, { u: username }, 'login', 'session', null);
       return send(res, 200, { ok: true, user: username, token: subpath ? undefined : token }, { 'Set-Cookie': cookie(token, 8 * 3600) });
     }
     if (url.pathname === '/api/logout' && req.method === 'POST') {
@@ -401,15 +399,18 @@ const server = http.createServer(async (req, res) => {
     const session = auth.readSession(req.headers.cookie, subpath ? undefined : req.headers.authorization);
     // Belum login bukan galat di sini: dipakai UI untuk memilih form login, dan
     // 200 menjaga konsol browser tetap bersih.
-    if (url.pathname === '/api/me') return send(res, 200, { user: session ? session.u : null, configured: sb.configured(), editable: auth.editable });
+    if (url.pathname === '/api/me') return send(res, 200, { user: session ? session.u : null, configured: sb.configured(), editable: auth.editable, limited: !!session && limited });
     if (!session) throw new HttpError(401, 'Belum login');
 
     if (auth.editable && url.pathname === '/api/password' && req.method === 'PUT') {
       const ip = clientIp(req);
       if (auth.loginBlocked(ip)) throw new HttpError(429, 'Coba lagi setelah 10 menit.');
-      const { current, next } = await readBody(req);
+      const { current, next, code } = await readBody(req);
       if (typeof next !== 'string' || next.trim().length < 12 || next.length > 256 || next === current) {
         throw new HttpError(400, 'Gunakan kata sandi berbeda sepanjang 12 sampai 256 karakter.');
+      }
+      if (limited && !auth.consumeChangeCode(code)) {
+        throw new HttpError(403, 'Kode pengelola VM salah atau kedaluwarsa.');
       }
       const ok = await auth.changePassword(session.u, current, next);
       auth.noteLogin(ip, ok);
@@ -417,6 +418,7 @@ const server = http.createServer(async (req, res) => {
       if (sb.configured()) await audit(req, session, 'password.update', 'session', null);
       return send(res, 200, { ok: true }, { 'Set-Cookie': cookie('', 0) });
     }
+    if (limited) throw new HttpError(403, 'Akses data memerlukan kata sandi pribadi.');
     return await api(req, res, url, session);
   } catch (e) {
     const status = e.status && e.status >= 400 && e.status < 600 ? e.status : 500;

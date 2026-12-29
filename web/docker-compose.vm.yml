@@ -11,7 +11,7 @@ services:
     container_name: ai-hub-admin-yardan
     mem_limit: 512m
     environment:
-      # Sandi bawaan di VM juga memerlukan tautan sekali pakai dari terminal.
+      # Sandi bawaan membuka dashboard terbatas sampai diganti oleh pengelola VM.
       ADMIN_PASSWORD: "${NAWALA_INITIAL_PASSWORD:-${ADMIN_PASSWORD:-admin123}}"
       COOKIE_SECURE: "true"
   landing:

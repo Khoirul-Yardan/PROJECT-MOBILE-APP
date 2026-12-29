@@ -14,16 +14,8 @@ const rootEl = document.getElementById('root');
 let schema = {};
 let me = null;
 let disposeShell = () => {};
-let setup;
-function readSetupLink() {
-  if (!location.hash.startsWith('#setup=')) return;
-  setup = location.hash.slice(7);
-  history.replaceState(null, '', location.pathname);
-}
-readSetupLink();
-window.addEventListener('hashchange', readSetupLink);
 
-const navigation = () => !me.configured ? [
+const navigation = () => me.limited || !me.configured ? [
   { group: 'Operasional', items: [['#/dashboard', 'Dashboard', 'home']] },
   ...(me.editable ? [{ group: 'Sistem', items: [['#/password', 'Ganti kata sandi', 'shield']] }] : []),
 ] : [
@@ -55,8 +47,7 @@ function renderLogin(message = '', success = false) {
     e.preventDefault();
     const err = rootEl.querySelector('#err');
     try {
-      const r = await api('/login', { method: 'POST', body: { username: rootEl.querySelector('#u').value, password: rootEl.querySelector('#p').value, setup } });
-      setup = null;
+      const r = await api('/login', { method: 'POST', body: { username: rootEl.querySelector('#u').value, password: rootEl.querySelector('#p').value } });
       setToken(r.token);
       await boot(true);
     } catch (ex) { err.className = 'error-text'; err.textContent = ex.message; err.hidden = false; }
@@ -105,7 +96,16 @@ async function route() {
   const box = document.createElement('div');
   const [, kind, arg] = hash.split('/');
   try {
-    if (!me.configured && !(kind === 'password' && me.editable)) {
+    if (kind === 'password' && me.editable) password(box, afterPasswordChange, me.limited);
+    else if (me.limited) {
+      box.append(h(`<section class="card"><h1>Dashboard</h1>
+        <p>Anda masuk dengan kata sandi bawaan.</p>
+        <p class="muted">Untuk mengelola akun dan data, buka Sistem ? Ganti kata sandi lalu masuk kembali dengan sandi pribadi.</p>
+        <p>Supabase ${me.configured ? 'sudah dikonfigurasi' : 'belum dikonfigurasi'}.</p>
+        <a class="btn" href="/" target="_blank" rel="noopener">Beranda</a>
+        <a class="btn btn-primary" href="/app/" target="_blank" rel="noopener">Buka aplikasi</a>
+      </section>`));
+    } else if (!me.configured) {
       box.append(h(`<section class="card"><h1>Dashboard</h1>
         <p>Anda sudah masuk. Supabase belum terhubung.</p>
         <p class="muted">Untuk mengelola data pengguna dan pengaturan aplikasi, isi <code>SUPABASE_SERVICE_KEY</code> di <code>web/.env</code> pada server lalu jalankan ulang Docker.</p>
@@ -117,7 +117,6 @@ async function route() {
     else if (kind === 'maintenance') await maintenance(box);
     else if (kind === 'system') await system(box);
     else if (kind === 'keys') await keys(box);
-    else if (kind === 'password' && me.editable) password(box, afterPasswordChange);
     else if (kind === 'mobile') await mobile(box);
     else await dashboard(box);
   } catch (e) {
@@ -140,7 +139,7 @@ async function boot(justLoggedIn = false) {
   if (justLoggedIn && location.hash === '#/password') {
     history.replaceState(null, '', location.pathname);
   }
-  if (me.configured) {
+  if (me.configured && !me.limited) {
     try { schema = await api('/schema'); } catch (e) { toast(e.message, true); }
   }
   renderShell();
