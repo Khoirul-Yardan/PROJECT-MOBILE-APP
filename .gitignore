@@ -22,3 +22,6 @@ __pycache__/
 
 # Rekaman suara pemeran (data penelitian, jangan di-commit)
 /audio/
+
+# Profil peramban otomatisasi memuat sesi, riwayat, dan ekstensi lokal.
+browser-profile/
