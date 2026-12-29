@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import relay from '../relay/shared.js';
 
-test('URL landing mengikuti pengaturan publik pada setiap klik', async t => {
+test('Relay mobile mengarah ke login pada domain yang diaktifkan', async t => {
   let setting;
   t.mock.method(globalThis, 'fetch', async url => {
     assert.match(url,/app_settings\?key=eq.mobile_web&is_public=eq.true&select=value&limit=1$/);
@@ -21,7 +21,7 @@ test('URL landing mengikuti pengaturan publik pada setiap klik', async t => {
       end() {},
     });
     assert.equal(result.status,status);
-    assert.equal(result.Location,status===302 ? url+'/' : undefined);
+    assert.equal(result.Location,status===302 ? url+'/app/#/login' : undefined);
     assert.equal(result['Cache-Control'],'no-store');
   }
 });

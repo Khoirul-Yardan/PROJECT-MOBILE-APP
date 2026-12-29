@@ -255,7 +255,7 @@ async function mobileWeb(res) {
     if (typeof raw !== 'string' || raw.length > 2048 || !/^https:\/\/[^\\/?#@\s:]+\/?$/.test(raw)) throw new Error();
     const url = new URL(raw);
     if (!url.hostname.includes('.') || url.origin !== raw.replace(/\/$/, '')) throw new Error();
-    res.writeHead(302, { Location:url.origin+'/' });
+    res.writeHead(302, { Location:url.origin+'/app/#/login' });
     res.end();
   } catch {
     res.writeHead(503);

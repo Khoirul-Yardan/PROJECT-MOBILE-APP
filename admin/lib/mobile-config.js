@@ -9,8 +9,9 @@ export function cleanMobileConfig(body) {
   let url;
   try { url = new URL(raw); } catch { throw new Error('Isi URL HTTPS yang lengkap'); }
   if (url.protocol !== 'https:' || !url.hostname.includes('.') || url.username || url.password || url.search || url.hash
-      || url.port || !['', '/'].includes(url.pathname) || /[\\\s]/.test(raw)) {
-    throw new Error('Gunakan alamat utama HTTPS tanpa port, path, parameter, atau kredensial. Contoh: https://nama.trycloudflare.com');
+      || url.port || !/^https:\/\/[^/?#:@]+(?:\/|\/app\/?)?$/i.test(raw) || !['/', '/app', '/app/'].includes(url.pathname) || /[\\\s]/.test(raw)) {
+    throw new Error('Gunakan alamat HTTPS seperti https://nawala.hcm-lab.id/app tanpa port, parameter, atau kredensial.');
   }
+  // APK menambahkan /app/#/login sendiri dan memakai origin untuk /relay/.
   return { enabled: body.enabled, url: url.origin };
 }
