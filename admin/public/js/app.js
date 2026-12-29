@@ -7,6 +7,7 @@ import users from './pages/users.js';
 import maintenance from './pages/maintenance.js';
 import system from './pages/system.js';
 import keys from './pages/keys.js';
+import password from './pages/password.js';
 import mobile from './pages/mobile.js';
 
 const rootEl = document.getElementById('root');
@@ -14,14 +15,20 @@ let schema = {};
 let me = null;
 let disposeShell = () => {};
 
-const NAV = [
+const navigation = () => [
   { group: 'Operasional', items: [['#/dashboard', 'Dashboard', 'home'], ['#/users', 'Akun pengguna', 'users'], ['#/perawat', 'Akses & menu perawat', 'tool'], ['#/maintenance', 'Maintenance', 'tool']] },
   { group: 'Konten', items: [['#/r/announcements', 'Pengumuman', 'bell'], ['#/r/rag_documents', 'Basis pengetahuan RAG', 'db']] },
   { group: 'AI', items: [['#/keys', 'API & Agent bawaan', 'shield'], ['#/usage', 'Pemakaian AI', 'layers']] },
-  { group: 'Sistem', items: [['#/mobile', 'URL aplikasi mobile', 'sliders'], ['#/r/admin_audit_log', 'Audit log', 'log'], ['#/system', 'Status & Setup', 'pulse']] },
+  { group: 'Sistem', items: [...(me.editable ? [['#/password', 'Ganti kata sandi', 'shield']] : []), ['#/mobile', 'URL aplikasi mobile', 'sliders'], ['#/r/admin_audit_log', 'Audit log', 'log'], ['#/system', 'Status & Setup', 'pulse']] },
 ];
 
-function renderLogin(message = '') {
+function afterPasswordChange() {
+  setToken(null);
+  history.replaceState(null, '', location.pathname);
+  renderLogin('Kata sandi diperbarui. Masuk kembali dengan kata sandi baru.', true);
+}
+
+function renderLogin(message = '', success = false) {
   disposeShell();
   rootEl.replaceChildren(h(`<div class="login-wrap"><div class="login">
     <div class="card"><div class="login-brand"><img src="/logo-nw.webp" alt="" width="84" height="84">
@@ -29,7 +36,7 @@ function renderLogin(message = '') {
       <p class="muted" style="margin:0 0 20px">Kelola akun perawat, akses fitur, dan kondisi sistem NAWALA.</p>
       <form id="f"><div class="field"><label for="u">Nama pengguna</label><input id="u" autocomplete="username" required></div>
         <div class="field"><label for="p">Kata sandi</label><input id="p" type="password" autocomplete="current-password" required></div>
-        <p class="error-text" id="err" ${message ? '' : 'hidden'}>${esc(message)}</p>
+        <p class="${success ? 'muted' : 'error-text'}" id="err" ${message ? '' : 'hidden'}>${esc(message)}</p>
         <button class="btn btn-primary" style="width:100%;margin-top:6px">Masuk</button></form></div>
     <p class="muted small login-note">Akses terbatas. Semua tindakan tercatat.</p></div></div>`));
   rootEl.querySelector('#u').focus();
@@ -40,7 +47,7 @@ function renderLogin(message = '') {
       const r = await api('/login', { method: 'POST', body: { username: rootEl.querySelector('#u').value, password: rootEl.querySelector('#p').value } });
       setToken(r.token);
       await boot(true);
-    } catch (ex) { err.textContent = ex.message; err.hidden = false; }
+    } catch (ex) { err.className = 'error-text'; err.textContent = ex.message; err.hidden = false; }
   };
 }
 
@@ -49,7 +56,7 @@ function renderShell() {
   const shell = h(`<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Navigasi admin">
     <button class="btn btn-sm menu-toggle" id="close-menu" style="margin-bottom:14px">${icon('menu')} Tutup menu</button>
     <div class="brand"><img src="/logo-nw.webp" alt="" width="54" height="54" style="object-fit:contain"><div>NAWALA<small>PANEL ADMIN</small></div></div>
-    <nav class="nav">${NAV.map((g) => `<div class="nav-group">${esc(g.group)}</div>${g.items.map(([href, label, ic]) => `<a href="${href}" data-href="${href}">${icon(ic)}<span>${esc(label)}</span></a>`).join('')}`).join('')}</nav>
+    <nav class="nav">${navigation().map((g) => `<div class="nav-group">${esc(g.group)}</div>${g.items.map(([href, label, ic]) => `<a href="${href}" data-href="${href}">${icon(ic)}<span>${esc(label)}</span></a>`).join('')}`).join('')}</nav>
     <div class="sidebar-foot"><div class="small muted" style="margin-bottom:8px">Masuk sebagai <b>${esc(me.user)}</b></div>
       <button class="btn btn-sm" id="logout">${icon('out')} Keluar</button></div>
   </aside><button class="nav-backdrop" id="menu-backdrop" aria-label="Tutup menu" tabindex="-1"></button><main class="main"><button class="btn btn-sm menu-toggle" id="menu" aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false" style="margin-bottom:14px">${icon('menu')} Menu</button><div id="view"></div></main></div>`);
@@ -92,6 +99,7 @@ async function route() {
     else if (kind === 'maintenance') await maintenance(box);
     else if (kind === 'system') await system(box);
     else if (kind === 'keys') await keys(box);
+    else if (kind === 'password' && me.editable) password(box, afterPasswordChange);
     else if (kind === 'mobile') await mobile(box);
     else await dashboard(box);
   } catch (e) {
@@ -111,8 +119,19 @@ async function boot(justLoggedIn = false) {
       ? 'Password benar, tetapi browser memblokir cookie dan penyimpanan sesi. Buka http://localhost:8095 di tab Chrome biasa (bukan pratinjau/iframe) dan izinkan cookie/situs untuk localhost.'
       : '');
   }
+  if (me.mustChange || (!me.configured && me.editable && location.hash === '#/password')) {
+    const wrap = h('<main class="login-wrap"><div class="login"></div></main>');
+    rootEl.replaceChildren(wrap);
+    password(wrap.firstChild, afterPasswordChange, me.mustChange);
+    return;
+  }
   if (!me.configured) {
     rootEl.replaceChildren(h('<div class="login-wrap"><div class="login"><div class="card"><h1>Belum dikonfigurasi</h1><p>Isi <b>SUPABASE_SERVICE_KEY</b> di <code>web/.env</code> lalu <code>docker compose up -d</code>. Lihat docs/PANEL-ADMIN.md.</p></div></div></div>'));
+    if (me.editable) {
+      const change = h('<button class="btn">Ganti kata sandi</button>');
+      change.onclick = () => { location.hash = '/password'; boot(); };
+      rootEl.querySelector('.card').append(change);
+    }
     return;
   }
   try { schema = await api('/schema'); } catch (e) { toast(e.message, true); }

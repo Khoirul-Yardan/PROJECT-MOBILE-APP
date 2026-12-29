@@ -375,14 +375,14 @@ const server = http.createServer(async (req, res) => {
       const ip = clientIp(req);
       if (auth.loginBlocked(ip)) throw new HttpError(429, 'Terlalu banyak percobaan. Coba lagi 10 menit lagi.');
       const { username, password } = await readBody(req);
-      const ok = auth.checkCredentials(username ?? '', password ?? '');
+      const ok = await auth.checkCredentials(username ?? '', password ?? '');
       auth.noteLogin(ip, ok);
       if (!ok) {
         await new Promise((r) => setTimeout(r, 600)); // perlambat tebakan
         throw new HttpError(401, 'Username atau password salah');
       }
-      if (sb.configured()) await audit(req, { u: username }, 'login', 'session', null);
       const token = auth.issueSession(username);
+      if (sb.configured() && !auth.mustChange()) await audit(req, { u: username }, 'login', 'session', null);
       return send(res, 200, { ok: true, user: username, token }, { 'Set-Cookie': auth.cookieHeader(token, 8 * 3600) });
     }
     if (url.pathname === '/api/logout' && req.method === 'POST') {
@@ -392,9 +392,23 @@ const server = http.createServer(async (req, res) => {
     const session = auth.readSession(req.headers.cookie, req.headers.authorization);
     // Belum login bukan galat di sini: dipakai UI untuk memilih form login, dan
     // 200 menjaga konsol browser tetap bersih.
-    if (url.pathname === '/api/me') return send(res, 200, { user: session ? session.u : null, configured: sb.configured() });
+    if (url.pathname === '/api/me') return send(res, 200, { user: session ? session.u : null, configured: sb.configured(), editable: auth.editable, mustChange: auth.mustChange() });
     if (!session) throw new HttpError(401, 'Belum login');
 
+    if (auth.editable && url.pathname === '/api/password' && req.method === 'PUT') {
+      const ip = clientIp(req);
+      if (auth.loginBlocked(ip)) throw new HttpError(429, 'Coba lagi setelah 10 menit.');
+      const { current, next } = await readBody(req);
+      if (typeof next !== 'string' || next.trim().length < 12 || next.length > 256 || next === current) {
+        throw new HttpError(400, 'Gunakan kata sandi berbeda sepanjang 12 sampai 256 karakter.');
+      }
+      const ok = await auth.changePassword(session.u, current, next);
+      auth.noteLogin(ip, ok);
+      if (!ok) throw new HttpError(403, 'Kata sandi saat ini salah atau sudah berubah.');
+      if (sb.configured()) await audit(req, session, 'password.update', 'session', null);
+      return send(res, 200, { ok: true }, { 'Set-Cookie': auth.cookieHeader('', 0) });
+    }
+    if (auth.mustChange()) throw new HttpError(403, 'Ganti kata sandi awal terlebih dahulu.');
     return await api(req, res, url, session);
   } catch (e) {
     const status = e.status && e.status >= 400 && e.status < 600 ? e.status : 500;

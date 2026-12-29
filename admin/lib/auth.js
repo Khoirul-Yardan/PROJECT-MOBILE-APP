@@ -1,4 +1,6 @@
-// Login admin: satu akun dari environment (ADMIN_USER / ADMIN_PASSWORD).
+// Satu proses panel per volume. Setelah diganti, sandi awal tidak berlaku lagi.
+import fs from 'node:fs';
+import { promisify } from 'node:util';
 // Sesi = cookie bertanda tangan HMAC (HttpOnly, SameSite=Strict). Tanpa
 // database sesi; ganti SESSION_SECRET untuk memaksa semua admin keluar.
 import crypto from 'node:crypto';
@@ -15,18 +17,50 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(ha, hb);
 }
 
-export function checkCredentials(user, password) {
-  const u = process.env.ADMIN_USER || 'admin';
-  const p = process.env.ADMIN_PASSWORD || '';
-  if (!p) return false; // tidak pernah menerima password kosong
-  // Hitung keduanya agar waktu respons tidak membocorkan mana yang salah.
-  const okU = safeEqual(user, u);
-  const okP = safeEqual(password, p);
-  return okU && okP;
+const file = process.env.ADMIN_PASSWORD_FILE;
+const derive = promisify(crypto.scrypt);
+const userName = process.env.ADMIN_USER || 'admin';
+let saved = null;
+if (file) {
+  try {
+    saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!saved?.salt || !saved?.hash) throw new Error('Data sandi admin tidak valid');
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+}
+
+export const editable = !!file;
+export const mustChange = () => editable && !saved;
+
+export async function checkCredentials(user, password) {
+  if (typeof password !== 'string' || typeof user !== 'string') return false;
+  const snapshot = saved;
+  const expected = snapshot?.hash || process.env.ADMIN_PASSWORD;
+  if (!expected) return false;
+  const actual = snapshot
+    ? (await derive(password, snapshot.salt, 64)).toString('hex')
+    : password;
+  return safeEqual(user, userName) && safeEqual(actual, expected) && saved === snapshot;
+}
+
+export async function changePassword(user, current, next) {
+  const snapshot = saved;
+  if (!file || !(await checkCredentials(user, current))) return false;
+  const salt = crypto.randomBytes(24).toString('hex');
+  const hash = (await derive(next, salt, 64)).toString('hex');
+  // Dua tab bisa mencoba menyimpan serentak. Hanya yang pertama boleh berhasil.
+  if (snapshot !== saved) return false;
+  const record = { salt, hash };
+  const temp = file + '.' + crypto.randomUUID();
+  fs.writeFileSync(temp, JSON.stringify(record), { mode: 0o600, flag: 'wx' });
+  fs.renameSync(temp, file);
+  saved = record;
+  return true;
 }
 
 export function issueSession(user) {
-  const payload = Buffer.from(JSON.stringify({ u: user, exp: Date.now() + TTL_MS })).toString('base64url');
+  const payload = Buffer.from(JSON.stringify({ u: user, version: saved?.salt, exp: Date.now() + TTL_MS })).toString('base64url');
   return `${payload}.${sign(payload)}`;
 }
 
@@ -35,14 +69,14 @@ function verify(token) {
   if (!payload || !sig || !safeEqual(sig, sign(payload))) return null;
   try {
     const s = JSON.parse(Buffer.from(payload, 'base64url').toString());
-    return s.exp > Date.now() ? s : null;
+    return s.version === saved?.salt && s.exp > Date.now() ? s : null;
   } catch { return null; }
 }
 
 /** Sesi dari cookie, atau dari header Authorization: Bearer (cadangan bila
  * browser menolak cookie). Token yang sama, tanda tangan yang sama. */
 export function readSession(cookieHeader, authHeader) {
-  const m = new RegExp(`(?:^|;\s*)${COOKIE}=([^;]+)`).exec(cookieHeader || '');
+  const m = new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`).exec(cookieHeader || '');
   const fromCookie = m ? verify(m[1]) : null;
   if (fromCookie) return fromCookie;
   const b = /^Bearer (.+)$/.exec(authHeader || '');
