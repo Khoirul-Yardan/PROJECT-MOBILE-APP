@@ -31,7 +31,7 @@ if (file) {
 }
 
 export const editable = !!file;
-export const mustChange = () => editable && !saved;
+export const usesInitialPassword = () => editable && !saved;
 
 export async function checkCredentials(user, password) {
   if (typeof password !== 'string' || typeof user !== 'string') return false;

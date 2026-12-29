@@ -1,9 +1,9 @@
 import { api, h } from '../lib.js';
 
-export default function password(root, done, initial = false) {
+export default function password(root, done) {
   const form = h(`<form class="card" style="max-width:520px">
     <h1>Ganti kata sandi</h1>
-    <p class="muted">${initial ? 'Untuk membuka panel admin, ganti kata sandi awal terlebih dahulu.' : 'Semua sesi admin akan berakhir setelah perubahan disimpan.'}</p>
+    <p class="muted">Semua sesi admin akan berakhir setelah perubahan disimpan.</p>
     <div class="field"><label for="current">Kata sandi saat ini</label>
       <input id="current" name="current" type="password" autocomplete="current-password" required></div>
     <div class="field"><label for="next">Kata sandi baru</label>

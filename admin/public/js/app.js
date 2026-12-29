@@ -119,10 +119,13 @@ async function boot(justLoggedIn = false) {
       ? 'Password benar, tetapi browser memblokir cookie dan penyimpanan sesi. Buka panel di tab browser biasa dan izinkan cookie untuk situs ini.'
       : '');
   }
-  if (me.mustChange || (!me.configured && me.editable && location.hash === '#/password')) {
+  if (justLoggedIn && location.hash === '#/password') {
+    history.replaceState(null, '', location.pathname);
+  }
+  if (!me.configured && me.editable && location.hash === '#/password') {
     const wrap = h('<main class="login-wrap"><div class="login"></div></main>');
     rootEl.replaceChildren(wrap);
-    password(wrap.firstChild, afterPasswordChange, me.mustChange);
+    password(wrap.firstChild, afterPasswordChange);
     return;
   }
   if (!me.configured) {

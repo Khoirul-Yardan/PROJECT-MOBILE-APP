@@ -70,14 +70,19 @@ def main():
         assert page.request.get(origin + '/admin/api/me').json()['user'] is None
         assert page.request.get(origin + '/admin/api/schema').status == 401
         assert 'text/css' in page.request.get(origin + '/admin/admin.css').headers['content-type']
-        if os.getenv('TEST_INITIAL_ADMIN') == '1' and page.request.get(origin + '/admin/api/me').json()['mustChange']:
-            # Jangan mengubah sandi atau memuat dashboard pada panel utama.
+        if os.getenv('TEST_INITIAL_ADMIN') == '1':
+            # Lewati data asli pada uji login Docker.
+            page.route('**/admin/api/schema', lambda route: route.fulfill(json={}))
+            page.route('**/admin/api/dashboard', lambda route: route.fulfill(json={
+                'counts': {}, 'sessionsPerDay': {}, 'recentAudit': [], 'maintenance': {'enabled': False}
+            }))
             with page.expect_response(origin + '/admin/api/login') as auth:
                 page.fill('#u', 'admin')
                 page.fill('#p', 'admin123')
                 page.click('#f button')
             assert auth.value.status == 200 and 'token' not in auth.value.json()
-            page.locator('#current').wait_for()
+            page.get_by_role('heading', name='Dashboard', exact=True).wait_for()
+            assert not page.locator('#current').count()
             cookies = page.context.cookies(origin + '/admin/')
             assert any(c['path'] == '/admin/' and c['httpOnly'] and c['sameSite'] == 'Strict'
                        for c in cookies if c['name'] == 'nawala_panel')
@@ -96,11 +101,14 @@ def main():
         page.set_default_timeout(6000)
         page.on('pageerror', lambda e: errors.append(str(e)))
         with panel(directory) as url:
-            page.goto(url)
+            page.goto(url + '/#/password')
             login('admin123')
+            page.get_by_role('heading', name='Dashboard', exact=True).wait_for()
+            assert not page.locator('#current').count()
+            page.get_by_role('link', name='Ganti kata sandi').click()
             page.locator('#current').wait_for()
             old = page.evaluate("sessionStorage.getItem('aihub.admin.token')")
-            assert page.request.get(url + '/api/schema').status == 403
+            assert page.request.get(url + '/api/schema').status == 200
             page.fill('#current', 'admin123')
             page.fill('#next', 'fixture-new-password')
             page.fill('#repeat', 'fixture-new-password')
