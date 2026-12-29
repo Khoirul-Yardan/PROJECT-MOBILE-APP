@@ -374,17 +374,17 @@ const server = http.createServer(async (req, res) => {
 
     const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(req.headers.host || '');
     const cookie = (value, age) => auth.cookieHeader(value, age, subpath, subpath && !local);
-    if (subpath && auth.usesInitialPassword() && url.pathname !== '/api/me'
-        && (!local || process.env.COOKIE_SECURE === 'true')
-        && (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD === 'admin123')) {
-      throw new HttpError(403, 'Pengelola server perlu mengatur NAWALA_INITIAL_PASSWORD privat untuk login pertama.');
-    }
-
     if (url.pathname === '/api/login' && req.method === 'POST') {
       const ip = clientIp(req);
       if (auth.loginBlocked(ip)) throw new HttpError(429, 'Terlalu banyak percobaan. Coba lagi 10 menit lagi.');
-      const { username, password } = await readBody(req);
+      const { username, password, setup } = await readBody(req);
+      const needsLink = subpath && auth.usesInitialPassword() && process.env.ADMIN_PASSWORD === 'admin123'
+        && (!local || process.env.COOKIE_SECURE === 'true');
+      if (needsLink && !setup) throw new HttpError(403, 'Untuk sandi bawaan, buka tautan pribadi dari terminal VM.');
       const ok = await auth.checkCredentials(username ?? '', password ?? '');
+      if (ok && needsLink && !auth.consumeLoginLink(setup)) {
+        throw new HttpError(403, 'Tautan tidak berlaku. Buat tautan baru di terminal VM.');
+      }
       auth.noteLogin(ip, ok);
       if (!ok) {
         await new Promise((r) => setTimeout(r, 600)); // perlambat tebakan

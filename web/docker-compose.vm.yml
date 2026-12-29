@@ -11,9 +11,8 @@ services:
     container_name: ai-hub-admin-yardan
     mem_limit: 512m
     environment:
-      # Volume lama tetap diutamakan. Untuk penyiapan VM baru, isi sandi
-      # awal privat di web/.env sebelum membuka /admin melalui HTTPS.
-      ADMIN_PASSWORD: "${NAWALA_INITIAL_PASSWORD:-${ADMIN_PASSWORD:-}}"
+      # Sandi bawaan di VM juga memerlukan tautan sekali pakai dari terminal.
+      ADMIN_PASSWORD: "${NAWALA_INITIAL_PASSWORD:-${ADMIN_PASSWORD:-admin123}}"
       COOKIE_SECURE: "true"
   landing:
     container_name: ai-hub-landing-yardan

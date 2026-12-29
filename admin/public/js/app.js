@@ -14,8 +14,19 @@ const rootEl = document.getElementById('root');
 let schema = {};
 let me = null;
 let disposeShell = () => {};
+let setup;
+function readSetupLink() {
+  if (!location.hash.startsWith('#setup=')) return;
+  setup = location.hash.slice(7);
+  history.replaceState(null, '', location.pathname);
+}
+readSetupLink();
+window.addEventListener('hashchange', readSetupLink);
 
-const navigation = () => [
+const navigation = () => !me.configured ? [
+  { group: 'Operasional', items: [['#/dashboard', 'Dashboard', 'home']] },
+  ...(me.editable ? [{ group: 'Sistem', items: [['#/password', 'Ganti kata sandi', 'shield']] }] : []),
+] : [
   { group: 'Operasional', items: [['#/dashboard', 'Dashboard', 'home'], ['#/users', 'Akun pengguna', 'users'], ['#/perawat', 'Akses & menu perawat', 'tool'], ['#/maintenance', 'Maintenance', 'tool']] },
   { group: 'Konten', items: [['#/r/announcements', 'Pengumuman', 'bell'], ['#/r/rag_documents', 'Basis pengetahuan RAG', 'db']] },
   { group: 'AI', items: [['#/keys', 'API & Agent bawaan', 'shield'], ['#/usage', 'Pemakaian AI', 'layers']] },
@@ -44,7 +55,8 @@ function renderLogin(message = '', success = false) {
     e.preventDefault();
     const err = rootEl.querySelector('#err');
     try {
-      const r = await api('/login', { method: 'POST', body: { username: rootEl.querySelector('#u').value, password: rootEl.querySelector('#p').value } });
+      const r = await api('/login', { method: 'POST', body: { username: rootEl.querySelector('#u').value, password: rootEl.querySelector('#p').value, setup } });
+      setup = null;
       setToken(r.token);
       await boot(true);
     } catch (ex) { err.className = 'error-text'; err.textContent = ex.message; err.hidden = false; }
@@ -93,7 +105,13 @@ async function route() {
   const box = document.createElement('div');
   const [, kind, arg] = hash.split('/');
   try {
-    if (kind === 'r') await resource(box, arg, schema);
+    if (!me.configured && !(kind === 'password' && me.editable)) {
+      box.append(h(`<section class="card"><h1>Dashboard</h1>
+        <p>Anda sudah masuk. Supabase belum terhubung.</p>
+        <p class="muted">Untuk mengelola data pengguna dan pengaturan aplikasi, isi <code>SUPABASE_SERVICE_KEY</code> di <code>web/.env</code> pada server lalu jalankan ulang Docker.</p>
+        ${me.editable ? '<p>Kata sandi panel dapat diubah lewat menu Sistem → Ganti kata sandi.</p>' : ''}
+      </section>`));
+    } else if (kind === 'r') await resource(box, arg, schema);
     else if (kind === 'users' || kind === 'perawat') await users(box, kind === 'perawat');
     else if (kind === 'usage') await usage(box);
     else if (kind === 'maintenance') await maintenance(box);
@@ -122,22 +140,9 @@ async function boot(justLoggedIn = false) {
   if (justLoggedIn && location.hash === '#/password') {
     history.replaceState(null, '', location.pathname);
   }
-  if (!me.configured && me.editable && location.hash === '#/password') {
-    const wrap = h('<main class="login-wrap"><div class="login"></div></main>');
-    rootEl.replaceChildren(wrap);
-    password(wrap.firstChild, afterPasswordChange);
-    return;
+  if (me.configured) {
+    try { schema = await api('/schema'); } catch (e) { toast(e.message, true); }
   }
-  if (!me.configured) {
-    rootEl.replaceChildren(h('<div class="login-wrap"><div class="login"><div class="card"><h1>Belum dikonfigurasi</h1><p>Isi <b>SUPABASE_SERVICE_KEY</b> di <code>web/.env</code> lalu <code>docker compose up -d</code>. Lihat docs/PANEL-ADMIN.md.</p></div></div></div>'));
-    if (me.editable) {
-      const change = h('<button class="btn">Ganti kata sandi</button>');
-      change.onclick = () => { location.hash = '/password'; boot(); };
-      rootEl.querySelector('.card').append(change);
-    }
-    return;
-  }
-  try { schema = await api('/schema'); } catch (e) { toast(e.message, true); }
   renderShell();
   await route();
 }

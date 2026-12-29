@@ -33,6 +33,29 @@ if (file) {
 export const editable = !!file;
 export const usesInitialPassword = () => editable && !saved;
 
+// Token hanya masuk ke fragmen URL, sehingga tidak terkirim ke log akses nginx.
+const ticket = file && file + '.login';
+const digest = value => crypto.createHash('sha256').update(value).digest('hex');
+export function issueLoginLink() {
+  if (!usesInitialPassword() || process.env.ADMIN_PASSWORD !== 'admin123') return null;
+  const key = crypto.randomBytes(32).toString('hex');
+  const temp = ticket + '.' + crypto.randomUUID();
+  fs.writeFileSync(temp, JSON.stringify({ hash: digest(key), expires: Date.now() + 600000 }),
+    { mode: 0o600, flag: 'wx' });
+  fs.renameSync(temp, ticket);
+  return 'https://nawala.hcm-lab.id/admin/#setup=' + key;
+}
+
+export function consumeLoginLink(key) {
+  if (!usesInitialPassword() || typeof key !== 'string' || !/^[a-f0-9]{64}$/.test(key)) return false;
+  try {
+    const record = JSON.parse(fs.readFileSync(ticket, 'utf8'));
+    if (!(record.expires > Date.now()) || !safeEqual(record.hash, digest(key))) return false;
+    fs.unlinkSync(ticket);
+    return true;
+  } catch { return false; }
+}
+
 export async function checkCredentials(user, password) {
   if (typeof password !== 'string' || typeof user !== 'string') return false;
   const snapshot = saved;

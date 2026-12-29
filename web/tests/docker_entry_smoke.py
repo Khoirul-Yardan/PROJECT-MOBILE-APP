@@ -14,13 +14,14 @@ from admin_smoke import Fixture
 
 
 @contextmanager
-def panel(directory):
+def panel(directory, **overrides):
     mock = ThreadingHTTPServer(('127.0.0.1', 0), Fixture)
     Thread(target=mock.serve_forever, daemon=True).start()
     env = dict(os.environ, PORT='18957', ADMIN_USER='admin', ADMIN_PASSWORD='admin123',
                ADMIN_PASSWORD_FILE=str(Path(directory) / 'password.json'),
                SESSION_SECRET='fixture-session', SUPABASE_SERVICE_KEY='fixture-only-no-real-key',
                SUPABASE_URL=f'http://127.0.0.1:{mock.server_port}')
+    env.update(overrides)
     proc = subprocess.Popen(['node', 'admin/server.js'], env=env, stdout=subprocess.PIPE)
     try:
         assert b'18957' in proc.stdout.readline()
@@ -127,6 +128,48 @@ def main():
             page.click('form button')
             page.get_by_text('Kata sandi saat ini salah atau sudah berubah.').wait_for()
             print('Admin rotation, sessions, restart and menu OK')
+        # Simulasikan VM tanpa kunci Supabase. Cookie Secure diizinkan Chrome pada localhost.
+        with tempfile.TemporaryDirectory() as vm:
+            options = dict(ADMIN_SUBPATH='true', COOKIE_SECURE='true', SUPABASE_SERVICE_KEY='')
+            page = browser.new_page()
+            page.set_default_timeout(6000)
+            page.on('pageerror', lambda e: errors.append(str(e)))
+
+            # Seperti Nginx, pertahankan /admin/ di browser untuk cakupan cookie.
+            def proxy_admin(route):
+                request = route.request
+                response = route.fetch(url=request.url.replace('/admin/', '/', 1),
+                                       headers=request.all_headers())
+                route.fulfill(response=response)
+
+            page.route('**/admin/**', proxy_admin)
+            with panel(vm, **options) as url:
+                user = {'username':'admin', 'password':'admin123'}
+                assert page.request.post(url + '/api/login', headers=headers, data=user).status == 403
+                env = dict(os.environ, ADMIN_PASSWORD_FILE=str(Path(vm) / 'password.json'), ADMIN_PASSWORD='admin123')
+                link = subprocess.check_output(['node', 'admin/lib/login-link.js'], env=env, text=True).splitlines()[-1]
+                assert link.startswith('https://nawala.hcm-lab.id/admin/#setup=')
+                page.goto(url + '/admin/')
+                page.locator('#u').wait_for()
+                page.goto(url + '/admin/#setup=' + link.split('#setup=')[1])
+                page.locator('#u').wait_for()
+                page.wait_for_function("!location.hash")
+                login('admin123')
+                page.get_by_role('heading', name='Dashboard', exact=True).wait_for()
+                page.get_by_text('Supabase belum terhubung', exact=False).wait_for()
+                user['setup'] = link.split('#setup=')[1]
+                assert page.request.post(url + '/api/login', headers=headers, data=user).status == 403
+                page.get_by_role('link', name='Ganti kata sandi').click()
+                page.fill('#current', 'admin123')
+                page.fill('#next', 'fixture-new-password')
+                page.fill('#repeat', 'fixture-new-password')
+                page.click('form button')
+                page.locator('#u').wait_for()
+            with panel(vm, **options) as url:
+                page.goto(url + '/admin/')
+                login('fixture-new-password')
+                page.get_by_role('heading', name='Dashboard', exact=True).wait_for()
+                print('VM private link, replay rejection and password persistence without Supabase OK')
         assert not errors, errors
         browser.close()
 

@@ -734,3 +734,6 @@ VM memakai web/docker-compose.vm.yml bersama docker-compose.yml dengan kedua -f 
 
 ### 29 Desember 2026 — sandi admin opsional
 Lanjutan pengalihan admin atas permintaan pengguna. Catatan ini menggantikan kewajiban ganti sandi saat masuk pada entri sebelumnya. UI dan API sebelumnya sama-sama memaksa perubahan. Kini login awal membuka Dashboard dan perubahan sandi tersedia di Sistem → Ganti kata sandi. Pembatasan sandi bawaan untuk domain publik tetap berlaku. Login Docker dan uji panel simulasi lulus. Untuk KEPUTUSAN.md, perubahan hanya pada akses panel dan tidak memengaruhi pipeline PA.
+
+### Login VM tanpa konfigurasi sandi di .env
+Lanjutan pengalihan sementara admin untuk integrasi Docker. Permintaan pengguna muncul karena VM hanya memiliki konfigurasi AssemblyAI. Untuk KEPUTUSAN.md, catat bahwa fallback admin123 kini bisa dipakai lewat tautan pribadi sekali pakai dari terminal VM selama 10 menit. Jalankan sh web/update-vm.sh setelah pull. Tautan baru dapat dibuat dengan docker exec ai-hub-admin-yardan node lib/login-link.js selama sandi bawaan aktif. Jangan bagikan tautan. Penggantian lewat menu menonaktifkan sandi awal. Tanpa SUPABASE_SERVICE_KEY hanya dashboard terbatas dan menu sandi yang tersedia. Pengujian simulasi VM tanpa Supabase, penolakan pemakaian ulang, restart, UI dan Docker lokal lulus. Tidak mengubah pipeline PA, data atau RLS.
