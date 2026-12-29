@@ -19,6 +19,23 @@ server {
         try_files $uri =404;
     }
 
+    absolute_redirect off;
+    location = /app { return 302 /app/$is_args$args; }
+    location = /app/ { rewrite ^ /index.html last; }
+    location ^~ /app/ {
+        rewrite ^/app/(.*)$ /$1 last;
+    }
+    location = /buka { return 302 "/app/#/login"; }
+
+    # Compose menggabungkan landing dan aplikasi. Build mandiri tetap bisa
+    # menyajikan SPA tanpa container landing.
+    location ~ ^/(?:$|guide/|screens/|(?:landing|guide)\.js$|(?:logo-nw|perawat)\.webp$|(?:medis|nawala)-[\w-]+\.png$|NAWALA\.(?:apk|sha256)$|(?:styles|story|conversation|install|guide|mascot)\.css$) {
+        set $landing "${LANDING_URL}";
+        if ($landing = disabled) { rewrite ^ /index.html last; }
+        resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+        proxy_pass $landing;
+    }
+
     location / {
         try_files $uri $uri/ /index.html;
     }

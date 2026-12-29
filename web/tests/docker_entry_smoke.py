@@ -1,0 +1,108 @@
+﻿"""Docker Compose lokal dan panel admin terisolasi tanpa Supabase."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer
+from threading import Thread
+import os
+import subprocess
+import tempfile
+from contextlib import contextmanager
+from playwright.sync_api import sync_playwright
+import sys
+sys.dont_write_bytecode = True
+from ui_smoke import DB, CREDENTIALS
+from admin_smoke import Fixture
+
+
+@contextmanager
+def panel(directory):
+    mock = ThreadingHTTPServer(('127.0.0.1', 0), Fixture)
+    Thread(target=mock.serve_forever, daemon=True).start()
+    env = dict(os.environ, PORT='18957', ADMIN_USER='admin', ADMIN_PASSWORD='admin123',
+               ADMIN_PASSWORD_FILE=str(Path(directory) / 'password.json'),
+               SESSION_SECRET='fixture-session', SUPABASE_SERVICE_KEY='fixture-only-no-real-key',
+               SUPABASE_URL=f'http://127.0.0.1:{mock.server_port}')
+    proc = subprocess.Popen(['node', 'admin/server.js'], env=env, stdout=subprocess.PIPE)
+    try:
+        assert b'18957' in proc.stdout.readline()
+        yield 'http://127.0.0.1:18957'
+    finally:
+        proc.terminate()
+        proc.wait(timeout=5)
+        mock.shutdown()
+        mock.server_close()
+
+
+def main():
+    with sync_playwright() as pw, tempfile.TemporaryDirectory() as directory:
+        browser = pw.chromium.launch(channel='chrome')
+        page = browser.new_page(viewport={'width':390, 'height':844})
+        page.set_default_timeout(6000)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+
+        def fixture(route):
+            url = route.request.url.split('?')[0]
+            if url.endswith('/db.js'):
+                route.fulfill(content_type='text/javascript', body=DB)
+            elif url.endswith('/credentials.js'):
+                route.fulfill(content_type='text/javascript', body=CREDENTIALS)
+            elif url.startswith('http://127.0.0.1:'):
+                route.continue_()
+            else:
+                route.fulfill(content_type='text/javascript', body='')
+
+        for pattern in ['**/db.js*', '**/credentials.js*', 'https://**']:
+            page.route(pattern, fixture)
+        for port in [8090, 8096]:
+            origin = f'http://127.0.0.1:{port}'
+            page.goto(origin)
+            assert page.request.get(origin + '/guide/dialogues.json').json()
+            assert page.locator('a[href="/buka"]').count() >= 1
+            assert page.request.head(origin + '/NAWALA.apk').headers['content-type'].startswith('application/vnd.android')
+            for path in ['/#/login', '/buka', '/app/#/login']:
+                page.goto(origin + path, wait_until='commit')
+                page.wait_for_url(origin + '/app/#/login')
+                page.locator('#auth-form #email').wait_for()
+            print(port, 'landing, APK, login OK')
+
+        page.close()
+        headers = {'X-Requested-With':'aihub-admin'}
+
+        def login(password):
+            page.fill('#u', 'admin')
+            page.fill('#p', password)
+            page.click('#f button')
+
+        page = browser.new_page()
+        page.set_default_timeout(6000)
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        with panel(directory) as url:
+            page.goto(url)
+            login('admin123')
+            page.locator('#current').wait_for()
+            old = page.evaluate("sessionStorage.getItem('aihub.admin.token')")
+            assert page.request.get(url + '/api/schema').status == 403
+            page.fill('#current', 'admin123')
+            page.fill('#next', 'fixture-new-password')
+            page.fill('#repeat', 'fixture-new-password')
+            page.click('form button')
+            page.locator('#u').wait_for()
+            assert page.request.get(url + '/api/me', headers={'Authorization':'Bearer '+old}).json()['user'] is None
+        with panel(directory) as url:
+            assert page.request.post(url + '/api/login', headers=headers, data={'username':'admin','password':'admin123'}).status == 401
+            page.goto(url)
+            login('fixture-new-password')
+            page.get_by_role('link', name='Ganti kata sandi').click()
+            page.locator('#current').wait_for()
+            page.fill('#current', 'incorrect')
+            page.fill('#next', 'another-fixture-password')
+            page.fill('#repeat', 'another-fixture-password')
+            page.click('form button')
+            page.get_by_text('Kata sandi saat ini salah atau sudah berubah.').wait_for()
+            print('Admin rotation, sessions, restart and menu OK')
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == '__main__':
+    main()

@@ -21,6 +21,9 @@ services:
     restart: unless-stopped
     depends_on:
       - relay
+      - landing
+    environment:
+      - LANDING_URL=http://landing
 
   # Same-origin relay for self-hosted agent calls (A2A, OpenClaw) made from
   # a plain browser dev preview, where there's no native bridge to route
@@ -58,7 +61,7 @@ services:
       context: ../admin
     container_name: ai-hub-admin
     ports:
-      - "8095:8095"
+      - "127.0.0.1:8095:8095"
     restart: unless-stopped
     depends_on:
       - web
@@ -66,8 +69,10 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      - ADMIN_USER=${ADMIN_USER:-admin}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      # Khusus panel lokal. Sandi awal hanya berlaku sampai diganti.
+      - ADMIN_USER=admin
+      - ADMIN_PASSWORD=admin123
+      - ADMIN_PASSWORD_FILE=/data/admin/password.json
       - SESSION_SECRET=${SESSION_SECRET:-}
       - SHARED_KEY_SECRET=${SHARED_KEY_SECRET:-}
       - SUPABASE_URL=${SUPABASE_URL:-https://zcydtoywdcfjmhofdwwq.supabase.co}
@@ -75,10 +80,11 @@ services:
       - WEB_URL=http://web
       - RELAY_URL=http://relay:8091
     volumes:
+      - admin-password:/data/admin
       # Satu sumber SQL: file yang sama dipakai halaman "Status & Setup".
       - ../app/supabase/schema-admin.sql:/app/schema-admin.sql:ro
 
-  # Landing page promosi & unduh APK (port terpisah 8096 agar tidak bercampur dengan web app 8090).
+  # Landing juga disajikan oleh web pada / melalui jaringan internal.
   landing:
     build:
       context: ..
@@ -89,3 +95,6 @@ services:
     ports:
       - "8096:80"
     restart: unless-stopped
+
+volumes:
+  admin-password:

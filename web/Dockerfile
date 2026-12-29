@@ -17,7 +17,7 @@ COPY public/ /usr/share/nginx/html/
 # service name, port 80) and on Railway (PORT injected, relay over the
 # private network via RELAY_URL).
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
-ENV PORT=80     RELAY_URL=http://relay:8091     NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
+ENV LANDING_URL=disabled PORT=80     RELAY_URL=http://relay:8091     NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 
 EXPOSE 80
 

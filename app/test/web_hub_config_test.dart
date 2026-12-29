@@ -34,7 +34,7 @@ void main() {
         saved = value;
       },
     );
-    expect(WebHubConfig.initialUrl, 'https://new.example/#/login');
+    expect(WebHubConfig.initialUrl, 'https://new.example/app/#/login');
     expect(saved, 'https://new.example');
   });
   test(
@@ -68,7 +68,7 @@ void main() {
       },
     );
     expect(cleared, isTrue);
-    expect(WebHubConfig.baseUrl, isNot('https://cached.example'));
+    expect(WebHubConfig.baseUrl, 'https://nawala.hcm-lab.id');
     await WebHubConfig.resolve(
       readCache: () async => throw Exception('locked'),
       fetchSetting: () async => {

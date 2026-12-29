@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="id">
 <head>
+<script>
+  // APK lama, tautan ruang pasien, dan callback OAuth masih menuju root.
+  function openAppRoute() {
+    if (location.hash.startsWith('#/') || location.hash.startsWith('#access_token=') ||
+        new URLSearchParams(location.search).has('code')) {
+      location.replace('/app/' + location.search + location.hash);
+    }
+  }
+  openAppRoute();
+  window.addEventListener('hashchange', openAppRoute);
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f1fbfa">
 <title>NAWALA — Aplikasi dokumentasi keperawatan</title>
 <meta name="description" content="Aplikasi perawat untuk dokumentasi percakapan perawat–pasien. Dari suara menjadi transkrip dan draf catatan yang bisa ditinjau kembali.">
@@ -305,8 +316,8 @@
     <article>
       <h3>Aplikasi Android</h3>
       <p>Rekam anamnesis dan ekspor laporan PDF atau DOCX.</p>
-      <a class="button primary" href="/NAWALA.apk?v=81869d5c7f61" download="NAWALA.apk">Unduh APK Android ↓</a>
-      <small>Versi 1.0.2 · Android 7.0 ke atas · 42 MiB</small>
+      <a class="button primary" href="/NAWALA.apk?v=4be61f60a5a8" download="NAWALA.apk">Unduh APK Android ↓</a>
+      <small>Versi 1.0.3 · Android 7.0 ke atas · 42 MiB</small>
     </article>
     <article>
       <h3>Versi web</h3>

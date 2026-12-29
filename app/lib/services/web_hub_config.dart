@@ -8,8 +8,7 @@ class WebHubConfig {
   WebHubConfig._();
 
   static const _override = String.fromEnvironment('WEB_HUB_URL');
-  static const _defaultServer =
-      'https://violin-intervention-docs-crm.trycloudflare.com';
+  static const _defaultServer = 'https://nawala.hcm-lab.id';
   static const _cacheKey = 'nawala.mobile_web_url';
   static const _storage = FlutterSecureStorage();
   static String _resolved = _defaultServer;
@@ -17,8 +16,8 @@ class WebHubConfig {
   static String get baseUrl => (_override.isNotEmpty ? _override : _resolved)
       .replaceFirst(RegExp(r'/+$'), '');
 
-  /// Initial WebView route pointing directly to `/#/login`.
-  static String get initialUrl => '$baseUrl/#/login';
+  /// Initial WebView route pointing directly to `/app/#/login`.
+  static String get initialUrl => '$baseUrl/app/#/login';
 
   static String? validRemoteUrl(Object? value) {
     if (value is! String || value.length > 2048) return null;

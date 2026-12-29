@@ -143,5 +143,6 @@ export default function login(root) {
     welcome.hidden = false;
     $('welcome-title').focus();
   };
+  if (location.pathname === '/app/') openForm('login');
   return { dispose: discard };
 }

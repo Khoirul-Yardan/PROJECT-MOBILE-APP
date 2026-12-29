@@ -1,14 +1,14 @@
 import { api, esc, h, pageHead, toast } from '../lib.js';
 
 export default async function mobile(root) {
-  root.append(pageHead('Sistem', 'URL aplikasi mobile', 'Ganti alamat web yang dibuka APK saat URL Cloudflare berubah.'));
+  root.append(pageHead('Sistem', 'URL aplikasi mobile', 'Ganti alamat web yang dibuka APK saat domain berubah.'));
   const config = await api('/mobile');
   const card = h(`<section class="card"><h3>Alamat tujuan</h3>
     <p class="muted">Berlaku saat aplikasi dibuka kembali atau tombol Coba lagi ditekan. Sesi yang sedang terbuka tidak dipindahkan.</p>
     <form style="margin-top:24px">
       <div class="field"><label for="mobile-url">URL web aplikasi</label>
-        <input id="mobile-url" type="url" maxlength="2048" placeholder="https://nama.trycloudflare.com" value="${esc(config.url)}" autocomplete="off">
-        <p class="hint">Masukkan URL utama web NAWALA, bukan alamat panel admin atau landing page.</p></div>
+        <input id="mobile-url" type="url" maxlength="2048" placeholder="https://nawala.hcm-lab.id" value="${esc(config.url)}" autocomplete="off">
+        <p class="hint">Masukkan https://nawala.hcm-lab.id tanpa /app/. Aplikasi membuka halaman masuk secara otomatis.</p></div>
       <div class="field inline"><input id="mobile-enabled" type="checkbox" ${config.enabled ? 'checked' : ''}>
         <label for="mobile-enabled">Gunakan alamat ini di aplikasi mobile</label></div>
       <p class="error-text" role="alert" hidden></p>
