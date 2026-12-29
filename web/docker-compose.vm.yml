@@ -1,0 +1,25 @@
+# Dari direktori web, gunakan kedua -f agar override lama tidak membuka
+# port landing dan admin lagi. Port 18090 menjadi tujuan Nginx Proxy Manager.
+# docker compose -p nawala_yardan -f docker-compose.yml -f docker-compose.vm.yml up -d --build
+services:
+  web:
+    container_name: ai-hub-web-yardan
+    mem_limit: 1g
+    ports: !override
+      - "${NAWALA_VM_IP:-10.9.23.171}:18090:80"
+  admin:
+    container_name: ai-hub-admin-yardan
+    mem_limit: 512m
+    environment:
+      # Volume lama tetap diutamakan. Untuk penyiapan VM baru, isi sandi
+      # awal privat di web/.env sebelum membuka /admin melalui HTTPS.
+      ADMIN_PASSWORD: "${NAWALA_INITIAL_PASSWORD:-${ADMIN_PASSWORD:-}}"
+      COOKIE_SECURE: "true"
+  landing:
+    container_name: ai-hub-landing-yardan
+    mem_limit: 512m
+  relay:
+    container_name: ai-hub-relay-yardan
+    mem_limit: 1g
+    environment:
+      RELAY_BLOCK_PRIVATE: "1"

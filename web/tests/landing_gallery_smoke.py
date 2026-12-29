@@ -10,7 +10,7 @@ def main():
         page.set_default_timeout(5500)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
-        page.goto(os.getenv('LANDING_URL', 'http://localhost:8096/'))
+        page.goto(os.getenv('LANDING_URL', 'http://localhost:8090/'))
         page.locator("#start").click()
         page.wait_for_function("document.getElementById('guide').dataset.section")
         for width, height in [(320,568),(390,844),(844,390),(768,1024),(1280,900)]:

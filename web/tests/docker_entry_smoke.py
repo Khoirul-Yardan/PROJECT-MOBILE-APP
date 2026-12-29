@@ -43,7 +43,7 @@ def main():
         def fixture(route):
             url = route.request.url.split('?')[0]
             if url.endswith('/db.js'):
-                route.fulfill(content_type='text/javascript', body=DB)
+                route.fulfill(content_type='text/javascript', body=DB.replace("location.hash === '#/login'", 'true'))
             elif url.endswith('/credentials.js'):
                 route.fulfill(content_type='text/javascript', body=CREDENTIALS)
             elif url.startswith('http://127.0.0.1:'):
@@ -53,18 +53,37 @@ def main():
 
         for pattern in ['**/db.js*', '**/credentials.js*', 'https://**']:
             page.route(pattern, fixture)
-        for port in [8090, 8096]:
-            origin = f'http://127.0.0.1:{port}'
-            page.goto(origin)
-            assert page.request.get(origin + '/guide/dialogues.json').json()
-            assert page.locator('a[href="/buka"]').count() >= 1
-            assert page.request.head(origin + '/NAWALA.apk').headers['content-type'].startswith('application/vnd.android')
-            for path in ['/#/login', '/buka', '/app/#/login']:
-                page.goto(origin + path, wait_until='commit')
-                page.wait_for_url(origin + '/app/#/login')
-                page.locator('#auth-form #email').wait_for()
-            print(port, 'landing, APK, login OK')
-
+        origin = 'http://127.0.0.1:8090'
+        page.goto(origin)
+        assert page.request.get(origin + '/guide/dialogues.json').json()
+        assert page.locator('a[href="/buka"]').count() >= 1
+        assert page.request.head(origin + '/NAWALA.apk').headers['content-type'].startswith('application/vnd.android')
+        for path in ['/#/login', '/buka', '/app', '/app/#/login']:
+            page.goto(origin + path, wait_until='commit')
+            page.wait_for_url(origin + '/app/#/login')
+            page.locator('#auth-form #email').wait_for()
+        print(origin, 'landing, APK, login OK')
+        page.goto(origin + '/admin')
+        page.wait_for_url(origin + '/admin/')
+        page.locator('#u').wait_for()
+        page.wait_for_function("document.querySelector('.login-brand img')?.naturalWidth > 0")
+        assert page.request.get(origin + '/admin/api/me').json()['user'] is None
+        assert page.request.get(origin + '/admin/api/schema').status == 401
+        assert 'text/css' in page.request.get(origin + '/admin/admin.css').headers['content-type']
+        if os.getenv('TEST_INITIAL_ADMIN') == '1' and page.request.get(origin + '/admin/api/me').json()['mustChange']:
+            # Jangan mengubah sandi atau memuat dashboard pada panel utama.
+            with page.expect_response(origin + '/admin/api/login') as auth:
+                page.fill('#u', 'admin')
+                page.fill('#p', 'admin123')
+                page.click('#f button')
+            assert auth.value.status == 200 and 'token' not in auth.value.json()
+            page.locator('#current').wait_for()
+            cookies = page.context.cookies(origin + '/admin/')
+            assert any(c['path'] == '/admin/' and c['httpOnly'] and c['sameSite'] == 'Strict'
+                       for c in cookies if c['name'] == 'nawala_panel')
+            assert not any(c['name'] == 'nawala_panel' for c in page.context.cookies(origin + '/app/'))
+            assert page.request.post(origin + '/admin/api/logout', headers={'X-Requested-With':'aihub-admin'}).ok
+        print('Admin subpath, assets and API OK')
         page.close()
         headers = {'X-Requested-With':'aihub-admin'}
 

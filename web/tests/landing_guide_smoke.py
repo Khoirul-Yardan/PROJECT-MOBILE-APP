@@ -2,7 +2,7 @@
 import os
 from playwright.sync_api import sync_playwright
 
-URL = os.getenv('LANDING_URL', 'http://localhost:8096/')
+URL = os.getenv('LANDING_URL', 'http://localhost:8090/')
 
 
 def main():

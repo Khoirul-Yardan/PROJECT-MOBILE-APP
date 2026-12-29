@@ -33,7 +33,7 @@ def main():
     parser.add_argument('--origin', default='https://ai-hub-admin.fly.dev')
     args = parser.parse_args()
     origin = args.origin.rstrip('/')
-    if origin not in ('https://ai-hub-admin.fly.dev', 'http://127.0.0.1:8095'):
+    if origin not in ('https://ai-hub-admin.fly.dev', 'http://127.0.0.1:8090/admin'):
         raise SystemExit('Origin harus merupakan deployment admin yang ditetapkan.')
     failures = []
 
@@ -51,19 +51,19 @@ def main():
         errors = []
         page.on('pageerror', lambda _error: errors.append(True))
         page.set_default_timeout(20000)
-        page.goto(origin, wait_until='domcontentloaded', timeout=60000)
+        page.goto(origin + '/', wait_until='domcontentloaded', timeout=60000)
         page.locator('#u, .shell').first.wait_for(state='visible')
         if page.locator('#u').count():
             username, password = login_credentials()
             page.locator('#u').fill(username)
             page.locator('#p').fill(password)
-            with page.expect_response(lambda r: urlparse(r.url).path == '/api/login') as response:
+            with page.expect_response(lambda r: r.url == origin + '/api/login') as response:
                 page.get_by_role('button', name='Masuk', exact=True).click()
             check('login HTTPS', response.value.status == 200)
             del username, password
         expect(page.locator('.shell')).to_be_visible()
         check('katalog lama tidak tampil', page.locator('.nav a[href="#/r/remote_bots"], .nav a[href="#/r/remote_providers"], .nav a[href="#/r/app_settings"]').count() == 0)
-        cookies = [cookie for cookie in context.cookies(origin) if cookie['name'] == 'aihub_admin']
+        cookies = [cookie for cookie in context.cookies(origin + '/') if cookie['name'] in ('aihub_admin', 'nawala_panel')]
         check('cookie HttpOnly, Secure, SameSite Strict', bool(cookies) and all(c['httpOnly'] and c['sameSite'] == 'Strict' and (c['secure'] or not origin.startswith('https:')) for c in cookies))
         del cookies
 
@@ -106,11 +106,15 @@ def main():
                 if page.locator('#menu').is_visible():
                     page.locator('#menu').click()
                     expect(page.locator('#menu')).to_have_attribute('aria-expanded', 'true')
+                if item['href'] == '#/password':
+                    page.locator('.nav a[href="#/password"]').click()
+                    expect(page.locator('#current')).to_be_visible()
+                    continue
                 endpoint = '/api/' + item['href'].removeprefix('#/')
                 if endpoint == '/api/system':
                     endpoint = '/api/status'
                 try:
-                    with page.expect_response(lambda response: urlparse(response.url).path == endpoint, timeout=60000) as loaded:
+                    with page.expect_response(lambda response: urlparse(response.url).path == urlparse(origin).path + endpoint, timeout=60000) as loaded:
                         page.locator('.nav a[href="' + item['href'] + '"]').click()
                     check('halaman ' + item['label'], loaded.value.status == 200)
                     expect(page.locator('#view h1')).to_be_visible()

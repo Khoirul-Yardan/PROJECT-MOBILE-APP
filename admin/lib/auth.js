@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 
 const SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 const TTL_MS = 8 * 3600 * 1000;
-export const COOKIE = 'aihub_admin';
+export const COOKIE = process.env.ADMIN_SUBPATH === 'true' ? 'nawala_panel' : 'aihub_admin';
 
 const sign = (payload) => crypto.createHmac('sha256', SECRET).update(payload).digest('base64url');
 
@@ -83,9 +83,9 @@ export function readSession(cookieHeader, authHeader) {
   return b ? verify(b[1]) : null;
 }
 
-export function cookieHeader(value, maxAgeSec) {
-  const secure = process.env.COOKIE_SECURE === 'true' ? '; Secure' : '';
-  return `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAgeSec}${secure}`;
+export function cookieHeader(value, maxAgeSec, subpath = false, https = false) {
+  const secure = https || process.env.COOKIE_SECURE === 'true' ? '; Secure' : '';
+  return `${COOKIE}=${value}; Path=${subpath ? '/admin/' : '/'}; HttpOnly; SameSite=Strict; Max-Age=${maxAgeSec}${secure}`;
 }
 
 // Pembatas percobaan login per IP: 8 gagal / 10 menit.

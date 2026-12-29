@@ -16,7 +16,7 @@ def main():
             for (const {target} of records) if (target.id === 'guide') visits.push(target.dataset.section);
           }).observe(document, {subtree:true,attributes:true,attributeFilter:['data-section']});
         """)
-        page.goto(os.getenv('LANDING_URL', 'http://localhost:8096/'))
+        page.goto(os.getenv('LANDING_URL', 'http://localhost:8090/'))
         expected = ['top','fitur-rekam','diarisasi','fitur-ai','cara-kerja','fitur-komunikasi','unduh']
         assert page.evaluate('track.paused && !track.src')
         page.locator('#start').click()

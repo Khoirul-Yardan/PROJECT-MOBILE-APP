@@ -11,8 +11,9 @@ const getToken = () => { try { return sessionStorage.getItem(TOKEN_KEY); } catch
 export const setToken = (t) => { try { t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY); } catch { /* diblokir: cookie saja */ } };
 
 export async function api(path, { method = 'GET', body } = {}) {
-  const token = getToken();
-  const res = await fetch(`/api${path}`, {
+  // Pada domain bersama, sesi admin hanya memakai cookie HttpOnly.
+  const token = location.pathname.startsWith('/admin/') ? null : getToken();
+  const res = await fetch(`./api${path}`, {
     method,
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'aihub-admin', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),

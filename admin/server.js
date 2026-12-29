@@ -15,6 +15,7 @@ import { cleanMobileConfig } from './lib/mobile-config.js';
 import { workspaceInfo, workspacePatch } from './lib/workspace.js';
 import { RESOURCES, cleanPayload, selectList, publicSchema } from './lib/resources.js';
 
+const subpath = process.env.ADMIN_SUBPATH === 'true';
 const PORT = Number(process.env.PORT || 8095);
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 const SETUP_SQL = process.env.SETUP_SQL_PATH || '/app/schema-admin.sql';
@@ -371,6 +372,14 @@ const server = http.createServer(async (req, res) => {
       if (origin && new URL(origin).host !== req.headers.host) throw new HttpError(403, 'Origin tidak cocok');
     }
 
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(req.headers.host || '');
+    const cookie = (value, age) => auth.cookieHeader(value, age, subpath, subpath && !local);
+    if (subpath && auth.mustChange() && url.pathname !== '/api/me'
+        && (!local || process.env.COOKIE_SECURE === 'true')
+        && (!process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD === 'admin123')) {
+      throw new HttpError(403, 'Pengelola server perlu mengatur NAWALA_INITIAL_PASSWORD privat untuk login pertama.');
+    }
+
     if (url.pathname === '/api/login' && req.method === 'POST') {
       const ip = clientIp(req);
       if (auth.loginBlocked(ip)) throw new HttpError(429, 'Terlalu banyak percobaan. Coba lagi 10 menit lagi.');
@@ -383,13 +392,13 @@ const server = http.createServer(async (req, res) => {
       }
       const token = auth.issueSession(username);
       if (sb.configured() && !auth.mustChange()) await audit(req, { u: username }, 'login', 'session', null);
-      return send(res, 200, { ok: true, user: username, token }, { 'Set-Cookie': auth.cookieHeader(token, 8 * 3600) });
+      return send(res, 200, { ok: true, user: username, token: subpath ? undefined : token }, { 'Set-Cookie': cookie(token, 8 * 3600) });
     }
     if (url.pathname === '/api/logout' && req.method === 'POST') {
-      return send(res, 200, { ok: true }, { 'Set-Cookie': auth.cookieHeader('', 0) });
+      return send(res, 200, { ok: true }, { 'Set-Cookie': cookie('', 0) });
     }
 
-    const session = auth.readSession(req.headers.cookie, req.headers.authorization);
+    const session = auth.readSession(req.headers.cookie, subpath ? undefined : req.headers.authorization);
     // Belum login bukan galat di sini: dipakai UI untuk memilih form login, dan
     // 200 menjaga konsol browser tetap bersih.
     if (url.pathname === '/api/me') return send(res, 200, { user: session ? session.u : null, configured: sb.configured(), editable: auth.editable, mustChange: auth.mustChange() });
@@ -406,7 +415,7 @@ const server = http.createServer(async (req, res) => {
       auth.noteLogin(ip, ok);
       if (!ok) throw new HttpError(403, 'Kata sandi saat ini salah atau sudah berubah.');
       if (sb.configured()) await audit(req, session, 'password.update', 'session', null);
-      return send(res, 200, { ok: true }, { 'Set-Cookie': auth.cookieHeader('', 0) });
+      return send(res, 200, { ok: true }, { 'Set-Cookie': cookie('', 0) });
     }
     if (auth.mustChange()) throw new HttpError(403, 'Ganti kata sandi awal terlebih dahulu.');
     return await api(req, res, url, session);
@@ -417,6 +426,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-if (!process.env.ADMIN_PASSWORD) console.error('[admin] ADMIN_PASSWORD belum diisi — login dinonaktifkan sampai diisi.');
+if (!process.env.ADMIN_PASSWORD && (!auth.editable || auth.mustChange())) console.error('[admin] ADMIN_PASSWORD belum diisi — login dinonaktifkan sampai diisi.');
 if (!sb.configured()) console.error('[admin] SUPABASE_SERVICE_KEY belum diisi — API data akan menolak permintaan.');
 server.listen(PORT, () => console.log(`[admin] panel admin di :${PORT}`));

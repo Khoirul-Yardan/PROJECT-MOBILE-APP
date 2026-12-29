@@ -20,6 +20,18 @@ server {
     }
 
     absolute_redirect off;
+    location = /admin { return 308 /admin/$is_args$args; }
+    location ^~ /admin/ {
+        set $admin_backend "${ADMIN_URL}";
+        if ($admin_backend = disabled) { return 404; }
+        resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+        rewrite ^/admin/(.*)$ /$1 break;
+        proxy_pass $admin_backend;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Authorization "";
+        add_header Cross-Origin-Resource-Policy same-origin always;
+    }
     location = /app { return 302 /app/$is_args$args; }
     location = /app/ { rewrite ^ /index.html last; }
     location ^~ /app/ {
