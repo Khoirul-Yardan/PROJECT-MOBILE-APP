@@ -42,14 +42,19 @@ def main():
                 assert not page.locator('[data-pick]').count()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.locator('[data-exp="terbiasa"]').click()
-            page.get_by_text('Pengajuan sedang ditinjau admin.').wait_for()
+            page.locator('.home-page').wait_for()
             profile = page.evaluate('window.__workspaceUser.user_metadata')
             assert profile['preferred_workspace'] == 'medis' and profile['onboarded']
-            assert profile['home_tutorial_done'] and profile['workspace_request']['mode']=='medis'
+            assert profile['home_tutorial_done'] and 'workspace_request' not in profile
             assert not page.locator('#nw-home-tutorial').count()
+            page.locator('.home-page [data-go="/bpjs"]').click()
+            page.locator('.bpjs-review-page').wait_for()
+            page.evaluate("window.__workspaceUser.app_metadata.workspace_mode = 'umum'")
+            page.goto(origin + '/#/bots')
+            page.locator('.settings-page').wait_for()
             assert not errors, errors
             browser.close()
-        print('PASS: account setup, nurse request, 4 viewport widths, no overflow.')
+        print('PASS: account setup, direct nurse access, 4 viewport widths, no overflow.')
     finally:
         server.shutdown()
         server.server_close()

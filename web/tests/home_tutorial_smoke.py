@@ -10,7 +10,7 @@ from ui_smoke import ROOT, DB, CREDENTIALS, QuietHandler
 TUTORIAL_DB = DB.replace(
     "export const signUpWithEmail = signInWithEmail;",
     """export const signUpWithEmail = async (email, password, metadata) => {
-  const user = { id: 'new-user-1', email, app_metadata: { workspace_mode: 'umum' }, user_metadata: metadata };
+  const user = { id: 'new-user-1', email, app_metadata: { provider: 'email' }, user_metadata: metadata };
   window.__workspaceUser = user;
   return { data: { session: { user }, user }, error: null };
 };""",
@@ -64,15 +64,10 @@ def main():
             page.locator('[data-exp="baru"]').click()
             page.wait_for_url('**/#/home', timeout=10000)
 
-            page.get_by_text('Pengajuan sedang ditinjau admin.').wait_for()
+            page.locator('.home-page').wait_for()
             account = page.evaluate('window.__workspaceUser')
-            assert account['user_metadata']['workspace_request']['mode'] == 'medis'
-            assert account['app_metadata']['workspace_mode'] == 'umum'
-            assert not page.locator('#nw-home-tutorial').count()
-            page.evaluate("window.__workspaceUser.app_metadata.workspace_mode='medis'")
-            page.goto(origin + '/#/settings')
-            page.locator('.settings-page').wait_for()
-            page.goto(origin + '/#/home')
+            assert 'workspace_request' not in account['user_metadata']
+            assert 'workspace_mode' not in account['app_metadata']
             page.locator('#nw-home-tutorial').wait_for()
             sprite = page.locator('#nw-tut-sprite')
             assert sprite.locator('.nw-wing').evaluate('e => getComputedStyle(e).animationName') == 'nw-wave'
@@ -142,7 +137,6 @@ def main():
             page.locator('#nw-home-tutorial').wait_for(state='detached')
 
             # Test Medis mode across 4 viewport sizes
-            page.evaluate('localStorage.setItem("nawala.workspace_mode", "medis"); if (window.__workspaceUser) window.__workspaceUser.app_metadata.workspace_mode = "medis";')
             page.goto(f'{origin}/#/home')
             page.reload()
             page.locator('.home-page').wait_for()

@@ -1,4 +1,5 @@
 import { sb } from './db.js';
+import { workspaceModeFor } from './workspace-mode.js';
 import { h, icon } from './ui.js';
 
 // Hanya koreksi yang dibuat perawat. Jangan mencampur pemeriksaan manual ke prompt AI.
@@ -73,7 +74,7 @@ export function bindReport(view, review, changed) {
 
 export async function saveReview(doc, session, review) {
   const {data:{user},error} = await sb.auth.getUser();
-  if (error || !user || user.id !== session.perawat_id || user.app_metadata?.workspace_mode !== 'medis'
+  if (error || !user || user.id !== session.perawat_id || workspaceModeFor(user) !== 'medis'
       || !doc || doc.session_id!==session.id || (!doc.isNew && (!doc.id || !doc.updated_at))) throw new Error('Sesi belum dapat diverifikasi.');
   const structured = {...(doc.originalFields ?? doc.dokumentasi_terstruktur), pk_tinjauan_web:structuredClone(review)};
   if (doc.isNew) {

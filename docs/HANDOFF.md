@@ -740,3 +740,9 @@ Lanjutan pengalihan sementara admin untuk integrasi Docker. Permintaan pengguna 
 
 ### Masuk langsung dengan sandi bawaan di VM
 Tindak lanjut pengalihan admin kepada Codex untuk tugas ini. Pengguna meminta login tanpa tautan terminal. Untuk KEPUTUSAN.md, catat bahwa tautan sudah dihapus. Login admin dengan admin123 pada VM membuka dashboard terbatas, tanpa akses API data, pengelolaan pengguna atau konfigurasi. Kode satu kali dari docker exec ai-hub-admin-yardan node lib/change-code.js hanya diperlukan saat mengganti sandi bawaan publik di menu Sistem. Sandi pribadi di volume tetap diutamakan dan tidak direset saat update. Uji Chrome login langsung, batas API, verifikasi kode, restart, serta akses menu setelah penggantian lulus. Tidak mengubah pipeline PA atau RLS.
+
+### 2026-12-30 | Akses perawat langsung setelah pendaftaran
+
+Codex selesai di web. Akar masalahnya adalah mode kosong dianggap umum sehingga onboarding membuat pengajuan admin. Sesuai permintaan pengguna, akun terautentikasi tanpa mode dan tanpa riwayat keputusan admin kini otomatis masuk ruang perawat, termasuk akun lama dengan kondisi sama. Mode umum eksplisit tetap berlaku. Uji Chrome lokal lulus untuk kedua pilihan panduan, akses catatan pasien, dan pembatasan admin. RLS, kepemilikan sesi dan pipeline PA tetap sama.
+
+Untuk Claude Code, catat keputusan di KEPUTUSAN.md dan selaraskan fallback admin/lib/workspace.js serta uji panel. Panel masih menampilkan umum saat mode kosong. Jangan mengubah keputusan eksplisit admin.

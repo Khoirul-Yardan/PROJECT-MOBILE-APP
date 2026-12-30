@@ -5,7 +5,7 @@ import { mountNavigation } from './navigation.js';
 import { mountMobileViewport } from './mobile.js';
 import { toast } from './ui.js';
 import { initRemoteConfig } from './remote-config.js';
-import { getWorkspaceMode, cachedWorkspaceMode, menuVisible } from './workspace-mode.js';
+import { workspaceModeFor, getWorkspaceMode, cachedWorkspaceMode, menuVisible } from './workspace-mode.js';
 
 const login = async (...args) => (await import('./views/login.js')).default(...args);
 const welcome = async (...args) => (await import('./views/welcome.js')).default(...args);
@@ -41,7 +41,7 @@ async function navigationUser(session, clinical) {
     verifying = task;
     task.promise = sb.auth.getUser().then(({data,error}) => {
       if (error || !data.user || data.user.id !== local.id || verifying !== task) throw new Error('Sesi berubah.');
-      verified = { workspace:data.user.app_metadata?.workspace_mode === 'medis' ? 'medis' : 'umum', user:data.user, mode:data.user.app_metadata?.workspace_mode, until:Date.now()+20000 };
+      verified = { workspace:workspaceModeFor(data.user), user:data.user, mode:data.user.app_metadata?.workspace_mode, until:Date.now()+20000 };
       return data.user;
     }).finally(() => { if (verifying === task) verifying = null; });
   }

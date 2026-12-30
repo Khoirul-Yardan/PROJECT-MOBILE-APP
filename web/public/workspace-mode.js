@@ -1,10 +1,17 @@
 // Mode ruang kerja: 'medis' (Tenaga Medis / RS) atau 'umum' (Penggunaan Umum).
-// Penetapan mode berasal dari app_metadata yang hanya bisa ditulis admin.
+// Akun tanpa penetapan admin langsung memakai ruang kerja perawat.
 import { sb } from './db.js';
 
 const KEY = 'nawala.workspace_mode';
 export function normalizeMode(value) {
   return value === 'medis' ? 'medis' : 'umum';
+}
+
+export function workspaceModeFor(user) {
+  if (!user?.id) return 'umum';
+  const metadata = user.app_metadata;
+  if (metadata?.workspace_mode === undefined && !metadata?.workspace_review) return 'medis';
+  return normalizeMode(metadata?.workspace_mode);
 }
 
 let activeMode = 'umum';
@@ -15,7 +22,7 @@ export function cachedWorkspaceMode() {
 }
 
 export function getWorkspaceMode(user) {
-  const next = normalizeMode(user?.app_metadata?.workspace_mode);
+  const next = workspaceModeFor(user);
   const chat = next === 'medis' && menuVisible(user, '/chat');
   const changed = activeMode !== next || chatVisible !== chat;
   chatVisible = chat;

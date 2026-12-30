@@ -41,7 +41,7 @@ export default function login(root) {
   let mode, busy = false, client;
   const states = {
     login: ['Masuk', 'Dokumentasi percakapan perawat dan pasien.', 'Masuk'],
-    register: ['Akun perawat', 'Gunakan Gmail dan kata sandi minimal 8 karakter. Admin akan meninjau akses perawat.', 'Buat akun'],
+    register: ['Akun perawat', 'Gunakan Gmail dan kata sandi minimal 8 karakter.', 'Buat akun'],
     recover: ['Pulihkan akun', 'Masukkan Gmail yang terdaftar untuk menerima kode verifikasi.', 'Kirim kode'],
     verify: ['Periksa Gmail', 'Jika akun terdaftar, masukkan kode dari email pemulihan. Periksa juga folder spam.', 'Verifikasi kode'],
     reset: ['Kata sandi baru', 'Gunakan minimal 8 karakter.', 'Simpan kata sandi'],

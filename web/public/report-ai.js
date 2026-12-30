@@ -1,4 +1,5 @@
 import { sb } from './db.js';
+import { workspaceModeFor } from './workspace-mode.js';
 import { loadDocuments, docsForProfile } from './rag.js';
 import { search, RAG_VERSION } from './rag-core.js';
 import { h } from './ui.js';
@@ -87,7 +88,7 @@ export async function proposeReport({session, lines, locked, apply}) {
   });
   async function owner() {
     const {data:{user},error} = await sb.auth.getUser();
-    return dialog.open && !error && user?.id===session.perawat_id && user?.app_metadata?.workspace_mode==='medis';
+    return dialog.open && !error && user?.id===session.perawat_id && workspaceModeFor(user)==='medis';
   }
   const bots = await listRegisteredProviders().catch(()=>[]);
   if (!dialog.open) return;
