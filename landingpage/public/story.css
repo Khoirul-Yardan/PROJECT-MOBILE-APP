@@ -233,11 +233,29 @@ h1 { font-size:clamp(1.6rem,2.7vw,2.65rem); line-height:1.1; margin:4px auto 0; 
   .chart .handoff { margin-top:4px; padding:5px }
 }
 
-#welcome { width:min(400px,92vw); border:0; padding:clamp(20px,5vw,34px); border-radius:26px; text-align:center; color:var(--ink); box-shadow:0 20px 80px #08294533 }
-#welcome::backdrop { background:#052840a6; backdrop-filter:blur(6px) }
-#welcome h2 { margin:8px 0; font-size:1.65rem }
-#welcome p { margin:12px auto 22px; line-height:1.55; color:#365168 }
-#start { width:100%; justify-content:center; background:#006c64; color:white; border-radius:24px }
+#welcome { width:min(440px,100vw); max-width:100%; max-height:100%; border:0; padding:24px; text-align:center; color:#06275e; background:#f5fbfa }
+#welcome:focus { outline:none }
+#welcome::backdrop { background:#f5fbfa }
+.welcome-mark img { display:block; margin:auto; width:clamp(96px,22vh,152px); height:auto }
+.voice-line { display:flex; align-items:center; justify-content:center; gap:4px; height:30px; margin:10px auto 22px }
+.voice-line i { width:4px; background:#008983; border-radius:4px }
+@media (prefers-reduced-motion:no-preference) {
+  #welcome[open] img { animation:mark-in 520ms ease-out both }
+  #welcome[open] .voice-line i { animation-name:voice-in; animation-duration:420ms; animation-fill-mode:both }
+  @keyframes mark-in { from { opacity:0; transform:scale(.94) } }
+  @keyframes voice-in { from { opacity:0; transform:scaleY(.1) } 65% { opacity:1; transform:scaleY(1.15) } to { transform:scaleY(1) } }
+}
+#welcome h2 { margin:0; font-size:clamp(1.65rem,5vw,2rem); letter-spacing:-.035em }
+#welcome p { margin:12px auto 28px; line-height:1.55; color:#365168; text-wrap:balance }
+#start { margin-inline:auto; min-width:210px; justify-content:center; background:#006c64; color:white; border-radius:28px; gap:18px }
+#start:hover { background:#00514f }
+#start:focus-visible { outline:3px solid #06275e; outline-offset:4px }
+@media(max-height:470px) and (min-width:560px) {
+  #welcome[open] { width:620px; display:grid; grid-template-columns:32% 1fr; column-gap:24px; text-align:left }
+  .welcome-mark { grid-row:1/4; align-self:center }
+  .voice-line { margin-bottom:0 }
+  #start { margin-inline:0; justify-self:start }
+}
 #start:disabled,#previous:disabled { opacity:.56; cursor:default }
 #previous { font-size:1rem; padding-inline:16px }
 #chapters { display:none }

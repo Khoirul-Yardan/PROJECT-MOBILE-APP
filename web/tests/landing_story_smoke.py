@@ -13,6 +13,15 @@ def main():
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(URL+'#unduh')
         assert page.locator('#welcome').is_visible()
+        page.emulate_media(reduced_motion='reduce')
+        for width, height in [(320,568), (640,320), (1366,768), (390,844)]:
+            page.set_viewport_size(dict(width=width, height=height))
+            assert page.locator('#welcome').evaluate("""dialog =>
+                dialog.scrollWidth <= dialog.clientWidth &&
+                dialog.scrollHeight <= dialog.clientHeight &&
+                !dialog.getAnimations({subtree:true}).length""")
+            assert page.locator('#start').bounding_box()['y'] > 0
+        page.emulate_media(reduced_motion='no-preference')
         assert not page.locator('#guide').get_attribute('data-section')
         page.locator('#start').click()
         assert page.locator('#previous').is_disabled()

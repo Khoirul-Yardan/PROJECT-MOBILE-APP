@@ -24,10 +24,27 @@
 </head>
 <body>
 <dialog id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-copy">
-  <img width="80" height="80" src="logo-nw.webp?v=4" alt="">
+  <div class="welcome-mark" aria-hidden="true">
+    <img width="152" height="152" src="logo-nw.webp?v=4" alt="" fetchpriority="high">
+    <div class="voice-line">
+      <i style="height:4px;animation-delay:180ms"></i>
+      <i style="height:8px;animation-delay:216ms"></i>
+      <i style="height:15px;animation-delay:252ms"></i>
+      <i style="height:9px;animation-delay:288ms"></i>
+      <i style="height:22px;animation-delay:324ms"></i>
+      <i style="height:30px;animation-delay:360ms"></i>
+      <i style="height:16px;animation-delay:396ms"></i>
+      <i style="height:10px;animation-delay:432ms"></i>
+      <i style="height:20px;animation-delay:468ms"></i>
+      <i style="height:13px;animation-delay:504ms"></i>
+      <i style="height:7px;animation-delay:540ms"></i>
+      <i style="height:4px;animation-delay:576ms"></i>
+      <i style="height:3px;animation-delay:612ms"></i>
+    </div>
+  </div>
   <h2 id="welcome-title">Kenali NAWALA</h2>
-  <p id="welcome-copy">Setelah menekan <b>Mulai</b>, panduan akan berjalan otomatis sampai selesai. Gunakan <b>Sebelumnya</b> atau <b>Lanjut</b> untuk berpindah kapan saja.</p>
-  <button class="button primary" id="start" autofocus disabled>Mulai →</button>
+  <p id="welcome-copy">Ikuti panduan bersuara untuk melihat cara mengubah percakapan perawat dan pasien menjadi draf catatan.</p>
+  <button class="button primary" id="start" autofocus disabled>Mulai panduan <span aria-hidden="true">→</span></button>
 </dialog>
 <a class="skip" href="#konten">Lewati navigasi</a>
 <header class="header"><div class="wrap navigation">
@@ -316,8 +333,8 @@
     <article>
       <h3>Aplikasi Android</h3>
       <p>Rekam anamnesis dan ekspor laporan PDF atau DOCX.</p>
-      <a class="button primary" href="/NAWALA.apk?v=4be61f60a5a8" download="NAWALA.apk">Unduh APK Android ↓</a>
-      <small>Versi 1.0.3 · Android 7.0 ke atas · 42 MiB</small>
+      <a class="button primary" href="/NAWALA.apk?v=7d42bfe298a9" download="NAWALA.apk">Unduh APK Android ↓</a>
+      <small>Versi 1.0.4 · Android 7.0 ke atas · 42 MiB</small>
     </article>
     <article>
       <h3>Versi web</h3>
