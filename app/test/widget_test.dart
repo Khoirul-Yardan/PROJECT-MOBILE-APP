@@ -57,13 +57,11 @@ void main() {
     // WebViewPlatform.instance registered, unlike a real device/emulator
     // run). Bot BPJS below covers what's still genuinely native/testable.
     await tester.pumpWidget(const AiHubApp());
-    expect(find.text('NAWALA'), findsOneWidget);
-    expect(
-      find.text('Satu aplikasi untuk AI, agen,\nkolaborasi, dan akses aman.'),
-      findsOneWidget,
-    );
+    expect(find.image(const AssetImage('assets/logo-nw.webp')), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 500));
+    expect(find.bySemanticsLabel('Logo NAWALA'), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   testWidgets(

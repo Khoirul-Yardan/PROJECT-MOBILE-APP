@@ -746,3 +746,8 @@ Tindak lanjut pengalihan admin kepada Codex untuk tugas ini. Pengguna meminta lo
 Codex selesai di web. Akar masalahnya adalah mode kosong dianggap umum sehingga onboarding membuat pengajuan admin. Sesuai permintaan pengguna, akun terautentikasi tanpa mode dan tanpa riwayat keputusan admin kini otomatis masuk ruang perawat, termasuk akun lama dengan kondisi sama. Mode umum eksplisit tetap berlaku. Uji Chrome lokal lulus untuk kedua pilihan panduan, akses catatan pasien, dan pembatasan admin. RLS, kepemilikan sesi dan pipeline PA tetap sama.
 
 Untuk Claude Code, catat keputusan di KEPUTUSAN.md dan selaraskan fallback admin/lib/workspace.js serta uji panel. Panel masih menampilkan umum saat mode kosong. Jangan mengubah keputusan eksplisit admin.
+
+### 2026-12-31 | Opening NAWALA
+Pengguna menyetujui pengalihan sementara opening Flutter dan Android ke Codex untuk tugas ini. Ikon Android dan landing sudah memakai merpati biru, tetapi HubLogo masih memuat monogram emas. Selaraskan aset dan gerak pembuka tanpa perubahan alur sesi atau pipeline PA.
+
+Selesai. APK 1.0.4+5 memakai logo-nw.webp yang sama dengan landing, gelombang suara satu kali dan dukungan pengurangan gerak. APK dari Docker lokal cocok dengan SHA-256 hasil build. Tes Flutter 81 lulus, 1 dilewati. Tiga berkas Dart yang diubah bersih. Uji landing dan UI lulus. Belum diuji di HP fisik. Kepemilikan Flutter dan Android kembali ke Claude Code.

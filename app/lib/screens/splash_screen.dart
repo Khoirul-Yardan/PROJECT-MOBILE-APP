@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../theme.dart';
 import '../widgets/hub_ui.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -16,9 +15,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Login/session state is decided inside the web layer (it owns the
-    // Supabase session) — the native shell always opens the same way and
-    // the SPA's own router shows Login or Home as appropriate.
+    // WebView menentukan rute sesuai sesi setelah opening.
     _timer = Timer(const Duration(milliseconds: 1200), () {
       if (mounted) Navigator.of(context).pushReplacementNamed('/shell');
     });
@@ -31,67 +28,85 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: AuroraBackdrop(
-      child: SafeArea(
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return Scaffold(
+      backgroundColor: const Color(0xfff5fbfa),
+      body: SafeArea(
         child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            // mainAxisSize.min + the outer Center is what actually centers
-            // this block horizontally: a Column with the default max main
-            // axis size still only sizes its CROSS axis (width here) to fit
-            // its widest child, then sits at its parent's origin — without
-            // Center wrapping it, that left-aligned-looking result is
-            // exactly the "logo/text too far left" bug this replaced.
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(28),
-                  decoration: BoxDecoration(
-                    color: AppColors.mint,
-                    borderRadius: BorderRadius.circular(28),
-                    border: Border.all(color: AppColors.lineStrong, width: 1.5),
-                    boxShadow: const [
-                      BoxShadow(color: AppColors.lineStrong, offset: Offset(0, 4)),
-                    ],
-                  ),
-                  child: const HubLogo(size: 108),
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  'NAWALA',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 40,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -1.2,
-                    color: AppColors.ink,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  'Satu aplikasi untuk AI, agen,\nkolaborasi, dan akses aman.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.6,
-                    color: AppColors.inkMuted,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 48),
-                Container(
-                  width: 56,
-                  height: 3,
-                  decoration: const BoxDecoration(gradient: AppColors.gradient),
-                ),
-              ],
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: reduceMotion ? 1.0 : 0.0, end: 1.0),
+              duration: Duration(milliseconds: reduceMotion ? 0 : 1050),
+              child: const HubLogo(size: 152),
+              builder: (context, progress, logo) {
+                final reveal = Curves.easeOut.transform(
+                  (progress * 2).clamp(0.0, 1.0),
+                );
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Opacity(
+                      opacity: reveal,
+                      child: Transform.scale(
+                        scale: .94 + .06 * reveal,
+                        child: logo,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      height: 30,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (var i = 0; i < _heights.length; i++)
+                            _bar(i, progress * 1050),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
+
+  // Samakan durasi dan irama dengan .voice-line pada landing.
+  static const _heights = <double>[
+    4,
+    8,
+    15,
+    9,
+    22,
+    30,
+    16,
+    10,
+    20,
+    13,
+    7,
+    4,
+    3,
+  ];
+
+  Widget _bar(int index, double elapsed) {
+    final t = ((elapsed - 180 - 36 * index) / 420).clamp(0.0, 1.0);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Opacity(
+        opacity: (t / .65).clamp(0.0, 1.0),
+        child: Container(
+          width: 4,
+          height: _heights[index] * Curves.easeOutBack.transform(t),
+          decoration: const BoxDecoration(
+            color: Color(0xff008983),
+            borderRadius: BorderRadius.all(Radius.circular(4)),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -215,7 +215,7 @@ class HubLogo extends StatelessWidget {
     label: 'Logo NAWALA',
     image: true,
     child: Image.asset(
-      'assets/nawala-emblem.png',
+      'assets/logo-nw.webp',
       width: size,
       height: size,
       fit: BoxFit.contain,
