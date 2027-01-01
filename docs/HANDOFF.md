@@ -751,3 +751,9 @@ Untuk Claude Code, catat keputusan di KEPUTUSAN.md dan selaraskan fallback admin
 Pengguna menyetujui pengalihan sementara opening Flutter dan Android ke Codex untuk tugas ini. Ikon Android dan landing sudah memakai merpati biru, tetapi HubLogo masih memuat monogram emas. Selaraskan aset dan gerak pembuka tanpa perubahan alur sesi atau pipeline PA.
 
 Selesai. APK 1.0.4+5 memakai logo-nw.webp yang sama dengan landing, gelombang suara satu kali dan dukungan pengurangan gerak. APK dari Docker lokal cocok dengan SHA-256 hasil build. Tes Flutter 81 lulus, 1 dilewati. Tiga berkas Dart yang diubah bersih. Uji landing dan UI lulus. Belum diuji di HP fisik. Kepemilikan Flutter dan Android kembali ke Claude Code.
+
+### 2027-01-01 | Pembaruan Android dari landing page
+
+Keluhan aplikasi tidak valid pada HP yang pernah memasang NAWALA belum terulang. APK publik 1.0.4+5 identik dengan rilis lokal, lolos apksigner v2 dan zipalign. Emulator Android 14 x86_64 berhasil memasang 1.0.0 lalu memperbarui ke 1.0.2, 1.0.3 dan 1.0.4. Belum ada kode penolakan dari HP pengguna. Jangan hapus aplikasi lama. Jika masih gagal, cek versi dan ABI dengan web/tests/check_android_install.ps1 serta minta pesan lengkap pemasang Android.
+
+Untuk KEPUTUSAN.md, nama unduhan kini mencantumkan versi agar mudah dibedakan di folder Unduhan. Opsi unduh ulang di bagian bantuan memeriksa SHA-256 sebelum menyimpan berkas di browser yang mendukung Web Crypto. Uji Chrome menolak berkas terpotong dan menyimpan APK lengkap. Tidak ada perubahan APK, data atau pipeline PA. Belum deploy.

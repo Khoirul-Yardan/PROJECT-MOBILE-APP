@@ -28,7 +28,7 @@ def main():
         page.wait_for_selector('#resources[open] #install', timeout=5000)
         assert page.evaluate('visits') == expected
         assert page.evaluate('track.ended && track.paused')
-        assert page.locator('#install a[download="NAWALA.apk"]').is_visible()
+        assert page.locator('#install a[download="NAWALA-1.0.4.apk"]').is_visible()
         assert page.locator('#install a[href="/buka"]').is_visible()
         page.locator('.watch-again').click()
         page.wait_for_function("!track.paused && track.src.includes('sapa-')")

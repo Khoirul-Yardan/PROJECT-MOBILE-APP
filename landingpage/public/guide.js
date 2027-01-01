@@ -74,7 +74,7 @@
       title:'Mulai bersama NAWALA', item:'phone', end:8.67,
       subtitles:[[0,'Untuk merekam dengan mikrofon ponsel, pilih Unduh APK Android.'],[4.4,'Untuk mencoba Papan Komunikasi, pilih Buka web di kanan atas.']],
       beats:[[0,'Rekam di Android','guide'],[4.4,'Coba Papan Komunikasi','guide']],
-      actions:'<a class="apk" download="NAWALA.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
+      actions:'<a class="apk" download="NAWALA-1.0.4.apk">Unduh Android ↓</a><button data-panel="install">Cara pasang</button>',
     },
   ];
   let index = -1, tracks = {}, voice = !reduced.matches && !saver, paused = true, elapsed = 0, generation = 0;
@@ -327,6 +327,47 @@
   $('#guide-replay').onclick = replay;
   $('#previous').onclick = () => go(index-1);
   $('#guide-next').onclick = () => go(index+1);
+  // Pertahankan unduhan biasa untuk peramban dengan memori terbatas.
+  const verify = $('#verify-apk');
+  if (window.crypto?.subtle) {
+    verify.hidden = $('#verify-info').hidden = false;
+    verify.onclick = async () => {
+      const link = $('#install a[download]');
+      const status = $('#apk-status');
+      verify.disabled = true;
+      status.textContent = 'Mengunduh APK 42 MiB...';
+      try {
+        const checksum = await fetch('/NAWALA.sha256', { cache: 'no-store' });
+        if (!checksum.ok) throw new Error();
+        const expected = (await checksum.text()).trim().split(/\s+/)[0];
+        if (!/^[a-f0-9]{64}$/.test(expected) ||
+            new URL(link.href).searchParams.get('v') !== expected.slice(0,12)) {
+          status.textContent = 'Versi unduhan berubah. Muat ulang halaman ini.';
+          return;
+        }
+        const response = await fetch(link.href, { cache: 'no-store' });
+        if (response.status !== 200) throw new Error();
+        const bytes = await response.arrayBuffer();
+        status.textContent = 'Memeriksa berkas...';
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        const actual = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+        if (actual !== expected) {
+          status.textContent = 'APK tidak utuh atau berbeda versi. Berkas tidak disimpan. Coba lagi.';
+          return;
+        }
+        const save = document.createElement('a');
+        save.download = link.download;
+        save.href = URL.createObjectURL(new Blob([bytes], { type:'application/vnd.android.package-archive' }));
+        save.click();
+        setTimeout(() => URL.revokeObjectURL(save.href), 60000);
+        status.textContent = 'APK cocok dengan rilis. Buka ' + save.download + ' dari Unduhan untuk memperbarui.';
+      } catch {
+        status.textContent = 'Unduhan gagal. Periksa koneksi dan coba lagi.';
+      } finally {
+        verify.disabled = false;
+      }
+    };
+  }
   function openPanel(name) {
     resumeAfterPanel = !paused;
     if (resumeAfterPanel) toggle();

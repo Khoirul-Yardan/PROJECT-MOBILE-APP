@@ -20,7 +20,7 @@
 <!-- theme-start -->
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mascot-frames.css"><link rel="stylesheet" href="story.css?v=manual3"><link rel="stylesheet" href="install.css"><link rel="stylesheet" href="conversation.css?v=anamnesis2">
 <!-- theme-end -->
-<script src="landing.js?v=ringan1" defer></script><script src="guide.js?v=lanjut4" defer></script>
+<script src="landing.js?v=ringan1" defer></script><script src="guide.js?v=apk5" defer></script>
 </head>
 <body>
 <dialog id="welcome" aria-labelledby="welcome-title" aria-describedby="welcome-copy">
@@ -333,7 +333,7 @@
     <article>
       <h3>Aplikasi Android</h3>
       <p>Rekam anamnesis dan ekspor laporan PDF atau DOCX.</p>
-      <a class="button primary" href="/NAWALA.apk?v=7d42bfe298a9" download="NAWALA.apk">Unduh APK Android ↓</a>
+      <a class="button primary" href="/NAWALA.apk?v=7d42bfe298a9" download="NAWALA-1.0.4.apk">Unduh APK Android ↓</a>
       <small>Versi 1.0.4 · Android 7.0 ke atas · 42 MiB</small>
     </article>
     <article>
@@ -346,13 +346,16 @@
   <details class="install-steps" open><summary>Cara memasang di Android</summary>
     <ol>
       <li>Ketuk <b>Unduh APK Android</b> di ponsel dan tunggu hingga selesai.</li>
-      <li>Buka <b>NAWALA.apk</b> dari notifikasi atau folder Unduhan.</li>
+      <li>Buka <b>NAWALA-1.0.4.apk</b> dari notifikasi atau folder Unduhan.</li>
       <li>Jika Android meminta izin pemasangan, periksa sumber berkas terlebih dahulu. Pilih <b>Instal</b> atau <b>Perbarui</b>.</li>
       <li>Buka NAWALA, masuk atau buat akun perawat. Izinkan mikrofon saat akan merekam dengan persetujuan pasien.</li>
     </ol>
   </details>
 <details class="install-help"><summary>Aplikasi tidak bisa dipasang?</summary>
 <p>Pastikan Android 7.0 atau lebih baru dan ruang penyimpanan cukup. Jika unduhan terputus, unduh ulang lewat browser dan tunggu sampai selesai (42 MiB).</p>
+<p id="verify-info" hidden>Jika muncul "aplikasi tidak valid", coba unduhan terverifikasi di Chrome. Tunggu di halaman ini sampai pemeriksaan selesai, lalu buka berkas yang baru disimpan.</p>
+<button type="button" class="button primary" id="verify-apk" hidden>Unduh dan periksa APK</button>
+<p id="apk-status" role="status"></p>
 <p>Jika pembaruan ditolak, jangan hapus aplikasi lama. Catat pesan lengkap dari Android, model ponsel, dan versi Android untuk admin.</p>
 <a href="/NAWALA.sha256" download>Unduh nilai SHA-256 untuk memeriksa berkas</a></details>
   <button type="button" class="watch-again">↻ Putar cerita dari awal</button>
